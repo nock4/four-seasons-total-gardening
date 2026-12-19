@@ -1,5 +1,11 @@
 # Four seasons on the plan
 
+## Winter ink
+
+January only. `collapsed` fades, `bare` on a tree or shrub gets bare branches (not foliage). January `evergreen` or `leafy`, `form.evergreen` or explicit evergreen foliage gets a dark mass. `seedheads` or explicit standing stems and seed heads gets heads; `dormant-standing` alone gets stems. Form chooses the pen strokes, never the evidence. Other and missing records get dots. Estimates are included. Marks are symbolic, not plug positions. A 60° cone counts each placed plant and existing tree once, each planted drift or matrix once at its representative point, without occlusion. Views are notes with `at` and `viewToward`, not site edits. Accents use the gap filter at the tapped point, requiring regional natives with stems, heads or foliage.
+
+## Monthly colour
+
 Today uses the device’s local month. Off restores the numbered plan palette. This is a 2D preview, not a project edit, a weather forecast or a change to printed plans or 3D models.
 
 Each kind counts once, whether it is one shrub or a hundred plugs. Existing site trees are landmarks, not purchases. The Michigan pack has January and July snapshots for some species, not a continuous calendar. Records can include estimates.

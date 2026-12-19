@@ -19,11 +19,13 @@ import { plantKey } from '../core/key';
 import { rectPoly } from '../core/projectFile';
 import { months, monthState } from '../core/seasons';
 import { catalog } from './review';
+import { winterState, inView, type Cone } from '../core/winter';
+import { winterMark, drawCone } from '../core/ink';
 
 type Plan = Pick<Session, 'project' | 'report'>;
 type Rect = { x: number; y: number; w: number; h: number };
 export type PlanView = {
-  view?: 'whole' | 'bed' | 'rect' | 'month';
+  view?: 'whole' | 'bed' | 'rect' | 'month' | 'winter-ink';
   bed?: number;
   rect?: Rect;
   month?: number;
@@ -88,9 +90,11 @@ export function encode(canvas: HTMLCanvasElement) {
 export function drawPlan(
   { project: p, report }: Plan,
   ctx: AiData['ctx'],
-  { bed, rect, month }: PlanView = {},
+  { bed, rect, month, view }: PlanView = {},
   canvas = document.createElement('canvas'),
+  cone?: Cone,
 ) {
+  const winter = view === 'winter-ink';
   const c = compute(p, ctx);
   const box =
     rect ??
@@ -110,12 +114,12 @@ export function drawPlan(
   canvas.width = Math.ceil(w * k) + 32;
   canvas.height = Math.ceil(h * k) + 76;
   const g = canvas.getContext('2d')!;
-  g.fillStyle = paper;
+  g.fillStyle = winter ? '#fafaf5' : paper;
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.fillStyle = ink;
-  g.font = 'bold 23px sans-serif';
+  g.font = winter ? 'italic 27px "Xanh Mono",serif' : 'bold 23px sans-serif';
   g.fillText(
-    `${month ? months[month - 1] : 'Garden plan'}    ${w.toFixed(1)} × ${h.toFixed(1)} m    ↑ N`,
+    `${winter ? 'January · Winter ink' : month ? months[month - 1] : 'Garden plan'}    ${w.toFixed(1)} × ${h.toFixed(1)} m    ↑ N`,
     16,
     38,
     canvas.width - 32,
@@ -153,12 +157,14 @@ export function drawPlan(
     g.fillText(text, 0, 1);
     g.restore();
   }
-  paint(c.region, '#dce6be');
-  paint(c.hard, '#d3c9b8');
-  paint(c.house, '#998778');
-  paint(c.beds, '#edd7b7');
+  paint(c.region, winter ? '#e6edf0' : '#dce6be');
+  paint(c.hard, winter ? '#cbd1d2' : '#d3c9b8');
+  paint(c.house, winter ? '#aca39b' : '#998778');
+  paint(c.beds, winter ? '#fffdf7' : '#edd7b7');
   paint(c.rain, '#b9d6df');
   paint(c.pathUnion, '#ddd1bc');
+  if (winter && cone)
+    drawCone(g, cone, Math.hypot(w, h) + Math.hypot(x - cone.at[0], y - cone.at[1]), k);
   const key = new Map(plantKey(p, report.totals, byId).map((e) => [e.id, e]));
   const legend = new Map<string, object>();
   const groups: { plant: string; bounds: number[]; countInGroup: number }[] = [];
@@ -186,6 +192,52 @@ export function drawPlan(
       cautions: entry?.cautions ?? 'unknown',
     });
     groups.push({ plant, bounds: bbox(visible.flatMap(ringToVecs)), countInGroup: count });
+    if (winter) {
+      const evidence = winterState(s);
+      const unknown = evidence === 'unknown';
+      const at = pointOnSurface(shape);
+      const lit = cone && inView(cone, at);
+      Object.assign(legend.get(plant)!, {
+        state: evidence,
+        colour: unknown ? '#546675' : evidence === 'collapsed' ? '#b5bdc1' : '#29363c',
+      });
+      g.save();
+      g.lineCap = 'round';
+      if (unknown) g.setLineDash([0.3 / k, 8 / k]);
+      paint(
+        shape,
+        lit ? '#ffce6533' : 'transparent',
+        unknown ? '#546675' : lit ? '#aa6d10' : '#9aafba88',
+        unknown ? 3.5 : lit ? 3 : 1,
+      );
+      g.setLineDash([]);
+      if (!unknown) {
+        const [a, b, d, e] = bbox(shape.flatMap(ringToVecs));
+        const step = Math.max(0.68, 33 / k, Math.sqrt(((d - a) * (e - b)) / 120));
+        if (count > 1) {
+          g.clip('evenodd');
+          let i = 0;
+          for (let row = b + step * 0.4; row < e; row += step * 0.86)
+            for (let col = a + step * 0.4; col < d; col += step) {
+              i++;
+              winterMark(
+                g,
+                s,
+                [col + Math.sin(i * 71) * step * 0.25, row + Math.cos(i * 47) * step * 0.18],
+                step * (0.45 + 0.09 * Math.sin(i)),
+              );
+            }
+        }
+        winterMark(
+          g,
+          s,
+          at,
+          count > 1 ? step * 0.5 : Math.max(13 / k, Math.min((d - a) * 0.48, 2.4)),
+        );
+      }
+      g.restore();
+      return;
+    }
     g.globalAlpha = canopy ? 0.24 : 1;
     paint(shape, colour, canopy ? '#365631' : '#594d45', canopy ? 3 : 1.3);
     g.globalAlpha = 1;
@@ -224,7 +276,9 @@ export function drawPlan(
     });
   const caption = `${month ? months[month - 1] : 'Plan'}, north up. ${w.toFixed(2)} × ${h.toFixed(2)} m. Beds: ${beds.join(', ') || 'none'}. Dark circles: bed numbers. Brown: house. Gold with dark outlines: objects. ${month ? 'Cream: unknown, beige: resting. Other colours follow bloom, foliage or winter interest.' : 'Plant colours match the plan key.'}`;
   return {
-    caption,
+    caption: winter
+      ? 'Winter ink, January estimates. North up. Dark: recorded structure including bare branches. Pale trace: collapsed. Dotted: no winter record yet. Symbols are not quantities.'
+      : caption,
     summary: {
       rect: box,
       beds,

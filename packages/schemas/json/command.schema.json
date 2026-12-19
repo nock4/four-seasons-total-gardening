@@ -1118,6 +1118,23 @@
               "maxLength": 2000,
               "type": "string"
             },
+            "viewToward": {
+              "description": "[x, y] in metres; x east, y south",
+              "type": "array",
+              "items": [
+                {
+                  "description": "Length in metres",
+                  "type": "number"
+                },
+                {
+                  "description": "Length in metres",
+                  "type": "number"
+                }
+              ],
+              "additionalItems": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
             "at": {
               "description": "[x, y] in metres; x east, y south",
               "type": "array",
