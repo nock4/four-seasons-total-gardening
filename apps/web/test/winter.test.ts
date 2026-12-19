@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { species } from '@fstg/region-us-mi-se';
-import { accents, tally, winterState } from '../src/core/winter';
+import { shapeOf, difference, contains } from '@fstg/engine';
+import { inkSpot, accents, tally, winterState } from '../src/core/winter';
 const plant = species.find((s) => s.id === 'wild-bergamot')!;
 it('requires explicit winter evidence, not form or colour', () => {
   expect(winterState()).toBe('unknown');
@@ -43,4 +44,24 @@ it('offers only fitting natives with structure and no flagged hazards', () => {
   ).toEqual([p]);
   expect(accents([p], {})).toEqual([]);
   expect(accents([p], { ...spot, sunHours: 0 })).toEqual([]);
+});
+
+it('locates a single winter mark inside the matrix, not in its central gap', () => {
+  const band = difference(
+    shapeOf([
+      [0, 0],
+      [8, 0],
+      [8, 5],
+      [0, 5],
+    ]),
+    shapeOf([
+      [1, 1],
+      [7, 1],
+      [7, 4],
+      [1, 4],
+    ]),
+  );
+  const { at, clearance } = inkSpot(band);
+  expect(contains(band, at)).toBe(true);
+  expect(clearance).toBeGreaterThan(0.35);
 });

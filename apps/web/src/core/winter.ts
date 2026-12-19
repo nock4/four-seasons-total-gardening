@@ -1,4 +1,12 @@
-import { pointOnSurface, type compute } from '@fstg/engine';
+import {
+  bbox,
+  contains,
+  distanceToLine,
+  ringToVecs,
+  type Shape,
+  pointOnSurface,
+  type compute,
+} from '@fstg/engine';
 import { species } from '@fstg/region-us-mi-se';
 import type { Project, Species, Vec2 } from '@fstg/schemas';
 import { fittingSuggestions } from './seasons';
@@ -47,6 +55,27 @@ export function inView(v: Cone, [x, y]: Vec2) {
   );
 }
 const byId = new Map(species.map((s) => [s.id, s]));
+// One stable interior point for both cone membership and ink. A centroid can
+// land in a hole in the matrix, or between two disjoint planting strips.
+export function inkSpot(shape: Shape) {
+  const rings = shape.map(ringToVecs).map((r) => [...r, r[0]!]);
+  const [x, y, r, b] = bbox(rings.flat());
+  let at = pointOnSurface(shape),
+    clearance = -1;
+  function tryPoint(pt: Vec2) {
+    if (!contains(shape, pt)) return;
+    const d = Math.min(...rings.map((line) => distanceToLine(pt, line)));
+    if (d > clearance) {
+      clearance = d;
+      at = pt;
+    }
+  }
+  tryPoint(at);
+  for (let i = 0; i < 15; i++)
+    for (let j = 0; j < 15; j++)
+      tryPoint([x + ((r - x) * (i + 0.5)) / 15, y + ((b - y) * (j + 0.5)) / 15]);
+  return { at, clearance };
+}
 export function winterItems(c: ReturnType<typeof compute>) {
   return [
     ...c.points,
@@ -54,7 +83,7 @@ export function winterItems(c: ReturnType<typeof compute>) {
     ...c.trees,
     ...[...c.matrix, ...c.drifts]
       .filter((m) => m.count > 0 && m.shape.length)
-      .map((m) => ({ at: pointOnSurface(m.shape), speciesId: m.speciesId })),
+      .map((m) => ({ at: inkSpot(m.shape).at, speciesId: m.speciesId })),
   ].map((q) => ({ at: q.at, state: winterState(byId.get(q.speciesId ?? '')) }) as const);
 }
 export function tally(items: ReturnType<typeof winterItems>, v?: Cone) {
