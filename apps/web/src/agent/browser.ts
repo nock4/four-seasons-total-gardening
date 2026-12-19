@@ -31,10 +31,9 @@ let timer: number | undefined;
 let registry: Registry | undefined;
 const registered = new Set<string>();
 
-function review(preview: AiPreview, signal?: AbortSignal): Promise<string> {
+function review(preview: AiPreview, signal?: AbortSignal): Promise<string> | null {
   const before = getState();
-  if (before.aiPreview || before.draft.length || document.hidden || signal?.aborted)
-    return Promise.resolve('unavailable');
+  if (before.aiPreview || before.draft.length || document.hidden || signal?.aborted) return null;
   return new Promise((resolve) => {
     const cancel = () => {
       if (getState().aiPreview === preview) setState({ aiPreview: null });

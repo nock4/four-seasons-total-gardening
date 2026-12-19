@@ -26,7 +26,7 @@ for (const native of [true, false])
       });
     }, native);
     await page.goto('/');
-    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 8 : 0);
+    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 11 : 0);
     await page.getByRole('button', { name: /Explore the demo yard/ }).click();
     await expect(page.locator('.topbar')).toBeVisible();
     const call = (name: ToolName, input: object = {}) =>
@@ -41,6 +41,7 @@ for (const native of [true, false])
     expect(before.summary).toContain('Beds:');
     const propose = () =>
       call('propose_changes', {
+        waitForDecision: true,
         note: 'New bench',
         commands: [
           {
@@ -56,16 +57,16 @@ for (const native of [true, false])
       await page
         .getByRole('button', { name: apply ? 'Apply changes' : 'Reject', exact: true })
         .click();
-      expect(await result).toEqual({ status: apply ? 'applied' : 'rejected' });
+      expect(await result).toMatchObject({ status: apply ? 'applied' : 'rejected' });
       expect(String((await call('get_plan_summary')).summary).includes('agent-seat')).toBe(apply);
     }
     page.once('dialog', (d) => d.accept());
-    expect(await call('undo_last_ai_change')).toEqual({ status: 'undone' });
+    expect(await call('undo_last_ai_change')).toMatchObject({ status: 'undone' });
     expect(await call('get_plan_summary')).toEqual(before);
     const pending = propose();
     await expect(page.locator('.ai-preview')).toBeVisible();
     await page.getByRole('button', { name: 'Stop agent' }).click();
-    expect(await pending).toEqual({ status: 'rejected' });
+    expect(await pending).toMatchObject({ status: 'rejected' });
     expect(await page.evaluate(() => [window.captured.size, !!window.fstgAgent])).toEqual([
       0,
       false,

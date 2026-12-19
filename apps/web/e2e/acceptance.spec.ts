@@ -180,13 +180,14 @@ test('(a) no AI: wizard -> plan -> touch edit -> 3D walk -> print; touch and pas
   const decision = page.evaluate(
     (at) =>
       window.fstgAgent!.callTool('propose_changes', {
+        waitForDecision: true,
         note: 'Plant one',
         commands: [{ type: 'placePlant', speciesId: "Culver's root", at }],
       }),
     placed.at,
   );
   await page.getByRole('button', { name: 'Apply changes' }).first().click();
-  expect(await decision).toEqual({ status: 'applied' });
+  expect(await decision).toMatchObject({ status: 'applied' });
   expect((await snap(page)).totals).toEqual(touched.totals);
   await page.getByRole('button', { name: 'Stop agent' }).click();
 
