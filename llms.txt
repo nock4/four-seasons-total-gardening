@@ -6,7 +6,7 @@
 ## Browser agents
 
 Use WebMCP or window.fstgAgent.callTool('get_plan_summary', {}) in an open garden.
-Call get_plan_image and get_design_review together. Inspect get_3d_view for sight lines.
+Call get_plan_image and get_design_review together. Use view:'winter-ink' for January and compare winterStructure counts for saved views. Inspect get_3d_view for sight lines.
 Read get_allowed_commands before propose_changes. Critique the returned before/after pictures while the gardener decides. Never click Apply or Reject.
 Do not use test hooks. See /agents/ for examples.
 

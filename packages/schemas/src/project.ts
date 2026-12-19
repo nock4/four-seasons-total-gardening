@@ -212,6 +212,7 @@ export const PlacedObject = Obj({
 export const Note = Obj({
   id: Id,
   text: Type.String({ maxLength: 2000 }),
+  viewToward: Type.Optional(Vec2),
   at: Type.Optional(Vec2),
   targetId: Type.Optional(Id),
 });

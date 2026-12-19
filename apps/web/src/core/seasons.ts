@@ -51,11 +51,18 @@ export function bloomCalendar(plants: readonly Species[]) {
 }
 
 export function gapSuggestions(pack: readonly Species[], month: number, spot: SpotConditions) {
+  return fittingSuggestions(pack, spot, (s) => s.bloom.months.includes(month));
+}
+export function fittingSuggestions(
+  pack: readonly Species[],
+  spot: SpotConditions,
+  qualifies: (s: Species) => boolean,
+) {
   if (spot.sunHours === undefined || !spot.texture) return [];
   return pack
     .filter(
       (s) =>
-        s.bloom.months.includes(month) &&
+        qualifies(s) &&
         s.toxic.toxic !== true &&
         !s.cautions?.length &&
         plantFit(s, spot).level === 'good',

@@ -13,9 +13,17 @@ test('July shows wild bergamot and Off restores the plan', async ({ page }, info
   await expect(legend).not.toContainText('(0)');
   await expect(legend.locator('.swatch-bloom')).toHaveCSS('background-image', /conic-gradient/);
   if (info.project.name === 'phone') {
-    const key = await page.locator('.mapkey').boundingBox();
-    const rail = await page.locator('.zoom').boundingBox();
-    expect(key!.x + key!.width).toBeLessThan(rail!.x - 6);
+    // The July legend resizes the stage. Measure both edges in one settled frame,
+    // after the SVG text has swapped from fallback to the bundled face.
+    await page.evaluate(() => document.fonts.ready);
+    const gap = await page
+      .locator('.mapkey')
+      .evaluate(
+        (key) =>
+          document.querySelector('.zoom')!.getBoundingClientRect().left -
+          key.getBoundingClientRect().right,
+      );
+    expect(gap).toBeGreaterThan(6);
   }
   await expect(page.locator('[data-season="bloom"] .drift').first()).toHaveCSS(
     'stroke-width',

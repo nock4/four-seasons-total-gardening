@@ -55,7 +55,7 @@ const month = filters.bloomMonth;
 const size = { type: 'number', minimum: 0.01, maximum: 10000 };
 const vantages = ['front-door', 'street', 'back-patio', 'house-rear', 'overhead'];
 const ages = ['year1', 'year3', 'mature'];
-const views = ['whole', 'month', 'bed', 'rect'];
+const views = ['whole', 'month', 'bed', 'rect', 'winter-ink'];
 const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 10000;
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const definitions = {
@@ -191,6 +191,7 @@ export function createAgent(host: Host) {
         if (
           !validMonth(month) ||
           (view !== undefined && !views.includes(view)) ||
+          (view === 'winter-ink' && month !== undefined && month !== 1) ||
           (view === 'month' && !month) ||
           (view === 'bed' && !bed) ||
           (view === 'rect' && !rect) ||

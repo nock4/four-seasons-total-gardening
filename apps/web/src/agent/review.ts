@@ -9,6 +9,7 @@ import {
 } from '@fstg/engine';
 import type { Project, ValidationReport, Vec2 } from '@fstg/schemas';
 import { publicPlants } from '../core/agentCatalog';
+import { winterItems, tally, views } from '../core/winter';
 import { months } from '../core/seasons';
 
 export const catalog = new Map(publicPlants().map((p) => [p.id, p]));
@@ -67,7 +68,14 @@ export function designReview(
       }),
     };
   });
+  const items = winterItems(c);
   return {
+    winterStructure: {
+      method:
+        'January records including estimates. One per plant, tree or planted group. 60 degree cones by representative point, no occlusion. Unknown is not absence.',
+      counts: tally(items),
+      views: views(p).map((v, i) => ({ view: i + 1, counts: tally(items, v) })),
+    },
     issues: checks(report),
     calendar,
     layers,

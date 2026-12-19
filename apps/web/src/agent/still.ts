@@ -72,7 +72,33 @@ export function still(p: Project, { vantage, plantAge = 'year3', month = 7 }: Pe
       camera.up.set(0, 0, -1);
       camera.lookAt(x, 0, y);
     } else {
-      camera.position.set(pos.x, 1.6, pos.y);
+      if (vantage === 'front-door') {
+        // Cutaway from just inside the threshold. Trace the lot for scale.
+        const heading = (pos.heading * Math.PI) / 180;
+        pos.x -= Math.sin(heading) * 3;
+        pos.y += Math.cos(heading) * 3;
+        const house = scene.getObjectByName('house');
+        if (house) {
+          house.visible = false;
+          // Retain the footprint at the threshold in the cutaway.
+          const edge = new THREE.LineLoop(
+            new THREE.BufferGeometry().setFromPoints(
+              site.house!.footprint.map(([x, y]) => new THREE.Vector3(x, 0.04, y)),
+            ),
+            new THREE.LineBasicMaterial({ color: 0x493e38 }),
+          );
+          scene.add(edge);
+        }
+        scene.add(
+          new THREE.LineLoop(
+            new THREE.BufferGeometry().setFromPoints(
+              site.lot.map(([x, y]) => new THREE.Vector3(x, 0.08, y)),
+            ),
+            new THREE.LineBasicMaterial({ color: 0x392f23 }),
+          ),
+        );
+      }
+      camera.position.set(pos.x, vantage === 'front-door' ? 1.75 : 1.6, pos.y);
       camera.rotation.set(-0.2, (-pos.heading * Math.PI) / 180, 0, 'YXZ');
     }
     renderer.render(scene, camera);

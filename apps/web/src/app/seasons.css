@@ -101,7 +101,7 @@
 .season-strip select {
   display: none;
 }
-@container (max-width:540px) {
+@container (max-width:680px) {
   .season-months,
   .season-key strong {
     display: none;

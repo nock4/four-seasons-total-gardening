@@ -70,6 +70,11 @@ test('paste request first, attach PNG, inspect displaced groundcover', async ({
   const preview = page.locator('.ai-preview').first();
   await expect(preview).toContainText(/fewer groundcover plants/);
   await expect(page.getByTestId('displaced-area').first()).toBeVisible();
+  await expect(page.getByTestId('displaced-area').first()).toHaveAttribute('fill', 'url(#cleared)');
+  await expect(preview.getByTestId('ai-legend')).toContainText('stripes = cleared area');
+  await expect(preview.getByTestId('ai-counts')).toHaveText(
+    '2 added · 10 groundcover plants fewer (estimated)',
+  );
   const table = preview.getByTestId('ai-delta');
   expect(
     await table.evaluate(
