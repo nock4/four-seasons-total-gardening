@@ -11,7 +11,7 @@ import {
   stateNames,
   type MonthState,
 } from '../core/seasons';
-import { packSpecies, speciesById } from './store';
+import { getState, setState, packSpecies, speciesById } from './store';
 import './seasons.css';
 
 export function seasonalKey(entry: KeyEntry, month: number) {
@@ -79,6 +79,9 @@ export function SeasonBar({
             </button>
           ))}
         </div>
+        <button disabled={!!getState().aiPreview} onClick={() => setState({ winterBed: 0 })}>
+          Winter ink
+        </button>
         <button onClick={() => choose(0)} aria-pressed={!month}>
           Off
         </button>

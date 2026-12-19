@@ -2174,15 +2174,25 @@ export function PlanCanvas({ month }: { month: number }) {
         </g>
         {st.aiPreview && (
           <g pointer-events="none" transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
+            <defs>
+              <pattern
+                id="cleared"
+                width={px(7)}
+                height={px(7)}
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(35)"
+              >
+                <rect width={px(2.5)} height={px(7)} fill="#e6a12a" />
+              </pattern>
+            </defs>
             {st.aiPreview.diff.displaced?.rings.map((ring, i) => (
               <path
                 key={i}
                 data-testid="displaced-area"
                 d={polyPath(ring)}
-                fill="none"
-                stroke="#ae3926"
-                stroke-dasharray={`${px(5)} ${px(3)}`}
-                stroke-width={px(3)}
+                fill="url(#cleared)"
+                stroke="#ab7413"
+                stroke-width={px(1)}
               />
             ))}
           </g>

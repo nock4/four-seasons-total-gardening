@@ -549,7 +549,21 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       role="region"
       aria-label="AI changes preview"
     >
-      <strong>{nothing ? 'No changes suggested' : 'Preview of the AI’s changes'}</strong>
+      <strong>
+        {p.winterAccent
+          ? 'Winter accent preview'
+          : nothing
+            ? 'No changes suggested'
+            : 'Preview of the AI’s changes'}
+      </strong>
+      {p.winterAccent && (
+        <p class="small">
+          Toxicity not checked.
+          {d.plants[1] <= d.plants[0]
+            ? ` Estimated fill drops by ${1 + d.plants[0] - d.plants[1]} to make room.`
+            : ''}
+        </p>
+      )}
       {p.note && !compact && <p class="ai-note">“{p.note}”</p>}
       {p.stale && (
         <p class="warn small">
@@ -558,9 +572,16 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       )}
       {!nothing && (
         <p class="ai-counts small" data-testid="ai-counts">
-          <span class="diff-add">{d.added.length} added</span> ·{' '}
-          <span class="diff-del">{d.removed.length} removed</span> ·{' '}
-          <span class="diff-chg">{d.changed.length} changed</span>
+          {[
+            d.added.length ? `${d.added.length} added` : '',
+            d.removed.length ? `${d.removed.length} removed` : '',
+            d.changed.length ? `${d.changed.length} changed` : '',
+            d.displaced
+              ? `${d.displaced.count} groundcover ${d.displaced.count === 1 ? 'plant' : 'plants'} fewer (estimated)`
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
       )}
       {!nothing && (
@@ -574,7 +595,18 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
           </span>{' '}
           <span class="nw">
             <span class="lg lg-chg" /> amber = changed
-          </span>
+          </span>{' '}
+          {d.displaced && (
+            <span class="nw">
+              <span
+                class="lg"
+                style={{
+                  background: 'repeating-linear-gradient(125deg,#d99414 0 2px,transparent 2px 5px)',
+                }}
+              />{' '}
+              stripes = cleared area
+            </span>
+          )}
         </p>
       )}
       {!nothing && (

@@ -10,6 +10,7 @@ import { parseLen, toDisplay } from '../core/units';
 import { LIGHT_DEFAULT_HOURS, LIGHT_LABEL } from '../core/plants';
 import { PlanCanvas } from './PlanCanvas';
 import { SeasonBar } from './Seasons';
+import { Winter } from './Winter';
 import { InfoCard, Palette } from './Plants';
 import { Checks, Details, Totals } from './Panels';
 import { Inspector } from './Inspector';
@@ -90,6 +91,9 @@ export function Editor() {
   const strip = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState(false);
   const [month, choose] = useState(() => new Date().getMonth() + 1);
+  useLayoutEffect(() => {
+    if (st.aiPreview?.winterAccent) choose(1);
+  }, [st.aiPreview]);
   const previewMonth = st.view === 'plan' && !st.sunStudy ? month : 0;
 
   // keyboard shortcuts (a layout effect, so they work from the first frame after a reload)
@@ -638,6 +642,7 @@ export function Editor() {
       )}
       {desk && st.shell.lOpen && <LayersPanel />}
 
+      {st.winterBed !== undefined && <Winter />}
       <div class="plan-frame">
         {st.view === 'plan' && !st.sunStudy && (
           <SeasonBar project={st.aiPreview?.project ?? s.project} month={month} choose={choose} />

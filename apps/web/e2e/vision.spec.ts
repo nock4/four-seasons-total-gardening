@@ -12,6 +12,7 @@ test('picture tools frame the current garden and return a pair before approval',
   if (dir) writeFileSync(`${dir}/review.json`, JSON.stringify(review));
   for (const [label, input] of [
     ['whole', { view: 'whole' }],
+    ['winter', { view: 'winter-ink' }],
     ['july', { view: 'month', month: 7 }],
     ['bed', { view: 'bed', bed: 1 }],
     ['rect', { view: 'rect', rect: { x: 2, y: 2, w: 3, h: 4 } }],

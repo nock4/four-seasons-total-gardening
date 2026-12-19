@@ -1,0 +1,151 @@
+.winter {
+  width: min(1060px, 96vw);
+  height: min(94dvh, 900px);
+  max-height: 96dvh;
+  max-width: 100vw;
+  background: #fafaf5;
+  color: #29363c;
+  padding: 18px;
+  border: 1px solid;
+  border-radius: 10px;
+  margin: auto;
+}
+.winter::backdrop {
+  background: #19283388;
+}
+.winter[open] {
+  display: flex;
+  flex-direction: column;
+}
+.winter header,
+.winter-key,
+.ghosts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.winter header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid;
+}
+.winter h2 {
+  font:
+    italic 34px 'Xanh Mono',
+    serif;
+  margin: 0 auto 0 0;
+}
+.winter-layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  min-height: 0;
+  flex: 1;
+}
+.snow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.snow canvas {
+  cursor: crosshair;
+  max-height: 100%;
+  max-width: 100%;
+}
+.winter section {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px 6px 16px 18px;
+  border-left: 1px solid #b9c8d3;
+}
+.winter section > * {
+  flex-shrink: 0;
+}
+.winter p {
+  margin: 0;
+  font-size: 17px;
+}
+.winter small,
+.winter-key {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.winter-key i {
+  display: inline-block;
+  width: 17px;
+  border-bottom: 3px solid #b5bdc1;
+  vertical-align: middle;
+}
+.winter-key .dots {
+  border-bottom: 3px dotted #546675;
+}
+.winter :is(button, select, input) {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 6px 9px;
+  font: inherit;
+  color: inherit;
+  background: #fafaf5;
+  border: 1px solid #819098;
+  border-radius: 6px;
+}
+.winter [aria-pressed='true'] {
+  background: #dce8ef;
+}
+.ghosts {
+  align-items: stretch;
+  gap: 4px;
+}
+.ghosts button {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding: 3px;
+}
+.ghosts canvas {
+  display: block;
+  width: 40px;
+  margin: auto;
+  opacity: 0.7;
+}
+@media (max-width: 720px) {
+  .winter {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 10px;
+  }
+  .winter h2 {
+    font-size: 23px;
+  }
+  .winter header select {
+    max-width: 40%;
+  }
+  .winter-layout {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(30%, 1fr) auto;
+  }
+  .winter section {
+    max-height: 48dvh;
+    gap: 7px;
+    padding: 9px 2px;
+    border: 0;
+    border-top: 1px solid #b9c8d3;
+  }
+  .winter-key {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .winter p {
+    font-size: 15px;
+  }
+  .winter small {
+    font-size: 13px;
+  }
+}
