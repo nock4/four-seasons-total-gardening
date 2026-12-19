@@ -29,7 +29,54 @@ import {
   useStore,
 } from './store';
 import { Setup } from './Setup';
-import { copyText } from './download';
+import { copyText, downloadBlob } from './download';
+import { picture } from '../agent/images';
+import type { Session } from '../core/session';
+
+function Picture({ session }: { session: Session }) {
+  const [message, setMessage] = useState('');
+  const png = useMemo(() => {
+    try {
+      const { image, caption } = picture(session, ctx);
+      return {
+        url: `data:image/png;base64,${image.data}`,
+        caption,
+        blob: new Blob([Uint8Array.from(atob(image.data), (c) => c.charCodeAt(0))], {
+          type: 'image/png',
+        }),
+      };
+    } catch {
+      return null;
+    }
+  }, [session]);
+  if (!png) return <p role="status">Picture unavailable. Send just the text.</p>;
+  return (
+    <div class="ai-picture small">
+      <img src={png.url} alt={png.caption} />
+      <div>
+        Attach this picture to your message.
+        <div>
+          <button
+            onClick={async () => {
+              try {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': png.blob })]);
+                setMessage('Picture copied. Paste it into your chat.');
+              } catch {
+                setMessage('Can’t copy here. Download the picture instead.');
+              }
+            }}
+          >
+            Copy picture
+          </button>
+          <button onClick={() => downloadBlob('garden-plan.png', png.blob)}>
+            Download picture
+          </button>
+        </div>
+        <span role="status">{message}</span>
+      </div>
+    </div>
+  );
+}
 import type { Project } from '@fstg/schemas';
 import { locate } from '../core/edit';
 import { objectTypeById, speciesById, type AiPreview } from './store';
@@ -81,6 +128,7 @@ export function AskAI() {
   const [busy, setBusy] = useState(false);
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const [short, setShort] = useState(false);
+  const [include, setInclude] = useState(true);
   const brief = useMemo(
     () => buildBrief(ask, s.project, s.report, AI_DATA, short),
     [ask, s.project, s.report, short],
@@ -101,7 +149,7 @@ export function AskAI() {
         report: after.report,
         commands: r.commands,
         note: r.note,
-        diff: diffPlans(s, after, allSpecies),
+        diff: diffPlans(s, after, allSpecies, ctx),
         fixes: r.fixes,
         stale: r.stale,
       },
@@ -190,6 +238,14 @@ export function AskAI() {
         />{' '}
         My AI is already set up
       </label>
+      <label class="ai-include small">
+        <input
+          type="checkbox"
+          checked={include}
+          onChange={(e) => setInclude(e.currentTarget.checked)}
+        />{' '}
+        Include a picture of my plan
+      </label>
       <div class="ai-step">
         <span class="ai-num" aria-hidden="true">
           1
@@ -228,8 +284,9 @@ export function AskAI() {
           <p class="small ai-step-t">
             {short
               ? 'Paste the short request into the Project, GPT or Gem you set up.'
-              : 'Paste it into a new chat and send it. Then come back here; your plan is saved.'}
+              : 'Paste it into a new chat.'}
           </p>
+          {include && <Picture session={s} />}
           <div class="ai-open">
             {AI_LINKS.map(([name, href]) => (
               <a key={name} class="btn" href={href} target="_blank" rel="noopener noreferrer">
@@ -538,6 +595,12 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
             );
           })}
         </div>
+      )}
+      {d.displaced && (
+        <p class="small diff-del">
+          {d.displaced.count} fewer groundcover {d.displaced.count === 1 ? 'plant' : 'plants'} under
+          the {d.displaced.names.join(' and ')} (estimated).
+        </p>
       )}
       <DeltaTable p={p} />
       <div class="ai-actions">

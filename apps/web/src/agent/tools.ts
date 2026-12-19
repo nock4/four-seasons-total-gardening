@@ -1,4 +1,6 @@
 import { Command } from '@fstg/schemas';
+import { checks, designReview } from './review';
+import { picture, affected, perspective, type Perspective, type PlanView } from './images';
 import { publicPlants } from '../core/agentCatalog';
 import {
   AI_COMMANDS,
@@ -33,6 +35,11 @@ const object = (properties: object = {}, required: string[] = []) => ({
 });
 const proposal = object(
   {
+    waitForDecision: {
+      type: 'boolean',
+      description:
+        'If true, delay pictures until Apply or Reject. Otherwise critique the pair while the gardener reviews.',
+    },
     note: { type: 'string', maxLength: 400 },
     commands: {
       type: 'array',
@@ -43,7 +50,43 @@ const proposal = object(
   },
   ['note', 'commands'],
 );
+const number = { type: 'number' };
+const month = filters.bloomMonth;
+const size = { type: 'number', minimum: 0.01, maximum: 10000 };
+const vantages = ['front-door', 'street', 'back-patio', 'house-rear', 'overhead'];
+const ages = ['year1', 'year3', 'mature'];
+const views = ['whole', 'month', 'bed', 'rect'];
+const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 10000;
+const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const definitions = {
+  get_design_review: [
+    'Check recorded bloom gaps, colour masses, layers and empty space. Example: {}',
+  ],
+  get_plan_image: [
+    'Get a private PNG with data. Use a bed number or rect in metres. Example: {"view":"bed","bed":1,"month":7}',
+    object({
+      view: { type: 'string', enum: views },
+      bed: { type: 'integer', minimum: 1 },
+      month,
+      rect: object({ x: number, y: number, w: size, h: size }, ['x', 'y', 'w', 'h']),
+    }),
+  ],
+  get_3d_view: [
+    'Get an illustrative seasonal PNG. Custom heading in degrees clockwise from north. Example: {"vantage":"front-door","month":7}',
+    object(
+      {
+        vantage: {
+          oneOf: [
+            { type: 'string', enum: vantages },
+            object({ x: number, y: number, heading: number }, ['x', 'y', 'heading']),
+          ],
+        },
+        month,
+        plantAge: { type: 'string', enum: ages },
+      },
+      ['vantage'],
+    ),
+  ],
   get_plan_summary: ['Read beds, plants, counts and warnings. Example: {}'],
   list_plants: [
     'Find public plants by maximum height, month (January = 1), name or growing conditions. Example: {"light":"full","height":1,"bloomMonth":8}',
@@ -76,7 +119,7 @@ export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
 interface Host {
   session(): Session | null;
   data: AiData;
-  review(p: AiPreview, signal?: AbortSignal): Promise<string>;
+  review(p: AiPreview, signal?: AbortSignal): Promise<string> | null;
   requestUndo(): boolean;
 }
 const invalid = { error: 'Invalid input. Check the tool schema.' };
@@ -139,9 +182,50 @@ export function createAgent(host: Host) {
       case 'get_plan_summary':
         return { summary: projectSummary(project, report, host.data) };
       case 'get_checks':
-        return {
-          issues: report.issues.map(({ code, severity, itemId }) => ({ code, severity, itemId })),
-        };
+        return { issues: checks(report) };
+      case 'get_design_review':
+        return designReview(s, host.data.ctx);
+      case 'get_plan_image': {
+        const opt = input as PlanView;
+        const { view, bed, rect, month } = opt;
+        if (
+          !validMonth(month) ||
+          (view !== undefined && !views.includes(view)) ||
+          (view === 'month' && !month) ||
+          (view === 'bed' && !bed) ||
+          (view === 'rect' && !rect) ||
+          (bed !== undefined &&
+            (!Number.isInteger(bed) ||
+              bed < 1 ||
+              bed > project.planting.beds.length ||
+              rect !== undefined)) ||
+          (rect !== undefined &&
+            (!rect ||
+              Object.keys(rect).length !== 4 ||
+              ![rect.x, rect.y, rect.w, rect.h].every(finite) ||
+              rect.w < 0.01 ||
+              rect.h < 0.01))
+        )
+          return invalid;
+        return picture(s, host.data.ctx, opt);
+      }
+      case 'get_3d_view': {
+        const opt = input as Perspective;
+        const { vantage: v, month, plantAge } = opt;
+        if (
+          !validMonth(month) ||
+          (plantAge !== undefined && !ages.includes(plantAge)) ||
+          (typeof v === 'string'
+            ? !vantages.includes(v)
+            : !v || Object.keys(v).length !== 3 || ![v.x, v.y, v.heading].every(finite))
+        )
+          return invalid;
+        try {
+          return await perspective(s, host.data.ctx, opt);
+        } catch {
+          return { error: '3D unavailable. Try get_plan_image instead.' };
+        }
+      }
       case 'get_totals': {
         const t = report.totals;
         return {
@@ -176,18 +260,33 @@ export function createAgent(host: Host) {
           return { error: `Check the allowed commands, ids and ${MAX_AI_COMMANDS}-command limit.` };
         const after = previewCommands(project, parsed.commands, host.data.ctx);
         if (!after) return invalid;
+        const { waitForDecision } = input as Record<string, unknown>;
+        if (waitForDecision !== undefined && typeof waitForDecision !== 'boolean') return invalid;
+        const diff = diffPlans(s, after, host.data.species, host.data.ctx);
+        const rect = affected(project, after.project, diff);
+        const pair =
+          typeof document === 'undefined'
+            ? {}
+            : {
+                before: picture(s, host.data.ctx, { rect }),
+                after: picture(after, host.data.ctx, { rect }),
+              };
+        const decision = host.review(
+          {
+            ...after,
+            commands: parsed.commands,
+            note: parsed.note,
+            fixes: parsed.fixes,
+            stale: parsed.stale,
+            diff,
+          },
+          signal,
+        );
+        if (!decision) return { status: 'unavailable' };
         return {
-          status: await host.review(
-            {
-              ...after,
-              commands: parsed.commands,
-              note: parsed.note,
-              fixes: parsed.fixes,
-              stale: parsed.stale,
-              diff: diffPlans(s, after, host.data.species),
-            },
-            signal,
-          ),
+          ...pair,
+          displaced: diff.displaced ?? undefined,
+          status: waitForDecision ? await decision : 'preview',
         };
       }
     }

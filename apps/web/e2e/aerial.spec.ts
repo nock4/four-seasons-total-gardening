@@ -176,6 +176,26 @@ test.describe('aerial photo', () => {
     expect(net.naip).toBe(1);
     expect(net.fallback).toBe(0);
 
+    const privacy = await page.evaluate(async () => {
+      const { image, caption, summary } = await window.fstgAgent!.callTool('get_plan_image');
+      const img = new Image();
+      img.src = `data:image/png;base64,${(image as { data: string }).data}`;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const g = canvas.getContext('2d')!;
+      g.drawImage(img, 0, 0);
+      const pixels = g.getImageData(0, 0, img.width, img.height).data;
+      return {
+        hasGrass: pixels.some(
+          (r, i) => i % 4 === 0 && r === 109 && pixels[i + 1] === 143 && pixels[i + 2] === 78,
+        ),
+        text: JSON.stringify({ caption, summary }),
+      };
+    });
+    expect(privacy.hasGrass).toBe(false);
+    expect(privacy.text).not.toMatch(/Capitol|Lansing|imageKey|latitude|longitude/);
     // true scale: the default 50 x 120 ft lot asks for a 1.4 x 120 ft = 168 ft square;
     // the mock answers 400 px, so the picture is 168 ft (51.2 m) wide on the plan
     const b = await backdrop(page);

@@ -6,8 +6,9 @@
 ## Browser agents
 
 Use WebMCP or window.fstgAgent.callTool('get_plan_summary', {}) in an open garden.
-Read get_allowed_commands before propose_changes. Wait for the gardener to approve.
-Never click Apply or use test hooks. See /agents/ for examples.
+Call get_plan_image and get_design_review together. Inspect get_3d_view for sight lines.
+Read get_allowed_commands before propose_changes. Critique the returned before/after pictures while the gardener decides. Never click Apply or Reject.
+Do not use test hooks. See /agents/ for examples.
 
 ## Docs
 

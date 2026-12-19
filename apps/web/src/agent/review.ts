@@ -1,0 +1,91 @@
+import {
+  area,
+  bbox,
+  compute,
+  contains,
+  pointOnSurface,
+  shapeOf,
+  type EngineContext,
+} from '@fstg/engine';
+import type { Project, ValidationReport, Vec2 } from '@fstg/schemas';
+import { publicPlants } from '../core/agentCatalog';
+import { months } from '../core/seasons';
+
+export const catalog = new Map(publicPlants().map((p) => [p.id, p]));
+export const checks = (report: ValidationReport) =>
+  report.issues.map(({ code, severity, itemId }) => ({ code, severity, itemId }));
+const round = (x: number) => Math.round(x * 100) / 100;
+export function designReview(
+  { project: p, report }: { project: Project; report: ValidationReport },
+  ctx: EngineContext,
+) {
+  const c = compute(p, ctx);
+  const quantities = Object.entries(report.totals?.quantities ?? {})
+    .filter(([, n]) => n > 0)
+    .map(([id, count]) => ({ record: catalog.get(id), count }));
+  const calendar = months.map((month, i) => {
+    const inFlower = quantities.filter((q) => q.record?.bloomMonths.includes(i + 1));
+    const colours = new Map<string, number>();
+    for (const { record, count } of inFlower) {
+      const colour = record?.flowerColour ?? 'unknown';
+      colours.set(colour, (colours.get(colour) ?? 0) + count);
+    }
+    return {
+      month,
+      fields: ['bloomMonths', 'flowerColour', 'totals.quantities'],
+      recordedGap: !inFlower.length,
+      floweringSpecies: inFlower.length,
+      colourMassByPlantCount: Object.fromEntries(colours),
+    };
+  });
+  const samples: { speciesId: string; at: Vec2 }[] = [...c.points, ...p.planting.woody];
+  for (const group of [...c.matrix, ...c.drifts])
+    if (group.count && group.shape.length)
+      samples.push({ speciesId: group.speciesId, at: pointOnSurface(group.shape) });
+  const layers = p.planting.beds.map((b, i) => {
+    const shape = shapeOf(b.polygon);
+    const [, top, , bottom] = bbox(b.polygon);
+    const groups = [new Set<string>(), new Set<string>(), new Set<string>()];
+    for (const q of samples)
+      if (contains(shape, q.at))
+        groups[Math.min(2, Math.floor((3 * (bottom - q.at[1])) / (bottom - top)))]?.add(
+          q.speciesId,
+        );
+    return {
+      bed: i + 1,
+      fields: ['height', 'at', 'polygon'],
+      frontToBack: groups.map((ids) => {
+        const heights = [...ids].flatMap((id) => catalog.get(id)?.height ?? []);
+        return {
+          heightRangeM: heights.length
+            ? [Math.min(...heights), Math.max(...heights)]
+            : ids.size
+              ? 'unknown'
+              : 'empty',
+          unknown: ids.size - heights.length,
+        };
+      }),
+    };
+  });
+  return {
+    issues: checks(report),
+    calendar,
+    layers,
+    layerMethod:
+      'South to north thirds on the plan, not inferred street frontage. One sample per drift or matrix and each placed plant.',
+    open: {
+      fields: ['site.lot', 'beds', 'lawn', 'hardscape', 'paths', 'objects'],
+      unassignedM2: round(area(c.remainder)),
+      lawnM2: round(area(c.lawn)),
+    },
+    records: quantities.map(({ record, count }) => ({
+      id: record?.id ?? 'unknown',
+      count,
+      height: record?.height ?? 'unknown',
+      flowerColour: record?.flowerColour ?? 'unknown',
+      bloomMonths: record?.bloomMonths.length ? record.bloomMonths : 'unknown',
+      toxicity: record?.toxicity ?? 'Not checked',
+      cautions: record?.cautions ?? 'unknown',
+    })),
+  };
+}

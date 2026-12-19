@@ -2079,7 +2079,12 @@ export function PlanCanvas({ month }: { month: number }) {
           )}
           {st.sunStudy && <SunLayer lot={site.lot} />}
         </g>
-        <g class="labels" pointer-events="none" aria-hidden="true">
+        <g
+          class="labels"
+          display={st.aiPreview ? 'none' : undefined}
+          pointer-events="none"
+          aria-hidden="true"
+        >
           {pavingLabels.map(({ id, x, y, vertical, text }) => (
             <g
               key={id}
@@ -2167,6 +2172,21 @@ export function PlanCanvas({ month }: { month: number }) {
             <ScreenLabel key={l.key} l={l} />
           ))}
         </g>
+        {st.aiPreview && (
+          <g pointer-events="none" transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
+            {st.aiPreview.diff.displaced?.rings.map((ring, i) => (
+              <path
+                key={i}
+                data-testid="displaced-area"
+                d={polyPath(ring)}
+                fill="none"
+                stroke="#ae3926"
+                stroke-dasharray={`${px(5)} ${px(3)}`}
+                stroke-width={px(3)}
+              />
+            ))}
+          </g>
+        )}
         <MapKey
           k={k}
           units={st.units}
