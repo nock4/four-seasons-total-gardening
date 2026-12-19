@@ -2601,6 +2601,38 @@ a.btn:hover {
     max-height: 66vh;
   }
 }
+.ai-picture {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+}
+.ai-picture img {
+  width: 68px;
+  height: 110px;
+  object-fit: contain;
+  background: var(--paper-2);
+}
+.ai-picture button {
+  margin: 3px 4px 3px 0;
+}
+.ai-preview {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+@container (max-width:390px) {
+  .ai-delta .ai-dd {
+    display: none;
+  }
+  .ai-preview .ai-delta {
+    table-layout: fixed;
+  }
+  .ai-preview .ai-delta :is(td, th) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-right: 4px;
+  }
+}
 .ai-delta {
   border-collapse: collapse;
   margin: 6px 0;
@@ -3646,6 +3678,7 @@ table,
 .ai-setup .ai-row {
   margin-bottom: 12px;
 }
+.ai-include,
 .ai-short {
   display: flex;
   align-items: center;

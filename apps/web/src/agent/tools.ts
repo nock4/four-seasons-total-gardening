@@ -262,7 +262,7 @@ export function createAgent(host: Host) {
         if (!after) return invalid;
         const { waitForDecision } = input as Record<string, unknown>;
         if (waitForDecision !== undefined && typeof waitForDecision !== 'boolean') return invalid;
-        const diff = diffPlans(s, after, host.data.species);
+        const diff = diffPlans(s, after, host.data.species, host.data.ctx);
         const rect = affected(project, after.project, diff);
         const pair =
           typeof document === 'undefined'
@@ -283,7 +283,11 @@ export function createAgent(host: Host) {
           signal,
         );
         if (!decision) return { status: 'unavailable' };
-        return { ...pair, status: waitForDecision ? await decision : 'preview' };
+        return {
+          ...pair,
+          displaced: diff.displaced ?? undefined,
+          status: waitForDecision ? await decision : 'preview',
+        };
       }
     }
   }

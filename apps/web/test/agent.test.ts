@@ -75,8 +75,9 @@ it('refuses invalid edits, then previews without applying', async () => {
   const before = JSON.stringify(s);
   expect(
     await call('propose_changes', { waitForDecision: true, note: 'test', commands: [bench] }),
-  ).toEqual({
+  ).toMatchObject({
     status: 'rejected',
+    displaced: { count: 8, names: ['bench'] },
   });
   expect(review).toHaveBeenCalledOnce();
   expect(JSON.stringify(s)).toBe(before);
