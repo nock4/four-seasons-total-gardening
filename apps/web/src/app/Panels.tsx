@@ -1,3 +1,4 @@
+import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 /** Details (selected item) and Totals & checks panels. */
 import type { LightLevel, PlacedObject, Vec2 } from '@fstg/schemas';
@@ -603,7 +604,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
                       {e.n}
                     </span>
                     <button class="link" onClick={() => setState({ infoId: e.id })}>
-                      {e.name}
+                      <FormMark plant={speciesById.get(e.id)} /> {e.name}
                     </button>
                     <span class="n">
                       {e.bulb

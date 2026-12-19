@@ -550,11 +550,13 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       aria-label="AI changes preview"
     >
       <strong>
-        {p.winterAccent
-          ? 'Winter accent preview'
-          : nothing
-            ? 'No changes suggested'
-            : 'Preview of the AI’s changes'}
+        {p.swapSafety
+          ? `Swap preview: ${p.note}`
+          : p.winterAccent
+            ? 'Winter accent preview'
+            : nothing
+              ? 'No changes suggested'
+              : 'Preview of the AI’s changes'}
       </strong>
       {p.winterAccent && (
         <p class="small">
@@ -564,7 +566,13 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
             : ''}
         </p>
       )}
-      {p.note && !compact && <p class="ai-note">“{p.note}”</p>}
+      {p.swapSafety && (
+        <p class="small">
+          <strong>{p.swapSafety}</strong>
+          {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
+        </p>
+      )}
+      {!p.swapSafety && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
       {p.stale && (
         <p class="warn small">
           This answer was written for an earlier version of your plan. Check it carefully.
@@ -584,7 +592,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
             .join(' · ')}
         </p>
       )}
-      {!nothing && (
+      {!nothing && !p.swapSafety && (
         <p class="ai-legend small" data-testid="ai-legend">
           On the plan:{' '}
           <span class="nw">
@@ -642,7 +650,12 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
           onClick={() => {
             const cur = getState().aiPreview;
             if (!cur || cur !== p) return;
-            if (run(cur.commands, `AI: ${cur.note || 'changes'}`.slice(0, 80)))
+            if (
+              run(
+                cur.commands,
+                `${cur.swapSafety ? 'Swap' : 'AI'}: ${cur.note || 'changes'}`.slice(0, 80),
+              )
+            )
               toast('Applied. Undo puts it back in one step.');
           }}
         >

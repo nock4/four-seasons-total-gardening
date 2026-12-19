@@ -47,6 +47,11 @@ export function designReview(
     const shape = shapeOf(b.polygon);
     const [, top, , bottom] = bbox(b.polygon);
     const groups = [new Set<string>(), new Set<string>(), new Set<string>()];
+    const formMix: Record<string, number> = {};
+    for (const q of samples)
+      if (contains(shape, q.at))
+        for (const tag of catalog.get(q.speciesId)?.shape?.tags ?? ['unknown'])
+          formMix[tag] = (formMix[tag] ?? 0) + 1;
     for (const q of samples)
       if (contains(shape, q.at))
         groups[Math.min(2, Math.floor((3 * (bottom - q.at[1])) / (bottom - top)))]?.add(
@@ -54,6 +59,7 @@ export function designReview(
         );
     return {
       bed: i + 1,
+      formMix,
       fields: ['height', 'at', 'polygon'],
       frontToBack: groups.map((ids) => {
         const heights = [...ids].flatMap((id) => catalog.get(id)?.height ?? []);
@@ -80,7 +86,7 @@ export function designReview(
     calendar,
     layers,
     layerMethod:
-      'South to north thirds on the plan, not inferred street frontage. One sample per drift or matrix and each placed plant.',
+      'South to north thirds on the plan, not inferred street frontage. Count each form tag (including estimates) once per sample. One sample per drift or matrix and each placed plant.',
     open: {
       fields: ['site.lot', 'beds', 'lawn', 'hardscape', 'paths', 'objects'],
       unassignedM2: round(area(c.remainder)),

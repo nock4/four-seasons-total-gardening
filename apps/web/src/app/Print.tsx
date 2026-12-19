@@ -1,3 +1,4 @@
+import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 import { BuyLink, WhereToBuy } from './Buy';
 /**
@@ -307,7 +308,10 @@ function PlantTable({ rows, u }: { rows: ListRow[]; u: 'ft' | 'm' }) {
               <KeyChip e={{ n: r.key, colour: r.colour, edge: r.edge }} />
             </td>
             <td>
-              <strong>{r.name}</strong> <em>{r.latin}</em>
+              <strong>
+                <FormMark plant={speciesById.get(r.id)} size={15} /> {r.name}
+              </strong>{' '}
+              <em>{r.latin}</em>
             </td>
             <td>{LAYER[r.layer]}</td>
             <td class="n">

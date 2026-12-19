@@ -1,3 +1,5 @@
+import { ShapeSwap } from './ShapeSwap';
+import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 import { BuyLink, WhereToBuy } from './Buy';
 /** Plant palette (search + filters + fit badge) and the plant info card. */
@@ -410,7 +412,9 @@ export function Palette() {
                 {/* phones show the photo thumbnail too (bloom colour when there is none) */}
                 <Thumb s={s} size={desk ? 40 : 48} />
                 <div class="pl-names">
-                  <strong>{s.commonName}</strong>
+                  <strong>
+                    <FormMark plant={s} /> {s.commonName}
+                  </strong>
                   <em>{s.scientificName}</em>
                   {desk ? (
                     <span class="pl-chips">
@@ -665,6 +669,7 @@ export function InfoCard() {
               {s.review === 'unreviewed' && <span class="tag">Facts not yet reviewed</span>}
             </p>
           )}
+          <ShapeSwap key={s.id} plant={s} />
           <BuyLink />
         </header>
         {isUserSpecies(s) ? <UserPhoto id={s.id} /> : <CardPhoto key={s.id} s={s} />}

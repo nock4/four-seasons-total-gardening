@@ -1,3 +1,4 @@
+import { ShapeSwap } from './ShapeSwap';
 /**
  * Desktop Inspector (right panel), driven by the selection:
  * nothing selected -> the Garden summary; a plant, drift, matrix or scatter -> its plant
@@ -236,6 +237,7 @@ function PlantInspector({ id, sid, layer }: { id: string; sid: string; layer: Pl
         <em>{s.scientificName}</em>{' '}
         <span class={`tag ${s.nativity.regionNative ? 'native' : 'warn'}`}>{s.nativity.label}</span>
       </p>
+      <ShapeSwap key={id} plant={s} item={id} />
       <CardPhoto key={s.id} s={s} eager />
       <BloomStrip s={s} />
       {fit && (

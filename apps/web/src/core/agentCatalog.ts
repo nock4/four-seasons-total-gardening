@@ -15,6 +15,7 @@ export function publicPlants() {
     common: s.commonName,
     latin: s.scientificName,
     form: s.form.kind,
+    shape: s.form.shape,
     light: s.light.levels,
     moisture: s.water.levels,
     soil: s.soil.textures,

@@ -1,3 +1,4 @@
+import { findSwaps } from '../core/swaps';
 import { Command } from '@fstg/schemas';
 import { checks, designReview } from './review';
 import { picture, affected, perspective, type Perspective, type PlanView } from './images';
@@ -59,6 +60,10 @@ const views = ['whole', 'month', 'bed', 'rect', 'winter-ink'];
 const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 10000;
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const definitions = {
+  find_swaps: [
+    'Compare Michigan natives by shape, height, bloom and marked conditions. Example: {"itemId":"wild-bergamot-ribbon"}',
+    object({ itemId: { type: 'string' } }, ['itemId']),
+  ],
   get_design_review: [
     'Check recorded bloom gaps, colour masses, layers and empty space. Example: {}',
   ],
@@ -183,6 +188,10 @@ export function createAgent(host: Host) {
         return { summary: projectSummary(project, report, host.data) };
       case 'get_checks':
         return { issues: checks(report) };
+      case 'find_swaps': {
+        const { itemId } = input as Record<string, unknown>;
+        return typeof itemId === 'string' ? (findSwaps(project, itemId) ?? invalid) : invalid;
+      }
       case 'get_design_review':
         return designReview(s, host.data.ctx);
       case 'get_plan_image': {

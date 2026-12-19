@@ -1,3 +1,4 @@
+import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 import { Poster } from './Poster';
 import { BloomNotes } from './Seasons';
@@ -117,7 +118,9 @@ export function Summary() {
                 ) : (
                   <span class="sum-nophoto" aria-hidden="true" />
                 )}
-                <span class="sum-name">{sp.commonName}</span>
+                <span class="sum-name">
+                  <FormMark plant={sp} /> {sp.commonName}
+                </span>
                 <span class="sum-n">
                   × <span>{n}</span>
                 </span>
