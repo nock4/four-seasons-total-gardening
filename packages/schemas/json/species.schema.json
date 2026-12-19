@@ -210,6 +210,178 @@
             }
           ]
         },
+        "shape": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "tags",
+                "src",
+                "reason"
+              ],
+              "properties": {
+                "tags": {
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "const": "spire",
+                        "type": "string"
+                      },
+                      {
+                        "const": "button",
+                        "type": "string"
+                      },
+                      {
+                        "const": "plume",
+                        "type": "string"
+                      },
+                      {
+                        "const": "umbel",
+                        "type": "string"
+                      },
+                      {
+                        "const": "daisy",
+                        "type": "string"
+                      },
+                      {
+                        "const": "screen",
+                        "type": "string"
+                      },
+                      {
+                        "const": "mound",
+                        "type": "string"
+                      },
+                      {
+                        "const": "tuft",
+                        "type": "string"
+                      },
+                      {
+                        "const": "groundcover",
+                        "type": "string"
+                      },
+                      {
+                        "const": "upright-shrub",
+                        "type": "string"
+                      },
+                      {
+                        "const": "spreading-shrub",
+                        "type": "string"
+                      },
+                      {
+                        "const": "tree",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "src": {
+                  "const": "estimate",
+                  "type": "string"
+                },
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "tags",
+                "src",
+                "citation"
+              ],
+              "properties": {
+                "tags": {
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "const": "spire",
+                        "type": "string"
+                      },
+                      {
+                        "const": "button",
+                        "type": "string"
+                      },
+                      {
+                        "const": "plume",
+                        "type": "string"
+                      },
+                      {
+                        "const": "umbel",
+                        "type": "string"
+                      },
+                      {
+                        "const": "daisy",
+                        "type": "string"
+                      },
+                      {
+                        "const": "screen",
+                        "type": "string"
+                      },
+                      {
+                        "const": "mound",
+                        "type": "string"
+                      },
+                      {
+                        "const": "tuft",
+                        "type": "string"
+                      },
+                      {
+                        "const": "groundcover",
+                        "type": "string"
+                      },
+                      {
+                        "const": "upright-shrub",
+                        "type": "string"
+                      },
+                      {
+                        "const": "spreading-shrub",
+                        "type": "string"
+                      },
+                      {
+                        "const": "tree",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "src": {
+                  "const": "sourced",
+                  "type": "string"
+                },
+                "citation": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "url",
+                    "accessed"
+                  ],
+                  "properties": {
+                    "url": {
+                      "format": "uri",
+                      "type": "string"
+                    },
+                    "accessed": {
+                      "format": "date",
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
         "role": {
           "description": "Design role, e.g. matrix, drift, scatter, shrub, tree",
           "type": "string"

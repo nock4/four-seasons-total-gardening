@@ -26,6 +26,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound",
+          "screen"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage; An open veil of stems above the lower layer."
+      },
       "kind": "flower",
       "role": "edging",
       "unit": "plug",
@@ -191,6 +199,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "upright-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A woody framework reaching upward."
+      },
       "kind": "shrub",
       "role": "hedge shrub",
       "unit": "shrub",
@@ -348,6 +363,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "fall blue",
       "unit": "plug",
@@ -504,6 +526,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A compact rounded flower head."
+      },
       "kind": "flower",
       "role": "pollinators",
       "unit": "plug",
@@ -678,6 +707,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy",
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc; A low carpet across the soil."
+      },
       "kind": "flower",
       "role": "groundcover",
       "unit": "plug",
@@ -841,6 +878,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "berry",
       "role": "berry canes",
       "unit": "plug",
@@ -1035,6 +1079,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "grass",
       "role": "matrix",
       "unit": "plug",
@@ -1223,6 +1274,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad, roughly level cluster of flowers."
+      },
       "kind": "flower",
       "role": "white wet",
       "unit": "plug",
@@ -1380,6 +1438,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "screen"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; An open veil of stems above the lower layer."
+      },
       "kind": "grass",
       "role": "matrix",
       "unit": "plug",
@@ -1546,6 +1612,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad, roughly level cluster of flowers."
+      },
       "kind": "flower",
       "role": "dry rim",
       "unit": "plug",
@@ -1725,6 +1798,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub",
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass; A compact rounded flower head."
+      },
       "kind": "shrub",
       "role": "wet shrub",
       "unit": "shrub",
@@ -1906,6 +1987,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "red spikes",
       "unit": "plug",
@@ -2079,6 +2167,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "upright-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A woody framework reaching upward."
+      },
       "kind": "shrub",
       "role": "berries",
       "unit": "shrub",
@@ -2253,6 +2348,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "screen"
+        ],
+        "src": "estimate",
+        "reason": "An open veil of stems above the lower layer."
+      },
       "kind": "flower",
       "role": "red bells",
       "unit": "plug",
@@ -2417,6 +2519,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "dry rim",
       "unit": "plug",
@@ -2587,6 +2696,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "upright-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A woody framework reaching upward."
+      },
       "kind": "shrub",
       "role": "berries",
       "unit": "shrub",
@@ -2775,6 +2891,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "low shrub",
       "unit": "shrub",
@@ -2964,6 +3087,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "screen"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; An open veil of stems above the lower layer."
+      },
       "kind": "grass",
       "role": "matrix",
       "unit": "plug",
@@ -3137,6 +3268,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub",
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass; A broad, roughly level cluster of flowers."
+      },
       "kind": "shrub",
       "role": "berries",
       "unit": "shrub",
@@ -3320,6 +3459,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A compact rounded flower head."
+      },
       "kind": "flower",
       "role": "structure",
       "unit": "plug",
@@ -3470,6 +3616,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "sedge",
       "role": "matrix",
       "unit": "plug",
@@ -3650,6 +3803,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "thicket shrub",
       "unit": "shrub",
@@ -3826,6 +3986,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "flower",
       "role": "understory",
       "unit": "plug",
@@ -3989,6 +4156,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "plume",
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A tapered spray of fine flowers or seeds; A rounded mass of foliage."
+      },
       "kind": "flower",
       "role": "edge",
       "unit": "plug",
@@ -4164,6 +4339,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil."
+      },
       "kind": "flower",
       "role": "groundcover",
       "unit": "plug",
@@ -4317,6 +4499,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "nut shrub",
       "unit": "shrub",
@@ -4509,6 +4698,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "fall blue",
       "unit": "plug",
@@ -4688,6 +4884,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "tree",
       "unit": "tree",
@@ -4875,6 +5078,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "low spires",
       "unit": "plug",
@@ -5030,6 +5240,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "flower",
       "role": "basin",
       "unit": "plug",
@@ -5196,6 +5413,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad, roughly level cluster of flowers."
+      },
       "kind": "flower",
       "role": "tall wet",
       "unit": "plug",
@@ -5360,6 +5584,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "plume"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; A tapered spray of fine flowers or seeds."
+      },
       "kind": "flower",
       "role": "matrix",
       "unit": "plug",
@@ -5530,6 +5762,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover",
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil; A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "evergreen mat",
       "unit": "shrub",
@@ -5692,6 +5932,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "blue spikes",
       "unit": "plug",
@@ -5848,6 +6095,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "purple spikes",
       "unit": "plug",
@@ -6029,6 +6283,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "existing",
       "unit": "tree",
@@ -6219,6 +6480,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad, roughly level cluster of flowers."
+      },
       "kind": "flower",
       "role": "wet ground",
       "unit": "plug",
@@ -6364,6 +6632,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "screen"
+        ],
+        "src": "estimate",
+        "reason": "An open veil of stems above the lower layer."
+      },
       "kind": "bulb",
       "role": "scatter",
       "unit": "bulb",
@@ -6508,6 +6783,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad, roughly level cluster of flowers."
+      },
       "kind": "flower",
       "role": "silver",
       "unit": "plug",
@@ -6654,6 +6936,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "upright-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A woody framework reaching upward."
+      },
       "kind": "shrub",
       "role": "tall shrub",
       "unit": "shrub",
@@ -6801,6 +7090,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "fall purple",
       "unit": "plug",
@@ -6946,6 +7242,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "shrub",
       "unit": "shrub",
@@ -7088,6 +7391,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "shrub",
       "role": "low shrub",
       "unit": "shrub",
@@ -7229,6 +7539,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "gold block",
       "unit": "plug",
@@ -7393,6 +7710,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A compact rounded flower head."
+      },
       "kind": "bulb",
       "role": "scatter",
       "unit": "bulb",
@@ -7554,6 +7878,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A compact rounded flower head."
+      },
       "kind": "flower",
       "role": "tea",
       "unit": "plug",
@@ -7700,6 +8031,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "small tree",
       "unit": "tree",
@@ -7876,6 +8214,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "fruit tree",
       "unit": "tree",
@@ -8026,6 +8371,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "white spires",
       "unit": "plug",
@@ -8168,6 +8520,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "flower",
       "role": "spring carpet",
       "unit": "plug",
@@ -8349,6 +8708,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "fruit tree",
       "unit": "tree",
@@ -8495,6 +8861,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "small tree",
       "unit": "tree",
@@ -8639,6 +9012,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "upright-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A woody framework reaching upward."
+      },
       "kind": "shrub",
       "role": "red stems",
       "unit": "shrub",
@@ -8786,6 +9166,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "spires",
       "unit": "plug",
@@ -8931,6 +9318,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "hips",
       "unit": "plug",
@@ -9078,6 +9472,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "sedge",
       "role": "basin",
       "unit": "plug",
@@ -9222,6 +9623,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "flower",
       "role": "arching stems",
       "unit": "plug",
@@ -9371,6 +9779,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; A low carpet across the soil."
+      },
       "kind": "sedge",
       "role": "matrix",
       "unit": "plug",
@@ -9515,6 +9931,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "fern",
       "role": "damp fern",
       "unit": "plug",
@@ -9677,6 +10100,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "fall blue",
       "unit": "plug",
@@ -9819,6 +10249,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "tree",
       "unit": "tree",
@@ -9962,6 +10399,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "plume"
+        ],
+        "src": "estimate",
+        "reason": "A tapered spray of fine flowers or seeds."
+      },
       "kind": "flower",
       "role": "fall gold",
       "unit": "plug",
@@ -10106,6 +10550,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "spires",
       "unit": "plug",
@@ -10248,6 +10699,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil."
+      },
       "kind": "flower",
       "role": "groundcover",
       "unit": "plug",
@@ -10414,6 +10872,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "mound shrub",
       "unit": "shrub",
@@ -10560,6 +11025,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "small tree",
       "unit": "tree",
@@ -10705,6 +11177,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "late gold",
       "unit": "plug",
@@ -10851,6 +11330,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "screen"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; An open veil of stems above the lower layer."
+      },
       "kind": "grass",
       "role": "matrix",
       "unit": "plug",
@@ -10997,6 +11484,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "evergreen screen",
       "unit": "tree",
@@ -11178,6 +11672,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil."
+      },
       "kind": "bulb",
       "role": "spring bulb",
       "unit": "bulb",
@@ -11332,6 +11833,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "sedge",
       "role": "basin",
       "unit": "plug",
@@ -11521,6 +12029,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "violet spires",
       "unit": "plug",
@@ -11664,6 +12179,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "flower",
       "role": "basin",
       "unit": "plug",
@@ -11807,6 +12329,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil."
+      },
       "kind": "flower",
       "role": "groundcover",
       "unit": "plug",
@@ -11988,6 +12517,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "upright-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A woody framework reaching upward."
+      },
       "kind": "shrub",
       "role": "red berries",
       "unit": "shrub",
@@ -12136,6 +12672,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "small tree",
       "unit": "tree",
@@ -12278,6 +12821,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "flower",
       "role": "tea",
       "unit": "plug",
@@ -12436,6 +12986,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "fern",
       "role": "evergreen fern",
       "unit": "plug",
@@ -12588,6 +13145,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "plume"
+        ],
+        "src": "estimate",
+        "reason": "A tapered spray of fine flowers or seeds."
+      },
       "kind": "flower",
       "role": "fall gold",
       "unit": "plug",
@@ -12774,6 +13338,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "umbel"
+        ],
+        "src": "estimate",
+        "reason": "A broad, roughly level cluster of flowers."
+      },
       "kind": "flower",
       "role": "spring gold",
       "unit": "plug",
@@ -12949,6 +13520,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "plume"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; A tapered spray of fine flowers or seeds."
+      },
       "kind": "grass",
       "role": "matrix",
       "habit": "Grass with branched purple haze",
@@ -13381,6 +13960,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "tree",
       "habit": "Pyramidal deciduous conifer; tufted needles",
@@ -13764,6 +14350,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base."
+      },
       "kind": "sedge",
       "role": "matrix",
       "habit": "Fine needle-like sedge",
@@ -14153,6 +14746,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "fern",
       "role": "drift",
       "habit": "Arching sterile leaves around cinnamon spore stalks",
@@ -14615,6 +15215,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A compact rounded flower head."
+      },
       "kind": "flower",
       "role": "drift",
       "habit": "Upright broadleaf with pink domes",
@@ -14985,6 +15592,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil."
+      },
       "kind": "vine",
       "role": "climber",
       "habit": "Deciduous five-leaflet vine; blue-black fruit",
@@ -15420,6 +16034,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover",
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil; A broad or suckering woody mass."
+      },
       "kind": "shrub",
       "role": "shrub",
       "habit": "Low broadleaf shrub with pale bells",
@@ -15827,6 +16449,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "tree",
       "habit": "Oval broadleaf tree with hanging catkins",
@@ -16225,6 +16854,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "button"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; A compact rounded flower head."
+      },
       "kind": "sedge",
       "role": "matrix",
       "habit": "Sedge with spiky globe fruits",
@@ -16595,6 +17232,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Rays around a central disc."
+      },
       "kind": "flower",
       "role": "drift",
       "habit": "Upright branched broadleaf; gold rays, dark center",
@@ -17046,6 +17690,14 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tuft",
+          "plume"
+        ],
+        "src": "estimate",
+        "reason": "A fountain of blades from the base; A tapered spray of fine flowers or seeds."
+      },
       "kind": "grass",
       "role": "matrix",
       "habit": "grass; arching, erect; green",
@@ -17440,6 +18092,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "A low carpet across the soil."
+      },
       "kind": "shrub",
       "role": "shrub",
       "habit": "broadleaf shrub; creeping, dense, prostrate, spreading; broadleaf evergreen; pink, white",
@@ -17842,6 +18501,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "tree",
       "habit": "broadleaf tree; multi-stemmed, multi-trunked, oval, pyramidal, rounded; deciduous; brown/copper, green",
@@ -18221,6 +18887,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "spire"
+        ],
+        "src": "estimate",
+        "reason": "A narrow vertical flower stalk."
+      },
       "kind": "flower",
       "role": "drift",
       "habit": "broadleaf herb; clumping, erect, spreading; broadleaf evergreen; white",
@@ -18563,6 +19236,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "A rounded mass of foliage."
+      },
       "kind": "fern",
       "role": "drift",
       "habit": "fern; arching, creeping; broadleaf evergreen",
@@ -18895,6 +19575,13 @@
       ]
     },
     "form": {
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "A trunk supporting a raised crown."
+      },
       "kind": "tree",
       "role": "tree",
       "habit": "broadleaf tree; dense, irregular, oval, rounded; deciduous; white",

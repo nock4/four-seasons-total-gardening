@@ -115,6 +115,31 @@ export const FieldCitation = Obj({
 });
 export type FieldCitation = Static<typeof FieldCitation>;
 
+export const shapes = [
+  'spire',
+  'button',
+  'plume',
+  'umbel',
+  'daisy',
+  'screen',
+  'mound',
+  'tuft',
+  'groundcover',
+  'upright-shrub',
+  'spreading-shrub',
+  'tree',
+] as const;
+export type Shape = (typeof shapes)[number];
+const tags = Type.Array(Type.Union(shapes.map((k) => Type.Literal(k))), {
+  minItems: 1,
+  maxItems: 2,
+  uniqueItems: true,
+});
+export const PlantShape = Type.Union([
+  Obj({ tags, src: Type.Literal('estimate'), reason: Type.String({ minLength: 1 }) }),
+  Obj({ tags, src: Type.Literal('sourced'), citation: Citation }),
+]);
+
 export const Species = Obj(
   {
     ...schemaHeader('fstg.species'),
@@ -137,6 +162,7 @@ export const Species = Obj(
     }),
     form: Obj({
       kind: PlantKind,
+      shape: Type.Optional(PlantShape),
       role: Type.String({ description: 'Design role, e.g. matrix, drift, scatter, shrub, tree' }),
       habit: Type.Optional(Type.String()),
       /** Annual, biennial, short-lived perennial, perennial or woody. Optional; absent = not checked. */
