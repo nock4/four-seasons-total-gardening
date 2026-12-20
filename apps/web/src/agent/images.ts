@@ -220,6 +220,22 @@ export function drawPlan(
       if (!centre) {
         paint(shape, 'transparent', '#9aafba88', 1);
         g.clip('evenodd');
+        // A light ink hatch follows standing grasses, not unknown or flattened patches.
+        // Keep one dark key symbol (and one counted mark) per group.
+        if (s?.form.kind === 'grass' && evidence === 'seedheads') {
+          g.strokeStyle = '#53637599';
+          g.lineWidth = 1.2 / k;
+          g.beginPath();
+          for (const [x, y] of matrixPlugs(visible, Math.max(0.55, 12 / k))) {
+            const lean = 0.1 * Math.sin(x * 14 + y);
+            g.moveTo(x - 0.18, y - 0.14);
+            g.lineTo(x, y + 0.19);
+            g.lineTo(x + lean, y - 0.24);
+            g.moveTo(x, y + 0.19);
+            g.lineTo(x + 0.19, y - 0.12);
+          }
+          g.stroke();
+        }
       }
       winterMark(
         g,

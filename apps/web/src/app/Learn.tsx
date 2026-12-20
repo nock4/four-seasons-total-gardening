@@ -60,7 +60,7 @@ export function Learn() {
         {(Object.keys(lessons) as (keyof typeof lessons)[]).map((id) => {
           const [title, copy] = lessons[id];
           return (
-            <article key={id}>
+            <article key={id} class={id === 'showcase' ? 'prairie-lesson' : ''}>
               <svg viewBox="0 0 64 56" aria-hidden="true" width="56" height="49">
                 <circle cx="32" cy="28" r="26" />
                 <path

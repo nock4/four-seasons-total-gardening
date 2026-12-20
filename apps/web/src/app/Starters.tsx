@@ -148,6 +148,45 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
   return (
     <section aria-labelledby="starter-h" class="starter-detail">
       <h2 id="starter-h">{st.name}</h2>
+      {st.id === 'prairie-matrix' && (
+        <svg
+          role="img"
+          aria-label="July planting preview"
+          width="100%"
+          height="155"
+          viewBox={`0 0 ${size.w + 5} ${size.d + 3}`}
+        >
+          <g transform="translate(0 -6)">
+            {view.project.planting.matrix.map((m) => (
+              <polygon key={m.id} points={m.polygon.join(' ')} fill="#9ca762" />
+            ))}
+            {view.project.planting.drifts.map((d) => {
+              const plant = speciesById.get(d.speciesId);
+              return (
+                <polygon
+                  key={d.id}
+                  points={d.polygon.join(' ')}
+                  fill={plant?.bloom.months.includes(7) ? plant.bloom.colour : '#65784d'}
+                  stroke="#484631"
+                  stroke-width=".04"
+                />
+              );
+            })}
+            {view.project.planting.scatter.flatMap((s) =>
+              s.points.map(([cx, cy]) => (
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r=".13"
+                  fill="#fffdf4"
+                  stroke="#484631"
+                  stroke-width=".04"
+                />
+              )),
+            )}
+          </g>
+        </svg>
+      )}
       <p>{st.summary}</p>
       {st.id === 'prairie-matrix' && <Tip feature="showcase" />}
       <p class="small">
