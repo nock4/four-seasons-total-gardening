@@ -65,7 +65,7 @@ test.describe('N3 care calendar', () => {
     const sheet = page.getByTestId('care-sheet');
     await expect(sheet).toBeVisible();
     for (const s of ['spring', 'summer', 'fall', 'winter'])
-      await expect(page.getByTestId(`care-${s}`)).toBeVisible();
+      await expect(page.getByTestId(`care-${s}`).first()).toBeVisible();
     await expect(page.locator('.care-nowtag')).toHaveCount(1);
     await expect(sheet).toContainText('Water well at planting');
     await expect(sheet).toContainText('Leave the leaves');
@@ -79,7 +79,7 @@ test.describe('N3 care calendar', () => {
         out.push(getComputedStyle(el).breakAfter);
       return out;
     });
-    expect(breaks).toHaveLength(4);
+    expect(breaks).toHaveLength(5); // May splits spring across two years
     const [dl] = await Promise.all([
       page.waitForEvent('download'),
       page.getByTestId('care-ics').click(),
@@ -286,6 +286,10 @@ test('Year one: local record, seedling guide, calendar and shopping advice', asy
   await menu(page, /Year one/);
   await page.getByLabel('Planting date').fill('2027-05-20');
   await expect(page.getByText(/Year 1 · Sleep/)).toBeVisible();
+  await expect(page.locator('.care-month h2').first()).toContainText('May 2027');
+  await expect(page.locator('.care-month h2').last()).toContainText('April 2028');
+  await expect(page.locator('.care-alert button').first()).toBeVisible();
+  await page.locator('.care-alert').evaluate((el) => el.scrollIntoView());
   await shot('calendar');
   await button('Year 3').click();
   await expect(page.getByText(/Year 3 · Leap/)).toBeVisible();
@@ -294,6 +298,9 @@ test('Year one: local record, seedling guide, calendar and shopping advice', asy
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.bed-map').first()).toBeVisible();
   await expect(page.getByText('Front gate')).toBeVisible();
+  await expect(page.locator('.fill-key').first()).toBeVisible();
+  await expect(page.locator('.bed-map [data-background]').first()).toBeVisible();
+  await expect(page.locator('.map-heading').first()).toContainText('House');
   await shot('record');
   await page.emulateMedia({ media: 'screen' });
   await button('Plant tags').click();

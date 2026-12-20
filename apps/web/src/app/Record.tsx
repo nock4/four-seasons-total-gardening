@@ -41,17 +41,20 @@ function BedMap({ bed }: { bed: Beds[number] }) {
         stroke="currentColor"
         stroke-width={radius * 0.1}
       />
-      {bed.groups.map((g) =>
-        g.areas.map((area) => (
-          <path
-            d={area.map((ring) => 'M' + ring.join(' ') + 'Z').join(' ')}
-            fill-rule="evenodd"
-            stroke={g.edge}
-            stroke-width={radius * 0.08}
-            fill={g.colour}
-          />
-        )),
-      )}
+      {[...bed.groups]
+        .sort((a, b) => Number(b.background) - Number(a.background))
+        .map((g) =>
+          g.areas.map((area) => (
+            <path
+              d={area.map((ring) => 'M' + ring.join(' ') + 'Z').join(' ')}
+              fill-rule="evenodd"
+              stroke={g.edge}
+              stroke-width={radius * 0.08}
+              data-background={g.background || undefined}
+              fill={g.colour}
+            />
+          )),
+        )}
       {bed.groups.map((g) =>
         [...g.anchors, ...g.points].map(([ax, ay]) => {
           const { cx, cy } = place(ax, ay);
@@ -108,11 +111,17 @@ export function RecordPages({
           return (
             <div class="plant-row" key={key}>
               <strong>
-                #{g.n} {g.name}
+                {!tags && g.background ? (
+                  <span class="fill-key" style={{ background: g.colour, borderColor: g.edge }} />
+                ) : (
+                  `#${g.n} `
+                )}
+                {g.name}
               </strong>{' '}
               × {g.count}
               <br />
               <em>{g.latin}</em>
+              {!tags && g.background && <div>fills the rest of the bed</div>}
               <br />
               {tags && (
                 <span>
@@ -153,7 +162,13 @@ export function RecordPages({
           <section class="sheet" key={b.id}>
             <h2>{b.name}</h2>
             <div class="record-grid">
-              <BedMap bed={b} />
+              <div>
+                <div class="map-heading">
+                  <strong>↑ N</strong>
+                  <span>{b.landmark}</span>
+                </div>
+                <BedMap bed={b} />
+              </div>
               <div>{rows.length ? rows : 'Nothing planted yet.'}</div>
             </div>
           </section>

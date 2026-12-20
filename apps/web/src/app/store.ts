@@ -110,6 +110,7 @@ export type Panel = 'plants' | 'details' | 'totals' | 'checks' | 'ai';
 export interface AiPreview {
   rhythmBed?: string;
   winterAccent?: boolean;
+  neighbour?: boolean;
   swapSafety?: string;
   project: Project;
   report: Session['report'];
@@ -169,6 +170,7 @@ export interface State {
     | 'help'
     | 'about'
     | 'shortcuts'
+    | 'neighbour'
     | 'care'
     | 'stakeout';
   /** Bumps to ask the canvas to fit the lot in view. */

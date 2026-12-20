@@ -111,7 +111,18 @@ export function CareSheet() {
   const [date, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
   const start = date || `${new Date().getFullYear()}-05-01`;
   const months = careYears(plan, Number(start.slice(5, 7)))[year]!.months;
-  const safety = beds.flatMap((b) => b.groups).filter((g) => g.safety);
+  const safety = new Map(
+    beds
+      .flatMap((b) => b.groups)
+      .filter((g) => g.safety === 'Toxicity warning')
+      .map((g) => [g.id, g.name]),
+  );
+  const sections: typeof SEASONS = [];
+  for (const { month } of months) {
+    const season = SEASONS.find((s) => s.months.includes(month))!;
+    if (sections.at(-1)?.id !== season.id) sections.push({ ...season, months: [] });
+    sections.at(-1)!.months.push(month);
+  }
   return (
     <div class="print-sheet care-sheet" data-testid="care-sheet">
       <div class="print-bar no-print">
@@ -190,15 +201,19 @@ export function CareSheet() {
               {!date && 'Preview starts in May. '}The file covers all three years, with a note on
               the first of each month. Print one year at a time.
             </p>
-            {safety.some((g) => g.safety === 'Toxicity warning') && (
-              <strong>
-                Toxicity warning:{' '}
-                {[
-                  ...new Set(
-                    safety.filter((g) => g.safety === 'Toxicity warning').map((g) => g.name),
-                  ),
-                ].join(', ')}
-              </strong>
+            {safety.size > 0 && (
+              <aside class="care-alert small">
+                <strong>Toxicity warning</strong>
+                <br />
+                Harmful if eaten — keep pets and children from chewing them.
+                <div>
+                  {[...safety].map(([id, name]) => (
+                    <button class="ghost" onClick={() => setState({ dialog: null, infoId: id })}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </aside>
             )}
             <details>
               <summary>Sources checked Dec 2026</summary>
@@ -211,7 +226,7 @@ export function CareSheet() {
               </p>
             </details>
           </div>
-          {SEASONS.map((s, i) => (
+          {sections.map((s, i) => (
             <section class="sheet care-season" data-testid={`care-${s.id}`}>
               <header class="sheet-head">
                 <Label title="Care calendar" number={i + 1} />

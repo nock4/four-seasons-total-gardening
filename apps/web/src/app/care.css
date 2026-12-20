@@ -217,3 +217,27 @@
     max-height: 2.8in;
   }
 }
+
+.care-alert {
+  padding: 12px;
+  border-left: 3px solid var(--ink);
+  background: var(--sage-soft);
+  margin-block: 12px;
+}
+.care-alert button {
+  text-decoration: underline;
+  color: inherit;
+}
+.map-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+}
+.fill-key {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.9em;
+  margin-right: 0.4em;
+  border: 1px solid;
+  print-color-adjust: exact;
+}
