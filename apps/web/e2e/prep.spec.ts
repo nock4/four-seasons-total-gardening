@@ -27,7 +27,7 @@ test('Site prep follows the bed from the menu to Year one and the install sheet'
   const details = page.locator('.prep-details');
   await expect(details).toContainText('Oct 15, 2027');
   await expect(details).toContainText('2 cu ft bags');
-  await expect(details).toContainText('25% extra');
+  await expect(details).toContainText('50% extra');
   await details.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await shot('quantities');
   await page.getByRole('button', { name: 'Year one' }).click();

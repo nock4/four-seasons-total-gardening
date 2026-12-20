@@ -148,6 +148,9 @@ export function Summary() {
         </dl>
 
         <div class="sum-actions">
+          <button class="big" onClick={() => go({ view: 'plan', dialog: 'phases' })}>
+            Phase it
+          </button>
           <button class="primary big" onClick={() => go({ view: 'plan', dialog: 'print' })}>
             Shopping list
           </button>

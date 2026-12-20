@@ -5,6 +5,8 @@
 
 ## Browser agents
 
+Read get_phases() for annual estimates. To fit whole beds to yearly limits, call propose_phasing({startYear:2028,budget:1000,hours:40,priority:"front"}). Use "impact" for largest area first. Supply budget or hours. Wait for gardener approval; never click Apply.
+
 Use WebMCP or window.fstgAgent.callTool('get_plan_summary', {}) in an open garden.
 Use suggest_rhythms({bedId,pins:[]}) to compare the same plants. Pin group IDs. Send one returned commands array to propose_changes for review. Respect get_design_review().designPreference.
 Use find_swaps({itemId}) to preserve form contrast; compare warnings and preview swapSpecies.

@@ -157,8 +157,10 @@ export interface State {
   saved: 'saved' | 'saving' | 'error';
   /** Points of the shape being drawn (metres). */
   draft: [number, number][];
+  phaseMode?: boolean;
   prepBed?: string | undefined;
   dialog:
+    | 'phases'
     | 'prep'
     | null
     | 'dims'

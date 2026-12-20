@@ -1,3 +1,5 @@
+import { usePhaseFilter } from './Phases';
+import { purchases } from '../core/phases';
 import { PrepShopping } from './Prep';
 import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
@@ -527,14 +529,16 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   const t = r.totals;
   const u = st.units;
   const p = st.session!.project;
-  const key = plantKey(p, t, speciesById).filter((e) => e.count > 0);
+  const { filter, phase } = usePhaseFilter(true);
+  const key = purchases(plantKey(p, t, speciesById), phase).filter((e) => e.count > 0);
   const buyTotal = key.reduce((a, e) => a + e.buy, 0);
   const maxBloom = t ? Math.max(1, ...t.bloomMonths) : 1;
   const keptTrees = p.site.existingTrees.filter((x) => !x.remove).length;
   return (
     <section class="totals" aria-label="Totals">
       <StarterPanel />
-      {showList && <PrepShopping />}
+      <button onClick={() => setState({ dialog: 'phases' })}>Phase it</button>
+
       {(!t || t.units.plug + t.units.bulb + t.units.shrub + t.units.tree === 0) && (
         <p class="muted empty-note" data-testid="totals-empty">
           No plants yet. Plant counts, the cost range and bloom through the year show up here as you
@@ -597,6 +601,12 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
               </div>
             ))}
           </div>
+          {showList && (
+            <>
+              {filter}
+              <PrepShopping phase={phase} />
+            </>
+          )}
           {showList && key.length > 0 && (
             <>
               <h3>

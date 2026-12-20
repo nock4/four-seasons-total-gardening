@@ -1,3 +1,5 @@
+import { phaseSummary } from './review';
+import { phaseCommand, validLimits, phaseBeds, split } from '../core/phases';
 import { sitePrep } from '../core/prep';
 import { neighbourCheck } from '../core/neighbour';
 import { suggestRhythms, rhythms } from '@fstg/engine';
@@ -74,6 +76,21 @@ const definitions = {
     'Compare Michigan natives by shape, height, bloom and marked conditions. Example: {"itemId":"wild-bergamot-ribbon"}',
     object({ itemId: { type: 'string' } }, ['itemId']),
   ],
+  get_phases: [
+    'Read estimated annual purchases and prep dates. Bed 0 means outside beds. Example: {}',
+  ],
+  propose_phasing: [
+    'Preview whole beds by year. Set budget in USD or hours. Wait for Apply. Example: {"budget":1200,"startYear":2028}',
+    object(
+      {
+        startYear: { type: 'integer' },
+        budget: { type: 'number' },
+        hours: { type: 'number' },
+        priority: { type: 'string', enum: ['front', 'impact'] },
+      },
+      ['startYear'],
+    ),
+  ],
   get_site_prep: ['Read bed preparation, estimated dates, warnings and materials. Example: {}'],
   get_neighbour_check: [
     'Review signs of care, street heights and selected city guidance. Example: {}',
@@ -145,7 +162,8 @@ const definitions = {
 export type ToolName = keyof typeof definitions;
 export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
   const [description, inputSchema = object()] = definitions[name];
-  const write = name === 'propose_changes' || name === 'undo_last_ai_change';
+  const write =
+    name === 'propose_phasing' || name === 'propose_changes' || name === 'undo_last_ai_change';
   return {
     name,
     description: `Plan units: metres, x east, y south. ${description}`,
@@ -195,7 +213,11 @@ function search(f: Record<string, unknown>) {
 
 /** Results cross a JSON boundary even for page JS. Never hand out a live store or schema reference. */
 export function createAgent(host: Host) {
-  async function invoke(name: ToolName, input: unknown = {}, signal?: AbortSignal) {
+  async function invoke(
+    name: ToolName,
+    input: unknown = {},
+    signal?: AbortSignal,
+  ): Promise<unknown> {
     const def = tools.find((t) => t.name === name);
     if (
       !def ||
@@ -255,6 +277,59 @@ export function createAgent(host: Host) {
       case 'find_swaps': {
         const { itemId } = input as Record<string, unknown>;
         return typeof itemId === 'string' ? (findSwaps(project, itemId) ?? invalid) : invalid;
+      }
+      case 'get_phases':
+        return phaseSummary(project, host.data.ctx);
+      case 'propose_phasing': {
+        const {
+          startYear,
+          budget = 0,
+          hours = 0,
+          priority = 'front',
+        } = input as Record<string, unknown>;
+        if (
+          typeof startYear !== 'number' ||
+          typeof budget !== 'number' ||
+          typeof hours !== 'number' ||
+          (priority !== 'front' && priority !== 'impact')
+        )
+          return invalid;
+        const schedule = {
+          startYear,
+          budget,
+          hours,
+          priority: priority as 'front' | 'impact',
+          moves: [],
+        };
+        if (!validLimits(schedule)) return invalid;
+        const { years } = split(
+          phaseBeds(project, host.data.ctx, new Map(host.data.species.map((x) => [x.id, x]))),
+          schedule,
+        );
+        if (!years.length) return invalid;
+        const note =
+          'Phase plan from ' +
+          startYear +
+          ' · ' +
+          (budget ? '$' + budget + ' ' : '') +
+          (hours ? hours + ' h ' : '') +
+          'per year. ' +
+          years
+            .map(
+              (y) =>
+                y.date +
+                ': ' +
+                y.count +
+                ' plants, up to $' +
+                Math.ceil(y.high) +
+                (y.over ? ' (over limit)' : ''),
+            )
+            .join('; ');
+        return invoke(
+          'propose_changes',
+          { note: note.slice(0, 400), commands: [phaseCommand(schedule)] },
+          signal,
+        );
       }
       case 'get_site_prep':
         return sitePrep(project);

@@ -73,8 +73,8 @@
   -webkit-text-stroke: 0.23cqw currentColor;
 }
 .yard-sign p {
-  font: 700 6.2cqw/1.15 var(--sans);
-  max-width: 80%;
+  font: 700 10cqw/1.15 var(--sans);
+  max-width: 90%;
   margin: 0;
 }
 .yard-sign strong {

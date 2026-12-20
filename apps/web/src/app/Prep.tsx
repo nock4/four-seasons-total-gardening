@@ -1,3 +1,4 @@
+import type { Phase } from '../core/phases';
 import { useState } from 'preact/hooks';
 import { Label } from './Catalogue';
 import { setState, useStore } from './store';
@@ -74,7 +75,8 @@ function Details({ bed: b }: { bed: PrepBed }) {
       <h3>Materials for {b.ft.toFixed(1)} sq ft</h3>
       {q.cardboard > 0 && (
         <p>
-          <b>Cardboard</b> · {q.cardboard} sq ft including {b.s.overlap}% extra for overlap
+          <b>Cardboard</b> · {q.cardboard} sq ft including {b.s.overlap}% extra for overlap. Allow
+          about 50% for 8–10 in seams, more for small boxes.
         </p>
       )}
       <Volume name={`Mulch at ${b.s.depth} in`} {...q.mulch} />
@@ -269,9 +271,11 @@ export function PrepPages() {
     </>
   );
 }
-export function PrepShopping() {
+export function PrepShopping({ phase }: { phase?: Phase | undefined }) {
   const session = useStore().session!,
-    q = shopping(prepBeds(session.project)),
+    q = shopping(
+      prepBeds(session.project).filter((b) => !phase || phase.beds.some((a) => a.id === b.id)),
+    ),
     cost = session.report.totals?.cost;
   if (!q.mulch && !q.cardboard && !q.compost) return null;
   return (
@@ -280,7 +284,12 @@ export function PrepShopping() {
       {q.cardboard > 0 && <p>Cardboard · {q.cardboard} sq ft</p>}
       {q.mulch > 0 && <p>Mulch · {q.mulch.toFixed(2)} cu yd</p>}
       {q.compost > 0 && <p>Compost · {q.compost.toFixed(2)} cu yd</p>}
-      {cost && <b>Plants and materials · {costRange(cost.low + q.cost, cost.high + q.cost)}</b>}
+      {cost && (
+        <b>
+          Plants and materials ·{' '}
+          {costRange(phase?.low ?? cost.low + q.cost, phase?.high ?? cost.high + q.cost)}
+        </b>
+      )}
     </div>
   );
 }

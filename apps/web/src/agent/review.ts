@@ -1,3 +1,26 @@
+import { phaseBeds, savedSchedule, split } from '../core/phases';
+import type { Project as Garden } from '@fstg/schemas';
+export function phaseSummary(p: Garden, ctx: EngineContext) {
+  const s = savedSchedule(p);
+  if (!s) return { years: [] };
+  const { years, warning } = split(phaseBeds(p, ctx, publicSpecies), s);
+  return {
+    years: years.map(({ year, date, count, low, high, hours, over, beds }) => ({
+      year,
+      date,
+      count,
+      low,
+      high,
+      hours,
+      over,
+      beds: beds.map((b) => ({
+        bed: p.planting.beds.findIndex((x) => x.id === b.id) + 1,
+        start: b.start,
+      })),
+    })),
+    belowMinimum: !!warning,
+  };
+}
 import { sitePrep } from '../core/prep';
 import { neighbourCheck } from '../core/neighbour';
 import { species } from '@fstg/region-us-mi-se';
@@ -105,6 +128,7 @@ export function designReview(
     },
     issues: checks(report),
     sitePrep: sitePrep(p),
+    phases: phaseSummary(p, ctx),
     neighbour: neighbourCheck(p, ctx),
     calendar,
     layers,

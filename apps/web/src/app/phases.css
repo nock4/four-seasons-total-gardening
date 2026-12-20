@@ -1,0 +1,141 @@
+.phase-sheet main {
+  max-width: 980px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 40px;
+  padding: 24px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.phase-sheet h1,
+.phase-sheet h2,
+.phase-sheet h3 {
+  font: normal 30px/1.1 var(--display);
+  margin: 0 0 12px;
+}
+.phase-sheet h3 {
+  font-size: 23px;
+}
+.phase-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.phase-fields label {
+  min-width: 0;
+  font-weight: 600;
+}
+.phase-fields input,
+.phase-fields select,
+.phase-sheet article select,
+.phase-filter select {
+  display: block;
+  min-height: 44px;
+  font-size: 16px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 5px;
+  border-radius: 6px;
+}
+.phase-fields input,
+.phase-fields select {
+  width: 100%;
+  margin-top: 4px;
+}
+.phase-sheet article {
+  border-left: 8px solid;
+  padding: 15px 18px;
+  margin: 14px 0;
+  background: var(--panel);
+  break-inside: avoid;
+  print-color-adjust: exact;
+}
+.phase-sheet article div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  gap: 10px;
+  border-top: 1px dashed;
+  cursor: grab;
+  overflow-wrap: anywhere;
+}
+.phase-sheet article strong,
+.phase-sheet [role='alert'] {
+  display: block;
+  color: #903819;
+  margin-bottom: 10px;
+}
+.phase-map {
+  width: 100%;
+  height: 235px;
+  margin: 20px auto;
+}
+.phase-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.phase-key {
+  position: absolute;
+  top: 52px;
+  left: 8px;
+  max-width: 70%;
+  background: var(--panel);
+  padding: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow: auto;
+  white-space: nowrap;
+  font-weight: 600;
+}
+@media screen and (max-width: 700px) {
+  .phase-filter ~ .plist {
+    min-width: 0;
+    width: 100%;
+  }
+  .phase-filter ~ .plist tr {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 55px 76px;
+    align-items: center;
+  }
+  .phase-filter ~ .plist :is(thead, tbody) tr > :nth-child(n + 3):nth-child(-n + 6) {
+    display: none;
+  }
+  .phase-filter ~ .plist tr > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 4px 2px;
+    font-size: 13px;
+  }
+}
+.phase-key span {
+  border-bottom: 5px solid;
+}
+@media screen and (max-width: 700px) {
+  .phase-sheet main {
+    display: block;
+    padding: 16px;
+  }
+  .phase-map {
+    height: 135px;
+  }
+  .phase-sheet .print-bar {
+    flex-wrap: wrap;
+  }
+  .phase-sheet article {
+    padding: 12px;
+  }
+}
+@media print {
+  .phase-sheet main {
+    display: block;
+  }
+  .phase-map {
+    height: 2.5in;
+  }
+}
