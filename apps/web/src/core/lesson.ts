@@ -3,7 +3,7 @@ export const lessons = {
   plant: ['Plan basics', 'Match a number to the plant growing there.'],
   winter: [
     'Months & Winter ink',
-    'Compare summer blooms with the stems that stand through winter.',
+    'Winter ink shows your garden in January. Dark shapes mark plants likely to keep stems, seedheads or leaves.',
   ],
   checks: ['Things to check', 'Find plants that may need more sun or space.'],
   '3d': ['3D', 'See how tall your garden could grow.'],

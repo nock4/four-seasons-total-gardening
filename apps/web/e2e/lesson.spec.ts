@@ -130,7 +130,9 @@ test('Learn leads to Winter ink and the tip appears once', async ({ page }) => {
   await audit(page);
   await page.getByRole('button', { name: /Show me: Months/ }).click();
   const winter = page.getByRole('dialog', { name: 'Winter ink' });
-  await expect(winter.locator('.first-tip')).toBeVisible();
+  await expect(winter.locator('.first-tip')).toContainText('This shows your garden in January.');
+  await expect(winter.locator('.winter-key')).toContainText('Still standing');
+  await expect(winter.locator('.winter-key')).toContainText('Flattened');
   await shot(page, 'tip');
   await winter.getByLabel('Dismiss tip').click();
   await winter.getByText('Done').click();

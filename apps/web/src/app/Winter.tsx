@@ -202,9 +202,9 @@ export function Winter() {
         </div>
         <section>
           <div class="winter-key">
-            <span>● Standing</span>
+            <span>● Still standing</span>
             <span>
-              <i /> Collapsed
+              <i /> Flattened
             </span>
             <span>
               <i class="dots" /> No winter record yet
@@ -215,7 +215,7 @@ export function Winter() {
             <strong>
               {counts.bare + counts.foliage + counts.seedheads + counts.stems} standing
             </strong>
-            , {counts.collapsed} collapsed, {counts.unknown} no record.
+            , {counts.collapsed} flattened, {counts.unknown} no record.
           </p>
           <small>
             January records include estimates. Each plant or group counts once.{' '}

@@ -669,7 +669,6 @@ export function Checks() {
   const infos = r.issues.filter((i) => i.severity === 'info');
   return (
     <section class="totals" aria-label="Things to check">
-      <h3>Things to check</h3>
       <button onClick={() => setState({ dialog: 'neighbour' })}>
         Looks intentional · Good-neighbour kit
       </button>
@@ -694,7 +693,7 @@ export function Checks() {
                   <li key={code} class={`issue ${sev}`}>
                     <details>
                       <summary>
-                        {CODE_TITLE[code] ?? code} <span class="n">{items.length}</span>
+                        {CODE_TITLE[code] ?? heading} <span class="n">{items.length}</span>
                       </summary>
                       <ul>
                         {items.map((i, n) => (
@@ -738,8 +737,8 @@ const CODE_TITLE: Record<string, string> = {
   W_LIGHT: 'Light is not ideal',
   W_WATER: 'Moisture is not ideal',
   W_PILL: 'Plant patches standing on their own',
-  W_BLOB: 'Round drifts (long sweeps read better)',
-  W_THIN: 'Partly narrow drifts',
+  W_BLOB: 'Round patches to stretch out',
+  W_THIN: 'Narrow spots in plant patches',
   W_SHRUB: 'Plant patches under shrubs',
   W_SHADE: 'Sun plants under trees',
   W_PATH: 'Plant patches under a path',
