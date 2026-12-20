@@ -98,10 +98,10 @@ export function Tour() {
   const step = steps[i];
   if (!step) return null;
   const prompts = {
-    plant: 'Tap a number to see the plant’s name.',
-    july: `${name ? name + '. ' : ''}Choose July to see what blooms.`,
-    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for spacing and safety notes.`,
-    '3d': 'Choose 3D to compare plant heights.',
+    plant: 'Tap a gold number to see the plant’s name.',
+    july: `${name ? name + '. ' : ''}Choose July to see what blooms across the yard.`,
+    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for tips on soil and planting.`,
+    '3d': 'Choose 3D to see the tall plants at the back of each bed.',
     apply: st.aiPreview?.example
       ? 'Example AI reply. Review and apply the bench.'
       : 'Try an example AI reply without sending your plan.',
@@ -168,10 +168,17 @@ export function Finish() {
   }, [st.lesson]);
   if (st.session?.project.id !== DEMO_ID || st.lesson !== steps.length) return null;
   return (
-    <div class="lesson no-print">
-      <strong role="status">Tour complete. Here’s your first year.</strong>
+    <div class="lesson finish no-print">
+      <strong role="status">Tour done. Here's your first year.</strong>
+      <button
+        class="primary"
+        onClick={() => setState({ lesson: undefined, dialog: null, screen: 'firstrun' })}
+      >
+        Start my own garden
+      </button>
       <button onClick={() => setState({ lesson: undefined })}>Keep exploring</button>
       <button
+        class="link"
         onClick={() => {
           if (
             getState().session?.project.id === DEMO_ID &&

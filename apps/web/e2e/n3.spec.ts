@@ -89,6 +89,7 @@ test.describe('N3 care calendar', () => {
     expect(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true);
     expect(ics).toMatch(/DTSTART;VALUE=DATE:\d{6}01\r\n/);
     expect(ics).toContain('END:VCALENDAR');
+    expect(ics).toContain('DESCRIPTION:This is the demo yard.');
     for (const l of ics.split('\r\n')) expect(Buffer.byteLength(l)).toBeLessThanOrEqual(75);
     await page.getByRole('button', { name: '← Back to the plan' }).click();
     await expect(page.locator('svg.plan')).toBeVisible();

@@ -51,6 +51,7 @@ export interface IcsOptions {
   /** DTSTAMP (now), as a Date. */
   now: Date;
   prep?: PrepBed[];
+  notice?: string;
 }
 
 export function careIcs(plan: CarePlan, o: IcsOptions): string {
@@ -76,7 +77,7 @@ export function careIcs(plan: CarePlan, o: IcsOptions): string {
         `DTSTAMP:${stamp}`,
         `DTSTART;VALUE=DATE:${b.start.replaceAll('-', '')}`,
         `SUMMARY:${escapeText(`Site prep estimate: ${b.name} · ${b.info[0]}`)}`,
-        `DESCRIPTION:${escapeText(b.info[3] + ' ' + b.warning)}`,
+        `DESCRIPTION:${escapeText((o.notice ? o.notice + '\n' : '') + b.info[3] + ' ' + b.warning)}`,
         'TRANSP:TRANSPARENT',
         'END:VEVENT',
       );
@@ -89,6 +90,7 @@ export function careIcs(plan: CarePlan, o: IcsOptions): string {
     if (!mc) break;
     const tasks = mc.tasks;
     const body = [
+      ...(o.notice ? [o.notice] : []),
       ...tasks.map((t) => {
         const who = t.plants.length ? ` (${t.plants.join(', ')})` : '';
         const yl = yearsLabel(t);

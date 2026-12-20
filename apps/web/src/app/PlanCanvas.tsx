@@ -294,7 +294,7 @@ export function PlanCanvas({ month }: { month: number }) {
     ? project.planting.beds.filter((b) => !years.some((y) => y.beds.some((q) => q.id === b.id)))
         .length
     : 0;
-  const keyShown = key.length > 0 && st.tool === 'select' && !desk;
+  const keyShown = key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
   const keyOpen = keyShown && (keyPref ?? size.w >= 700);
 
   // size tracking
@@ -364,7 +364,8 @@ export function PlanCanvas({ month }: { month: number }) {
       const dy = (r.height - last.height) / 2;
       last = r;
       if (!dx && !dy) return;
-      if (getState().aiPreview?.rhythmBed) {
+      const preview = getState().aiPreview;
+      if (preview?.rhythmBed || preview?.example) {
         queueMicrotask(fitDiff);
         return;
       }
@@ -439,8 +440,9 @@ export function PlanCanvas({ month }: { month: number }) {
     const ah = r.height - pad.t - pad.b;
     if (aw < 80 || ah < 80) return;
     // at least 4 m across, so a single plant isn't blown up to fill the screen
-    const w = Math.max(b.w, bed ? 0.1 : 4);
-    const h = Math.max(b.h, bed ? 0.1 : 4);
+    const minSpan = bed ? 0.1 : pv.example ? 10 : 4;
+    const w = Math.max(b.w, minSpan);
+    const h = Math.max(b.h, minSpan);
     const k = Math.max(2, Math.min(aw / w, ah / h, bed ? 240 : 80));
     setView({
       k,
@@ -2028,6 +2030,16 @@ export function PlanCanvas({ month }: { month: number }) {
                 transform={off(o.id)}
                 {...a11y(o.id, objectTypeById.get(o.typeId)?.name ?? o.typeId, plantSel)}
               >
+                {!desk && plantSel && o.typeId === 'bench' && (
+                  <rect
+                    class="bench-hit"
+                    x={o.at[0] - px(17)}
+                    y={o.at[1] - px(17)}
+                    width={px(34)}
+                    height={px(34)}
+                    fill="transparent"
+                  />
+                )}
                 <ObjectShape o={o} k={k} />
               </g>
             ))}
@@ -2193,6 +2205,7 @@ export function PlanCanvas({ month }: { month: number }) {
                       stroke={e?.edge}
                     />
                   )}
+                  {!desk && st.tool === 'select' && <MarkerHit x={x} y={y} id={d.id} />}
                   <circle
                     cx={x}
                     cy={y}
@@ -2209,6 +2222,11 @@ export function PlanCanvas({ month }: { month: number }) {
               );
             })}
           {placed.map((l) => (l.leaderFrom ? <Leader key={`ld-${l.key}`} l={l} /> : null))}
+          {!desk &&
+            st.tool === 'select' &&
+            placed
+              .filter((l) => l.cls.includes('lbl-num'))
+              .map((l) => <MarkerHit key={`hit-${l.key}`} x={l.x} y={l.y} id={l.key} />)}
           {placed.map((l) => (
             <ScreenLabel key={l.key} l={l} />
           ))}
@@ -2773,6 +2791,21 @@ function Leader({ l }: { l: PlacedLabel }) {
       <line x1={lf[0]} y1={lf[1]} x2={ex} y2={ey} class="leader" />
       <circle cx={lf[0]} cy={lf[1]} r="2" class="leader-dot" />
     </g>
+  );
+}
+
+function MarkerHit({ x, y, id }: { x: number; y: number; id: string }) {
+  return (
+    <rect
+      class="marker-hit"
+      data-id={id}
+      x={x - 16}
+      y={y - 16}
+      width="32"
+      height="32"
+      fill="transparent"
+      pointer-events="all"
+    />
   );
 }
 

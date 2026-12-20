@@ -796,7 +796,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
             )}
-            <DeltaTable p={p} />
+            {p.example ? <p>The planting stays the same.</p> : <DeltaTable p={p} />}
           </>
         )}
         {!compact && (

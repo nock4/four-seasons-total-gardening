@@ -218,9 +218,9 @@ export function Winter() {
             , {counts.collapsed} flattened, {counts.unknown} no record.
           </p>
           <small>
-            January records include estimates. Each plant or group counts once.{' '}
-            {cone && 'The gold wedge counts marks by their centres.'} Views don’t account for
-            obstacles.
+            Each patch or single plant counts once, even if the same kind grows elsewhere. January
+            records include estimates. {cone && 'The gold wedge counts marks by their centres.'}{' '}
+            Views don’t account for obstacles.
           </small>
           {saved.length > 0 && (
             <select

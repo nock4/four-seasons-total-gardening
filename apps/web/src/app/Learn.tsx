@@ -58,10 +58,11 @@ export function Learn() {
           const [title, copy] = lessons[id];
           return (
             <article key={id}>
-              <svg viewBox="0 0 64 56" aria-hidden="true">
+              <svg viewBox="0 0 64 56" aria-hidden="true" width="56" height="49">
                 <circle cx="32" cy="28" r="26" />
                 <path
                   d={art[id]}
+                  transform="translate(32 28) scale(.7) translate(-32 -28)"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
@@ -69,9 +70,14 @@ export function Learn() {
                 />
               </svg>
               <h2>{title}</h2>
-              <p>{copy}</p>
-              <button aria-label={`Show me: ${title}`} onClick={() => void lessonDemo(id)}>
-                Show me
+              <p id={`lesson-${id}`}>{copy}</p>
+              <button
+                class="link"
+                aria-describedby={`lesson-${id}`}
+                aria-label={`Show me: ${title}`}
+                onClick={() => void lessonDemo(id)}
+              >
+                Show me <span aria-hidden="true">›</span>
               </button>
             </article>
           );
