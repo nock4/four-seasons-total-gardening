@@ -79,3 +79,5 @@ Start at https://four-seasons-total-gardening.pages.dev/llms.txt. The production
 and `/schemas/species.schema.json`. Use `/data/us-mi-se/plants.json` and
 `/data/us-mi-se/objects.json` for public ids. Not checked does not mean safe.
 The full command schema includes edits that AI replies cannot use.
+
+Tell your AI what you saw this week. Use `get_observations` or `get_design_review` for dated marks on current planted groups. Compare first flowers with planned bloom months. Ask before proposing edits. Photos stay on this device. Free text stays out of these tools but travels in project files.

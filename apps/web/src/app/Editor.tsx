@@ -480,6 +480,15 @@ export function Editor() {
                   role="menuitem"
                   onClick={() => {
                     setMenu(false);
+                    setState({ dialog: 'observations' });
+                  }}
+                >
+                  Observations
+                </button>
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
                     setState({ dialog: 'phases' });
                   }}
                 >
@@ -804,6 +813,7 @@ export function Editor() {
 
       <InfoCard />
       {st.plantForm && <AddPlantForm />}
+      {(st.dialog === 'log' || st.dialog === 'observations') && <ObservationSheet />}
       {st.dialog === 'dims' && <DimsDialog />}
       {st.dialog === 'aerial' && <AerialDialog />}
       {st.dialog === 'restyle' && <RestyleDialog />}
@@ -1113,3 +1123,5 @@ function DimsDialog() {
     </div>
   );
 }
+
+import { ObservationSheet } from './Observations';

@@ -129,6 +129,7 @@ const definitions = {
   get_neighbour_check: [
     'Review signs of care, street heights and selected city guidance. Example: {}',
   ],
+  get_observations: ['Read dated garden marks by group. No photos or free text. Example: {}'],
   get_design_review: [
     'Check recorded bloom gaps, colour masses, layers and empty space. Example: {}',
   ],
@@ -406,6 +407,8 @@ export function createAgent(host: Host) {
         return sitePrep(project);
       case 'get_neighbour_check':
         return neighbourCheck(project, host.data.ctx);
+      case 'get_observations':
+        return { observations: agentObservations(s.project) };
       case 'get_design_review':
         return designReview(s, host.data.ctx);
       case 'get_plan_image': {
@@ -542,3 +545,5 @@ export function createAgent(host: Host) {
     }
   };
 }
+
+import { agentObservations } from '../core/observations';

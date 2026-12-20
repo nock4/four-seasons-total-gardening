@@ -28,6 +28,7 @@ const shared: ToolName[] = [
   'get_plan_summary',
   'get_checks',
   'get_totals',
+  'get_observations',
   'get_design_review',
   'get_allowed_commands',
   'list_plants',

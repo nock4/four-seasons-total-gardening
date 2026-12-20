@@ -2064,6 +2064,7 @@ export function PlanCanvas({ month }: { month: number }) {
             )}
           </g>
 
+          <ObservationLayer k={k} />
           {/* selection */}
           {!desk && sel && !st.aiPreview && (
             <Selection project={project} id={sel} k={k} offset={off(sel)} />
@@ -2895,3 +2896,5 @@ function PlanKey({
     </g>
   );
 }
+
+import { ObservationLayer } from './Observations';
