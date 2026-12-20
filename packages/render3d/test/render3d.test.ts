@@ -74,6 +74,10 @@ describe('scene builder', () => {
       if (o.userData.objectId) objectsDrawn.push(o.userData.objectId as string);
     });
     expect(objectsDrawn.sort()).toEqual(['bench-1', 'birdbath-1']);
+    const bench = group.children.find((m) => m.userData.objectId === 'bench-1')!;
+    expect(bench.children.length).toBeGreaterThanOrEqual(12);
+    expect(bench.children.every((m) => m.castShadow && m.receiveShadow)).toBe(true);
+    expect(bench.children.every((m) => m.userData.pick.itemId === 'bench-1')).toBe(true);
   });
 });
 
