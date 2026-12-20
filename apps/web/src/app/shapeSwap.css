@@ -17,6 +17,7 @@ dialog.shape-swap {
   margin: auto;
   width: min(94vw, 540px);
   max-height: 88dvh;
+  scroll-padding-block: 76px 32px;
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--line-strong);
@@ -30,6 +31,18 @@ dialog.shape-swap {
 dialog.shape-swap::backdrop {
   background: #302b2680;
 }
+@media (max-width: 600px) {
+  dialog.shape-swap {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+  }
+}
 .shape-swap .swap-head {
   position: sticky;
   top: 0;
@@ -40,6 +53,12 @@ dialog.shape-swap::backdrop {
 .shape-swap section {
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
+}
+.infocard:has(dialog.shape-swap[open]) footer {
+  display: none;
+}
+.shape-swap section:last-of-type {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
 }
 .shape-swap section:first-of-type {
   background: var(--paper);

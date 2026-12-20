@@ -163,6 +163,12 @@ export function synonymSummary(syn: string[], show = 2): { shown: string[]; more
 }
 
 /** Cautions sorted toxicity first. */
+export function michiganCaution(text: string) {
+  return text.replace(
+    /^Minnesota special concern does not establish Michigan status[. (]+Buy nursery-propagated; Michigan protection status unknown\.\)?$/,
+    'Michigan status not checked. Buy nursery-propagated plants.',
+  );
+}
 export function sortedCautions(s: Species): NonNullable<Species['cautions']> {
   const order = ['toxicity', 'look-alike', 'spread', 'dioecious', 'other'];
   return [...(s.cautions ?? [])].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));

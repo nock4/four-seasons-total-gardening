@@ -1,3 +1,4 @@
+import { suggestRhythms, rhythms } from '@fstg/engine';
 import { findSwaps } from '../core/swaps';
 import { Command } from '@fstg/schemas';
 import { checks, designReview } from './review';
@@ -60,6 +61,12 @@ const views = ['whole', 'month', 'bed', 'rect', 'winter-ink'];
 const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 10000;
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const definitions = {
+  suggest_rhythms: [
+    'Compare the same plants and counts. Pin group IDs. Preview one commands array with propose_changes. Example: {"bedId":"walk-bed"}',
+    object({ bedId: { type: 'string' }, pins: { type: 'array', items: { type: 'string' } } }, [
+      'bedId',
+    ]),
+  ],
   find_swaps: [
     'Compare Michigan natives by shape, height, bloom and marked conditions. Example: {"itemId":"wild-bergamot-ribbon"}',
     object({ itemId: { type: 'string' } }, ['itemId']),
@@ -188,6 +195,37 @@ export function createAgent(host: Host) {
         return { summary: projectSummary(project, report, host.data) };
       case 'get_checks':
         return { issues: checks(report) };
+      case 'suggest_rhythms': {
+        const { bedId, pins = [] } = input as Record<string, unknown>;
+        const bed = project.planting.beds.findIndex((b) => b.id === bedId) + 1;
+        if (
+          !bed ||
+          typeof bedId !== 'string' ||
+          !Array.isArray(pins) ||
+          !pins.every((id) => typeof id === 'string')
+        )
+          return invalid;
+        const { groups, counts, alternatives } = suggestRhythms(
+          project,
+          host.data.ctx,
+          bedId,
+          pins,
+        );
+        if (groups.some((g) => g.speciesId.startsWith('user:')))
+          return { error: 'Compare custom plants in the garden instead.' };
+        return {
+          groups,
+          counts,
+          message: alternatives.length ? undefined : 'This bed only fits one good arrangement',
+          alternatives: alternatives.map((a) => ({
+            ...a,
+            description: rhythms[a.rhythm],
+            image: picture(previewCommands(project, a.commands, host.data.ctx)!, host.data.ctx, {
+              bed,
+            }).image,
+          })),
+        };
+      }
       case 'find_swaps': {
         const { itemId } = input as Record<string, unknown>;
         return typeof itemId === 'string' ? (findSwaps(project, itemId) ?? invalid) : invalid;

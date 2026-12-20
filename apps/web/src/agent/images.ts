@@ -16,7 +16,8 @@ import type { Project, Vec2 } from '@fstg/schemas';
 import type { Session } from '../core/session';
 import type { AiData, PlanDiff } from '../core/ai';
 import { itemPoints, locate } from '../core/edit';
-import { plantKey } from '../core/key';
+import { plantKey, type KeyEntry } from '../core/key';
+import { driftPath, matrixPlugs } from '../core/sketch';
 import { rectPoly } from '../core/projectFile';
 import { months, monthState } from '../core/seasons';
 import { catalog } from './review';
@@ -95,6 +96,7 @@ export function drawPlan(
   canvas = document.createElement('canvas'),
   cone?: Cone,
   units: UnitSystem = 'm',
+  comparison?: { key: KeyEntry[]; pins: string[] },
 ) {
   const winter = view === 'winter-ink';
   const c = compute(p, ctx);
@@ -108,13 +110,13 @@ export function drawPlan(
             ...(p.site.rightOfWay ?? []),
             ...(winter ? [] : c.trees.flatMap((t) => disk(t.at, t.crown / 2).flatMap(ringToVecs))),
           ],
-      0.6,
+      comparison ? 0.1 : 0.6,
     );
   const { x, y, w, h } = box;
   const clip = shapeOf(rectPoly(x, y, w, h));
   const k = 1200 / Math.max(w, h);
   canvas.width = Math.ceil(w * k) + 32;
-  canvas.height = Math.ceil(h * k) + 76;
+  canvas.height = Math.ceil(h * k) + (comparison ? 32 : 76);
   const g = canvas.getContext('2d')!;
   g.fillStyle = winter ? '#fafaf5' : paper;
   g.fillRect(0, 0, canvas.width, canvas.height);
@@ -122,13 +124,14 @@ export function drawPlan(
   g.font = winter ? 'italic 27px "Xanh Mono",serif' : 'bold 23px sans-serif';
   const dimensions = `${fmtLen(w, units)} × ${fmtLen(h, units)}`;
   if (winter) canvas.setAttribute('aria-label', `January plan · ${dimensions}`);
-  g.fillText(
-    `${winter ? 'January · Winter ink' : month ? months[month - 1] : 'Garden plan'}    ${dimensions}    ↑ N`,
-    16,
-    38,
-    canvas.width - 32,
-  );
-  g.translate(16, 60);
+  if (!comparison)
+    g.fillText(
+      `${winter ? 'January · Winter ink' : month ? months[month - 1] : 'Garden plan'}    ${dimensions}    ↑ N`,
+      16,
+      38,
+      canvas.width - 32,
+    );
+  g.translate(16, comparison ? 16 : 60);
   g.scale(k, k);
   g.translate(-x, -y);
   g.beginPath();
@@ -176,7 +179,7 @@ export function drawPlan(
   paint(c.rain, '#b9d6df');
   paint(c.pathUnion, '#ddd1bc');
   const marks: Vec2[] = [];
-  const key = new Map(plantKey(p, report.totals, byId).map((e) => [e.id, e]));
+  const key = new Map((comparison?.key ?? plantKey(p, report.totals, byId)).map((e) => [e.id, e]));
   const legend = new Map<string, object>();
   const groups: { plant: string; bounds: number[]; countInGroup: number }[] = [];
   function plant(id: string, shape: Shape, count: number, canopy = false, centre?: Vec2) {
@@ -231,7 +234,47 @@ export function drawPlan(
     paint(shape, colour, canopy ? '#365631' : '#594d45', canopy ? 3 : 1.3);
     g.globalAlpha = 1;
   }
-  for (const m of [...c.matrix, ...c.drifts]) plant(m.speciesId, m.shape, m.count);
+  for (const m of [...c.matrix, ...c.drifts]) {
+    if (!comparison) {
+      plant(m.speciesId, m.shape, m.count);
+      continue;
+    }
+    if (!m.count || !intersection(m.shape, clip).length) continue;
+    const e = key.get(m.speciesId)!;
+    groups.push({
+      plant: m.speciesId,
+      bounds: bbox(m.shape.flatMap(ringToVecs)),
+      countInGroup: m.count,
+    });
+    if ('density' in m && typeof m.density === 'number') {
+      paint(m.shape, e.colour, e.edge, 2);
+      g.save();
+      g.clip('evenodd');
+      g.beginPath();
+      const step = 1 / Math.sqrt(m.density),
+        r = step * 0.37;
+      if (m.count < 2500)
+        for (const [a, b] of matrixPlugs(m.shape, step)) {
+          g.moveTo(a - r, b);
+          g.quadraticCurveTo(a, b, a, b + r);
+          g.lineTo(a, b - r);
+          g.moveTo(a, b + r);
+          g.quadraticCurveTo(a, b, a + r, b - 0.4 * r);
+        }
+      g.strokeStyle = e.edge;
+      g.lineWidth = 3 / k;
+      g.lineCap = 'round';
+      g.stroke();
+      g.restore();
+    } else {
+      const path = new Path2D(driftPath(p.planting.drifts[m.index]!.polygon, 0.55));
+      g.fillStyle = e.colour;
+      g.fill(path);
+      g.strokeStyle = e.edge;
+      g.lineWidth = 4 / k;
+      g.stroke(path);
+    }
+  }
   for (const q of [...c.points, ...c.shrubs])
     plant(
       q.speciesId,
@@ -239,7 +282,9 @@ export function drawPlan(
         q.at,
         Math.max(
           4 / k,
-          (byId.get(q.speciesId)?.size.spread ?? 0.4) * (q.kind === 'woody' ? 0.5 : 0.25),
+          q.id.startsWith('rhythm-group-')
+            ? (byId.get(q.speciesId)?.size.spacing ?? 0.4) * 0.48
+            : (byId.get(q.speciesId)?.size.spread ?? 0.4) * (q.kind === 'woody' ? 0.5 : 0.25),
         ),
       ),
       1,
@@ -247,13 +292,38 @@ export function drawPlan(
       q.at,
     );
   for (const t of c.trees) plant(t.speciesId ?? '', disk(t.at, t.crown / 2), 1, true, t.at);
+  if (comparison) {
+    canvas.dataset.groups = JSON.stringify(groups);
+    canvas.dataset.pins = String(comparison.pins.length);
+    for (const id of comparison.pins) {
+      const patch = [...c.drifts, ...c.matrix].find((d) => d.id === id);
+      const at = patch
+        ? pointOnSurface(patch.shape)
+        : [...c.points, ...c.shrubs, ...c.trees].find((pt) => pt.id === id)?.at;
+      if (!at) continue;
+      g.save();
+      g.translate(...at);
+      g.scale(4 / k, 4 / k);
+      g.beginPath();
+      g.arc(0, 0, 11, 0, 2 * Math.PI);
+      g.fillStyle = ink;
+      g.fill();
+      g.strokeStyle = paper;
+      g.lineWidth = 1;
+      g.stroke();
+      g.rotate(0.45);
+      g.fillStyle = paper;
+      g.fill(new Path2D('M-4 -6H4L3 -4V0L6 2H1L0 8L-1 2H-6L-3 0V-4Z'));
+      g.restore();
+    }
+  }
   const beds: number[] = [];
   p.planting.beds.forEach((b, i) => {
     const portion = intersection(shapeOf(b.polygon), clip);
     if (!area(portion)) return;
     beds.push(i + 1);
     paint(shapeOf(b.polygon), 'transparent', ink, 2);
-    if (area(portion) * k * k > 2000) {
+    if (!comparison && area(portion) * k * k > 2000) {
       let at = pointOnSurface(portion);
       if (winter) {
         const [left, top, right] = bbox(portion.flatMap(ringToVecs));

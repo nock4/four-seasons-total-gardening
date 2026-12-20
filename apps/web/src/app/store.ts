@@ -108,6 +108,7 @@ export type Panel = 'plants' | 'details' | 'totals' | 'checks' | 'ai';
 
 /** A pasted AI reply being previewed on the plan (nothing applied yet). */
 export interface AiPreview {
+  rhythmBed?: string;
   winterAccent?: boolean;
   swapSafety?: string;
   project: Project;
@@ -121,6 +122,7 @@ export interface AiPreview {
 
 export interface State {
   winterBed?: number;
+  rhythmBed?: string;
   agentConnected?: boolean;
   screen: 'start' | 'editor' | 'wizard' | 'starters' | 'firstrun' | 'summary';
   session: Session | null;

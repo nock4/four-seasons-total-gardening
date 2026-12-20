@@ -106,6 +106,8 @@ Browser tools return `{image: {type: 'image', mimeType: 'image/png', data, width
 - `get_design_review({})`: check issues, monthly colour counts, height samples and unassigned ground. A recorded gap means no recorded bloom, not proven absence. Never infer safety from missing data.
 - `propose_changes` normally returns `status:'preview'`, `before` and `after` in the same frame. Critique them now, without clicking. This is not approval. For a blocking call use `waitForDecision:true` to receive pictures with the final decision. Re-read the plan after approval.
 
+`suggest_rhythms({bedId:'walk-bed', pins:[]})` returns group IDs, shared counts and alternative PNGs with commands. Pin original group IDs to hold them still. Offer the gardener a choice, then pass one commands array unchanged to `propose_changes`. Apply saves the choice as a design note, not a site condition. Look for `designPreference` in `get_design_review` before designing another bed.
+
 ## Set up your AI once
 
 In Ask AI, expand **Set up your AI once**. Copy the instructions into a Claude Project,

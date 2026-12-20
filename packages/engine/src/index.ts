@@ -8,3 +8,4 @@ export * from './check';
 export * from './execute';
 export * from './objects';
 export * from './style';
+export * from './rhythm';

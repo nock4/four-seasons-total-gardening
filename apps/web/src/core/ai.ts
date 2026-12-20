@@ -98,12 +98,15 @@ export const ASK_TEMPLATES: AskTemplate[] = [
   },
 ];
 
+import { rhythmPreference } from '@fstg/engine';
 /** Plain-words summary of the project for the brief. */
 export function projectSummary(p: Project, report: ValidationReport, data: AiData): string {
   const sp = new Map(data.species.map((s) => [s.id, s]));
   const name = (id: string) =>
     id.startsWith('user:') ? 'custom plant' : (sp.get(id)?.commonName ?? 'unknown plant');
   const lines: string[] = [];
+  const pref = rhythmPreference(p);
+  if (pref) lines.push(`Design preference: ${pref.rhythm}. ${pref.notes}.`);
   const [lx0, ly0, lx1, ly1] = bbox(p.site.lot);
   lines.push(
     `Lot: about ${r1(lx1 - lx0)} m wide (x ${r1(lx0)} to ${r1(lx1)}) and ${r1(ly1 - ly0)} m deep (y ${r1(ly0)} to ${r1(ly1)}).`,

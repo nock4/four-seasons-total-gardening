@@ -43,6 +43,7 @@ import {
   partlyEstimated,
   shadeText,
   sortedCautions,
+  michiganCaution,
   sourceName,
   spreadText,
   synonymSummary,
@@ -745,7 +746,7 @@ export function InfoCard() {
                   <span class="ci" aria-hidden="true">
                     {CAUTION_ICON[c.kind] ?? '•'}
                   </span>{' '}
-                  {c.text}{' '}
+                  {michiganCaution(c.text)}{' '}
                   {c.src === 'estimate' ? (
                     <span class="src est">estimate</span>
                   ) : c.src !== 'fstg-kit' ? (
@@ -994,7 +995,7 @@ export function InfoCard() {
               <ul>
                 {cites.map(([path, c]) => (
                   <li key={path}>
-                    <strong>{path}</strong>: {c.text}{' '}
+                    <strong>{path}</strong>: {michiganCaution(c.text)}{' '}
                     <span class={`src${c.confidence === 'medium' ? ' est' : ''}`}>
                       {c.confidence === 'high' ? 'research' : 'research, estimate'}
                     </span>{' '}

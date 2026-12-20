@@ -26,7 +26,9 @@ for (const native of [true, false])
       });
     }, native);
     await page.goto('/');
-    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 12 : 0);
+    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 13 : 0);
+    if (native)
+      expect(await page.evaluate(() => window.captured.has('suggest_rhythms'))).toBe(true);
     await page.getByRole('button', { name: /Explore the demo yard/ }).click();
     await expect(page.locator('.topbar')).toBeVisible();
     const call = (name: ToolName, input: object = {}) =>

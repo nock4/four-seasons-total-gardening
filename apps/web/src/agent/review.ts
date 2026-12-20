@@ -4,6 +4,7 @@ import {
   compute,
   contains,
   pointOnSurface,
+  rhythmPreference,
   shapeOf,
   type EngineContext,
 } from '@fstg/engine';
@@ -76,6 +77,7 @@ export function designReview(
   });
   const items = winterItems(c);
   return {
+    designPreference: rhythmPreference(p) ?? null,
     winterStructure: {
       method:
         'January records including estimates. One per plant, tree or planted group. 60 degree cones by representative point, no occlusion. Unknown is not absence.',

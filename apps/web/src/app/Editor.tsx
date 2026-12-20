@@ -10,6 +10,7 @@ import { parseLen, toDisplay } from '../core/units';
 import { LIGHT_DEFAULT_HOURS, LIGHT_LABEL } from '../core/plants';
 import { PlanCanvas } from './PlanCanvas';
 import { SeasonBar } from './Seasons';
+import { RhythmCompare } from './RhythmCompare';
 import { Winter } from './Winter';
 import { InfoCard, Palette } from './Plants';
 import { Checks, Details, Totals } from './Panels';
@@ -92,6 +93,7 @@ export function Editor() {
   const [menu, setMenu] = useState(false);
   const [month, choose] = useState(() => new Date().getMonth() + 1);
   useLayoutEffect(() => {
+    if (st.aiPreview?.rhythmBed) choose(0);
     if (st.aiPreview?.winterAccent) choose(1);
   }, [st.aiPreview]);
   const previewMonth = st.view === 'plan' && !st.sunStudy ? month : 0;
@@ -642,6 +644,7 @@ export function Editor() {
       )}
       {desk && st.shell.lOpen && <LayersPanel />}
 
+      {st.rhythmBed && <RhythmCompare bedId={st.rhythmBed} />}
       {st.winterBed !== undefined && <Winter />}
       <div class="plan-frame">
         {st.view === 'plan' && !st.sunStudy && (

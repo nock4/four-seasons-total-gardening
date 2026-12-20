@@ -33,8 +33,14 @@ const choices = [
     action: 'Create a Gemini Gem',
   },
 ];
-const text = setupInstructions({ objectTypes: objects, styles, starters });
+import { useStore } from './store';
+import { rhythmPreference } from '@fstg/engine';
 export function Setup() {
+  const project = useStore().session?.project;
+  const pref = project && rhythmPreference(project);
+  const text =
+    setupInstructions({ objectTypes: objects, styles, starters }) +
+    (pref ? `\nDesign preference: ${pref.rhythm}. ${pref.notes}.` : '');
   const [choice, setChoice] = useState(0);
   const [status, setStatus] = useState('');
   const vendor = choices[choice]!;
