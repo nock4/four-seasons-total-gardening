@@ -97,7 +97,9 @@ export function Editor() {
   const strip = useRef<HTMLDivElement>(null);
   const [noTips, setNoTips] = useState(tipsOff);
   const [menu, setMenu] = useState(false);
-  const [month, choose] = useState(() => new Date().getMonth() + 1);
+  const [month, choose] = useState(() =>
+    s.project.id === 'demo-prairie' ? 7 : new Date().getMonth() + 1,
+  );
   useLayoutEffect(() => {
     if (st.aiPreview?.rhythmBed) choose(0);
     if (st.aiPreview?.winterAccent) choose(1);

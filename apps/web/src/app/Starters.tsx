@@ -3,6 +3,7 @@
  * print sheet, and the "Goes well with" list on plant cards. Every change runs as a command.
  */
 import { useMemo, useState } from 'preact/hooks';
+import { Tip } from './Tip';
 import type { Project, Species, Starter, ValidationReport } from '@fstg/schemas';
 import { conditionsAt, executeAll, findItem } from '@fstg/engine';
 import { saveProject } from '../core/storage';
@@ -148,6 +149,7 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
     <section aria-labelledby="starter-h" class="starter-detail">
       <h2 id="starter-h">{st.name}</h2>
       <p>{st.summary}</p>
+      {st.id === 'prairie-matrix' && <Tip feature="showcase" />}
       <p class="small">
         <strong>Suits:</strong> {suitsText(st)}
         {st.site.roadSalt ? ' · next to a salted road or sidewalk' : ''}
@@ -293,6 +295,18 @@ export function StarterSummary(props: {
       {st.notes.length > 0 && (
         <>
           <h3>Good to know</h3>
+          {st.id === 'prairie-matrix' && (
+            <p>
+              About this garden:{' '}
+              <a
+                href="https://www.phaidon.com/agenda/design/2023/March/03/piet-oudolf-on-climate-change-working-with-starchitects-and-his-increasingly-complex-planting-schemes/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Piet Oudolf on matrix planting
+              </a>
+            </p>
+          )}
           <ul class="small notes">
             {st.notes.map((n) => (
               <li key={n}>{n}</li>

@@ -9,7 +9,7 @@ import { deleteProject, type SavedProjectMeta } from '../core/storage';
 import { newProject } from '../core/projectFile';
 import { parseLen, toDisplay, type UnitSystem } from '../core/units';
 import { Learn } from './Learn';
-import { importFile, listProjects, openDemo, openSaved } from './files';
+import { importFile, listProjects, openDemo, openSaved, openShowcase } from './files';
 import { getState, openProject, setState, toast, useStore } from './store';
 import { saveProject } from '../core/storage';
 import { AboutSheet, HelpSheet } from './Welcome';
@@ -118,6 +118,9 @@ export function Start() {
             </nav>
             {more && (
               <nav id="start-more" class="start-links more" aria-label="More ways to start">
+                <button class="link" onClick={() => void openShowcase()}>
+                  Explore the showcase garden
+                </button>
                 <button class="link" onClick={() => fileRef.current?.click()}>
                   Open a file
                 </button>

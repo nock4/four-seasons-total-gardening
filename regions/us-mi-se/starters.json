@@ -447,5 +447,38 @@
       "Renting? Ask first, and grow it where it can be dug up and moved if you leave.",
       "Water twice a week for the first month, then weekly through the first summer."
     ]
+  },
+  {
+    "schema": "fstg.starter",
+    "version": 1,
+    "id": "prairie-matrix",
+    "name": "Prairie matrix (in the spirit of Piet Oudolf)",
+    "summary": "Prairie dropseed runs through the whole bed. Watch for yellow umbels in spring, pink buttons and pale spires in July, then purple daisies among the seed heads in October.",
+    "suits": { "light": ["full"], "moisture": ["medium"], "textures": ["loam"] },
+    "site": { "sunHours": 8, "moisture": "medium", "texture": "loam", "drainage": "moderate" },
+    "bed": { "width": 11, "depth": 7, "shape": "kidney", "label": "Prairie" },
+    "layout": {
+      "fractions": { "matrix": 0.6, "drifts": 0.4, "woody": 0 },
+      "matrixSpecies": ["prairie-dropseed"],
+      "pools": [
+        {
+          "role": "high summer",
+          "weight": 5,
+          "species": ["wild-bergamot", "orange-coneflower", "culvers-root"]
+        },
+        { "role": "first flowers", "weight": 2, "species": ["golden-alexanders"] },
+        { "role": "autumn", "weight": 3, "species": ["new-england-aster", "showy-goldenrod"] }
+      ],
+      "scatterSpecies": ["rattlesnake-master"],
+      "shape": "ribbons"
+    },
+    "reasons": {
+      "prairie-dropseed": "Fine blades tie the separate groups together.",
+      "rattlesnake-master": "Round flower heads rise above the grass."
+    },
+    "notes": [
+      "Leave the stems standing until spring.",
+      "Not designed or endorsed by Piet Oudolf; Michigan natives only."
+    ]
   }
 ]

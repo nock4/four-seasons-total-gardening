@@ -49,6 +49,15 @@ async function keepBackdropOnDevice(p: Project): Promise<Project> {
   }
 }
 
+export async function openShowcase() {
+  const { showcase, showcaseId } = await import('../core/showcase');
+  await flushSave();
+  const saved = await loadProject(showcaseId).catch(() => null);
+  const p = saved ?? showcase(ctx);
+  if (!saved) await saveProject(p);
+  openProject(p);
+}
+
 export async function openDemo(): Promise<void> {
   await flushSave();
   const saved = await loadProject(DEMO_ID).catch(() => null);
