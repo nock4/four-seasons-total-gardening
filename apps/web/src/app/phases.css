@@ -114,7 +114,27 @@
   }
 }
 .phase-key span {
-  border-bottom: 5px solid;
+  border-left: 5px solid;
+  padding-left: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.phase-key .unphased {
+  border-left: 2px dashed var(--ink);
+}
+.phase-key small,
+.phase-cost {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+.phase-key:has(span) {
+  max-width: calc(100% - 16px);
+  flex-wrap: wrap;
+  max-height: 110px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
 }
 @media screen and (max-width: 700px) {
   .phase-sheet main {

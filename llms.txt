@@ -3,6 +3,10 @@
 > Free, open-source browser app for designing native gardens (Michigan first), by hand or
 > by prompting AI. Every edit is a typed JSON command validated by one rules engine.
 
+## Desktop agents
+
+[Use a desktop AI app](https://four-seasons-total-gardening.pages.dev/agents/LOCAL-MCP.md) with a saved garden. Call get_checks before critique. Use render_plan_png for a picture and key. Ask before writing a proposal copy.
+
 ## Browser agents
 
 Read get_phases() for annual estimates. To fit whole beds to yearly limits, call propose_phasing({startYear:2028,budget:1000,hours:40,priority:"front"}). Use "impact" for largest area first. Supply budget or hours. Wait for gardener approval; never click Apply.

@@ -24,6 +24,19 @@ test('Phase it, tint beds, buy for one year and preview a new budget', async ({ 
         {
           type: 'addBed',
           bed: {
+            id: 'future-bed',
+            polygon: [
+              [1, 1],
+              [3, 1],
+              [3, 3],
+              [1, 3],
+            ],
+            label: 'Future bed',
+          },
+        },
+        {
+          type: 'addBed',
+          bed: {
             id: 'tree-bed',
             polygon: [
               [9, 3],
@@ -40,14 +53,20 @@ test('Phase it, tint beds, buy for one year and preview a new budget', async ({ 
   expect(proposal).toMatchObject({ status: 'preview' });
   await page.getByRole('button', { name: 'Apply changes', exact: true }).click();
   await menu(/Phase it/);
-  await page.getByLabel(/Yearly budget/).fill('1200');
+  await page.getByLabel(/Yearly budget/).fill('1000');
   await page.getByLabel('Planting starts').fill('2028');
   await shot('setup');
   await expect(page.locator('.phase-sheet article').nth(1)).toBeVisible();
+  await expect(page.locator('.phase-sheet')).toContainText('Oct 15, 2027');
+  await expect(page.locator('.phase-sheet')).toContainText(
+    'over your $1,000 limit (high estimate)',
+  );
   await page.locator('.phase-sheet h2').evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await shot('summary');
   await page.getByRole('button', { name: 'Save & show phases' }).click();
   await expect(page.locator('[data-phase="2"]').first()).toBeVisible();
+  await expect(page.locator('.phase-key')).toContainText('Not phased');
+  await expect(page.locator('.phase-key')).toContainText(/Year 1 · 1 bed\$/);
   await expect(page.locator('.toast')).toHaveCount(0, { timeout: 10000 });
   await shot('plan');
   const read = () => page.evaluate(() => window.fstgAgent!.callTool('get_phases'));

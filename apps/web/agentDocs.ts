@@ -40,7 +40,11 @@ export function agentDocs(): Plugin {
     name: 'fstg-agent-docs',
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (/^\/(agents\/commands\.md|AGENTS\.md|llms(-full)?\.txt)(\?|$)/.test(req.url ?? ''))
+        if (
+          /^\/(agents\/(commands|LOCAL-MCP)\.md|AGENTS\.md|llms(-full)?\.txt)(\?|$)/.test(
+            req.url ?? '',
+          )
+        )
           res.setHeader('Content-Type', 'text/plain; charset=utf-8');
         next();
       });
@@ -49,10 +53,11 @@ export function agentDocs(): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'agents/index.html',
-        source: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Garden tools for browser agents</title><main><h1>Garden tools for browser agents</h1><p>Open a garden in <a href="/">the planner</a>. Use WebMCP or inspect window.fstgAgent.tools in that tab.</p><p>Example: <code>await window.fstgAgent.callTool('get_plan_summary', {})</code></p><p>Read get_allowed_commands before propose_changes. Let the gardener choose Apply or Reject. Never click for them.</p><a href="/llms-full.txt">Tool guide</a> · <a href="/agents/commands.md">Allowed edits</a></main></html>`,
+        source: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Garden tools for browser agents</title><main><h1>Garden tools for browser agents</h1><p>Open a garden in <a href="/">the planner</a>. Use WebMCP or inspect window.fstgAgent.tools in that tab.</p><p>Example: <code>await window.fstgAgent.callTool('get_plan_summary', {})</code></p><p>Read get_allowed_commands before propose_changes. Let the gardener choose Apply or Reject. Never click for them.</p><a href="/llms-full.txt">Tool guide</a> · <a href="/agents/commands.md">Allowed edits</a><p><a href="/agents/LOCAL-MCP.md">Use a desktop AI app</a> with a saved garden.</p></main></html>`,
       });
       const files: Record<string, string> = {
         'AGENTS.md': read('AGENTS.md'),
+        'agents/LOCAL-MCP.md': read('docs/agents/LOCAL-MCP.md'),
         'agents/commands.md':
           commands() +
           '\n\n## Open this plan\n' +
