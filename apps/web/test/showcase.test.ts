@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest';
 import {
   area,
+  minRotatedRect,
   compute,
   contains,
   shapeOf,
@@ -47,6 +48,33 @@ it('threads a native grass matrix through repeated drifts and scattered accents'
   const repeats = p.planting.drifts.filter((d) => d.speciesId === 'culvers-root');
   expect(repeats.some((d) => d.polygon[0]![1] < 15)).toBe(true);
   expect(repeats.some((d) => d.polygon[0]![1] > 24)).toBe(true);
+});
+it('repeats ribbons on both banks with satellites and open pockets between colonies', () => {
+  const { drifts, beds, plants, scatter } = showcase(ctx).planting;
+  expect(drifts.length).toBeGreaterThan(34);
+  const long = drifts.filter((d) => {
+    const [l, w] = minRotatedRect(shapeOf(d.polygon));
+    return l / w >= 3;
+  });
+  expect(long.length).toBeGreaterThan(drifts.length / 2);
+  for (const bed of beds) {
+    const bank = drifts.filter((d) => d.id.startsWith(`${bed.id}.`));
+    expect(bank.filter((d) => d.speciesId === 'wild-bergamot').length).toBeGreaterThanOrEqual(3);
+    const singles = plants.filter((p) => contains(shapeOf(bed.polygon), p.at));
+    expect(
+      singles.filter((p) =>
+        bank.some(
+          (d) => d.speciesId === p.speciesId && distanceToShape(shapeOf(d.polygon), p.at) < 1,
+        ),
+      ).length,
+    ).toBeGreaterThan(3);
+  }
+  const points = scatter.flatMap((s) => s.points);
+  const patches = beds.flatMap((b) =>
+    b.polygon.map(([x, y]) => points.filter(([u, v]) => Math.hypot(u - x, v - y) < 1.8).length),
+  );
+  expect(Math.min(...patches)).toBe(0);
+  expect(Math.max(...patches)).toBeGreaterThanOrEqual(4);
 });
 it('keeps the summer and fall flowers in the smaller ready-made preview', () => {
   const p = plantedStarter(
