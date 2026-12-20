@@ -165,7 +165,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
     issues.push({ code, severity: 'info', message, ...(itemId ? { itemId } : {}) });
 
   for (const id of speciesIdsUsed(p))
-    if (!ctx.species[id]) E('E_SPECIES', `unknown species id "${id}"`);
+    if (!ctx.species[id]) E('E_SPECIES', 'A plant in this plan is missing from the plant list.');
   if (issues.length) return { ok: false, issues, totals: null };
 
   const used = new Set(speciesIdsUsed(p));
@@ -187,7 +187,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
     else W('W_NOT_NATIVE', `${s.commonName} is not native here`);
   }
   for (const d of p.planting.drifts)
-    if (!isSimple(d.polygon)) E('E_GEOM', `drift ${d.id} outline crosses itself`, d.id);
+    if (!isSimple(d.polygon)) E('E_GEOM', 'A plant patch outline crosses itself.', d.id);
 
   const c: Computed = compute(p, ctx);
   const { hard, region } = c;
@@ -217,15 +217,17 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
       const db = c.drifts[b]!;
       const ov = area(intersection(da.shape, db.shape));
       if (ov > K.AREA_TOL)
-        E('E_OVERLAP', `drifts ${da.id} and ${db.id} overlap by ${f2(ov)} m²`, db.id);
+        E(
+          'E_OVERLAP',
+          `The patches of ${speciesOf(ctx, da.speciesId).commonName} and ${speciesOf(ctx, db.speciesId).commonName} overlap by ${f2(ov)} m²`,
+          db.id,
+        );
     }
 
-  const aspects: number[] = [];
-  const shares: number[] = [];
   for (const d of c.drifts) {
     const s = speciesOf(ctx, d.speciesId);
     const g = d.shape;
-    const name = `${s.commonName} ${d.count} (${d.id})`;
+    const name = `${s.commonName} patch`;
     const onHard = area(intersection(g, hard));
     if (onHard > K.AREA_TOL) E('E_HARDSCAPE', `${name} overlaps paving by ${f2(onHard)} m²`, d.id);
     const outside = area(difference(g, region));
@@ -275,7 +277,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
       W('W_SHRUB', `${name} sits ${f2(underShrub)} m² under a shrub`, d.id);
     const [long, short] = minRotatedRect(g);
     const aspect = long / Math.max(K.MIN_RECT_SIDE, short);
-    aspects.push(aspect);
+
     const ring = exterior(g);
     // only drifts whose box comes within the shared-edge buffer can share an edge
     const [bx0, by0, bx1, by1] = bbox(outerRings(g).flat());
@@ -288,11 +290,11 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
     const len = ringLength(ring);
     const shared =
       others.length && len ? ringLengthInside(ring, buffer(others, K.SHARED_BUFFER)) / len : 0;
-    shares.push(shared);
+
     if (shared < K.SHARED_MIN)
-      W('W_PILL', `${name} is isolated (shares no edge with another drift)`, d.id);
+      W('W_PILL', `${name} stands alone. Try bringing it closer to another patch.`, d.id);
     if (aspect < K.BLOB_ASPECT)
-      W('W_BLOB', `${name} is blob-shaped (aspect ${f1(aspect)}); long sweeps read better`, d.id);
+      W('W_BLOB', `${name} is round. Try stretching it into a long sweep.`, d.id);
     if (s.lightLevels?.length === 1 && s.lightLevels[0] === 'full' && d.area) {
       if (area(intersection(g, shade)) / d.area > 0.5)
         W('W_SHADE', `${name} is a sun plant mostly under a tree crown`, d.id);
@@ -325,7 +327,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
   const fitSeen = new Set<string>();
   for (const pt of [...c.shrubs, ...c.points]) {
     const s = speciesOf(ctx, pt.speciesId);
-    const where = `${pt.kind} ${s.commonName} at (${f1(pt.at[0])}, ${f1(pt.at[1])})`;
+    const where = s.commonName;
     if (contains(hardCore, pt.at)) E('E_HARDSCAPE', `${where} is on paving`, pt.id);
     if (!contains(regionGrown, pt.at)) E('E_OUTSIDE', `${where} is outside the lot`, pt.id);
     const r = pt.kind === 'woody' ? s.spread / 2 : 0;
@@ -393,9 +395,9 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
 
   for (const o of c.objects) {
     const out = area(difference(o.shape, buffer(region, K.REGION_GROW)));
-    if (out > K.AREA_TOL) W('W_OBJECT_OUTSIDE', `${o.typeId} ${o.id} sticks out of the lot`, o.id);
+    if (out > K.AREA_TOL) W('W_OBJECT_OUTSIDE', 'Part of this object is outside the lot.', o.id);
     if (ctx.objects && !ctx.objects[o.typeId])
-      W('W_OBJECT_TYPE', `${o.id}: unknown object type "${o.typeId}"`, o.id);
+      W('W_OBJECT_TYPE', 'This object is missing from the catalogue.', o.id);
   }
   const t = totals(p, ctx, c);
   if (t.stones > K.MAX_STONES)
@@ -405,7 +407,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
     const st = pathStones(path.line, path.step ?? K.DEFAULT_STONE_STEP).find((q) =>
       contains(hardCore, q),
     );
-    if (st) W('W_STONE', `stepping stone at (${f1(st[0])}, ${f1(st[1])}) is on paving`, path.id);
+    if (st) W('W_STONE', 'A stepping stone is on paving.', path.id);
   }
   if (t.areas.remainder > K.REMAINDER_WARN)
     W('W_REMAINDER', `${f1(t.areas.remainder)} m² of the yard is not bed, lawn, path or paving`);
@@ -426,15 +428,12 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
     const where = `${lightWords(cond.sunHours)}${cond.moisture ? ` with ${cond.moisture === 'wet' ? 'ground that stays wet' : `${cond.moisture} ground`}` : ''}`;
     I(
       'I_FEW_KINDS',
-      `Only ${fit.length} plant${fit.length === 1 ? '' : 's'} in the Michigan list so far suit${fit.length === 1 ? 's' : ''} ${where}${fit.length ? ` (${fit.map((s) => s.commonName).join(', ')})` : ''}, so beds like ${b.label ?? b.id} use few kinds. More plants are being added. If part of a bed gets 4+ hours of sun or is only damp, mark it in Site mode and plant the style again to use more kinds.`,
+      `Only ${fit.length} plant${fit.length === 1 ? '' : 's'} in the Michigan list so far suit${fit.length === 1 ? 's' : ''} ${where}${fit.length ? ` (${fit.map((s) => s.commonName).join(', ')})` : ''}, so beds like ${b.label ?? 'this one'} use few kinds. More plants are being added. If part of a bed gets 4+ hours of sun or is only damp, mark it in Site mode and plant the style again to use more kinds.`,
       b.id,
     );
   }
-  if (aspects.length)
-    I(
-      'I_SWEEPS',
-      `mean drift aspect ${f1(aspects.reduce((a, b) => a + b, 0) / aspects.length)}, mean shared edge ${Math.round((100 * shares.reduce((a, b) => a + b, 0)) / shares.length)}%`,
-    );
+  if (c.drifts.length)
+    I('I_SWEEPS', 'For a continuous sweep of colour, let neighbouring plant patches touch.');
   // near a salted road: say which plants have low or unchecked salt tolerance
   if (p.site.defaults.roadSalt) {
     const low: string[] = [];
@@ -464,7 +463,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
         if (fits.length < STARTER_MIN_KINDS)
           W(
             'W_STARTER_FEW',
-            `${st.name}: only ${fits.length} Michigan native${fits.length === 1 ? '' : 's'} in the plant list suit ${bed.label ?? bedId} (light, water and soil${cap !== undefined ? `, under ${f2(cap)} m` : ''}${st.salt ? ', not known to dislike salt' : ''}${st.avoidToxic ? ', not flagged toxic' : ''}). The plan uses only those; more species are being added to the list.`,
+            `${st.name}: only ${fits.length} Michigan native${fits.length === 1 ? '' : 's'} in the plant list suit ${bed.label ?? 'this bed'} (light, water and soil${cap !== undefined ? `, under ${f2(cap)} m` : ''}${st.salt ? ', not known to dislike salt' : ''}${st.avoidToxic ? ', not flagged toxic' : ''}). The plan uses only those; more species are being added to the list.`,
             bedId,
           );
         if (cap !== undefined) {
@@ -486,7 +485,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
             if (s.maxHeight > cap + 1e-6 && contains(shape, it.at))
               W(
                 'W_STARTER_TALL',
-                `${s.commonName} (${f2(s.maxHeight)} m in flower) is taller than the ${f2(cap)} m limit for ${bed.label ?? bedId}`,
+                `${s.commonName} (${f2(s.maxHeight)} m in flower) is taller than the ${f2(cap)} m limit for ${bed.label ?? 'this bed'}`,
                 it.id,
               );
           }

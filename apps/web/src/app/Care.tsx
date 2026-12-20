@@ -56,6 +56,7 @@ export function downloadCareIcs(
     startMonth: Number(date.slice(5, 7)),
     garden: name.trim() || 'My garden',
     uid: id,
+    notice: id === DEMO_ID ? 'This is the demo yard.' : undefined,
     now,
   });
   downloadText(`${slug(name)}-care.ics`, text, 'text/calendar');
@@ -111,6 +112,7 @@ import { plantingRecord } from '../core/record';
 import { ctx } from './store';
 
 import { Finish } from './Tour';
+import { DEMO_ID } from '../core/demo';
 export function CareSheet() {
   const p = useStore().session!.project;
   const { phase, filter } = usePhaseFilter();
@@ -150,11 +152,18 @@ export function CareSheet() {
   }
   return (
     <div class="print-sheet care-sheet" data-testid="care-sheet">
+      <Finish />
+      {p.id === DEMO_ID && !tab && (
+        <p class="demo-calendar">
+          <strong>This is the demo yard.</strong>{' '}
+          {!date && 'Set a planting date to make this yours.'}
+        </p>
+      )}
       <div class="print-bar no-print">
         <button class="ghost" onClick={() => setState({ dialog: null })}>
           ← Back to the plan
         </button>
-        <button class="primary" onClick={() => window.print()}>
+        <button onClick={() => window.print()}>
           {tab === 3 ? 'Print plant tags' : tab === 1 ? 'Print record' : 'Print or save as PDF'}
         </button>
         {!tab && (
@@ -168,7 +177,6 @@ export function CareSheet() {
         )}
       </div>
       <header class="kit">
-        <Finish />
         <Label title="Year one" />
         <h1>
           {tabs[tab]}

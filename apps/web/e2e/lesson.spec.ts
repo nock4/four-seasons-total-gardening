@@ -75,14 +75,32 @@ test('practice the six actions in the demo without touching another garden', asy
   await shot(page, 'demo');
   await tap(button('Take the 2-minute tour'));
   const tour = page.getByTestId('tour');
+  const marker = page.locator('.num-ring[data-marker]').first();
+  const targets = [
+    marker,
+    phone ? page.getByLabel('Plan month', { exact: true }) : button('July'),
+    page.getByRole(phone ? 'tab' : 'button', { name: /Things to check/ }).first(),
+    page.getByRole('radio', { name: '3D', exact: true }),
+    button('Ask AI for a bench'),
+    tour.getByText('Year one', { exact: true }),
+  ];
+  const gold = 'rgb(209, 169, 58)';
+  const checkSize = async (hit: Locator) => {
+    const box = await hit.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(32);
+    expect(box?.height).toBeGreaterThanOrEqual(32);
+  };
   const step = async (n: number) => {
     await expect(tour).toContainText(`${n} of 6`);
+    await expect(targets[n - 1]!).toBeInViewport();
+    await expect(targets[n - 1]!).toHaveCSS(n === 1 ? 'fill' : 'background-color', gold);
     await shot(page, `step${n}`);
   };
   await settlePlan(page);
   await step(1);
   await audit(page);
-  await tap(page.locator('.num-ring[data-marker]').first());
+  if (phone) await checkSize(page.locator('.marker-hit').first());
+  await tap(marker);
   await step(2);
   const month = page.getByLabel('Plan month', { exact: true });
   if (await month.isVisible()) {
@@ -93,12 +111,17 @@ test('practice the six actions in the demo without touching another garden', asy
   await expect(page.getByTestId('month-legend')).toContainText('July');
   await tap(page.getByRole(phone ? 'tab' : 'button', { name: /Things to check/ }).first());
   await step(4);
+  const checks = page.locator('.side .totals');
+  await expect(checks).toContainText('Swamp milkweed patch is round');
+  await expect(checks).not.toContainText(/aspect|swamp-milkweed-ribbon/);
+  await shot(page, 'checks');
   await tap(page.getByRole('radio', { name: '3D', exact: true }));
   await expect(page.getByTestId('view3d')).toBeVisible();
   await expect(page.locator('.v3-busy')).toBeHidden({ timeout: 30000 });
   await step(5);
   await tap(button('Ask AI for a bench'));
   await expect(tour).toContainText('Example AI reply');
+  await expect(button('Apply changes')).toHaveCSS('background-color', gold);
   await shot(page, 'reply');
   await tap(button('Apply changes'));
   await step(6);
@@ -111,11 +134,15 @@ test('practice the six actions in the demo without touching another garden', asy
       ).includes('lesson-seat-'),
     );
   expect(await bench()).toBe(true);
+  if (phone) await checkSize(page.locator('[data-id^="lesson-seat-"] .bench-hit'));
   await tap(button('Undo'));
   expect(await bench()).toBe(false);
   await tap(tour.getByText('Year one', { exact: true }));
-  await expect(page.getByText(/Tour complete/)).toBeVisible();
+  await expect(page.getByText(/Tour done/)).toBeInViewport();
+  await expect(page.getByText(/Set a planting date to make this yours/)).toBeVisible();
   await shot(page, 'end');
+  await tap(button('Start my own garden'));
+  await expect(page.getByTestId('firstrun')).toBeVisible();
   const ms = Date.now() - start;
   console.log({ ms, taps });
   expect(taps).toBeLessThan(20);
@@ -128,9 +155,13 @@ test('Learn leads to Winter ink and the tip appears once', async ({ page }) => {
   await expect(page.locator('.learn article')).toHaveCount(10);
   await shot(page, 'learn');
   await audit(page);
-  await page.getByRole('button', { name: /Show me: Months/ }).click();
+  const card = page.locator('.learn article').filter({ hasText: 'Months & Winter ink' });
+  await expect(card.getByRole('button', { name: /Show me: Months/ })).toBeVisible();
+  await card.click({ position: { x: 25, y: 25 } });
   const winter = page.getByRole('dialog', { name: 'Winter ink' });
-  await expect(winter.locator('.first-tip')).toBeVisible();
+  await expect(winter.locator('.first-tip')).toContainText('This shows your garden in January.');
+  await expect(winter.locator('.winter-key')).toContainText('Still standing');
+  await expect(winter.locator('.winter-key')).toContainText('Flattened');
   await shot(page, 'tip');
   await winter.getByLabel('Dismiss tip').click();
   await winter.getByText('Done').click();

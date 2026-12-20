@@ -202,9 +202,9 @@ export function Winter() {
         </div>
         <section>
           <div class="winter-key">
-            <span>● Standing</span>
+            <span>● Still standing</span>
             <span>
-              <i /> Collapsed
+              <i /> Flattened
             </span>
             <span>
               <i class="dots" /> No winter record yet
@@ -215,12 +215,12 @@ export function Winter() {
             <strong>
               {counts.bare + counts.foliage + counts.seedheads + counts.stems} standing
             </strong>
-            , {counts.collapsed} collapsed, {counts.unknown} no record.
+            , {counts.collapsed} flattened, {counts.unknown} no record.
           </p>
           <small>
-            January records include estimates. Each plant or group counts once.{' '}
-            {cone && 'The gold wedge counts marks by their centres.'} Views don’t account for
-            obstacles.
+            Each patch or single plant counts once, even if the same kind grows elsewhere. January
+            records include estimates. {cone && 'The gold wedge counts marks by their centres.'}{' '}
+            Views don’t account for obstacles.
           </small>
           {saved.length > 0 && (
             <select
