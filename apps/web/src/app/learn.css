@@ -1,0 +1,135 @@
+.lesson {
+  background: var(--sage-soft);
+  border-bottom: 1px solid var(--sage);
+  padding: 4px 12px 9px;
+  font: 14px/1.35 var(--sans);
+  color: var(--ink);
+  overflow: auto;
+  max-height: 34%;
+  flex: none;
+}
+.lesson.offer,
+.lesson-task,
+.progress-row,
+.learn header,
+.care-sheet .lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lesson.offer {
+  padding-block: 0;
+}
+.progress-row > span {
+  display: flex;
+  gap: 5px;
+  margin-right: auto;
+}
+.progress-row i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--moss);
+  border-radius: 50%;
+}
+.progress-row .done {
+  background: var(--moss);
+}
+.lesson button {
+  flex: none;
+  min-height: 36px;
+  font-size: 14px;
+}
+.care-sheet .lesson {
+  max-height: none;
+  flex-wrap: wrap;
+}
+[data-step='0'] .num-ring,
+[data-step='0'] .drift-dot {
+  stroke: var(--focus);
+  stroke-width: 2px;
+}
+[data-step='1'] :is(select, [aria-label='July']),
+.editor:has([data-step='2']) :is(.checks-badge, .tabs button:nth-child(4)),
+.editor:has([data-step='3']) .viewtoggle button:last-child,
+.editor:has([data-step='4']) .ai-actions .primary,
+.editor:has([data-step='5']) [aria-label='Undo']:enabled {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.learn {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 32px);
+  width: min(1050px, 96vw);
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+.learn::backdrop {
+  background: rgb(58 53 48 / 45%);
+}
+.learn h1,
+.learn h2 {
+  margin: 0;
+  font: normal 32px/1.12 var(--display);
+}
+.learn h2 {
+  font-size: 22px;
+}
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.learn article {
+  background: var(--panel);
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 8px 14px;
+  align-items: center;
+}
+.learn article p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+.learn article button {
+  grid-column: 2;
+  justify-self: start;
+}
+.learn svg {
+  grid-row: 1/3;
+  align-self: start;
+  width: 100%;
+}
+.learn circle {
+  fill: var(--sage);
+}
+.learn article:nth-child(3n + 2) circle {
+  fill: var(--blue);
+}
+.learn article:nth-child(3n) circle {
+  fill: var(--pink);
+}
+
+.lesson.offer .link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.plan.tool-select [data-marker] {
+  stroke-width: 5px;
+  stroke-opacity: 0.55;
+}
+.editor:has([data-step='4']) .ask-ai .ai-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  padding: 5px 0;
+}

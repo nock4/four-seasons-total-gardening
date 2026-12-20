@@ -62,7 +62,8 @@ import { AboutSheet, HelpSheet } from './Welcome';
 import { isDesktop, useDesktop } from './desktop';
 import { deviceWord, saveCopy } from './Summary';
 import { tipsOff, remember } from '../core/lesson';
-import { Tour } from './Tour';
+import { Learn } from './Learn';
+import { Tour, act } from './Tour';
 import { DeskToolbar, LayersPanel, Resizer, setShell, showInspector, TOOL_ICON } from './Shell';
 import { Icon } from './icons';
 import { getSelectionAnchor } from './anchor';
@@ -298,7 +299,10 @@ export function Editor() {
             <button
               role="radio"
               aria-checked={st.view === '3d'}
-              onClick={() => setState({ view: '3d', draft: [], tool: 'select' })}
+              onClick={() => {
+                setState({ view: '3d', draft: [], tool: 'select', sheetOpen: false });
+                act('3d');
+              }}
             >
               3D
             </button>
@@ -338,7 +342,7 @@ export function Editor() {
               onClick={() =>
                 st.panel === 'checks' && st.shell.rOpen
                   ? setState({ panel: 'plants' })
-                  : showInspector('checks')
+                  : (showInspector('checks'), act('checks'))
               }
               title={st.beginner ? 'Tips for this plan' : 'Things to check in this plan'}
             >
@@ -372,6 +376,15 @@ export function Editor() {
             </button>
             {menu && (
               <div class="menu" role="menu">
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
+                    setState({ dialog: 'learn' });
+                  }}
+                >
+                  Learn
+                </button>
                 <button
                   role="menuitemcheckbox"
                   aria-checked={noTips}
@@ -692,9 +705,17 @@ export function Editor() {
 
       {st.rhythmBed && <RhythmCompare bedId={st.rhythmBed} />}
       {st.winterBed !== undefined && <Winter />}
-      <div class="plan-frame">
+      <div class="plan-frame" data-step={st.lesson}>
+        <Tour />
         {st.view === 'plan' && !st.sunStudy && (
-          <SeasonBar project={st.aiPreview?.project ?? s.project} month={month} choose={choose} />
+          <SeasonBar
+            project={st.aiPreview?.project ?? s.project}
+            month={month}
+            choose={(m) => {
+              choose(m);
+              if (m === 7) act('july');
+            }}
+          />
         )}
         <main class="stage">
           {st.view === '3d' ? <View3D /> : <PlanCanvas month={st.sunStudy ? 0 : month} />}
@@ -745,13 +766,20 @@ export function Editor() {
               <PreviewSummary compact />
             </div>
           )}
-          {st.aiPreview && st.view === 'plan' && st.panel === 'ai' && st.sheetOpen && (
-            <button class="ai-show-plan narrow-only" onClick={() => setState({ sheetOpen: false })}>
-              Show the changes on the plan
-            </button>
-          )}
+          {st.aiPreview &&
+            !st.aiPreview.example &&
+            st.view === 'plan' &&
+            st.panel === 'ai' &&
+            st.sheetOpen && (
+              <button
+                class="ai-show-plan narrow-only"
+                onClick={() => setState({ sheetOpen: false })}
+              >
+                Show the changes on the plan
+              </button>
+            )}
           {st.view === 'plan' && <EmptyHint />}
-          {st.view === 'plan' && <Tour />}
+
           {plant && !desk && st.mode === 'plant' && st.view === 'plan' && (
             <button
               class="plant-chip"
@@ -797,13 +825,16 @@ export function Editor() {
             <button
               key={k}
               aria-label={
-                k === 'checks' && !st.beginner ? `Things to check, ${countIssues(st)}` : undefined
+                k === 'checks' && !st.beginner ? `Things to check ${countIssues(st)}` : undefined
               }
               role="tab"
               aria-selected={st.panel === k || (desk && k === 'details' && st.panel === 'totals')}
-              onClick={() => setState({ panel: k, sheetOpen: true })}
+              onClick={() => {
+                setState({ panel: k, sheetOpen: true });
+                if (k === 'checks') act('checks');
+              }}
             >
-              {k === 'checks' && st.beginner ? 'Tips' : label}
+              {k === 'checks' && st.beginner ? 'Tips' : label}{' '}
               {k === 'checks' && countIssues(st) > 0 && (
                 <span class={issueClass(st)} aria-label={`, ${countIssues(st)} things to check`}>
                   {countIssues(st)}
@@ -812,7 +843,7 @@ export function Editor() {
             </button>
           ))}
         </div>
-        <div class="panel-body" role="tabpanel">
+        <div class="panel-body" role="tabpanel" tabIndex={0}>
           {desk && st.panel === 'checks' && (
             <h2 class="pane-title">{st.beginner ? 'Tips' : 'Things to check'}</h2>
           )}
@@ -834,6 +865,7 @@ export function Editor() {
       {st.dialog === 'aerial' && <AerialDialog />}
       {st.dialog === 'restyle' && <RestyleDialog />}
       {st.dialog === 'export' && <ExportDialog />}
+      {st.dialog === 'learn' && <Learn />}
       {st.dialog === 'help' && <HelpSheet />}
       {st.dialog === 'about' && <AboutSheet />}
       {st.dialog === 'shortcuts' && <ShortcutSheet />}

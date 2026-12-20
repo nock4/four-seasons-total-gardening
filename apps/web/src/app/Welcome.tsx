@@ -60,6 +60,9 @@ export function HelpSheet() {
   const close = () => setState({ dialog: null });
   return (
     <Sheet id="help" title="How to use it" onClose={close}>
+      <button class="primary" onClick={() => void import('./Learn').then((m) => m.lessonDemo())}>
+        Take the 2-minute tour
+      </button>
       <ol class="help-steps">
         <li>
           <strong>Start.</strong> Answer 6 quick questions for a ready-made plan, or start a blank

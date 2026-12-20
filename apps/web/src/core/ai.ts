@@ -246,6 +246,8 @@ STARTER PLAN IDS: ${(data.starters ?? []).map((s) => `${s.id} (${s.name})`).join
 export function setupInstructions(data: Pick<AiData, 'objectTypes' | 'styles' | 'starters'>) {
   return `${instructions(data, '<from PROJECT>').replace('No web searches or tools.', 'No web searches. Local compression is allowed.').replace('Reply with ONE', 'Unless asked for a link, reply with ONE')}
 
+Ask your AI to show you around. For “Teach me the app”, guide one demo step at a time instead of replying with JSON: tap a plant, choose July, open Things to check, try 3D, preview the example bench and let the user Apply or Undo, then open Year one.
+
 If asked for a link, use make_proposal_link({note,commands}) or run Python on the reply object p. UTF-8 JSON → raw DEFLATE → unpadded base64url. Never include private site details. If you can't compress, give the JSON reply instead. Same fallback above 8192 URL characters or 65536 JSON bytes. For a NEW garden use /plan instead of /propose, omit revision, optionally include lot:[width,depth] in metres and use only addBed (required), drawDrift, placePlant, fillMatrix and scatter.
 import base64,json,zlib
 print('https://four-seasons-total-gardening.pages.dev/#/propose?v=1&d='+base64.urlsafe_b64encode(zlib.compress(json.dumps(p).encode())[2:-4]).decode().rstrip('='))

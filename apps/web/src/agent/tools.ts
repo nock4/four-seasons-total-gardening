@@ -68,7 +68,13 @@ const views = ['whole', 'month', 'bed', 'rect', 'winter-ink'];
 const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 10000;
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const strings = { type: 'array', items: { type: 'string' } };
+import { lessons, steps, type Step } from '../core/lesson';
 const definitions = {
+  get_lessons: ['Read the demo guide and Learn cards. Example: {}'],
+  start_lesson: [
+    'Show one coach mark in the open demo only. Example: {"id":"plant"}',
+    object({ id: { type: 'string', enum: steps } }, ['id']),
+  ],
   start_plan_session: [
     'Start or replace a scratch plan. Budget covers the high estimate for new plants (positive quantity changes per species). Use bed/lawn IDs. Example: {"goal":"More flowers","constraints":{"budget":800},"todo":["Plant the border"]}',
     object(
@@ -214,6 +220,7 @@ export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
 });
 
 interface Host {
+  startLesson?: (id: Step) => boolean;
   proposal?: (s: PlanSession) => Promise<Record<string, unknown>>;
   session(): Session | null;
   picture?: typeof picture;
@@ -272,6 +279,14 @@ export function createAgent(host: Host) {
       Object.keys(input).some((k) => !Object.hasOwn(def.inputSchema.properties, k))
     )
       return invalid;
+    if (name === 'get_lessons') return { steps: [...steps], cards: structuredClone(lessons) };
+    if (name === 'start_lesson') {
+      const id = (input as { id: Step }).id;
+      if (!steps.includes(id)) return invalid;
+      return host.startLesson?.(id)
+        ? { opened: id }
+        : { error: 'Open the demo yard and close any preview first.' };
+    }
     if (name === 'get_allowed_commands')
       return {
         limit: MAX_AI_COMMANDS,
