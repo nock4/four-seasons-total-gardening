@@ -67,7 +67,7 @@ test.describe('N3 care calendar', () => {
     for (const s of ['spring', 'summer', 'fall', 'winter'])
       await expect(page.getByTestId(`care-${s}`)).toBeVisible();
     await expect(page.locator('.care-nowtag')).toHaveCount(1);
-    await expect(sheet).toContainText('Water about 1 in a week');
+    await expect(sheet).toContainText('Water at planting');
     await expect(sheet).toContainText('Leave the leaves');
     await expect(sheet).toContainText('50°F');
     await page.evaluate(() => document.fonts.ready);

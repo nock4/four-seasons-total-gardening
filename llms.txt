@@ -8,6 +8,8 @@
 Use WebMCP or window.fstgAgent.callTool('get_plan_summary', {}) in an open garden.
 Use suggest_rhythms({bedId,pins:[]}) to compare the same plants. Pin group IDs. Send one returned commands array to propose_changes for review. Respect get_design_review().designPreference.
 Use find_swaps({itemId}) to preserve form contrast; compare warnings and preview swapSpecies.
+For care, use get_care_plan({startMonth:5}) when connected. Replace 5 with the planting month (1–12). Treat growth stages as rules of thumb.
+
 Call get_plan_image and get_design_review together. Use view:'winter-ink' for January and compare winterStructure counts for saved views. Inspect get_3d_view for sight lines.
 Read get_allowed_commands before propose_changes. Critique the returned before/after pictures while the gardener decides. Never click Apply or Reject.
 Do not use test hooks. See /agents/ for examples.

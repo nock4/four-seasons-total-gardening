@@ -36,6 +36,7 @@ it('publishes closed inputs and keeps private fields out of reads', async () => 
   expect((await call('get_plan_summary')).summary).toContain('Beds:');
   expect((await call('get_totals')).totals).toMatchObject({ cost: s.report.totals!.cost });
   expect((await call('get_checks')).issues).toHaveLength(s.report.issues.length);
+  expect((await call('get_care_plan')).years).toHaveLength(3);
   expect((await call('get_bloom_calendar')).counts).toHaveLength(12);
   expect((await call('get_allowed_commands')).schemas).toHaveLength(AI_COMMANDS.length);
 });
