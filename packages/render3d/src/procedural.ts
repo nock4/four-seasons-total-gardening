@@ -201,6 +201,9 @@ export function buildCarpet(a: {
         mats.length,
       );
       mats.forEach((m, i) => veil.setMatrixAt(i, m));
+      // A transparent spray is not a solid pick surface. The underlying blades
+      // already handle grass selection and yield to flowers just behind them.
+      veil.raycast = () => undefined;
       im.add(veil);
     }
   }
