@@ -1263,6 +1263,8 @@ export function PlanCanvas({ month }: { month: number }) {
     });
   }, [showPins, report, project, st.hidden, hiddenSet, st.multi, view]);
   const pavingLabels = site.hardscape.flatMap((h) => {
+    // The bench already labels the little extension of the showcase walk.
+    if (project.id === 'demo-prairie' && h.id === 'landing') return [];
     if (h.kind !== 'drive' && h.kind !== 'walk') return [];
     const [x, y] = shift(h.id, S(pointOnSurface(shapeOf(h.polygon))));
     const [l, t, r, b] = sbox(h.polygon);

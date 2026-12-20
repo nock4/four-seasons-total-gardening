@@ -191,6 +191,7 @@ export class Viewer {
       this.look.season === 'summer' &&
       !(d && d.elevation > 1);
     this.gain.value = evening ? 1 : 0;
+    this.hemi.intensity = evening ? 1.21 : 1.5;
     if (this.horizon) this.horizon.visible = evening;
     this.applySeasonSky();
     this.configureShadows();
@@ -209,14 +210,14 @@ export class Viewer {
       if (evening) {
         this.sun.position.set(cx, 0, cz).addScaledVector(eveningSun, r * 1.6);
         this.sun.color.set('#ffdc9f');
-        this.sun.intensity = 5.15;
+        this.sun.intensity = 6.25;
         if (!this.horizon) {
           this.horizon = skyline();
           this.scene.add(this.horizon);
         }
         this.horizon.position.set(cx, 29, cz);
         this.scene.background = new THREE.Color('#a4bfcd');
-        this.scene.fog = new THREE.FogExp2('#ffeaca', this.camera.position.y > 10 ? 0.006 : 0.026);
+        this.scene.fog = new THREE.FogExp2('#b6b688', this.camera.position.y > 10 ? 0.006 : 0.019);
       } else this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
     }
     this.sun.target.position.set(cx, 0, cz);
@@ -369,7 +370,8 @@ export class Viewer {
       const m = o as THREE.Mesh;
       if (prairie && m.isMesh && !Array.isArray(m.material)) {
         const name = m.material.name;
-        if (name === 'seed-spray' || name === 'flower-top') backlight(m.material, this.gain);
+        if (name === 'seed-spray' || name === 'flower-top' || name === 'basal-grass')
+          backlight(m.material, this.gain);
         // The opaque crowns cast the silhouette, not every fine blade.
         if (name === 'flower-top' || name === 'basal-grass') m.castShadow = true;
       }
