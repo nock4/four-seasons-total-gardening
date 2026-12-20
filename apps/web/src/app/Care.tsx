@@ -182,7 +182,7 @@ export function CareSheet() {
           </label>
         )}
         <p class="small">
-          {p.name} {date && ` · Planted ${date}`}
+          {p.name} {date && ` · Planting date: ${date}`}
         </p>
       </header>
       {!tab && !year && prep.length > 0 && (

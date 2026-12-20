@@ -1,12 +1,5 @@
 import { useState } from 'preact/hooks';
-import {
-  neighbourCheck,
-  proposal,
-  cities,
-  preferences,
-  unchecked,
-  advice,
-} from '../core/neighbour';
+import { neighbourCheck, proposal, cities, preferences, unchecked } from '../core/neighbour';
 import { careFor, plantsInPlan, sources } from '../core/care';
 import { previewCommands, diffPlans } from '../core/ai';
 import { safety } from '../core/swaps';
@@ -20,7 +13,7 @@ export function Neighbour() {
     p = session.project;
   const [tab, show] = useState(0),
     [index, pick] = useState(0),
-    [stake, small] = useState(false),
+    [size, resize] = useState(0),
     [walk, side] = useState(false),
     [message, say] = useState('');
   const [opts, update] = useState(() => preferences(p));
@@ -219,7 +212,7 @@ export function Neighbour() {
                   <strong>{city.height}</strong>
                   <p>{city.exemption}</p>
                   <a href={city.url} target="_blank" rel="noreferrer">
-                    City source
+                    {city.sourceTitle}
                   </a>
                   {city.additional && (
                     <>
@@ -239,6 +232,7 @@ export function Neighbour() {
               ) : (
                 unchecked
               )}
+              <p class="small">Not legal advice. Check the current ordinance or call your city.</p>
             </section>
             <p>
               The Michigan{' '}
@@ -252,20 +246,19 @@ export function Neighbour() {
               excluded milkweed effective April 2, 2025. Local governments can add plants.
             </p>
             <p class="small">State sources checked Dec 2026</p>
-            <strong>{advice}</strong>
           </>
         )}
         {tab === 2 && (
           <>
             <nav class="no-print">
-              <button aria-pressed={!stake} onClick={() => small(false)}>
-                Letter / A4
-              </button>
-              <button aria-pressed={stake} onClick={() => small(true)}>
-                Small stake
-              </button>
+              {['Letter', '12 × 18 in', 'Square · 6 in'].map((label, i) => (
+                <button aria-pressed={size === i} onClick={() => resize(i)}>
+                  {label}
+                </button>
+              ))}
             </nav>
-            <article class={`yard-sign ${stake ? 'stake' : ''}`}>
+            <style>{`@page { size: ${['8.5in 11in', '12in 18in', '6in 6in'][size]}; margin:0; }`}</style>
+            <article class={`yard-sign ${['letter', 'tall', 'square'][size]}`}>
               <svg viewBox="0 0 240 110" aria-hidden="true">
                 {[45, 120, 195].map((x, i) => (
                   <g transform={`translate(${x} ${i === 1 ? 30 : 54})`} stroke="currentColor">
@@ -286,7 +279,7 @@ export function Neighbour() {
                   </g>
                 ))}
               </svg>
-              <h1>Planted native garden</h1>
+              <h1>Native garden</h1>
               <p>Food for pollinators and birds.</p>
               <strong>Planned with care.</strong>
             </article>

@@ -65,7 +65,13 @@ function Details({ bed: b }: { bed: PrepBed }) {
           <div>Plant {pretty(b.date)} · Timing is a rule of thumb. Check for regrowth first.</div>
         )}
       </div>
-      <h3>Materials for {Math.round(b.ft)} sq ft</h3>
+      {b.start && new Date(b.start + 'T23:59:59') < new Date() && (
+        <p class="prep-warning">
+          That start date has passed. If you haven’t started, compare methods or move the planting
+          date.
+        </p>
+      )}
+      <h3>Materials for {b.ft.toFixed(1)} sq ft</h3>
       {q.cardboard > 0 && (
         <p>
           <b>Cardboard</b> · {q.cardboard} sq ft including {b.s.overlap}% extra for overlap
@@ -131,9 +137,7 @@ export function Prep() {
                 Bed
                 <select value={b.id} onChange={(e) => pick(e.currentTarget.value)}>
                   {beds.map((v) => (
-                    <option value={v.id}>
-                      {v.name} · {Math.round(v.ft)} sq ft
-                    </option>
+                    <option value={v.id}>{v.name}</option>
                   ))}
                 </select>
               </label>
@@ -166,7 +170,9 @@ export function Prep() {
             </div>
             <div class="prep-cols">
               <div>
-                <h3>Method · {b.light}</h3>
+                <h3>
+                  Method · {b.light} · {b.ft.toFixed(1)} sq ft
+                </h3>
                 {Object.entries(methods).map(([k, m]) => (
                   <button
                     class="prep-choice"
@@ -226,7 +232,8 @@ export function Prep() {
                   </>
                 ) : (
                   <p>
-                    Choose the ground cover and a method to see when to start and how much to buy.
+                    Choose {b.s.ground ? 'a method' : 'the ground cover and a method'} to see when
+                    to start and how much to buy.
                   </p>
                 )}
               </div>
@@ -250,7 +257,7 @@ export function PrepPages() {
           <Label title="Site prep" />
           <h1>{b.name}</h1>
           <p>
-            {b.s.ground || 'Ground not checked'} · {b.light} · {Math.round(b.ft)} sq ft
+            {b.s.ground || 'Ground not checked'} · {b.light} · {b.ft.toFixed(1)} sq ft
           </p>
           <Details bed={b} />
           <Sources />

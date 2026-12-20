@@ -40,31 +40,52 @@
   text-decoration: underline;
 }
 .yard-sign {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  aspect-ratio: 8.5/11;
+  max-width: 540px;
+  margin: auto;
   text-align: center;
-  border: 5px double var(--ink);
-  padding: 6%;
   background: var(--panel);
+  color: var(--ink);
   print-color-adjust: exact;
   container-type: inline-size;
+  outline: 5px double var(--moss);
+  outline-offset: -14px;
+}
+.yard-sign.tall {
+  aspect-ratio: 2/3;
+}
+.yard-sign.square {
+  aspect-ratio: 1;
 }
 .yard-sign svg {
-  width: 75%;
+  width: 83%;
 }
 .yard-sign h1 {
-  font: normal 12cqw/1 var(--display);
-  margin: 5% 0;
+  font: normal 20cqw/0.95 var(--display);
+  margin: 0;
+  max-width: 88%;
+  -webkit-text-stroke: 0.23cqw currentColor;
 }
 .yard-sign p {
-  font-size: 6cqw;
-  line-height: 1.2;
+  font: 700 6.2cqw/1.15 var(--sans);
+  max-width: 80%;
+  margin: 0;
 }
 .yard-sign strong {
-  font-size: 5cqw;
+  font: 800 8cqw/1.1 var(--sans);
+  color: var(--moss);
 }
-.yard-sign.stake {
-  width: min(100%, 4in);
-  margin: auto;
-  padding: 12px;
+.yard-sign.square svg {
+  width: 60%;
+}
+.yard-sign.square h1 {
+  font-size: 16cqw;
 }
 .nb-about h1 {
   border-bottom: 3px double;
@@ -88,10 +109,6 @@
   .nb-about p {
     margin: 6pt 0;
   }
-  .yard-sign {
-    max-width: 7in;
-    margin: auto;
-  }
 }
 @media print {
   .nb-page {
@@ -106,5 +123,19 @@
   }
   .nb-about h2 {
     margin: 8pt 0 3pt;
+  }
+}
+@media print {
+  .neighbour .nb-page:has(.yard-sign) {
+    padding: 0;
+    max-width: none;
+  }
+  .neighbour .yard-sign {
+    max-width: none;
+    width: 100%;
+    height: 100vh;
+    aspect-ratio: auto;
+    outline-offset: -0.25in;
+    outline-width: 8px;
   }
 }
