@@ -185,6 +185,16 @@ export function AskAI() {
       <p class="muted small">
         Using an AI browser agent? It can read this plan and suggest changes; you approve each one.
       </p>
+      <details class="ai-byo">
+        <summary>Use a desktop AI app</summary>
+        <p>
+          Save a copy of your garden to a file. Claude Desktop, Codex, Hermes or Cursor can check
+          the plan and suggest changes in a separate copy.
+        </p>
+        <a href="/agents/LOCAL-MCP.md" target="_blank" rel="noopener noreferrer">
+          Set up the desktop connection
+        </a>
+      </details>
       <ol class="ai-guide" aria-label="How it works">
         <li>
           <b>1</b> Copy your request

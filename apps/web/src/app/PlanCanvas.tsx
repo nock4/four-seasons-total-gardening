@@ -55,7 +55,7 @@ import {
 } from '../core/labels';
 import { HOUSE_ID, itemPoints, locate } from '../core/edit';
 import { matrixPlugs, blobPath, crownPath, driftPath, polyPath, sketchPath } from '../core/sketch';
-import { fmtFtIn, snapStep } from '../core/units';
+import { costRange, fmtFtIn, snapStep } from '../core/units';
 import { Icon } from './icons';
 import { CheckPins } from './Pins';
 import { seasonalKey } from './Seasons';
@@ -290,6 +290,10 @@ export function PlanCanvas({ month }: { month: number }) {
   const [keyPref, setKeyPref] = useState<boolean | null>(null);
   // desktop: the plant key lives in the Layers panel, not on the plan
   const years = useYears();
+  const unphased = st.phaseMode
+    ? project.planting.beds.filter((b) => !years.some((y) => y.beds.some((q) => q.id === b.id)))
+        .length
+    : 0;
   const keyShown = key.length > 0 && st.tool === 'select' && !desk;
   const keyOpen = keyShown && (keyPref ?? size.w >= 700);
 
@@ -326,6 +330,12 @@ export function PlanCanvas({ month }: { month: number }) {
       : snug && phone
         ? { l: 16, r: 16, t: 64, b: 150 }
         : { l: phone ? 16 : 28, r: 70, t: phone ? 144 : 116, b: phone ? 76 : 48 };
+    // The phase key wraps on narrow stages. Keep the northern beds below its last row.
+    if (g.phaseMode)
+      pad.t = Math.max(
+        pad.t,
+        52 + (el.parentElement?.querySelector<HTMLElement>('.phase-key')?.offsetHeight ?? 0) + 16,
+      );
     // A stage squeezed by the phone sheet gives a useless zoomed-out fit (and with it a
     // huge snapping reach in plan units). Fit later, once the stage is big enough again.
     const v = fitView(
@@ -2248,9 +2258,19 @@ export function PlanCanvas({ month }: { month: number }) {
                 style={{ borderColor: tint(y.year) }}
                 title={y.beds.map((b) => b.name).join(', ')}
               >
-                Year {y.year}
+                Year {y.year} · {y.beds.filter((b) => b.id).length}{' '}
+                {y.beds.filter((b) => b.id).length === 1 ? 'bed' : 'beds'}
+                <small>{costRange(y.low, y.high)}</small>
               </span>
             ))}
+          {unphased > 0 && (
+            <span class="unphased">
+              Not phased
+              <small>
+                {unphased} {unphased === 1 ? 'bed' : 'beds'}
+              </small>
+            </span>
+          )}
         </div>
       )}
       {/* desktop selection layer: its own SVG over the plan, so hover, handles, guides and

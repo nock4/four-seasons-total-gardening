@@ -10,8 +10,14 @@ import {
   type Schedule,
 } from '../core/phases';
 import { costRange } from '../core/units';
-import { ctx, speciesById, useStore, run, setState } from './store';
+import { ctx, speciesById, useStore, run, setState, getState } from './store';
 import './phases.css';
+const prepDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 export const tint = (year: number) =>
   ['#e5ad38', '#739cc3', '#db837b', '#71ae91', '#ac90c2'][(year - 1) % 5]!;
 export function useYears() {
@@ -83,7 +89,14 @@ export function Phases() {
           disabled={!valid || !beds.length}
           onClick={() => {
             if (run([phaseCommand(s)], 'Phase plan'))
-              setState({ dialog: null, view: 'plan', phaseMode: true, sheetOpen: false });
+              setState({
+                dialog: null,
+                view: 'plan',
+                phaseMode: true,
+                sheetOpen: false,
+                fitRev: getState().fitRev + 1,
+                fitTo: 'lot',
+              });
           }}
         >
           Save & show phases
@@ -178,10 +191,25 @@ export function Phases() {
                   <b>
                     {costRange(a.low, a.high)} · {a.hours} h estimated
                   </b>
+                  <small class="phase-cost">
+                    {a.beds.some((b) => b.method)
+                      ? 'Plants and selected prep materials. Labour excluded.'
+                      : 'Plants only. Excludes labour and prep materials.'}
+                  </small>
                   <p>
                     {a.count} plants · {Math.round(a.ft)} sq ft · Plant May–June
                   </p>
-                  {a.over && <strong>Over your yearly limit</strong>}
+                  {s.budget > 0 && a.high > s.budget && (
+                    <strong>
+                      ${Math.ceil(a.high - s.budget).toLocaleString('en-US')} over your $
+                      {s.budget.toLocaleString('en-US')} limit (high estimate)
+                    </strong>
+                  )}
+                  {s.hours > 0 && a.hours > s.hours && (
+                    <strong>
+                      {(a.hours - s.hours).toLocaleString('en-US')} h over your {s.hours} h limit
+                    </strong>
+                  )}
                   {a.beds.map((b) => (
                     <div
                       draggable
@@ -191,10 +219,7 @@ export function Phases() {
                       <span>
                         {b.name}
                         <br />
-                        <small>
-                          Start prep {b.start}
-                          {!b.method && ' · materials excluded'}
-                        </small>
+                        <small>Start prep {prepDate.format(new Date(b.start))}</small>
                       </span>
                       <select
                         class="no-print"

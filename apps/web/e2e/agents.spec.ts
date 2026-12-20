@@ -6,6 +6,7 @@ test('agent references are static files, not the app shell', async ({ request })
     'llms-full.txt': '# Units and coordinates',
     'AGENTS.md': '# AGENTS.md',
     'agents/commands.md': '## placePlant',
+    'agents/LOCAL-MCP.md': 'claude_desktop_config.json',
     'schemas/command.schema.json': 'placePlant',
     'schemas/project.schema.json': 'planting',
     'schemas/species.schema.json': 'scientificName',
@@ -34,6 +35,21 @@ test('save instructions once, then copy and apply a short request', async ({
   await page.goto('/');
   await page.getByRole('button', { name: /Explore the demo yard/ }).click();
   await page.getByRole('tab', { name: /Ask AI/ }).click();
+  const desktop = page.getByText('Use a desktop AI app', { exact: true });
+  await desktop.click();
+  await expect(page.getByRole('link', { name: 'Set up the desktop connection' })).toHaveAttribute(
+    'href',
+    '/agents/LOCAL-MCP.md',
+  );
+  if (process.env.VISION_SHOTS) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: `${process.env.VISION_SHOTS}/shots/${info.project.name}-ask.png`,
+      animations: 'disabled',
+      scale: 'css',
+    });
+  }
+  await desktop.click();
   const setup = page.locator('.ai-setup');
   const select = setup.getByRole('combobox');
   await expect(select).toBeHidden();
