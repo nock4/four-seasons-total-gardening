@@ -608,6 +608,9 @@ export class Viewer {
     if (this.mode === 'showcase') this.alongPath(dt);
     else if (this.mode === 'walk') this.stepWalk(dt);
     else this.orbit.update();
+    // From above the distant hedge reads as a planting outside the property.
+    // Keep the plan overview clear of the eye-level scenery.
+    if (this.horizon) this.horizon.visible = this.gain.value > 0 && this.camera.position.y < 10;
     this.renderer.render(this.scene, this.camera);
     const now = performance.now();
     this.frameTimes.push(now);
