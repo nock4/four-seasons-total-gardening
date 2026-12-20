@@ -181,7 +181,18 @@
 .plan [data-season] path.matrix-ground {
   stroke: none;
 }
-.plan [data-season]:not([data-season='bloom']) .drift + path,
+.plan [data-season='green'] [data-matrix='prairie-dropseed'] ~ path {
+  opacity: 0.56;
+}
+.plan [data-season='green'] path.drift {
+  stroke-opacity: 0.55;
+  fill-opacity: 0.42;
+}
+.plan [data-season='unknown'] path.drift {
+  fill-opacity: 0.41;
+  stroke-opacity: 0.8;
+}
+.plan [data-season]:not([data-season='bloom'], [data-season='green']) .drift + path,
 .plan [data-season='unknown'] .matrix-ground:not([data-matrix='prairie-dropseed']) ~ path,
 .plan [data-season='resting'] .matrix-ground ~ path {
   display: none;

@@ -116,13 +116,18 @@ async function open3d(page: Page) {
 /** Find a screen point whose pick resolves to `want`; scans a grid around the item. */
 async function findPick(page: Page, pts: Vec2[], want: (p: Pick) => boolean): Promise<Vec2 | null> {
   // orbit damping keeps the camera gliding briefly after a drag: let it settle first
-  let last = '';
-  for (let i = 0; i < 20; i++) {
-    const c = JSON.stringify(await hook(page, 'camera'));
-    if (c === last) break;
-    last = c;
-    await page.waitForTimeout(150);
-  }
+  // Compare rendered frames, not timer samples (which can hit the same frame
+  // twice on software WebGL). A moving camera invalidates the pick coordinates.
+  await page.evaluate(async () => {
+    const view = (window as unknown as { __fstg3d: Hook3d }).__fstg3d;
+    let previous = view.camera();
+    for (let stable = 0; stable < 3;) {
+      await new Promise(requestAnimationFrame);
+      const next = view.camera();
+      stable = Math.hypot(next.x - previous.x, next.z - previous.z) < 0.001 ? stable + 1 : 0;
+      previous = next;
+    }
+  });
   for (const h of [0.35, 0.15, 0.6, 1.2])
     for (const p of pts) {
       const raw = await hook<Vec2 | null>(page, 'screenOf', p, h);

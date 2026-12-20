@@ -1611,6 +1611,21 @@ export function PlanCanvas({ month }: { month: number }) {
             <circle cx={px(1.5)} cy={px(1.5)} r={px(0.7)} fill="#cbbfa8" />
             <circle cx={px(4.5)} cy={px(4)} r={px(0.5)} fill="#d6cbb6" />
           </pattern>
+          <pattern
+            id="leaf-hatch"
+            width={px(15)}
+            height={px(15)}
+            patternUnits="userSpaceOnUse"
+            viewBox="0 0 15 15"
+          >
+            <path
+              d="M2 13Q2 8 7 6Q7 11 2 13ZM9 6Q9 2 13 1Q13 5 9 6Z"
+              stroke="var(--sage-ink)"
+              stroke-width="1"
+              fill="none"
+              opacity=".65"
+            />
+          </pattern>
           <pattern id="lawnp" width={px(9)} height={px(9)} patternUnits="userSpaceOnUse">
             <path
               d={`M${px(2)} ${px(3)}h${px(2)}M${px(6)} ${px(7.5)}h${px(2)}`}
@@ -1872,7 +1887,11 @@ export function PlanCanvas({ month }: { month: number }) {
                   />
                   <path
                     d={paint}
-                    fill={`url(#floret-${keyOf.get(d.speciesId)?.n})`}
+                    fill={
+                      season(d.speciesId) === 'green'
+                        ? 'url(#leaf-hatch)'
+                        : `url(#floret-${keyOf.get(d.speciesId)?.n})`
+                    }
                     pointer-events="none"
                   />
                   {season(d.speciesId) === 'bloom' && !showNums && (
@@ -1920,19 +1939,18 @@ export function PlanCanvas({ month }: { month: number }) {
                 >
                   {s.points.map((q, i) =>
                     s.speciesId === 'rattlesnake-master' && season(s.speciesId) === 'bloom' ? (
-                      <g key={i} class="flower-head" transform={`translate(${q.join(' ')})`}>
-                        {[0, 60, 120].map((angle) => (
-                          <ellipse
-                            key={angle}
-                            transform={`rotate(${angle})`}
-                            rx={px(3)}
-                            ry={px(6)}
-                            fill={kc(s.speciesId)}
-                            stroke="#943763"
-                            stroke-width={px(1.4)}
-                          />
-                        ))}
-                        <circle r={px(3)} fill="#fffdf4" />
+                      <g
+                        key={i}
+                        class="flower-head"
+                        transform={`translate(${q.join(' ')}) scale(${px(1)})`}
+                        stroke="var(--ink)"
+                        stroke-width="1.1"
+                        fill={kc(s.speciesId)}
+                      >
+                        <path d="M0 1V-9M0 -2L-3 -5M0 -4L4 -7" fill="none" />
+                        <circle cy="-10" r="3.1" />
+                        <circle cx="-3" cy="-5" r="1.6" />
+                        <circle cx="4" cy="-7" r="1.6" />
                       </g>
                     ) : bulb ? (
                       <g key={i} class="dot" fill={kc(s.speciesId)} stroke={ke(s.speciesId)}>

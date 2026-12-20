@@ -283,7 +283,14 @@ function axisAngle(poly: readonly Vec2[]): number {
  * A drift outline: a long leaf with one blunt and one tapered end, gently bowed, with
  * slightly wavy sides. `w` is the widest point; the area is about 0.85 * l * w.
  */
-export function leafShape(c: Vec2, ang: number, l: number, w: number, rng: Rng): Vec2[] {
+export function leafShape(
+  c: Vec2,
+  ang: number,
+  l: number,
+  w: number,
+  rng: Rng,
+  prairie = false,
+): Vec2[] {
   const skew = 0.65 + rng.next() * 0.7; // where the widest point sits along the length
   const bow = (rng.next() - 0.5) * 0.12 * l;
   const ph1 = rng.next() * 6.28;
@@ -297,7 +304,8 @@ export function leafShape(c: Vec2, ang: number, l: number, w: number, rng: Rng):
     for (let i = 0; i <= N; i++) {
       const t = i / N;
       const prof = Math.pow(Math.sin(Math.PI * Math.pow(t, skew)), 0.36);
-      const wob = 1 + 0.1 * Math.sin(2 * Math.PI * f1 * t + ph);
+      // Leave deep alternating inlets for grass, with a broad shoulder for the plugs.
+      const wob = 1 + (prairie ? 0.31 : 0.1) * Math.sin(2 * Math.PI * f1 * t + ph);
       const u = (t - 0.5) * l;
       const v = sign * (w / 2) * prof * wob + bow * (1 - 4 * (t - 0.5) ** 2);
       out.push([c[0] + u * cos - v * sin, c[1] + u * sin + v * cos]);
@@ -318,6 +326,11 @@ interface LayerHook {
   /** The edging runs already laid, which inner drifts may lean against. */
   edgeRuns: Shape;
 }
+
+// Tight borders need the compact interlocking groups to keep the autumn palette.
+// Reserve the longer, more widely separated sweeps for meadow-sized banks.
+const prairieBank = (style: Style, polygon: Vec2[]) =>
+  style.id === 'starter.prairie-matrix' && area(shapeOf(polygon)) >= 75;
 
 interface PlannedDrift {
   n: number;
@@ -344,7 +357,14 @@ function planDrifts(
   if (!pool.length || !open.length) return out;
   const shape = style.drifts.shape;
   const openArea = area(open);
-  const share = layer ? 0.55 : shape === 'ribbons' ? 0.42 : Math.min(0.6, style.fractions.drifts);
+  const prairie = prairieBank(style, bedPoly);
+  const share = prairie
+    ? 0.35
+    : layer
+      ? 0.55
+      : shape === 'ribbons'
+        ? 0.42
+        : Math.min(0.6, style.fractions.drifts);
   const [bedLong, bedShort] = minRotatedRect(shapeOf(bedPoly));
   const narrow = bedShort < 4.5;
   const target = openArea * share;
@@ -426,13 +446,15 @@ function planDrifts(
         : weightedPick(rng, pool, avoid);
     if (!layer && !sid) break;
     const T = layer ? lMinT + rng.next() * (lMaxT - lMinT) : minT + rng.next() * (maxT - minT);
-    const aspect = aMin + rng.next() * (aMax - aMin);
+    const aspect = prairie ? 4 + rng.next() * 2 : aMin + rng.next() * (aMax - aMin);
     // small beds (compact): drifts may narrow to just over the minimum drift width
-    const wMin = compact
-      ? Math.max(2 * K.HALF_MIN_WIDTH + 0.08, Math.min(1.3, bedShort * 0.6))
-      : 1.3;
+    const wMin = prairie
+      ? 1.24
+      : compact
+        ? Math.max(2 * K.HALF_MIN_WIDTH + 0.08, Math.min(1.3, bedShort * 0.6))
+        : 1.3;
     const sizeFor = (spacing: number) => {
-      const A = T * spacing * spacing;
+      const A = prairie ? Math.min(6.7, (T + 5) * spacing * spacing) : T * spacing * spacing;
       const w = Math.max(wMin, Math.min(Math.sqrt(A / (0.85 * aspect)), bedShort * 0.6));
       const lMin = compact ? Math.min(2.1 * w, Math.max(1.9 * w, bedLong * 0.7)) : 2.1 * w;
       const l = Math.max(lMin, Math.min(A / (0.85 * w), bedLong * 0.6));
@@ -457,13 +479,16 @@ function planDrifts(
           bestD = d;
         }
       }
-      if (!best || (all.length && distanceToShape(all, best) < w / 2 + 0.6)) continue;
+      if (!best || (all.length && distanceToShape(all, best) < w / 2 + (prairie ? 0.12 : 0.6)))
+        continue;
       c = best;
       // each group takes its own line: near the main flow, sometimes across it, so a big
       // bed reads as interlocking sweeps rather than a ladder of parallel stripes
       // (in wide meadow beds about half the groups take the other diagonal)
       const cross = !narrow && (shape === 'ribbons' ? group % 2 === 1 : rng.next() < 0.3);
-      ang = flow + (cross ? -2 * (flow - bedAng) : 0) + (rng.next() - 0.5) * (narrow ? 0.4 : 1.2);
+      ang = prairie
+        ? bedAng + (rng.next() - 0.5) * 0.9
+        : flow + (cross ? -2 * (flow - bedAng) : 0) + (rng.next() - 0.5) * (narrow ? 0.4 : 1.2);
     } else {
       ang = anchor.ang + (rng.next() - 0.5) * (narrow ? 0.4 : 0.7);
       const side = rng.next() < 0.5 ? -1 : 1;
@@ -499,7 +524,7 @@ function planDrifts(
     }
     const pickId = sid!;
     const s = ctx.species[pickId]!;
-    const raw = shapeOf(leafShape(c, ang, l, w, rng));
+    const raw = shapeOf(leafShape(c, ang, l, w, rng, prairie));
     const trimmed = difference(intersection(raw, open), all);
     const rings = outerRings(trimmed).sort((a, b) => area(shapeOf(b)) - area(shapeOf(a)));
     const ring = rings[0];
@@ -1246,7 +1271,8 @@ export function planStyle(
       cmds.push({ type: 'fillMatrix', fill });
     }
 
-    // ---- emergents and bulbs dotted through the matrix (never inside a drift)
+    // Prairie emergents grow through both layers; bulbs and other styles stay clear.
+    const prairie = prairieBank(style, bed.polygon);
     const scatterOk = style.scatterSpecies
       .filter((id) => fits(id) && !used.has(id))
       .sort(
@@ -1260,7 +1286,9 @@ export function planStyle(
           all.slice(0, i).filter((x) => !soilOk(ctx.species[x]!, cond)).length === 0,
       )
       .slice(0, budget === 'low' ? 1 : meadow ? 3 : 2);
-    const inner = difference(buffer(open, -0.15), buffer(driftShapes, 0.15));
+    const inner = prairie
+      ? buffer(open, -0.15)
+      : difference(buffer(open, -0.15), buffer(driftShapes, 0.15));
     const innerRings = outerRings(inner);
     const taken: Vec2[] = [];
 
@@ -1306,14 +1334,14 @@ export function planStyle(
     scatterOk.forEach((sid, k) => {
       if (!innerRings.length) return;
       const s = ctx.species[sid]!;
-      const per = (upkeep === 'low' ? 12 : 8) * (k === 0 ? 1 : 1.6);
+      const per = prairie ? 3.8 : (upkeep === 'low' ? 12 : 8) * (k === 0 ? 1 : 1.6);
       const wantN = Math.round(
         Math.max(3, Math.min(40, usableArea / per)) *
           (budget === 'low' ? 0.6 : budget === 'high' ? 1.3 : 1),
       );
       const [x0, y0, x1, y1] = bbox(innerRings.flat());
       const pts: Vec2[] = [];
-      const gap = Math.max(0.9, s.spacing * 2);
+      const gap = prairie ? Math.max(1.25, s.spacing * 2) : Math.max(0.9, s.spacing * 2);
       for (let t = 0; pts.length < wantN && t < wantN * 80; t++) {
         const q = pt3([x0 + rng.next() * (x1 - x0), y0 + rng.next() * (y1 - y0)]);
         if (!contains(inner, q)) continue;
@@ -1321,6 +1349,7 @@ export function planStyle(
         if (frame && s.maxHeight <= LOW_EDGE_HEIGHT && frame.depthAt(q) > 0.35) continue;
         // denser along drift edges (where they meet the matrix), sparser in open matrix
         if (
+          !prairie &&
           driftShapes.length &&
           distanceToShape(driftShapes, q) > 1.2 &&
           rng.next() < 0.6 &&
@@ -1330,6 +1359,20 @@ export function planStyle(
         if (pts.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < gap)) continue;
         if (taken.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < 0.6)) continue;
         pts.push(q);
+        if (prairie && rng.next() < 0.4) {
+          const angle = 2 * Math.PI * rng.next();
+          const companions = rng.next() < 0.5 ? 1 : 2;
+          for (let j = 0; j < companions && pts.length < wantN; j++) {
+            const a = angle + j * 1.9;
+            const r = s.spacing * (1.1 + rng.next() * 0.6);
+            const point = pt3([q[0] + r * Math.cos(a), q[1] + r * Math.sin(a)]);
+            if (
+              contains(inner, point) &&
+              pts.every((o) => Math.hypot(o[0] - point[0], o[1] - point[1]) >= s.spacing)
+            )
+              pts.push(point);
+          }
+        }
       }
       if (
         pts.length &&
