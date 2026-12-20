@@ -17,7 +17,7 @@ prototype kit (not in this repo). Geometry uses clipper-lib (integer coordinates
 - **Costs**: low/high per unit from the species; **lawn**, **beds** and **unassigned
   remainder** areas; stepping stones along `stones` paths.
 
-## Checks (codes)
+## Things to check (codes)
 
 Errors: `E_SPECIES`, `E_GEOM`, `E_OVERLAP`, `E_HARDSCAPE`, `E_OUTSIDE`, `E_WIDTH`,
 `E_COUNT` (count outside 0.75-1.33 x area/spacing²), `E_DRIFTSIZE` (6-30), `E_SIGHT`,

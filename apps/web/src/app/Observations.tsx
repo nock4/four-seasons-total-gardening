@@ -1,3 +1,4 @@
+import { Tip } from './Tip';
 import { useEffect, useState } from 'preact/hooks';
 import { ringToVecs, buffer, centroid, shapeOf } from '@fstg/engine';
 import {
@@ -156,6 +157,7 @@ export function ObservationSheet() {
           <h2>{logging ? 'Log what I see' : 'Observations'}</h2>
           <button onClick={close}>Close</button>
         </header>
+        {logging && <Tip feature="log" />}
         {!group ? (
           <p>Plant a group on the plan to start your log.</p>
         ) : logging ? (

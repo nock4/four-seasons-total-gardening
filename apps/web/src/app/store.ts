@@ -108,6 +108,7 @@ export type Panel = 'plants' | 'details' | 'totals' | 'checks' | 'ai';
 
 /** A pasted AI reply being previewed on the plan (nothing applied yet). */
 export interface AiPreview {
+  example?: boolean;
   plan?: import('@fstg/engine').PlanSession;
   rhythmBed?: string;
   winterAccent?: boolean;
@@ -123,6 +124,7 @@ export interface AiPreview {
 }
 
 export interface State {
+  lesson?: number;
   winterBed?: number;
   rhythmBed?: string;
   agentConnected?: boolean;
@@ -176,6 +178,7 @@ export interface State {
     | 'about'
     | 'shortcuts'
     | 'neighbour'
+    | 'learn'
     | 'care'
     | 'log'
     | 'observations'
@@ -420,6 +423,8 @@ function keepSelection(p: Project): Pick<State, 'selected' | 'multi'> {
 export function openProject(p: Project): void {
   setState({
     screen: 'editor',
+    lesson: undefined,
+    winterBed: undefined,
     session: openSession(p, ctx),
     aiPreview: null,
     selected: null,

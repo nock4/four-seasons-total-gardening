@@ -3807,3 +3807,39 @@ table,
   background: #485c3e;
   color: white;
 }
+
+.count.calm {
+  background: var(--blue-soft);
+  color: var(--ink);
+}
+.count.hazard {
+  background: var(--poor);
+  color: white;
+}
+.zoom button:has(.map-name) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  width: 44px;
+  height: 44px;
+}
+.zoom button .map-name {
+  font-size: 11px;
+  line-height: 1.1;
+}
+.tool-select [data-marker] {
+  pointer-events: all;
+  cursor: pointer;
+}
+.first-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  background: var(--blue-soft);
+  color: var(--ink);
+  padding: 4px 10px;
+  font: 14px/1.4 var(--sans);
+  margin-block: 6px;
+}

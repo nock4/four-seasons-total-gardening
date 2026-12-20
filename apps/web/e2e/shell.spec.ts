@@ -339,7 +339,7 @@ for (const vp of [
       await expect(page.getByTestId('plant-chip')).toHaveCount(0);
       expect(await tool()).toBe('select');
 
-      // ✨ Ask opens Ask AI in the Inspector; the Checks badge opens Checks
+      // ✨ Ask opens Ask AI in the Inspector; the Things to check badge opens Things to check
       await page.getByRole('button', { name: 'Hide the inspector' }).click();
       await expect(page.locator('.side')).toBeHidden();
       await page.getByRole('button', { name: 'Ask AI' }).click();
@@ -349,7 +349,7 @@ for (const vp of [
         'true',
       );
       await page.locator('.checks-badge').click();
-      await expect(page.locator('.side .pane-title')).toHaveText('Checks');
+      await expect(page.locator('.side .pane-title')).toHaveText('Things to check');
       expect(await noPageScroll(page)).toBe(true);
       expect(errors).toEqual([]);
     });

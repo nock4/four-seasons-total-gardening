@@ -348,7 +348,7 @@ test('summary buttons, Save a copy, and a returning visitor sees their gardens f
   await expect(page.getByRole('button', { name: 'My garden', exact: true })).toBeVisible();
 });
 
-test('Edit the plan: the calmer editor, its 3-step tour, and Show all tools', async ({ page }) => {
+test('Edit the plan: the calmer editor, no demo tour, and Show all tools', async ({ page }) => {
   const phone = test.info().project.name === 'phone';
   await mockNet(page, 'ok');
   await page.goto('/');
@@ -368,14 +368,10 @@ test('Edit the plan: the calmer editor, its 3-step tour, and Show all tools', as
     phone ? 'Saved on this phone' : 'Saved on this computer',
   );
   const tour = page.getByTestId('tour');
-  await expect(tour).toContainText('1 of 3');
-  await expect(tour).toContainText(phone ? 'Tap a plant' : 'Click a plant');
   await settlePlan(page);
-  await shot(page, '09-editor-tour');
+  await shot(page, '09-editor');
   if (phone) {
     // no Site/Plant switch; four plain tools; checks read as tips
-    // step 1 points at one plant: its number pulses; Undo has a word on it
-    await expect(page.locator('.lblg.lbl-first .spot-ring')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Undo' })).toContainText('Undo');
     await expect(page.getByRole('radiogroup', { name: 'Mode' })).toBeHidden();
     await expect(page.locator('.toolbar .tool')).toHaveCount(4);
@@ -388,7 +384,6 @@ test('Edit the plan: the calmer editor, its 3-step tour, and Show all tools', as
     await expect(page.getByRole('button', { name: 'More tools' })).toBeVisible();
     await expect(page.locator('.checks-badge')).toContainText('Tips');
   }
-  // step 1: tap a plant in the bed -> step 2
   const p = (await state(page)).session.project;
   const d = p.planting.drifts[0] ?? p.planting.matrix[0];
   const xs = d.polygon.map((v: number[]) => v[0]);
@@ -398,10 +393,6 @@ test('Edit the plan: the calmer editor, its 3-step tour, and Show all tools', as
     (Math.min(...ys) + Math.max(...ys)) / 2,
   ]);
   await page.mouse.click(at[0], at[1]);
-  await expect(tour).toContainText('2 of 3');
-  await page.getByRole('button', { name: 'Skip this step' }).click();
-  await expect(tour).toContainText('3 of 3');
-  await page.getByRole('button', { name: 'End tour' }).click();
   await expect(tour).toHaveCount(0);
   // Show all tools brings the rest back (and stays off after a reload)
   await page.getByRole('button', { name: 'Project menu' }).click();

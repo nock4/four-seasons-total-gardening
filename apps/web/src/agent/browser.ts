@@ -65,7 +65,22 @@ function review(preview: AiPreview, signal?: AbortSignal): Promise<string> | nul
     });
   });
 }
+import { steps } from '../core/lesson';
+import { DEMO_ID } from '../core/demo';
 const invoke = createAgent({
+  startLesson(id) {
+    const st = getState();
+    if (
+      st.screen !== 'editor' ||
+      st.session?.project.id !== DEMO_ID ||
+      st.dialog ||
+      st.aiPreview ||
+      st.winterBed !== undefined
+    )
+      return false;
+    setState({ lesson: steps.indexOf(id) });
+    return true;
+  },
   session: () => (getState().screen === 'editor' ? getState().session : null),
   data: { species: allSpecies, starters: allStarters, styles: allStyles, objectTypes, ctx },
   review,

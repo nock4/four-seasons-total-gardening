@@ -110,6 +110,7 @@ import { RecordPages, Guide } from './Record';
 import { plantingRecord } from '../core/record';
 import { ctx } from './store';
 
+import { Finish } from './Tour';
 export function CareSheet() {
   const p = useStore().session!.project;
   const { phase, filter } = usePhaseFilter();
@@ -167,6 +168,7 @@ export function CareSheet() {
         )}
       </div>
       <header class="kit">
+        <Finish />
         <Label title="Year one" />
         <h1>
           {tabs[tab]}

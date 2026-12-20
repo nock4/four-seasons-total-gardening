@@ -60,6 +60,9 @@ export function HelpSheet() {
   const close = () => setState({ dialog: null });
   return (
     <Sheet id="help" title="How to use it" onClose={close}>
+      <button class="primary" onClick={() => void import('./Learn').then((m) => m.lessonDemo())}>
+        Take the 2-minute tour
+      </button>
       <ol class="help-steps">
         <li>
           <strong>Start.</strong> Answer 6 quick questions for a ready-made plan, or start a blank
@@ -74,8 +77,8 @@ export function HelpSheet() {
           draw in the bed. Plants that suit the spot come first.
         </li>
         <li>
-          <strong>Check</strong> the Checks and Totals tabs: spacing, sun and soil fit, plant
-          counts, cost and bloom through the year.
+          <strong>Check</strong> the Things to check and Totals tabs: spacing, sun and soil fit,
+          plant counts, cost and bloom through the year.
         </li>
         <li>
           <strong>See it in 3D</strong>: Plan → 3D. Walk around, tap a plant to read about it.

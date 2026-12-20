@@ -423,7 +423,6 @@ export function costRange(lo: number, hi: number): string {
 // ---------- the calm editor ----------
 
 export const BEGINNER_KEY = 'fstg.beginner';
-export const TOUR_KEY = 'fstg.tourDone';
 
 /** Tools hidden while the calmer editor is on (still there behind "Show all tools"). */
 export const ADVANCED_TOOLS = ['matrix', 'scatter', 'object'] as const;

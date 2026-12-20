@@ -119,6 +119,23 @@ import { PlanReview } from './PlanReview';
 import { combined, replay } from '../agent/planning';
 import { auditPlan } from '@fstg/engine';
 import { extractJson } from '../core/ai';
+import { act } from './lessonActions';
+export function showReply(s: Session, r: ReturnType<typeof parseReply>, example = false) {
+  const after = previewCommands(s.project, r.commands, ctx);
+  if (!after) return setState({ aiPreview: null });
+  setState({
+    aiPreview: {
+      example,
+      project: after.project,
+      report: after.report,
+      commands: r.commands,
+      note: r.note,
+      diff: diffPlans(s, after, allSpecies, ctx),
+      fixes: r.fixes,
+      stale: r.stale,
+    },
+  });
+}
 export function AskAI() {
   const [big, setBig] = useState(false);
   const [budget, setBudget] = useState('');
@@ -184,19 +201,7 @@ export function AskAI() {
     setFixCopied(false);
     setState({ toast: null }); // no stale toasts over the preview
     if (!r.ok) return setState({ aiPreview: null });
-    const after = previewCommands(s.project, r.commands, ctx);
-    if (!after) return setState({ aiPreview: null });
-    setState({
-      aiPreview: {
-        project: after.project,
-        report: after.report,
-        commands: r.commands,
-        note: r.note,
-        diff: diffPlans(s, after, allSpecies, ctx),
-        fixes: r.fixes,
-        stale: r.stale,
-      },
-    });
+    showReply(s, r);
     // bring the preview (and its Apply / Reject) into view
     requestAnimationFrame(() =>
       document.querySelector('.ask-ai .ai-preview')?.scrollIntoView({ block: 'nearest' }),
@@ -220,6 +225,12 @@ export function AskAI() {
     requestAnimationFrame(() => step3Ref.current?.scrollIntoView({ block: 'nearest' }));
   };
 
+  if (preview?.example)
+    return (
+      <section class="ask-ai" aria-label="Example AI reply">
+        <PreviewSummary />
+      </section>
+    );
   return (
     <section class="ask-ai" aria-label="Ask an AI">
       <h2>Ask an AI</h2>
@@ -846,8 +857,10 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                   80,
                 ),
               )
-            )
+            ) {
+              if (cur.example) act('apply');
               toast('Applied. Undo puts it back in one step.');
+            }
           }}
         >
           Apply changes

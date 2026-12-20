@@ -63,7 +63,7 @@ into ChatGPT, Claude or Gemini → 3 Paste the reply here**.
 7. Read the preview: every change listed (green = added, red = removed, amber = changed,
    also outlined on the plan, which pans and zooms so the changes sit above the preview
    card), and a before → after table for plants, cost range, planted area, lawn and things
-   to check (the same count as the Checks tab badge). Press **Apply changes** or
+   to check (the same count as the Things to check tab badge). Press **Apply changes** or
    **Reject**.
 
 ## What the app checks before showing a preview
@@ -149,3 +149,16 @@ and `/schemas/species.schema.json`. Use `/data/us-mi-se/plants.json` and
 The full command schema includes edits that AI replies cannot use.
 
 Tell your AI what you saw this week. Use `get_observations` or `get_design_review` for dated marks on current planted groups. Compare first flowers with planned bloom months. Ask before proposing edits. Photos stay on this device. Free text stays out of these tools but travels in project files.
+
+## Teach me the app
+
+Ask your AI to show you around. Open Learn or How it works and take the 2-minute tour in the demo yard. In the browser, use `get_lessons` for the cards and step IDs. `start_lesson({"id":"plant"})` shows guidance only in an open demo. Wait for the person at each step:
+
+1. `plant`: tap a number to name the plant.
+2. `july`: choose July to see what blooms.
+3. `checks`: open Things to check and look for hazards.
+4. `3d`: switch to 3D to see plant heights.
+5. `apply`: ask for a bench. The example reply works offline. Leave Apply and Undo to the person.
+6. `care`: open Year one for the calendar.
+
+For a single feature, choose Show me in Learn. Never edit a personal garden to teach a lesson.

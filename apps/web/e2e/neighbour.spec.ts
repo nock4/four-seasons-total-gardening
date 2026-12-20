@@ -14,7 +14,7 @@ test('Good-neighbour kit: city, heights, print and preview', async ({ page }, in
   await page.getByRole('button', { name: /Explore the demo yard/ }).click();
   await (
     info.project.name === 'phone'
-      ? page.getByRole('tab', { name: /Checks/ })
+      ? page.getByRole('tab', { name: /Things to check/ })
       : page.locator('.checks-badge')
   ).click();
   await page

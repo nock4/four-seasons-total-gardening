@@ -574,6 +574,8 @@ export function PlanCanvas({ month }: { month: number }) {
     const out: string[] = [];
     for (const el of document.elementsFromPoint(cx, cy)) {
       if (!svg.contains(el)) continue;
+      const number = el.getAttribute('data-marker');
+      if (number) return pickable([number], blockedRef.current);
       const id = el.closest('[data-id]')?.getAttribute('data-id');
       if (id && !out.includes(id)) out.push(id);
     }
@@ -2191,7 +2193,15 @@ export function PlanCanvas({ month }: { month: number }) {
                       stroke={e?.edge}
                     />
                   )}
-                  <circle cx={x} cy={y} r={9} class="drift-dot" stroke={e?.edge ?? '#555'} />
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={9}
+                    class="drift-dot"
+                    data-marker={d.id}
+                    data-id={d.id}
+                    stroke={e?.edge ?? '#555'}
+                  />
                   <text x={x} y={y + 2.9} font-size={12} class="lbl lbl-num" fill={e?.edge}>
                     {e?.n ?? ''}
                   </text>
@@ -2362,7 +2372,7 @@ function NavControls(props: {
         +
       </button>
       <span class="nsep" aria-hidden="true" />
-      <button aria-label="Fit the lot in view" title="Fit garden  ⇧1" onClick={() => fit('lot')}>
+      <button aria-label="Fit to screen" title="Fit to screen  ⇧1" onClick={() => fit('lot')}>
         <Icon name="fit" />
       </button>
       <button
@@ -2378,7 +2388,7 @@ function NavControls(props: {
         aria-pressed={st.snap}
         onClick={() => setState({ snap: !st.snap })}
         title="Snap to grid (hold ⌘ while dragging to skip)"
-        aria-label="Snap to grid"
+        aria-label="Grid"
       >
         <Icon name="grid" />
       </button>
@@ -2386,7 +2396,7 @@ function NavControls(props: {
         aria-pressed={st.showZones}
         onClick={() => setState({ showZones: !st.showZones })}
         title="Show sun, soil and wet zones"
-        aria-label="Show zones"
+        aria-label="Zones: sun, soil and wet areas"
       >
         <Icon name="zones" />
       </button>
@@ -2780,6 +2790,8 @@ function ScreenLabel({ l }: { l: PlacedLabel }) {
           height={l.h}
           rx={l.h / 2}
           class="num-ring"
+          data-marker={l.key}
+          data-id={l.key}
           stroke={l.colour}
         />
         <text x={l.x} y={l.y + l.fs * 0.36} font-size={l.fs} class="lbl lbl-num" fill={l.colour}>
@@ -2866,9 +2878,12 @@ function PlanKey({
       </g>
       {open && (
         <g transform="translate(0 38)" aria-label="Plant key" role="list">
-          <rect width={W} height={rows.length * 19 + 10} rx="9" class="scale-bg" />
+          <rect width={W} height={rows.length * 19 + 32} rx="9" class="scale-bg" />
+          <text x="9" y="17" class="plankey-title">
+            Tap a number on the plan for its plant.
+          </text>
           {rows.map((e, i) => (
-            <g key={e.id} transform={`translate(0 ${14 + i * 19})`} role="listitem">
+            <g key={e.id} transform={`translate(0 ${36 + i * 19})`} role="listitem">
               <rect
                 x="8"
                 y="-7"

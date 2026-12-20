@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { deleteProject, type SavedProjectMeta } from '../core/storage';
 import { newProject } from '../core/projectFile';
 import { parseLen, toDisplay, type UnitSystem } from '../core/units';
+import { Learn } from './Learn';
 import { importFile, listProjects, openDemo, openSaved } from './files';
 import { getState, openProject, setState, toast, useStore } from './store';
 import { saveProject } from '../core/storage';
@@ -144,6 +145,9 @@ export function Start() {
         )}
         <footer class="start-foot small">
           <nav class="foot-links" aria-label="About this app">
+            <button class="link" onClick={() => setState({ dialog: 'learn' })}>
+              Learn
+            </button>
             <Seal />
             <button class="link" onClick={() => setState({ dialog: 'about' })}>
               About and credits
@@ -151,6 +155,7 @@ export function Start() {
           </nav>
         </footer>
       </div>
+      {st.dialog === 'learn' && <Learn />}
       {st.dialog === 'help' && <HelpSheet />}
       {st.dialog === 'about' && <AboutSheet />}
     </div>

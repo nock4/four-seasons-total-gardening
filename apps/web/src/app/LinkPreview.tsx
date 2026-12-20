@@ -198,7 +198,8 @@ function LinkPreview({
             </button>
           ))}
           <strong>
-            Plants: {preview.diff.plants.join(' → ')} · Checks: {preview.diff.checks.join(' → ')}
+            Plants: {preview.diff.plants.join(' → ')} · Things to check:{' '}
+            {preview.diff.checks.join(' → ')}
           </strong>
           {preview.changes.map(({ kind, text }) => (
             <div>

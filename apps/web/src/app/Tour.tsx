@@ -1,97 +1,189 @@
-/**
- * The 3-step tour the first time the calmer editor opens: tap a plant (its card opens),
- * drag it, undo. Each step moves on when the gardener does it; "Skip" ends it. Shown once
- * per device.
- */
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { TOUR_KEY } from '../core/firstrun';
+import { useEffect, useState, useRef } from 'preact/hooks';
+import { DEMO_ID, buildDemo } from '../core/demo';
+import { allIds, locate } from '../core/edit';
+import { parseReply } from '../core/ai';
+import { steps, recall, remember, resume, skip } from '../core/lesson';
+import { ctx, useStore, setState, getState, openProject, scheduleSave, speciesById } from './store';
+import { showReply, AI_DATA } from './AskAI';
 import { isDesktop } from './desktop';
-import { setState, useStore } from './store';
+import { act } from './lessonActions';
+export { act };
 
-const STEPS = [
-  { title: 'Tap a plant', text: 'Tap a plant in your bed to see what it is.' },
-  { title: 'Drag it', text: 'Press on a plant patch and drag it to move it.' },
-  { title: 'Undo', text: 'Changed your mind? Tap ↶ at the top to take it back.' },
-] as const;
+function example() {
+  const { session: s, aiPreview } = getState();
+  if (!s || s.project.id !== DEMO_ID || aiPreview) return;
+  const ids = allIds(s.project);
+  let n = 1;
+  while (ids.has(`lesson-seat-${n}`)) n++;
+  const r = parseReply(
+    JSON.stringify({
+      note: 'Example AI reply: Add a bench on the patio.',
+      commands: [
+        {
+          type: 'placeObject',
+          object: { id: `lesson-seat-${n}`, typeId: 'bench', at: [7.5, 11], rotation: 0 },
+        },
+      ],
+    }),
+    s.project,
+    AI_DATA,
+  );
+  if (!r.ok) return;
+  showReply(s, r, true);
+  setState({
+    view: 'plan',
+    panel: 'ai',
+    sheetOpen: true,
+    selected: null,
+    fitTo: 'lot',
+    fitRev: getState().fitRev + 1,
+  });
+  requestAnimationFrame(() =>
+    document.querySelector('.ask-ai .ai-preview')?.scrollIntoView({ block: 'start' }),
+  );
+}
 
-const tourDone = () => {
-  try {
-    return globalThis.localStorage?.getItem(TOUR_KEY) === '1';
-  } catch {
-    return true;
-  }
-};
-const markDone = () => {
-  try {
-    globalThis.localStorage?.setItem(TOUR_KEY, '1');
-  } catch {
-    /* private mode */
-  }
-};
+export function begin(lesson = resume()) {
+  const st = getState();
+  if (st.session?.project.id !== DEMO_ID) return;
+  setState({
+    lesson,
+    view: 'plan',
+    tool: 'select',
+    panel: 'details',
+    sheetOpen: false,
+    selected: null,
+    infoId: null,
+    sunStudy: null,
+    dialog: null,
+    ...(!st.shell.numbers ? { shell: { ...st.shell, numbers: true } } : {}),
+    ...(st.aiPreview?.example ? { aiPreview: null } : {}),
+  });
+  remember('step', String(lesson));
+}
 
 export function Tour() {
   const st = useStore();
-  const [step, setStep] = useState<number | null>(() => (tourDone() ? null : 0));
-  const base = useRef<{ past: number; future: number } | null>(null);
-  const s = st.session;
-  const past = s?.past.length ?? 0;
-  const future = s?.future.length ?? 0;
+  const { lesson: i, session: s } = st;
+  const [hidden, hide] = useState(() => !!recall('dismissed'));
+  const prev = useRef(st.selected);
+  const selection = s && st.selected ? locate(s.project, st.selected) : null;
+  const name =
+    selection?.where === 'planting' && 'speciesId' in selection.item
+      ? speciesById.get(String(selection.item.speciesId))?.commonName
+      : null;
   useEffect(() => {
-    if (step === null) return;
-    if (step === 0 && (st.selected || st.infoId)) {
-      base.current = { past, future };
-      setStep(1);
-    } else if (step === 1 && base.current && past > base.current.past) {
-      base.current = { past, future };
-      setStep(2);
-    } else if (step === 2 && base.current && future > base.current.future) {
-      finish();
-    }
-  }, [step, st.selected, st.infoId, past, future]);
-  useEffect(() => {
-    document.body.classList.toggle('tour-undo', step === 2);
-    // step 1 spotlights one plant's number on the plan (see .spot-ring)
-    document.body.classList.toggle('tour-spot', step === 0 && st.view === 'plan');
-    return () => document.body.classList.remove('tour-undo', 'tour-spot');
-  }, [step, st.view]);
-  const finish = () => {
-    markDone();
-    setStep(null);
-  };
-  if (step === null || !st.beginner || st.view !== 'plan') return null;
-  const t =
-    step === 0
-      ? {
-          ...STEPS[0],
-          ...(isDesktop()
-            ? { title: 'Click a plant', text: 'Click a plant in your bed to see what it is.' }
-            : { text: 'Tap the ringed number to see which plant grows there.' }),
-        }
-      : STEPS[step]!;
-  return (
-    <div class="tour" role="dialog" aria-label="Quick tour" data-testid="tour">
-      <p class="tour-step muted small">
-        {step + 1} of {STEPS.length}
-      </p>
-      <p class="tour-title">{t.title}</p>
-      <p class="tour-text">{t.text}</p>
-      <div class="tour-actions">
-        <button class="ghost" onClick={finish}>
-          End tour
+    if (name && prev.current !== st.selected) act('plant');
+    prev.current = st.selected;
+  }, [st.selected, name]);
+  if (s?.project.id !== DEMO_ID) return null;
+  if (i === undefined)
+    return hidden || st.sunStudy || st.aiPreview || st.view !== 'plan' ? null : (
+      <div class="lesson offer">
+        <button class="link" onClick={() => begin()}>
+          {resume() ? 'Resume tour' : 'Take the 2-minute tour'}
         </button>
-        {step < 2 && (
+        <button
+          class="ghost"
+          aria-label="Dismiss tour"
+          onClick={() => {
+            hide(true);
+            remember('dismissed', '1');
+          }}
+        >
+          ×
+        </button>
+      </div>
+    );
+  const step = steps[i];
+  if (!step) return null;
+  const prompts = {
+    plant: 'Tap a number to see the plant’s name.',
+    july: `${name ? name + '. ' : ''}Choose July to see what blooms.`,
+    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for spacing and safety notes.`,
+    '3d': 'Choose 3D to compare plant heights.',
+    apply: st.aiPreview?.example
+      ? 'Example AI reply. Review and apply the bench.'
+      : 'Try an example AI reply without sending your plan.',
+    care: 'You can undo the change. Open Year one for monthly jobs.',
+  };
+  return (
+    <section class="lesson" data-testid="tour" aria-label="Demo tour">
+      <div class="progress-row">
+        <b>
+          {i + 1} of {steps.length}
+        </b>
+        <span aria-hidden="true">
+          {steps.map((k, n) => (
+            <i key={k} class={n <= i ? 'done' : ''} />
+          ))}
+        </span>
+        <button class="link" disabled={!i} onClick={() => begin(i - 1)}>
+          Back
+        </button>
+        <button
+          class="link"
+          onClick={() => {
+            skip(i);
+            hide(true);
+            setState({ lesson: undefined, ...(st.aiPreview?.example ? { aiPreview: null } : {}) });
+          }}
+        >
+          Skip
+        </button>
+      </div>
+      <div class="lesson-task">
+        <span aria-live="polite">{prompts[step]}</span>
+        {step === 'apply' && !st.aiPreview && (
+          <button class="primary" onClick={example}>
+            Ask AI for a bench
+          </button>
+        )}
+        {step === 'care' && (
           <button
-            class="ghost"
+            class="primary"
             onClick={() => {
-              base.current = { past, future };
-              if (step === 0) setState({ selected: null });
-              setStep(step + 1);
+              act('care');
+              setState({ dialog: 'care' });
             }}
           >
-            Skip this step
+            Year one
           </button>
         )}
       </div>
+    </section>
+  );
+}
+
+export function Finish() {
+  const st = useStore();
+  useEffect(() => {
+    if (st.lesson === steps.length) {
+      remember('dismissed', '1');
+      remember('step', '');
+      return () => {
+        if (getState().lesson === steps.length) setState({ lesson: undefined });
+      };
+    }
+  }, [st.lesson]);
+  if (st.session?.project.id !== DEMO_ID || st.lesson !== steps.length) return null;
+  return (
+    <div class="lesson no-print">
+      <strong role="status">Tour complete. Here’s your first year.</strong>
+      <button onClick={() => setState({ lesson: undefined })}>Keep exploring</button>
+      <button
+        onClick={() => {
+          if (
+            getState().session?.project.id === DEMO_ID &&
+            confirm('Replace all changes to the demo yard?')
+          ) {
+            openProject(buildDemo(ctx));
+            scheduleSave();
+          }
+        }}
+      >
+        Reset demo
+      </button>
     </div>
   );
 }

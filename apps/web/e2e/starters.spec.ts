@@ -131,7 +131,7 @@ test('starter picker: each of the six plans opens in plan view', async ({ page }
   expect(w.outside).toEqual([]);
 });
 
-test('hellstrip: low salt-aware plants, Checks, 3D and the print sheet with winter salt', async ({
+test('hellstrip: low salt-aware plants, Things to check, 3D and the print sheet with winter salt', async ({
   page,
 }) => {
   test.setTimeout(300_000);

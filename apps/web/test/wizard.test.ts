@@ -63,7 +63,7 @@ describe('wizard', () => {
     expect(kinds(r1).size).toBeGreaterThanOrEqual(8);
     expect(fitWarn(r1)).toEqual([]);
     expect(r1.project.planting.woody.length).toBeGreaterThan(0);
-    // deep shade + wet: the list has only a couple of plants for that; say so in Checks
+    // deep shade + wet: the list has only a couple of plants for that; say so in Things to check
     const a = YARDS['shady wet']!;
     const s2 = wizardSite(a, ctx);
     const r2 = executeAll(s2, wizardPlanting(s2, a, 'woodland-edge'), ctx);
