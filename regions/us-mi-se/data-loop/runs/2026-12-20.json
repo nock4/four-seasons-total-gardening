@@ -1,0 +1,124 @@
+{
+  "runId": "2026-12-20-us-mi-se",
+  "date": "2026-12-20",
+  "taxa": [
+    "marginal-woodfern",
+    "twoleaf-miterwort",
+    "swamp-milkweed",
+    "michigan-lily",
+    "virginia-mountain-mint",
+    "nannyberry",
+    "new-england-aster",
+    "ninebark",
+    "new-jersey-tea",
+    "oswego-tea"
+  ],
+  "picks": [
+    {
+      "id": "marginal-woodfern",
+      "tier": "low-salt-unknown",
+      "reason": "soil.salt unknown; 0 earlier run(s)"
+    },
+    {
+      "id": "twoleaf-miterwort",
+      "tier": "dry-shade-gaps",
+      "reason": "soil.salt, water.drought unknown; 0 earlier run(s)"
+    },
+    { "id": "swamp-milkweed", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "michigan-lily", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "virginia-mountain-mint", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "nannyberry", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "new-england-aster", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "ninebark", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "new-jersey-tea", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "oswego-tea", "tier": "default", "reason": "0 evidence claims" }
+  ],
+  "joinCounts": { "exact": 10, "synonym": 0, "ambiguous": 0, "missing": 0 },
+  "joins": {
+    "marginal-woodfern": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Dryopteris marginalis",
+      "usdaSymbol": "DRMA4"
+    },
+    "twoleaf-miterwort": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Mitella diphylla",
+      "usdaSymbol": "MIDI3"
+    },
+    "swamp-milkweed": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Asclepias incarnata",
+      "usdaSymbol": "ASIN"
+    },
+    "michigan-lily": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Lilium michiganense",
+      "usdaSymbol": "LIMI9"
+    },
+    "virginia-mountain-mint": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Pycnanthemum virginianum",
+      "usdaSymbol": "PYVI"
+    },
+    "nannyberry": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Viburnum lentago",
+      "usdaSymbol": "VILE"
+    },
+    "new-england-aster": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Symphyotrichum novae-angliae",
+      "usdaSymbol": "SYNO2"
+    },
+    "ninebark": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Physocarpus opulifolius",
+      "usdaSymbol": "PHOP"
+    },
+    "new-jersey-tea": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Ceanothus americanus",
+      "usdaSymbol": "CEAM"
+    },
+    "oswego-tea": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Monarda didyma",
+      "usdaSymbol": "MODI"
+    }
+  },
+  "claimsAdded": 28,
+  "claimsChanged": 0,
+  "sourceFailures": [],
+  "requests": { "plantsservices.sc.egov.usda.gov": 12, "explorer.natureserve.org": 8 },
+  "note": "Counts only. No locations are logged."
+}

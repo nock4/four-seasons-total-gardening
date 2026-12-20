@@ -1,0 +1,99 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "michigan-lily",
+  "scientificName": "Lilium michiganense",
+  "conceptId": "wcvp:280003",
+  "claims": [
+    {
+      "claimId": "c0a5a822ebddd7c9",
+      "taxon": "Lilium michiganense",
+      "conceptId": "wcvp:280003",
+      "field": "conservation.miStateRank",
+      "source": "natureserve-explorer",
+      "sourceTitle": "NatureServe Explorer (open CC BY slice)",
+      "release": "Explorer API",
+      "url": "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.128252/Lilium_michiganense",
+      "recordId": "elementGlobalId=128252;nation=US;subnation=MI",
+      "accessed": "2026-12-20",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
+      "contentSha256": "da0f87a311c6d6039c035305e04f2bf49c9dba8c4e72f993d1a7aaad951845aa",
+      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "normalizedValue": "SNR",
+      "unit": null,
+      "scope": "Michigan subnation rank; check assessment date before use",
+      "method": "deterministic read of the MI subnation rank",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "natureserve-json@1",
+        "extractorB": "natureserve-regex@1",
+        "agree": true,
+        "valueA": "SNR",
+        "valueB": "SNR"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-20T07:04:18.351Z",
+        "decision": "approved",
+        "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "376a57fa38c65ac4",
+      "taxon": "Lilium michiganense",
+      "conceptId": "wcvp:280003",
+      "field": "water.wetlandIndicator",
+      "source": "usace-nwpl-2022",
+      "sourceTitle": "National Wetland Plant List 2022 (national workbook)",
+      "release": "2022 (v3.6 national workbook)",
+      "url": "https://wetland-plants.sec.usace.army.mil/static/reports/2022_NWPL_National.xlsx",
+      "recordId": "sheet1:row=4055;Scientific Name=Lilium michiganense;columns=MW,NCNE",
+      "accessed": "2026-12-20",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
+      "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
+      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "normalizedValue": "FACW",
+      "unit": null,
+      "scope": "MW and NCNE national ratings before Great Lakes subregion check",
+      "method": "exact name and column; no conversion",
+      "packValue": "FACW",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "nwpl-header@1",
+        "extractorB": "nwpl-scan@1",
+        "agree": true,
+        "valueA": { "MW": "FACW", "NCNE": "FACW" },
+        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-20T07:04:18.351Z",
+        "decision": "approved",
+        "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-20-us-mi-se",
+      "at": "2026-12-20",
+      "added": ["376a57fa38c65ac4", "c0a5a822ebddd7c9"],
+      "changed": []
+    }
+  ]
+}

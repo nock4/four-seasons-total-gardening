@@ -1,0 +1,98 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "oswego-tea",
+  "scientificName": "Monarda didyma",
+  "conceptId": "wcvp:129178",
+  "claims": [
+    {
+      "claimId": "a075c9d01c462dd8",
+      "taxon": "Monarda didyma",
+      "conceptId": "wcvp:129178",
+      "field": "conservation.miStateRank",
+      "source": "natureserve-explorer",
+      "sourceTitle": "NatureServe Explorer (open CC BY slice)",
+      "release": "Explorer API",
+      "url": "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.146744/Monarda_didyma",
+      "recordId": "elementGlobalId=146744;nation=US;subnation=MI",
+      "accessed": "2026-12-20",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
+      "contentSha256": "84f51ed3551ba5506ea70944fed2d7d981835dd3b518db96864227a0383a5474",
+      "quotedValue": { "miRank": "SX", "globalRank": "G5" },
+      "normalizedValue": "SX",
+      "unit": null,
+      "scope": "Michigan subnation rank; check assessment date before use",
+      "method": "deterministic read of the MI subnation rank",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "natureserve-json@1",
+        "extractorB": "natureserve-regex@1",
+        "agree": true,
+        "valueA": "SX",
+        "valueB": "SX"
+      },
+      "conflicts": [
+        { "kind": "human-gate", "detail": "conservation.miStateRank always needs a named reviewer" }
+      ],
+      "holdReasons": ["human-gate: conservation.miStateRank always needs a named reviewer"],
+      "state": "held",
+      "confidence": null,
+      "review": null
+    },
+    {
+      "claimId": "4dfbe5af30d8117c",
+      "taxon": "Monarda didyma",
+      "conceptId": "wcvp:129178",
+      "field": "water.wetlandIndicator",
+      "source": "usace-nwpl-2022",
+      "sourceTitle": "National Wetland Plant List 2022 (national workbook)",
+      "release": "2022 (v3.6 national workbook)",
+      "url": "https://wetland-plants.sec.usace.army.mil/static/reports/2022_NWPL_National.xlsx",
+      "recordId": "sheet1:row=4667;Scientific Name=Monarda didyma;columns=MW,NCNE",
+      "accessed": "2026-12-20",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
+      "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
+      "quotedValue": { "MW": "UPL", "NCNE": "FACU" },
+      "normalizedValue": { "MW": "UPL", "NCNE": "FACU" },
+      "unit": null,
+      "scope": "MW and NCNE national ratings before Great Lakes subregion check",
+      "method": "exact name and column; no conversion",
+      "packValue": "FACU",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "nwpl-header@1",
+        "extractorB": "nwpl-scan@1",
+        "agree": true,
+        "valueA": { "MW": "UPL", "NCNE": "FACU" },
+        "valueB": { "MW": "UPL", "NCNE": "FACU" }
+      },
+      "conflicts": [
+        {
+          "kind": "regional-ratings-differ",
+          "detail": "MW UPL vs NCNE FACU; Michigan spans both regions; subregion check needed"
+        },
+        { "kind": "different-category", "detail": "wetland indicator FACU vs UPL" }
+      ],
+      "holdReasons": [
+        "regional-ratings-differ: MW UPL vs NCNE FACU; Michigan spans both regions; subregion check needed",
+        "different-category: wetland indicator FACU vs UPL"
+      ],
+      "state": "held",
+      "confidence": null,
+      "review": null
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-20-us-mi-se",
+      "at": "2026-12-20",
+      "added": ["4dfbe5af30d8117c", "a075c9d01c462dd8"],
+      "changed": []
+    }
+  ]
+}
