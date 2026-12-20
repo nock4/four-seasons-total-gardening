@@ -17,11 +17,11 @@ function example() {
   while (ids.has(`lesson-seat-${n}`)) n++;
   const r = parseReply(
     JSON.stringify({
-      note: 'Example AI reply: Add a bench by the maple.',
+      note: 'Example AI reply: Add a bench on the patio.',
       commands: [
         {
           type: 'placeObject',
-          object: { id: `lesson-seat-${n}`, typeId: 'bench', at: [2, 3], rotation: 0 },
+          object: { id: `lesson-seat-${n}`, typeId: 'bench', at: [7.5, 11], rotation: 0 },
         },
       ],
     }),
@@ -78,7 +78,7 @@ export function Tour() {
   }, [st.selected, name]);
   if (s?.project.id !== DEMO_ID) return null;
   if (i === undefined)
-    return hidden || st.aiPreview || st.view !== 'plan' ? null : (
+    return hidden || st.sunStudy || st.aiPreview || st.view !== 'plan' ? null : (
       <div class="lesson offer">
         <button class="link" onClick={() => begin()}>
           {resume() ? 'Resume tour' : 'Take the 2-minute tour'}
@@ -100,8 +100,8 @@ export function Tour() {
   const prompts = {
     plant: 'Tap a number to see the plant’s name.',
     july: `${name ? name + '. ' : ''}Choose July to see what blooms.`,
-    checks: `Open ${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'} for spacing and safety notes.`,
-    '3d': 'Check the soil notes. Choose 3D to compare heights.',
+    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for spacing and safety notes.`,
+    '3d': 'Choose 3D to compare plant heights.',
     apply: st.aiPreview?.example
       ? 'Example AI reply. Review and apply the bench.'
       : 'Try an example AI reply without sending your plan.',

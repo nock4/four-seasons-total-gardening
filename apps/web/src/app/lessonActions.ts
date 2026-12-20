@@ -7,5 +7,9 @@ export function act(action: Step) {
   const next = advance(lesson, action);
   if (next === lesson) return;
   remember('step', String(next));
-  setState({ lesson: next, ...(action === 'apply' ? { sheetOpen: false } : {}) });
+  setState({
+    lesson: next,
+    ...(action === '3d' ? { selected: null } : {}),
+    ...(action === 'apply' ? { sheetOpen: false } : {}),
+  });
 }
