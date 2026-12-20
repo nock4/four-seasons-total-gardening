@@ -25,7 +25,7 @@ function shapeCopy(plant: Species, tag: string | undefined, near: string[]) {
   return (
     (same
       ? `Same ${label(tag)} shape as ${plant.commonName}`
-      : `${plant.commonName} gives way to a ${label(tag)} shape`) +
+      : `The new shape is ${label(tag)} rather than ${label(plant.form.shape?.tags[0] ?? 'unknown')}`) +
     (contrasts.length
       ? `; ${same ? 'keeps contrast' : 'contrasts'} with nearby ${contrasts.join(' and ')}`
       : '') +

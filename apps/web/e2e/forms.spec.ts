@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { formPaths } from '../src/core/forms';
 test('ink forms share a ground line', async ({ page }, info) => {
   await page.setContent(
-    `<style>body{background:#f8f3e7;color:#3a3530;font:15px monospace;margin:5vw auto;text-align:center}main{display:grid;grid-template-columns:repeat(3,1fr);max-width:1050px;margin:auto;row-gap:32px}svg{display:block;width:min(25vw,128px);margin:0 auto 8px}</style><h1>Plant shapes</h1><main>${Object.entries(
+    `<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#f8f3e7;color:#3a3530;font:15px monospace;margin:5vw auto;text-align:center}main{display:grid;grid-template-columns:repeat(3,1fr);max-width:1050px;margin:auto;row-gap:32px}svg{display:block;width:min(25vw,128px);margin:0 auto 8px}</style><h1>Plant shapes</h1><main>${Object.entries(
       formPaths,
     )
       .map(
