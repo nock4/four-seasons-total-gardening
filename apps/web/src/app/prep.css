@@ -1,0 +1,133 @@
+.prep .sheet,
+.prep-page {
+  max-width: 880px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.prep h1,
+.prep-page h1 {
+  font: clamp(30px, 5vw, 48px)/1.1 var(--display);
+  margin: 12px 0 22px;
+}
+.prep-cols,
+.prep-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.prep-cols {
+  grid-template-columns: minmax(220px, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  margin: 18px 0;
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+}
+.prep-inputs label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.prep-inputs input,
+.prep-inputs select {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+.prep-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prep-options button {
+  min-height: 44px;
+}
+.prep button[aria-pressed='true'] {
+  background: var(--sage-active);
+  color: var(--panel);
+}
+.prep-choice {
+  width: 100%;
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  gap: 3px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
+}
+.prep-choice small {
+  font-weight: 400;
+}
+.prep-time,
+.prep-shopping,
+.prep-warning {
+  background: var(--sage-soft);
+  padding: 12px 16px;
+  margin-block: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.prep-warning {
+  background: var(--accent-soft);
+}
+.prep-time strong {
+  font-size: 18px;
+}
+.prep-details h2 {
+  font: 32px var(--display);
+  margin: 8px 0;
+}
+.prep-details p,
+.prep-shopping p {
+  margin: 8px 0;
+}
+.prep summary {
+  margin-block: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.prep-links a {
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--moss);
+}
+@media (max-width: 650px) {
+  .prep-cols {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .prep .sheet,
+  .prep-page {
+    padding: 16px;
+  }
+  .prep-options,
+  .prep-cols > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .prep-cols h3 {
+    grid-column: 1/-1;
+    margin: 0 0 8px;
+  }
+  .prep-choice {
+    margin: 0;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .prep-inputs {
+    gap: 8px;
+  }
+  .prep-inputs label {
+    font-size: 12px;
+    min-width: 0;
+  }
+  .prep-inputs input,
+  .prep-inputs select {
+    font-size: 16px;
+    padding: 4px;
+  }
+  .prep .print-bar button {
+    font-size: 13px;
+    padding: 6px;
+  }
+}

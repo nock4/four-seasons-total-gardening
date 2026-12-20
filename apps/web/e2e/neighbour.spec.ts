@@ -30,15 +30,34 @@ test('Good-neighbour kit: city, heights, print and preview', async ({ page }, in
   await expect(page.getByText(/Not checked yet/)).toBeVisible();
   await shot('other');
   await page.getByLabel('Michigan city').selectOption('East Lansing');
-  await expect(page.getByText(/Turf: 6/)).toBeVisible();
+  await expect(page.getByText(/Lawn grass may not be taller than 6 in/)).toBeVisible();
+  await expect(page.locator('.nb-frame')).toContainText('Not legal advice');
+  await expect(page.locator('.nb-frame a').first()).toContainText('Supporting Native Landscapes');
   await shot('east');
   expect(
     await page.evaluate(() => window.fstgAgent!.callTool('get_neighbour_check')),
   ).toMatchObject({ localRules: { city: 'East Lansing' } });
-  for (const [name, selector, file] of [
-    ['Yard sign', '.yard-sign', 'sign'],
-    ['About this garden', '.nb-about', 'about'],
+  await button('Yard sign').click();
+  for (const [size, file, w, h] of [
+    ['Letter', 'letter', 612, 792],
+    ['12 × 18 in', 'tall', 864, 1296],
+    ['Square · 6 in', 'square', 432, 432],
   ] as const) {
+    await button(size).click();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.yard-sign')).toBeVisible();
+    const pdf = await page.pdf({
+      preferCSSPageSize: true,
+      printBackground: true,
+      path: process.env.VISION_SHOTS
+        ? `${process.env.VISION_SHOTS}/${info.project.name}-${file}.pdf`
+        : undefined,
+    });
+    expect(pdf.toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(1);
+    expect(pdf.toString('latin1')).toContain(`/MediaBox [0 0 ${w} ${h}]`);
+    await page.emulateMedia({ media: 'screen' });
+  }
+  for (const [name, selector, file] of [['About this garden', '.nb-about', 'about']] as const) {
     await button(name).click();
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator(selector)).toBeVisible();

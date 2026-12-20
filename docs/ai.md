@@ -113,6 +113,7 @@ In Ask AI, copy and paste the request first. Then copy the picture or download i
 
 Browser tools return `{image: {type: 'image', mimeType: 'image/png', data, width, height}, caption, summary}`. Decode `data` as base64. Each picture is at most 1280 pixels on the long side and 600,000 bytes. Dimensions describe the frame, not property lines.
 
+Use get_site_prep({}) for bed conditions, estimated dates, warnings and materials. Leave herbicide to the gardener. Never suggest products or rates.
 Use get_neighbour_check({}) for street heights, visible care and any city the gardener selected. Never give legal advice or certify a garden.
 For care, use get_care_plan({startMonth:5}) when connected. Replace 5 with the planting month (1–12). Treat growth stages as rules of thumb.
 

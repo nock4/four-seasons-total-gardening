@@ -6,34 +6,37 @@ function BedMap({ bed }: { bed: Beds[number] }) {
   const points = [...bed.polygon, ...bed.groups.flatMap((g) => [...g.points, ...g.areas.flat(2)])];
   if (!points.length) return null;
   const [x, y, r, b] = bbox(points);
-  const radius = Math.max(1, r - x, b - y) / 24;
-  // Move crowded numbers, not the plant locations. Leader lines point back to each mark.
-  const used: number[][] = [];
-  function place(ax: number, ay: number) {
-    for (let i = 0; i < 90; i++) {
-      const offset = i === 0 ? 0 : radius * (1 + Math.ceil(i / 16));
-      const angle = (i * Math.PI) / 8;
-      const cx = ax + offset * Math.cos(angle),
-        cy = ay + offset * Math.sin(angle);
-      if (
-        cx < x ||
-        cx > r ||
-        cy < y ||
-        cy > b ||
-        used.some(([u, v]) => Math.hypot(cx - u!, cy - v!) < 2.2 * radius)
-      )
-        continue;
-      used.push([cx, cy]);
-      return { cx, cy };
-    }
-    return { cx: ax, cy: ay };
-  }
+  // Assign each number a distinct nearby cell. A long thin bed gets extra rows
+  // outside the outline rather than dropping crowded labels back on their anchors.
+  const span = Math.max(1, r - x, b - y);
+  const marks = bed.groups.flatMap((g) =>
+    [...g.anchors, ...g.points].map(([ax, ay]) => ({ g, ax, ay })),
+  );
+  const pitch = span / Math.max(12, Math.ceil(Math.sqrt(marks.length)));
+  const radius = pitch / 2.35;
+  const cols = Math.ceil((r - x) / pitch) + 2;
+  const rows = Math.max(Math.ceil((b - y) / pitch) + 2, Math.ceil(marks.length / cols));
+  const left = (x + r - cols * pitch) / 2,
+    top = (y + b - rows * pitch) / 2;
+  const cells = Array.from({ length: cols * rows }, (_, i) => ({
+    cx: left + ((i % cols) + 0.5) * pitch,
+    cy: top + (Math.floor(i / cols) + 0.5) * pitch,
+  }));
+  const labels = marks.map((mark) => {
+    const distance = (cell: (typeof cells)[number]) =>
+      (cell.cx - mark.ax) ** 2 + (cell.cy - mark.ay) ** 2;
+    const nearest = cells.reduce(
+      (best, c, i) => (distance(c) < distance(cells[best]!) ? i : best),
+      0,
+    );
+    return { ...mark, ...cells.splice(nearest, 1)[0]! };
+  });
   return (
     <svg
       class="bed-map"
       role="img"
       aria-label={bed.name}
-      viewBox={`${x - radius * 1.5} ${y - radius * 1.5} ${r - x + 3 * radius} ${b - y + 3 * radius}`}
+      viewBox={`${left} ${top} ${cols * pitch} ${rows * pitch}`}
     >
       <polygon
         points={bed.polygon.join(' ')}
@@ -55,39 +58,37 @@ function BedMap({ bed }: { bed: Beds[number] }) {
             />
           )),
         )}
-      {bed.groups.map((g) =>
-        [...g.anchors, ...g.points].map(([ax, ay]) => {
-          const { cx, cy } = place(ax, ay);
-          return (
+      {labels.map(
+        ({ ax, ay, cx, cy }) =>
+          Math.hypot(ax - cx, ay - cy) > radius && (
             <g>
-              {(cx !== ax || cy !== ay) && (
-                <>
-                  <line
-                    x1={ax}
-                    y1={ay}
-                    x2={cx}
-                    y2={cy}
-                    stroke="currentColor"
-                    stroke-width={radius * 0.1}
-                  />
-                  <circle cx={ax} cy={ay} r={radius * 0.22} />
-                </>
-              )}
-              <circle
-                cx={cx}
-                cy={cy}
-                r={radius}
-                stroke={g.edge}
-                stroke-width={radius * 0.18}
-                fill="white"
+              <line
+                x1={ax}
+                y1={ay}
+                x2={cx}
+                y2={cy}
+                stroke="currentColor"
+                stroke-width={radius * 0.12}
               />
-              <text x={cx} y={cy + radius * 0.42} text-anchor="middle" font-size={radius * 1.25}>
-                {g.n}
-              </text>
+              <circle cx={ax} cy={ay} r={radius * 0.24} />
             </g>
-          );
-        }),
+          ),
       )}
+      {labels.map(({ cx, cy, g }) => (
+        <g>
+          <circle
+            cx={cx}
+            cy={cy}
+            r={radius}
+            stroke={g.edge}
+            stroke-width={radius * 0.18}
+            fill="white"
+          />
+          <text x={cx} y={cy + radius * 0.42} text-anchor="middle" font-size={radius * 1.25}>
+            {g.n}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }

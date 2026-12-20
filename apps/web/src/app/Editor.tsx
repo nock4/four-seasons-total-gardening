@@ -1,3 +1,4 @@
+import { Prep } from './Prep';
 /** Editor screen: top bar, tools, plan, side panel / bottom sheet, dialogs. */
 import { toggleSunStudy } from './SunStudy';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
@@ -239,6 +240,7 @@ export function Editor() {
   if (st.dialog === 'print') return <PrintSheet />;
   if (st.dialog === 'poster') return <Poster close={() => setState({ dialog: null })} />;
   if (st.dialog === 'neighbour') return <Neighbour />;
+  if (st.dialog === 'prep') return <Prep />;
   if (st.dialog === 'care') return <CareSheet />;
   if (st.dialog === 'stakeout') return <StakeOutSheet />;
   const plant = st.plantId ? speciesById.get(st.plantId) : null;
@@ -471,6 +473,15 @@ export function Editor() {
                   }}
                 >
                   Year one · Care calendar…
+                </button>
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
+                    setState({ dialog: 'prep', prepBed: undefined });
+                  }}
+                >
+                  Get the ground ready…
                 </button>
                 <button
                   role="menuitem"

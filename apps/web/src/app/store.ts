@@ -157,7 +157,9 @@ export interface State {
   saved: 'saved' | 'saving' | 'error';
   /** Points of the shape being drawn (metres). */
   draft: [number, number][];
+  prepBed?: string | undefined;
   dialog:
+    | 'prep'
     | null
     | 'dims'
     | 'underlay'
