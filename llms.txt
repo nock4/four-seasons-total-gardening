@@ -12,6 +12,15 @@ Call get_plan_image and get_design_review together. Use view:'winter-ink' for Ja
 Read get_allowed_commands before propose_changes. Critique the returned before/after pictures while the gardener decides. Never click Apply or Reject.
 Do not use test hooks. See /agents/ for examples.
 
+## Open this plan
+
+Use make_proposal_link({note,commands}) or encode the reply p (revision, note, commands) as UTF-8 JSON, raw DEFLATE, unpadded base64url in the fragment. No site facts or private details. If you can't compress, give the JSON reply instead. Same fallback over 60 changes (split first), 65536 JSON bytes or 8192 URL characters.
+
+    import base64,json,zlib
+    print('https://four-seasons-total-gardening.pages.dev/#/propose?v=1&d='+base64.urlsafe_b64encode(zlib.compress(json.dumps(p).encode())[2:-4]).decode().rstrip('='))
+
+For a new garden replace /propose with /plan, omit revision, optionally add lot:[width,depth] in metres and use only addBed (required), placePlant, drawDrift, fillMatrix and scatter. Never approve for the gardener.
+
 ## Docs
 
 - [README](README.md): what it is, how to use it, how to run it

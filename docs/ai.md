@@ -21,6 +21,19 @@ Only use agents you trust: a browser extension may also see what's on screen.
 
 The top bar shows activity for three minutes after a call. **Stop agent** dismisses its pending proposal and disables both interfaces for this tab session. It doesn't disable browser extensions.
 
+## Open this plan
+
+Open a suggestion link and choose a garden, or paste it in Ask AI for the open garden. Check the picture, plant counts and warnings before Apply. Reject leaves the original alone. A starter link saves a separate garden only if you choose **Save as a new garden**. The browser removes the fragment after reading. It never sends that part to the server, but anyone with the link can read it. Leave out addresses, photos and private details.
+
+For agents: call `make_proposal_link({note, commands})` or encode the ordinary reply `p` (revision, note up to 400 characters, up to 60 commands) as UTF-8 JSON, raw DEFLATE and unpadded base64url. If you can't compress, give the JSON reply instead. Do the same above 8192 URL characters or 65536 JSON bytes, or if the browser lacks raw DEFLATE.
+
+```python
+import base64,json,zlib
+print('https://four-seasons-total-gardening.pages.dev/#/propose?v=1&d='+base64.urlsafe_b64encode(zlib.compress(json.dumps(p).encode())[2:-4]).decode().rstrip('='))
+```
+
+For a new garden replace `/propose` with `/plan`, omit revision and optionally add `"lot":[15,30]` (width and depth in metres, each 1–200). Use only addBed (required), drawDrift, placePlant, fillMatrix and scatter. Use plant ids or unambiguous names.
+
 ## Step by step
 
 The panel shows the whole round trip on one screen: **1 Copy your request → 2 Paste it
