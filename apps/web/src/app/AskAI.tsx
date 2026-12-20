@@ -317,6 +317,7 @@ export function AskAI() {
                 : `Lawn · ${b.id}`}
             </label>
           ))}
+          <strong>Plant choices</strong>
           <label>
             <input
               type="checkbox"
