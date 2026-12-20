@@ -46,6 +46,12 @@ test('Good-neighbour kit: city, heights, print and preview', async ({ page }, in
     await button(size).click();
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.yard-sign')).toBeVisible();
+    await expect(page.locator('.yard-sign ellipse').first()).toHaveAttribute('fill', '#b9c8d3');
+    expect(
+      await page
+        .locator('.yard-sign p')
+        .evaluate((el) => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)),
+    ).toBeLessThan(1.1);
     const pdf = await page.pdf({
       preferCSSPageSize: true,
       printBackground: true,

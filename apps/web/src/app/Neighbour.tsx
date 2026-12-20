@@ -272,7 +272,7 @@ export function Neighbour() {
                         rx="6"
                         cy="-15"
                         transform={`rotate(${j * 40})`}
-                        fill={i === 1 ? '#e3b7ae' : '#f8f3e7'}
+                        fill={i === 1 ? '#e3b7ae' : '#b9c8d3'}
                       />
                     ))}
                     <circle r="9" fill="#d1a93a" />
@@ -280,7 +280,7 @@ export function Neighbour() {
                 ))}
               </svg>
               <h1>Native garden</h1>
-              <p>Food for pollinators and birds.</p>
+              <p>Bees & birds</p>
               <strong>Planned with care.</strong>
             </article>
           </>

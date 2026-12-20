@@ -74,7 +74,8 @@ function Details({ bed: b }: { bed: PrepBed }) {
       <h3>Materials for {b.ft.toFixed(1)} sq ft</h3>
       {q.cardboard > 0 && (
         <p>
-          <b>Cardboard</b> · {q.cardboard} sq ft including {b.s.overlap}% extra for overlap
+          <b>Cardboard</b> · {q.cardboard} sq ft including {b.s.overlap}% extra for overlap. Allow
+          about 50% for 8–10 in seams, more for small boxes.
         </p>
       )}
       <Volume name={`Mulch at ${b.s.depth} in`} {...q.mulch} />

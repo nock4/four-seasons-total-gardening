@@ -16,7 +16,7 @@ export const methods = {
     'Sheet mulch',
     'Fall or summer',
     'Works in shade. Deep-rooted weeds can come back.',
-    'Mow low. Overlap cardboard by 8–10 in, wet it and cover with 3–4 in of mulch. Pull mulch back to plant into soil.',
+    'Mow low. Overlap cardboard by 8–10 in, wet it, then add optional compost on top of the cardboard. Cover with 3–4 in of mulch. Pull mulch back to plant into soil.',
   ],
   solar: [
     'Solarize',
@@ -55,7 +55,7 @@ export const defaults = {
   method: '' as Method | '',
   depth: 3,
   compost: 0,
-  overlap: 25,
+  overlap: 50,
   cardPrice: 0,
   mulchPrice: 40,
   compostPrice: 45,
