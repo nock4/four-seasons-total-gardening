@@ -54,7 +54,7 @@ export function Winter() {
       summary: {
         rect: { x, y, w, h },
       },
-    } = drawPlan(session, ctx, { view: 'winter-ink', rect }, el, cone);
+    } = drawPlan(session, ctx, { view: 'winter-ink', rect }, el, cone, st.units);
     const k = 1200 / Math.max(w, h);
     frame.current = { x, y, k };
     const g = el.getContext('2d')!;
@@ -66,7 +66,7 @@ export function Winter() {
         g.lineWidth = 5 / k;
         g.stroke();
       }
-  }, [session, b, cone, spot, origin]);
+  }, [session, b, cone, spot, origin, st.units]);
   function change(next: typeof mode) {
     setMode(next);
     mark(null);
@@ -216,8 +216,9 @@ export function Winter() {
             , {counts.collapsed} collapsed, {counts.unknown} no record.
           </p>
           <small>
-            January records include estimates. Each plant or group counts once. Views don’t account
-            for obstacles.
+            January records include estimates. Each plant or group counts once.{' '}
+            {cone && 'The gold wedge counts marks by their centres.'} Views don’t account for
+            obstacles.
           </small>
           {saved.length > 0 && (
             <select

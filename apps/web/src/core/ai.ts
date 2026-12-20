@@ -239,6 +239,7 @@ STARTER PLAN IDS: ${(data.starters ?? []).map((s) => `${s.id} (${s.name})`).join
 export function setupInstructions(data: Pick<AiData, 'objectTypes' | 'styles' | 'starters'>) {
   return `${instructions(data, '<from PROJECT>')}
 
+When swapping, preserve form contrast with neighbours using shape.tags (often estimates). Compare height, bloom, wildlife and warnings.
 Use the attached plants.json for species ids and traits. If it is missing and you need plants, ask for it in note with no commands.`;
 }
 

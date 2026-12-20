@@ -1,3 +1,4 @@
+import { fmtLen, type UnitSystem } from '../core/units';
 import {
   area,
   bbox,
@@ -19,7 +20,7 @@ import { plantKey } from '../core/key';
 import { rectPoly } from '../core/projectFile';
 import { months, monthState } from '../core/seasons';
 import { catalog } from './review';
-import { winterState, inView, type Cone } from '../core/winter';
+import { winterState, inkSpot, type Cone } from '../core/winter';
 import { winterMark, drawCone } from '../core/ink';
 
 type Plan = Pick<Session, 'project' | 'report'>;
@@ -93,6 +94,7 @@ export function drawPlan(
   { bed, rect, month, view }: PlanView = {},
   canvas = document.createElement('canvas'),
   cone?: Cone,
+  units: UnitSystem = 'm',
 ) {
   const winter = view === 'winter-ink';
   const c = compute(p, ctx);
@@ -104,7 +106,7 @@ export function drawPlan(
         : [
             ...p.site.lot,
             ...(p.site.rightOfWay ?? []),
-            ...c.trees.flatMap((t) => disk(t.at, t.crown / 2).flatMap(ringToVecs)),
+            ...(winter ? [] : c.trees.flatMap((t) => disk(t.at, t.crown / 2).flatMap(ringToVecs))),
           ],
       0.6,
     );
@@ -118,8 +120,10 @@ export function drawPlan(
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.fillStyle = ink;
   g.font = winter ? 'italic 27px "Xanh Mono",serif' : 'bold 23px sans-serif';
+  const dimensions = `${fmtLen(w, units)} × ${fmtLen(h, units)}`;
+  if (winter) canvas.setAttribute('aria-label', `January plan · ${dimensions}`);
   g.fillText(
-    `${winter ? 'January · Winter ink' : month ? months[month - 1] : 'Garden plan'}    ${w.toFixed(1)} × ${h.toFixed(1)} m    ↑ N`,
+    `${winter ? 'January · Winter ink' : month ? months[month - 1] : 'Garden plan'}    ${dimensions}    ↑ N`,
     16,
     38,
     canvas.width - 32,
@@ -157,18 +161,26 @@ export function drawPlan(
     g.fillText(text, 0, 1);
     g.restore();
   }
+  const winterLabels: { at: Vec2; text: string }[] = [];
+  if (winter) {
+    g.save();
+    g.beginPath();
+    p.site.lot.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b)));
+    g.closePath();
+    g.clip();
+  }
   paint(c.region, winter ? '#e6edf0' : '#dce6be');
   paint(c.hard, winter ? '#cbd1d2' : '#d3c9b8');
   paint(c.house, winter ? '#aca39b' : '#998778');
   paint(c.beds, winter ? '#fffdf7' : '#edd7b7');
   paint(c.rain, '#b9d6df');
   paint(c.pathUnion, '#ddd1bc');
-  if (winter && cone)
-    drawCone(g, cone, Math.hypot(w, h) + Math.hypot(x - cone.at[0], y - cone.at[1]), k);
+  const marks: Vec2[] = [];
   const key = new Map(plantKey(p, report.totals, byId).map((e) => [e.id, e]));
   const legend = new Map<string, object>();
   const groups: { plant: string; bounds: number[]; countInGroup: number }[] = [];
-  function plant(id: string, shape: Shape, count: number, canopy = false) {
+  function plant(id: string, shape: Shape, count: number, canopy = false, centre?: Vec2) {
+    if (winter && !count) return;
     const visible = intersection(shape, clip);
     if (!visible.length) return;
     const s = byId.get(id);
@@ -195,46 +207,23 @@ export function drawPlan(
     if (winter) {
       const evidence = winterState(s);
       const unknown = evidence === 'unknown';
-      const at = pointOnSurface(shape);
-      const lit = cone && inView(cone, at);
+      const { at, clearance } = centre ? { at: centre, clearance: Infinity } : inkSpot(shape);
+      marks.push(at);
       Object.assign(legend.get(plant)!, {
         state: evidence,
-        colour: unknown ? '#546675' : evidence === 'collapsed' ? '#b5bdc1' : '#29363c',
+        colour: unknown ? '#546675' : evidence === 'collapsed' ? '#82929a' : '#29363c',
       });
       g.save();
-      g.lineCap = 'round';
-      if (unknown) g.setLineDash([0.3 / k, 8 / k]);
-      paint(
-        shape,
-        lit ? '#ffce6533' : 'transparent',
-        unknown ? '#546675' : lit ? '#aa6d10' : '#9aafba88',
-        unknown ? 3.5 : lit ? 3 : 1,
-      );
-      g.setLineDash([]);
-      if (!unknown) {
-        const [a, b, d, e] = bbox(shape.flatMap(ringToVecs));
-        const step = Math.max(0.68, 33 / k, Math.sqrt(((d - a) * (e - b)) / 120));
-        if (count > 1) {
-          g.clip('evenodd');
-          let i = 0;
-          for (let row = b + step * 0.4; row < e; row += step * 0.86)
-            for (let col = a + step * 0.4; col < d; col += step) {
-              i++;
-              winterMark(
-                g,
-                s,
-                [col + Math.sin(i * 71) * step * 0.25, row + Math.cos(i * 47) * step * 0.18],
-                step * (0.45 + 0.09 * Math.sin(i)),
-              );
-            }
-        }
-        winterMark(
-          g,
-          s,
-          at,
-          count > 1 ? step * 0.5 : Math.max(13 / k, Math.min((d - a) * 0.48, 2.4)),
-        );
+      if (!centre) {
+        paint(shape, 'transparent', '#9aafba88', 1);
+        g.clip('evenodd');
       }
+      winterMark(
+        g,
+        s,
+        at,
+        Math.min((canopy ? 32 : centre ? 15 : 27) / k, Math.max(0.01, clearance)),
+      );
       g.restore();
       return;
     }
@@ -254,16 +243,31 @@ export function drawPlan(
         ),
       ),
       1,
+      false,
+      q.at,
     );
-  for (const t of c.trees) plant(t.speciesId ?? '', disk(t.at, t.crown / 2), 1, true);
+  for (const t of c.trees) plant(t.speciesId ?? '', disk(t.at, t.crown / 2), 1, true, t.at);
   const beds: number[] = [];
   p.planting.beds.forEach((b, i) => {
     const portion = intersection(shapeOf(b.polygon), clip);
     if (!area(portion)) return;
     beds.push(i + 1);
     paint(shapeOf(b.polygon), 'transparent', ink, 2);
-    if (area(portion) * k * k > 2000)
-      label(pointOnSurface(portion), String(i + 1).padStart(2, '0'));
+    if (area(portion) * k * k > 2000) {
+      let at = pointOnSurface(portion);
+      if (winter) {
+        const [left, top, right] = bbox(portion.flatMap(ringToVecs));
+        at = [
+          Math.min(right - 22 / k, Math.max(x + 23 / k, left + 23 / k)),
+          Math.max(y + 23 / k, top - 24 / k),
+        ];
+        for (const m of marks)
+          if (Math.hypot(m[0] - at[0], m[1] - at[1]) * k < 52)
+            at = [Math.min(right - 22 / k, at[0] + 52 / k), at[1]];
+      }
+      if (winter) winterLabels.push({ at, text: String(i + 1).padStart(2, '0') });
+      else label(at, String(i + 1).padStart(2, '0'));
+    }
   });
   const fixtures = c.objects
     .filter((o) => intersection(o.shape, clip).length)
@@ -274,10 +278,17 @@ export function drawPlan(
         bounds: bbox(o.shape.flatMap(ringToVecs)),
       };
     });
+  if (winter && cone)
+    drawCone(g, cone, Math.hypot(w, h) + Math.hypot(x - cone.at[0], y - cone.at[1]), k);
+  if (winter) {
+    g.restore();
+    for (const l of winterLabels) label(l.at, l.text);
+    canvas.dataset.marks = String(marks.length);
+  }
   const caption = `${month ? months[month - 1] : 'Plan'}, north up. ${w.toFixed(2)} × ${h.toFixed(2)} m. Beds: ${beds.join(', ') || 'none'}. Dark circles: bed numbers. Brown: house. Gold with dark outlines: objects. ${month ? 'Cream: unknown, beige: resting. Other colours follow bloom, foliage or winter interest.' : 'Plant colours match the plan key.'}`;
   return {
     caption: winter
-      ? 'Winter ink, January estimates. North up. Dark: recorded structure including bare branches. Pale trace: collapsed. Dotted: no winter record yet. Symbols are not quantities.'
+      ? 'Winter ink, January estimates. North up. Dark: recorded structure including bare branches. Pale trace: collapsed. Dotted: no winter record yet. One mark per plant or planted group.'
       : caption,
     summary: {
       rect: box,

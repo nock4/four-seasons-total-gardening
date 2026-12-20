@@ -1,0 +1,77 @@
+.shape-line,
+.swap-head,
+.shape-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shape-line {
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.shape-line button,
+.swap-head button {
+  margin-left: auto;
+}
+dialog.shape-swap {
+  margin: auto;
+  width: min(94vw, 540px);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+dialog.shape-swap::backdrop {
+  background: #302b2680;
+}
+.shape-swap .swap-head {
+  position: sticky;
+  top: 0;
+  padding: 10px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.shape-swap section {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.shape-swap section:first-of-type {
+  background: var(--paper);
+}
+.shape-swap section p {
+  margin: 5px 0;
+}
+.shape-swap section strong {
+  font-size: 17px;
+}
+.shape-strip {
+  gap: 2px;
+}
+.shape-strip strong {
+  padding-left: 8px;
+}
+.shape-strip span {
+  background: var(--sage-soft);
+  border-bottom: 2px solid var(--sage-active);
+}
+.shape-swap .swap-risk {
+  color: var(--accent-ink);
+}
+.shape-swap button {
+  min-height: 42px;
+}
+.shape-swap select {
+  max-width: 100%;
+}
+
+.shape-strip span {
+  background: var(--sage-active);
+  color: var(--field);
+  margin-right: 6px;
+}

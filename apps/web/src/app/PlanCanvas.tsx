@@ -1,3 +1,4 @@
+import { FormMark } from './FormMark';
 import { folio } from './Catalogue';
 /** The 2D plan: SVG drawing of the site and planting, with pan/zoom and the drawing tools. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -1871,9 +1872,18 @@ export function PlanCanvas({ month }: { month: number }) {
                         stroke={kc(d.speciesId)}
                         stroke-width={px(4)}
                       />
-                      <text text-anchor="middle" y={px(4)} font-size={px(12)} fill="var(--ink)">
-                        {keyOf.get(d.speciesId)?.n}
-                      </text>
+                      {speciesById.get(d.speciesId)?.form.shape ? (
+                        <FormMark
+                          plant={speciesById.get(d.speciesId)}
+                          size={px(16)}
+                          x={px(-8)}
+                          y={px(-8)}
+                        />
+                      ) : (
+                        <text text-anchor="middle" y={px(4)} font-size={px(12)} fill="var(--ink)">
+                          {keyOf.get(d.speciesId)?.n}
+                        </text>
+                      )}
                     </g>
                   )}
                 </g>
@@ -2201,7 +2211,7 @@ export function PlanCanvas({ month }: { month: number }) {
           k={k}
           units={st.units}
           y={desk ? 10 : size.h - 38}
-          maxWidth={size.w - 78}
+          maxWidth={size.w - (desk ? 78 : 112)}
           kinds={pavingKinds}
         />
         {keyShown && (
@@ -2818,6 +2828,7 @@ function PlanKey({
                 fill={e.colour}
                 stroke={e.edge}
               />
+              <FormMark plant={speciesById.get(e.id)} size={14} x={8} y={-7} />
               <text x="34" y="4" text-anchor="middle" class="plankey-n" fill={e.edge}>
                 {e.n}
               </text>
