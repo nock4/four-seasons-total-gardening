@@ -650,6 +650,9 @@ export function Checks() {
   return (
     <section class="totals" aria-label="Checks">
       <h3>Checks</h3>
+      <button onClick={() => setState({ dialog: 'neighbour' })}>
+        Looks intentional · Good-neighbour kit
+      </button>
       {!r.issues.length && <p class="ok">No problems found.</p>}
       {(
         [

@@ -1,0 +1,120 @@
+[
+  {
+    "city": "Ann Arbor",
+    "height": "MLive reported a Dec 2025 vote to remove the 12 in private-yard limit.",
+    "exemption": "Final text not checked. Ask about curb strips separately.",
+    "url": "https://a2gov.legistar.com/LegislationDetail.aspx?ID=7698855&GUID=DE9621CD-3983-4040-B200-02F06A321494",
+    "checked": "2026-12-19",
+    "sourceType": "city + news",
+    "additional": "https://www.mlive.com/news/ann-arbor/2025/12/new-ann-arbor-law-allowing-tall-grass-poses-fire-and-pest-risks-mayor-pro-tem-says.html"
+  },
+  {
+    "city": "Dearborn",
+    "height": "Grass and weeds: 6 in year-round.",
+    "exemption": "Visible front and side yards need maintained landscaping. Native exemption not checked.",
+    "url": "https://codelibrary.amlegal.com/codes/dearborn/latest/dearborn_mi/0-0-0-7459",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  },
+  {
+    "city": "Detroit",
+    "height": "Weeds and plant growth: 8 in.",
+    "exemption": "Cultivated, maintained gardens and flowers are excluded. Noxious weeds are still prohibited.",
+    "url": "https://detroitmi.gov/sites/detroitmi.localhost/files/2022-07/Operation%20Compliance.pdf",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  },
+  {
+    "city": "East Lansing",
+    "height": "Turf: 6 in year-round.",
+    "exemption": "Native gardens and lawns must be deliberately planted, clearly bounded, actively maintained and native to southern Lower Michigan. No sign or permit required. Noxious weeds are still prohibited.",
+    "url": "https://cityofeastlansing.com/2634/Supporting-Native-Landscapes-in-East-Lan",
+    "checked": "2026-12-19",
+    "sourceType": "city",
+    "additional": "https://cityofeastlansing.com/DocumentCenter/View/17275/Property-Owner-Guidance-PDF"
+  },
+  {
+    "city": "Farmington Hills",
+    "height": "Long grass and noxious vegetation: 8 in within 100 ft of a major road, platted subdivision or single-family condo.",
+    "exemption": "The Planning Office takes exclusion applications with a sketch, photos and maintenance details.",
+    "url": "https://fhgov.com/government-business/news-information/public-notices-and-special-meetings/public-notices-and-special-meetings-2026/notice-to-cut-grass-and-weeds",
+    "checked": "2026-12-19",
+    "sourceType": "city",
+    "additional": "https://fhgov.com/media/hcul2rh2/exclusion-noxious-vegetation-ordinance.pdf"
+  },
+  {
+    "city": "Ferndale",
+    "height": "Lawn grass: 7 in.",
+    "exemption": "Natural landscaping exemption not checked.",
+    "url": "https://ferndalemi.gov/services/code-enforcement",
+    "checked": "2026-12-19",
+    "sourceType": "city",
+    "additional": "https://ferndalemi.gov/resources/natural-landscaping"
+  },
+  {
+    "city": "Grand Rapids",
+    "height": "Grass and weeds: 12 in.",
+    "exemption": "Native exemption not checked.",
+    "url": "https://grandrapidsmi.gov/departments/code-compliance/report-a-complaint-about-tall-grass-or-trash-in-a-yard",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  },
+  {
+    "city": "Kalamazoo",
+    "height": "Grass and weeds: 8 in.",
+    "exemption": "Buzz in the Zoo covers May only. Other exemptions not checked.",
+    "url": "https://kalamazoocity.org/Residents/Solve-a-Problem/Report-Tall-Grass-or-Weeds",
+    "checked": "2026-12-19",
+    "sourceType": "city",
+    "additional": "https://kalamazoocity.org/Community/Sustainability-Our-Environment/The-Natural-World/Buzz-In-The-Zoo"
+  },
+  {
+    "city": "Lansing",
+    "height": "Grass and weeds: 8 in.",
+    "exemption": "Parkway non-turf plants: 24 in, flowers 36 in. Native exemption not checked.",
+    "url": "https://neighborhoods.lansingmi.gov/nuisance-inspections-abatements",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  },
+  {
+    "city": "Livonia",
+    "height": "Height and exemptions not checked.",
+    "exemption": "Native garden ordinance under consideration (Nov 2026).",
+    "url": "https://livonia.gov/2062/Common-Ordinances-Residents-Should-Know",
+    "checked": "2026-12-19",
+    "sourceType": "city + minutes",
+    "additional": "https://livoniami.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5453,plainText=false)"
+  },
+  {
+    "city": "Marquette",
+    "height": "Height not checked.",
+    "exemption": "City minutes mention certification for alternative landscaping. Final text not checked.",
+    "url": "https://marquettemi.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=377,plainText=false)",
+    "checked": "2026-12-19",
+    "sourceType": "minutes"
+  },
+  {
+    "city": "Novi",
+    "height": "Grass and weeds: 8 in within 150 ft of a road right-of-way, including the adjacent right-of-way.",
+    "exemption": "Cultivated flowers and garden areas are excluded. Noxious weeds are still prohibited.",
+    "url": "https://cityofnovi.org/Government/City-Services/Community-Development/Ordinance-Enforcement-Resources/Common-Household-Ordinances.aspx",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  },
+  {
+    "city": "Royal Oak",
+    "height": "Grass and weeds: 8 in.",
+    "exemption": "Excludes cultivated gardens and planned natural landscaping. The latter requires southern Lower Michigan natives, no invasive or non-native plants, at least annual cutback and rat prevention.",
+    "url": "https://ecode360.com/8261826",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  },
+  {
+    "city": "Troy",
+    "height": "Lawn grass and weeds: 8 in May through October.",
+    "exemption": "Ornamental plants and grasses are exempt.",
+    "url": "https://troymi.gov/departments/code_enforcement/common_codes_enforced.php",
+    "checked": "2026-12-19",
+    "sourceType": "city"
+  }
+]

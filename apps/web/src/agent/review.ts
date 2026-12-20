@@ -1,3 +1,4 @@
+import { neighbourCheck } from '../core/neighbour';
 import { species } from '@fstg/region-us-mi-se';
 import { careFor, careYears, sources, spring, fall, plugs, mulch } from '../core/care';
 import {
@@ -102,6 +103,7 @@ export function designReview(
       views: views(p).map((v, i) => ({ view: i + 1, counts: tally(items, v) })),
     },
     issues: checks(report),
+    neighbour: neighbourCheck(p, ctx),
     calendar,
     layers,
     layerMethod:

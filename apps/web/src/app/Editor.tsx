@@ -48,6 +48,7 @@ import { importFile } from './files';
 import { RestyleDialog } from './Wizard';
 import { PrintSheet } from './Print';
 import { Poster } from './Poster';
+import { Neighbour } from './Neighbour';
 import { CareSheet } from './Care';
 import { AddPlantForm } from './AddPlant';
 import { StakeOutSheet } from './StakeOut';
@@ -237,6 +238,7 @@ export function Editor() {
   const tools = st.beginner ? BEGINNER_TOOLS : st.mode === 'site' ? SITE_TOOLS : PLANT_TOOLS_UI;
   if (st.dialog === 'print') return <PrintSheet />;
   if (st.dialog === 'poster') return <Poster close={() => setState({ dialog: null })} />;
+  if (st.dialog === 'neighbour') return <Neighbour />;
   if (st.dialog === 'care') return <CareSheet />;
   if (st.dialog === 'stakeout') return <StakeOutSheet />;
   const plant = st.plantId ? speciesById.get(st.plantId) : null;

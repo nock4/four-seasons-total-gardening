@@ -556,13 +556,15 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       ) : (
         <>
           <strong>
-            {p.swapSafety
-              ? `Swap preview: ${p.note}`
-              : p.winterAccent
-                ? 'Winter accent preview'
-                : nothing
-                  ? 'No changes suggested'
-                  : 'Preview of the AI’s changes'}
+            {p.neighbour
+              ? `Preview: ${p.note}`
+              : p.swapSafety
+                ? `Swap preview: ${p.note}`
+                : p.winterAccent
+                  ? 'Winter accent preview'
+                  : nothing
+                    ? 'No changes suggested'
+                    : 'Preview of the AI’s changes'}
           </strong>
           {p.winterAccent && (
             <p class="small">
@@ -662,7 +664,10 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
             if (
               run(
                 cur.commands,
-                `${cur.swapSafety ? 'Swap' : 'AI'}: ${cur.note || 'changes'}`.slice(0, 80),
+                `${cur.neighbour ? 'Border' : cur.swapSafety ? 'Swap' : 'AI'}: ${cur.note || 'changes'}`.slice(
+                  0,
+                  80,
+                ),
               )
             )
               toast('Applied. Undo puts it back in one step.');
