@@ -305,7 +305,7 @@ export function leafShape(
       const t = i / N;
       const prof = Math.pow(Math.sin(Math.PI * Math.pow(t, skew)), 0.36);
       // Leave deep alternating inlets for grass, with a broad shoulder for the plugs.
-      const wob = 1 + (prairie ? 0.31 : 0.1) * Math.sin(2 * Math.PI * f1 * t + ph);
+      const wob = 1 + (prairie ? 0.21 : 0.1) * Math.sin(2 * Math.PI * f1 * t + ph);
       const u = (t - 0.5) * l;
       const v = sign * (w / 2) * prof * wob + bow * (1 - 4 * (t - 0.5) ** 2);
       out.push([c[0] + u * cos - v * sin, c[1] + u * sin + v * cos]);
@@ -359,7 +359,7 @@ function planDrifts(
   const openArea = area(open);
   const prairie = prairieBank(style, bedPoly);
   const share = prairie
-    ? 0.35
+    ? 0.37
     : layer
       ? 0.55
       : shape === 'ribbons'
@@ -444,17 +444,28 @@ function planDrifts(
       : pending.length && rng.next() < 0.75
         ? pending[0]!
         : weightedPick(rng, pool, avoid);
+    // Return to the lead summer colour at intervals along each large bank.
+    if (
+      prairie &&
+      pool.some((x) => x.id === 'wild-bergamot') &&
+      !avoid.has('wild-bergamot') &&
+      placed.filter((d) => d.sid === 'wild-bergamot').length <
+        Math.min(3, Math.ceil((placed.length + 1) / 2))
+    )
+      sid = 'wild-bergamot';
     if (!layer && !sid) break;
     const T = layer ? lMinT + rng.next() * (lMaxT - lMinT) : minT + rng.next() * (maxT - minT);
-    const aspect = prairie ? 4 + rng.next() * 2 : aMin + rng.next() * (aMax - aMin);
+    const aspect = prairie ? 5.5 + rng.next() * 2 : aMin + rng.next() * (aMax - aMin);
     // small beds (compact): drifts may narrow to just over the minimum drift width
     const wMin = prairie
-      ? 1.24
+      ? 1.2
       : compact
         ? Math.max(2 * K.HALF_MIN_WIDTH + 0.08, Math.min(1.3, bedShort * 0.6))
         : 1.3;
     const sizeFor = (spacing: number) => {
-      const A = prairie ? Math.min(6.7, (T + 5) * spacing * spacing) : T * spacing * spacing;
+      const A = prairie
+        ? Math.max(3.7, Math.min(5.45, (T + 4) * spacing * spacing))
+        : T * spacing * spacing;
       const w = Math.max(wMin, Math.min(Math.sqrt(A / (0.85 * aspect)), bedShort * 0.6));
       const lMin = compact ? Math.min(2.1 * w, Math.max(1.9 * w, bedLong * 0.7)) : 2.1 * w;
       const l = Math.max(lMin, Math.min(A / (0.85 * w), bedLong * 0.6));
@@ -495,9 +506,12 @@ function planDrifts(
       // beside the anchor (sweeps side by side) or en echelon (overlapping its tail);
       // either way the new drift is trimmed by the anchor, so they share a curved edge
       const echelon = rng.next() < (narrow ? 0.75 : 0.4);
-      const off = echelon
-        ? (anchor.w / 2 + w / 2) * (0.15 + rng.next() * 0.3)
-        : (anchor.w / 2 + w / 2) * (0.45 + rng.next() * 0.25);
+      const off =
+        prairie && !echelon
+          ? (anchor.w + w) * rng.range(0.39, 0.49)
+          : echelon
+            ? (anchor.w / 2 + w / 2) * (0.15 + rng.next() * 0.3)
+            : (anchor.w / 2 + w / 2) * (0.45 + rng.next() * 0.25);
       const along = echelon
         ? (rng.next() < 0.5 ? -1 : 1) * (anchor.l / 2 + l / 2) * (0.55 + rng.next() * 0.25)
         : (rng.next() - 0.5) * anchor.l * 0.8;
@@ -1292,6 +1306,36 @@ export function planStyle(
     const innerRings = outerRings(inner);
     const taken: Vec2[] = [];
 
+    // Scatter a few real, editable plugs beyond each shoulder. Leave the
+    // matrix between them intact and respect the same clearance as the bed.
+    if (prairie)
+      for (const d of drifts) {
+        const s = ctx.species[d.speciesId]!;
+        const random = createRng(hashString(`${pre}edge${d.n}`));
+        for (let tries = 0, n = 0; tries < 16 && n < 2; tries++) {
+          const pt = d.ring[Math.floor(random.next() * d.ring.length)]!;
+          const a = random.next() * Math.PI * 2;
+          const radius = s.spacing * (0.85 + random.next() * 0.8);
+          const q = pt3([pt[0] + radius * Math.cos(a), pt[1] + radius * Math.sin(a)]);
+          if (
+            !contains(inner, q) ||
+            distanceToShape(driftShapes, q) < s.spacing * 0.58 ||
+            taken.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < s.spacing) ||
+            p.site.sightZones.some(
+              (z) => s.maxHeight > z.maxHeight && contains(shapeOf(z.polygon), q),
+            )
+          )
+            continue;
+          cmds.push({
+            type: 'placePlant',
+            id: `${pre}edge${d.n}-${++n}`,
+            speciesId: d.speciesId,
+            at: q,
+          });
+          taken.push(q);
+        }
+      }
+
     // ---- small beds (compact): too little room for drifts, so the other plants go in as
     // clumps of three, the way a small patch is planted by hand
     if (o.compact && drifts.length < 3 && innerRings.length) {
@@ -1334,7 +1378,7 @@ export function planStyle(
     scatterOk.forEach((sid, k) => {
       if (!innerRings.length) return;
       const s = ctx.species[sid]!;
-      const per = prairie ? 3.8 : (upkeep === 'low' ? 12 : 8) * (k === 0 ? 1 : 1.6);
+      const per = prairie ? 3.45 : (upkeep === 'low' ? 12 : 8) * (k === 0 ? 1 : 1.6);
       const wantN = Math.round(
         Math.max(3, Math.min(40, usableArea / per)) *
           (budget === 'low' ? 0.6 : budget === 'high' ? 1.3 : 1),
@@ -1345,6 +1389,8 @@ export function planStyle(
       for (let t = 0; pts.length < wantN && t < wantN * 80; t++) {
         const q = pt3([x0 + rng.next() * (x1 - x0), y0 + rng.next() * (y1 - y0)]);
         if (!contains(inner, q)) continue;
+        // Broad diagonal openings between the colonies, not uniform confetti.
+        if (prairie && Math.sin(q[1] * 0.91 + q[0] * 0.47) < -0.58) continue;
         // layered: very low bulbs stay near the front, where they can be seen
         if (frame && s.maxHeight <= LOW_EDGE_HEIGHT && frame.depthAt(q) > 0.35) continue;
         // denser along drift edges (where they meet the matrix), sparser in open matrix
@@ -1359,7 +1405,7 @@ export function planStyle(
         if (pts.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < gap)) continue;
         if (taken.some((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) < 0.6)) continue;
         pts.push(q);
-        if (prairie && rng.next() < 0.4) {
+        if (prairie && rng.next() < 0.64) {
           const angle = 2 * Math.PI * rng.next();
           const companions = rng.next() < 0.5 ? 1 : 2;
           for (let j = 0; j < companions && pts.length < wantN; j++) {

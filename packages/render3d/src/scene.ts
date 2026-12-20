@@ -8,6 +8,7 @@
  * for instanced plants) so the app can open plant cards and nudge items.
  */
 import { meadowPlant } from './meadow';
+import { slattedBench } from './bench';
 import * as THREE from 'three';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, hashString, shapeOf } from '@fstg/engine';
@@ -137,8 +138,8 @@ function gravel() {
   const rng = createRng(31);
   const pixels = new Uint8Array(128 * 128 * 4);
   for (let i = 0; i < pixels.length; i += 4) {
-    const v = rng.range(125, 255);
-    pixels.set([v, v, v, 255], i);
+    const v = rng.range(72, 248);
+    pixels.set([v, v, v * rng.range(0.84, 1.02), 255], i);
   }
   const map = new THREE.DataTexture(pixels, 128, 128);
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
@@ -148,7 +149,44 @@ function gravel() {
   map.userData.meadow = true;
   map.needsUpdate = true;
   surface.map = map;
+  map.repeat.set(0.42, 0.42);
+  map.anisotropy = 4;
+  surface.bumpMap = map;
+  surface.bumpScale = 0.005;
   return surface;
+}
+
+function limestone(poly: Vec2[]) {
+  const walk = flatShape(poly, 0.02, gravel());
+  const rng = createRng(42);
+  const chips: THREE.Matrix4[] = [];
+  for (const [i, [x, z]] of poly.entries()) {
+    const [u, v] = poly[(i + 1) % poly.length]!;
+    const length = Math.hypot(u - x, v - z);
+    for (let t = 0; t < length && chips.length < 900; t += rng.range(0.022, 0.091)) {
+      const chip = new THREE.Matrix4().makeRotationY(rng.next() * Math.PI);
+      const r = rng.range(0.009, 0.032);
+      chip.scale(new THREE.Vector3(r, 0.006, r * 0.72));
+      chip.setPosition(
+        x + ((u - x) * t) / length + rng.range(-0.06, 0.06),
+        0,
+        z + ((v - z) * t) / length + rng.range(-0.06, 0.06),
+      );
+      chips.push(chip);
+    }
+  }
+  const edge = new THREE.InstancedMesh(
+    new THREE.OctahedronGeometry(),
+    mat('#b7a990'),
+    chips.length,
+  );
+  chips.forEach((m, i) => {
+    edge.setMatrixAt(i, m);
+    edge.setColorAt(i, new THREE.Color().setScalar(rng.range(0.42, 1.3)));
+  });
+  edge.receiveShadow = true;
+  walk.add(edge);
+  return walk;
 }
 
 function flatShape(poly: Vec2[], y: number, material: THREE.Material): THREE.Mesh {
@@ -405,13 +443,13 @@ export function buildYard(
   for (const h of site.hardscape)
     group.add(
       pick(
-        flatShape(
-          h.polygon,
-          0.02,
-          h.kind === 'walk'
-            ? gravel()
-            : mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
-        ),
+        h.kind === 'walk'
+          ? limestone(h.polygon)
+          : flatShape(
+              h.polygon,
+              0.02,
+              mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
+            ),
         {
           kind: 'hardscape',
           itemId: h.id,
@@ -885,7 +923,8 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   const { width, depth, height } = objectSize(o, t);
   const material = mat(t.render.colour, 0.7);
   let obj: THREE.Object3D;
-  if (t.id === 'fence') {
+  if (t.id === 'bench') obj = slattedBench(width, depth, height);
+  else if (t.id === 'fence') {
     // posts, two rails and boards: reads as a fence and gives vines something to climb
     const g = new THREE.Group();
     const posts = Math.max(2, Math.round(width / 1.8) + 1);

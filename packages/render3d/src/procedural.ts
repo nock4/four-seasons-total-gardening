@@ -186,12 +186,15 @@ export function buildCarpet(a: {
             ctx.fillRect(x + (128 - x) * 0.23 * t + rng.range(-14, 14) * t, y + 44 * t, 1.5, 2.6);
           }
         }
-      const map = new THREE.CanvasTexture(canvas);
+      const sprayCanvas = canvas.cloneNode() as HTMLCanvasElement;
+      sprayCanvas.getContext('2d')!.drawImage(canvas, 0, 0);
+      const map = new THREE.CanvasTexture(sprayCanvas);
       map.colorSpace = THREE.SRGBColorSpace;
       map.userData.meadow = true;
       const veil = new THREE.InstancedMesh(
         new THREE.PlaneGeometry(1.25, 1).translate(0, 0.5, 0),
         new THREE.MeshBasicMaterial({
+          name: 'seed-spray',
           map,
           transparent: true,
           depthWrite: false,
@@ -205,6 +208,52 @@ export function buildCarpet(a: {
       // already handle grass selection and yield to flowers just behind them.
       veil.raycast = () => undefined;
       im.add(veil);
+      if (a.season === 'summer' && a.species.id === 'prairie-dropseed') {
+        // Low, drooping skirt, opaque at the crown and cut through at the tips.
+        // A pitched cross catches the overhead view as well as the eye-level walk.
+        ctx.clearRect(0, 0, 256, 256);
+        for (let i = 0; i < 390; i++) {
+          const dx = rng.range(-125, 125);
+          ctx.beginPath();
+          ctx.moveTo(128 + rng.range(-42, 42), 256);
+          ctx.quadraticCurveTo(
+            128 + 0.54 * dx,
+            rng.range(-55, 115),
+            128 + dx,
+            Math.abs(dx) * 1.05 + rng.range(14, 94),
+          );
+          ctx.strokeStyle = ['#647535', '#8b9744', '#46562e', '#a3ad5f'][i % 4]!;
+          ctx.lineWidth = rng.range(1, 5);
+          ctx.stroke();
+        }
+        const basal = new THREE.CanvasTexture(canvas);
+        basal.colorSpace = THREE.SRGBColorSpace;
+        basal.userData.meadow = true;
+        const skirt = new THREE.InstancedMesh(
+          new THREE.PlaneGeometry(1.37, 0.64).translate(0, 0.32, 0).rotateX(0.49),
+          new THREE.MeshLambertMaterial({
+            name: 'basal-grass',
+            map: basal,
+            alphaTest: 0.36,
+            side: THREE.DoubleSide,
+          }),
+          mats.length * 3,
+        );
+        const turn = new THREE.Matrix4();
+        mats.forEach((m, i) => {
+          for (let j = 0; j < 3; j++)
+            skirt.setMatrixAt(
+              i * 3 + j,
+              m
+                .clone()
+                .multiply(turn.makeRotationY(j * 2.094 + rng.range(-0.25, 0.25)))
+                .multiply(new THREE.Matrix4().makeRotationX(rng.range(-0.32, 0.32))),
+            );
+        });
+        skirt.receiveShadow = a.quality.shadows;
+        skirt.raycast = () => undefined;
+        im.add(skirt);
+      }
     }
   }
   return im;

@@ -3,6 +3,7 @@
  * plan editor never downloads three.js / TreeGen until someone opens 3D.
  */
 import * as THREE from 'three';
+import { backlight, eveningSun, skyline } from './evening';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
@@ -92,6 +93,8 @@ export class Viewer {
   private sun = new THREE.DirectionalLight('#fff3dc', 2.4);
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#5d6b3a', 1.5);
   private ground: THREE.Mesh;
+  private horizon?: ReturnType<typeof skyline>;
+  private gain = { value: 0 };
   private yard: THREE.Group | null = null;
   private highlight = new THREE.Group();
   private project: Project | null = null;
@@ -183,6 +186,14 @@ export class Viewer {
   private placeSun(): void {
     const { cx, cz, r } = this.sunFrame;
     const d = this.sunDir;
+    const evening =
+      this.project?.id === 'demo-prairie' &&
+      this.look.season === 'summer' &&
+      !(d && d.elevation > 1);
+    this.gain.value = evening ? 1 : 0;
+    if (this.horizon) this.horizon.visible = evening;
+    this.applySeasonSky();
+    this.configureShadows();
     this.sun.color.set('#fff3dc');
     if (d && d.elevation > 1) {
       const az = (d.azimuth * Math.PI) / 180;
@@ -195,11 +206,17 @@ export class Viewer {
       );
     } else {
       // afternoon sun from the south-west, so shadows fall across the view
-      if (this.project?.id === 'demo-prairie' && this.look.season === 'summer') {
-        this.sun.position.set(cx - r, r * 0.48, cz - r * 0.64);
-        this.sun.color.set('#ffdb9d');
-        this.scene.background = new THREE.Color('#ffe4bc');
-        this.scene.fog = new THREE.FogExp2('#ffe7c5', this.camera.position.y > 10 ? 0.006 : 0.054);
+      if (evening) {
+        this.sun.position.set(cx, 0, cz).addScaledVector(eveningSun, r * 1.6);
+        this.sun.color.set('#ffdc9f');
+        this.sun.intensity = 5.15;
+        if (!this.horizon) {
+          this.horizon = skyline();
+          this.scene.add(this.horizon);
+        }
+        this.horizon.position.set(cx, 29, cz);
+        this.scene.background = new THREE.Color('#a4bfcd');
+        this.scene.fog = new THREE.FogExp2('#ffeaca', this.camera.position.y > 10 ? 0.006 : 0.026);
       } else this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
     }
     this.sun.target.position.set(cx, 0, cz);
@@ -231,7 +248,8 @@ export class Viewer {
     const eye = this.tour.getPointAt(t);
     const aim = this.tour.getPointAt(t + 0.225);
     this.camera.position.copy(eye);
-    this.camera.lookAt(aim.x, 0.68, aim.z);
+    const end = this.tour.getPointAt(1);
+    this.camera.lookAt(aim.x + (end.x - aim.x) * 0.24, 0.68, aim.z);
   }
   setMode(m: CamMode): void {
     if (m === this.mode) return;
@@ -310,6 +328,10 @@ export class Viewer {
     window.removeEventListener('blur', this.onBlur);
     this.resizeObs.disconnect();
     this.orbit.dispose();
+    this.sun.shadow.dispose();
+    this.horizon?.material.map?.dispose();
+    if (this.horizon) disposeOwned(this.horizon);
+    if (this.yard) disposeOwned(this.yard);
     this.renderer.dispose();
     delete (window as unknown as { __fstg3d?: unknown }).__fstg3d;
   }
@@ -340,9 +362,17 @@ export class Viewer {
       disposeOwned(this.yard);
     }
     this.yard = built.group;
-    const shadows = QUALITY[this.look.quality].shadows;
+    const prairie = p.id === 'demo-prairie' && this.look.season === 'summer';
+    const shadows = prairie || QUALITY[this.look.quality].shadows;
+    this.renderer.shadowMap.needsUpdate = true;
     this.yard.traverse((o) => {
       const m = o as THREE.Mesh;
+      if (prairie && m.isMesh && !Array.isArray(m.material)) {
+        const name = m.material.name;
+        if (name === 'seed-spray' || name === 'flower-top') backlight(m.material, this.gain);
+        // The opaque crowns cast the silhouette, not every fine blade.
+        if (name === 'flower-top' || name === 'basal-grass') m.castShadow = true;
+      }
       if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh) {
         m.castShadow = shadows && m.castShadow !== false;
         m.receiveShadow = true;
@@ -578,6 +608,9 @@ export class Viewer {
     if (this.mode === 'showcase') this.alongPath(dt);
     else if (this.mode === 'walk') this.stepWalk(dt);
     else this.orbit.update();
+    // From above the distant hedge reads as a planting outside the property.
+    // Keep the plan overview clear of the eye-level scenery.
+    if (this.horizon) this.horizon.visible = this.gain.value > 0 && this.camera.position.y < 10;
     this.renderer.render(this.scene, this.camera);
     const now = performance.now();
     this.frameTimes.push(now);
@@ -603,12 +636,27 @@ export class Viewer {
   private applyQuality() {
     const q = QUALITY[this.look.quality];
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.pixelRatio));
-    this.renderer.shadowMap.enabled = q.shadows;
-    this.sun.castShadow = q.shadows;
-    this.sun.shadow.mapSize.set(q.shadowMap, q.shadowMap);
-    this.sun.shadow.map?.dispose();
-    this.sun.shadow.map = null;
+    this.configureShadows();
     this.resize();
+  }
+
+  private configureShadows() {
+    const q = QUALITY[this.look.quality];
+    const evening = this.gain.value > 0;
+    const size = evening ? (q.name === 'low' ? 1024 : 2048) : q.shadowMap;
+    const shadow = this.sun.shadow;
+    if (shadow.mapSize.x !== size) {
+      shadow.map?.dispose();
+      shadow.map = null;
+      shadow.mapSize.set(size, size);
+    }
+    // Static meadow: camera motion doesn't change the light-space depth map.
+    this.renderer.shadowMap.autoUpdate = !evening;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.renderer.shadowMap.enabled = this.sun.castShadow = evening || q.shadows;
+    shadow.radius = evening ? 1.6 : 1;
+    shadow.bias = evening ? -0.00012 : -0.0006;
+    shadow.normalBias = evening ? 0.014 : 0.06;
   }
 
   private applySeasonSky() {

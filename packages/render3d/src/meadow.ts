@@ -31,9 +31,13 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
     c.ellipse(x, y, w, r, a, 0, Math.PI * 2);
     c.fill();
   };
-  const green = fall
-    ? ['#756436', '#a37b39', '#b1974d']
-    : ['#29472c', '#547039', '#85a044', '#466339', '#a0ae55'];
+  const airy = s.id === 'culvers-root';
+  const green =
+    airy && !fall
+      ? ['#829465', '#a9b880', '#708660']
+      : fall
+        ? ['#756436', '#a37b39', '#b1974d']
+        : ['#29472c', '#547039', '#85a044', '#466339', '#a0ae55'];
   const petal = s.bloom.colour ?? '#eee5c8';
   const colour = (base: string) =>
     '#' + new THREE.Color(base).multiplyScalar(rand(0.72, 1.4)).getHexString();
@@ -54,7 +58,7 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
       for (let k = 0; k < 10; k++) {
         const f = rand(0.04, bloom ? 0.7 : 1);
         const sign = k % 2 ? 1 : -1;
-        const length = Math.min(0.095, h * 0.22, width * 0.12) * rand(0.55, 1.2);
+        const length = Math.min(airy ? 0.058 : 0.095, h * 0.22, width * 0.12) * rand(0.55, 1.2);
         oval(
           base + (x - base) * f + sign * length * 0.8,
           y * f,
@@ -100,6 +104,7 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.userData.meadow = true;
   const mat = new THREE.MeshLambertMaterial({
+    name: 'flower-top',
     map: texture,
     side: THREE.DoubleSide,
     alphaTest: 0.32,
