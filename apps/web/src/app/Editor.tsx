@@ -93,6 +93,7 @@ export function Editor() {
   const [menu, setMenu] = useState(false);
   const [month, choose] = useState(() => new Date().getMonth() + 1);
   useLayoutEffect(() => {
+    if (st.aiPreview?.rhythmBed) choose(0);
     if (st.aiPreview?.winterAccent) choose(1);
   }, [st.aiPreview]);
   const previewMonth = st.view === 'plan' && !st.sunStudy ? month : 0;

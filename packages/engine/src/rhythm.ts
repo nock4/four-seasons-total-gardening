@@ -181,7 +181,10 @@ export function suggestRhythms(
         let free = buffer(open, -gap);
         const commands: Command[] = bands.map((d) => ({ type: 'removeItem', id: d.id }));
         const pieces = bands.flatMap((d, index) => {
-          const n = rhythm === 'block' ? 1 : Math.min(3, Math.floor(d.count / 6));
+          const n =
+            rhythm === 'block'
+              ? 1
+              : Math.min(rhythm === 'scatter' ? 2 : 3, Math.floor(d.count / 6));
           return Array.from({ length: n }, (_, j) => ({
             d,
             index,
@@ -214,7 +217,12 @@ export function suggestRhythms(
               : rhythm === 'echo'
                 ? (j + 0.25 + 0.5 * (index % 2)) / n
                 : (j + 0.1 + 0.8 * rng.next()) / n;
-          const v = rhythm === 'scatter' ? 0.5 * layer + 0.5 * rng.next() : layer;
+          const v =
+            rhythm === 'scatter'
+              ? 0.5 * layer + 0.5 * rng.next()
+              : rhythm === 'echo'
+                ? layer + 0.16 * Math.sin(j * 2.3 + index * 1.5)
+                : layer;
           const core = buffer(free, -0.47);
           let best = Infinity,
             at: Vec2 | undefined;

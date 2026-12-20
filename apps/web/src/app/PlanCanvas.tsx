@@ -9,7 +9,6 @@ import {
   objectFootprint,
   objectSize,
   pointOnSurface,
-  ringToVecs,
   shapeOf,
   type Shape,
 } from '@fstg/engine';
@@ -54,7 +53,7 @@ import {
   type PlacedLabel,
 } from '../core/labels';
 import { HOUSE_ID, itemPoints, locate } from '../core/edit';
-import { blobPath, crownPath, driftPath, polyPath, sketchPath } from '../core/sketch';
+import { matrixPlugs, blobPath, crownPath, driftPath, polyPath, sketchPath } from '../core/sketch';
 import { fmtFtIn, snapStep } from '../core/units';
 import { Icon } from './icons';
 import { CheckPins } from './Pins';
@@ -178,20 +177,6 @@ const leafOf = (sid: string) => speciesById.get(sid)?.render.summerColour ?? '#6
  * like a curb strip or a patch, fills the screen instead of sitting tiny in its lot), or the
  * whole lot when nothing is planted yet or the gardener asked for the lot.
  */
-/** Plug spots for a matrix: a staggered grid at the given spacing inside the shape. */
-export function matrixPlugs(shape: Shape, spacing: number): Vec2[] {
-  const pts: Vec2[] = [];
-  if (!shape.length || !(spacing > 0)) return pts;
-  const all = shape.flatMap(ringToVecs);
-  const xs = all.map((q) => q[0]);
-  const ys = all.map((q) => q[1]);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const dy = spacing * 0.866;
-  for (let row = 0, y = y0 + dy / 2; y < y1; row++, y += dy)
-    for (let x = x0 + (row % 2 ? spacing : spacing / 2); x < x1; x += spacing)
-      if (contains(shape, [x, y])) pts.push([x, y]);
-  return pts;
-}
 
 /** The word "Street" along a street's long side, sized to the plan. */
 function streetLabel(poly: Vec2[], px: (v: number) => number) {
@@ -367,6 +352,10 @@ export function PlanCanvas({ month }: { month: number }) {
       const dy = (r.height - last.height) / 2;
       last = r;
       if (!dx && !dy) return;
+      if (getState().aiPreview?.rhythmBed) {
+        queueMicrotask(fitDiff);
+        return;
+      }
       // a fit asked for moments ago (a plan just opened, then its panel or sheet slid in)
       // is redone for the new stage size rather than shifted
       const settling = performance.now() - fitAsked.current < 900;
@@ -422,7 +411,8 @@ export function PlanCanvas({ month }: { month: number }) {
     const el = svgRef.current;
     const pv = getState().aiPreview;
     if (!el || !pv) return;
-    const b = diffBounds(pv, getState().session!.project);
+    const bed = pv.project.planting.beds.find((b) => b.id === pv.rhythmBed);
+    const b = bed ? bounds(bed.polygon) : diffBounds(pv, getState().session!.project);
     if (!b) return;
     const r = el.getBoundingClientRect();
     const card = document.querySelector('.ai-float')?.getBoundingClientRect();
@@ -430,14 +420,16 @@ export function PlanCanvas({ month }: { month: number }) {
     // clear of the plant key chip (top-left) and the 'show the plan' button
     const top = Math.max(r.width < 700 ? 60 : 24, btn ? btn.bottom - r.top + 8 : 0);
     const bottom = card && card.height ? Math.max(48, r.bottom - card.top + 12) : 48;
-    const pad = { l: 24, r: 64, t: top, b: bottom };
+    const pad = bed
+      ? { l: 32, r: 48, t: Math.max(top, 54), b: bottom + 24 }
+      : { l: 24, r: 64, t: top, b: bottom };
     const aw = r.width - pad.l - pad.r;
     const ah = r.height - pad.t - pad.b;
     if (aw < 80 || ah < 80) return;
     // at least 4 m across, so a single plant isn't blown up to fill the screen
-    const w = Math.max(b.w, 4);
-    const h = Math.max(b.h, 4);
-    const k = Math.max(2, Math.min(aw / w, ah / h, 80));
+    const w = Math.max(b.w, bed ? 0.1 : 4);
+    const h = Math.max(b.h, bed ? 0.1 : 4);
+    const k = Math.max(2, Math.min(aw / w, ah / h, bed ? 240 : 80));
     setView({
       k,
       tx: pad.l + aw / 2 - (b.x + b.w / 2) * k,
@@ -2050,7 +2042,7 @@ export function PlanCanvas({ month }: { month: number }) {
           )}
 
           {/* AI preview: added (green), changed (amber), removed (red, dashed) */}
-          {st.aiPreview && (
+          {st.aiPreview && !st.aiPreview.rhythmBed && (
             <g class="diff-marks" pointer-events="none" data-testid="diff-marks">
               {st.aiPreview.diff.added.map((id) => (
                 <DiffMark key={`a-${id}`} project={project} id={id} k={k} kind="add" />
@@ -2182,7 +2174,7 @@ export function PlanCanvas({ month }: { month: number }) {
             <ScreenLabel key={l.key} l={l} />
           ))}
         </g>
-        {st.aiPreview && (
+        {st.aiPreview && !st.aiPreview.rhythmBed && (
           <g pointer-events="none" transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
             <defs>
               <pattern

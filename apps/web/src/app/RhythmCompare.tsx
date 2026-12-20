@@ -1,8 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { suggestRhythms, rhythms } from '@fstg/engine';
+import { bedCoverage, compute, suggestRhythms, rhythms } from '@fstg/engine';
 import { drawPlan } from '../agent/images';
 import { previewCommands, diffPlans } from '../core/ai';
-import { useStore, setState, ctx, allSpecies } from './store';
+import { plantKey } from '../core/key';
+import { useStore, setState, ctx, allSpecies, speciesById } from './store';
 import './rhythm.css';
 
 export function RhythmCompare({ bedId }: { bedId: string }) {
@@ -12,30 +13,80 @@ export function RhythmCompare({ bedId }: { bedId: string }) {
   const bed = p.planting.beds.findIndex((b) => b.id === bedId) + 1;
   const [pins, pin] = useState<string[]>([]),
     [selected, choose] = useState('echo');
-  const dialog = useRef<HTMLDialogElement>(null);
-  const { groups, plans } = useMemo(() => {
-    const { groups, alternatives } = suggestRhythms(p, ctx, bedId, [
-      ...pins,
-      ...st.locked.filter((id) => p.planting.drifts.some((d) => d.id === id)),
-    ]);
-    return {
-      groups,
-      plans: alternatives.map((a) => ({ ...a, after: previewCommands(p, a.commands, ctx)! })),
-    };
-  }, [p, bedId, pins, st.locked]);
-  const cards = [
-    { id: 'now', text: 'Your planting today', plan: session },
-    ...plans.map((a) => ({ id: a.rhythm, text: rhythms[a.rhythm], plan: a.after })),
-  ];
-  const picked = plans.find((a) => a.rhythm === selected);
+  const dialog = useRef<HTMLDialogElement>(null),
+    rail = useRef<HTMLDivElement>(null);
+  const { groups, plans, cards, key, fixed, legend } = useMemo(() => {
+    const locked = st.locked.length
+      ? suggestRhythms(p, ctx, bedId)
+          .groups.filter((g) => st.locked.includes(g.id))
+          .map((g) => g.id)
+      : [];
+    const fixed = [...pins, ...locked];
+    const { groups, alternatives, counts } = suggestRhythms(p, ctx, bedId, fixed);
+    const key = plantKey(p, session.report.totals, speciesById);
+    const legend = Object.entries(counts).map(([id, count]) => ({
+      id,
+      count,
+      entry: key.find((e) => e.id === id)!,
+    }));
+    const current = compute(p, ctx);
+    const plans = alternatives.map((a) => {
+      const after = previewCommands(p, a.commands, ctx)!;
+      const next = compute(after.project, ctx);
+      const held = groups
+        .filter((g) => {
+          if (
+            fixed.includes(g.id) ||
+            a.commands.some((cmd) => cmd.type === 'removeItem' && cmd.id === g.id)
+          )
+            return false;
+          const floor = current.matrix.find((m) => m.id === g.id);
+          return (
+            !floor ||
+            JSON.stringify(floor.shape) ===
+              JSON.stringify(next.matrix.find((m) => m.id === g.id)?.shape)
+          );
+        })
+        .map((g) => {
+          const s = speciesById.get(g.speciesId);
+          return `${s?.commonName ?? 'Custom plant'}: ${p.planting.woody.some((w) => w.id === g.id) ? 'woody plant' : g.speciesId.startsWith('user:') ? 'custom plant' : 'no other fit at this spacing and site'}`;
+        });
+      const matrix = next.matrix.some((m) => m.count && counts[m.speciesId]);
+      return {
+        ...a,
+        after,
+        held,
+        text:
+          a.rhythm === 'scatter' && matrix
+            ? 'Flowers in pockets through the groundcover'
+            : rhythms[a.rhythm],
+      };
+    });
+    const cards = [
+      { id: 'now', text: 'Your planting today', plan: session, held: [] },
+      ...plans.map((a) => ({ id: a.rhythm, text: a.text, plan: a.after, held: a.held })),
+    ].map((card) => ({ ...card, coverage: bedCoverage(card.plan.project, ctx, bedId) }));
+    return { groups, plans, cards, key, fixed, legend };
+  }, [session, bedId, pins, st.locked]);
+  const active = cards.some((c) => c.id === selected) ? selected : 'now';
+  const picked = plans.find((a) => a.rhythm === active);
+  function select(id: string) {
+    choose(id);
+    const el = rail.current;
+    if (el && el.scrollWidth > el.clientWidth)
+      el.scrollLeft = cards.findIndex((c) => c.id === id) * (el.clientWidth + 10);
+  }
   useLayoutEffect(() => {
     dialog.current?.showModal();
   }, []);
   useLayoutEffect(() => {
     dialog.current
       ?.querySelectorAll('canvas')
-      .forEach((el, i) => drawPlan(cards[i]!.plan, ctx, { bed }, el, undefined, st.units));
-  }, [plans, bed]);
+      .forEach((el, i) =>
+        drawPlan(cards[i]!.plan, ctx, { bed }, el, undefined, st.units, { key, pins: fixed }),
+      );
+    select(active);
+  }, [cards, bed]);
   const close = () => setState({ rhythmBed: undefined });
   function preview() {
     if (!picked || st.aiPreview) return;
@@ -50,8 +101,9 @@ export function RhythmCompare({ bedId }: { bedId: string }) {
       toast: null,
       aiPreview: {
         ...after,
+        rhythmBed: bedId,
         commands,
-        note: `${rhythms[rhythm]}. Same plants and counts.`,
+        note: `${rhythm[0]!.toUpperCase() + rhythm.slice(1)} · Same plants and counts`,
         fixes: [],
         stale: false,
         diff: diffPlans(session, after, allSpecies, ctx),
@@ -74,12 +126,42 @@ export function RhythmCompare({ bedId }: { bedId: string }) {
       </div>
       {plans.length ? (
         <>
-          <div class="rhythm-plans">
-            {cards.map(({ id, text }) => (
-              <button key={id} aria-pressed={id === selected} onClick={() => choose(id)}>
-                <em>{id}</em>
+          <div class="rhythm-tabs">
+            {cards.map((c) => (
+              <button key={c.id} aria-pressed={active === c.id} onClick={() => select(c.id)}>
+                {c.id}
+              </button>
+            ))}
+          </div>
+          <div
+            class="rhythm-plans"
+            ref={rail}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              const card = cards[Math.round(el.scrollLeft / (el.clientWidth + 10))];
+              if (card) choose(card.id);
+            }}
+          >
+            {cards.map(({ id, text, coverage, held }) => (
+              <button key={id} aria-pressed={id === active} onClick={() => select(id)}>
+                <span class="rhythm-title">
+                  <em>{id}</em>
+                  <span>{coverage}% planted</span>
+                </span>
                 <canvas aria-label={text} />
+                <span class="rhythm-counts">
+                  {legend.map(({ id, entry, count }) => (
+                    <span key={id} title={entry.name} aria-label={`${count} ${entry.name}`}>
+                      <i style={{ background: entry.colour, borderColor: entry.edge }} />
+                      {count}
+                    </span>
+                  ))}
+                </span>
                 <span>{text}</span>
+                {coverage < cards[0]!.coverage - 10 && <strong>More bare ground than now</strong>}
+                {held.map((reason) => (
+                  <small key={reason}>Stayed in place: {reason}</small>
+                ))}
               </button>
             ))}
           </div>
@@ -102,20 +184,21 @@ export function RhythmCompare({ bedId }: { bedId: string }) {
           <h3>Pin a group to keep it in place</h3>
           <div class="rhythm-pins">
             {groups.map((g) => {
-              const on = pins.includes(g.id);
-              const s = allSpecies.find((s) => s.id === g.speciesId);
+              const on = fixed.includes(g.id),
+                s = speciesById.get(g.speciesId),
+                entry = key.find((e) => e.id === g.speciesId)!;
               return (
                 <button
                   key={g.id}
+                  disabled={st.locked.includes(g.id)}
                   aria-pressed={on}
-                  onClick={() => {
-                    pin(on ? pins.filter((id) => id !== g.id) : [...pins, g.id]);
-                    choose('echo');
-                  }}
+                  onClick={() => pin(on ? pins.filter((id) => id !== g.id) : [...pins, g.id])}
                 >
+                  <i style={{ background: entry.colour, borderColor: entry.edge }} />
                   {on ? 'Pinned · ' : ''}
                   {g.count} {s?.commonName ?? 'Custom plant'}
                   {s?.toxic.toxic ? ' · Toxic' : ''}
+                  {s?.cautions?.length ? ` · ${s.cautions.join(', ')}` : ''}
                 </button>
               );
             })}

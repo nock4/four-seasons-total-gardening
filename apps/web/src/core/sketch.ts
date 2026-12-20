@@ -3,7 +3,22 @@
  * doesn't shimmer between renders.
  */
 import type { Vec2 } from '@fstg/schemas';
-import { hashString, createRng } from '@fstg/engine';
+import { hashString, createRng, contains, ringToVecs, type Shape } from '@fstg/engine';
+
+/** Staggered plug grid shared by plan and comparison. */
+export function matrixPlugs(shape: Shape, spacing: number): Vec2[] {
+  const pts: Vec2[] = [];
+  if (!shape.length || !(spacing > 0)) return pts;
+  const all = shape.flatMap(ringToVecs);
+  const xs = all.map((q) => q[0]);
+  const ys = all.map((q) => q[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const dy = spacing * 0.866;
+  for (let row = 0, y = y0 + dy / 2; y < y1; row++, y += dy)
+    for (let x = x0 + (row % 2 ? spacing : spacing / 2); x < x1; x += spacing)
+      if (contains(shape, [x, y])) pts.push([x, y]);
+  return pts;
+}
 
 // Round the paint only. Limit the inset on short edges and at high zoom.
 export function driftPath(pts: readonly Vec2[], radius: number): string {
