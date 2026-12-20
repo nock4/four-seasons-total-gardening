@@ -32,12 +32,15 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
   await shot('other', '.ask-ai h3');
   await page.getByText('Plan a bigger change', { exact: true }).click();
   await page.locator('#ai-ask').fill(goal);
-  await page.getByLabel('Plant budget').fill('15000');
+  await page.getByLabel(/spend on new plants/).fill('15000');
   await page
     .getByLabel(/Bed 01/)
     .first()
     .check();
-  await shot('goal', '.ask-ai .ai-field');
+  await expect(
+    page.getByLabel(/Avoid plants that are toxic or not yet safety-checked/),
+  ).toBeAttached();
+  await shot('goal', '.ask-ai input[inputmode=numeric]');
   await page.getByText('Copy my request', { exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
@@ -57,8 +60,25 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
   ]);
   await expect(page.locator('.ai-errors')).toContainText('Step 2 stopped');
   await shot('refusal', '.ai-errors');
+  await check(
+    Array.from({ length: 12 }, (_, i) => ({
+      note: `Seat ${i}`,
+      commands: [
+        {
+          type: 'placeObject',
+          object: { id: `seat-${i}`, typeId: 'bench', at: [2 + i, 3], rotation: 0 },
+        },
+      ],
+    })),
+  );
+  await page.getByLabel('Steps to apply').selectOption('11');
+  await expect(page.getByText('Apply only steps 1–11')).toBeInViewport({ ratio: 1 });
+  await page.locator('.ask-ai .ai-actions').getByText('Reject').click();
   await check(steps);
   await expect(page.locator('.plan-review')).toContainText('Constraint check');
+  await expect(page.locator('.plan-review')).toContainText('+$0 this change of $15,000');
+  for (const button of await page.locator('.ask-ai .ai-actions button').all())
+    await expect(button).toBeInViewport({ ratio: 1 });
   await shot('preview', '.ask-ai .ai-preview');
   expect(await summary()).toEqual(before);
   await page.locator('.ask-ai .ai-preview').getByText('Apply changes', { exact: true }).click();

@@ -177,6 +177,8 @@ export interface State {
     | 'shortcuts'
     | 'neighbour'
     | 'care'
+    | 'log'
+    | 'observations'
     | 'stakeout';
   /** Bumps to ask the canvas to fit the lot in view. */
   fitRev: number;
@@ -205,6 +207,7 @@ export interface State {
   /** The bed a library plant is being dragged over (its fit shows in the library). */
   dropBed: string | null;
   /** Sun and shade study (view only; never saved): month, time, heat map. Null = off. */
+  observationFilter: { period: import('../core/observations').Period; date: string } | null;
   sunStudy: SunStudyState | null;
   /** The calmer editor (fewer tools, tips instead of checks); per device. */
   beginner: boolean;
@@ -277,6 +280,7 @@ const initial: State = {
   hidden: [],
   locked: [],
   dropBed: null,
+  observationFilter: null,
   sunStudy: null,
   beginner: isBeginner(),
 };
@@ -431,6 +435,7 @@ export function openProject(p: Project): void {
     fitTo: 'auto',
     ...loadLayers(p.id),
     dropBed: null,
+    observationFilter: null,
     sunStudy: null,
     // the calmer editor has no Site/Plant switch: it plants
     ...(state.beginner ? { mode: 'plant' as const } : {}),

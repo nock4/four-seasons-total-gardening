@@ -3713,3 +3713,97 @@ table,
   padding-top: 18px;
   margin-top: 24px;
 }
+
+.plan-scroll {
+  max-height: min(48dvh, 490px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.plan-scroll + .ai-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.plan-scroll + .ai-actions:has(select) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.plan-scroll + .ai-actions select {
+  min-width: 0;
+  font-size: 14px;
+}
+.plan-scroll + .ai-actions button {
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: 13px;
+}
+.plan-scroll + .ai-actions button:last-child {
+  order: -1;
+}
+.estimate-tag {
+  background: var(--sage, #a9b7a0);
+  color: #3a3530;
+  padding: 1px 4px;
+}
+@media (max-width: 760px) {
+  .plan-scroll {
+    max-height: 32dvh;
+  }
+}
+
+.dialog.field-book {
+  width: min(440px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+  max-height: 92dvh;
+}
+.field-book header,
+.field-marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.field-book :is(h2, h3, p) {
+  margin: 0;
+}
+.field-book label,
+.field-book article,
+.field-book .visit {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.field-book :is(select, textarea, input, button) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+.field-book article {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.field-book .visit {
+  background: #e0e7d8;
+  color: #3a3530;
+  padding: 12px;
+  border-radius: 8px;
+}
+.field-book .visit button {
+  text-align: left;
+}
+.field-marks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.field-marks button {
+  font-size: 14px;
+  padding: 5px;
+}
+.field-marks [aria-pressed='true'] {
+  background: #485c3e;
+  color: white;
+}

@@ -130,6 +130,7 @@ export function designReview(
     sitePrep: sitePrep(p),
     phases: phaseSummary(p, ctx),
     neighbour: neighbourCheck(p, ctx),
+    observations: agentObservations(p),
     calendar,
     layers,
     layerMethod:
@@ -150,3 +151,5 @@ export function designReview(
     })),
   };
 }
+
+import { agentObservations } from '../core/observations';

@@ -173,6 +173,9 @@ export function CareSheet() {
           {phase && ' · Year ' + phase.year}
         </h1>
         {filter}
+        <button class="no-print" onClick={() => setState({ dialog: 'observations' })}>
+          Observations
+        </button>
         <nav class="no-print" aria-label="Year one">
           {tabs.map((t, i) => (
             <button aria-pressed={i === tab} onClick={() => show(i)}>

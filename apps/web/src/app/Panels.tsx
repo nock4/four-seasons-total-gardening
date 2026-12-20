@@ -453,6 +453,9 @@ export function Details() {
   return (
     <section class="details" aria-label="Selected item">
       <h2>{title}</h2>
+      {groups(p).some((g) => g.id === id) && (
+        <button onClick={() => setState({ dialog: 'log' })}>Log what I see</button>
+      )}
       {body}
       <div class="row actions">
         <button
@@ -789,3 +792,5 @@ function modeFor(id: string): 'site' | 'plant' {
     ? 'site'
     : 'plant';
 }
+
+import { groups } from '../core/observations';

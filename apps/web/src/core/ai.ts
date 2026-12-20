@@ -250,7 +250,9 @@ If asked for a link, use make_proposal_link({note,commands}) or run Python on th
 import base64,json,zlib
 print('https://four-seasons-total-gardening.pages.dev/#/propose?v=1&d='+base64.urlsafe_b64encode(zlib.compress(json.dumps(p).encode())[2:-4]).decode().rstrip('='))
 
-For PLAN A BIGGER CHANGE only, use {"goal":"...","steps":[{"note":"...","commands":[]}]} instead. Plan up to 12 nonempty steps, 60 commands total. Check the whole high plant estimate after each step. Respect kept beds and lawn. Review hazards. The gardener approves the combined preview.
+Tell your AI what you saw this week. When connected, use get_observations to compare dated marks with planned bloom. Ask before changing a patch.
+
+For PLAN A BIGGER CHANGE only, use {"goal":"...","steps":[{"note":"...","commands":[]}]} instead. Plan up to 12 nonempty steps, 60 commands total. Check the high estimate for new plants (positive quantity changes per species) after each step. Respect kept beds and lawn. Review hazards. The gardener approves the combined preview.
 When swapping, preserve form contrast with neighbours using shape.tags (often estimates). Compare height, bloom, wildlife and warnings.
 Use the attached plants.json for species ids and traits. If it is missing and you need plants, ask for it in note with no commands.`;
 }

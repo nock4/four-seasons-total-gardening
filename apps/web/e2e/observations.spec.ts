@@ -1,0 +1,73 @@
+import { test, expect } from '@playwright/test';
+import { setMode, settlePlan } from './plan';
+test('log a visit, revisit a patch and see its edge', async ({ page }, info) => {
+  const shot = async (name: string) => {
+    if (!process.env.I3_SHOTS) return;
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: `${process.env.I3_SHOTS}/${info.project.name}-${name}.png`,
+      animations: 'disabled',
+      scale: 'css',
+    });
+  };
+  await page.goto('/');
+  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await setMode(page, 'Plant', info.project.name === 'phone');
+  await settlePlan(page);
+  await page
+    .locator('svg.plan [data-flower=wild-bergamot] path.drift')
+    .first()
+    .click({ timeout: 5000 });
+  await page.getByText('Log what I see', { exact: true }).click({ timeout: 4000 });
+  await expect(page.getByLabel('Planted group').locator('option:checked')).toContainText(
+    'Wild bergamot',
+  );
+  await page.locator('.field-book').getByText('Close').click();
+  await page.getByRole('button', { name: 'Project menu' }).click();
+  await page.getByRole('menuitem', { name: 'Observations' }).click();
+  await page.locator('.field-book').getByText('Log what I see').click();
+  await page.getByText('Spreading past here').click();
+  await page.getByLabel('Note (optional)').fill('Two stems beyond the path');
+  await shot('log');
+  const bytes = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 12;
+    return canvas.toDataURL('image/jpeg').split(',')[1]!;
+  });
+  const jpeg = Buffer.from(bytes, 'base64');
+  const tag = Buffer.from('Exif\0\0GPS-private');
+  const input = Buffer.concat([
+    jpeg.subarray(0, 2),
+    Buffer.from([255, 225, 0, tag.length + 2]),
+    tag,
+    jpeg.subarray(2),
+  ]);
+  await page
+    .locator('.field-book input[type=file]')
+    .setInputFiles({ name: 'garden.jpg', mimeType: 'image/jpeg', buffer: input });
+  await page.getByText('Save observation').click();
+  await expect(page.locator('.visit')).toContainText('What changed?');
+  await expect(page.locator('.field-book img')).toBeVisible();
+  expect(
+    await page
+      .locator('.field-book img')
+      .evaluate(async (img) =>
+        new TextDecoder()
+          .decode(await (await fetch((img as HTMLImageElement).src)).arrayBuffer())
+          .includes('Exif'),
+      ),
+  ).toBe(false);
+  await shot('week');
+  await page.getByLabel('Show observations by').selectOption('Month');
+  await page.getByText('Show on plan (1)').click();
+  await settlePlan(page);
+  await expect(page.getByTestId('spread-trace')).toBeVisible();
+  await shot('layer');
+  for (const name of ['get_observations', 'get_design_review'] as const) {
+    const result = await page.evaluate((n) => window.fstgAgent!.callTool(n, {}), name);
+    expect(JSON.stringify(result.observations)).toContain('Spreading past here');
+    expect(JSON.stringify(result)).not.toMatch(/Two stems|GPS-private|image\/jpeg/);
+  }
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.getByTestId('spread-trace')).toHaveCount(0);
+});

@@ -52,3 +52,22 @@ it('reviews the scratch result and replays just a selected prefix', () => {
   expect(part.project.planting.plants).toHaveLength(p.planting.plants.length + 1);
   expect(full.project.planting.plants).toHaveLength(p.planting.plants.length + 2);
 });
+
+it('charges only the increase over the starting garden', () => {
+  const session = replay(p, { goal }, [step('one')], data);
+  const { budgetUsed } = finish(session, data);
+  expect(budgetUsed).toBeGreaterThan(0);
+  expect(budgetUsed).toBeLessThan(session.report.totals!.cost.high);
+  expect(
+    replay(p, { goal, constraints: { budget: budgetUsed } }, [step('one')], data).steps,
+  ).toHaveLength(1);
+  const unchecked = species.find((x) => x.toxic.toxic == null)!;
+  expect(() =>
+    replay(
+      p,
+      { goal, constraints: { kidPetSafe: true } },
+      [{ note: 'check', commands: [{ ...step('one').commands[0], speciesId: unchecked.id }] }],
+      data,
+    ),
+  ).toThrow(/\? not checked/);
+});
