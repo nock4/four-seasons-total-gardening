@@ -152,7 +152,7 @@ test('place objects from the library and resize one', async ({ page }) => {
   const objs = (await state(page)).session!.project.objects;
   expect(objs.map((o) => o.typeId)).toEqual(['bench', 'birdbath', 'gravel-path', 'fence']);
   // the last placed thing is selected; its size can be typed
-  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('tab', { name: /Details/ }).click();
   const len = page.getByLabel('Length');
   await len.fill('20');
