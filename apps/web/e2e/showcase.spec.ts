@@ -39,7 +39,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     if (value !== '1') await shot(name);
   }
   await button('Winter ink').click();
-  await expect(page.locator('.snow canvas')).toHaveAttribute('data-marks', '142');
+  await expect(page.locator('.snow canvas')).toHaveAttribute('data-marks', '144');
   await shot('winter');
   await button('Done').click();
   const view = async () => {
@@ -60,9 +60,16 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
   await expect(page.locator('.mode-showcase canvas')).toBeVisible();
   await page.waitForFunction(
     () =>
-      (window as unknown as { __fstg3d: { camera(): { y: number } } }).__fstg3d.camera().y === 2.33,
+      Math.abs(
+        (window as unknown as { __fstg3d: { camera(): { y: number } } }).__fstg3d.camera().y - 1.6,
+      ) < 0.001,
   );
   await shot('path');
+  await page.getByRole('radio', { name: 'Orbit' }).click();
+  await page.waitForFunction(
+    () => (window as unknown as { __fstg3d: { camera(): { y: number } } }).__fstg3d.camera().y > 10,
+  );
+  await shot('orbit');
   expect(errors).toEqual([]);
   if (process.env.G1_SHOTS) {
     await page.goto('/');

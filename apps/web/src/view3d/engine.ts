@@ -199,7 +199,7 @@ export class Viewer {
         this.sun.position.set(cx - r, r * 0.48, cz - r * 0.64);
         this.sun.color.set('#ffdb9d');
         this.scene.background = new THREE.Color('#ffe4bc');
-        this.scene.fog = new THREE.FogExp2('#ffe7c5', 0.069);
+        this.scene.fog = new THREE.FogExp2('#ffe7c5', this.camera.position.y > 10 ? 0.006 : 0.054);
       } else this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
     }
     this.sun.target.position.set(cx, 0, cz);
@@ -227,11 +227,11 @@ export class Viewer {
     if (!this.tour) return;
     // Motion starts only on an explicit Showcase tap and stops at the bend.
     this.pathTime += dt;
-    const t = 0.07 + 0.52 * Math.min(1, this.pathTime / 23);
+    const t = 0.09 + 0.52 * Math.min(1, this.pathTime / 23);
     const eye = this.tour.getPointAt(t);
     const aim = this.tour.getPointAt(t + 0.225);
     this.camera.position.copy(eye);
-    this.camera.lookAt(aim.x, 1.12, aim.z);
+    this.camera.lookAt(aim.x, 0.68, aim.z);
   }
   setMode(m: CamMode): void {
     if (m === this.mode) return;
@@ -244,10 +244,11 @@ export class Viewer {
         const mid = edge
           .slice(0, 25)
           .reverse()
-          .map(([x, z], i) => new THREE.Vector3((x + edge[25 + i]![0]) / 2, 2.33, z));
+          .map(([x, z], i) => new THREE.Vector3((x + edge[25 + i]![0]) / 2, 1.6, z));
         this.tour = new THREE.CatmullRomCurve3(mid);
         this.pathTime = 0;
         this.alongPath(0);
+        this.placeSun();
       }
     } else if (m === 'walk') this.enterWalk();
     else this.fitOrbit(true);
@@ -387,6 +388,9 @@ export class Viewer {
     };
   }
 
+  wholeGarden() {
+    if (this.project?.id === 'demo-prairie') this.fitOrbit(true);
+  }
   private fitOrbit(keepAngle: boolean) {
     const b = this.lotBox();
     const phone = this.canvas.clientWidth < 600;
@@ -405,7 +409,10 @@ export class Viewer {
     const sx = b.x1 - b.x0;
     const sz = b.z1 - b.z0;
     const r = Math.max(sx, sz);
-    if (this.project?.id === 'demo-prairie' && !keepAngle) {
+    if (this.project?.id === 'demo-prairie' && keepAngle) {
+      const distance = Math.max(39, 28 / this.camera.aspect);
+      this.camera.position.set(b.cx + distance * 0.22, distance * 0.8, b.cz + distance * 0.6);
+    } else if (this.project?.id === 'demo-prairie' && !keepAngle) {
       this.orbit.target.set(10, 0.6, 7);
       this.camera.position.set(11.5, 4.6, 14.6);
       this.orbit.update();

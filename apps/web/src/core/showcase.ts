@@ -5,7 +5,7 @@ import { lawnCommands } from './wizard';
 
 export const showcaseId = 'demo-prairie';
 // The walk and both banks share one curve. From the bench the bend hides the back door.
-export function showcase(ctx: EngineContext, seed = 60) {
+export function showcase(ctx: EngineContext, seed = 58) {
   const base = newProject({
     id: showcaseId,
     name: 'Prairie matrix garden',

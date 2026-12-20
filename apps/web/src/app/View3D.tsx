@@ -186,7 +186,11 @@ export function View3D() {
         </div>
       )}
       <div class="v3-cam seg" role="radiogroup" aria-label="Camera">
-        <button role="radio" aria-checked={mode === 'orbit'} onClick={() => setMode('orbit')}>
+        <button
+          role="radio"
+          aria-checked={mode === 'orbit'}
+          onClick={() => (mode === 'orbit' ? viewer.current?.wholeGarden() : setMode('orbit'))}
+        >
           Orbit
         </button>
         <button role="radio" aria-checked={mode === 'walk'} onClick={() => setMode('walk')}>

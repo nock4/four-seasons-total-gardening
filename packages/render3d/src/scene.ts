@@ -132,6 +132,25 @@ export function countTriangles(o: THREE.Object3D): number {
 const mat = (color: string, roughness = 0.95) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, side: THREE.DoubleSide });
 
+function gravel() {
+  const surface = mat('#c8bca9');
+  const rng = createRng(31);
+  const pixels = new Uint8Array(128 * 128 * 4);
+  for (let i = 0; i < pixels.length; i += 4) {
+    const v = rng.range(125, 255);
+    pixels.set([v, v, v, 255], i);
+  }
+  const map = new THREE.DataTexture(pixels, 128, 128);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.magFilter = THREE.LinearFilter;
+  map.minFilter = THREE.LinearMipMapLinearFilter;
+  map.generateMipmaps = true;
+  map.userData.meadow = true;
+  map.needsUpdate = true;
+  surface.map = map;
+  return surface;
+}
+
 function flatShape(poly: Vec2[], y: number, material: THREE.Material): THREE.Mesh {
   const shape = new THREE.Shape(poly.map(([x, z]) => new THREE.Vector2(x, z)));
   const geo = new THREE.ShapeGeometry(shape);
@@ -389,7 +408,9 @@ export function buildYard(
         flatShape(
           h.polygon,
           0.02,
-          mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
+          h.kind === 'walk'
+            ? gravel()
+            : mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
         ),
         {
           kind: 'hardscape',
@@ -460,9 +481,7 @@ export function buildYard(
     const choice = presetFor(s);
     if (choice.proxy) proxies.add(s.id);
     const meadow =
-      !woody && project.starter?.id === 'prairie-matrix'
-        ? meadowPlant(s, season, height, hashString(s.id))
-        : null;
+      !woody && s.form.kind === 'flower' ? meadowPlant(s, season, height, hashString(s.id)) : null;
     const made = meadow ?? opts.createPlant(choice.preset, hashString(s.id) % 1000, { day, woody });
     // Re-parent into a plain Group: TreeGen's Group subclass regenerates a default tree
     // when cloned (Object3D.clone calls its constructor), which is slow and wrong.
@@ -565,8 +584,7 @@ export function buildYard(
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc = 0.85 + rng.next() * 0.3;
-    const rot =
-      project.starter?.id === 'prairie-matrix' ? rng.next() * Math.PI * 2 : (seed % 628) / 100;
+    const rot = s.form.kind === 'flower' ? rng.next() * Math.PI * 2 : (seed % 628) / 100;
     drawn++;
     if (!isWoody(s)) {
       let b = batches.get(p);
@@ -646,7 +664,8 @@ export function buildYard(
     if (isCarpetSpecies(s)) {
       const carpet = buildCarpet({
         polygon: m.polygon,
-        exclude: driftShapes,
+        // Foliage extends beneath the flowers; this doesn't add planting quantities.
+        exclude: [],
         species: s,
         height: H(s),
         season,
