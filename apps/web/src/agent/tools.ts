@@ -1,3 +1,4 @@
+import { sitePrep } from '../core/prep';
 import { neighbourCheck } from '../core/neighbour';
 import { suggestRhythms, rhythms } from '@fstg/engine';
 import { findSwaps } from '../core/swaps';
@@ -73,6 +74,7 @@ const definitions = {
     'Compare Michigan natives by shape, height, bloom and marked conditions. Example: {"itemId":"wild-bergamot-ribbon"}',
     object({ itemId: { type: 'string' } }, ['itemId']),
   ],
+  get_site_prep: ['Read bed preparation, estimated dates, warnings and materials. Example: {}'],
   get_neighbour_check: [
     'Review signs of care, street heights and selected city guidance. Example: {}',
   ],
@@ -254,6 +256,8 @@ export function createAgent(host: Host) {
         const { itemId } = input as Record<string, unknown>;
         return typeof itemId === 'string' ? (findSwaps(project, itemId) ?? invalid) : invalid;
       }
+      case 'get_site_prep':
+        return sitePrep(project);
       case 'get_neighbour_check':
         return neighbourCheck(project, host.data.ctx);
       case 'get_design_review':

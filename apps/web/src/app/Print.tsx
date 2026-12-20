@@ -1,3 +1,4 @@
+import { PrepPages, PrepShopping } from './Prep';
 import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
@@ -112,6 +113,9 @@ export function PrintSheet() {
           Print or save as PDF
         </button>
         <button onClick={() => setState({ dialog: 'stakeout' })}>Stake-out grid…</button>
+        <button onClick={() => setState({ dialog: 'prep', prepBed: undefined })}>
+          Get the ground ready
+        </button>
         <BuyLink />
         <p class="muted small">
           In the print window, choose “Save as PDF” as the printer to keep a copy.
@@ -136,6 +140,7 @@ export function PrintSheet() {
         </header>
         <PlanDrawing entries={key} />
       </section>
+      <PrepPages />
       <section class="sheet">
         <h2>Plan key</h2>
         <ul class="print-key" aria-label="Plan key">
@@ -155,6 +160,7 @@ export function PrintSheet() {
         </ul>
         <h2>Plant list</h2>
         <ShoppingNote />
+        <PrepShopping />
         <PlantTable rows={rows} u={u} />
         <ul class="small notes">
           {rows.some((r) => r.bulb) && (
@@ -170,11 +176,7 @@ export function PrintSheet() {
             </li>
           )}
           <li>
-            Getting the ground ready: where a bed replaces lawn, smother the grass first (cardboard
-            with 3 in of shredded leaf or wood mulch over it, left 2 to 3 months), or strip the sod
-            with a spade or sod cutter. Don't till. Plant straight through the mulch, keep the mulch
-            away from stems, and water each plant in well. See Year one for watering by planting
-            season.
+            See Site prep for each bed. Keep mulch away from stems and water each plant in well.
           </li>
           <li>
             When to plant in Michigan: plugs and potted plants in spring after the last frost (mid

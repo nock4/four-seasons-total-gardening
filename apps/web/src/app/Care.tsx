@@ -1,3 +1,4 @@
+import { prepBeds, type PrepBed } from '../core/prep';
 import { Label } from './Catalogue';
 /**
  * Care calendar: this month's jobs in the Inspector's Garden view, and a full-screen sheet
@@ -39,9 +40,16 @@ function slug(name: string): string {
 }
 
 /** Download the three-year care calendar as an .ics file. */
-export function downloadCareIcs(plan: CarePlan, name: string, id: string, date: string): void {
+export function downloadCareIcs(
+  plan: CarePlan,
+  name: string,
+  id: string,
+  date: string,
+  prep: PrepBed[] = [],
+): void {
   const now = new Date();
   const text = careIcs(plan, {
+    prep,
     startYear: Number(date.slice(0, 4)),
     startMonth: Number(date.slice(5, 7)),
     garden: name.trim() || 'My garden',
@@ -110,6 +118,9 @@ export function CareSheet() {
   const prefix = `fstg.record.${p.id}.`;
   const [date, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
   const start = date || `${new Date().getFullYear()}-05-01`;
+  const prep = prepBeds(p, date)
+    .filter((b) => b.info)
+    .sort((a, b) => a.start.localeCompare(b.start));
   const months = careYears(plan, Number(start.slice(5, 7)))[year]!.months;
   const safety = new Map(
     beds
@@ -135,8 +146,8 @@ export function CareSheet() {
         {!tab && (
           <button
             data-testid="care-ics"
-            disabled={!plan.plantCount}
-            onClick={() => downloadCareIcs(plan, p.name, p.id, start)}
+            disabled={!plan.plantCount && !prep.some((b) => b.start)}
+            onClick={() => downloadCareIcs(plan, p.name, p.id, start, prep)}
           >
             Add to my calendar (.ics)
           </button>
@@ -174,6 +185,25 @@ export function CareSheet() {
           {p.name} {date && ` · Planted ${date}`}
         </p>
       </header>
+      {!tab && !year && prep.length > 0 && (
+        <section class="kit prep-calendar">
+          <h2>Before planting · Site prep</h2>
+          {prep.map((b) => (
+            <article>
+              <b>
+                {b.start || 'Set a planting date'} · {b.name} · {b.info?.[0]}
+              </b>
+              <p>
+                {b.info?.[3]} {b.warning}
+              </p>
+            </article>
+          ))}
+          <p class="small">Dates are rules of thumb.</p>
+          <button class="no-print" onClick={() => setState({ dialog: 'prep', prepBed: undefined })}>
+            Get the ground ready
+          </button>
+        </section>
+      )}
       {!plan.plantCount ? (
         <p>No plants in this garden yet. Plant a bed and its care shows up here.</p>
       ) : tab === 2 ? (

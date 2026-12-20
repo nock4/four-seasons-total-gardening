@@ -390,7 +390,12 @@ function BedInspector({ id }: { id: string }) {
         {volumeText(materials(area(shapeOf(poly)), DEFAULT_DEPTH[u]), u)}
       </p>
       {bed && !st.aiPreview && (
-        <button onClick={() => setState({ rhythmBed: id })}>Try another rhythm</button>
+        <>
+          <button onClick={() => setState({ rhythmBed: id })}>Try another rhythm</button>
+          <button onClick={() => setState({ dialog: 'prep', prepBed: id })}>
+            Get the ground ready
+          </button>
+        </>
       )}
       {bed && (
         <label class="field insp-field insp-name">

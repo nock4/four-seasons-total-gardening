@@ -163,6 +163,12 @@ export function Summary() {
           <button class="big" onClick={() => go({ view: 'plan', dialog: 'care' })}>
             Year one
           </button>
+          <button
+            class="big"
+            onClick={() => go({ view: 'plan', dialog: 'prep', prepBed: undefined })}
+          >
+            Get the ground ready
+          </button>
         </div>
         <section class="sum-save" aria-label="Saving">
           <p class="sum-saveline">

@@ -1,3 +1,4 @@
+import { PrepShopping } from './Prep';
 import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
@@ -424,7 +425,12 @@ export function Details() {
         {loc.collection === 'planting.beds' && cond && (
           <div class="conds">
             {!st.aiPreview && (
-              <button onClick={() => setState({ rhythmBed: id })}>Try another rhythm</button>
+              <>
+                <button onClick={() => setState({ rhythmBed: id })}>Try another rhythm</button>
+                <button onClick={() => setState({ dialog: 'prep', prepBed: id })}>
+                  Get the ground ready
+                </button>
+              </>
             )}
             <h3>Conditions here</h3>
             <p>
@@ -528,6 +534,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   return (
     <section class="totals" aria-label="Totals">
       <StarterPanel />
+      {showList && <PrepShopping />}
       {(!t || t.units.plug + t.units.bulb + t.units.shrub + t.units.tree === 0) && (
         <p class="muted empty-note" data-testid="totals-empty">
           No plants yet. Plant counts, the cost range and bloom through the year show up here as you

@@ -1,3 +1,4 @@
+import type { PrepBed } from './prep';
 /**
  * The care calendar as an .ics file (RFC 5545): one all-day event on the 1st of each month
  * for three years, listing that month's jobs. Made on this device; no server, no reminders.
@@ -49,6 +50,7 @@ export interface IcsOptions {
   uid: string;
   /** DTSTAMP (now), as a Date. */
   now: Date;
+  prep?: PrepBed[];
 }
 
 export function careIcs(plan: CarePlan, o: IcsOptions): string {
@@ -66,6 +68,19 @@ export function careIcs(plan: CarePlan, o: IcsOptions): string {
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeText(`${o.garden}: garden care`)}`,
   ];
+  for (const b of o.prep ?? []) {
+    if (b.start && b.info)
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:${escapeText(o.uid)}-prep-${escapeText(b.id)}@care.fstg`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${b.start.replaceAll('-', '')}`,
+        `SUMMARY:${escapeText(`Site prep estimate: ${b.name} · ${b.info[0]}`)}`,
+        `DESCRIPTION:${escapeText(b.info[3] + ' ' + b.warning)}`,
+        'TRANSP:TRANSPARENT',
+        'END:VEVENT',
+      );
+  }
   for (let i = 0; i < n; i++) {
     const m0 = o.startMonth - 1 + i;
     const y = o.startYear + Math.floor(m0 / 12);
