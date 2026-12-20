@@ -4,7 +4,7 @@ import { createRng } from '@fstg/engine';
 // A fixed compass bearing, not a headlight. The walk bends towards and away from it.
 export const eveningSun = new THREE.Vector3(
   -0.37,
-  Math.tan(Math.PI / 12),
+  Math.tan(Math.PI / 18),
   -Math.sqrt(1 - 0.37 ** 2),
 );
 
@@ -17,6 +17,7 @@ export function skyline() {
   const rng = createRng(714);
   const sky = c.createLinearGradient(0, 0, 0, 440);
   sky.addColorStop(0, '#a4bfcd');
+  sky.addColorStop(0.12, '#a4bfcd'); // match the clear colour above the cylinder
   sky.addColorStop(0.69, '#f8dac0');
   sky.addColorStop(1, '#ffe9ba');
   c.fillStyle = sky;
@@ -47,7 +48,14 @@ export function skyline() {
       c.fillRect(x - 15, y, 32, 512 - y);
     }
   }
+  // Carry the near layer through ground level (row 446), including the wrap.
+  const foot = c.createLinearGradient(0, 408, 0, 445);
+  foot.addColorStop(0, '#89926400');
+  foot.addColorStop(1, '#939968');
+  c.fillStyle = foot;
+  c.fillRect(0, 408, 4096, 104);
   const map = new THREE.CanvasTexture(canvas);
+  map.wrapS = THREE.RepeatWrapping;
   map.colorSpace = THREE.SRGBColorSpace;
   const mesh = new THREE.Mesh(
     new THREE.CylinderGeometry(100, 100, 78, 96, 1, true),
@@ -93,27 +101,39 @@ export function skyline() {
 // A thin floret transmits most light when viewed towards the sun. Apply to the
 // upper part of the botanical cutout only; the lower leaves stay in shade.
 export function backlight(material: THREE.Material, strength: { value: number }) {
+  const grass = material.name === 'basal-grass';
   const spray = material.name === 'seed-spray';
-  material.customProgramCacheKey = () => `evening:${spray}`;
+  material.customProgramCacheKey = () => `evening:${material.name}`;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.transmissionGain = strength;
     shader.uniforms.sunBearing = { value: eveningSun };
     shader.vertexShader =
-      'varying float throughLight; uniform vec3 sunBearing;\n' +
+      'varying float throughLight; varying float nearBlade; uniform vec3 sunBearing;\n' +
       shader.vertexShader.replace(
         '#include <project_vertex>',
         `#include <project_vertex>
       vec3 sunView = mat3(viewMatrix) * normalize(sunBearing);
-      throughLight = smoothstep(.35, 1., dot(normalize(mvPosition.xyz),sunView));`,
+      nearBlade = 1. - smoothstep(3., 7., length(mvPosition.xyz));
+      throughLight = smoothstep(.22, .97, dot(normalize(mvPosition.xyz),sunView));`,
       );
     shader.fragmentShader =
-      'varying float throughLight; uniform float transmissionGain;\n' +
+      'varying float throughLight; varying float nearBlade; uniform float transmissionGain;\n' +
       shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `
-      float topLight = smoothstep(.52,.73,vMapUv.y) * throughLight * transmissionGain;
-      outgoingLight += diffuseColor.rgb * vec3(1.,.71,.32) * topLight * ${spray ? '1.85' : '.44'};
+      float topLight = smoothstep(.51,.69,vMapUv.y) * throughLight * transmissionGain;
+      outgoingLight += diffuseColor.rgb * vec3(1.,.73,.32) * topLight * ${spray ? '6.4' : grass ? '.43' : '.91'};
+      ${spray ? 'diffuseColor.a = mix(diffuseColor.a, sqrt(diffuseColor.a), topLight * .55);' : ''}
       #include <opaque_fragment>`,
+      );
+    if (grass)
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+      // Crossfade the same instanced cards from dense crowns to fine blades.
+      vec2 crownUv = vMapUv;
+      diffuseColor *= mix(texture2D(map,crownUv),texture2D(map,crownUv+vec2(.5,0.)),nearBlade);
+    `,
       );
   };
 }

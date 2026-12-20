@@ -153,11 +153,55 @@ function gravel() {
   map.anisotropy = 4;
   surface.bumpMap = map;
   surface.bumpScale = 0.005;
+  // Reuse the stone noise at a second, oblique scale, out of phase with the bump.
+  surface.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `
+      vec2 grain = mat2(1.39,.81,-.81,1.39)*vMapUv;
+      vec4 stone = mix(texture2D(map,vMapUv),texture2D(map,grain),.43);
+      diffuseColor.rgb *= .62 + (stone.rgb - .62) * 1.34;
+    `,
+    );
+  };
   return surface;
 }
 
-function limestone(poly: Vec2[]) {
+function limestone(poly: Vec2[], bankShadow: boolean) {
   const walk = flatShape(poly, 0.02, gravel());
+  if (bankShadow) {
+    // The demo walk has paired bank samples. Fade contact shade into the
+    // gravel over the first handspan, leaving the landing unobstructed.
+    const pos: number[] = [],
+      colors: number[] = [],
+      indices: number[] = [];
+    for (const side of [-1, 1]) {
+      const start = pos.length / 3;
+      for (let i = 0; i < poly.length / 2; i++) {
+        const [x, z] = poly[side === 1 ? i : poly.length - 1 - i]!;
+        pos.push(x, 0.003, z, x + side * 0.19, 0.003, z);
+        const alpha = i === 0 || i === poly.length / 2 - 1 ? 0 : 0.38;
+        colors.push(0.09, 0.07, 0.025, alpha, 0.09, 0.07, 0.025, 0);
+        const k = start + 2 * i;
+        if (i) indices.push(k - 2, k - 1, k, k, k - 1, k + 1);
+      }
+    }
+    const strip = new THREE.BufferGeometry();
+    strip.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    strip.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
+    strip.setIndex(indices);
+    const shade = new THREE.Mesh(
+      strip,
+      new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
+    );
+    shade.raycast = () => undefined;
+    walk.add(shade);
+  }
   const rng = createRng(42);
   const chips: THREE.Matrix4[] = [];
   for (const [i, [x, z]] of poly.entries()) {
@@ -444,7 +488,12 @@ export function buildYard(
     group.add(
       pick(
         h.kind === 'walk'
-          ? limestone(h.polygon)
+          ? limestone(
+              h.polygon,
+              project.id === 'demo-prairie' &&
+                (h.id === 'meadow' || h.id === 'front') &&
+                h.polygon.length === 50,
+            )
           : flatShape(
               h.polygon,
               0.02,
@@ -701,6 +750,7 @@ export function buildYard(
     group.add(pick(flatShape(m.polygon, 0.018, mat(carpetGround(season))), info));
     if (isCarpetSpecies(s)) {
       const carpet = buildCarpet({
+        bladeDetail: project.id === 'demo-prairie',
         polygon: m.polygon,
         // Foliage extends beneath the flowers; this doesn't add planting quantities.
         exclude: [],

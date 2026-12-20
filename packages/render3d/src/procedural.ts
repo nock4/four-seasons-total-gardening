@@ -92,6 +92,7 @@ export function carpetGround(season: Season): string {
  * `height` is the species height for the chosen age; tufts vary +-15%.
  */
 export function buildCarpet(a: {
+  bladeDetail?: boolean;
   polygon: Vec2[];
   exclude: ReturnType<typeof shapeOf>[];
   species: Species;
@@ -226,7 +227,30 @@ export function buildCarpet(a: {
           ctx.lineWidth = rng.range(1, 5);
           ctx.stroke();
         }
-        const basal = new THREE.CanvasTexture(canvas);
+        // The left tile is also the static shadow caster. Keep the camera LOD
+        // on the same three planes so the walk doesn't need new instance buffers.
+        const atlas = a.bladeDetail ? document.createElement('canvas') : canvas;
+        if (a.bladeDetail) {
+          atlas.width = 1024;
+          atlas.height = 512;
+          const blades = atlas.getContext('2d')!;
+          blades.drawImage(canvas, 0, 0, 512, 512);
+          const detail = createRng(a.seed);
+          for (let i = 0; i < 245; i++) {
+            const dx = detail.range(-248, 248);
+            const root = 768 + detail.range(-65, 65);
+            const tip = detail.range(20, 145) + Math.abs(dx) * 1.06;
+            const bend = detail.range(-30, 145);
+            blades.beginPath();
+            blades.moveTo(root, 512);
+            blades.quadraticCurveTo(768 + dx * 0.42, bend, 768 + dx, tip);
+            blades.quadraticCurveTo(768 + dx * 0.42 + detail.range(2, 6), bend + 5, root + 5, 512);
+            blades.fillStyle = ['#899b47', '#627632', '#a1ac55', '#535f30'][i % 4]!;
+            blades.fill();
+          }
+        }
+        const basal = new THREE.CanvasTexture(atlas);
+        if (a.bladeDetail) basal.repeat.x = 0.5;
         basal.colorSpace = THREE.SRGBColorSpace;
         basal.userData.meadow = true;
         const skirt = new THREE.InstancedMesh(

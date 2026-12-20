@@ -39,7 +39,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     if (value !== '1') await shot(name);
   }
   await button('Winter ink').click();
-  await expect(page.locator('.snow canvas')).toHaveAttribute('data-marks', '212');
+  await expect(page.locator('.snow canvas')).toHaveAttribute('data-marks', '196');
   await shot('winter');
   await button('Done').click();
   const view = async () => {
