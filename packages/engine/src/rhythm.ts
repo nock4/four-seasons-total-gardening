@@ -9,6 +9,10 @@ import {
   centroid,
   contains,
   difference,
+  disk,
+  exterior,
+  pointOnSurface,
+  type Shape,
   distanceToLine,
   intersection,
   shapeOf,
@@ -33,6 +37,50 @@ export function rhythmPreference(p: Project) {
   }
 }
 const dist = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+// Planned footprint, not a prediction of mature canopy. Overlaps count once.
+export function bedCoverage(p: Project, pack: EngineContext, bedId: string) {
+  const ctx = withUserPlants(pack, p),
+    c = compute(p, ctx),
+    bed = shapeOf(p.planting.beds.find((b) => b.id === bedId)?.polygon);
+  const planted = union(
+    [...c.drifts, ...c.matrix]
+      .filter((d) => d.count > 0)
+      .map((d) => d.shape)
+      .concat(
+        [...c.points, ...c.shrubs].map((q) => disk(q.at, ctx.species[q.speciesId]!.spacing / 2)),
+      ),
+  );
+  return area(bed) ? Math.round((100 * area(intersection(bed, planted))) / area(bed)) : 0;
+}
+
+// Grow a tilted oval to the original planting area. Clipping it against earlier
+// sweeps gives interlocking edges without changing the density of the matrix.
+function sweep(free: Shape, at: Vec2, target: number, aspect: number, angle: number) {
+  const ax = Math.cos(angle),
+    ay = Math.sin(angle);
+  let low = 0,
+    high = Math.sqrt(target) * 2,
+    best: Shape = [];
+  for (let i = 0; i < 14; i++) {
+    const radius = (low + high) / 2;
+    const oval = Array.from({ length: 24 }, (_, j): Vec2 => {
+      const theta = (j * Math.PI) / 12,
+        u = radius * aspect * Math.cos(theta),
+        v = radius * Math.sin(theta);
+      return [at[0] + u * ax - v * ay, at[1] + u * ay + v * ax];
+    });
+    const part = shapeOf(exterior(intersection(shapeOf(oval), free)));
+    if (area(part) < target) low = radius;
+    else high = radius;
+    if (Math.abs(area(part) - target) < Math.abs(area(best) - target)) best = part;
+  }
+  return Math.abs(area(best) - target) < 0.003 &&
+    area(difference(best, free)) < 0.0001 &&
+    contains(best, at)
+    ? best
+    : undefined;
+}
+
 export function suggestRhythms(
   p: Project,
   pack: EngineContext,
@@ -92,6 +140,146 @@ export function suggestRhythms(
     return prefix + i;
   }
   const noteId = fresh('rhythm-note-');
+  // A fill is subtractive: moving the islands moves every edge of its footprint.
+  // Keep its polygon and spacing, never turn the grass into individual dots.
+  const movable = groups.filter(
+    (g) =>
+      !pins.includes(g.id) &&
+      !g.speciesId.startsWith('user:') &&
+      ['plug', 'bulb'].includes(species(g.speciesId).unit),
+  );
+  const bands = c.drifts
+    .filter((d) => movable.some((g) => g.id === d.id))
+    .sort((a, b) => b.area - a.area);
+  const floors = c.matrix.filter((m) => groups.some((g) => g.id === m.id));
+  const corners = bed.polygon.map(depth),
+    near = Math.min(...corners),
+    range = Math.max(...corners) - near || 1;
+  if (
+    bands.length &&
+    bands.length <= 14 &&
+    !floors.some((m) => pins.includes(m.id)) &&
+    !c.points.some((q) => movable.some((g) => g.id === q.id))
+  ) {
+    const open = difference(
+      intersection(shape, c.region),
+      union([
+        c.hard,
+        c.pathUnion,
+        c.blocked,
+        ...c.drifts.filter((d) => !bands.includes(d)).map((d) => d.shape),
+        ...c.points.map((q) => disk(q.at, species(q.speciesId).spacing / 2)),
+        ...c.shrubs.map((q) => disk(q.at, species(q.speciesId).spacing / 2)),
+        ...c.trees.map((t) => disk(t.at, 0.3)),
+      ]),
+    );
+    const heights = bands.map((d) => species(d.speciesId).height),
+      low = Math.min(...heights),
+      high = Math.max(...heights);
+    for (const rhythm of Object.keys(rhythms) as Rhythm[]) {
+      for (const gap of [0.12, 0.07, 0.035]) {
+        let free = buffer(open, -gap);
+        const commands: Command[] = bands.map((d) => ({ type: 'removeItem', id: d.id }));
+        const pieces = bands.flatMap((d, index) => {
+          const n = rhythm === 'block' ? 1 : Math.min(3, Math.floor(d.count / 6));
+          return Array.from({ length: n }, (_, j) => ({
+            d,
+            index,
+            j,
+            n,
+            count: Math.floor(d.count / n) + Number(j < d.count % n),
+          }));
+        });
+        if (!pieces.length || pieces.length + commands.length + 1 > 60) continue;
+        for (const { d, index, j, n, count } of pieces) {
+          const s = species(d.speciesId),
+            old = conditionsAt(p, pointOnSurface(d.shape));
+          // Texture is advisory: don't introduce a new mismatch, but allow an
+          // existing planting to move within the same soil. Keep light/water hard.
+          const fits = (a: Vec2) => {
+            const cond = conditionsAt(p, a);
+            return (
+              fitsHere(s, cond) &&
+              (!cond.texture ||
+                cond.texture === old.texture ||
+                !s.textures ||
+                s.textures.includes(cond.texture))
+            );
+          };
+          const layer = high === low ? 0.5 : 0.17 + (0.66 * (s.height - low)) / (high - low);
+          const phase = (index + 0.5) / bands.length;
+          const u =
+            rhythm === 'block'
+              ? phase
+              : rhythm === 'echo'
+                ? (j + 0.25 + 0.5 * (index % 2)) / n
+                : (j + 0.1 + 0.8 * rng.next()) / n;
+          const v = rhythm === 'scatter' ? 0.5 * layer + 0.5 * rng.next() : layer;
+          const core = buffer(free, -0.47);
+          let best = Infinity,
+            at: Vec2 | undefined;
+          for (let i = 0; i < 36; i++)
+            for (let l = 0; l < 36; l++) {
+              const a: Vec2 = [x + (w * (i + 0.5)) / 36, y + (h * (l + 0.5)) / 36];
+              const along = vertical ? (a[1] - y) / h : (a[0] - x) / w;
+              const score =
+                ((along - u) * (vertical ? h : w)) ** 2 +
+                ((depth(a) - near) / range - v) ** 2 * range ** 2;
+              if (score < best && contains(core, a) && fits(a)) {
+                best = score;
+                at = a;
+              }
+            }
+          if (!at) break;
+          const angle =
+            (vertical ? Math.PI / 2 : 0) +
+            (rhythm === 'scatter' ? rng.next() * Math.PI : 0.35 * (index % 2 ? 1 : -1));
+          const patch = sweep(
+            free,
+            at,
+            (d.area * count) / d.count,
+            rhythm === 'block' ? 2.1 : rhythm === 'echo' ? 1.55 : 1.16,
+            angle,
+          );
+          if (!patch || !fits(pointOnSurface(patch)) || !exterior(patch).every(fits)) break;
+          commands.push({
+            type: 'drawDrift',
+            id: fresh('rhythm-group-'),
+            speciesId: d.speciesId,
+            count,
+            polygon: exterior(patch),
+          });
+          free = difference(free, buffer(patch, gap));
+        }
+        if (commands.length !== bands.length + pieces.length) continue;
+        commands.push({
+          type: 'addNote',
+          note: { id: noteId, text: `Planting rhythm: ${rhythms[rhythm]}` },
+        });
+        const after = executeAll(p, commands, ctx),
+          q = after.report.totals?.quantities;
+        if (
+          !after.ok ||
+          !after.report.ok ||
+          !q ||
+          [...Object.keys(before), ...Object.keys(q)].some((id) => before[id] !== q[id])
+        )
+          continue;
+        const next = compute(after.project, ctx);
+        if (
+          c.matrix.some(
+            (m, i) =>
+              m.count !== next.matrix[i]?.count ||
+              (pins.includes(m.id) && area(difference(m.shape, next.matrix[i]!.shape)) > 0),
+          )
+        )
+          continue;
+        alternatives.push({ rhythm, commands });
+        break;
+      }
+    }
+    if (alternatives.length) return result;
+  }
   // A matrix already fills the gaps between singles. Try leaving that living floor intact first.
   for (const liftFloor of c.matrix.length ? [false, true] : [false]) {
     const moving = groups.filter(
@@ -228,7 +416,11 @@ export function suggestRhythms(
           (m, i) =>
             !moves(m) &&
             (m.count !== next.matrix.filter((n) => n.id === c.matrix[i]!.id)[0]?.count ||
-              (pins.includes(m.id) && m.area !== next.matrix.find((n) => n.id === m.id)?.area)),
+              (pins.includes(m.id) &&
+                next.matrix.some(
+                  (n) =>
+                    n.id === m.id && (m.area !== n.area || area(difference(m.shape, n.shape)) > 0),
+                ))),
         )
       )
         continue;
