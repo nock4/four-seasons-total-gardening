@@ -37,7 +37,7 @@ dialog.link-preview {
   bottom: 0;
   border-top: 1px solid var(--line-strong);
   margin-top: 12px;
-  box-shadow: 0 -8px 10px -10px var(--ink);
+
   padding: 16px 0;
 }
 .link-preview button,

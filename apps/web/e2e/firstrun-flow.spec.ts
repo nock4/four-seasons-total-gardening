@@ -165,7 +165,7 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   const links = page.getByRole('navigation', { name: 'Other ways to start' });
   await expect(links).toHaveText(/Explore the demo yard.*How it works.*More options/);
   await expect(page.getByRole('button', { name: 'Open a file' })).toHaveCount(0);
-  await expect(page.getByText('Free. No account, no ads.')).toBeVisible();
+  await expect(page.getByText('Free. No account. Your garden stays on this device.')).toBeVisible();
   await expect(page.getByText(/TreeGen/)).toHaveCount(0); // credits live on the About page
   await expect(page.getByRole('heading', { name: 'Gardens on this device' })).toHaveCount(0);
   await shot(page, '01-start');
@@ -190,7 +190,7 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   );
   expect(await page.locator('.sum-plants li').count()).toBeGreaterThanOrEqual(3);
   await expect(page.getByTestId('summary-work')).toHaveText('Low');
-  await expect(page.getByTestId('summary')).toContainText('First summer: water weekly');
+  await expect(page.getByTestId('summary')).toContainText('Spring planting: water deeply');
   await expect(page.getByTestId('summary-saved')).toContainText('Saved on this');
   for (const n of ['Edit the plan', 'See it in 3D', 'Shopping list'])
     await expect(page.getByRole('button', { name: n })).toBeVisible();

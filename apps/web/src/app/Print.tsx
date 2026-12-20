@@ -1,3 +1,4 @@
+import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 import { BuyLink, WhereToBuy } from './Buy';
@@ -153,6 +154,7 @@ export function PrintSheet() {
           ))}
         </ul>
         <h2>Plant list</h2>
+        <ShoppingNote />
         <PlantTable rows={rows} u={u} />
         <ul class="small notes">
           {rows.some((r) => r.bulb) && (
@@ -171,8 +173,8 @@ export function PrintSheet() {
             Getting the ground ready: where a bed replaces lawn, smother the grass first (cardboard
             with 3 in of shredded leaf or wood mulch over it, left 2 to 3 months), or strip the sod
             with a spade or sod cutter. Don't till. Plant straight through the mulch, keep the mulch
-            away from stems, and water each plant in well, then about 1 in a week through the first
-            summer when it doesn't rain.
+            away from stems, and water each plant in well. See Year one for watering by planting
+            season.
           </li>
           <li>
             When to plant in Michigan: plugs and potted plants in spring after the last frost (mid

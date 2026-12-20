@@ -1,0 +1,29 @@
+{
+  "schema": "fstg.photo-credits",
+  "version": 1,
+  "packId": "us-mi-se",
+  "generated": "2026-12-19",
+  "photos": {
+    "seedling-echinacea-purpurea": [
+      {
+        "role": "primary",
+        "file": "seedling-echinacea-purpurea/1.webp",
+        "thumb": "seedling-echinacea-purpurea/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Purple coneflower (Echinacea purpurea)",
+        "author": "PhytoplanktonSandwich",
+        "credit": "PhytoplanktonSandwich",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "Wikimedia Commons",
+        "dataset": "wikimedia-commons-photos",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Echinacea_purpurea_seedling_(cropped).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Echinacea_purpurea_seedling_%28cropped%29.jpg",
+        "retrieved": "2026-12-19",
+        "sha256": "83d2010c6dfc9c8751b592028c4119af5b0372ec8b36fab2649d81f8bd8b0cd5",
+        "thumbSha256": "c31468f04e1bea9ce53c6765136cb478080d757cf5f492ab82074b58f4818a95"
+      }
+    ]
+  }
+}

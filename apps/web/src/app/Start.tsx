@@ -66,6 +66,7 @@ export function Start() {
           <p class="lede">
             Plan a native garden for your yard, with Michigan plants that suit each spot.
           </p>
+          <p class="small">Free. No account. Your garden stays on this device.</p>
         </header>
         {gardens}
         {creating ? (
@@ -142,7 +143,6 @@ export function Start() {
           </>
         )}
         <footer class="start-foot small">
-          <p>Free. No account, no ads. Your gardens are saved on this device.</p>
           <nav class="foot-links" aria-label="About this app">
             <Seal />
             <button class="link" onClick={() => setState({ dialog: 'about' })}>

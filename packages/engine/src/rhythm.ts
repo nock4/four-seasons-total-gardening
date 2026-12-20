@@ -81,6 +81,49 @@ function sweep(free: Shape, at: Vec2, target: number, aspect: number, angle: num
     : undefined;
 }
 
+/** Balance rounded pockets along parallel strips. Never clip an oval against
+ * another pocket: if a lane is obstructed, decline this arrangement. */
+function islands(free: Shape, targets: number[], gap: number, lanes: number) {
+  const [left, top, right, bottom] = bbox(exterior(free));
+  const vertical = bottom - top >= right - left;
+  const length = vertical ? bottom - top : right - left;
+  const width = ((vertical ? right - left : bottom - top) - (lanes - 1) * gap) / lanes;
+  if (width <= 0) return [];
+  const result: Shape[] = [];
+  const loads = Array.from({ length: lanes }, () => 0);
+  const items = targets.map((target, i) => {
+    const lane = loads.indexOf(Math.min(...loads));
+    const span = Math.min(width, target / 0.95);
+    const radius = Math.min(0.39, span * 0.32, (target / span) * 0.4);
+    const height = (target + (4 - Math.PI) * radius ** 2) / span;
+    loads[lane] = loads[lane]! + height + gap;
+    return { lane, radius, height, i, span };
+  });
+  for (let k = 0; k < lanes; k++) {
+    const row = items.filter((t) => t.lane === k);
+    if (!row.length) continue;
+    const extra = (length - loads[k]! + gap) / row.length;
+    if (extra < 0) return [];
+    let v = extra / 2;
+
+    const xy = (a: number, b: number): Vec2 =>
+      vertical ? [left + a, top + b] : [left + b, top + a];
+    for (const { radius: r, height: h, i, span } of k % 2 ? row.reverse() : row) {
+      const u = k * (width + gap) + (width - span) / 2;
+      result[i] = buffer(
+        shapeOf([
+          xy(u + r, v + r),
+          xy(u + span - r, v + r),
+          xy(u + span - r, v + h - r),
+          xy(u + r, v + h - r),
+        ]),
+        r,
+      );
+      v += h + gap + extra;
+    }
+  }
+  return result;
+}
 export function suggestRhythms(
   p: Project,
   pack: EngineContext,
@@ -178,18 +221,46 @@ export function suggestRhythms(
       high = Math.max(...heights);
     for (const rhythm of Object.keys(rhythms) as Rhythm[]) {
       const scattered = rhythm === 'scatter';
-      for (const gap of scattered ? [0.24, 0.18, 0.14] : [0.12, 0.07, 0.035]) {
+      for (const gap of scattered ? [0.45, 0.415, 0.401] : [0.12, 0.07, 0.035]) {
         // Leave more grass between islands than at the outside edge.
         let free = buffer(open, scattered ? -0.08 : -gap);
         if (scattered)
           free = difference(
             free,
-            union(c.drifts.filter((d) => pins.includes(d.id)).map((d) => buffer(d.shape, gap))),
+            union(
+              c.drifts
+                .filter((d) => pins.includes(d.id))
+                .map((d) =>
+                  buffer(
+                    shapeOf(
+                      (() => {
+                        const [l, t, r, b] = bbox(exterior(d.shape));
+                        return [
+                          [l, t],
+                          [r, t],
+                          [r, b],
+                          [l, b],
+                        ] as Vec2[];
+                      })(),
+                    ),
+                    gap,
+                  ),
+                ),
+            ),
           );
-        const centres: Vec2[] = [];
+
         const commands: Command[] = bands.map((d) => ({ type: 'removeItem', id: d.id }));
         const pieces = bands.flatMap((d, index) => {
-          const n = rhythm === 'block' ? 1 : Math.max(1, Math.min(3, Math.floor(d.count / 6)));
+          const n =
+            rhythm === 'block'
+              ? 1
+              : Math.max(
+                  1,
+                  Math.min(
+                    scattered && index >= Math.ceil(bands.length / 2) ? 2 : 3,
+                    Math.floor(d.count / 6),
+                  ),
+                );
           return Array.from({ length: n }, (_, j) => ({
             d,
             index,
@@ -199,7 +270,15 @@ export function suggestRhythms(
           }));
         });
         if (!pieces.length || pieces.length + commands.length + 1 > 60) continue;
-        for (const { d, index, j, n, count } of pieces) {
+        const patches = scattered
+          ? islands(
+              buffer(buffer(free, -0.48), 0.48),
+              pieces.map(({ d, count }) => (d.area * count) / d.count),
+              gap,
+              Math.max(1, Math.round(Math.sqrt((pieces.length * Math.min(w, h)) / Math.max(w, h)))),
+            )
+          : [];
+        for (const [pi, { d, index, j, n, count }] of pieces.entries()) {
           const s = species(d.speciesId),
             old = conditionsAt(p, pointOnSurface(d.shape));
           // Texture is advisory: don't introduce a new mismatch, but allow an
@@ -216,47 +295,34 @@ export function suggestRhythms(
           };
           const layer = high === low ? 0.5 : 0.17 + (0.66 * (s.height - low)) / (high - low);
           const phase = (index + 0.5) / bands.length;
-          const u =
-            rhythm === 'block'
-              ? phase
-              : rhythm === 'echo'
-                ? (j + 0.25 + 0.5 * (index % 2)) / n
-                : (j + 0.1 + 0.8 * rng.next()) / n;
-          const v =
-            rhythm === 'scatter'
-              ? 0.5 * layer + 0.5 * rng.next()
-              : rhythm === 'echo'
-                ? layer + 0.16 * Math.sin(j * 2.3 + index * 1.5)
-                : layer;
-          const core = buffer(free, scattered ? -0.39 : -0.47);
+          const u = rhythm === 'block' ? phase : (j + 0.25 + 0.5 * (index % 2)) / n;
+          const v = rhythm === 'echo' ? layer + 0.16 * Math.sin(j * 2.3 + index * 1.5) : layer;
+          const core = scattered ? [] : buffer(free, -0.47);
           let best = Infinity,
             at: Vec2 | undefined;
-          for (let i = 0; i < 36; i++)
+          for (let i = 0; !scattered && i < 36; i++)
             for (let l = 0; l < 36; l++) {
               const a: Vec2 = [x + (w * (i + 0.5)) / 36, y + (h * (l + 0.5)) / 36];
               const along = vertical ? (a[1] - y) / h : (a[0] - x) / w;
               const score =
                 ((along - u) * (vertical ? h : w)) ** 2 +
-                ((depth(a) - near) / range - v) ** 2 * range ** 2 -
-                (scattered && centres.length
-                  ? 3 * Math.min(3, ...centres.map((q) => dist(a, q)))
-                  : 0);
+                ((depth(a) - near) / range - v) ** 2 * range ** 2;
               if (score < best && contains(core, a) && fits(a)) {
                 best = score;
                 at = a;
               }
             }
-          if (!at) break;
-          const angle =
-            (vertical ? Math.PI / 2 : 0) +
-            (rhythm === 'scatter' ? rng.next() * Math.PI : 0.35 * (index % 2 ? 1 : -1));
-          const patch = sweep(
-            free,
-            at,
-            (d.area * count) / d.count,
-            rhythm === 'block' ? 2.1 : rhythm === 'echo' ? 1.55 : 1.16,
-            angle,
-          );
+          const patch = scattered
+            ? patches[pi]
+            : at &&
+              sweep(
+                free,
+                at,
+                (d.area * count) / d.count,
+                rhythm === 'block' ? 2.1 : 1.55,
+                (vertical ? Math.PI / 2 : 0) + 0.35 * (index % 2 ? 1 : -1),
+              );
+          if (scattered && patch && area(difference(patch, free)) > 0.001) break;
           if (!patch || !fits(pointOnSurface(patch)) || !exterior(patch).every(fits)) break;
           commands.push({
             type: 'drawDrift',
@@ -265,7 +331,7 @@ export function suggestRhythms(
             count,
             polygon: exterior(patch),
           });
-          centres.push(at);
+
           free = difference(free, buffer(patch, gap));
         }
         if (commands.length !== bands.length + pieces.length) continue;

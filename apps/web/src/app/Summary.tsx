@@ -1,3 +1,4 @@
+import { spring } from '../core/care';
 import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 import { Poster } from './Poster';
@@ -142,9 +143,7 @@ export function Summary() {
             <dt>Upkeep</dt>
             <dd data-testid="summary-work">{WORK_LABEL[work]}</dd>
             <dd class="sum-sub">{WORK_HINT[work]}</dd>
-            {count > 0 && (
-              <dd class="sum-sub">First summer: water weekly if rain falls short of 1 inch.</dd>
-            )}
+            {count > 0 && <dd class="sum-sub">{spring}</dd>}
           </div>
         </dl>
 
@@ -160,6 +159,9 @@ export function Summary() {
           </button>
           <button class="big" disabled={!t} onClick={() => setPoster(true)}>
             Make a poster
+          </button>
+          <button class="big" onClick={() => go({ view: 'plan', dialog: 'care' })}>
+            Year one
           </button>
         </div>
         <section class="sum-save" aria-label="Saving">

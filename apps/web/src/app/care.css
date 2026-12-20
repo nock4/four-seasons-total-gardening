@@ -111,3 +111,79 @@
 .care-month:last-of-type {
   border-bottom: 0;
 }
+
+.kit nav,
+.kit label {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0;
+}
+.kit nav button[aria-pressed='true'] {
+  background: var(--sage);
+  font-weight: bold;
+}
+.kit h1,
+.kit h2,
+.plant-row p {
+  margin: 5px 0;
+}
+.kit a {
+  display: inline-block;
+  margin-right: 10px;
+  color: var(--ink);
+}
+.bed-map {
+  display: block;
+  width: 100%;
+  max-height: 4in;
+  background: var(--sage-soft);
+}
+.plant-row {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+.plant-row input {
+  max-width: 100%;
+  margin-top: 4px;
+}
+.tag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 2.5in), 1fr));
+}
+.tag-grid .plant-row {
+  border: 1px dashed var(--ink);
+  padding: 10px;
+  font-size: 10pt;
+  min-height: 1.15in;
+}
+@media screen {
+  .print-tag {
+    display: none;
+  }
+  .care-sheet .print-bar {
+    position: static;
+  }
+}
+@media print, (min-width: 720px) {
+  .record-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}
+@media print {
+  .plant-row {
+    font-size: 10pt;
+    padding: 5px;
+  }
+  .care-sheet .care-task {
+    font-size: 10pt;
+  }
+  .care-sheet .care-tasks {
+    gap: 4px;
+  }
+}

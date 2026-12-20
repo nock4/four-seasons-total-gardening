@@ -1,3 +1,4 @@
+import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
 import { Label } from './Catalogue';
 /** Details (selected item) and Totals & checks panels. */
@@ -594,6 +595,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
               <h3>
                 <Label title="Plant list" count={key.length} />
               </h3>
+              <ShoppingNote />
               {key.length > 6 && (
                 <div class="scroll-note">Scroll for all {key.length} plants ↕</div>
               )}
