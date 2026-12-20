@@ -468,7 +468,7 @@ export function Editor() {
                     setState({ dialog: 'care' });
                   }}
                 >
-                  Care calendar…
+                  Year one · Care calendar…
                 </button>
                 <button
                   role="menuitem"

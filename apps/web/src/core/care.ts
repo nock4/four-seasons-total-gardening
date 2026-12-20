@@ -3,7 +3,7 @@
  * plan and only the traits the region pack has: water need, plant kind, bloom months,
  * spread habit and winter look. Where a trait is missing it says "check this plant" rather
  * than guess. Timing is plain Michigan garden practice (last frost mid to late May, first
- * hard frost in October, cut back once days stay around 50°F).
+ * hard frost in October, cut back once nights stay above 50°F).
  */
 import type { Project, Species } from '@fstg/schemas';
 
@@ -55,7 +55,42 @@ export interface MonthCare {
   starting: string[];
 }
 
+export const sources = {
+  'MSU planting':
+    'https://www.canr.msu.edu/nativeplants/getting_started/how_to_plant/establishment_of_rooted_plant_material',
+  'MSU mulch': 'https://www.canr.msu.edu/news/mulching_landscape_beds_faqs',
+  'Xerces nesting stems':
+    'https://xerces.org/sites/default/files/publications/18-014_02_Natural-Nesting-Overwintering-FS_web.pdf',
+  'Illinois Extension cleanup':
+    'https://extension.illinois.edu/blogs/flowers-fruits-and-frass/2022-03-18-delay-spring-garden-cleanup-encourage-native-insects',
+  'Backyard Ecology growth guide':
+    'https://backyardecology.net/understanding-a-common-saying-when-growing-native-plants',
+};
+export const stages = [
+  'Sleep: roots grow first.',
+  'Creep: more shoots and flowers.',
+  'Leap: plants fill in.',
+];
+export const mulch = 'Keep 2–3 in of mulch off crowns and away from trunks.';
+export const plugs =
+  'For small plug beds, weed 1–2 times in the first growing season, then as needed. Check the map before pulling.';
+export const spring =
+  'Spring planting: water deeply and slowly each week without rain for the first few weeks.';
+export const fall = 'Fall planting: skip first-year drought watering (MSU).';
+export function firstFlowers(s: Species) {
+  const month = firstBloomMonth(s);
+  const first =
+    s.scientificName === 'Rudbeckia hirta'
+      ? 'Often flowers in year one'
+      : s.scientificName === 'Echinacea purpurea'
+        ? 'May not bloom in year one; usually year two'
+        : s.scientificName.startsWith('Baptisia ')
+          ? 'May not bloom in year one; often takes 3–4 years'
+          : 'First bloom: not recorded';
+  return { name: s.commonName, usualStart: month ? MONTHS[month - 1] : null, first };
+}
 export interface CarePlan {
+  flowers: ReturnType<typeof firstFlowers>[];
   months: MonthCare[];
   /** Plants whose bloom time isn't in the pack yet. */
   bloomUnknown: string[];
@@ -96,6 +131,7 @@ const list = (xs: string[]) =>
 
 /** Month-by-month care for these plants (12 months, January first). */
 export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): CarePlan {
+  const flowersBySpecies = plants.map(firstFlowers);
   const by = (f: (s: Species) => boolean) => plants.filter(f);
   const wet = by((s) => waterNeed(s) === 'wet');
   const dry = by((s) => waterNeed(s) === 'dry');
@@ -129,34 +165,24 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
     starting: names(by((s) => firstBloomMonth(s) === i + 1)),
   }));
   const add = (m: number, t: CareTask) => months[m - 1]!.tasks.push(t);
-  if (!plants.length) return { months, bloomUnknown, waterEstimate, plantCount: 0 };
+  if (!plants.length)
+    return { flowers: flowersBySpecies, months, bloomUnknown, waterEstimate, plantCount: 0 };
 
   // ---- water: the first two growing seasons ----
-  const wetNote = wet.length
-    ? ` Wet-soil plants (${list(names(wet))}) want 1–2 in a week and shouldn't dry out.`
-    : '';
-  const dryNote = dry.length
-    ? ` Dry-soil plants (${list(names(dry))}) only need water when the top 2 in of soil is dry.`
-    : '';
-  add(5, {
-    kind: 'water',
-    years: '1',
-    title: 'Water new plants',
-    detail:
-      'After planting, water every 2–3 days for two weeks, then about 1 in a week when it doesn’t rain.' +
-      wetNote,
-    plants: [],
-  });
-  for (const m of [6, 7, 8])
+  for (const m of [3, 4, 5, 6, 7, 8, 9, 10, 11])
     add(m, {
       kind: 'water',
       years: '1',
-      title: 'Water about 1 in a week',
-      detail:
-        'Water deeply when a week passes without about 1 in of rain (a can under the sprinkler shows how much).' +
-        wetNote +
-        dryNote,
+      title: 'Water at planting',
+      detail: `Water well when you plant. ${spring} ${fall}`,
       plants: [],
+    });
+  if (wet.length)
+    add(7, {
+      kind: 'check',
+      title: 'Check moisture for wet-soil plants',
+      detail: 'Check the soil near the roots.',
+      plants: names(wet),
     });
   for (const m of [7, 8])
     add(m, {
@@ -168,13 +194,6 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
         (dry.length ? ` ${list(names(dry))} can usually go without.` : ''),
       plants: [],
     });
-  add(9, {
-    kind: 'water',
-    years: '1',
-    title: 'Water if it’s dry',
-    detail: 'Water every 1–2 weeks when it doesn’t rain, until the leaves turn.',
-    plants: [],
-  });
   if (woody.length)
     add(10, {
       kind: 'water',
@@ -193,7 +212,7 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
       kind: 'cutback',
       title: 'Cut back last year’s stems',
       detail:
-        'Wait until days stay around 50°F for a week (insects are still sleeping in the stems before that), then cut stems to 8–12 in and leave the stubble: bees nest in it. Drop the cuttings in the bed.',
+        'Rule of thumb: once nights stay above about 50°F, cut dead flower stems to varied heights of 8–24 in for nesting bees. Drop the cuttings in the bed.',
       plants: names(cut.stems),
     });
   if (cut.grasses.length)
@@ -239,28 +258,13 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
     });
 
   // ---- weeding ----
-  for (const m of [4, 5, 6])
-    add(m, {
-      kind: 'weed',
-      title: 'Weed every 2 weeks',
-      detail:
-        'Pull weeds while small, after rain when the roots come out easily. Most work is in the first two years, until the plants close over.',
-      plants: [],
-    });
-  for (const m of [7, 8, 9])
-    add(m, {
-      kind: 'weed',
-      title: 'Weed once this month',
-      detail: 'Pull weeds before they set seed.',
-      plants: [],
-    });
-
+  for (const m of [4, 5, 6, 7, 8, 9])
+    add(m, { kind: 'weed', title: 'Check for weeds', detail: plugs, plants: [] });
   // ---- mulch ----
   add(5, {
     kind: 'mulch',
     title: 'Top up the mulch',
-    detail:
-      'Where bare soil shows, top up shredded leaves or wood mulch to about 2 in, kept an inch off the stems. Skip it where plants have closed over.',
+    detail: mulch,
     plants: [],
   });
 
@@ -332,16 +336,13 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
       plants: [...new Set([...bloomUnknown, ...waterEstimate])],
     });
 
-  // weeding repeated word for word from last month only says so
-  for (let i = 1; i < 12; i++)
-    for (const t of months[i]!.tasks)
-      if (
-        t.kind === 'weed' &&
-        months[i - 1]!.tasks.some((x) => x.kind === 'weed' && x.title === t.title)
-      )
-        t.detail = 'Same as last month.';
-
-  return { months, bloomUnknown, waterEstimate, plantCount: plants.length };
+  return {
+    flowers: flowersBySpecies,
+    months,
+    bloomUnknown,
+    waterEstimate,
+    plantCount: plants.length,
+  };
 }
 
 /** "Starts blooming this month: A. In bloom: B, C." or '' when nothing flowers. */
@@ -366,7 +367,7 @@ export function firstBloomMonth(s: Pick<Species, 'bloom'>): number {
 const LOW = 0.31;
 
 /**
- * Who gets what in the April clean-up: `stems` (tall perennials, cut to 8–12 in stubble),
+ * Who gets what in the April clean-up: `stems` (tall perennials, cut to 8–24 in stubble),
  * `grasses` (grasses and tall sedges, cut to 4–6 in) and `tidy` (dead leaves only: plants
  * blooming in April, groundcovers, evergreens and anything about 12 in or lower).
  */
@@ -402,4 +403,37 @@ export function yearsLabel(t: CareTask): string {
       : t.years === '2'
         ? 'Year 2'
         : '';
+}
+
+/** Twelve consecutive months per year, starting with the planting month. */
+export function careYears(plan: CarePlan, startMonth: number) {
+  return stages.map((stage, index) => ({
+    stage,
+    months: Array.from({ length: 12 }, (_, i) => {
+      const m = plan.months[(startMonth - 1 + i) % 12]!;
+      const tasks = m.tasks
+        .filter((t) => {
+          if (t.kind === 'water' && t.years === '1') return false;
+          if (t.years === '1-2') return index === 1 || (index === 0 && startMonth < 9);
+          return !t.years || Number(t.years) === index + 1;
+        })
+        .map((t) =>
+          t.kind === 'weed' && index ? { ...t, detail: 'Weed as needed. Check the map first.' } : t,
+        );
+      if (!index && !i && plan.plantCount) {
+        const detail =
+          startMonth >= 9 && startMonth <= 11
+            ? fall
+            : startMonth >= 3 && startMonth <= 5
+              ? spring
+              : `${spring} ${fall}`;
+        tasks.unshift({ kind: 'water', title: 'Water well at planting', detail, plants: [] });
+        if (!tasks.some((t) => t.kind === 'mulch'))
+          tasks.push({ kind: 'mulch', title: 'Check mulch depth', detail: mulch, plants: [] });
+        if (!tasks.some((t) => t.kind === 'weed'))
+          tasks.push({ kind: 'weed', title: 'Plan for weeds', detail: plugs, plants: [] });
+      }
+      return { ...m, tasks };
+    }),
+  }));
 }

@@ -108,7 +108,7 @@ it('keeps species area within 10% with grass between scatter pockets, even with 
     expect(pockets.length).toBeGreaterThan(8);
     pockets.forEach((a, i) => {
       for (const b of pockets.slice(i + 1))
-        expect(area(intersection(buffer(a.shape, 0.13), b.shape))).toBeLessThan(0.001);
+        expect(area(intersection(buffer(a.shape, 0.4), b.shape))).toBeLessThan(0.001);
     });
   }
 });

@@ -182,7 +182,10 @@ function LinkPreview({
       ) : (
         request && (
           <>
-            <p>“{request.note}”</p>
+            <p>
+              From a link · A shared suggestion adds: <strong>{request.note}</strong>
+              {!/[.!?]$/.test(request.note) && '.'} Choose the garden to add it to.
+            </p>
             {choices.length ? (
               <select
                 aria-label="Garden"

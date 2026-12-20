@@ -4,11 +4,14 @@ import { Label } from './Catalogue';
  * (one printed page per season) with an .ics file to add to your own calendar. Built on
  * this device from the plan's plants; no server, no reminders sent.
  */
-import { useMemo } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import {
   bloomLine,
   careFor,
   SEASONS,
+  careYears,
+  sources,
+  stages,
   yearsLabel,
   type CarePlan,
   type CareTask,
@@ -35,12 +38,12 @@ function slug(name: string): string {
   );
 }
 
-/** Download the two-year care calendar as an .ics file. */
-export function downloadCareIcs(plan: CarePlan, name: string, id: string): void {
+/** Download the three-year care calendar as an .ics file. */
+export function downloadCareIcs(plan: CarePlan, name: string, id: string, date: string): void {
   const now = new Date();
   const text = careIcs(plan, {
-    startYear: now.getFullYear(),
-    startMonth: now.getMonth() + 1,
+    startYear: Number(date.slice(0, 4)),
+    startMonth: Number(date.slice(5, 7)),
     garden: name.trim() || 'My garden',
     uid: id,
     now,
@@ -87,88 +90,163 @@ export function CareSection({ month }: { month: number }) {
       </ul>
       <p class="small muted">{bloomLine(m) || 'Nothing in bloom this month.'}</p>
       <button data-testid="care-open" onClick={() => setState({ dialog: 'care' })}>
-        Care calendar
+        Year one · Care calendar
       </button>
     </section>
   );
 }
 
-/** The full care calendar: one page per season, printable. */
+import { RecordPages, Guide } from './Record';
+import { plantingRecord } from '../core/record';
+import { ctx } from './store';
+
 export function CareSheet() {
-  const st = useStore();
-  const p = st.session!.project;
+  const p = useStore().session!.project;
   const plan = useCare();
-  const now = thisMonth();
-  const close = () => setState({ dialog: null });
+  const beds = useMemo(() => plantingRecord(p, ctx, speciesById), [p]);
+  const tabs = ['Calendar', 'Planting record', 'Seedling guide', 'Plant tags'];
+  const [tab, show] = useState(0),
+    [year, select] = useState(0);
+  const prefix = `fstg.record.${p.id}.`;
+  const [date, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
+  const start = date || `${new Date().getFullYear()}-05-01`;
+  const months = careYears(plan, Number(start.slice(5, 7)))[year]!.months;
+  const safety = beds.flatMap((b) => b.groups).filter((g) => g.safety);
   return (
     <div class="print-sheet care-sheet" data-testid="care-sheet">
       <div class="print-bar no-print">
-        <button class="ghost" onClick={close}>
+        <button class="ghost" onClick={() => setState({ dialog: null })}>
           ← Back to the plan
         </button>
         <button class="primary" onClick={() => window.print()}>
-          Print or save as PDF
+          {tab === 3 ? 'Print plant tags' : tab === 1 ? 'Print record' : 'Print or save as PDF'}
         </button>
-        <button
-          data-testid="care-ics"
-          disabled={!plan.plantCount}
-          onClick={() => downloadCareIcs(plan, p.name, p.id)}
-        >
-          Add to my calendar (.ics)
-        </button>
-        <p class="muted small">
-          The calendar file puts an all-day note on the 1st of each month for the next two years.
-        </p>
+        {!tab && (
+          <button
+            data-testid="care-ics"
+            disabled={!plan.plantCount}
+            onClick={() => downloadCareIcs(plan, p.name, p.id, start)}
+          >
+            Add to my calendar (.ics)
+          </button>
+        )}
       </div>
+      <header class="kit">
+        <Label title="Year one" />
+        <h1>{tabs[tab]}</h1>
+        <nav class="no-print" aria-label="Year one">
+          {tabs.map((t, i) => (
+            <button aria-pressed={i === tab} onClick={() => show(i)}>
+              {t}
+            </button>
+          ))}
+        </nav>
+        {tab !== 2 && (
+          <label class="no-print">
+            Planting date{' '}
+            <input
+              type="date"
+              min="1900-01-01"
+              max="9996-12-31"
+              value={date}
+              onChange={(e) => {
+                const d = e.currentTarget;
+                if (d.validity.valid) {
+                  setDate(d.value);
+                  localStorage.setItem(prefix + 'date', d.value);
+                }
+              }}
+            />
+          </label>
+        )}
+        <p class="small">
+          {p.name} {date && ` · Planted ${date}`}
+        </p>
+      </header>
       {!plan.plantCount ? (
-        <section class="sheet">
-          <h1>Care calendar</h1>
-          <p>No plants in this garden yet. Plant a bed and its care shows up here.</p>
-        </section>
+        <p>No plants in this garden yet. Plant a bed and its care shows up here.</p>
+      ) : tab === 2 ? (
+        <Guide beds={beds} open={() => show(1)} />
+      ) : tab ? (
+        <RecordPages beds={beds} prefix={prefix} tags={tab === 3} date={date} />
       ) : (
-        SEASONS.map((s, i) => (
-          <section class="sheet care-season" key={s.id} data-testid={`care-${s.id}`}>
-            <header class="sheet-head">
-              <Label title="Care calendar" number={i + 1} />
-              <h1>{s.name} care</h1>
-              <p>
-                {p.name.trim() || 'My garden'} · southeast Michigan timing · {plan.plantCount}{' '}
-                different plants
+        <>
+          <div class="kit">
+            <nav class="no-print">
+              {stages.map((_, i) => (
+                <button aria-pressed={i === year} onClick={() => select(i)}>
+                  Year {i + 1}
+                </button>
+              ))}
+            </nav>
+            <h2>
+              Year {year + 1} · {stages[year]}
+            </h2>
+            <p>
+              Sleep, creep, leap is a rule of thumb. Bloom months show the usual season, not a
+              promise.
+            </p>
+            <p class="small no-print">
+              {!date && 'Preview starts in May. '}The file covers all three years, with a note on
+              the first of each month. Print one year at a time.
+            </p>
+            {safety.some((g) => g.safety === 'Toxicity warning') && (
+              <strong>
+                Toxicity warning:{' '}
+                {[
+                  ...new Set(
+                    safety.filter((g) => g.safety === 'Toxicity warning').map((g) => g.name),
+                  ),
+                ].join(', ')}
+              </strong>
+            )}
+            <details>
+              <summary>Sources checked Dec 2026</summary>
+              <p class="small">
+                {Object.entries(sources).map(([name, url]) => (
+                  <a href={url} target="_blank" rel="noreferrer">
+                    {name}{' '}
+                  </a>
+                ))}
               </p>
-            </header>
-            {s.months.map((mn) => {
-              const m = plan.months[mn - 1]!;
-              return (
-                <article
-                  class={`care-month${mn === now ? ' now' : ''}`}
-                  key={mn}
-                  aria-label={m.name}
-                >
-                  <h2>
-                    {m.name}
-                    {mn === now && <span class="care-nowtag">This month</span>}
-                  </h2>
-                  {m.tasks.length ? (
+            </details>
+          </div>
+          {SEASONS.map((s, i) => (
+            <section class="sheet care-season" data-testid={`care-${s.id}`}>
+              <header class="sheet-head">
+                <Label title="Care calendar" number={i + 1} />
+                <h1>{s.name} care</h1>
+              </header>
+              {s.months.map((n) => {
+                const m = months.find((a) => a.month === n)!;
+                return (
+                  <article class="care-month" aria-label={m.name}>
+                    <h2>
+                      {m.name}{' '}
+                      {Number(start.slice(0, 4)) + year + Number(n < Number(start.slice(5, 7)))}
+                      {n === thisMonth() && <span class="care-nowtag">This month</span>}
+                    </h2>
                     <ul class="care-tasks">
-                      {m.tasks.map((t, i) => (
-                        <Task key={i} t={t} />
+                      {m.tasks.map((t) => (
+                        <Task t={t} />
                       ))}
                     </ul>
-                  ) : (
-                    <p class="small muted">Nothing to do.</p>
-                  )}
-                  {m.blooming.length > 0 && <p class="care-bloom small">{bloomLine(m)}</p>}
-                </article>
-              );
-            })}
-            {s.id === 'winter' && (
-              <p class="small muted">
-                Watering is for the first two growing seasons after planting; after that, native
-                plants in the right spot only need water in a long drought.
+                    {!m.tasks.length && <p>No scheduled jobs.</p>}
+                    {m.blooming.length > 0 && <p class="care-bloom small">{bloomLine(m)}</p>}
+                  </article>
+                );
+              })}
+            </section>
+          ))}
+          <section class="sheet">
+            <h2>First flowers</h2>
+            {plan.flowers.map((f) => (
+              <p>
+                <strong>{f.name}</strong> · {f.usualStart || 'Month unknown'} · {f.first}
               </p>
-            )}
+            ))}
           </section>
-        ))
+        </>
       )}
     </div>
   );

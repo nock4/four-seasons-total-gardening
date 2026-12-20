@@ -1,7 +1,7 @@
 import { suggestRhythms, rhythms } from '@fstg/engine';
 import { findSwaps } from '../core/swaps';
 import { Command } from '@fstg/schemas';
-import { checks, designReview } from './review';
+import { agentCare, checks, designReview } from './review';
 import { picture, affected, perspective, type Perspective, type PlanView } from './images';
 import { publicPlants } from '../core/agentCatalog';
 import {
@@ -107,6 +107,10 @@ const definitions = {
   ],
   get_checks: ['Read plan issues by severity and code. Example: {}'],
   get_totals: ['Read plant counts, estimated USD costs and areas in square metres. Example: {}'],
+  get_care_plan: [
+    'Read three years of care for pack plants. Planting month defaults to May. Example: {startMonth:9}',
+    object({ startMonth: month }),
+  ],
   get_bloom_calendar: ['Count species in bloom from January to December. Example: {}'],
   get_allowed_commands: ['Read the allowed change schemas before proposing edits. Example: {}'],
   make_proposal_link: [
@@ -302,6 +306,12 @@ export function createAgent(host: Host) {
               }
             : null,
         };
+      }
+      case 'get_care_plan': {
+        const { startMonth = 5 } = input as { startMonth?: number };
+        return Number.isInteger(startMonth) && startMonth >= 1 && startMonth <= 12
+          ? agentCare(project, startMonth)
+          : invalid;
       }
       case 'get_bloom_calendar':
         return { counts: report.totals?.bloomMonths ?? null };

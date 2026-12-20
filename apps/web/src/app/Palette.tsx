@@ -199,7 +199,7 @@ export function paletteActions(withLists: boolean): Action[] {
   out.push(
     {
       id: 'care',
-      title: 'Care calendar',
+      title: 'Year one · Care calendar',
       group: 'Help',
       keywords: ['care', 'water', 'watering', 'cut back', 'weeding', 'bloom', 'ics', 'calendar'],
       run: () => setState({ dialog: 'care' }),

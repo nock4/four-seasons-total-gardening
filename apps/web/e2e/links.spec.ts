@@ -42,6 +42,9 @@ test('choose, reject, paste and apply a garden link', async ({ page }, info) => 
   await page.goto(path);
   await expect(modal.getByLabel('Garden')).toBeVisible();
   expect(new URL(page.url()).hash).toBe('');
+  await expect(modal).toContainText(
+    'A shared suggestion adds: A bench beside the walk. Choose the garden to add it to.',
+  );
   await shot(page, info, 'choose');
   await modal.getByText('Preview changes').click();
   await expect(modal.getByText('Apply', { exact: true })).toBeVisible();

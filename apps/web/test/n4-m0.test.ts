@@ -63,13 +63,10 @@ describe('April cut-back', () => {
     expect(may.starting).not.toContain('Wild geranium');
   });
 
-  it('collapses repeated weeding into "same as last month"', () => {
+  it('keeps standalone monthly reminders clear about plug weeding frequency', () => {
     const m = carePlan(plants).months;
     const weed = (i: number) => m[i - 1]!.tasks.find((t) => t.kind === 'weed')!;
-    expect(weed(4).detail).toMatch(/Pull weeds/);
-    expect(weed(5).detail).toBe('Same as last month.');
-    expect(weed(7).detail).toMatch(/set seed/);
-    expect(weed(8).detail).toBe('Same as last month.');
+    for (const i of [4, 5, 7, 8]) expect(weed(i).detail).toContain('1–2 times');
   });
 
   it('words the shrub check for one or many', () => {

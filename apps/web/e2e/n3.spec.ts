@@ -67,7 +67,7 @@ test.describe('N3 care calendar', () => {
     for (const s of ['spring', 'summer', 'fall', 'winter'])
       await expect(page.getByTestId(`care-${s}`)).toBeVisible();
     await expect(page.locator('.care-nowtag')).toHaveCount(1);
-    await expect(sheet).toContainText('Water about 1 in a week');
+    await expect(sheet).toContainText('Water well at planting');
     await expect(sheet).toContainText('Leave the leaves');
     await expect(sheet).toContainText('50°F');
     await page.evaluate(() => document.fonts.ready);
@@ -256,4 +256,55 @@ test('desktop: a notice never sits on the empty-garden hint', async ({ page }) =
   const overlap =
     t.x < h.x + h.width && t.x + t.width > h.x && t.y < h.y + h.height && t.y + t.height > h.y;
   expect(overlap).toBe(false);
+});
+
+test('Year one: local record, seedling guide, calendar and shopping advice', async ({
+  page,
+}, info) => {
+  const shot = async (name: string) => {
+    if (!process.env.VISION_SHOTS) return;
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        Array.from(document.images)
+          .filter((i) => i.loading !== 'lazy')
+          .map((i) => i.decode()),
+      );
+    });
+    await page.screenshot({
+      path: `${process.env.VISION_SHOTS}/shots/${info.project.name}-${name}.png`,
+      animations: 'disabled',
+      scale: 'css',
+    });
+  };
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await page.goto('/');
+  await expect(page.getByText('Free. No account. Your garden stays on this device.')).toBeVisible();
+  await shot('start');
+  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await settlePlan(page);
+  await menu(page, /Year one/);
+  await page.getByLabel('Planting date').fill('2027-05-20');
+  await expect(page.getByText(/Year 1 · Sleep/)).toBeVisible();
+  await shot('calendar');
+  await button('Year 3').click();
+  await expect(page.getByText(/Year 3 · Leap/)).toBeVisible();
+  await button('Planting record').click();
+  await page.getByPlaceholder('Optional tag text').first().fill('Front gate');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.bed-map').first()).toBeVisible();
+  await expect(page.getByText('Front gate')).toBeVisible();
+  await shot('record');
+  await page.emulateMedia({ media: 'screen' });
+  await button('Plant tags').click();
+  await expect(page.locator('.tag-grid')).toContainText('Front gate');
+  await button('Seedling guide').click();
+  await expect(page.getByText(/No seedling photo yet/).first()).toBeVisible();
+  await shot('guide');
+  await button('← Back to the plan').click();
+  await menu(page, /Plan sheet, plant list/);
+  const note = page.getByText(/Ask for the straight species/).first();
+  await expect(note).toBeVisible();
+  await note.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await shot('shopping');
 });

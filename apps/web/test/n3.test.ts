@@ -1,3 +1,5 @@
+import { plantingRecord } from '../src/core/record';
+import { careYears } from '../src/core/care';
 /** N3: care calendar rules, the .ics file, measure maths and the stake-out grid. */
 import { describe, expect, it } from 'vitest';
 import { compute, contextFromPack } from '@fstg/engine';
@@ -54,7 +56,7 @@ describe('care calendar', () => {
     expect(kinds(1)).not.toContain('water');
     expect(kinds(12)).not.toContain('water');
     // shrubs get one deep soak before the ground freezes
-    const oct = month(10).tasks.find((t) => t.kind === 'water')!;
+    const oct = month(10).tasks.find((t) => t.years === '1-2')!;
     expect(oct.plants).toEqual(['Gray dogwood']);
   });
 
@@ -154,7 +156,7 @@ describe('.ics calendar', () => {
     const unfolded = ics.replace(/\r\n /g, '');
     const ev = (ym: string) =>
       unfolded.split('BEGIN:VEVENT').find((e) => e.includes(`DTSTART;VALUE=DATE:${ym}01`))!;
-    expect(ev('202707')).toContain('Year 1: Water about 1 in a week');
+    expect(ev('202703')).toContain('water deeply and slowly each week');
     expect(ev('202707')).not.toContain('Year 2:');
     expect(ev('202807')).toContain('Year 2: Water in dry spells');
     expect(ev('202807')).not.toContain('Year 1:');
@@ -281,4 +283,35 @@ describe('stake-out grid', () => {
     expect(g.total).toBeLessThanOrEqual(all.total);
     expect(stakeGrid(demo, c, key, { scope: 'no-such-bed', units: 'm' })).toBeNull();
   });
+});
+
+it('keeps fall drought advice out of spring and never guesses a first year', () => {
+  const plan = carePlan([sp('prairie-alumroot')]);
+  expect(plan.flowers[0]).toMatchObject({ usualStart: 'May', first: 'First bloom: not recorded' });
+  const first = careYears(plan, 9)[0]!.months;
+  expect(
+    first.flatMap((m) => m.tasks.filter((t) => t.kind === 'water').map((t) => t.detail)),
+  ).toEqual(['Fall planting: skip first-year drought watering (MSU).']);
+  const file = careIcs(plan, {
+    startMonth: 9,
+    startYear: 2027,
+    uid: 'garden',
+    garden: 'Test',
+    now: new Date(),
+  });
+  expect(file.match(/BEGIN:VEVENT/g)).toHaveLength(36);
+  expect(file).toContain('20300801');
+});
+it('maps every planting to the numbered record exactly once', () => {
+  const p = buildDemo(ctx);
+  const rows = plantingRecord(p, ctx, byId);
+  const groups = rows.flatMap((b) => b.groups);
+  expect(rows[0]!.name).toContain('Bed 1');
+  expect(groups.every((g) => g.latin && g.count > 0 && g.n > 0)).toBe(true);
+  const c = compute(p, ctx);
+  expect(groups.reduce((sum, g) => sum + g.count / (g.bulb ? 3 : 1), 0)).toBe(
+    [...c.drifts, ...c.matrix].reduce((sum, d) => sum + d.count, 0) +
+      c.points.length +
+      p.planting.woody.length,
+  );
 });

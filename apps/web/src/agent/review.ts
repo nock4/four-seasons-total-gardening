@@ -1,3 +1,5 @@
+import { species } from '@fstg/region-us-mi-se';
+import { careFor, careYears, sources, spring, fall, plugs, mulch } from '../core/care';
 import {
   area,
   bbox,
@@ -13,6 +15,20 @@ import { publicPlants } from '../core/agentCatalog';
 import { winterItems, tally, views } from '../core/winter';
 import { months } from '../core/seasons';
 
+// Never expose private plant names or planting notes through the browser tools.
+const publicSpecies = new Map(species.map((s) => [s.id, s]));
+export function agentCare(p: Project, startMonth: number) {
+  const plan = careFor(p, publicSpecies);
+  return {
+    startMonth,
+    scope:
+      'Pack species only. Sleep, creep and leap are rules of thumb. Usual flowering months are not guarantees.',
+    sources,
+    checked: 'Dec 2026',
+    flowers: plan.flowers,
+    years: careYears(plan, startMonth),
+  };
+}
 export const catalog = new Map(publicPlants().map((p) => [p.id, p]));
 export const checks = (report: ValidationReport) =>
   report.issues.map(({ code, severity, itemId }) => ({ code, severity, itemId }));
@@ -77,6 +93,7 @@ export function designReview(
   });
   const items = winterItems(c);
   return {
+    yearOne: { spring, fall, plugs, mulch, flowers: careFor(p, publicSpecies).flowers },
     designPreference: rhythmPreference(p) ?? null,
     winterStructure: {
       method:
