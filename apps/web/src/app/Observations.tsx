@@ -98,9 +98,33 @@ export function ObservationSheet() {
   const [period, filter] = useState<Period>(st.observationFilter?.period ?? 'Week');
   const close = () => setState({ dialog: null });
   const plant = (sid: string) => speciesById.get(sid)?.commonName ?? sid;
-  const last = rows
+  const key = `fstg.follow-up.${p.id}`;
+  const [previous] = useState<string[]>(() => {
+    try {
+      return (localStorage.getItem(key) ?? '').split(',').filter(Boolean);
+    } catch {
+      return [];
+    }
+  });
+  const recent = rows
     .filter((o, i) => rows.findIndex((r) => r.targetId === o.targetId) === i)
     .slice(0, 3);
+  const last = [
+    ...previous.flatMap((id) => rows.filter((o) => o.targetId === id).slice(0, 1)),
+    ...recent,
+  ]
+    .filter((o, i, all) => all.findIndex((a) => a.targetId === o.targetId) === i)
+    .slice(0, 3);
+  const prompted = last.map((o) => o.targetId).join(',');
+  useEffect(() => {
+    if (!logging) {
+      try {
+        localStorage.setItem(key, prompted);
+      } catch {
+        /* storage disabled: use recent visits */
+      }
+    }
+  }, [key, prompted, logging]);
   const visible = rows.filter((o) => matches(o.date, period, anchor));
   async function save() {
     if (!group || !mark || busy) return;
@@ -256,7 +280,8 @@ export function ObservationSheet() {
                   {plant(o.species)} · {o.date}
                 </strong>
                 <p>
-                  {o.mark} {o.note}
+                  {o.mark}
+                  {o.note && <>: {o.note}</>}
                 </p>
                 {o.mark === 'First flower' && (
                   <p>

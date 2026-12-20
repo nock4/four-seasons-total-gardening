@@ -82,7 +82,12 @@ export function Inspector({ month }: { month: number }) {
     case 'garden':
       return <GardenView month={month} />;
     case 'plant':
-      return <PlantInspector id={v.id} sid={v.speciesId} layer={v.layer} />;
+      return (
+        <>
+          <button onClick={() => setState({ dialog: 'log' })}>Log what I see</button>
+          <PlantInspector id={v.id} sid={v.speciesId} layer={v.layer} />
+        </>
+      );
     case 'bed':
       return <BedInspector id={v.id} />;
     case 'object':

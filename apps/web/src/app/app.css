@@ -3722,11 +3722,18 @@ table,
 .plan-scroll + .ai-actions {
   border-top: 1px solid var(--line);
   padding-top: 6px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.plan-scroll + .ai-actions:has(select) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.plan-scroll + .ai-actions select {
+  min-width: 0;
+  font-size: 14px;
 }
 .plan-scroll + .ai-actions button {
-  flex: 1 0 28%;
+  min-width: 0;
   padding-inline: 4px;
   font-size: 13px;
 }

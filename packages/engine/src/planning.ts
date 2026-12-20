@@ -172,11 +172,13 @@ export function advance(s: PlanSession, step: Step, ctx: EngineContext): PlanSes
         ...p.planting.matrix,
       ];
       const old = new Set(changed(project).map((x) => JSON.stringify(x)));
-      for (const v of changed(r.project))
-        if (!old.has(JSON.stringify(v)) && ctx.species[v.speciesId]?.toxic !== false)
-          throw Error(
-            `${v.speciesId}: toxicity ${ctx.species[v.speciesId]?.toxic ? 'flagged' : '? not checked'}. Pick another plant.`,
-          );
+      const blocked = new Set<string>();
+      for (const v of changed(r.project)) {
+        const toxic = ctx.species[v.speciesId]?.toxic;
+        if (!old.has(JSON.stringify(v)) && toxic !== false)
+          blocked.add(`${v.speciesId}: toxicity ${toxic ? 'flagged' : '? not checked'}`);
+      }
+      if (blocked.size) throw Error(`Pick another plant.\n${[...blocked].join('\n')}\n`);
     }
     commands.push(cmd);
     project = r.project;

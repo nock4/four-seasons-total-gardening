@@ -165,7 +165,10 @@ export function AskAI() {
         setState({ aiPreview: combined(plan, AI_DATA), toast: null });
       } catch (e) {
         setState({ aiPreview: null });
-        setParsed({ ...parseReply('', s.project, AI_DATA), errors: [(e as Error).message] });
+        setParsed({
+          ...parseReply('', s.project, AI_DATA),
+          errors: (e as Error).message.split('\n'),
+        });
       }
       requestAnimationFrame(() =>
         document
@@ -438,7 +441,7 @@ export function AskAI() {
 
       {parsed && !parsed.ok && (
         <div class="ai-errors" role="alert">
-          <strong>That reply can’t be used yet.</strong>
+          <strong>{big ? 'Constraint check' : 'That reply can’t be used yet.'}</strong>
           <ul>
             {parsed.errors.map((e, i) => (
               <li key={i}>{e}</li>
@@ -662,7 +665,14 @@ function DeltaTable({ p }: { p: AiPreview }) {
 export function PreviewSummary({ compact = false }: { compact?: boolean }) {
   const st = useStore();
   const p = st.aiPreview;
+  const [limit, setLimit] = useState(1);
   if (!p) return null;
+  const plan = p.plan;
+  const count = plan ? Math.min(limit, plan.steps.length - 1) : 0;
+  const prefix =
+    !compact && plan && count > 0
+      ? replay(plan.base, plan, plan.steps.slice(0, count), AI_DATA)
+      : null;
   const d = p.diff;
   const nothing = !p.plan && !d.added.length && !d.removed.length && !d.changed.length;
   const blocked = p.plan && auditPlan(p.plan).some((a) => !a.ok);
@@ -842,24 +852,33 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
         >
           Apply changes
         </button>
-        {!compact &&
-          p.plan?.steps.slice(1).map((_, i) => {
-            const prefix = replay(p.plan!.base, p.plan!, p.plan!.steps.slice(0, i + 1), AI_DATA);
-            return (
-              <button
-                disabled={auditPlan(prefix).some((a) => !a.ok)}
-                onClick={() => {
-                  if (getState().aiPreview === p)
-                    run(
-                      prefix.steps.flatMap((v) => v.commands),
-                      `AI: ${p.note}`,
-                    );
-                }}
+        {prefix && plan && (
+          <>
+            {plan.steps.length > 2 && (
+              <select
+                aria-label="Steps to apply"
+                value={count}
+                onChange={(e) => setLimit(Number(e.currentTarget.value))}
               >
-                Apply only {i ? `steps 1–${i + 1}` : 'step 1'}
-              </button>
-            );
-          })}
+                {plan.steps.slice(1).map((_, i) => (
+                  <option value={i + 1}>{i ? `Steps 1–${i + 1}` : 'Step 1'}</option>
+                ))}
+              </select>
+            )}
+            <button
+              disabled={auditPlan(prefix).some((a) => !a.ok)}
+              onClick={() => {
+                if (getState().aiPreview === p)
+                  run(
+                    prefix.steps.flatMap((v) => v.commands),
+                    `AI: ${p.note}`,
+                  );
+              }}
+            >
+              Apply only {count === 1 ? 'step 1' : `steps 1–${count}`}
+            </button>
+          </>
+        )}
         <button
           onClick={() => {
             setState({ aiPreview: null });

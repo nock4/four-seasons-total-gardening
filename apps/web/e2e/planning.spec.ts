@@ -60,6 +60,20 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
   ]);
   await expect(page.locator('.ai-errors')).toContainText('Step 2 stopped');
   await shot('refusal', '.ai-errors');
+  await check(
+    Array.from({ length: 12 }, (_, i) => ({
+      note: `Seat ${i}`,
+      commands: [
+        {
+          type: 'placeObject',
+          object: { id: `seat-${i}`, typeId: 'bench', at: [2 + i, 3], rotation: 0 },
+        },
+      ],
+    })),
+  );
+  await page.getByLabel('Steps to apply').selectOption('11');
+  await expect(page.getByText('Apply only steps 1–11')).toBeInViewport({ ratio: 1 });
+  await page.locator('.ask-ai .ai-actions').getByText('Reject').click();
   await check(steps);
   await expect(page.locator('.plan-review')).toContainText('Constraint check');
   await expect(page.locator('.plan-review')).toContainText('+$0 this change of $15,000');
