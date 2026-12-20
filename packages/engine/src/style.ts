@@ -327,6 +327,11 @@ interface LayerHook {
   edgeRuns: Shape;
 }
 
+// Tight borders need the compact interlocking groups to keep the autumn palette.
+// Reserve the longer, more widely separated sweeps for meadow-sized banks.
+const prairieBank = (style: Style, polygon: Vec2[]) =>
+  style.id === 'starter.prairie-matrix' && area(shapeOf(polygon)) >= 75;
+
 interface PlannedDrift {
   n: number;
   speciesId: string;
@@ -352,7 +357,7 @@ function planDrifts(
   if (!pool.length || !open.length) return out;
   const shape = style.drifts.shape;
   const openArea = area(open);
-  const prairie = style.id === 'starter.prairie-matrix';
+  const prairie = prairieBank(style, bedPoly);
   const share = prairie
     ? 0.35
     : layer
@@ -1267,7 +1272,7 @@ export function planStyle(
     }
 
     // Prairie emergents grow through both layers; bulbs and other styles stay clear.
-    const prairie = style.id === 'starter.prairie-matrix';
+    const prairie = prairieBank(style, bed.polygon);
     const scatterOk = style.scatterSpecies
       .filter((id) => fits(id) && !used.has(id))
       .sort(
