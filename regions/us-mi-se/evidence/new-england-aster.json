@@ -1,0 +1,99 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "new-england-aster",
+  "scientificName": "Symphyotrichum novae-angliae",
+  "conceptId": "wcvp:3103552",
+  "claims": [
+    {
+      "claimId": "bb2dbe15febef85e",
+      "taxon": "Symphyotrichum novae-angliae",
+      "conceptId": "wcvp:3103552",
+      "field": "conservation.miStateRank",
+      "source": "natureserve-explorer",
+      "sourceTitle": "NatureServe Explorer (open CC BY slice)",
+      "release": "Explorer API",
+      "url": "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.141304/Symphyotrichum_novae-angliae",
+      "recordId": "elementGlobalId=141304;nation=US;subnation=MI",
+      "accessed": "2026-12-20",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
+      "contentSha256": "bc307c052823f8f6e6b400e868f9392beff80ae7916f62f6c3ea4604df83188f",
+      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "normalizedValue": "SNR",
+      "unit": null,
+      "scope": "Michigan subnation rank; check assessment date before use",
+      "method": "deterministic read of the MI subnation rank",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "natureserve-json@1",
+        "extractorB": "natureserve-regex@1",
+        "agree": true,
+        "valueA": "SNR",
+        "valueB": "SNR"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-20T07:04:18.351Z",
+        "decision": "approved",
+        "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "b92228b4f2571e74",
+      "taxon": "Symphyotrichum novae-angliae",
+      "conceptId": "wcvp:3103552",
+      "field": "water.wetlandIndicator",
+      "source": "usace-nwpl-2022",
+      "sourceTitle": "National Wetland Plant List 2022 (national workbook)",
+      "release": "2022 (v3.6 national workbook)",
+      "url": "https://wetland-plants.sec.usace.army.mil/static/reports/2022_NWPL_National.xlsx",
+      "recordId": "sheet1:row=7384;Scientific Name=Symphyotrichum novae-angliae;columns=MW,NCNE",
+      "accessed": "2026-12-20",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
+      "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
+      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "normalizedValue": "FACW",
+      "unit": null,
+      "scope": "MW and NCNE national ratings before Great Lakes subregion check",
+      "method": "exact name and column; no conversion",
+      "packValue": "FACW",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "nwpl-header@1",
+        "extractorB": "nwpl-scan@1",
+        "agree": true,
+        "valueA": { "MW": "FACW", "NCNE": "FACW" },
+        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-20T07:04:18.351Z",
+        "decision": "approved",
+        "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-20-us-mi-se",
+      "at": "2026-12-20",
+      "added": ["b92228b4f2571e74", "bb2dbe15febef85e"],
+      "changed": []
+    }
+  ]
+}
