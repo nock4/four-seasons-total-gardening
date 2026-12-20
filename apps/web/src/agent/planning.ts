@@ -1,4 +1,11 @@
-import { advance, auditPlan, startPlan, type PlanSession, type Intent } from '@fstg/engine';
+import {
+  planDelta,
+  advance,
+  auditPlan,
+  startPlan,
+  type PlanSession,
+  type Intent,
+} from '@fstg/engine';
 import type { Project } from '@fstg/schemas';
 import { parseReply, checkCount, diffPlans, type AiData } from '../core/ai';
 export function combined(plan: PlanSession, data: AiData) {
@@ -53,7 +60,7 @@ export function progress(s: PlanSession, previous = s) {
     completed: s.steps.map((v) => v.note),
     remaining: s.todo?.slice(s.steps.length),
     totals,
-    budgetUsed: totals.cost.high,
+    budgetUsed: Math.max(0, planDelta(s)),
     checks: checks(s.report),
     checksDelta: checkCount(s.report) - checkCount(previous.report),
     audit,

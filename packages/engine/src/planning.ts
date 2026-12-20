@@ -1,4 +1,5 @@
 import type { Command, Project, ValidationReport } from '@fstg/schemas';
+import { speciesOf } from './compute';
 import { validate } from './check';
 import { executeAll } from './execute';
 import { area, bufferLine, contains, intersection, shapeOf } from './geom';
@@ -25,6 +26,8 @@ export interface Step {
 }
 export interface PlanSession extends Intent {
   base: Project;
+  baseCounts: Record<string, number>;
+  addedHigh: number;
   project: Project;
   report: ValidationReport;
   steps: Step[];
@@ -58,7 +61,18 @@ export function startPlan(p: Project, intent: Intent, ctx: EngineContext): PlanS
     if (!zones.some((z) => z.id === id)) throw Error(`Unknown bed or lawn: ${id}. Use its id.`);
   for (const id of [...(c.mustInclude ?? []), ...(c.avoid ?? [])])
     if (!Object.hasOwn(ctx.species, id)) throw Error(`Unknown plant: ${id}. Use a catalog id.`);
-  return { goal, constraints: c, todo, base: p, project: p, report: validate(p, ctx), steps: [] };
+  const report = validate(p, ctx);
+  return {
+    goal,
+    constraints: c,
+    todo,
+    base: p,
+    baseCounts: report.totals!.quantities,
+    addedHigh: 0,
+    project: p,
+    report,
+    steps: [],
+  };
 }
 // Compare the ordered contents, not just target IDs: moves in either direction,
 // generated drifts, swaps and changes to fill priority all count.
@@ -89,20 +103,23 @@ function contents(p: Project, id: string, ctx: EngineContext) {
     p.notes.filter((n) => (n.at && inside(n.at)) || local.some((v) => v.id === n.targetId)),
   ]);
 }
+const dollars = (n: number) => '$' + n.toLocaleString('en-US');
+export const planDelta = (s: PlanSession) => s.addedHigh;
 export function auditPlan(s: PlanSession) {
   const { constraints: c = {}, report } = s;
   const t = report.totals!;
-  const audit = [
+  const delta = planDelta(s);
+  const audit: { label: string; ok: boolean; estimate?: boolean }[] = [
     {
       label: 'Site facts unchanged',
       ok: JSON.stringify(s.base.site) === JSON.stringify(s.project.site),
     },
   ];
-  if (c.budget !== undefined)
-    audit.push({
-      label: `$${Math.ceil(t.cost.high)} of $${c.budget} · high plant estimate`,
-      ok: t.cost.high <= c.budget,
-    });
+  audit.push({
+    label: `${delta < 0 ? '−' : '+'}${dollars(Math.abs(delta))} this change${c.budget === undefined ? '' : ' of ' + dollars(c.budget)} · whole garden ${dollars(Math.ceil(t.cost.high))} (high estimate)`,
+    ok: c.budget === undefined || delta <= c.budget,
+    estimate: true,
+  });
   for (const id of c.keepZones ?? []) audit.push({ label: `Kept ${id} unchanged`, ok: true });
   for (const id of c.mustInclude ?? [])
     audit.push({ label: `Include ${id}`, ok: (t.quantities[id] ?? 0) > 0 });
@@ -114,7 +131,11 @@ export function auditPlan(s: PlanSession) {
       ok: true,
     });
   if (c.upkeep)
-    audit.push({ label: `Generator upkeep: ${c.upkeep}. Hand placements not rated.`, ok: true });
+    audit.push({
+      label: `Generator upkeep: ${c.upkeep}. Hand placements not rated.`,
+      ok: true,
+      estimate: true,
+    });
   return audit;
 }
 export function advance(s: PlanSession, step: Step, ctx: EngineContext): PlanSession {
@@ -153,16 +174,35 @@ export function advance(s: PlanSession, step: Step, ctx: EngineContext): PlanSes
       const old = new Set(changed(project).map((x) => JSON.stringify(x)));
       for (const v of changed(r.project))
         if (!old.has(JSON.stringify(v)) && ctx.species[v.speciesId]?.toxic !== false)
-          throw Error(`${v.speciesId}: toxicity flagged or not checked. Pick another plant.`);
+          throw Error(
+            `${v.speciesId}: toxicity ${ctx.species[v.speciesId]?.toxic ? 'flagged' : '? not checked'}. Pick another plant.`,
+          );
     }
     commands.push(cmd);
     project = r.project;
     report = r.report;
   }
-  const next = { ...s, project, report, steps: [...s.steps, { note: step.note, commands }] };
-  if (c.budget !== undefined && report.totals!.cost.high > c.budget)
+  // Displaced plants do not pay for new ones. Count positive changes per species.
+  const addedHigh =
+    Object.entries(report.totals!.quantities).reduce((sum, [id, n]) => {
+      const sp = speciesOf(ctx, id);
+      return (
+        sum +
+        Math.max(0, n - (s.baseCounts[id] ?? 0)) *
+          Math.round(sp.costHigh * 100) *
+          (sp.unit === 'bulb' && project.options.bulbTrios ? 3 : 1)
+      );
+    }, 0) / 100;
+  const next = {
+    ...s,
+    project,
+    report,
+    addedHigh,
+    steps: [...s.steps, { note: step.note, commands }],
+  };
+  if (c.budget !== undefined && planDelta(next) > c.budget)
     throw Error(
-      `Over budget: high estimate $${Math.ceil(report.totals!.cost.high)}. Reduce the whole plan to $${c.budget} or less.`,
+      `Over budget: high estimate ${dollars(planDelta(next))} for this change. Reduce it to ${dollars(c.budget)} or less.`,
     );
   for (const id of c.avoid ?? [])
     if (report.totals!.quantities[id]) throw Error(`Leave out ${id}.`);

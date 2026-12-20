@@ -149,7 +149,7 @@ export function AskAI() {
     [ask, s.project, s.report, short],
   );
   const brief = big
-    ? `${simple}\n\nPLAN A BIGGER CHANGE. Replace the normal reply format (including rule 1) with one JSON object: {"goal":${JSON.stringify(ask)},"steps":[{"note":"Explain this step","commands":[]}]}. Give 1–12 ordered steps with at least one command each, 60 commands total at most. Check each step against ${JSON.stringify(constraints)}. Budget is the high estimate in USD for all plants, including existing ones. Leave keepZones unchanged. Review hazards and the goal before replying. I will decide what to apply.`
+    ? `${simple}\n\nPLAN A BIGGER CHANGE. Replace the normal reply format (including rule 1) with one JSON object: {"goal":${JSON.stringify(ask)},"steps":[{"note":"Explain this step","commands":[]}]}. Give 1–12 ordered steps with at least one command each, 60 commands total at most. Check each step against ${JSON.stringify(constraints)}. Budget is the high estimate in USD for new plants (positive quantity changes per species). Leave keepZones unchanged. Review hazards and the goal before replying. I will decide what to apply.`
     : simple;
   const preview = st.aiPreview;
 
@@ -288,16 +288,18 @@ export function AskAI() {
           }}
         >
           <label>
-            Plant budget ($){' '}
+            Most you’d spend on new plants ($){' '}
             <input
-              type="number"
-              min="0"
+              inputMode="numeric"
               placeholder="Optional"
-              value={budget}
-              onInput={(e) => setBudget(e.currentTarget.value)}
+              value={budget ? Number(budget).toLocaleString('en-US') : ''}
+              onInput={(e) => setBudget(e.currentTarget.value.replace(/\D/g, '').slice(0, 9))}
             />
           </label>
-          <span class="muted">High estimate for the whole garden, including existing plants.</span>
+          <span class="muted">
+            Whole garden now: ${Math.ceil(s.report.totals!.cost.high).toLocaleString('en-US')} (high
+            estimate).
+          </span>
           <strong>Keep unchanged</strong>
           {[...s.project.planting.beds, ...s.project.planting.lawn].map((b, i) => (
             <label>
@@ -332,7 +334,7 @@ export function AskAI() {
               checked={safe}
               onChange={(e) => setSafe(e.currentTarget.checked)}
             />
-            Kids and pets: skip flagged or unchecked additions
+            Avoid plants that are toxic or not yet safety-checked
           </label>
         </div>
       )}
@@ -671,110 +673,154 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       role="region"
       aria-label="AI changes preview"
     >
-      {p.rhythmBed && compact ? (
-        <strong>{p.note}</strong>
-      ) : (
-        <>
-          <strong>
-            {p.neighbour
-              ? `Preview: ${p.note}`
-              : p.swapSafety
-                ? `Swap preview: ${p.note}`
-                : p.winterAccent
-                  ? 'Winter accent preview'
-                  : nothing
-                    ? 'No changes suggested'
-                    : 'Preview of the AI’s changes'}
-          </strong>
-          {p.plan && !compact && <PlanReview plan={p.plan} data={AI_DATA} />}
-          {p.winterAccent && (
-            <p class="small">
-              Toxicity not checked.
-              {d.plants[1] <= d.plants[0]
-                ? ` Estimated fill drops by ${1 + d.plants[0] - d.plants[1]} to make room.`
-                : ''}
-            </p>
-          )}
-          {p.swapSafety && (
-            <p class="small">
-              <strong>{p.swapSafety}</strong>
-              {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
-            </p>
-          )}
-          {!p.swapSafety && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
-          {p.stale && (
-            <p class="warn small">
-              This answer was written for an earlier version of your plan. Check it carefully.
-            </p>
-          )}
-          {!nothing && (
-            <p class="ai-counts small" data-testid="ai-counts">
-              {[
-                d.added.length ? `${d.added.length} added` : '',
-                d.removed.length ? `${d.removed.length} removed` : '',
-                d.changed.length ? `${d.changed.length} changed` : '',
-                d.displaced
-                  ? `${d.displaced.count} groundcover ${d.displaced.count === 1 ? 'plant' : 'plants'} fewer (estimated)`
-                  : '',
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-          )}
-          {!nothing && !p.swapSafety && (
-            <p class="ai-legend small" data-testid="ai-legend">
-              On the plan:{' '}
-              <span class="nw">
-                <span class="lg lg-add" /> green = added
-              </span>{' '}
-              <span class="nw">
-                <span class="lg lg-del" /> red = removed
-              </span>{' '}
-              <span class="nw">
-                <span class="lg lg-chg" /> amber = changed
-              </span>{' '}
-              {d.displaced && (
+      <div class={p.plan && !compact ? 'plan-scroll' : undefined}>
+        {p.rhythmBed && compact ? (
+          <strong>{p.note}</strong>
+        ) : (
+          <>
+            <strong>
+              {p.neighbour
+                ? `Preview: ${p.note}`
+                : p.swapSafety
+                  ? `Swap preview: ${p.note}`
+                  : p.winterAccent
+                    ? 'Winter accent preview'
+                    : nothing
+                      ? 'No changes suggested'
+                      : 'Preview of the AI’s changes'}
+            </strong>
+            {p.plan && !compact && <PlanReview plan={p.plan} data={AI_DATA} />}
+            {p.winterAccent && (
+              <p class="small">
+                Toxicity not checked.
+                {d.plants[1] <= d.plants[0]
+                  ? ` Estimated fill drops by ${1 + d.plants[0] - d.plants[1]} to make room.`
+                  : ''}
+              </p>
+            )}
+            {p.swapSafety && (
+              <p class="small">
+                <strong>{p.swapSafety}</strong>
+                {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
+              </p>
+            )}
+            {!p.swapSafety && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
+            {p.stale && (
+              <p class="warn small">
+                This answer was written for an earlier version of your plan. Check it carefully.
+              </p>
+            )}
+            {!nothing && (
+              <p class="ai-counts small" data-testid="ai-counts">
+                {[
+                  d.added.length ? `${d.added.length} added` : '',
+                  d.removed.length ? `${d.removed.length} removed` : '',
+                  d.changed.length ? `${d.changed.length} changed` : '',
+                  d.displaced
+                    ? `${d.displaced.count} groundcover ${d.displaced.count === 1 ? 'plant' : 'plants'} fewer (estimated)`
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            )}
+            {!nothing && !p.swapSafety && (
+              <p class="ai-legend small" data-testid="ai-legend">
+                On the plan:{' '}
                 <span class="nw">
-                  <span
-                    class="lg"
-                    style={{
-                      background:
-                        'repeating-linear-gradient(125deg,#d99414 0 2px,transparent 2px 5px)',
-                    }}
-                  />{' '}
-                  stripes = cleared area
-                </span>
-              )}
-            </p>
-          )}
-          {!nothing && (
-            <div class="ai-changes small" data-testid="ai-changes">
-              {(['add', 'del', 'chg'] as const).map((k) => {
-                const items = changes.filter((c) => c.kind === k);
-                if (!items.length) return null;
-                return (
-                  <p key={k}>
-                    <span class={`diff-${k}`}>{KIND_WORD[k]}:</span>{' '}
-                    {items.map((c, i) => (
-                      <span key={i} data-change={k}>
-                        {c.text}
-                        {i < items.length - 1 ? ', ' : ''}
-                      </span>
-                    ))}
-                  </p>
-                );
-              })}
-            </div>
-          )}
-          {d.displaced && (
-            <p class="small diff-del">
-              {d.displaced.count} fewer groundcover {d.displaced.count === 1 ? 'plant' : 'plants'}{' '}
-              under the {d.displaced.names.join(' and ')} (estimated).
-            </p>
-          )}
-          <DeltaTable p={p} />
-        </>
-      )}
+                  <span class="lg lg-add" /> green = added
+                </span>{' '}
+                <span class="nw">
+                  <span class="lg lg-del" /> red = removed
+                </span>{' '}
+                <span class="nw">
+                  <span class="lg lg-chg" /> amber = changed
+                </span>{' '}
+                {d.displaced && (
+                  <span class="nw">
+                    <span
+                      class="lg"
+                      style={{
+                        background:
+                          'repeating-linear-gradient(125deg,#d99414 0 2px,transparent 2px 5px)',
+                      }}
+                    />{' '}
+                    stripes = cleared area
+                  </span>
+                )}
+              </p>
+            )}
+            {!nothing && (
+              <div class="ai-changes small" data-testid="ai-changes">
+                {(['add', 'del', 'chg'] as const).map((k) => {
+                  const items = changes.filter((c) => c.kind === k);
+                  if (!items.length) return null;
+                  return (
+                    <p key={k}>
+                      <span class={`diff-${k}`}>{KIND_WORD[k]}:</span>{' '}
+                      {items.map((c, i) => (
+                        <span key={i} data-change={k}>
+                          {c.text}
+                          {i < items.length - 1 ? ', ' : ''}
+                        </span>
+                      ))}
+                    </p>
+                  );
+                })}
+              </div>
+            )}
+            {d.displaced && (
+              <p class="small diff-del">
+                {d.displaced.count} fewer groundcover {d.displaced.count === 1 ? 'plant' : 'plants'}{' '}
+                under the {d.displaced.names.join(' and ')} (estimated).
+              </p>
+            )}
+            <DeltaTable p={p} />
+          </>
+        )}
+        {!compact && (
+          <>
+            {d.species.length > 0 && (
+              <details class="small">
+                <summary>Plant counts by species ({d.species.length})</summary>
+                <ul class="ai-species">
+                  {d.species.map((x) => (
+                    <li key={x.id}>
+                      {x.name}: {x.before} → {x.after}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {d.newWarnings.length > 0 && (
+              <div class="small">
+                <strong>New things to check:</strong>
+                <ul>
+                  {d.newWarnings.map((w, i) => (
+                    <li key={i}>{localizeMessage(w, st.units)}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {d.clearedWarnings.length > 0 && (
+              <p class="small ok">
+                Clears {d.clearedWarnings.length} earlier thing
+                {d.clearedWarnings.length === 1 ? '' : 's'} to check.
+              </p>
+            )}
+            {p.fixes.length > 0 && (
+              <details class="small">
+                <summary>How we read the reply ({p.fixes.length})</summary>
+                <ul>
+                  {p.fixes.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </>
+        )}
+      </div>
       <div class="ai-actions">
         <button
           class="primary"
@@ -828,48 +874,6 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
           </button>
         )}
       </div>
-      {!compact && (
-        <>
-          {d.species.length > 0 && (
-            <details class="small">
-              <summary>Plant counts by species ({d.species.length})</summary>
-              <ul class="ai-species">
-                {d.species.map((x) => (
-                  <li key={x.id}>
-                    {x.name}: {x.before} → {x.after}
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-          {d.newWarnings.length > 0 && (
-            <div class="small">
-              <strong>New things to check:</strong>
-              <ul>
-                {d.newWarnings.map((w, i) => (
-                  <li key={i}>{localizeMessage(w, st.units)}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {d.clearedWarnings.length > 0 && (
-            <p class="small ok">
-              Clears {d.clearedWarnings.length} earlier thing
-              {d.clearedWarnings.length === 1 ? '' : 's'} to check.
-            </p>
-          )}
-          {p.fixes.length > 0 && (
-            <details class="small">
-              <summary>How we read the reply ({p.fixes.length})</summary>
-              <ul>
-                {p.fixes.map((f, i) => (
-                  <li key={i}>{f}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </>
-      )}
     </div>
   );
 }

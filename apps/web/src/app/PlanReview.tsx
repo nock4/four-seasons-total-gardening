@@ -15,6 +15,11 @@ export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) 
       picture(plan, data.ctx, { rect }),
     ];
   }, [plan, data]);
+  const before = validate(plan.base, data.ctx).totals!.quantities;
+  const added = review.records.filter((r) => r.count > (before[r.id] ?? 0));
+  const hazards = added.filter(
+    (r) => data.ctx.species[r.id]?.toxic || (Array.isArray(r.cautions) && r.cautions.length),
+  );
   return (
     <section class="plan-review small">
       <strong>Steps{plan.constraints?.phase ? ` · ${plan.constraints.phase}` : ''}</strong>
@@ -26,7 +31,7 @@ export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) 
       <strong>Constraint check</strong>
       {audit.map((a) => (
         <div class={a.ok ? '' : 'warn'}>
-          {a.ok ? '✓' : '✗'} {a.label}
+          {a.estimate ? <strong class="estimate-tag">estimate</strong> : a.ok ? '✓' : '✗'} {a.label}
         </div>
       ))}
       <div style={{ display: 'flex', gap: 8, marginBlock: 8 }}>
@@ -41,15 +46,25 @@ export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) 
           </div>
         ))}
       </div>
-      <strong>Plant cautions</strong>
-      {review.records.map((r) => (
-        <div>
+      {hazards.map((r) => (
+        <div class="warn">
           {catalog.get(r.id)?.common ?? r.id}: {r.toxicity}{' '}
-          {Array.isArray(r.cautions)
-            ? r.cautions.map((c) => c.text).join(' ')
-            : 'Cautions not checked.'}
+          {Array.isArray(r.cautions) && r.cautions.map((c) => c.text).join(' ')}
         </div>
       ))}
+      {added.length > 0 && (
+        <details>
+          <summary>Plant cautions ({added.length} added species)</summary>
+          {added.map((r) => (
+            <div>
+              {catalog.get(r.id)?.common ?? r.id}: {r.toxicity}{' '}
+              {Array.isArray(r.cautions)
+                ? r.cautions.map((c) => c.text).join(' ')
+                : 'Cautions not checked.'}
+            </div>
+          ))}
+        </details>
+      )}{' '}
     </section>
   );
 }
