@@ -26,7 +26,8 @@ for (const native of [true, false])
       });
     }, native);
     await page.goto('/');
-    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 14 : 0);
+    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 15 : 0);
+    expect(await page.evaluate(() => window.captured.has('get_care_plan'))).toBe(native);
     expect(await page.evaluate(() => window.captured.has('make_proposal_link'))).toBe(native);
     if (native)
       expect(await page.evaluate(() => window.captured.has('suggest_rhythms'))).toBe(true);
