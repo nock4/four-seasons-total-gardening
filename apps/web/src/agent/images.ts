@@ -123,7 +123,7 @@ export function drawPlan(
   g.fillStyle = ink;
   g.font = winter ? 'italic 27px "Xanh Mono",serif' : 'bold 23px sans-serif';
   const dimensions = `${fmtLen(w, units)} × ${fmtLen(h, units)}`;
-  if (winter) canvas.setAttribute('aria-label', `January plan · ${dimensions}`);
+  if (winter) canvas.setAttribute?.('aria-label', `January plan · ${dimensions}`);
   if (!comparison)
     g.fillText(
       `${winter ? 'January · Winter ink' : month ? months[month - 1] : 'Garden plan'}    ${dimensions}    ↑ N`,

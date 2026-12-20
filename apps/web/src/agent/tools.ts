@@ -174,6 +174,7 @@ export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
 
 interface Host {
   session(): Session | null;
+  picture?: typeof picture;
   data: AiData;
   review(p: AiPreview, signal?: AbortSignal): Promise<string> | null;
   requestUndo(): boolean;
@@ -213,6 +214,7 @@ function search(f: Record<string, unknown>) {
 
 /** Results cross a JSON boundary even for page JS. Never hand out a live store or schema reference. */
 export function createAgent(host: Host) {
+  const render = host.picture ?? picture;
   async function invoke(
     name: ToolName,
     input: unknown = {},
@@ -268,7 +270,7 @@ export function createAgent(host: Host) {
           alternatives: alternatives.map((a) => ({
             ...a,
             description: rhythms[a.rhythm],
-            image: picture(previewCommands(project, a.commands, host.data.ctx)!, host.data.ctx, {
+            image: render(previewCommands(project, a.commands, host.data.ctx)!, host.data.ctx, {
               bed,
             }).image,
           })),
@@ -360,7 +362,7 @@ export function createAgent(host: Host) {
               rect.h < 0.01))
         )
           return invalid;
-        return picture(s, host.data.ctx, opt);
+        return render(s, host.data.ctx, opt);
       }
       case 'get_3d_view': {
         const opt = input as Perspective;
