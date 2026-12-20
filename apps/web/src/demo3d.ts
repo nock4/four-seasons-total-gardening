@@ -29,7 +29,7 @@ document.querySelector('#totals')!.innerHTML = `
   <dt>Plants</dt><dd>${fmt(t.units.plug)} plugs, ${fmt(t.units.bulb)} bulbs, ${fmt(t.units.shrub + t.units.tree)} shrubs/trees</dd>
   <dt>Cost</dt><dd>$${fmt(Math.round(t.cost.low))} to $${fmt(Math.round(t.cost.high))}</dd>
   <dt>Beds</dt><dd>${t.areas.beds.toFixed(0)} m²</dd>
-  <dt>Checks</dt><dd>${count('error')} errors, ${count('warning')} warnings</dd>`;
+  <dt>Things to check</dt><dd>${count('error')} errors, ${count('warning')} warnings</dd>`;
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view')!;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });

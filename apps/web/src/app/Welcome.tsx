@@ -74,8 +74,8 @@ export function HelpSheet() {
           draw in the bed. Plants that suit the spot come first.
         </li>
         <li>
-          <strong>Check</strong> the Checks and Totals tabs: spacing, sun and soil fit, plant
-          counts, cost and bloom through the year.
+          <strong>Check</strong> the Things to check and Totals tabs: spacing, sun and soil fit,
+          plant counts, cost and bloom through the year.
         </li>
         <li>
           <strong>See it in 3D</strong>: Plan → 3D. Walk around, tap a plant to read about it.

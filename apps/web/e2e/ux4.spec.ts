@@ -251,7 +251,7 @@ for (const vp of [
       await page.keyboard.press('Escape');
       // A8: rail tooltips name the toggles; fit leaves room for the rail
       await expect(page.getByTestId('numbers-toggle')).toHaveAttribute('title', /Plant numbers/);
-      await expect(page.getByRole('button', { name: 'Fit the lot in view' })).toHaveAttribute(
+      await expect(page.getByRole('button', { name: 'Fit to screen' })).toHaveAttribute(
         'title',
         /⇧1/,
       );

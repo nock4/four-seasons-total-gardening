@@ -1,3 +1,4 @@
+import { Tip } from './Tip';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { bbox, compute, contains, pointOnSurface, shapeOf } from '@fstg/engine';
 import type { Command, Species, Vec2 } from '@fstg/schemas';
@@ -182,6 +183,7 @@ export function Winter() {
         </select>
         <button onClick={close}>Done</button>
       </header>
+      <Tip feature="winter" />
       <div class="winter-layout">
         <div class="snow">
           <canvas

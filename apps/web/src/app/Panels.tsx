@@ -668,8 +668,8 @@ export function Checks() {
   const warns = r.issues.filter((i) => i.severity === 'warning');
   const infos = r.issues.filter((i) => i.severity === 'info');
   return (
-    <section class="totals" aria-label="Checks">
-      <h3>Checks</h3>
+    <section class="totals" aria-label="Things to check">
+      <h3>Things to check</h3>
       <button onClick={() => setState({ dialog: 'neighbour' })}>
         Looks intentional · Good-neighbour kit
       </button>

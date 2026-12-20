@@ -120,7 +120,7 @@ test('site layer and planting tools all write through commands', async ({ page }
   await page.keyboard.press('Enter');
   if (test.info().project.name === 'phone') {
     await page.getByRole('button', { name: 'Hide panel' }).click();
-    await page.getByRole('button', { name: 'Fit the lot in view' }).click();
+    await page.getByRole('button', { name: 'Fit to screen' }).click();
   }
   const a = await toPage(page, [14.5, 20]);
   const b = await toPage(page, [12.5, 20]);

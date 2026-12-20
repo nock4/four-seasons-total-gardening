@@ -42,6 +42,6 @@ the same style generator as `applyStyle`, one bed at a time, so drift sizes and 
 each bed's own size, light, water and soil; only plants that fit are used. A plan may set a
 height limit (`maxHeight`, overridable per command), prefer salt- and drought-tolerant plants,
 and leave out plants flagged toxic. `site.defaults.roadSalt` ("near a salted road or
-sidewalk") weights salt tolerance for every plan and style; Checks list plants with low or
+sidewalk") weights salt tolerance for every plan and style; Things to check list plants with low or
 unchecked salt tolerance, and say when the list has too few fitting plants for a starter.
 Undo removes everything it added and restores the project's previous `starter` record.

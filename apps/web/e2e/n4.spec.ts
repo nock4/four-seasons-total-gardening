@@ -249,7 +249,7 @@ test.describe('N4 your own plants', () => {
     await expect(card.locator('dl.traits')).not.toContainText('estimate');
     await shot(page, 'n4-1440x900-user-plant-card.png');
     await card.getByRole('button', { name: 'Close plant info' }).click();
-    // Checks call it your own, not native
+    // Things to check call it your own, not native
     const issues = await page.evaluate(
       () => (window as Any).__fstgApp.getState().session.report.issues as { code: string }[],
     );

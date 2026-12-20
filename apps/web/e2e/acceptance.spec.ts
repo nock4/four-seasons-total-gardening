@@ -251,7 +251,7 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
   const preview = page.getByRole('region', { name: 'AI changes preview' }).first();
   await expect(preview.getByTestId('ai-counts')).toContainText('7 added');
   // totals before -> after, every change listed, the colour legend, and checks agreeing
-  // with the Checks tab badge
+  // with the Things to check tab badge
   const delta = preview.getByTestId('ai-delta');
   for (const row of ['Plants', 'Cost', 'Planted area', 'Lawn', 'Things to check'])
     await expect(delta.getByRole('rowheader', { name: row })).toBeVisible();
@@ -262,8 +262,10 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
     'green = added red = removed amber = changed',
   );
   const badge = Number(
-    // desktop: Checks is a badge button in the top bar; phones keep the tab
-    (await (isPhone() ? page.getByRole('tab', { name: /Checks/ }) : page.locator('.checks-badge'))
+    // desktop: Things to check is a badge button in the top bar; phones keep the tab
+    (await (
+      isPhone() ? page.getByRole('tab', { name: /Things to check/ }) : page.locator('.checks-badge')
+    )
       .locator('.count')
       .textContent()) ?? '0',
   );

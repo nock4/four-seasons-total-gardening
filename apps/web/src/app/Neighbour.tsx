@@ -1,3 +1,4 @@
+import { Tip } from './Tip';
 import { useState } from 'preact/hooks';
 import { neighbourCheck, proposal, cities, preferences, unchecked } from '../core/neighbour';
 import { careFor, plantsInPlan, sources } from '../core/care';
@@ -81,6 +82,7 @@ export function Neighbour() {
         {tab === 0 && (
           <>
             <h1>Looks intentional</h1>
+            <Tip feature="neighbour" />
             {check.cues.map((c) => (
               <div class="nb-line">
                 <strong>{c.name}</strong>

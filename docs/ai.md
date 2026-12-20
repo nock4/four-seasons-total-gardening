@@ -63,7 +63,7 @@ into ChatGPT, Claude or Gemini → 3 Paste the reply here**.
 7. Read the preview: every change listed (green = added, red = removed, amber = changed,
    also outlined on the plan, which pans and zooms so the changes sit above the preview
    card), and a before → after table for plants, cost range, planted area, lawn and things
-   to check (the same count as the Checks tab badge). Press **Apply changes** or
+   to check (the same count as the Things to check tab badge). Press **Apply changes** or
    **Reject**.
 
 ## What the app checks before showing a preview

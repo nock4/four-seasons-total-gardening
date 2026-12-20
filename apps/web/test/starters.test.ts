@@ -156,7 +156,7 @@ describe('applyStarter', () => {
     }
   });
 
-  it('says so in Checks when the list has too few fitting plants (dry shade)', () => {
+  it('says so in Things to check when the list has too few fitting plants (dry shade)', () => {
     const p = plantedStarter(st('dry-shade-side-yard'), ctx);
     const few = validate(p, ctx).issues.filter((i) => i.code === 'W_STARTER_FEW');
     expect(few).toHaveLength(1);
@@ -223,7 +223,7 @@ describe('salt-tolerant hellstrip and the salted-road toggle', () => {
     expect(allowedBy({ avoidLowSalt: true }, base)).toBe(true);
   });
 
-  it('the toggle weights salt for any plan: fewer salt-sensitive plants, and Checks say so', () => {
+  it('the toggle weights salt for any plan: fewer salt-sensitive plants, and Things to check say so', () => {
     const low = (p: Project) => {
       const t = validate(p, ctx).totals!;
       return plantedIds(p)

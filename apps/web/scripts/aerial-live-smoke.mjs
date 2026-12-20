@@ -90,14 +90,14 @@ try {
     const cmds = JSON.parse((await import('node:fs')).readFileSync(TRACE, 'utf8'));
     await page.evaluate((c) => window.__fstgApp.run(c, 'Trace the yard'), cmds);
     await page
-      .getByRole('button', { name: 'Fit the lot in view' })
+      .getByRole('button', { name: 'Fit to screen' })
       .click()
       .catch(() => {});
   }
   let measured = null;
   if (MEASURE) {
     await page
-      .getByRole('button', { name: 'Fit the lot in view' })
+      .getByRole('button', { name: 'Fit to screen' })
       .click()
       .catch(() => {});
     await page.waitForTimeout(600);

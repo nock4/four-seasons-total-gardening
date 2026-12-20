@@ -19,7 +19,7 @@ export const stateNames = {
   bloom: 'In bloom',
   green: 'Green',
   resting: 'Resting',
-  unknown: 'Not known',
+  unknown: 'No record yet',
   standing: 'Winter interest',
 };
 export type MonthState = keyof typeof stateNames;
