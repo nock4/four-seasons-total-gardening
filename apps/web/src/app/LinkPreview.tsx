@@ -1,0 +1,236 @@
+import { render } from 'preact';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import type { Project } from '@fstg/schemas';
+import { decodeLink, type Payload } from '../core/links';
+import { diffPlans, parseReply, previewCommands } from '../core/ai';
+import { openSession } from '../core/session';
+import { userPlantToSpecies } from '../core/userPlants';
+import { newProject } from '../core/projectFile';
+import { buildDemo } from '../core/demo';
+import { listProjects, loadProject, type SavedProjectMeta } from '../core/storage';
+import { picture, affected } from '../agent/images';
+import { catalog } from '../agent/review';
+import { AI_DATA, changeList } from './AskAI';
+import { ctx, flushSave, getState, openProject, packSpecies, run, setState } from './store';
+import './links.css';
+
+function review(base: Project, payload: Payload) {
+  const species = [...packSpecies, ...(base.userPlants ?? []).map(userPlantToSpecies)];
+  const parsed = parseReply(JSON.stringify(payload), base, { ...AI_DATA, species });
+  if (!parsed.ok) throw Error(parsed.errors.join('\n'));
+  if (parsed.commands.length !== payload.commands.length)
+    throw Error('A change is missing a plant name.');
+  const after = previewCommands(base, parsed.commands, ctx);
+  if (!after) throw Error('These changes cannot be made together.');
+  const diff = diffPlans(openSession(base, ctx), after, species, ctx);
+  const changes = changeList({ ...parsed, ...after, diff }, base);
+  const rect = affected(base, after.project, diff);
+  const image = picture(after, ctx, { rect }).image.data;
+  return { base, parsed, diff, changes, image };
+}
+let dismiss: (() => void) | undefined;
+export function showLink(link: string, pasted = false) {
+  dismiss?.();
+  const host = document.body.appendChild(document.createElement('div'));
+  function close() {
+    render(null, host);
+    host.remove();
+    dismiss = undefined;
+  }
+  dismiss = close;
+  render(<LinkPreview link={link} pasted={pasted} close={close} />, host);
+}
+function LinkPreview({
+  link,
+  pasted,
+  close,
+}: {
+  link: string;
+  pasted: boolean;
+  close: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [error, fail] = useState('');
+  const [preview, setPreview] = useState<ReturnType<typeof review>>();
+  const [choices, setChoices] = useState<SavedProjectMeta[]>([]);
+  const [selected, select] = useState('');
+  const [request, setRequest] = useState<Payload>();
+  const [plan, setPlan] = useState(false);
+  const [busy, setBusy] = useState(true);
+  const current = getState().session?.project;
+  async function attempt(action: () => Promise<void>) {
+    setBusy(true);
+    try {
+      await action();
+    } catch (e) {
+      fail(e instanceof Error ? e.message : 'Could not open this link.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  useLayoutEffect(() => {
+    ref.current!.showModal();
+    void attempt(async () => {
+      const { plan, payload } = await decodeLink(link);
+      setPlan(plan);
+      if (plan) {
+        setPreview(
+          review(
+            newProject({
+              name: 'Starter garden',
+              width: payload.lot?.[0],
+              depth: payload.lot?.[1],
+            }),
+            payload,
+          ),
+        );
+        return;
+      }
+      if (pasted && current) {
+        setPreview(review(current, payload));
+        return;
+      }
+      const saved = await listProjects();
+      const gardens = current
+        ? [
+            { id: current.id, name: current.name, updatedAt: Date.now() },
+            ...saved.filter((g) => g.id !== current.id),
+          ]
+        : saved;
+      setChoices(gardens);
+      select(gardens[0]?.id ?? '');
+      setRequest(payload);
+    });
+  }, []);
+  function choose() {
+    void attempt(async () => {
+      const base = !selected
+        ? buildDemo(ctx)
+        : current?.id === selected
+          ? current
+          : await loadProject(selected);
+      if (!base) throw Error('That garden is no longer available.');
+      setPreview(review(base, request!));
+    });
+  }
+  function apply() {
+    void attempt(async () => {
+      if (!preview) return;
+      const { base, parsed } = preview;
+      if (base !== getState().session?.project) {
+        await flushSave();
+        if (getState().saved === 'error') throw Error('Save your open garden first.');
+        const saved = await loadProject(base.id);
+        if (saved && JSON.stringify(saved) !== JSON.stringify(base))
+          throw Error('That garden changed. Reopen the link to check it again.');
+        if (dismiss !== close) return;
+        openProject(base);
+      }
+      if (!run(parsed.commands, `AI: ${parsed.note}`))
+        throw Error('Could not apply this suggestion.');
+      await flushSave();
+      if (dismiss === close) close();
+    });
+  }
+  return (
+    <dialog ref={ref} class="link-preview" aria-labelledby="link-title" onCancel={close}>
+      <h2 id="link-title">
+        {error
+          ? 'Can’t open this suggestion'
+          : preview
+            ? plan
+              ? 'New garden preview'
+              : `Preview · ${preview.base.name}`
+            : request
+              ? 'Which garden?'
+              : 'Opening suggestion…'}
+      </h2>
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : preview ? (
+        <>
+          {preview.parsed.stale && (
+            <p class="warn">
+              This answer was written for a different version of your plan. Check it carefully.
+            </p>
+          )}
+          <p>“{preview.parsed.note}”</p>
+          <img alt="Proposed planting plan" src={`data:image/png;base64,${preview.image}`} />
+          <strong>
+            Plants: {preview.diff.plants.join(' → ')} · Checks: {preview.diff.checks.join(' → ')}
+          </strong>
+          {preview.changes.map(({ kind, text }) => (
+            <div>
+              {{ add: 'Added', del: 'Removed', chg: 'Changed' }[kind]}: {text}
+            </div>
+          ))}
+          {preview.diff.species
+            .filter((s) => s.after > 0)
+            .map((s) => (
+              <p class="small">
+                {s.name}: {s.before} → {s.after}.{' '}
+                {catalog.get(s.id)?.toxicity ?? 'Toxicity not checked.'}
+              </p>
+            ))}
+          {preview.diff.newWarnings.map((w) => (
+            <p class="warn">{w}</p>
+          ))}
+          {preview.parsed.fixes.map((f) => (
+            <div class="small">{f}</div>
+          ))}
+        </>
+      ) : (
+        request && (
+          <>
+            <p>“{request.note}”</p>
+            {choices.length ? (
+              <select
+                aria-label="Garden"
+                value={selected}
+                onChange={(e) => select(e.currentTarget.value)}
+              >
+                {choices.map((g) => (
+                  <option value={g.id}>{g.name}</option>
+                ))}
+              </select>
+            ) : (
+              <p>
+                No gardens saved here yet. If you start one first, open this link again when you’re
+                ready.
+              </p>
+            )}
+          </>
+        )
+      )}
+      <footer>
+        <button disabled={busy} onClick={close}>
+          {error ? 'Close' : preview ? 'Reject' : 'Cancel'}
+        </button>
+        {!error &&
+          (preview
+            ? preview.parsed.commands.length > 0 && (
+                <button disabled={busy} class="primary" onClick={apply}>
+                  {plan ? 'Save as a new garden' : 'Apply'}
+                </button>
+              )
+            : request && (
+                <>
+                  {!choices.length && (
+                    <button
+                      onClick={() => {
+                        close();
+                        setState({ screen: 'firstrun' });
+                      }}
+                    >
+                      Start a garden
+                    </button>
+                  )}
+                  <button disabled={busy} class="primary" onClick={choose}>
+                    {selected ? 'Preview changes' : 'Try the demo yard'}
+                  </button>
+                </>
+              ))}
+      </footer>
+    </dialog>
+  );
+}

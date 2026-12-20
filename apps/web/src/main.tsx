@@ -84,7 +84,15 @@ function Screen() {
   return st.screen === 'wizard' ? <Wizard /> : <Start />;
 }
 
+function readLink() {
+  const hash = location.hash;
+  if (!/^#\/(propose|plan)\b/.test(hash)) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  void import('./app/LinkPreview').then((m) => m.showLink(hash));
+}
+window.addEventListener('hashchange', readLink);
 async function boot() {
+  readLink();
   const m = location.hash.match(/^#\/p\/([a-z0-9][a-z0-9._-]{0,63})$/);
   if (m) await openSaved(m[1]!).catch(() => false);
   render(<App />, document.getElementById('app')!);

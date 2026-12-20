@@ -2,6 +2,8 @@ import { it, expect } from 'vitest';
 import {
   compute,
   area,
+  buffer,
+  intersection,
   difference,
   union,
   bedCoverage,
@@ -85,6 +87,29 @@ it('keeps individual plugs spaced and inside the bed', () => {
             (size + q.size) / 2,
           );
     }
+  }
+});
+it('keeps species area within 10% with grass between scatter pockets, even with a pin', () => {
+  for (const pins of [[], ['new-england-aster-ribbon']]) {
+    const { groups, alternatives } = suggestRhythms(p, ctx, bed.id, pins);
+    expect(alternatives).toHaveLength(3);
+    const layouts = alternatives.map((a) => compute(executeAll(p, a.commands, ctx).project, ctx));
+    for (const { speciesId } of groups) {
+      const areas = layouts.map((c) =>
+        [...c.drifts, ...c.matrix]
+          .filter((d) => d.speciesId === speciesId)
+          .reduce((n, d) => n + d.area, 0),
+      );
+      expect(Math.max(...areas)).toBeLessThanOrEqual(1.1 * Math.min(...areas));
+    }
+    const pockets = layouts[2]!.drifts.filter(
+      (d) => d.id.startsWith('rhythm-group-') || pins.includes(d.id),
+    );
+    expect(pockets.length).toBeGreaterThan(8);
+    pockets.forEach((a, i) => {
+      for (const b of pockets.slice(i + 1))
+        expect(area(intersection(buffer(a.shape, 0.13), b.shape))).toBeLessThan(0.001);
+    });
   }
 });
 it('leaves a pinned group untouched and declines tight beds', () => {

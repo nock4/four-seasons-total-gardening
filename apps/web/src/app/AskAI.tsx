@@ -136,6 +136,8 @@ export function AskAI() {
   const preview = st.aiPreview;
 
   const check = (text = reply) => {
+    if (/^(https?:\/\/[^#]+)?#\/(propose|plan)\b/.test(text.trim()))
+      return void import('./LinkPreview').then((m) => m.showLink(text.trim(), true));
     const r = parseReply(text, s.project, AI_DATA);
     setParsed(r);
     setFixCopied(false);
@@ -313,7 +315,7 @@ export function AskAI() {
             rows={4}
             value={reply}
             aria-label="Paste the AI reply"
-            placeholder="Paste the whole reply here; we find the part we need."
+            placeholder="Paste a garden link or the whole reply here."
             onInput={(e) => {
               setReply((e.target as HTMLTextAreaElement).value);
               setParsed(null);

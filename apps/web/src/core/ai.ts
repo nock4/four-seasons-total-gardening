@@ -240,7 +240,11 @@ STARTER PLAN IDS: ${(data.starters ?? []).map((s) => `${s.id} (${s.name})`).join
 }
 
 export function setupInstructions(data: Pick<AiData, 'objectTypes' | 'styles' | 'starters'>) {
-  return `${instructions(data, '<from PROJECT>')}
+  return `${instructions(data, '<from PROJECT>').replace('No web searches or tools.', 'No web searches. Local compression is allowed.').replace('Reply with ONE', 'Unless asked for a link, reply with ONE')}
+
+If asked for a link, use make_proposal_link({note,commands}) or run Python on the reply object p. UTF-8 JSON → raw DEFLATE → unpadded base64url. Never include private site details. If you can't compress, give the JSON reply instead. Same fallback above 8192 URL characters or 65536 JSON bytes. For a NEW garden use /plan instead of /propose, omit revision, optionally include lot:[width,depth] in metres and use only addBed (required), drawDrift, placePlant, fillMatrix and scatter.
+import base64,json,zlib
+print('https://four-seasons-total-gardening.pages.dev/#/propose?v=1&d='+base64.urlsafe_b64encode(zlib.compress(json.dumps(p).encode())[2:-4]).decode().rstrip('='))
 
 When swapping, preserve form contrast with neighbours using shape.tags (often estimates). Compare height, bloom, wildlife and warnings.
 Use the attached plants.json for species ids and traits. If it is missing and you need plants, ask for it in note with no commands.`;
@@ -529,6 +533,10 @@ export function parseReply(text: string, p: Project, data: AiData): ParsedReply 
       out.errors.push(
         `Change ${i + 1} (${out.commands[i]!.type}) can't be done: ${r.error ?? 'failed'}.`,
       );
+      return out;
+    }
+    if (JSON.stringify(r.project.site) !== JSON.stringify(cur.site)) {
+      out.errors.push(`Change ${i + 1} would edit site facts. Only the gardener can do that.`);
       return out;
     }
     cur = r.project;

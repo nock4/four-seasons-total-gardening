@@ -53,7 +53,10 @@ export function agentDocs(): Plugin {
       });
       const files: Record<string, string> = {
         'AGENTS.md': read('AGENTS.md'),
-        'agents/commands.md': commands(),
+        'agents/commands.md':
+          commands() +
+          '\n\n## Open this plan\n' +
+          read('docs/ai.md').split('## Open this plan')[1]!.split('## Step by step')[0],
         'data/us-mi-se/plants.json': plantFile(),
         'data/us-mi-se/objects.json': objectFile(),
       };

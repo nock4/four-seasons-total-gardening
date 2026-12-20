@@ -8,6 +8,7 @@ import {
   AI_COMMANDS,
   MAX_AI_COMMANDS,
   parseReply,
+  revisionOf,
   previewCommands,
   projectSummary,
   diffPlans,
@@ -108,6 +109,21 @@ const definitions = {
   get_totals: ['Read plant counts, estimated USD costs and areas in square metres. Example: {}'],
   get_bloom_calendar: ['Count species in bloom from January to December. Example: {}'],
   get_allowed_commands: ['Read the allowed change schemas before proposing edits. Example: {}'],
+  make_proposal_link: [
+    'Return a preview link without changing the garden. Example: {"note":"Add seating","commands":[{"type":"placeObject","object":{"id":"seat","typeId":"bench","at":[2,3],"rotation":0}}]}',
+    object(
+      {
+        note: { type: 'string', maxLength: 400 },
+        commands: {
+          type: 'array',
+          minItems: 1,
+          maxItems: MAX_AI_COMMANDS,
+          items: { type: 'object' },
+        },
+      },
+      ['note', 'commands'],
+    ),
+  ],
   propose_changes: [
     'Preview up to 60 edits. Wait for the gardener; never click Apply. Example: {"note":"Add a bench","commands":[{"type":"placeObject","object":{"id":"seat","typeId":"bench","at":[2,3],"rotation":0}}]}',
     proposal,
@@ -294,6 +310,7 @@ export function createAgent(host: Host) {
           status:
             s.past.at(-1)?.label.startsWith('AI: ') && host.requestUndo() ? 'undone' : 'declined',
         };
+      case 'make_proposal_link':
       case 'propose_changes': {
         const { note, commands } = input as Record<string, unknown>;
         if (
@@ -306,6 +323,14 @@ export function createAgent(host: Host) {
         const parsed = parseReply(JSON.stringify({ note, commands }), project, host.data);
         if (!parsed.ok)
           return { error: `Check the allowed commands, ids and ${MAX_AI_COMMANDS}-command limit.` };
+        if (name === 'make_proposal_link') {
+          const { encodeLink } = await import('../core/links');
+          try {
+            return { link: await encodeLink({ revision: revisionOf(project), note, commands }) };
+          } catch (e) {
+            return { error: e instanceof Error ? e.message : 'Give the JSON reply instead.' };
+          }
+        }
         const after = previewCommands(project, parsed.commands, host.data.ctx);
         if (!after) return invalid;
         const { waitForDecision } = input as Record<string, unknown>;
