@@ -7,6 +7,7 @@
  * Every drawn thing carries pick info (`userData.pick`, or `userData.picks[instanceId]`
  * for instanced plants) so the app can open plant cards and nudge items.
  */
+import { meadowPlant } from './meadow';
 import * as THREE from 'three';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, hashString, shapeOf } from '@fstg/engine';
@@ -458,7 +459,11 @@ export function buildYard(
     if (hit) return hit;
     const choice = presetFor(s);
     if (choice.proxy) proxies.add(s.id);
-    const made = opts.createPlant(choice.preset, hashString(s.id) % 1000, { day, woody });
+    const meadow =
+      !woody && project.starter?.id === 'prairie-matrix'
+        ? meadowPlant(s, season, height, hashString(s.id))
+        : null;
+    const made = meadow ?? opts.createPlant(choice.preset, hashString(s.id) % 1000, { day, woody });
     // Re-parent into a plain Group: TreeGen's Group subclass regenerates a default tree
     // when cloned (Object3D.clone calls its constructor), which is slow and wrong.
     const raw = new THREE.Group();
@@ -476,7 +481,7 @@ export function buildYard(
     const box = new THREE.Box3().setFromObject(raw);
     const h = Math.max(0.01, box.max.y - box.min.y);
     const look = made.userData.seasonal ? null : seasonLook(s, season);
-    const target = height * (look?.height ?? 1);
+    const target = meadow ? h : height * (look?.height ?? 1);
     raw.scale.multiplyScalar(target / h);
     raw.position.y -= box.min.y * (target / h);
     if (look?.tint && look.mix > 0) {
@@ -560,7 +565,8 @@ export function buildYard(
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc = 0.85 + rng.next() * 0.3;
-    const rot = (seed % 628) / 100;
+    const rot =
+      project.starter?.id === 'prairie-matrix' ? rng.next() * Math.PI * 2 : (seed % 628) / 100;
     drawn++;
     if (!isWoody(s)) {
       let b = batches.get(p);

@@ -157,7 +157,8 @@ export function starterOptions(
     strictSoil: true,
     compact: true,
     matchMoisture: true,
-    layered: true,
+    // A continuous grass floor should reach the path, without a separate edging band.
+    layered: st.id !== 'prairie-matrix',
     matrixSpacingCap: STARTER_MATRIX_SPACING,
     pathClear: STARTER_PATH_CLEAR,
   };

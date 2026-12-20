@@ -11,7 +11,7 @@ import { bbox, contains, createRng, shapeOf } from '@fstg/engine';
 import type { Quality, Season } from './look';
 
 const BLADES = 16;
-const SEGS = 4;
+const SEGS = 3;
 
 let tuftGeo: THREE.BufferGeometry | null = null;
 /**
@@ -28,8 +28,9 @@ export function grassTuftGeometry(): THREE.BufferGeometry {
   const rng = createRng(7);
   for (let b = 0; b < BLADES; b++) {
     const a = (b / BLADES) * Math.PI * 2 + rng.range(-0.3, 0.3);
-    const lean = 0.35 + rng.next() * 0.45; // how far the tip arches out (fraction of height)
-    const h = 0.6 + rng.next() * 0.4;
+    const head = b % 5 === 0;
+    const lean = head ? 0.14 : 0.35 + rng.next() * 0.45; // how far the tip arches out (fraction of height)
+    const h = head ? 1 : 0.46 + rng.next() * 0.35;
     const w = 0.012 + rng.next() * 0.012;
     const dx = Math.cos(a);
     const dz = Math.sin(a);
@@ -40,12 +41,12 @@ export function grassTuftGeometry(): THREE.BufferGeometry {
       const t = i / SEGS;
       const out = lean * t * t; // arching curve
       const y = h * (t - 0.18 * t * t * lean);
-      const ww = w * (1 - t * 0.85);
+      const ww = head ? (i === SEGS - 1 ? 0.012 : 0.003) : w * (1 - t * 0.85);
       const r0 = 0.03 + (b % 3) * 0.03;
       const cx = dx * (r0 + out);
       const cz = dz * (r0 + out);
       pos.push(cx - px * ww, y, cz - pz * ww, cx + px * ww, y, cz + pz * ww);
-      const shade = 0.55 + 0.6 * t;
+      const shade = head && i >= SEGS - 1 ? 2.3 : 0.34 + 0.8 * t;
       col.push(shade, shade, shade, shade, shade, shade);
       const ny = 0.85;
       nor.push(dx * 0.4, ny, dz * 0.4, dx * 0.4, ny, dz * 0.4);
@@ -75,7 +76,7 @@ export const CARPET_MAX: Record<Quality['name'], number> = { low: 1400, medium: 
 /** Carpet colour for a season (species summer colour, autumn straw, winter colour). */
 export function carpetColour(s: Species, season: Season): string {
   const summer = s.render.summerColour ?? '#9fb06a';
-  if (season === 'summer') return summer;
+  if (season === 'summer') return s.id === 'prairie-dropseed' ? '#a0ad55' : summer;
   if (season === 'spring') return '#9cc463';
   if (season === 'fall') return '#bfa265';
   return s.appearance.winterColour ?? '#b39c68';

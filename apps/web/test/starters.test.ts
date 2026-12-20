@@ -78,8 +78,8 @@ function drawnBed(
 }
 
 describe('starter plans data', () => {
-  it('ships 6 schema-valid plans that only name species in the pack', () => {
-    expect(starters).toHaveLength(6);
+  it('ships seven schema-valid plans that only name species in the pack', () => {
+    expect(starters).toHaveLength(7);
     for (const s of starters) {
       expect(check(Starter, s)).toEqual([]);
       const ids = [

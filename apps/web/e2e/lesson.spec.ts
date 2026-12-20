@@ -152,7 +152,7 @@ test('practice the six actions in the demo without touching another garden', asy
 test('Learn leads to Winter ink and the tip appears once', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Learn', exact: true }).click();
-  await expect(page.locator('.learn article')).toHaveCount(10);
+  await expect(page.locator('.learn article')).toHaveCount(11);
   await shot(page, 'learn');
   await audit(page);
   const card = page.locator('.learn article').filter({ hasText: 'Months & Winter ink' });

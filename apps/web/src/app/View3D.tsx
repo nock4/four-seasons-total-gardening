@@ -192,8 +192,18 @@ export function View3D() {
         <button role="radio" aria-checked={mode === 'walk'} onClick={() => setMode('walk')}>
           Walk
         </button>
+        {project.id === 'demo-prairie' &&
+          project.site.hardscape.some((p) => p.id === 'meadow' && p.polygon.length === 50) && (
+            <button
+              role="radio"
+              aria-checked={mode === 'showcase'}
+              onClick={() => setMode('showcase')}
+            >
+              Showcase
+            </button>
+          )}
       </div>
-      <details class="v3-look" open={!narrow}>
+      <details class="v3-look" open={!narrow && project.id !== 'demo-prairie'}>
         <summary class="v3-chip" aria-label="Season, age and quality">
           {SEASON_SHORT[st.season]} · {AGE_LABEL[st.age]} ▾
         </summary>

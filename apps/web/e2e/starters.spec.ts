@@ -1,5 +1,5 @@
 /**
- * Starter plans (phone 390x844 and desktop 1440x900): open each of the six plans in plan
+ * Starter plans (phone 390x844 and desktop 1440x900): open each of the plans in plan
  * view, the hellstrip in 3D and on the print sheet, "Goes well with" on a plant card, and
  * touch vs AI-paste parity for applyStarter. Zero console errors, no outside requests.
  */
@@ -18,6 +18,7 @@ const STARTERS = [
   'rain-garden',
   'salt-tolerant-hellstrip',
   'small-pollinator-patch',
+  'prairie-matrix',
 ];
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -99,13 +100,13 @@ async function openStarter(page: Page, id: string, shotDetail?: string) {
   await expect.poll(async () => (await snap(page)).starter?.id).toBe(id);
 }
 
-test('starter picker: each of the six plans opens in plan view', async ({ page }) => {
+test('starter picker: each plan opens in plan view', async ({ page }) => {
   test.setTimeout(240_000);
   const w = watch(page);
   await page.goto('/');
   await page.getByRole('button', { name: /Pick a ready-made plan/ }).click();
   await expect(page.getByRole('heading', { name: /Pick a ready-made plan/ })).toBeVisible();
-  expect(await page.locator('.starter-card').count()).toBe(6);
+  expect(await page.locator('.starter-card').count()).toBe(STARTERS.length);
   await shot(page, 'starter-picker');
   for (const id of STARTERS) {
     await openStarter(

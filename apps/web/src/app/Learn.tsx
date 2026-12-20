@@ -1,12 +1,13 @@
 import { useRef, useLayoutEffect } from 'preact/hooks';
 import { lessons, resume } from '../core/lesson';
-import { openDemo } from './files';
+import { openDemo, openShowcase } from './files';
 import { setState, getState } from './store';
 import { begin } from './Tour';
 import './learn.css';
 
 export async function lessonDemo(id?: keyof typeof lessons) {
   if (getState().aiPreview && !confirm('Leave this preview and open the demo yard?')) return;
+  if (id === 'showcase') return openShowcase();
   await openDemo();
   setState({ view: 'plan', sheetOpen: false, sunStudy: null });
   if (!id) return begin();
@@ -27,6 +28,8 @@ export async function lessonDemo(id?: keyof typeof lessons) {
 }
 
 const art = {
+  showcase:
+    'M8 47Q14 36 28 47Q34 26 50 47M19 44L11 24M22 44L26 12M28 45L42 19M38 43L52 29M22 15L26 21L31 16M36 21L39 26L46 25',
   plant: 'M12 9H52V48H12Z M17 32Q30 12 47 30V42H17Z M27 28v10m-3 0h6',
   winter: 'M31 49V11m-13 8 13 12 14-15M24 45l-7-10m22 9 9-13M11 50H53',
   checks: 'M14 8H50V48H14Z M20 19l4 4 6-8m-10 18 4 4 6-8M35 20h9m-9 14h9',
@@ -57,7 +60,7 @@ export function Learn() {
         {(Object.keys(lessons) as (keyof typeof lessons)[]).map((id) => {
           const [title, copy] = lessons[id];
           return (
-            <article key={id}>
+            <article key={id} class={id === 'showcase' ? 'prairie-lesson' : ''}>
               <svg viewBox="0 0 64 56" aria-hidden="true" width="56" height="49">
                 <circle cx="32" cy="28" r="26" />
                 <path

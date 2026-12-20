@@ -11,6 +11,8 @@ For a bigger change, use start_plan_session, add_step, get_session_state and fin
 
 ## Browser agents
 
+Read get_lessons() for the showcase garden. Preview applyStarter with starterId "prairie-matrix" on selected sunny beds. This Michigan native template takes inspiration from Piet Oudolf’s planting principles. He did not design or endorse it.
+
 Read get_phases() for annual estimates. To fit whole beds to yearly limits, call propose_phasing({startYear:2028,budget:1000,hours:40,priority:"front"}). Use "impact" for largest area first. Supply budget or hours. Wait for gardener approval; never click Apply.
 
 Use WebMCP or window.fstgAgent.callTool('get_plan_summary', {}) in an open garden.

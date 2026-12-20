@@ -19,7 +19,7 @@ import {
 } from '@fstg/render3d';
 import { treegenPlant, TREEGEN_VERSION } from '@fstg/render3d/treegen';
 
-export type CamMode = 'orbit' | 'walk';
+export type CamMode = 'orbit' | 'walk' | 'showcase';
 export interface Look {
   season: Season;
   age: Age;
@@ -183,6 +183,7 @@ export class Viewer {
   private placeSun(): void {
     const { cx, cz, r } = this.sunFrame;
     const d = this.sunDir;
+    this.sun.color.set('#fff3dc');
     if (d && d.elevation > 1) {
       const az = (d.azimuth * Math.PI) / 180;
       const el = (d.elevation * Math.PI) / 180;
@@ -194,7 +195,12 @@ export class Viewer {
       );
     } else {
       // afternoon sun from the south-west, so shadows fall across the view
-      this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
+      if (this.project?.id === 'demo-prairie' && this.look.season === 'summer') {
+        this.sun.position.set(cx - r, r * 0.48, cz - r * 0.64);
+        this.sun.color.set('#ffdb9d');
+        this.scene.background = new THREE.Color('#ffe4bc');
+        this.scene.fog = new THREE.FogExp2('#ffe7c5', 0.069);
+      } else this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
     }
     this.sun.target.position.set(cx, 0, cz);
   }
@@ -203,7 +209,10 @@ export class Viewer {
     const prev = this.look;
     this.look = look;
     if (prev.quality !== look.quality) this.applyQuality();
-    if (prev.season !== look.season) this.applySeasonSky();
+    if (prev.season !== look.season) {
+      this.applySeasonSky();
+      this.placeSun();
+    }
     if (
       prev.season !== look.season ||
       prev.age !== look.age ||
@@ -212,11 +221,35 @@ export class Viewer {
     )
       void this.rebuild();
   }
+  private pathTime = 0;
+  private tour?: THREE.CatmullRomCurve3;
+  private alongPath(dt: number) {
+    if (!this.tour) return;
+    // Motion starts only on an explicit Showcase tap and stops at the bend.
+    this.pathTime += dt;
+    const t = 0.07 + 0.52 * Math.min(1, this.pathTime / 23);
+    const eye = this.tour.getPointAt(t);
+    const aim = this.tour.getPointAt(t + 0.225);
+    this.camera.position.copy(eye);
+    this.camera.lookAt(aim.x, 1.12, aim.z);
+  }
   setMode(m: CamMode): void {
     if (m === this.mode) return;
     this.mode = m;
     this.orbit.enabled = m === 'orbit';
-    if (m === 'walk') this.enterWalk();
+    if (m === 'showcase') {
+      const edge = this.project?.site.hardscape.find((p) => p.id === 'meadow')?.polygon;
+      if (edge?.length === 50) {
+        // The walk polygon is two banks in opposite order; pair their samples.
+        const mid = edge
+          .slice(0, 25)
+          .reverse()
+          .map(([x, z], i) => new THREE.Vector3((x + edge[25 + i]![0]) / 2, 2.33, z));
+        this.tour = new THREE.CatmullRomCurve3(mid);
+        this.pathTime = 0;
+        this.alongPath(0);
+      }
+    } else if (m === 'walk') this.enterWalk();
     else this.fitOrbit(true);
   }
   /** Joystick input: x = strafe right, y = forward; each -1..1. */
@@ -372,6 +405,11 @@ export class Viewer {
     const sx = b.x1 - b.x0;
     const sz = b.z1 - b.z0;
     const r = Math.max(sx, sz);
+    if (this.project?.id === 'demo-prairie' && !keepAngle) {
+      this.orbit.target.set(10, 0.6, 7);
+      this.camera.position.set(11.5, 4.6, 14.6);
+      this.orbit.update();
+    }
     Object.assign(this.sun.shadow.camera, {
       left: -r * 0.8,
       right: r * 0.8,
@@ -530,7 +568,8 @@ export class Viewer {
   // ---------- loop ----------
   private frame = () => {
     const dt = Math.min(0.1, this.clock.getDelta());
-    if (this.mode === 'walk') this.stepWalk(dt);
+    if (this.mode === 'showcase') this.alongPath(dt);
+    else if (this.mode === 'walk') this.stepWalk(dt);
     else this.orbit.update();
     this.renderer.render(this.scene, this.camera);
     const now = performance.now();
@@ -817,6 +856,10 @@ function disposeOwned(g: THREE.Object3D) {
   g.traverse((m) => {
     const mesh = m as THREE.Mesh;
     if (!mesh.isMesh && !(m as THREE.Line).isLine) return;
+    for (const material of [mesh.material].flat()) {
+      const map = (material as THREE.MeshLambertMaterial).map;
+      if (map?.userData.meadow) map.dispose();
+    }
     if (!shared.has(mesh.geometry) && !mesh.geometry.userData?.shared) mesh.geometry.dispose();
     for (const mm of [mesh.material].flat())
       if (!shared.has(mm) && !(mm as THREE.Material).userData?.shared)

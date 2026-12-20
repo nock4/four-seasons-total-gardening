@@ -209,8 +209,10 @@ export function fitBounds(
     pl.drifts.length + pl.matrix.length + pl.plants.length + pl.scatter.length + pl.woody.length >
     0;
   if (to === 'lot' || !planted || !pl.beds.length || !lot.w) return lot;
-  const b = bounds(pl.beds.flatMap((x) => x.polygon));
-  const m = snug ? 0.4 : Math.max(1.5, 0.12 * Math.max(b.w, b.h));
+  // Open on the two banks that the 3D walk follows. Fit still reveals the whole lot.
+  const meadow = p.id === 'demo-prairie' ? pl.beds.filter((b) => b.id.startsWith('meadow-')) : [];
+  const b = bounds((meadow.length === 2 ? meadow : pl.beds).flatMap((x) => x.polygon));
+  const m = snug || meadow.length === 2 ? 0.4 : Math.max(1.5, 0.12 * Math.max(b.w, b.h));
   const x0 = Math.max(lot.x, b.x - m);
   const y0 = Math.max(lot.y, b.y - m);
   const x1 = Math.min(lot.x + lot.w, b.x + b.w + m);
@@ -1217,7 +1219,7 @@ export function PlanCanvas({ month }: { month: number }) {
         : []),
     ]),
   ];
-  const showNums = !desk || st.shell.numbers;
+  const showNums = desk ? st.shell.numbers : project.id !== 'demo-prairie' || !month || k >= 45;
   // Anchor warnings to the bed, but keep the affected items for click selection.
   const showPins = desk && !st.aiPreview && st.shell.pins;
   const pins = useMemo(() => {
@@ -1817,7 +1819,12 @@ export function PlanCanvas({ month }: { month: number }) {
                   data-season={season(m.speciesId)}
                   {...a11y(m.id, `${labelFor(m.speciesId)} matrix`, plantSel)}
                 >
-                  <path d={polyPath(it.polygon)} fill={kc(m.speciesId)} class="matrix-ground" />
+                  <path
+                    d={polyPath(it.polygon)}
+                    fill={kc(m.speciesId)}
+                    class="matrix-ground"
+                    data-matrix={m.speciesId}
+                  />
                   {(!plugTufts.has(m.id) || k < 24) && (
                     <path
                       d={polyPath(it.polygon)}

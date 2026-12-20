@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'preact/hooks';
 import { showTip, remember } from '../core/lesson';
 const tips = {
+  showcase:
+    'Showcase: Compare July with October. The same grass ties the beds together as the flowers change.',
   winter:
     'This shows your garden in January. Dark shapes are plants likely to keep stems, seedheads or leaves through winter.',
   phases: 'Set a yearly budget to split the planting over time.',

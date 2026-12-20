@@ -1,6 +1,10 @@
 export const steps = ['plant', 'july', 'checks', '3d', 'apply', 'care'] as const;
 export const lessons = {
   plant: ['Plan basics', 'Match a number to the plant growing there.'],
+  showcase: [
+    'Showcase garden',
+    'Follow the path through prairie dropseed. Look for the same flower shapes on both sides, then switch to Winter ink to see what stands.',
+  ],
   winter: [
     'Months & Winter ink',
     'Winter ink shows your garden in January. Dark shapes mark plants likely to keep stems, seedheads or leaves.',

@@ -171,12 +171,18 @@
   fill-opacity: 0.1;
   stroke: var(--line-strong);
 }
+/* Keep the planting texture readable even without an October colour record.
+   Use neutral ink, not an inferred foliage colour. */
+.plan [data-season='unknown'] [data-matrix='prairie-dropseed'] ~ path {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
 /* The bed owns the perimeter. A stroke here steals clicks from its edge. */
 .plan [data-season] path.matrix-ground {
   stroke: none;
 }
 .plan [data-season]:not([data-season='bloom']) .drift + path,
-.plan [data-season='unknown'] .matrix-ground ~ path,
+.plan [data-season='unknown'] .matrix-ground:not([data-matrix='prairie-dropseed']) ~ path,
 .plan [data-season='resting'] .matrix-ground ~ path {
   display: none;
 }

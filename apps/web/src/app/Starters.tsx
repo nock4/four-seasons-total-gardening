@@ -3,6 +3,7 @@
  * print sheet, and the "Goes well with" list on plant cards. Every change runs as a command.
  */
 import { useMemo, useState } from 'preact/hooks';
+import { Tip } from './Tip';
 import type { Project, Species, Starter, ValidationReport } from '@fstg/schemas';
 import { conditionsAt, executeAll, findItem } from '@fstg/engine';
 import { saveProject } from '../core/storage';
@@ -147,7 +148,47 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
   return (
     <section aria-labelledby="starter-h" class="starter-detail">
       <h2 id="starter-h">{st.name}</h2>
+      {st.id === 'prairie-matrix' && (
+        <svg
+          role="img"
+          aria-label="July planting preview"
+          width="100%"
+          height="155"
+          viewBox={`0 0 ${size.w + 5} ${size.d + 3}`}
+        >
+          <g transform="translate(0 -6)">
+            {view.project.planting.matrix.map((m) => (
+              <polygon key={m.id} points={m.polygon.join(' ')} fill="#9ca762" />
+            ))}
+            {view.project.planting.drifts.map((d) => {
+              const plant = speciesById.get(d.speciesId);
+              return (
+                <polygon
+                  key={d.id}
+                  points={d.polygon.join(' ')}
+                  fill={plant?.bloom.months.includes(7) ? plant.bloom.colour : '#65784d'}
+                  stroke="#484631"
+                  stroke-width=".04"
+                />
+              );
+            })}
+            {view.project.planting.scatter.flatMap((s) =>
+              s.points.map(([cx, cy]) => (
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r=".13"
+                  fill="#fffdf4"
+                  stroke="#484631"
+                  stroke-width=".04"
+                />
+              )),
+            )}
+          </g>
+        </svg>
+      )}
       <p>{st.summary}</p>
+      {st.id === 'prairie-matrix' && <Tip feature="showcase" />}
       <p class="small">
         <strong>Suits:</strong> {suitsText(st)}
         {st.site.roadSalt ? ' · next to a salted road or sidewalk' : ''}
@@ -293,6 +334,18 @@ export function StarterSummary(props: {
       {st.notes.length > 0 && (
         <>
           <h3>Good to know</h3>
+          {st.id === 'prairie-matrix' && (
+            <p>
+              About this garden:{' '}
+              <a
+                href="https://www.phaidon.com/agenda/design/2023/March/03/piet-oudolf-on-climate-change-working-with-starchitects-and-his-increasingly-complex-planting-schemes/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Piet Oudolf on matrix planting
+              </a>
+            </p>
+          )}
           <ul class="small notes">
             {st.notes.map((n) => (
               <li key={n}>{n}</li>
