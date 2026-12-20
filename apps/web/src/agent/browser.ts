@@ -58,8 +58,8 @@ function review(preview: AiPreview, signal?: AbortSignal): Promise<string> | nul
       aiPreview: preview,
       toast: null,
       view: 'plan',
-      sheetOpen: false,
-      panel: 'details',
+      sheetOpen: !!preview.plan,
+      panel: preview.plan ? 'ai' : 'details',
       selected: null,
       tool: 'select',
     });

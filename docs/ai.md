@@ -6,6 +6,12 @@ suggest changes. The app makes no network calls for it: you copy a request, past
 your chat, and paste the reply back. Nothing changes until you press **Apply**, and one
 Undo takes it all back.
 
+## Plan a bigger change
+
+In Ask AI, enter a goal, a plant budget and the beds or lawns to keep. Copy the request. Paste one reply like `{"goal":"A place to sit","steps":[{"note":"Add a seat","commands":[{"type":"placeObject","object":{"id":"seat","typeId":"bench","at":[2,3],"rotation":0}}]}]}`. If a step fails, copy the fix-it message and ask for the entire list again. Check the pictures, costs and warnings. Apply all or just the first steps in one undoable edit, or reject everything.
+
+Agents call `start_plan_session` with `goal`, optional `todo` and `constraints` (budget in USD for the whole high plant estimate, keepZones by ID, mustInclude and avoid by plant ID, upkeep for generated beds, kidPetSafe to exclude flagged or unchecked additions, phase as a label). Send each note and commands to `add_step`, up to 12 steps and 60 commands. Read `get_session_state` to check progress. Retry a refused step without repeating accepted ones. `finish_session` reviews the design and shows a preview. Desktop MCP writes a separate proposal and returns a link. Never approve on behalf of the gardener. Existing hazards still matter. Unknown means not checked.
+
 ## AI browser agents
 
 Open a garden. If your agent supports WebMCP it can discover the tools directly.

@@ -6,6 +6,10 @@ const bytes = 65536;
 const tooLong = 'This link is too long. Ask for the JSON reply instead and paste it into Ask AI.';
 const invalid = 'This garden link is incomplete or unsupported. Ask for the JSON reply instead.';
 export interface Payload {
+  planning?: {
+    constraints?: import('@fstg/engine').Constraints;
+    steps: { note: string; count: number }[];
+  };
   revision?: string;
   note: string;
   commands: unknown[];
@@ -29,7 +33,7 @@ function inspect(value: unknown, depth = 0): void {
 function check(text: string, plan: boolean): Payload {
   const obj = JSON.parse(text);
   inspect(obj);
-  const keys = plan ? ['note', 'commands', 'lot'] : ['revision', 'note', 'commands'];
+  const keys = plan ? ['note', 'commands', 'lot'] : ['revision', 'note', 'commands', 'planning'];
   if (
     !obj ||
     Object.keys(obj).some((k) => !keys.includes(k)) ||

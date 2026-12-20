@@ -26,7 +26,7 @@ for (const native of [true, false])
       });
     }, native);
     await page.goto('/');
-    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 19 : 0);
+    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 23 : 0);
     expect(await page.evaluate(() => window.captured.has('get_care_plan'))).toBe(native);
     expect(await page.evaluate(() => window.captured.has('make_proposal_link'))).toBe(native);
     if (native)

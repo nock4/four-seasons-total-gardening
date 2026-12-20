@@ -15,10 +15,16 @@ import { openSession, type Session } from '../../../apps/web/src/core/session';
 import { parseReply, previewCommands, diffPlans } from '../../../apps/web/src/core/ai';
 import { Gardens } from './files';
 import { render } from './render';
+import { encodeLink } from '../../../apps/web/src/core/links';
+import { revisionOf } from '../../../apps/web/src/core/ai';
 
 const ctx = contextFromPack(species, rules, styles, objects, starters);
 const data = { ctx, species, objectTypes: objects, styles, starters };
 const shared: ToolName[] = [
+  'start_plan_session',
+  'add_step',
+  'get_session_state',
+  'finish_session',
   'get_plan_summary',
   'get_checks',
   'get_totals',
@@ -41,7 +47,11 @@ const definitions: Tool[] = [
       name: t.name === 'get_plan_image' ? 'render_plan_png' : t.name,
       description: t.description.replace('propose_changes', 'make_proposal_link'),
       inputSchema: t.inputSchema as Tool['inputSchema'],
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: {
+        readOnlyHint: t.annotations.readOnlyHint,
+        openWorldHint: false,
+        destructiveHint: false,
+      },
     })),
   {
     name: 'list_gardens',
@@ -96,6 +106,19 @@ export function gardenServer(folder: string) {
     session: () => current?.session ?? null,
     data,
     picture: render,
+    proposal: async ({ base, goal, constraints, steps, project }) => {
+      const link = await encodeLink({
+        revision: revisionOf(base),
+        note: goal,
+        commands: steps.flatMap((v) => v.commands),
+        planning: {
+          constraints,
+          steps: steps.map((v) => ({ note: v.note, count: v.commands.length })),
+        },
+      });
+      if (current?.session.project !== base) throw Error('Reopen the original garden.');
+      return { saved: files.proposal(current.path, project), link };
+    },
     review: () => null,
     requestUndo: () => false,
   });

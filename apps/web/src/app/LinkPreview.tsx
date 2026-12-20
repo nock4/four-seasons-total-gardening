@@ -13,6 +13,9 @@ import { catalog } from '../agent/review';
 import { AI_DATA, changeList } from './AskAI';
 import { ctx, flushSave, getState, openProject, packSpecies, run, setState } from './store';
 import './links.css';
+import { replay } from '../agent/planning';
+import { auditPlan } from '@fstg/engine';
+import { PlanReview } from './PlanReview';
 
 function review(base: Project, payload: Payload) {
   const species = [...packSpecies, ...(base.userPlants ?? []).map(userPlantToSpecies)];
@@ -20,13 +23,31 @@ function review(base: Project, payload: Payload) {
   if (!parsed.ok) throw Error(parsed.errors.join('\n'));
   if (parsed.commands.length !== payload.commands.length)
     throw Error('A change is missing a plant name.');
+  let offset = 0;
+  const planning = payload.planning;
+  const session = planning
+    ? replay(
+        base,
+        { goal: payload.note, constraints: planning.constraints },
+        planning.steps.map(({ note, count }) => {
+          if (!Number.isInteger(count) || count < 1) throw Error('Invalid step length.');
+          return { note, commands: payload.commands.slice(offset, (offset += count)) };
+        }),
+        AI_DATA,
+      )
+    : undefined;
+  if (session) {
+    if (offset !== payload.commands.length || auditPlan(session).some((a) => !a.ok))
+      throw Error('This plan does not meet its constraints.');
+    parsed.commands = session.steps.flatMap((v) => v.commands);
+  }
   const after = previewCommands(base, parsed.commands, ctx);
   if (!after) throw Error('These changes cannot be made together.');
   const diff = diffPlans(openSession(base, ctx), after, species, ctx);
   const changes = changeList({ ...parsed, ...after, diff }, base);
   const rect = affected(base, after.project, diff);
   const image = picture(after, ctx, { rect }).image.data;
-  return { base, parsed, diff, changes, image };
+  return { base, parsed, diff, changes, image, session };
 }
 let dismiss: (() => void) | undefined;
 export function showLink(link: string, pasted = false) {
@@ -113,7 +134,7 @@ function LinkPreview({
       setPreview(review(base, request!));
     });
   }
-  function apply() {
+  function apply(n?: number) {
     void attempt(async () => {
       if (!preview) return;
       const { base, parsed } = preview;
@@ -126,7 +147,18 @@ function LinkPreview({
         if (dismiss !== close) return;
         openProject(base);
       }
-      if (!run(parsed.commands, `AI: ${parsed.note}`))
+      const prefix =
+        n && preview.session
+          ? replay(base, preview.session, preview.session.steps.slice(0, n), AI_DATA)
+          : null;
+      if (prefix && auditPlan(prefix).some((a) => !a.ok))
+        throw Error('These steps do not meet all constraints.');
+      if (
+        !run(
+          prefix ? prefix.steps.flatMap((v) => v.commands) : parsed.commands,
+          `AI: ${parsed.note}`,
+        )
+      )
         throw Error('Could not apply this suggestion.');
       await flushSave();
       if (dismiss === close) close();
@@ -155,7 +187,16 @@ function LinkPreview({
             </p>
           )}
           <p>“{preview.parsed.note}”</p>
-          <img alt="Proposed planting plan" src={`data:image/png;base64,${preview.image}`} />
+          {preview.session ? (
+            <PlanReview plan={preview.session} data={AI_DATA} />
+          ) : (
+            <img alt="Proposed planting plan" src={`data:image/png;base64,${preview.image}`} />
+          )}
+          {preview.session?.steps.slice(1).map((_, i) => (
+            <button disabled={busy} onClick={() => apply(i + 1)}>
+              Apply only {i ? `steps 1–${i + 1}` : 'step 1'}
+            </button>
+          ))}
           <strong>
             Plants: {preview.diff.plants.join(' → ')} · Checks: {preview.diff.checks.join(' → ')}
           </strong>
@@ -212,7 +253,7 @@ function LinkPreview({
         {!error &&
           (preview
             ? preview.parsed.commands.length > 0 && (
-                <button disabled={busy} class="primary" onClick={apply}>
+                <button disabled={busy} class="primary" onClick={() => apply()}>
                   {plan ? 'Save as a new garden' : 'Apply'}
                 </button>
               )

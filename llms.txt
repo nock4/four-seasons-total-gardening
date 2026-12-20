@@ -3,6 +3,8 @@
 > Free, open-source browser app for designing native gardens (Michigan first), by hand or
 > by prompting AI. Every edit is a typed JSON command validated by one rules engine.
 
+For a bigger change, use start_plan_session, add_step, get_session_state and finish_session. Review checks, hazards, budget and pictures together. Only the gardener approves. For paste, return one JSON object with goal and ordered steps (note and commands each).
+
 ## Desktop agents
 
 [Use a desktop AI app](https://four-seasons-total-gardening.pages.dev/agents/LOCAL-MCP.md) with a saved garden. Call get_checks before critique. Use render_plan_png for a picture and key. Ask before writing a proposal copy.

@@ -1,4 +1,6 @@
 import { phaseSummary } from './review';
+import { startPlan, type Intent, type PlanSession } from '@fstg/engine';
+import { progress, finish, addStep, combined } from './planning';
 import { phaseCommand, validLimits, phaseBeds, split } from '../core/phases';
 import { sitePrep } from '../core/prep';
 import { neighbourCheck } from '../core/neighbour';
@@ -65,7 +67,39 @@ const ages = ['year1', 'year3', 'mature'];
 const views = ['whole', 'month', 'bed', 'rect', 'winter-ink'];
 const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) <= 10000;
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
+const strings = { type: 'array', items: { type: 'string' } };
 const definitions = {
+  start_plan_session: [
+    'Start or replace a scratch plan. Budget covers the whole high plant estimate. Use bed/lawn IDs. Example: {"goal":"More flowers","constraints":{"budget":800},"todo":["Plant the border"]}',
+    object(
+      {
+        goal: { type: 'string' },
+        todo: strings,
+        constraints: object({
+          budget: { type: 'number', minimum: 0 },
+          upkeep: { type: 'string', enum: ['low', 'medium', 'high'] },
+          keepZones: strings,
+          mustInclude: strings,
+          avoid: strings,
+          kidPetSafe: { type: 'boolean' },
+          phase: { type: 'string' },
+        }),
+      },
+      ['goal'],
+    ),
+  ],
+  add_step: [
+    'Check one batch on scratch. Fix refused steps before continuing. Example: {"note":"A seat","commands":[{"type":"placeObject","object":{"id":"seat","typeId":"bench","at":[2,3],"rotation":0}}]}',
+    object(
+      {
+        note: { type: 'string' },
+        commands: { type: 'array', items: { type: 'object' }, minItems: 1, maxItems: 60 },
+      },
+      ['note', 'commands'],
+    ),
+  ],
+  get_session_state: ['Read accepted steps, tasks left, checks and budget. Example: {}'],
+  finish_session: ['Review the complete proposal and pictures. Never apply. Example: {}'],
   suggest_rhythms: [
     'Compare the same plants and counts. Pin group IDs. Preview one commands array with propose_changes. Example: {"bedId":"walk-bed"}',
     object({ bedId: { type: 'string' }, pins: { type: 'array', items: { type: 'string' } } }, [
@@ -162,8 +196,14 @@ const definitions = {
 export type ToolName = keyof typeof definitions;
 export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
   const [description, inputSchema = object()] = definitions[name];
-  const write =
-    name === 'propose_phasing' || name === 'propose_changes' || name === 'undo_last_ai_change';
+  const write = [
+    'start_plan_session',
+    'add_step',
+    'finish_session',
+    'propose_phasing',
+    'propose_changes',
+    'undo_last_ai_change',
+  ].includes(name);
   return {
     name,
     description: `Plan units: metres, x east, y south. ${description}`,
@@ -173,6 +213,7 @@ export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
 });
 
 interface Host {
+  proposal?: (s: PlanSession) => Promise<Record<string, unknown>>;
   session(): Session | null;
   picture?: typeof picture;
   data: AiData;
@@ -214,6 +255,7 @@ function search(f: Record<string, unknown>) {
 
 /** Results cross a JSON boundary even for page JS. Never hand out a live store or schema reference. */
 export function createAgent(host: Host) {
+  let scratch: PlanSession | undefined;
   const render = host.picture ?? picture;
   async function invoke(
     name: ToolName,
@@ -241,6 +283,33 @@ export function createAgent(host: Host) {
     if (!s) return { error: 'Open a garden first.' };
     const { project, report } = s;
     switch (name) {
+      case 'start_plan_session':
+      case 'add_step':
+      case 'get_session_state':
+      case 'finish_session': {
+        try {
+          if (name === 'start_plan_session')
+            scratch = startPlan(project, input as Intent, host.data.ctx);
+          if (!scratch || scratch.base !== project)
+            return { error: 'Start a plan session for this garden first.' };
+          const previous = scratch;
+          if (name === 'add_step') scratch = addStep(previous, input, host.data);
+          if (name !== 'finish_session') return progress(scratch, previous);
+          const result = finish(scratch, host.data);
+          if (result.violations.length)
+            return { ...result, error: 'Resolve the remaining constraints first.' };
+          const pair =
+            typeof document === 'undefined' && !host.picture
+              ? {}
+              : { before: render(s, host.data.ctx), after: render(scratch, host.data.ctx) };
+          if (host.proposal) return { ...result, ...pair, ...(await host.proposal(scratch)) };
+          if (!host.review(combined(scratch, host.data), signal))
+            return { error: 'Close any other preview and try again.' };
+          return { ...result, ...pair, status: 'preview' };
+        } catch (e) {
+          return { error: (e as Error).message };
+        }
+      }
       case 'get_plan_summary':
         return { summary: projectSummary(project, report, host.data) };
       case 'get_checks':
