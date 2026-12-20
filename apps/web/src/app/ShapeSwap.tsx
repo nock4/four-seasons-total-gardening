@@ -7,6 +7,31 @@ import { previewCommands, diffPlans } from '../core/ai';
 import { useStore, setState, ctx, allSpecies, toast } from './store';
 import { FormMark } from './FormMark';
 import './shapeSwap.css';
+function heightChange(diff: number, feet: boolean) {
+  const amount = Math.round(Math.abs(diff) * (feet ? 1 / 0.0254 : 100));
+  return amount
+    ? `${amount} ${feet ? 'in' : 'cm'} ${diff > 0 ? 'taller' : 'shorter'}`
+    : 'Same height';
+}
+function shapeCopy(plant: Species, tag: string | undefined, near: string[]) {
+  if (!tag) return 'Shape not checked.';
+  const label = (t: string) => (t === 'button' ? 'round-button' : t.replaceAll('-', ' '));
+  const contrasts = [...new Set(near)]
+    .filter((t) => t !== tag)
+    .map((t) =>
+      t === 'tuft' ? 'grassy tufts' : t === 'groundcover' ? 'groundcover' : `${label(t)}s`,
+    );
+  const same = tag === plant.form.shape?.tags[0];
+  return (
+    (same
+      ? `Same ${label(tag)} shape as ${plant.commonName}`
+      : `${plant.commonName} gives way to a ${label(tag)} shape`) +
+    (contrasts.length
+      ? `; ${same ? 'keeps contrast' : 'contrasts'} with nearby ${contrasts.join(' and ')}`
+      : '') +
+    '.'
+  );
+}
 
 export function ShapeSwap({ plant, item }: { plant: Species; item?: string }) {
   const st = useStore(),
@@ -117,23 +142,22 @@ export function ShapeSwap({ plant, item }: { plant: Species; item?: string }) {
                 <strong>{c.name}</strong>
               </div>
               <p>
-                {c.shared && c.shared !== c.shape?.tags[0]
-                  ? `${c.shape?.tags[0]} with ${c.shared} accents`
-                  : c.reasons[0]}
-                {result.neighbours.length
-                  ? ` beside ${result.neighbours.map((n) => n.shape.tags[0]).join(', ')}`
-                  : ''}
-                .
+                {shapeCopy(
+                  plant,
+                  c.shape?.tags[0],
+                  result.neighbours.map((n) => n.shape.tags[0]!),
+                )}
               </p>
               <p>{facts(c)}</p>
               <p>
-                Badges:{' '}
-                {c.added.length + c.lost.length
-                  ? [
-                      ...c.added.map((b) => `adds ${b.label}`),
-                      ...c.lost.map((b) => `loses ${b.label}`),
-                    ].join(', ')
-                  : 'unchanged'}
+                {[
+                  heightChange(c.height - plant.size.height, st.units === 'ft'),
+                  ...result.original.bloom
+                    .filter((m) => !c.bloom.includes(m))
+                    .map((m) => `no ${MONTHS[m - 1]} bloom recorded`),
+                  ...c.added.map((b) => `adds ${b.label}`),
+                  ...c.lost.map((b) => `loses ${b.label}`),
+                ].join(' · ')}
               </p>
               <p class="swap-risk">{c.safety}</p>
               <button class="primary" onClick={() => propose(c.id, c.name, c.safety)}>

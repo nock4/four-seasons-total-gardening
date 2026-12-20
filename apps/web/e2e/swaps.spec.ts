@@ -40,6 +40,10 @@ test('Find a swap compares forms and previews only', async ({ page }, info) => {
   await expect(choice).toContainText(first.name);
   await expect(choice.locator('svg').nth(1)).toBeVisible();
   await expect(choice).toContainText('Toxicity');
+  await expect(page.locator('.infocard footer')).toBeHidden();
+  await expect(choice).toContainText(/shorter|taller|Same height/);
+  await expect(page.locator('dialog.shape-swap')).not.toContainText('Minnesota special concern');
+  await page.locator('.swap-choice').nth(1).getByText('Preview swap').click({ trial: true });
   await shot('swap');
   await choice.getByText('Preview swap').click();
   const preview = page.locator('.ai-preview').first();

@@ -1,5 +1,6 @@
 import { contains, pointOnSurface, shapeOf } from '@fstg/engine';
 import { species } from '@fstg/region-us-mi-se';
+import { michiganCaution } from './card';
 import type { Project, Species, Vec2 } from '@fstg/schemas';
 import {
   plantFit,
@@ -25,7 +26,7 @@ export function safety(s: Species) {
   return [
     (s.toxic.toxic === true ? 'Toxic: keep away from pets and children' : 'Toxicity not checked') +
       safetyNote(s.toxic.note),
-    ...(s.cautions?.map((c) => c.text) ?? []),
+    ...(s.cautions?.map((c) => michiganCaution(c.text)) ?? []),
   ].join('. ');
 }
 function profile(s: Species) {
