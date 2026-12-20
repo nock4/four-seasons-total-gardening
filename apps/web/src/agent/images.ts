@@ -239,7 +239,9 @@ export function drawPlan(
         q.at,
         Math.max(
           4 / k,
-          (byId.get(q.speciesId)?.size.spread ?? 0.4) * (q.kind === 'woody' ? 0.5 : 0.25),
+          q.id.startsWith('rhythm-group-')
+            ? (byId.get(q.speciesId)?.size.spacing ?? 0.4) * 0.48
+            : (byId.get(q.speciesId)?.size.spread ?? 0.4) * (q.kind === 'woody' ? 0.5 : 0.25),
         ),
       ),
       1,

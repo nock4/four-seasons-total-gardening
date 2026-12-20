@@ -121,6 +121,7 @@ export interface AiPreview {
 
 export interface State {
   winterBed?: number;
+  rhythmBed?: string;
   agentConnected?: boolean;
   screen: 'start' | 'editor' | 'wizard' | 'starters' | 'firstrun' | 'summary';
   session: Session | null;

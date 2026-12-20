@@ -123,7 +123,14 @@ function menuItems(withAll: boolean): Item[] {
   const out: Item[] = [];
   const bed = s.session?.project.planting.beds.findIndex((b) => b.id === s.selected) ?? -1;
   if (bed >= 0 && !s.aiPreview)
-    out.push({ key: 'winter', label: 'Winter ink', run: () => setState({ winterBed: bed + 1 }) });
+    out.push(
+      {
+        key: 'rhythm',
+        label: 'Try another rhythm',
+        run: () => setState({ rhythmBed: s.selected! }),
+      },
+      { key: 'winter', label: 'Winter ink', run: () => setState({ winterBed: bed + 1 }) },
+    );
   if (has) {
     out.push({ key: 'dup', label: 'Duplicate', hint: '⌘D', run: () => duplicateSelected() });
     out.push({ key: 'copy', label: 'Copy', hint: '⌘C', run: copySelected });

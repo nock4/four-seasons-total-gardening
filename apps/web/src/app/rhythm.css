@@ -1,0 +1,101 @@
+dialog.rhythm {
+  margin: auto;
+  width: min(96vw, 1050px);
+  max-height: 94dvh;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 20px;
+  overscroll-behavior: contain;
+  font-size: 15px;
+}
+.rhythm::backdrop {
+  background: #302b2680;
+}
+.rhythm-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.rhythm-plans button {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  white-space: normal;
+  background: var(--paper);
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.rhythm button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background: var(--sage-soft);
+}
+.rhythm-plans em {
+  font:
+    italic 25px 'Xanh Mono',
+    monospace;
+  text-transform: capitalize;
+}
+.rhythm canvas {
+  width: 100%;
+  height: min(40dvh, 340px);
+  object-fit: contain;
+}
+.rhythm-pins,
+.rhythm-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rhythm-choice {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  gap: 14px;
+}
+.rhythm h3 {
+  font-size: 16px;
+  margin: 14px 0 8px;
+}
+.rhythm button {
+  min-height: 42px;
+}
+@media (max-width: 600px) {
+  dialog.rhythm {
+    padding: 12px;
+  }
+  .rhythm-plans {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .rhythm-plans button {
+    padding: 6px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .rhythm canvas {
+    height: 16dvh;
+  }
+  .rhythm-plans em {
+    font-size: 20px;
+  }
+  .rhythm h2 {
+    font-size: 19px;
+  }
+  .rhythm-choice {
+    font-size: 14px;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .rhythm-pins button {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+}

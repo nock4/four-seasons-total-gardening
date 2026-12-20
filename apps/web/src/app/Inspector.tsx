@@ -389,6 +389,9 @@ function BedInspector({ id }: { id: string }) {
         Mulch at {u === 'ft' ? '2 in' : '5 cm'}:{' '}
         {volumeText(materials(area(shapeOf(poly)), DEFAULT_DEPTH[u]), u)}
       </p>
+      {bed && !st.aiPreview && (
+        <button onClick={() => setState({ rhythmBed: id })}>Try another rhythm</button>
+      )}
       {bed && (
         <label class="field insp-field insp-name">
           Bed name

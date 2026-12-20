@@ -422,6 +422,9 @@ export function Details() {
         )}
         {loc.collection === 'planting.beds' && cond && (
           <div class="conds">
+            {!st.aiPreview && (
+              <button onClick={() => setState({ rhythmBed: id })}>Try another rhythm</button>
+            )}
             <h3>Conditions here</h3>
             <p>
               {cond.sunHours !== undefined
