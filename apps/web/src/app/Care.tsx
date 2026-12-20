@@ -1,3 +1,5 @@
+import { usePhaseFilter } from './Phases';
+import { carePlan, plantsInPlan } from '../core/care';
 import { prepBeds, type PrepBed } from '../core/prep';
 import { Label } from './Catalogue';
 /**
@@ -110,16 +112,27 @@ import { ctx } from './store';
 
 export function CareSheet() {
   const p = useStore().session!.project;
-  const plan = useCare();
-  const beds = useMemo(() => plantingRecord(p, ctx, speciesById), [p]);
+  const { phase, filter } = usePhaseFilter();
+  const all = useCare();
+  const ids = new Set(phase?.beds.flatMap((b) => b.groups.map((g) => g.id)));
+  const plan = phase
+    ? carePlan(
+        plantsInPlan(p, speciesById).filter((x) => ids.has(x.id)),
+        { roadSalt: !!p.site.defaults.roadSalt },
+      )
+    : all;
+  const beds = useMemo(() => plantingRecord(p, ctx, speciesById), [p]).filter(
+    (b) => !phase || phase.beds.some((a) => a.id === b.id),
+  );
   const tabs = ['Calendar', 'Planting record', 'Seedling guide', 'Plant tags'];
   const [tab, show] = useState(0),
     [year, select] = useState(0);
   const prefix = `fstg.record.${p.id}.`;
-  const [date, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
+  const [customDate, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
+  const date = phase ? phase.date + '-05-15' : customDate;
   const start = date || `${new Date().getFullYear()}-05-01`;
   const prep = prepBeds(p, date)
-    .filter((b) => b.info)
+    .filter((b) => b.info && (!phase || phase.beds.some((a) => a.id === b.id)))
     .sort((a, b) => a.start.localeCompare(b.start));
   const months = careYears(plan, Number(start.slice(5, 7)))[year]!.months;
   const safety = new Map(
@@ -155,7 +168,11 @@ export function CareSheet() {
       </div>
       <header class="kit">
         <Label title="Year one" />
-        <h1>{tabs[tab]}</h1>
+        <h1>
+          {tabs[tab]}
+          {phase && ' · Year ' + phase.year}
+        </h1>
+        {filter}
         <nav class="no-print" aria-label="Year one">
           {tabs.map((t, i) => (
             <button aria-pressed={i === tab} onClick={() => show(i)}>
@@ -168,6 +185,7 @@ export function CareSheet() {
             Planting date{' '}
             <input
               type="date"
+              disabled={!!phase}
               min="1900-01-01"
               max="9996-12-31"
               value={date}

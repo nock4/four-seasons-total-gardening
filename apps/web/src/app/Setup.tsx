@@ -84,6 +84,7 @@ export function Setup() {
           {choice === 2 ? 'Gem' : 'Project'} each time.
         </li>
       </ol>
+      <p>With browser tools, ask your AI to fit the plan to $1,000 a year.</p>
       {vendor.extra && <p>{vendor.extra}</p>}
       <p>To save a text copy for later, tap Download instructions.</p>
       <div class="ai-row">

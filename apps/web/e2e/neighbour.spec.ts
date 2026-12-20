@@ -44,6 +44,10 @@ test('Good-neighbour kit: city, heights, print and preview', async ({ page }, in
     ['Square · 6 in', 'square', 432, 432],
   ] as const) {
     await button(size).click();
+    if (file === 'letter') {
+      await page.locator('.yard-sign').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await shot('sign');
+    }
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.yard-sign')).toBeVisible();
     await expect(page.locator('.yard-sign ellipse').first()).toHaveAttribute('fill', '#b9c8d3');

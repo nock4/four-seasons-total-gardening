@@ -1,0 +1,219 @@
+import { useMemo, useState } from 'preact/hooks';
+import { bbox } from '@fstg/engine';
+import {
+  phaseBeds,
+  phaseCommand,
+  savedSchedule,
+  moveBed,
+  split,
+  validLimits,
+  type Schedule,
+} from '../core/phases';
+import { costRange } from '../core/units';
+import { ctx, speciesById, useStore, run, setState } from './store';
+import './phases.css';
+export const tint = (year: number) =>
+  ['#e5ad38', '#739cc3', '#db837b', '#71ae91', '#ac90c2'][(year - 1) % 5]!;
+export function useYears() {
+  const p = useStore().session!.project;
+  return useMemo(() => {
+    const s = savedSchedule(p);
+    return s ? split(phaseBeds(p, ctx, speciesById), s).years : [];
+  }, [p]);
+}
+export function usePhaseFilter(buy = false) {
+  const years = useYears(),
+    [n, set] = useState(0);
+  const phase = years.find((y) => y.year === n);
+  return {
+    phase,
+    filter: years.length > 0 && (
+      <label class="phase-filter no-print">
+        Phase{' '}
+        <select value={n} onChange={(e) => set(+e.currentTarget.value)}>
+          <option value={0}>All years</option>
+          {years.map((y) => (
+            <option value={y.year}>
+              {buy ? 'Buy for ' : ''}Year {y.year} only
+            </option>
+          ))}
+        </select>
+      </label>
+    ),
+  };
+}
+export function Phases() {
+  const p = useStore().session!.project;
+  const beds = useMemo(() => phaseBeds(p, ctx, speciesById), [p]);
+  const [s, set] = useState<Schedule>(
+    () =>
+      savedSchedule(p) ?? {
+        startYear: new Date().getFullYear() + 1,
+        budget: 1000,
+        hours: 0,
+        priority: 'front',
+        moves: [],
+      },
+  );
+  const { years, warning } = split(beds, s),
+    valid = validLimits(s);
+  const [x, y, r, t] = bbox(p.site.lot);
+  function field(k: 'budget' | 'hours' | 'startYear', text: string) {
+    return (
+      <label>
+        {text}
+        <input
+          type="number"
+          min="0"
+          value={s[k] || ''}
+          placeholder="No limit"
+          onInput={(e) => set({ ...s, [k]: Number(e.currentTarget.value), moves: [] })}
+        />
+      </label>
+    );
+  }
+  const colour = (id: string) =>
+    tint(years.find((a) => a.beds.some((b) => b.id === id))?.year ?? 0);
+  return (
+    <div class="print-sheet phase-sheet">
+      <div class="print-bar no-print">
+        <button onClick={() => setState({ dialog: null })}>Back</button>
+        <button
+          class="primary"
+          disabled={!valid || !beds.length}
+          onClick={() => {
+            if (run([phaseCommand(s)], 'Phase plan'))
+              setState({ dialog: null, view: 'plan', phaseMode: true, sheetOpen: false });
+          }}
+        >
+          Save & show phases
+        </button>
+        <button disabled={!valid || !beds.length} onClick={() => window.print()}>
+          Print phase plan
+        </button>
+      </div>
+      <main>
+        <section>
+          <h1>Phase it</h1>
+          <div class="phase-fields no-print">
+            {field('budget', 'Yearly budget ($)')}
+            {field('hours', 'Hours per year')}
+            {field('startYear', 'Planting starts')}
+            <label>
+              First bed
+              <select
+                value={s.priority}
+                onChange={(e) =>
+                  set({
+                    ...s,
+                    priority: e.currentTarget.value === 'front' ? 'front' : 'impact',
+                    moves: [],
+                  })
+                }
+              >
+                <option value="front">Street side</option>
+                <option value="impact">Largest area</option>
+              </select>
+            </label>
+          </div>
+          <p>
+            Each year covers fall prep and the following spring planting. Estimates use the higher
+            plant price to fit whole beds, plus materials set in Site prep.
+          </p>
+          <details>
+            <summary>How we estimate hours</summary>Allow 2 hours per 100 sq ft for prep, then 5
+            minutes per small plant, 20 per shrub and 60 per tree. Round up per bed. No paid labor
+            or upkeep included.
+          </details>
+          {valid && beds.length > 0 && (
+            <svg
+              class="phase-map"
+              viewBox={`${x - 1} ${y - 1} ${r - x + 2} ${t - y + 2}`}
+              aria-label="Phase plan"
+            >
+              <polygon
+                points={p.site.lot.join(' ')}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="0.15"
+              />
+              {p.site.house && <polygon points={p.site.house.footprint.join(' ')} fill="#d4cabe" />}
+              {p.planting.beds.map((b) => (
+                <polygon
+                  points={b.polygon.join(' ')}
+                  fill={colour(b.id) ?? '#ddd'}
+                  stroke="currentColor"
+                  stroke-width="0.08"
+                />
+              ))}
+            </svg>
+          )}
+        </section>
+        <section>
+          <h2>Phase plan</h2>
+          {!valid ? (
+            <p>Enter a budget or hours and a year from 2000 to 2200.</p>
+          ) : !beds.length ? (
+            <p>Plant a bed or choose a prep method first.</p>
+          ) : (
+            <>
+              <p class="no-print">
+                Drag a bed or choose its year. Changing limits or priority resets moves.
+              </p>
+              {warning && <p role="alert">{warning}</p>}
+              {years.map((a) => (
+                <article
+                  key={a.year}
+                  style={{ borderColor: tint(a.year) }}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const id = e.dataTransfer?.getData('application/x-bed');
+                    if (beds.some((b) => b.id === id)) set(moveBed(s, id!, a.year));
+                  }}
+                >
+                  <h3>
+                    Year {a.year} · {a.date}
+                  </h3>
+                  <b>
+                    {costRange(a.low, a.high)} · {a.hours} h estimated
+                  </b>
+                  <p>
+                    {a.count} plants · {Math.round(a.ft)} sq ft · Plant May–June
+                  </p>
+                  {a.over && <strong>Over your yearly limit</strong>}
+                  {a.beds.map((b) => (
+                    <div
+                      draggable
+                      key={b.id}
+                      onDragStart={(e) => e.dataTransfer?.setData('application/x-bed', b.id)}
+                    >
+                      <span>
+                        {b.name}
+                        <br />
+                        <small>
+                          Start prep {b.start}
+                          {!b.method && ' · materials excluded'}
+                        </small>
+                      </span>
+                      <select
+                        class="no-print"
+                        aria-label={`Move ${b.name}`}
+                        value={a.year}
+                        onChange={(e) => set(moveBed(s, b.id, +e.currentTarget.value))}
+                      >
+                        {Array.from({ length: Math.min(1000, years.at(-1)!.year + 1) }, (_, i) => (
+                          <option value={i + 1}>Year {i + 1}</option>
+                        ))}
+                      </select>
+                    </div>
+                  ))}
+                </article>
+              ))}
+            </>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}

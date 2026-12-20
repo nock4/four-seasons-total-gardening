@@ -1,3 +1,4 @@
+import { useYears, tint } from './Phases';
 import { FormMark } from './FormMark';
 import { folio } from './Catalogue';
 /** The 2D plan: SVG drawing of the site and planting, with pan/zoom and the drawing tools. */
@@ -288,6 +289,7 @@ export function PlanCanvas({ month }: { month: number }) {
   const ke = (sid: string) => keyOf.get(sid)?.edge ?? '#555';
   const [keyPref, setKeyPref] = useState<boolean | null>(null);
   // desktop: the plant key lives in the Layers panel, not on the plan
+  const years = useYears();
   const keyShown = key.length > 0 && st.tool === 'select' && !desk;
   const keyOpen = keyShown && (keyPref ?? size.w >= 700);
 
@@ -2019,6 +2021,22 @@ export function PlanCanvas({ month }: { month: number }) {
             ))}
           </g>
 
+          {st.phaseMode &&
+            years.map((y) =>
+              pl.beds
+                .filter((b) => y.beds.some((q) => q.id === b.id))
+                .map((b) => (
+                  <path
+                    data-phase={y.year}
+                    pointer-events="none"
+                    d={polyPath(b.polygon)}
+                    fill={tint(y.year)}
+                    fill-opacity="0.44"
+                    stroke={tint(y.year)}
+                    stroke-width={px(4)}
+                  />
+                )),
+            )}
           {/* utilities */}
           <g style={hit(siteSel)}>
             {site.utilities.map((u) =>
@@ -2216,6 +2234,25 @@ export function PlanCanvas({ month }: { month: number }) {
         )}
         <NorthArrow w={size.w} />
       </svg>
+      {years.length > 0 && (
+        <div class="phase-key">
+          <button
+            aria-pressed={!!st.phaseMode}
+            onClick={() => setState({ phaseMode: !st.phaseMode })}
+          >
+            Phase
+          </button>
+          {st.phaseMode &&
+            years.map((y) => (
+              <span
+                style={{ borderColor: tint(y.year) }}
+                title={y.beds.map((b) => b.name).join(', ')}
+              >
+                Year {y.year}
+              </span>
+            ))}
+        </div>
+      )}
       {/* desktop selection layer: its own SVG over the plan, so hover, handles, guides and
           the marquee redraw only this small layer, never the whole plan */}
       {desk && !st.aiPreview && (

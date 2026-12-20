@@ -1,3 +1,5 @@
+import { usePhaseFilter } from './Phases';
+import { purchases } from '../core/phases';
 import { PrepPages, PrepShopping } from './Prep';
 import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
@@ -95,7 +97,8 @@ export function PrintSheet() {
   const u = st.units;
   const c = compute(p, ctx);
   const key = plantKey(p, t, speciesById);
-  const rows = t ? plantList(p, t, c, speciesById, key) : [];
+  const { phase, filter } = usePhaseFilter(true);
+  const rows = t ? plantList(p, t, c, speciesById, purchases(key, phase)) : [];
   const style = allStyles.find((s) => s.id === p.styleId);
   const plan = p.starter ? allStarters.find((x) => x.id === p.starter!.id) : undefined;
   const beds = installPlan(p, c, key, u, (tid) => objectTypeById.get(tid)?.name ?? tid);
@@ -116,6 +119,7 @@ export function PrintSheet() {
         <button onClick={() => setState({ dialog: 'prep', prepBed: undefined })}>
           Get the ground ready
         </button>
+        <button onClick={() => setState({ dialog: 'phases' })}>Phase plan</button>
         <BuyLink />
         <p class="muted small">
           In the print window, choose “Save as PDF” as the printer to keep a copy.
@@ -158,9 +162,12 @@ export function PrintSheet() {
             </li>
           ))}
         </ul>
-        <h2>Plant list</h2>
+        {filter}
+        <h2 class="shopping-title">
+          Plant list{phase && ' · Year ' + phase.year + ' · ' + phase.count + ' plants'}
+        </h2>
         <ShoppingNote />
-        <PrepShopping />
+        <PrepShopping phase={phase} />
         <PlantTable rows={rows} u={u} />
         <ul class="small notes">
           {rows.some((r) => r.bulb) && (

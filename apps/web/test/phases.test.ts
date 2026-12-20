@@ -2,6 +2,14 @@ import { expect, it } from 'vitest';
 import { contextFromPack, totals } from '@fstg/engine';
 import { species, rules, styles, objects } from '@fstg/region-us-mi-se';
 import { buildDemo } from '../src/core/demo';
+import { phaseCommand, savedSchedule } from '../src/core/phases';
+import { openSession, applyCommands, undo } from '../src/core/session';
+it('undo restores the exact plan and site after scheduling', () => {
+  const result = applyCommands(openSession(p, ctx), [phaseCommand(s)], 'Phase plan', ctx);
+  if (!result.ok) throw Error(result.error);
+  expect(savedSchedule(result.session.project)).toEqual(s);
+  expect(undo(result.session, ctx).project).toEqual(p);
+});
 import { phaseBeds, split, moveBed, purchases, type Schedule } from '../src/core/phases';
 import { plantKey } from '../src/core/key';
 const ctx = contextFromPack(species, rules, styles, objects),
