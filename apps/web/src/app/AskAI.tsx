@@ -115,7 +115,22 @@ function loadByo(): { baseUrl: string; model: string; key: string; remember: boo
   return { ...BYO_DEFAULT, key: '', remember: false };
 }
 
+import { PlanReview } from './PlanReview';
+import { combined, replay } from '../agent/planning';
+import { auditPlan } from '@fstg/engine';
+import { extractJson } from '../core/ai';
 export function AskAI() {
+  const [big, setBig] = useState(false);
+  const [budget, setBudget] = useState('');
+  const [keepZones, setKeep] = useState<string[]>([]);
+  const [safe, setSafe] = useState(false);
+  const [low, setLow] = useState(false);
+  const constraints = {
+    budget: budget ? Number(budget) : undefined,
+    keepZones,
+    kidPetSafe: safe,
+    upkeep: low ? ('low' as const) : undefined,
+  };
   const st = useStore();
   const s = st.session!;
   const [ask, setAsk] = useState('');
@@ -129,13 +144,36 @@ export function AskAI() {
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const [short, setShort] = useState(false);
   const [include, setInclude] = useState(true);
-  const brief = useMemo(
+  const simple = useMemo(
     () => buildBrief(ask, s.project, s.report, AI_DATA, short),
     [ask, s.project, s.report, short],
   );
+  const brief = big
+    ? `${simple}\n\nPLAN A BIGGER CHANGE. Replace the normal reply format (including rule 1) with one JSON object: {"goal":${JSON.stringify(ask)},"steps":[{"note":"Explain this step","commands":[]}]}. Give 1–12 ordered steps with at least one command each, 60 commands total at most. Check each step against ${JSON.stringify(constraints)}. Budget is the high estimate in USD for all plants, including existing ones. Leave keepZones unchanged. Review hazards and the goal before replying. I will decide what to apply.`
+    : simple;
   const preview = st.aiPreview;
 
   const check = (text = reply) => {
+    if (big) {
+      setFixCopied(false);
+      try {
+        const value = extractJson(text) as { goal?: unknown; steps?: unknown };
+        if (typeof value?.goal !== 'string' || !ask.trim())
+          throw Error('Add your goal and paste one JSON reply with goal and steps.');
+        const plan = replay(s.project, { goal: ask, constraints }, value.steps, AI_DATA);
+        setParsed(null);
+        setState({ aiPreview: combined(plan, AI_DATA), toast: null });
+      } catch (e) {
+        setState({ aiPreview: null });
+        setParsed({ ...parseReply('', s.project, AI_DATA), errors: [(e as Error).message] });
+      }
+      requestAnimationFrame(() =>
+        document
+          .querySelector('.ask-ai .ai-preview, .ask-ai .ai-errors')
+          ?.scrollIntoView({ block: 'start' }),
+      );
+      return;
+    }
     if (/^(https?:\/\/[^#]+)?#\/(propose|plan)\b/.test(text.trim()))
       return void import('./LinkPreview').then((m) => m.showLink(text.trim(), true));
     const r = parseReply(text, s.project, AI_DATA);
@@ -182,19 +220,7 @@ export function AskAI() {
   return (
     <section class="ask-ai" aria-label="Ask an AI">
       <h2>Ask an AI</h2>
-      <p class="muted small">
-        Using an AI browser agent? It can read this plan and suggest changes; you approve each one.
-      </p>
-      <details class="ai-byo">
-        <summary>Use a desktop AI app</summary>
-        <p>
-          Save a copy of your garden to a file. Claude Desktop, Codex, Hermes or Cursor can check
-          the plan and suggest changes in a separate copy.
-        </p>
-        <a href="/agents/LOCAL-MCP.md" target="_blank" rel="noopener noreferrer">
-          Set up the desktop connection
-        </a>
-      </details>
+
       <ol class="ai-guide" aria-label="How it works">
         <li>
           <b>1</b> Copy your request
@@ -208,24 +234,38 @@ export function AskAI() {
       </ol>
 
       <Setup />
+      <button
+        aria-pressed={big}
+        class="chip"
+        onClick={() => {
+          setBig(!big);
+          setCopied('no');
+          setParsed(null);
+          setState({ aiPreview: null });
+        }}
+      >
+        Plan a bigger change
+      </button>
       <label class="ai-field" for="ai-ask">
-        <span>What would you like?</span>
+        <span>{big ? 'Your goal' : 'What would you like?'}</span>
       </label>
-      <div class="ai-templates" role="group" aria-label="Common requests">
-        {ASK_TEMPLATES.map((t) => (
-          <button
-            key={t.id}
-            class="chip"
-            aria-pressed={ask === t.ask}
-            onClick={() => {
-              setAsk(t.ask);
-              setCopied('no');
-            }}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      {!big && (
+        <div class="ai-templates" role="group" aria-label="Common requests">
+          {ASK_TEMPLATES.map((t) => (
+            <button
+              key={t.id}
+              class="chip"
+              aria-pressed={ask === t.ask}
+              onClick={() => {
+                setAsk(t.ask);
+                setCopied('no');
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
       <textarea
         id="ai-ask"
         class="ai-ask"
@@ -239,6 +279,62 @@ export function AskAI() {
         }}
       />
 
+      {big && (
+        <div
+          class="plan-form small"
+          onChange={() => {
+            setCopied('no');
+            setState({ aiPreview: null });
+          }}
+        >
+          <label>
+            Plant budget ($){' '}
+            <input
+              type="number"
+              min="0"
+              placeholder="Optional"
+              value={budget}
+              onInput={(e) => setBudget(e.currentTarget.value)}
+            />
+          </label>
+          <span class="muted">High estimate for the whole garden, including existing plants.</span>
+          <strong>Keep unchanged</strong>
+          {[...s.project.planting.beds, ...s.project.planting.lawn].map((b, i) => (
+            <label>
+              <input
+                type="checkbox"
+                checked={keepZones.includes(b.id)}
+                onChange={(e) =>
+                  setKeep(
+                    e.currentTarget.checked
+                      ? [...keepZones, b.id]
+                      : keepZones.filter((id) => id !== b.id),
+                  )
+                }
+              />
+              {i < s.project.planting.beds.length
+                ? `Bed ${String(i + 1).padStart(2, '0')} · ${s.project.planting.beds[i]?.label || b.id}`
+                : `Lawn · ${b.id}`}
+            </label>
+          ))}
+          <label>
+            <input
+              type="checkbox"
+              checked={low}
+              onChange={(e) => setLow(e.currentTarget.checked)}
+            />
+            Low upkeep for generated beds
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={safe}
+              onChange={(e) => setSafe(e.currentTarget.checked)}
+            />
+            Kids and pets: skip flagged or unchecked additions
+          </label>
+        </div>
+      )}
       <label class="ai-short small">
         <input
           type="checkbox"
@@ -374,6 +470,18 @@ export function AskAI() {
 
       {preview && <PreviewSummary />}
 
+      <h3>Other ways to use AI</h3>
+      <details class="ai-byo">
+        <summary>Use a desktop AI app</summary>
+        <p>Advanced: needs a desktop AI app and a one-time setup</p>
+        <a href="/agents/LOCAL-MCP.md" target="_blank" rel="noopener noreferrer">
+          Set up the desktop connection
+        </a>
+      </details>
+      <details class="ai-byo">
+        <summary>Use a browser agent</summary>
+        <p>It can read this plan and suggest changes. You decide what to apply.</p>
+      </details>
       <details class="ai-byo">
         <summary>Expert: use my own API key</summary>
         <p class="warn small">
@@ -553,7 +661,8 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
   const p = st.aiPreview;
   if (!p) return null;
   const d = p.diff;
-  const nothing = !d.added.length && !d.removed.length && !d.changed.length;
+  const nothing = !p.plan && !d.added.length && !d.removed.length && !d.changed.length;
+  const blocked = p.plan && auditPlan(p.plan).some((a) => !a.ok);
   const changes = changeList(p, st.session!.project);
   return (
     <div
@@ -576,6 +685,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                     ? 'No changes suggested'
                     : 'Preview of the AI’s changes'}
           </strong>
+          {p.plan && !compact && <PlanReview plan={p.plan} data={AI_DATA} />}
           {p.winterAccent && (
             <p class="small">
               Toxicity not checked.
@@ -667,7 +777,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       <div class="ai-actions">
         <button
           class="primary"
-          disabled={nothing}
+          disabled={nothing || blocked}
           onClick={() => {
             const cur = getState().aiPreview;
             if (!cur || cur !== p) return;
@@ -685,6 +795,24 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
         >
           Apply changes
         </button>
+        {!compact &&
+          p.plan?.steps.slice(1).map((_, i) => {
+            const prefix = replay(p.plan!.base, p.plan!, p.plan!.steps.slice(0, i + 1), AI_DATA);
+            return (
+              <button
+                disabled={auditPlan(prefix).some((a) => !a.ok)}
+                onClick={() => {
+                  if (getState().aiPreview === p)
+                    run(
+                      prefix.steps.flatMap((v) => v.commands),
+                      `AI: ${p.note}`,
+                    );
+                }}
+              >
+                Apply only {i ? `steps 1–${i + 1}` : 'step 1'}
+              </button>
+            );
+          })}
         <button
           onClick={() => {
             setState({ aiPreview: null });

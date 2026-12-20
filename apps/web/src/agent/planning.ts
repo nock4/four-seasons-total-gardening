@@ -1,6 +1,19 @@
 import { advance, auditPlan, startPlan, type PlanSession, type Intent } from '@fstg/engine';
 import type { Project } from '@fstg/schemas';
-import { parseReply, checkCount, type AiData } from '../core/ai';
+import { parseReply, checkCount, diffPlans, type AiData } from '../core/ai';
+export function combined(plan: PlanSession, data: AiData) {
+  const base = startPlan(plan.base, plan, data.ctx);
+  return {
+    plan,
+    project: plan.project,
+    report: plan.report,
+    commands: plan.steps.flatMap((v) => v.commands),
+    note: plan.goal,
+    fixes: [],
+    stale: false,
+    diff: diffPlans(base, plan, data.species, data.ctx),
+  };
+}
 import { checks, designReview } from './review';
 export function addStep(s: PlanSession, input: unknown, data: AiData) {
   const step = input as Record<string, unknown>;

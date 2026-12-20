@@ -108,6 +108,7 @@ export type Panel = 'plants' | 'details' | 'totals' | 'checks' | 'ai';
 
 /** A pasted AI reply being previewed on the plan (nothing applied yet). */
 export interface AiPreview {
+  plan?: import('@fstg/engine').PlanSession;
   rhythmBed?: string;
   winterAccent?: boolean;
   neighbour?: boolean;

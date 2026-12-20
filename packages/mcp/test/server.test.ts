@@ -55,7 +55,7 @@ async function call(name: string, args: Record<string, unknown> = {}, error = fa
   return { data: JSON.parse(first!.text), image };
 }
 it('reads the browser reports and catalog with safety fields', async () => {
-  expect((await client.listTools()).tools).toHaveLength(14);
+  expect((await client.listTools()).tools).toHaveLength(18);
   await call('get_checks', {}, true);
   expect((await call('list_gardens', { dir: '.' })).data.gardens).toEqual([path]);
   expect((await call('open_garden', { path })).data.opened).toBe(path);
@@ -73,6 +73,19 @@ it('reads the browser reports and catalog with safety fields', async () => {
   expect((await call('suggest_rhythms', { bedId: 'front-bed' })).data.alternatives).toBeInstanceOf(
     Array,
   );
+});
+it('finishes a scratch plan with images and a separate proposal', async () => {
+  await call('open_garden', { path });
+  await call('start_plan_session', { goal: 'A resting spot', todo: ['Seat'] });
+  await call('add_step', change);
+  expect((await call('get_session_state')).data.completed).toEqual([change.note]);
+  const { data, image } = await call('finish_session');
+  expect(image?.mimeType).toBe('image/png');
+  expect(data.after.image.imageNumber).toBe(2);
+  expect(read(data.saved)).toContain('seat-test');
+  expect(read(path)).toBe(source);
+  expect(data.link).toContain('#/propose');
+  expect(data.review.calendar).toHaveLength(12);
 });
 it('renders the identical PNG with or without private fields', async () => {
   await call('open_garden', { path });
