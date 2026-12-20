@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest';
+import { it, expect, beforeAll } from 'vitest';
 import {
   area,
   minRotatedRect,
@@ -14,8 +14,14 @@ import { showcase } from '../src/core/showcase';
 import { previewCommands } from '../src/core/ai';
 import { openStarter, plantedStarter } from '../src/core/starters';
 const ctx = contextFromPack(species, rules, styles, objects, starters);
+// Both distribution checks inspect the same four-bank plan. Build it just once;
+// the larger editable planting can exceed five seconds on a shared CI runner.
+let garden: ReturnType<typeof showcase>;
+beforeAll(() => {
+  garden = showcase(ctx);
+}, 20_000);
 it('threads a native grass matrix through repeated drifts and scattered accents', () => {
-  const p = showcase(ctx);
+  const p = garden;
   const report = validate(p, ctx);
   expect(report.issues.filter((i) => i.severity !== 'info')).toEqual([]);
   const q = report.totals!.quantities;
@@ -50,7 +56,7 @@ it('threads a native grass matrix through repeated drifts and scattered accents'
   expect(repeats.some((d) => d.polygon[0]![1] > 24)).toBe(true);
 });
 it('repeats ribbons on both banks with satellites and open pockets between colonies', () => {
-  const { drifts, beds, plants, scatter } = showcase(ctx).planting;
+  const { drifts, beds, plants, scatter } = garden.planting;
   expect(drifts.length).toBeGreaterThan(34);
   const long = drifts.filter((d) => {
     const [l, w] = minRotatedRect(shapeOf(d.polygon));
