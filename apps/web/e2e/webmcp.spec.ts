@@ -26,7 +26,7 @@ for (const native of [true, false])
       });
     }, native);
     await page.goto('/');
-    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 11 : 0);
+    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 12 : 0);
     await page.getByRole('button', { name: /Explore the demo yard/ }).click();
     await expect(page.locator('.topbar')).toBeVisible();
     const call = (name: ToolName, input: object = {}) =>

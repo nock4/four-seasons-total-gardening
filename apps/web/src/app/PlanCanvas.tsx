@@ -2211,7 +2211,7 @@ export function PlanCanvas({ month }: { month: number }) {
           k={k}
           units={st.units}
           y={desk ? 10 : size.h - 38}
-          maxWidth={size.w - 78}
+          maxWidth={size.w - (desk ? 78 : 112)}
           kinds={pavingKinds}
         />
         {keyShown && (
