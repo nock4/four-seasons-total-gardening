@@ -187,3 +187,33 @@
     gap: 4px;
   }
 }
+
+@media screen and (max-width: 600px) {
+  .care-sheet .kit {
+    padding-inline: 8px;
+  }
+  .kit nav[aria-label] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .kit nav button {
+    min-height: 44px;
+  }
+  .care-sheet .print-bar {
+    gap: 5px;
+  }
+  .care-sheet .print-bar button {
+    font-size: 14px;
+  }
+  .kit p {
+    margin-block: 7px;
+  }
+}
+@media print and (max-width: 500px) {
+  .record-grid {
+    display: block;
+  }
+  .bed-map {
+    max-height: 2.8in;
+  }
+}

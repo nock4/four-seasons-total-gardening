@@ -200,14 +200,16 @@ export function CareSheet() {
                 ].join(', ')}
               </strong>
             )}
-            <p class="small">
-              Sources checked Dec 2026:{' '}
-              {Object.entries(sources).map(([name, url]) => (
-                <a href={url} target="_blank" rel="noreferrer">
-                  {name}{' '}
-                </a>
-              ))}
-            </p>
+            <details>
+              <summary>Sources checked Dec 2026</summary>
+              <p class="small">
+                {Object.entries(sources).map(([name, url]) => (
+                  <a href={url} target="_blank" rel="noreferrer">
+                    {name}{' '}
+                  </a>
+                ))}
+              </p>
+            </details>
           </div>
           {SEASONS.map((s, i) => (
             <section class="sheet care-season" data-testid={`care-${s.id}`}>
@@ -220,7 +222,8 @@ export function CareSheet() {
                 return (
                   <article class="care-month" aria-label={m.name}>
                     <h2>
-                      {m.name}
+                      {m.name}{' '}
+                      {Number(start.slice(0, 4)) + year + Number(n < Number(start.slice(5, 7)))}
                       {n === thisMonth() && <span class="care-nowtag">This month</span>}
                     </h2>
                     <ul class="care-tasks">

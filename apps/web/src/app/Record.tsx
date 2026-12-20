@@ -7,6 +7,27 @@ function BedMap({ bed }: { bed: Beds[number] }) {
   if (!points.length) return null;
   const [x, y, r, b] = bbox(points);
   const radius = Math.max(1, r - x, b - y) / 24;
+  // Move crowded numbers, not the plant locations. Leader lines point back to each mark.
+  const used: number[][] = [];
+  function place(ax: number, ay: number) {
+    for (let i = 0; i < 90; i++) {
+      const offset = i === 0 ? 0 : radius * (1 + Math.ceil(i / 16));
+      const angle = (i * Math.PI) / 8;
+      const cx = ax + offset * Math.cos(angle),
+        cy = ay + offset * Math.sin(angle);
+      if (
+        cx < x ||
+        cx > r ||
+        cy < y ||
+        cy > b ||
+        used.some(([u, v]) => Math.hypot(cx - u!, cy - v!) < 2.2 * radius)
+      )
+        continue;
+      used.push([cx, cy]);
+      return { cx, cy };
+    }
+    return { cx: ax, cy: ay };
+  }
   return (
     <svg
       class="bed-map"
@@ -32,21 +53,37 @@ function BedMap({ bed }: { bed: Beds[number] }) {
         )),
       )}
       {bed.groups.map((g) =>
-        [...g.anchors, ...g.points].map(([cx, cy]) => (
-          <g>
-            <circle
-              cx={cx}
-              cy={cy}
-              r={radius}
-              stroke={g.edge}
-              stroke-width={radius * 0.18}
-              fill="white"
-            />
-            <text x={cx} y={cy + radius * 0.42} text-anchor="middle" font-size={radius * 1.25}>
-              {g.n}
-            </text>
-          </g>
-        )),
+        [...g.anchors, ...g.points].map(([ax, ay]) => {
+          const { cx, cy } = place(ax, ay);
+          return (
+            <g>
+              {(cx !== ax || cy !== ay) && (
+                <>
+                  <line
+                    x1={ax}
+                    y1={ay}
+                    x2={cx}
+                    y2={cy}
+                    stroke="currentColor"
+                    stroke-width={radius * 0.1}
+                  />
+                  <circle cx={ax} cy={ay} r={radius * 0.22} />
+                </>
+              )}
+              <circle
+                cx={cx}
+                cy={cy}
+                r={radius}
+                stroke={g.edge}
+                stroke-width={radius * 0.18}
+                fill="white"
+              />
+              <text x={cx} y={cy + radius * 0.42} text-anchor="middle" font-size={radius * 1.25}>
+                {g.n}
+              </text>
+            </g>
+          );
+        }),
       )}
     </svg>
   );
@@ -82,7 +119,15 @@ export function RecordPages({
                   {b.name} · {date} {text}
                 </span>
               )}
-              {g.safety && <div class="small">{g.safety}</div>}
+              {g.safety && (
+                <div class="small">
+                  {g.safety === 'Toxicity warning' ? (
+                    <strong class="warn">{g.safety}</strong>
+                  ) : (
+                    g.safety
+                  )}
+                </div>
+              )}
               {!tags && (
                 <>
                   <input
@@ -140,7 +185,13 @@ export function Guide({ beds, open }: { beds: Beds; open: () => void }) {
               #{g.n} {g.name}
             </strong>{' '}
             · <em>{g.latin}</em>
-            <div class="small">{g.safety}</div>
+            <div class="small">
+              {g.safety === 'Toxicity warning' ? (
+                <strong class="warn">{g.safety}</strong>
+              ) : (
+                g.safety
+              )}
+            </div>
             {photo ? (
               <figure>
                 <img
