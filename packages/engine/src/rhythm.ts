@@ -177,14 +177,19 @@ export function suggestRhythms(
       low = Math.min(...heights),
       high = Math.max(...heights);
     for (const rhythm of Object.keys(rhythms) as Rhythm[]) {
-      for (const gap of [0.12, 0.07, 0.035]) {
-        let free = buffer(open, -gap);
+      const scattered = rhythm === 'scatter';
+      for (const gap of scattered ? [0.24, 0.18, 0.14] : [0.12, 0.07, 0.035]) {
+        // Leave more grass between islands than at the outside edge.
+        let free = buffer(open, scattered ? -0.08 : -gap);
+        if (scattered)
+          free = difference(
+            free,
+            union(c.drifts.filter((d) => pins.includes(d.id)).map((d) => buffer(d.shape, gap))),
+          );
+        const centres: Vec2[] = [];
         const commands: Command[] = bands.map((d) => ({ type: 'removeItem', id: d.id }));
         const pieces = bands.flatMap((d, index) => {
-          const n =
-            rhythm === 'block'
-              ? 1
-              : Math.min(rhythm === 'scatter' ? 2 : 3, Math.floor(d.count / 6));
+          const n = rhythm === 'block' ? 1 : Math.max(1, Math.min(3, Math.floor(d.count / 6)));
           return Array.from({ length: n }, (_, j) => ({
             d,
             index,
@@ -223,7 +228,7 @@ export function suggestRhythms(
               : rhythm === 'echo'
                 ? layer + 0.16 * Math.sin(j * 2.3 + index * 1.5)
                 : layer;
-          const core = buffer(free, -0.47);
+          const core = buffer(free, scattered ? -0.39 : -0.47);
           let best = Infinity,
             at: Vec2 | undefined;
           for (let i = 0; i < 36; i++)
@@ -232,7 +237,10 @@ export function suggestRhythms(
               const along = vertical ? (a[1] - y) / h : (a[0] - x) / w;
               const score =
                 ((along - u) * (vertical ? h : w)) ** 2 +
-                ((depth(a) - near) / range - v) ** 2 * range ** 2;
+                ((depth(a) - near) / range - v) ** 2 * range ** 2 -
+                (scattered && centres.length
+                  ? 3 * Math.min(3, ...centres.map((q) => dist(a, q)))
+                  : 0);
               if (score < best && contains(core, a) && fits(a)) {
                 best = score;
                 at = a;
@@ -257,6 +265,7 @@ export function suggestRhythms(
             count,
             polygon: exterior(patch),
           });
+          centres.push(at);
           free = difference(free, buffer(patch, gap));
         }
         if (commands.length !== bands.length + pieces.length) continue;

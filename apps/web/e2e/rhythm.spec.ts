@@ -73,6 +73,11 @@ test('compare the same plants, pin, preview, apply and undo', async ({ page }, i
   await expect(pin).toContainText('Pinned');
   await checkCards();
   await expect(dialog.locator('canvas[data-pins="1"]')).toHaveCount(4);
+  await dialog
+    .locator(phone ? '.rhythm-tabs' : '.rhythm-plans')
+    .getByText('scatter', { exact: true })
+    .click();
+  await shot('scatter');
   await shot('pinned');
   await pin.click();
   await dialog
