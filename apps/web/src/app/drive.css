@@ -1,0 +1,93 @@
+.drive-sheet,
+.privacy-page {
+  color: var(--ink);
+  background: var(--paper-2);
+  overflow-wrap: anywhere;
+}
+.privacy-page {
+  max-width: 42rem;
+  margin: auto;
+  padding: clamp(20px, 5vw, 46px);
+  line-height: 1.6;
+  font-size: 16px;
+}
+.privacy-page h1,
+.privacy-page h2 {
+  margin: 24px 0 6px;
+}
+.privacy-page p {
+  margin: 0 0 12px;
+}
+.drive-sheet a,
+.privacy-page a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.drive-sheet {
+  width: min(440px, 92vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+.drive-sheet::backdrop {
+  background: rgb(40 32 23 / 48%);
+}
+.drive-sheet fieldset,
+.drive-files [role='menu'] {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+  border: none;
+  padding: 0;
+}
+.drive-sheet fieldset {
+  margin-top: 14px;
+}
+.drive-sheet p {
+  margin: 0;
+}
+.drive-sheet button,
+.drive-sheet label,
+.drive-files summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+.drive-sheet label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drive-sheet input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--ink);
+}
+.drive-sheet small {
+  margin-top: -12px;
+  color: var(--muted);
+}
+.drive-entry {
+  border-bottom: 1px solid var(--line-strong);
+}
+.drive-entry .link {
+  display: block;
+  text-align: left;
+  font-size: 17px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.drive-files summary {
+  line-height: 44px;
+}
+.menu-wrap .menu[role='menu'] {
+  max-height: calc(100dvh - 86px);
+  overflow: auto;
+}
+.menu-wrap .menu button {
+  flex-shrink: 0;
+}

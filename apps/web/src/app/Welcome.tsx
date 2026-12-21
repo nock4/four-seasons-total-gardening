@@ -181,10 +181,11 @@ export function AboutSheet() {
       </p>
       <h3>Your privacy</h3>
       <p class="small">
-        No accounts, no ads, no analytics, no tracking. Your gardens are kept in this browser and
-        only leave it when you save a file or copy text yourself. The app makes no network requests
-        of its own, with two exceptions, each only when you press its button: the expert “use my own
-        API key” option, and the aerial photo (Site → Aerial photo).
+        No accounts, ads or analytics. Gardens stay in this browser unless you export them, share
+        them or save to your own Google Drive.{' '}
+        <a href="/privacy" target="_blank" rel="noopener">
+          Privacy
+        </a>
       </p>
       <p class="small" data-testid="aerial-privacy">
         Your address never leaves your device except to look it up. It isn't saved anywhere. The

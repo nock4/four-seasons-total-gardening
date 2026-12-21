@@ -163,6 +163,8 @@ export interface State {
   phaseMode?: boolean;
   prepBed?: string | undefined;
   dialog:
+    | 'drive-save'
+    | 'drive-open'
     | 'phases'
     | 'prep'
     | null

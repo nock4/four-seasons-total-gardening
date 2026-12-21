@@ -27,7 +27,10 @@ const Wizard = deferred(() => import('./app/Wizard').then((m) => m.Wizard));
 
 import { installAgent, stopAgent } from './agent/browser';
 import './agent/bar.css';
-installAgent();
+import { Privacy } from './app/Privacy';
+import { Drive } from './app/Drive';
+const privacy = location.pathname === '/privacy';
+if (!privacy) installAgent();
 function App() {
   const st = useStore();
   return (
@@ -39,6 +42,7 @@ function App() {
         </div>
       )}
       <Screen />
+      <Drive />
     </>
   );
 }
@@ -108,7 +112,10 @@ async function boot() {
   };
 }
 
-void boot();
+if (privacy) {
+  document.title = 'Privacy | Four Seasons Total Gardening';
+  render(<Privacy />, document.getElementById('app')!);
+} else void boot();
 
 // Offline: cache the app (and the Michigan plant data bundled in it) so it opens without
 // signal. Production builds only; the dev server always serves fresh files.

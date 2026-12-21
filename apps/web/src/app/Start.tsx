@@ -1,3 +1,4 @@
+import { DriveActions } from './Drive';
 import { GardenWalk, StartWithAI } from './Landing';
 /**
  * Start screen: two big ways in ("Design my yard", "Pick a ready-made plan"), small links
@@ -118,6 +119,9 @@ export function Start() {
               >
                 About
               </button>
+              <a class="link" href="/privacy">
+                Privacy
+              </a>
             </nav>
             {more && (
               <nav id="start-more" class="start-links more" aria-label="More ways to start">
@@ -127,6 +131,7 @@ export function Start() {
                 <button class="link" onClick={() => fileRef.current?.click()}>
                   Open a file
                 </button>
+                <DriveActions />
                 <button class="link" onClick={() => setCreating(true)}>
                   Blank garden
                 </button>

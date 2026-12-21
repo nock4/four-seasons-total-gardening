@@ -15,14 +15,18 @@ export async function importFile(f: File): Promise<boolean> {
     toast(r.errors.slice(0, 3).join(' '), 'error');
     return false;
   }
-  let p = r.project;
-  const existing = await loadProject(p.id).catch(() => null);
+  return openImported(r.project);
+}
+
+export async function openImported(project: Project, source = 'file'): Promise<boolean> {
+  await flushSave();
+  let p = project;
+  const existing = await loadProject(p.id);
   if (existing && JSON.stringify(existing) !== JSON.stringify(projectForDevice(p))) {
     // don't overwrite a different local copy: open the file as a new project
-    p = { ...p, id: makeProjectId(), name: `${p.name} (from file)`.slice(0, 200) };
+    p = { ...p, id: makeProjectId(), name: `${p.name} (from ${source})`.slice(0, 200) };
   }
   p = await keepBackdropOnDevice(p);
-  await flushSave();
   await saveProject(p);
   openProject(p);
   toast(`Opened “${p.name}”.`);
