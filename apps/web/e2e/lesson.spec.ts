@@ -58,6 +58,7 @@ test('practice the six actions in the demo without touching another garden', asy
   await page.clock.setFixedTime(new Date('2026-12-20T12:00:00Z'));
   await page.route(/^https:\/\//, (r) => r.abort());
   await page.goto('/');
+  await shot(page, 'start');
   const start = Date.now();
   let taps = 0;
   const tap = async (l: Locator) => {
@@ -72,6 +73,19 @@ test('practice the six actions in the demo without touching another garden', asy
   await expect(page.getByTestId('month-legend')).toContainText('No winter record yet');
   await expect(button('Fit to screen')).toBeVisible();
   await expect(button('Grid')).toBeVisible();
+  if (phone) {
+    const walk = await page.locator('.hard-walk').first().boundingBox();
+    expect(walk).toBeTruthy();
+    for (const mark of await page.locator('svg.plan [data-marker]').all()) {
+      const m = (await mark.boundingBox())!;
+      expect(
+        m.x + m.width < walk!.x ||
+          m.x > walk!.x + walk!.width ||
+          m.y + m.height < walk!.y ||
+          m.y > walk!.y + walk!.height,
+      ).toBe(true);
+    }
+  }
   await shot(page, 'demo');
   await tap(button('Take the 2-minute tour'));
   const tour = page.getByTestId('tour');
@@ -94,6 +108,21 @@ test('practice the six actions in the demo without touching another garden', asy
     await expect(tour).toContainText(`${n} of 6`);
     await expect(targets[n - 1]!).toBeInViewport();
     await expect(targets[n - 1]!).toHaveCSS(n === 1 ? 'fill' : 'background-color', gold);
+    if (phone)
+      await expect
+        .poll(async () => {
+          const pointer = await page.locator('.tour-pointer').boundingBox();
+          const target = await targets[n - 1]!.boundingBox();
+          if (!pointer || !target) return Infinity;
+          return Math.hypot(
+            pointer.x + pointer.width / 2 - target.x - target.width / 2,
+            Math.min(
+              Math.abs(pointer.y + pointer.height - target.y),
+              Math.abs(pointer.y - target.y - target.height),
+            ),
+          );
+        })
+        .toBeLessThan(16);
     await shot(page, `step${n}`);
   };
   await settlePlan(page);
@@ -140,7 +169,7 @@ test('practice the six actions in the demo without touching another garden', asy
   expect(await bench()).toBe(false);
   await tap(tour.getByText('Year one', { exact: true }));
   await expect(page.getByText(/Tour done/)).toBeInViewport();
-  await expect(page.getByText(/Set a planting date for your schedule/)).toBeVisible();
+  await expect(page.getByText(/Set a planting date for your schedule/)).toBeHidden();
   await shot(page, 'end');
   await tap(button('Start my own garden'));
   await expect(page.getByTestId('firstrun')).toBeVisible();
@@ -152,7 +181,7 @@ test('practice the six actions in the demo without touching another garden', asy
 });
 test('Learn leads to Winter ink and the tip appears once', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Learn', exact: true }).click();
+  await page.getByRole('button', { name: 'How it works', exact: true }).click();
   await expect(page.locator('.learn article')).toHaveCount(11);
   await shot(page, 'learn');
   await audit(page);

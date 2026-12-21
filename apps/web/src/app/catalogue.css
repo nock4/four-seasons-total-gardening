@@ -46,6 +46,7 @@
   max-width: 16ch;
 }
 .meadow {
+  margin-bottom: 14px !important;
   width: min(88%, 350px);
   margin: auto;
   position: relative;

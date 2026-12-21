@@ -114,7 +114,8 @@ import { ctx } from './store';
 import { Finish } from './Tour';
 import { DEMO_ID } from '../core/demo';
 export function CareSheet() {
-  const p = useStore().session!.project;
+  const st = useStore();
+  const p = st.session!.project;
   const { phase, filter } = usePhaseFilter();
   const all = useCare();
   const ids = new Set(phase?.beds.flatMap((b) => b.groups.map((g) => g.id)));
@@ -153,7 +154,7 @@ export function CareSheet() {
   return (
     <div class="print-sheet care-sheet" data-testid="care-sheet">
       <Finish />
-      {p.id === DEMO_ID && !tab && !date && (
+      {p.id === DEMO_ID && st.lesson === undefined && !tab && !date && (
         <p class="demo-calendar">Set a planting date for your schedule.</p>
       )}
       <div class="print-bar no-print">

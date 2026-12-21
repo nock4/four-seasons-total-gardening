@@ -144,6 +144,22 @@
 .editor:not(.desk) :is([data-step='3'], [data-step='4'], [data-step='5']) .season-bar {
   display: none;
 }
+.tour-pointer {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  width: 18px;
+  height: 16px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.tour-pointer::after {
+  content: '';
+  position: absolute;
+  inset: 2px 4px 4px;
+  background: var(--accent);
+  clip-path: inherit;
+}
 .learn {
   background: var(--paper);
   color: var(--ink);
