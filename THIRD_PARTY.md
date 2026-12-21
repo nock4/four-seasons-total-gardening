@@ -34,6 +34,10 @@
   tint them toward the Michigan species' colours. Turn it on in 3D under Quality, or with
   `?weeds=1`.
 
+## PDF.js
+
+[PDF.js](https://github.com/mozilla/pdf.js) (`pdfjs-dist` 6.5.438), Mozilla Foundation and contributors, Apache-2.0. The browser loads the reader and its bundled worker only for local PDF drawings. See [licence](apps/web/public/pdfjs-LICENSE.txt).
+
 ## three.js
 
 - Source: https://github.com/mrdoob/three.js

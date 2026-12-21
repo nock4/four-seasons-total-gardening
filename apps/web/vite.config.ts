@@ -18,7 +18,7 @@ function offline(): Plugin {
     generateBundle(_opts, bundle) {
       const files = Object.keys(bundle).filter(
         (f) =>
-          !/(^|\/)(demo3d|demo-3d|weeds)[-.]/.test(f) &&
+          !/(^|\/)(demo3d|demo-3d|weeds|pdf)[-.]/.test(f) &&
           !f.endsWith('.map') &&
           !f.startsWith('photos/'),
       );

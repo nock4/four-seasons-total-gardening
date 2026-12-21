@@ -313,7 +313,7 @@ test.describe('aerial photo', () => {
     expect(net.outside).toEqual([]);
   });
 
-  test('NAIP down: falls back to the USGS imagery map; own photo opens calibrate', async ({
+  test('NAIP down: falls back to the USGS imagery map; own photo opens scale editor', async ({
     page,
   }) => {
     test.skip(isPhone(), 'desktop');
@@ -331,13 +331,16 @@ test.describe('aerial photo', () => {
     await expect(page.getByTestId('backdrop-backup')).toContainText('blurrier backup map');
     expect((await backdrop(page)).credit).toMatch(/Imagery Only/);
 
-    // own photo: replaces the aerial and goes straight to calibrate
+    // own photo: replaces the aerial and uses the full-width shortcut
     await page.getByTestId('aerial-file').setInputFiles({
       name: 'survey.png',
       mimeType: 'image/png',
       buffer: await mockPicture(page, '#d9d4c4'),
     });
-    await expect(page.getByTestId('backdrop-bar')).toContainText('Draw along something');
+    await page.getByText('Use lot width').click();
+    await page.getByLabel('Real length').fill('60');
+    await page.getByText('Use this drawing').click();
+    await expect(page.getByTestId('aerial-dialog')).toHaveCount(0);
     const b = await backdrop(page);
     expect(b.kind).toBe('photo');
     expect(b.mPerPx * b.widthPx).toBeCloseTo(15.24 * 1.2, 3);

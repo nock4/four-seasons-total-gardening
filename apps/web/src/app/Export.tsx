@@ -95,7 +95,9 @@ export function ExportDialog() {
                 data-testid="export-aerial"
                 onChange={(e) => setWithAerial((e.target as HTMLInputElement).checked)}
               />{' '}
-              Include aerial photo and location in this export
+              {bd.kind === 'photo'
+                ? 'Include my drawing in this export'
+                : 'Include aerial photo and location in this export'}
             </label>
             {withAerial && (
               <p class="warn small" role="note">
