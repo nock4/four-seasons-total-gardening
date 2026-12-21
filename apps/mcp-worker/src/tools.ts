@@ -19,6 +19,7 @@ import { openSession, type Session } from '../../web/src/core/session';
 import { decodeLink, encodeLink, type Payload } from '../../web/src/core/links';
 import { publicPlants } from '../../web/src/core/agentCatalog';
 import { resource, picture } from './card';
+import { checkMessage, safetyLines } from './copy';
 
 const ctx = contextFromPack(species, rules, styles, objects, starters);
 export const data = { ctx, species, objectTypes: objects, styles, starters };
@@ -158,7 +159,7 @@ function summary(s: Pick<Session, 'project' | 'report'>) {
     cost: totals.cost,
     checks: checks(s.report).map((check, i) => ({
       ...check,
-      message: s.report.issues[i]!.message,
+      message: checkMessage(s.report.issues[i]!, totals.bloomMonths),
     })),
     safety: catalog
       .filter((p) => totals.quantities[p.id])
@@ -166,7 +167,8 @@ function summary(s: Pick<Session, 'project' | 'report'>) {
   };
 }
 function draw(s: Pick<Session, 'project' | 'report'>) {
-  return { ...summary(s), svg: picture(s, ctx) };
+  const details = summary(s);
+  return { ...details, ...picture(s, ctx), safetyLines: safetyLines(details.safety) };
 }
 function candidates(a: Record<string, unknown>) {
   const { sun, water, keystone, ...other } = a;
