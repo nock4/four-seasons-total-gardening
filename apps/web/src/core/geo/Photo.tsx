@@ -79,15 +79,10 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
 }
 export function Pin({ at, r }: { at: Vec2; r: number }) {
   return (
-    <circle
-      pointer-events="none"
-      cx={at[0]}
-      cy={at[1]}
-      r={r}
-      stroke="white"
-      strokeWidth={r * 0.4}
-      fill="#be401d"
-    />
+    <g pointer-events="none">
+      <circle cx={at[0]} cy={at[1]} r={r * 1.48} fill="#29241e" />
+      <circle cx={at[0]} cy={at[1]} r={r} stroke="white" strokeWidth={r * 0.4} fill="#be401d" />
+    </g>
   );
 }
 

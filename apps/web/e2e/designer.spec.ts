@@ -73,7 +73,7 @@ test('create, draw, plant, undo/redo, reload, export/import', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Four Seasons Total Gardening' })).toBeVisible();
 
   // new project
-  await page.getByRole('button', { name: /^Files$/ }).click();
+  await page.getByRole('button', { name: /^Open a saved garden$/ }).click();
   await page.getByRole('button', { name: /Blank garden/ }).click();
   await page.getByLabel('Name').fill('Test garden');
   await page.getByRole('button', { name: 'Create garden' }).click();

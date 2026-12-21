@@ -58,21 +58,6 @@
   max-width: none;
   width: max-content;
 }
-.landing .stamp {
-  position: absolute;
-  top: -48px;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  transform: rotate(12deg);
-  border: 1px solid;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  font: 700 13px var(--sans);
-  letter-spacing: 0.08em;
-}
 .landing .hero p {
   font-size: 16px;
   margin: 0 0 16px;
@@ -83,8 +68,7 @@
   gap: 10px;
   margin: 14px 0 0;
 }
-.landing .landing-inner .two .go,
-.landing .ai-start {
+.landing .landing-inner .two .go {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -94,8 +78,7 @@
   border: 1px solid var(--sage-ink);
   flex-direction: row;
 }
-.landing .go:not(.primary),
-.landing .ai-start {
+.landing .go:not(.primary) {
   background: var(--paper-2);
   color: var(--ink);
 }
@@ -103,14 +86,6 @@
   position: static;
   transform: none;
   line-height: 1;
-}
-.landing .ai-start strong {
-  font: 700 20px var(--display);
-}
-.landing .ai-start span {
-  font-size: 14px;
-  text-decoration: none;
-  text-underline-offset: 3px;
 }
 .landing .ai-result {
   font-size: 14px;
@@ -132,8 +107,7 @@
   overflow-wrap: anywhere;
 }
 @media (hover: hover) {
-  .landing .go:not(.primary):hover,
-  .landing .ai-start:hover {
+  .landing .go:not(.primary):hover {
     background: var(--sage-soft);
   }
 }
@@ -159,18 +133,10 @@
     font-size: min(10.9vw, 52px);
     margin: 0 auto 12px;
   }
-  .landing .stamp {
-    left: 0;
-    top: -54px;
-    width: 48px;
-    height: 48px;
-    font-size: 11px;
-  }
   .landing .hero p {
     font-size: min(3.7vw, 16px);
   }
-  .landing .landing-inner .two .go,
-  .landing .ai-start {
+  .landing .landing-inner .two .go {
     padding: 10px 12px;
     min-height: 56px;
   }

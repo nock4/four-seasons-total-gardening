@@ -17,6 +17,7 @@ test('Photon keyboard choice, county photo, zoom without planting and correction
             features: [
               {
                 properties: {
+                  name: 'Royal Oak Public Library',
                   countrycode: 'US',
                   street: 'East 11 Mile Road',
                   housenumber: '222',
@@ -41,13 +42,18 @@ test('Photon keyboard choice, county photo, zoom without planting and correction
   await page.goto('/');
   await page.getByRole('button', { name: /Design my yard/ }).click();
   const input = page.getByRole('combobox');
+  const drawings = page.getByTestId('fr-to-drawings');
+  const before = await drawings.boundingBox();
   await input.fill('Royal Oak Public Library');
   await expect(page.getByRole('option')).toContainText('Royal Oak, 48067');
+  await expect(page.getByRole('option').locator('strong')).toHaveText('Royal Oak Public Library');
+  expect((await drawings.boundingBox())?.y).toBe(before?.y);
   await input.press('ArrowDown');
   await expect(input).toHaveAttribute('aria-activedescendant', 'fr-address-0');
   await input.press('Enter');
   const map = page.getByTestId('fr-map');
   await expect(map).toBeVisible();
+  await expect(map).toHaveAttribute('viewBox', '0 0 60 60');
   expect(requests).toEqual(['photon.komoot.io', 'gisservices.oakgov.com']);
   await map.hover();
   await page.mouse.wheel(0, -350);

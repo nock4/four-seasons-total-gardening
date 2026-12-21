@@ -24,7 +24,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     }
   };
   await page.goto('/');
-  await button(/^Files$/).click();
+  await button(/^Open a saved garden$/).click();
   await button('Explore the showcase garden').click();
   // The first visit imports, builds and saves the showcase before drawing the beds.
   await expect(page.locator('.matrix-ground')).toHaveCount(4, { timeout: 15000 });

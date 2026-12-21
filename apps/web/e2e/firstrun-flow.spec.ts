@@ -163,9 +163,9 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   await expect(page.getByRole('heading', { name: 'Four Seasons Total Gardening' })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Pick a ready-made plan/ })).toBeVisible();
-  // one row of small links; the rarer ways in sit behind "Files"
+  // one row of small links; the rarer ways in sit behind "Open a saved garden"
   const links = page.getByRole('navigation', { name: 'Other ways to start' });
-  await expect(links).toHaveText(/Demo yard.*Files.*How it works.*About/);
+  await expect(links).toHaveText(/Demo yard.*Open a saved garden.*How it works.*About/);
   await expect(page.getByRole('button', { name: 'Open a file' })).toHaveCount(0);
   await expect(page.getByText('No account. Your garden stays on this device.')).toBeVisible();
   await expect(page.getByText(/TreeGen/)).toHaveCount(0); // credits live on the About page

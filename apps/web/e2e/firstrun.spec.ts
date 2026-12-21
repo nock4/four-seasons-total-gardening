@@ -59,7 +59,7 @@ test.describe('first visit', () => {
 
   test('Advanced setup still opens the measured questions', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: /^Files$/ }).click();
+    await page.getByRole('button', { name: /^Open a saved garden$/ }).click();
     await page.getByRole('button', { name: 'Advanced setup' }).click();
     await expect(page.getByLabel('Name')).toBeVisible();
   });
@@ -94,7 +94,7 @@ test('How to, About and credits, empty states', async ({ page }) => {
   await page.getByRole('button', { name: 'Got it' }).click();
 
   // a new, unnamed garden: title falls back to "My garden"; the plan and Totals say what next
-  await page.getByRole('button', { name: /^Files$/ }).click();
+  await page.getByRole('button', { name: /^Open a saved garden$/ }).click();
   await page.getByRole('button', { name: /Blank garden/ }).click();
   await page.getByRole('button', { name: 'Create garden' }).click();
   await expect(page.getByRole('heading', { name: 'My garden' })).toBeVisible();

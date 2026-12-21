@@ -64,9 +64,7 @@ export function Start() {
             Four Seasons <br />
             Total Gardening
           </h1>
-          <span class="stamp">FREE</span>
-
-          <p class="small">No account. Your garden stays on this device.</p>
+          <p class="small">Free. No account. Your garden stays on this device.</p>
         </header>
         {gardens}
         {creating ? (
@@ -108,7 +106,7 @@ export function Start() {
                 aria-controls="start-more"
                 onClick={() => setMore(!more)}
               >
-                Files
+                Open a saved garden
               </button>
               <button class="link" onClick={() => setState({ dialog: 'learn' })}>
                 How it works
