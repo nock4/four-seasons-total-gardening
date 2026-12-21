@@ -766,7 +766,7 @@ function PlaceMap(props: {
             </text>
           </>
         )}
-        {photo && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
+        {photo && !bed && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
         {bed && (
           <g data-testid="fr-bed">
             <path d={bedPath} class="fr-bed-halo" style={{ strokeWidth: 6 / scale }} />

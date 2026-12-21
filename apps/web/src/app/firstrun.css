@@ -334,6 +334,14 @@ button.big {
   padding: 0;
   margin: 4px 0;
 }
+.fr-next button.primary:disabled {
+  opacity: 1;
+  filter: none;
+  background: var(--paper-2);
+  border-color: var(--line-strong);
+  color: var(--muted);
+  box-shadow: none;
+}
 .fr-next {
   margin: 12px 0 6px;
   display: grid;

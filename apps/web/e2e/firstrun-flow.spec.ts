@@ -181,6 +181,8 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   await shot(page, '03-photo');
   await placeOnMap(tap, page);
   await expect(page.getByTestId('fr-size')).toHaveText('10 × 15 ft · 150 sq ft');
+  await expect(page.getByTestId('address-pin')).toHaveCount(0);
+  await expect(page.getByTestId('fr-next')).toBeEnabled();
   await shot(page, '04-photo-bed');
   await tap(page.getByTestId('fr-next'), 'next');
   await quiz(tap, page, true);

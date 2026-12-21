@@ -54,6 +54,9 @@ test('Photon keyboard choice, county photo, zoom without planting and correction
   const map = page.getByTestId('fr-map');
   await expect(map).toBeVisible();
   await expect(map).toHaveAttribute('viewBox', '0 0 60 60');
+  await expect(map.getByTestId('address-pin')).toBeVisible();
+  await expect(page.getByTestId('fr-next')).toBeDisabled();
+  await expect(page.getByTestId('fr-next')).toHaveCSS('opacity', '1');
   expect(requests).toEqual(['photon.komoot.io', 'gisservices.oakgov.com']);
   await map.hover();
   await page.mouse.wheel(0, -350);

@@ -54,8 +54,50 @@ try {
         y = Math.min(...boxes.map((b) => b.y));
       const w = Math.max(...boxes.map((b) => b.x + b.width)) - x,
         h = Math.max(...boxes.map((b) => b.y + b.height)) - y;
-      const width = Math.max(w, (h * 16) / 9) * 1.12,
+      // Keep compact beds whole. Angle a continuous central section of long
+      // borders so both rows stay visible without compressing the planting.
+      const strip = w / h > 3;
+      const width = strip ? Math.min(3.7 * h, w * 0.85) : Math.max(w, (h * 16) / 9) * 1.09,
         height = (width * 9) / 16;
+      if (strip) world.setAttribute('transform', `rotate(-14 ${x + w / 2} ${y + h / 2})`);
+      const unit = width / 1600;
+      const clip = window.document.createElementNS(plan.namespaceURI, 'clipPath');
+      clip.id = 'bed-outline';
+      for (const bed of world.querySelectorAll('.bed')) {
+        clip.append(bed.cloneNode());
+      }
+      plan.querySelector('defs').append(clip);
+      world.setAttribute('clip-path', 'url(#bed-outline)');
+
+      // Use the editor’s zoomed-out matrix texture instead of metre-spaced plug
+      // marks. Keep the symbol sizes in image pixels and the locations in metres.
+      world.querySelectorAll('.matrix-plugs').forEach((plugs) => {
+        const texture = plugs.parentNode.querySelector('.matrix-ground').cloneNode();
+        texture.removeAttribute('class');
+        texture.setAttribute('fill', 'url(#tufts)');
+        texture.style.fillOpacity = '0.8';
+        plugs.replaceWith(texture);
+      });
+      for (const tile of plan.querySelectorAll('#tufts,pattern[id^="floret-"]')) {
+        const pitch = unit * (tile.id === 'tufts' ? 48 : 36);
+        tile.setAttribute('width', pitch);
+        tile.setAttribute('height', pitch);
+      }
+      for (const dot of world.querySelectorAll('.single')) dot.setAttribute('r', 32 * unit);
+      // Scale clusters and scatter crosses about their own centres.
+      for (const mark of world.querySelectorAll('.dot, circle[fill="transparent"] + path')) {
+        const box = mark.getBBox();
+        const cx = box.x + box.width / 2,
+          cy = box.y + box.height / 2;
+        const size = mark.matches('.dot') ? 46 : 28;
+        mark.setAttribute(
+          'transform',
+          `translate(${cx} ${cy}) scale(${(size * unit) / box.width}) translate(${-cx} ${-cy})`,
+        );
+      }
+      for (const line of world.querySelectorAll('.single,.drift,.bed')) {
+        line.setAttribute('stroke-width', 4 * unit);
+      }
       plan.setAttribute(
         'viewBox',
         [x + (w - width) / 2, y + (h - height) / 2, width, height].join(' '),

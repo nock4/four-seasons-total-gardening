@@ -4,6 +4,14 @@
  * see OFL-XanhMono.txt and OFL-SchibstedGrotesk.txt next to this file.
  * Latin + Latin Extended subsets from Google Fonts. Schibsted Grotesk: variable upright, static italic.
  */
+/* Use proportional advances for apostrophes and commas in display text. */
+@font-face {
+  font-family: 'Display punctuation';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./schibsted-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0027, U+002C, U+2019;
+}
 @font-face {
   font-family: 'Xanh Mono';
   font-style: normal;

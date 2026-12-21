@@ -29,6 +29,7 @@
 .starters .starter-card :is(strong, span) {
   padding-inline: 16px;
   white-space: normal;
+  text-wrap: balance;
 }
 .starters .starter-card strong {
   font: 700 22px/1.2 var(--display);

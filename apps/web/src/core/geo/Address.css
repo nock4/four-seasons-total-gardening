@@ -43,11 +43,14 @@
   display: block;
   font-size: 14px;
   margin-top: 3px;
+  text-wrap: balance;
 }
-.address-options [role='option']:hover {
-  background: var(--sage-soft);
+@media (hover: hover) {
+  .address-options [role='option']:hover {
+    background: var(--paper-2);
+  }
 }
 .address-options [role='option']:is(:active, [aria-selected='true']) {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--sage-soft);
+  box-shadow: inset 4px 0 var(--sage-active);
 }
