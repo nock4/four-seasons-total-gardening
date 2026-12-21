@@ -88,7 +88,7 @@ export function FirstRun() {
       return;
     }
     if (photo) URL.revokeObjectURL(photo.url);
-    setPhoto({ ...got, url: URL.createObjectURL(got.blob), geo: at });
+    setPhoto({ ...got, url: URL.createObjectURL(got.blob), geo: { lat: at.lat, lon: at.lon } });
     setDrawing(null);
     setBed(null);
     setPrevBed(null);

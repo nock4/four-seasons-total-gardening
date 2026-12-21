@@ -75,6 +75,8 @@ async function mockNet(
     (u) => u.hostname !== '127.0.0.1',
     async (route) => {
       const u = new URL(route.request().url());
+      if (['imagery.michigan.gov', 'photon.komoot.io'].includes(u.hostname))
+        return route.fulfill({ status: 429 });
       if (u.hostname === 'nominatim.openstreetmap.org') {
         net.lookups.push(u.searchParams.get('q') ?? '');
         return route.fulfill({
