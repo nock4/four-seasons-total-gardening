@@ -1,4 +1,4 @@
-import { Meadow } from './Catalogue';
+import { GardenWalk, StartWithAI } from './Landing';
 /**
  * Start screen: two big ways in ("Design my yard", "Pick a ready-made plan"), small links
  * for a file, the demo yard and how it works, and the gardens on this device (shown first
@@ -56,11 +56,15 @@ export function Start() {
   );
 
   return (
-    <div class={`start cover${returning ? ' returning' : ''}`}>
-      <div class="start-inner packet">
+    <div class={`start cover landing${returning ? ' returning' : ''}`}>
+      <GardenWalk />
+      <main class="start-inner landing-inner">
         <header class="hero">
-          <h1>Four Seasons Total Gardening</h1>
-          <Meadow />
+          <h1>
+            Four Seasons <br />
+            Total Gardening
+          </h1>
+          <span class="stamp">FREE</span>
 
           <p class="small">No account. Your garden stays on this device.</p>
         </header>
@@ -76,18 +80,19 @@ export function Start() {
                 onClick={() => setState({ screen: 'firstrun' })}
               >
                 <strong>Design my yard</strong>
-                <span>Start with a bed of Michigan natives.</span>
+
                 <i class="chev" aria-hidden="true">
                   ›
                 </i>
               </button>
               <button class="card-btn go outline" onClick={() => setState({ screen: 'starters' })}>
                 <strong>Pick a ready-made plan</strong>
-                <span>Sunny border, shade garden, rain garden.</span>
+
                 <i class="chev" aria-hidden="true">
                   ›
                 </i>
               </button>
+              <StartWithAI />
             </div>
             <nav class="start-links" aria-label="Other ways to start">
               <button
@@ -146,7 +151,7 @@ export function Start() {
             />
           </>
         )}
-      </div>
+      </main>
       {st.dialog === 'learn' && <Learn />}
       {st.dialog === 'help' && <HelpSheet />}
       {st.dialog === 'about' && <AboutSheet />}
