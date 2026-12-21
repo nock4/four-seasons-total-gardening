@@ -79,9 +79,20 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
 }
 export function Pin({ at, r }: { at: Vec2; r: number }) {
   return (
-    <g pointer-events="none">
-      <circle cx={at[0]} cy={at[1]} r={r * 1.48} fill="#29241e" />
-      <circle cx={at[0]} cy={at[1]} r={r} stroke="white" strokeWidth={r * 0.4} fill="#be401d" />
+    <g
+      data-testid="address-pin"
+      transform={`translate(${at.join(' ')}) scale(${r / 6})`}
+      pointer-events="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 -11 11 -2H9V9H-9V-2H-11Z"
+        fill="var(--ink)"
+        stroke="white"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <path d="M-2 8V1H2V8Z" fill="white" />
     </g>
   );
 }

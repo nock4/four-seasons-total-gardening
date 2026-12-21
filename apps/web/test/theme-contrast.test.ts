@@ -25,7 +25,8 @@ describe('Showa pastel theme', () => {
       expect(files).toContain(`schibsted-grotesk-${subset}.woff2`);
       expect(files).toContain(`schibsted-grotesk-${subset}-italic.woff2`);
     }
-    const bytes = files.reduce(
+    // Display punctuation and body copy share one bundled font asset.
+    const bytes = [...new Set(files)].reduce(
       (sum, file) => sum + readFileSync(join(web, 'src/fonts', file)).length,
       0,
     );

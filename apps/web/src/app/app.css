@@ -31,7 +31,8 @@
   --good: #4c6b3d;
   --poor: #a23f2e; /* dusty brick: errors and hazards */
   --poor-soft: #f2d9d2;
-  --display: 'Xanh Mono', 'Courier Prime', 'Courier New', ui-monospace, monospace;
+  --display:
+    'Display punctuation', 'Xanh Mono', 'Courier Prime', 'Courier New', ui-monospace, monospace;
   --serif: var(--display);
   --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --radius: 12px;

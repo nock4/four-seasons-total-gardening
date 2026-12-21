@@ -285,7 +285,7 @@ export function StarterSummary(props: {
           </div>
         ))}
       </dl>
-      <h3>What's in it and why</h3>
+      <h3>What’s in it and why</h3>
       <ul class="starter-rows">
         {rows.map((r) => (
           <li key={r.id}>
