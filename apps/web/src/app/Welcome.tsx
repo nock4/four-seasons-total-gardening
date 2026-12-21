@@ -91,6 +91,21 @@ export function HelpSheet() {
           <strong>Print</strong>: ⋯ menu → plan sheet, plant list and install sheet.
         </li>
       </ol>
+      {import.meta.env.REMOTE_MCP_URL && (
+        <section>
+          <h3>Use it inside Claude or ChatGPT</h3>
+          <p>
+            Add this address as a custom connector in Claude or a developer mode app in ChatGPT:
+          </p>
+          <code style={{ overflowWrap: 'anywhere' }}>{import.meta.env.REMOTE_MCP_URL}</code>
+          <p>
+            Leave out your address and photos. Review the plan here before you apply it.{' '}
+            <a href="/agents/REMOTE-MCP.md" target="_blank" rel="noreferrer">
+              Setup instructions
+            </a>
+          </p>
+        </section>
+      )}
       <p class="muted small">
         Undo is always one tap away (↶). Everything saves on this device as you go.
       </p>

@@ -1,0 +1,10 @@
+{
+  "name": "fstg-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "minify": true,
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "4348", "simple": { "limit": 120, "period": 60 } }
+  ]
+}
