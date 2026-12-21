@@ -87,6 +87,7 @@ function Editor({
     if (!touch || !el || !source || !preview.current) return;
     el.style.display = 'block';
     el.style.left = x > source.width / 2 ? '6px' : 'calc(100% - 102px)';
+    el.style.top = y > source.height / 2 ? '6px' : 'max(6px, 100% - 102px)';
     const span = (32 * source.width) / preview.current.clientWidth;
     const g = el.getContext('2d')!;
     g.clearRect(0, 0, 192, 192);

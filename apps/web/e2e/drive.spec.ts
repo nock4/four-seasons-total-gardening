@@ -113,6 +113,7 @@ test('Drive uses private storage and checks revisions before replacing', async (
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('mock-only');
   await page.goto(`${url}privacy`);
   await expect(page.getByRole('heading', { name: 'Privacy' })).toBeVisible();
+  await shot('privacy-viewport');
   await shot('privacy');
   expect(scripts).toBe(1);
 });
