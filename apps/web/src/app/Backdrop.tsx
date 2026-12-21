@@ -47,6 +47,7 @@ import {
 } from '../core/storage';
 import { fmtFtIn, fmtPrime, parseLen } from '../core/units';
 import { getState, run, setState, toast, useStore } from './store';
+import { PlotPicker, storePlot } from './Plot';
 import './backdrop.css';
 import { keepAerial, sessionView } from '../core/geo/session';
 import { Address } from '../core/geo/Address';
@@ -272,35 +273,6 @@ export async function loadAerialAt(
   return run([{ type: 'setBackdrop', backdrop: b }], 'Add the aerial photo')
     ? null
     : "Couldn't add the photo.";
-}
-
-/** Put the owner's own photo or survey under the plan, about as wide as the lot. */
-export async function loadOwnPhoto(file: File): Promise<string | null> {
-  const s = getState().session;
-  if (!s) return 'Open a garden first.';
-  if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type))
-    return 'Use a PNG, JPG or WebP picture. For a PDF survey, save the page as a picture first.';
-  let img: HTMLImageElement;
-  try {
-    img = await decode(file);
-  } catch {
-    return "Couldn't read that picture.";
-  }
-  const p = s.project;
-  const lot = bounds(p.site.lot);
-  const key = imageKeyFor(p.id);
-  await saveBackdropImage({ key, projectId: p.id, blob: file });
-  const b = makeBackdrop({
-    kind: 'photo',
-    imageKey: key,
-    widthPx: img.naturalWidth,
-    heightPx: img.naturalHeight,
-    mPerPx: (lot.w * 1.2) / img.naturalWidth,
-    centre: lotCentre(),
-  });
-  return run([{ type: 'setBackdrop', backdrop: b }], 'Add your photo')
-    ? null
-    : "Couldn't add the picture.";
 }
 
 /**
@@ -717,7 +689,7 @@ export function AerialDialog() {
   const [busy, setBusy] = useState<string | null>(null);
   const [results, setResults] = useState<Place[] | null>(null);
   const [err, setErr] = useState('');
-  const fileRef = useRef<HTMLInputElement>(null);
+
   const close = () => setState({ dialog: null });
   const work = async (label: string, f: () => Promise<string | null>) => {
     setBusy(label);
@@ -822,8 +794,21 @@ export function AerialDialog() {
             ))}
           </ul>
         )}
+        <PlotPicker
+          disabled={!!busy}
+          apply={async (plot) => {
+            const id = st.session!.project.id;
+            const backdrop = await storePlot(plot, id, lotCentre());
+            if (
+              getState().session?.project.id !== id ||
+              !run([{ type: 'setBackdrop', backdrop }], 'Add your drawing')
+            )
+              throw Error();
+            setState({ dialog: null, view: 'plan', backdropMode: null });
+          }}
+        />
         <details class="aerial-more">
-          <summary>Other ways: coordinates, my location, my own photo</summary>
+          <summary>Other ways: coordinates, my location</summary>
           <form
             class="aerial-search"
             onSubmit={(e) => {
@@ -853,28 +838,6 @@ export function AerialDialog() {
             <button disabled={!!busy} onClick={useLocation}>
               Use my location
             </button>
-            <button disabled={!!busy} onClick={() => fileRef.current?.click()}>
-              Use my own photo or survey…
-            </button>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              hidden
-              data-testid="aerial-file"
-              onChange={(e) => {
-                const f = (e.target as HTMLInputElement).files?.[0];
-                (e.target as HTMLInputElement).value = '';
-                if (f)
-                  void work('Adding your photo…', async () => {
-                    const r = await loadOwnPhoto(f);
-                    if (!r) {
-                      setState({ dialog: null, backdropMode: 'calibrate' });
-                    }
-                    return r;
-                  });
-              }}
-            />
           </div>
         </details>
         {busy && (

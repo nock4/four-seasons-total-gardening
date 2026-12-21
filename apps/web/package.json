@@ -20,6 +20,7 @@
     "@fstg/region-us-mi-se": "workspace:*",
     "@fstg/render3d": "workspace:*",
     "@fstg/schemas": "workspace:*",
+    "pdfjs-dist": "6.5.438",
     "preact": "^10.29.8",
     "three": "0.187.0"
   }
