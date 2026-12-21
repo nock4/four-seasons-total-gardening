@@ -1,0 +1,58 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "red-osier-dogwood",
+  "scientificName": "Cornus sericea",
+  "conceptId": "wcvp:47505",
+  "claims": [
+    {
+      "claimId": "1c14c6b19e576dc7",
+      "taxon": "Cornus sericea",
+      "conceptId": "wcvp:47505",
+      "field": "conservation.miStateRank",
+      "source": "natureserve-explorer",
+      "sourceTitle": "NatureServe Explorer (open CC BY slice)",
+      "release": "Explorer API",
+      "url": "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.140261/Cornus_sericea",
+      "recordId": "elementGlobalId=140261;nation=US;subnation=MI",
+      "accessed": "2026-12-21",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
+      "contentSha256": "c2de9377d7f3949b824dddfb0bbbea8ae1b6a3779a18e0f35ddc1c189e15d5f0",
+      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "normalizedValue": "SNR",
+      "unit": null,
+      "scope": "Michigan subnation rank; check assessment date before use",
+      "method": "deterministic read of the MI subnation rank",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "natureserve-json@1",
+        "extractorB": "natureserve-regex@1",
+        "agree": true,
+        "valueA": "SNR",
+        "valueB": "SNR"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-21T07:04:02.523Z",
+        "decision": "approved",
+        "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-21-us-mi-se",
+      "at": "2026-12-21",
+      "added": ["1c14c6b19e576dc7"],
+      "changed": []
+    }
+  ]
+}

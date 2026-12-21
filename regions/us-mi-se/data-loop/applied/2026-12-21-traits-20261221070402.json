@@ -1,0 +1,310 @@
+{
+  "schema": "fstg.data-loop.apply-log",
+  "version": 1,
+  "file": "regions/us-mi-se/data-loop/proposals/2026-12-21.json",
+  "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+  "auto": true,
+  "at": "2026-12-21T07:04:02.523Z",
+  "counts": { "applied": 26, "alreadyApplied": 0, "skipped": 6 },
+  "outcomes": [
+    {
+      "kind": "trait",
+      "speciesId": "pawpaw",
+      "field": "soil.ph",
+      "claimId": "94ead7c7b529cc67",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [4.7, 7.2]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "pawpaw",
+      "field": "water.drought",
+      "claimId": "1988a93f08fdc9f6",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance medium vs Low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "pawpaw",
+      "field": "soil.salt",
+      "claimId": "df89a4a749084b5b",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "pawpaw",
+      "field": "soil.textureClasses",
+      "claimId": "41993668239a0fa3",
+      "result": "skipped",
+      "reason": "held: opposing-category: pack estimate lists clay (fine class) but USDA says not adapted to fine-textured soils"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "pawpaw",
+      "field": "water.wetlandIndicator",
+      "claimId": "bd1bdebbd8e05c6f",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FAC",
+      "after": "FAC"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "foxglove-beardtongue",
+      "field": "soil.ph",
+      "claimId": "194c6d7a4ca6b050",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [5.5, 7]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "foxglove-beardtongue",
+      "field": "water.drought",
+      "claimId": "d889a771d772abd8",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance medium vs High"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "foxglove-beardtongue",
+      "field": "soil.salt",
+      "claimId": "b9f95371f5967f54",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "medium"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "foxglove-beardtongue",
+      "field": "soil.textureClasses",
+      "claimId": "fc03f594a2ffa8e9",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["coarse", "medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "foxglove-beardtongue",
+      "field": "water.wetlandIndicator",
+      "claimId": "da23d2518ef7ddc9",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FAC",
+      "after": "FAC"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-plum",
+      "field": "soil.ph",
+      "claimId": "7f5a5029e35614de",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [5, 7]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-plum",
+      "field": "water.drought",
+      "claimId": "78fcf8d2e9674268",
+      "result": "skipped",
+      "reason": "held: opposing-category: drought tolerance medium vs None"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-plum",
+      "field": "soil.salt",
+      "claimId": "366b63ed13a86be3",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-plum",
+      "field": "soil.textureClasses",
+      "claimId": "c20ec5ced8c8f5d1",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["coarse", "medium"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-plum",
+      "field": "water.wetlandIndicator",
+      "claimId": "5d4ccc25ae362deb",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "UPL",
+      "after": "UPL"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "eastern-redbud",
+      "field": "soil.ph",
+      "claimId": "617b8c276dbb07d1",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [5, 7.9]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "eastern-redbud",
+      "field": "water.drought",
+      "claimId": "6e9b7f4fb979cb84",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance medium vs High"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "eastern-redbud",
+      "field": "soil.salt",
+      "claimId": "57c39b4b4f94ec3b",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "eastern-redbud",
+      "field": "soil.textureClasses",
+      "claimId": "5a068efb60e07eeb",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "eastern-redbud",
+      "field": "water.wetlandIndicator",
+      "claimId": "cdba3ab43e60b946",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACU",
+      "after": "FACU"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "red-osier-dogwood",
+      "field": "conservation.miStateRank",
+      "claimId": "1c14c6b19e576dc7",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "culvers-root",
+      "field": "water.wetlandIndicator",
+      "claimId": "0d2204119f0c4504",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "after": "FAC"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "culvers-root",
+      "field": "conservation.miStateRank",
+      "claimId": "d076ff4312f97ad3",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "smooth-wild-rose",
+      "field": "water.wetlandIndicator",
+      "claimId": "d7e1dd2d5887f154",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACU",
+      "after": "FACU"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "smooth-wild-rose",
+      "field": "conservation.miStateRank",
+      "claimId": "9d236a252345fbc6",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "soft-rush",
+      "field": "soil.ph",
+      "claimId": "065620e0fba0b4f8",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [5.5, 8.8]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "soft-rush",
+      "field": "water.drought",
+      "claimId": "2ca012ed15591ac3",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance low vs Medium"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "soft-rush",
+      "field": "soil.salt",
+      "claimId": "d9d02ac995f46aff",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "soft-rush",
+      "field": "soil.textureClasses",
+      "claimId": "2af6632085ca9e1f",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["coarse", "medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "soft-rush",
+      "field": "water.wetlandIndicator",
+      "claimId": "053411875ac77c64",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "OBL",
+      "after": "OBL"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "smooth-aster",
+      "field": "water.wetlandIndicator",
+      "claimId": "27e8f1361787bee4",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACU",
+      "after": "FACU"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "smooth-aster",
+      "field": "conservation.miStateRank",
+      "claimId": "97bdebdcef3452c8",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    }
+  ]
+}

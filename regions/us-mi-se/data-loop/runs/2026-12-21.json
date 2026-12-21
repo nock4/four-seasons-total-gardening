@@ -1,0 +1,116 @@
+{
+  "runId": "2026-12-21-us-mi-se",
+  "date": "2026-12-21",
+  "taxa": [
+    "pawpaw",
+    "foxglove-beardtongue",
+    "american-plum",
+    "eastern-redbud",
+    "red-osier-dogwood",
+    "culvers-root",
+    "smooth-wild-rose",
+    "soft-rush",
+    "smooth-aster",
+    "american-smoketree"
+  ],
+  "picks": [
+    { "id": "pawpaw", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "foxglove-beardtongue", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "american-plum", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "eastern-redbud", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "red-osier-dogwood", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "culvers-root", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "smooth-wild-rose", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "soft-rush", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "smooth-aster", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "american-smoketree", "tier": "default", "reason": "0 evidence claims" }
+  ],
+  "joinCounts": { "exact": 10, "synonym": 0, "ambiguous": 0, "missing": 0 },
+  "joins": {
+    "pawpaw": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Asimina triloba",
+      "usdaSymbol": "ASTR"
+    },
+    "foxglove-beardtongue": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Penstemon digitalis",
+      "usdaSymbol": "PEDI"
+    },
+    "american-plum": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Prunus americana",
+      "usdaSymbol": "PRAM"
+    },
+    "eastern-redbud": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Cercis canadensis",
+      "usdaSymbol": "CECA4"
+    },
+    "red-osier-dogwood": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Cornus sericea",
+      "usdaSymbol": "COSE16"
+    },
+    "culvers-root": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Veronicastrum virginicum",
+      "usdaSymbol": "VEVI4"
+    },
+    "smooth-wild-rose": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Rosa blanda",
+      "usdaSymbol": "ROBL"
+    },
+    "soft-rush": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Juncus effusus",
+      "usdaSymbol": "JUEF"
+    },
+    "smooth-aster": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Symphyotrichum laeve",
+      "usdaSymbol": "SYLA3"
+    },
+    "american-smoketree": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Cotinus obovatus",
+      "usdaSymbol": "COOB2"
+    }
+  },
+  "claimsAdded": 32,
+  "claimsChanged": 0,
+  "sourceFailures": [],
+  "requests": { "plantsservices.sc.egov.usda.gov": 15, "explorer.natureserve.org": 10 },
+  "note": "Counts only. No locations are logged."
+}
