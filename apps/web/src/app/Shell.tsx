@@ -478,7 +478,6 @@ function siteGlyph(kind: string) {
   ) : null;
 }
 function LayerSection(props: {
-  number: number;
   title: string;
   rows: LayerRow[];
   open: Set<string>;
@@ -492,7 +491,7 @@ function LayerSection(props: {
         <button class="ltwisty" aria-expanded={!shut} onClick={() => setShut(!shut)}>
           {shut ? '▸' : '▾'}
         </button>
-        <Label title={props.title} number={props.number} count={props.rows.length} />
+        <Label title={props.title} count={props.rows.length} />
       </h3>
       {!shut && (
         <ul class="ltree" role="tree" aria-label={props.title}>
@@ -622,10 +621,10 @@ export function LayersPanel() {
           ] as const
         )
           .filter(([, rows]) => rows.length)
-          .map(([title, rows], i) => (
+          .map(([title, rows]) => (
             <LayerSection
               key={title}
-              number={i + 1}
+
               title={title}
               rows={rows}
               open={open}

@@ -1,11 +1,9 @@
 .packet {
   background: var(--paper-2);
-  border: 4px double var(--ink);
+  border: 1px solid var(--ink);
   border-radius: 2px;
   box-shadow: none;
 }
-.packet-label,
-.seal,
 .meadow span {
   color: var(--ink);
   font: 700 12px/1.3 var(--sans);
@@ -16,23 +14,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px;
-  background: var(--pink-soft);
-  border-block: 1px solid var(--ink);
+  padding-block: 6px;
+  font: 600 14px/1.35 var(--sans);
 }
 .folio {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
-}
-.seal {
-  display: inline-block;
-  color: var(--seal);
-  font-size: 14px;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  border: 2px solid;
-  padding: 2px;
-  transform: rotate(4deg);
 }
 .cover {
   padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
@@ -40,7 +27,7 @@
   flex-direction: column;
 }
 .cover .packet {
-  border: 5px double var(--sage-ink);
+  border: 1px solid var(--sage-ink);
   border-radius: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23grain)' opacity='.095' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
   width: 100%;
@@ -48,8 +35,7 @@
   margin: auto;
   padding: clamp(14px, 3vw, 30px);
 }
-.cover .hero,
-.cover .start-foot {
+.cover .hero {
   text-align: center;
 }
 .cover .hero h1 {
@@ -76,16 +62,11 @@
   display: grid;
   place-items: center;
   background: var(--accent-soft);
-  border: 4px double;
+  border: 1px solid;
   border-radius: 50%;
   transform: rotate(12deg);
   width: 56px;
   height: 56px;
-}
-.cover .lede {
-  font-size: 16px;
-  margin: 12px auto;
-  text-wrap: balance;
 }
 .cover .two {
   margin: 14px 0 6px;
@@ -114,30 +95,11 @@
   justify-content: center;
   gap: 0 14px;
 }
-.cover .start-links:not(.more) button:first-child {
-  flex-basis: 100%;
-  font-weight: 600;
-  border-bottom: 1px solid var(--line-strong);
-  border-radius: 0;
-}
-.cover .dot:first-of-type {
-  display: none;
-}
-.cover .start-foot {
-  margin: 6px auto 0;
-  border-top: 3px double var(--line-strong);
-  padding-top: 10px;
-  font-size: 13px;
+.cover .start-links:not(.more) .link {
+  font-size: 14px;
+  padding-inline: 0;
   color: var(--muted);
-}
-.cover .start-foot p {
-  margin: 0;
-  text-wrap: balance;
-}
-.cover .foot-links {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
+  text-decoration-thickness: 1px;
 }
 .cover.returning .meadow {
   display: none;
@@ -169,12 +131,8 @@
   margin: clamp(0px, calc(5vw - 20px), 48px) auto;
 }
 .fr-head {
-  border-bottom: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
   gap: 6px;
-}
-.fr-head .packet-label {
-  order: 1;
-  border: 0;
 }
 .fr-head p {
   margin-left: auto;
@@ -222,7 +180,7 @@
 .summary .sum-stats {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  border-block: 3px double var(--ink);
+  border-block: 1px solid var(--ink);
   margin-bottom: 6px;
 }
 .summary .sum-stats div {
@@ -267,9 +225,6 @@
   padding: 12px 0 4px;
   border-bottom: none;
   margin: 0;
-}
-.infocard .packet-label {
-  margin-bottom: 8px;
 }
 .infocard header p {
   margin: 2px 0 6px;
@@ -326,7 +281,7 @@
   bottom: 0;
   background: var(--paper-2);
   padding: 8px 0;
-  border-top: 3px double var(--ink);
+  border-top: 1px solid var(--ink);
   z-index: 2;
 }
 .infocard footer .primary {
@@ -340,7 +295,7 @@
 
 .desk .layers.packet,
 .desk .side {
-  border: 4px double var(--ink);
+  border: 1px solid var(--ink);
   background: var(--paper-2);
 }
 .layers .pane-sub .packet-label {
@@ -379,7 +334,7 @@
   border-top: 1px solid var(--sage-ink);
 }
 .desk .desk-bar {
-  border: 4px double var(--ink);
+  border: 1px solid var(--ink);
   background: var(--paper-2);
   border-radius: 3px;
   gap: 0;
@@ -397,7 +352,7 @@
   border: 1px solid var(--line-strong);
 }
 .insp .insp-title {
-  border-bottom: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
   padding-bottom: 6px;
 }
 .insp .stat-grid {
@@ -433,11 +388,11 @@
 .editor .topbar,
 .editor .toolbar,
 .side .tabs {
-  border-bottom: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
   background: var(--paper-2);
 }
 .editor:not(.desk) .side {
-  border-top: 4px double var(--ink);
+  border-top: 1px solid var(--ink);
   border-radius: 0;
   background: var(--paper-2);
 }
@@ -460,12 +415,9 @@
 .qa.packet,
 .modal-back .dialog,
 .menu[role='menu'] {
-  border: 4px double var(--ink);
+  border: 1px solid var(--ink);
   border-radius: 3px;
   background: var(--paper-2);
-}
-.qa.packet .packet-label {
-  margin: 8px 8px 0;
 }
 .qa.packet .qa-list li {
   border-bottom: 1px solid var(--line);
@@ -473,18 +425,12 @@
 }
 .dialog > h2,
 .dialog > header {
-  border-bottom: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
   padding-bottom: 8px;
 }
 .print-sheet .sheet-head {
-  border-block: 4px double currentColor;
+  border-block: 1px solid currentColor;
   padding-block: 8px;
-}
-.print-sheet .sheet-head .packet-label {
-  background: transparent;
-  border: none;
-  padding: 0;
-  margin-bottom: 4px;
 }
 .print-sheet .sheet-head h1 {
   font-family: var(--display);
@@ -499,15 +445,11 @@
 }
 @media screen {
   .print-sheet .sheet {
-    border: 4px double var(--ink);
+    border: 1px solid var(--ink);
     background: var(--paper-2);
   }
   .print-sheet .sheet-head {
     border-top: none;
-  }
-  .print-sheet .sheet-head .packet-label {
-    background: var(--pink-soft);
-    padding: 5px;
   }
 }
 @media print {

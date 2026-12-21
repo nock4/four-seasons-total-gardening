@@ -4,6 +4,13 @@ import { setupInstructions } from '../core/ai';
 import { plantFile } from '../core/agentCatalog';
 import { copyText, downloadText } from './download';
 
+/** Plain links to the chat apps (new tab; no integration). */
+export const AI_LINKS: [string, string][] = [
+  ['ChatGPT', 'https://chatgpt.com/'],
+  ['Claude', 'https://claude.ai/'],
+  ['Gemini', 'https://gemini.google.com/'],
+];
+
 const choices = [
   {
     name: 'ChatGPT',
@@ -35,7 +42,7 @@ const choices = [
 ];
 import { useStore } from './store';
 import { rhythmPreference } from '@fstg/engine';
-export function Setup() {
+export function Setup({ short, onShort }: { short: boolean; onShort: (value: boolean) => void }) {
   const project = useStore().session?.project;
   const pref = project && rhythmPreference(project);
   const text =
@@ -46,11 +53,19 @@ export function Setup() {
   const vendor = choices[choice]!;
   return (
     <details class="ai-setup small">
-      <summary>Set up your AI once</summary>
-      <p>
-        Save the instructions and plant list so you can send shorter requests. These files leave out
-        your plan.
-      </p>
+      <summary>{short ? 'My AI · short requests' : 'Set up my AI'}</summary>
+      <label class="ai-short small">
+        <input
+          type="checkbox"
+          checked={short}
+          onChange={(e) => {
+            onShort(e.currentTarget.checked);
+          }}
+        />{' '}
+        My AI is already set up
+      </label>
+
+      <p>Save both files for shorter requests. Neither includes my plan.</p>
       <select
         aria-label="Choose your AI"
         value={choice}
@@ -72,21 +87,12 @@ export function Setup() {
           </a>
           {choice === 0 ? ' (free).' : '.'}
         </li>
-        <li>
-          Tap <b>Copy instructions</b>. Paste into {vendor.label}.
-        </li>
-        <li>
-          Tap <b>Download plants.json</b>. Upload the plant list file to{' '}
-          {choice === 0 ? 'Project files' : 'Knowledge'} and save.
-        </li>
-        <li>
-          Tick “My AI is already set up” below your request. Use the same{' '}
-          {choice === 2 ? 'Gem' : 'Project'} each time.
-        </li>
+        <li>Paste the instructions into {vendor.label}.</li>
+        <li>Upload plants.json to {choice === 0 ? 'Project files' : 'Knowledge'} and save.</li>
+        <li>Use the same {choice === 2 ? 'Gem' : 'Project'} for short requests.</li>
       </ol>
-      <p>With browser tools, ask your AI to fit the plan to $1,000 a year.</p>
       {vendor.extra && <p>{vendor.extra}</p>}
-      <p>To save a text copy for later, tap Download instructions.</p>
+
       <div class="ai-row">
         <button
           onClick={async () =>
@@ -110,6 +116,14 @@ export function Setup() {
       {status.startsWith('Select') && (
         <textarea aria-label="Instructions" readOnly value={text} rows={5} />
       )}
+      <div class="ai-open">
+        {AI_LINKS.map(([name, href]) => (
+          <a key={name} class="btn" href={href} target="_blank" rel="noopener noreferrer">
+            Open {name} <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
     </details>
   );
 }

@@ -54,13 +54,12 @@ function Picture({ session }: { session: Session }) {
     <div class="ai-picture small">
       <img src={png.url} alt={png.caption} />
       <div>
-        Attach this picture to your message.
         <div>
           <button
             onClick={async () => {
               try {
                 await navigator.clipboard.write([new ClipboardItem({ 'image/png': png.blob })]);
-                setMessage('Picture copied. Paste it into your chat.');
+                setMessage('Picture copied.');
               } catch {
                 setMessage('Can’t copy here. Download the picture instead.');
               }
@@ -92,13 +91,6 @@ export const AI_DATA: AiData = {
   starters: allStarters,
   ctx,
 };
-
-/** Plain links to the chat apps (new tab; no integration). */
-export const AI_LINKS: [string, string][] = [
-  ['ChatGPT', 'https://chatgpt.com/'],
-  ['Claude', 'https://claude.ai/'],
-  ['Gemini', 'https://gemini.google.com/'],
-];
 
 const BYO_KEY = 'fstg.byo';
 function loadByo(): { baseUrl: string; model: string; key: string; remember: boolean } {
@@ -235,19 +227,6 @@ export function AskAI() {
     <section class="ask-ai" aria-label="Ask an AI">
       <h2 class="sr-only">Ask an AI</h2>
 
-      <ol class="ai-guide" aria-label="How it works">
-        <li>
-          <b>1</b> Copy your request
-        </li>
-        <li>
-          <b>2</b> Paste it into ChatGPT, Claude or Gemini
-        </li>
-        <li>
-          <b>3</b> Paste the reply here
-        </li>
-      </ol>
-
-      <Setup />
       <button
         aria-pressed={big}
         class="chip"
@@ -260,9 +239,6 @@ export function AskAI() {
       >
         Plan a bigger change
       </button>
-      <label class="ai-field" for="ai-ask">
-        <span>{big ? 'Your goal' : 'What would you like?'}</span>
-      </label>
       {!big && (
         <div class="ai-templates" role="group" aria-label="Common requests">
           {ASK_TEMPLATES.map((t) => (
@@ -286,7 +262,7 @@ export function AskAI() {
         rows={3}
         value={ask}
         aria-label="Your request"
-        placeholder="For example: more flowers in September, and a bench by the back bed"
+        placeholder={big ? 'My goal' : 'My request'}
         onInput={(e) => {
           setAsk((e.target as HTMLTextAreaElement).value);
           setCopied('no');
@@ -352,17 +328,13 @@ export function AskAI() {
           </label>
         </div>
       )}
-      <label class="ai-short small">
-        <input
-          type="checkbox"
-          checked={short}
-          onChange={(e) => {
-            setShort(e.currentTarget.checked);
-            setCopied('no');
-          }}
-        />{' '}
-        My AI is already set up
-      </label>
+      <Setup
+        short={short}
+        onShort={(value) => {
+          setShort(value);
+          setCopied('no');
+        }}
+      />
       <label class="ai-include small">
         <input
           type="checkbox"
@@ -372,13 +344,10 @@ export function AskAI() {
         Include a picture of my plan
       </label>
       <div class="ai-step">
-        <span class="ai-num" aria-hidden="true">
-          1
-        </span>
         <div>
           <div class="ai-row">
             <button class="primary" disabled={!ask.trim()} onClick={() => void copy()}>
-              Copy my request
+              <span aria-hidden="true">1. </span>Copy my request
             </button>
             {copied === 'yes' && (
               <span class="ai-copied" role="status">
@@ -392,44 +361,23 @@ export function AskAI() {
             )}
           </div>
           <details class="ai-brief">
-            <summary>See exactly what gets copied</summary>
+            <summary>Preview text</summary>
             <textarea ref={briefRef} readOnly rows={8} value={brief} data-testid="ai-brief" />
-            <p class="muted small">
-              Your words and plan sizes in metres. Leave names and addresses out of your request.
-            </p>
+            <p class="muted small">Plan sizes in metres. Leave out names and addresses.</p>
           </details>
         </div>
       </div>
 
       <div class="ai-step">
-        <span class="ai-num" aria-hidden="true">
-          2
-        </span>
-        <div>
-          <p class="small ai-step-t">
-            {short
-              ? 'Paste the short request into the Project, GPT or Gem you set up.'
-              : 'Paste it into a new chat.'}
-          </p>
-          {include && <Picture session={s} />}
-          <div class="ai-open">
-            {AI_LINKS.map(([name, href]) => (
-              <a key={name} class="btn" href={href} target="_blank" rel="noopener noreferrer">
-                Open {name} <span aria-hidden="true">↗</span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        <p class="small">
+          {short ? '2. Paste into my project or Gem' : '2. Paste into a new chat'}
+        </p>
+        {include && <Picture session={s} />}
       </div>
-
       <div class="ai-step" ref={step3Ref}>
-        <span class="ai-num" aria-hidden="true">
-          3
-        </span>
         <div>
           <label class="small ai-step-t" for="ai-reply">
-            Copy the AI’s whole reply and paste it here.
+            3. Paste the full reply or garden link
           </label>
           <textarea
             id="ai-reply"
@@ -437,7 +385,7 @@ export function AskAI() {
             rows={4}
             value={reply}
             aria-label="Paste the AI reply"
-            placeholder="Paste a garden link or the whole reply here."
+
             onInput={(e) => {
               setReply((e.target as HTMLTextAreaElement).value);
               setParsed(null);
@@ -486,10 +434,9 @@ export function AskAI() {
 
       {preview && <PreviewSummary />}
 
-      <h3>Other ways to use AI</h3>
       <details class="ai-byo">
         <summary>Use a desktop AI app</summary>
-        <p>Advanced: needs a desktop AI app and a one-time setup</p>
+
         <a href="/agents/LOCAL-MCP.md" target="_blank" rel="noopener noreferrer">
           Set up the desktop connection
         </a>
@@ -707,7 +654,9 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                     ? 'Winter accent preview'
                     : nothing
                       ? 'No changes suggested'
-                      : 'Preview of the AI’s changes'}
+                      : p.example
+                        ? p.note
+                        : 'Preview of the AI’s changes'}
             </strong>
             {p.plan && !compact && <PlanReview plan={p.plan} data={AI_DATA} />}
             {p.winterAccent && (
@@ -724,7 +673,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
               </p>
             )}
-            {!p.swapSafety && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
+            {!p.swapSafety && !p.example && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
             {p.stale && (
               <p class="warn small">
                 This answer was written for an earlier version of your plan. Check it carefully.
@@ -795,7 +744,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
             )}
-            {p.example ? <p>The planting stays the same.</p> : <DeltaTable p={p} />}
+            {!p.example && <DeltaTable p={p} />}
           </>
         )}
         {!compact && (

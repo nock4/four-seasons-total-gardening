@@ -116,7 +116,7 @@ test('(a) no AI: wizard -> plan -> touch edit -> 3D walk -> print; touch and pas
   test.setTimeout(240_000);
   const w = watch(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /More options/ }).click();
+  await page.getByRole('button', { name: /Files & setup/ }).click();
   await page.getByRole('button', { name: /Advanced setup/ }).click();
   await page.getByLabel('Name').fill('Front yard meadow');
   await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -210,7 +210,7 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
   test.setTimeout(240_000);
   const w = watch(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /More options/ }).click();
+  await page.getByRole('button', { name: /Files & setup/ }).click();
   await page.getByRole('button', { name: /Blank garden/ }).click();
   await page.getByLabel('Name').fill('Back garden');
   await page.getByRole('button', { name: 'Create garden' }).click();
@@ -221,16 +221,16 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
   await page.getByRole('menuitem', { name: /Ask an AI/ }).click();
   await expect(page.getByRole('heading', { name: 'Ask an AI' })).toBeVisible();
   await page.getByRole('button', { name: 'Add a bird bath and a bench' }).click();
-  // the 3-step guide and the chat links are on the same screen
-  const guide = page.getByRole('list', { name: 'How it works' });
-  await expect(guide).toContainText('Copy your request');
-  await expect(guide).toContainText('Paste it into ChatGPT, Claude or Gemini');
-  await expect(guide).toContainText('Paste the reply here');
+  await expect(page.locator('.ai-guide')).toHaveCount(0);
+  await expect(page.getByText('2. Paste into a new chat')).toBeVisible();
+  await expect(page.getByText('3. Paste the full reply or garden link')).toBeVisible();
+  await page.locator('.ai-setup summary').click();
   for (const n of ['ChatGPT', 'Claude', 'Gemini'])
     await expect(page.getByRole('link', { name: new RegExp(`^Open ${n}`) })).toHaveAttribute(
       'target',
       '_blank',
     );
+  await page.locator('.ai-setup summary').click();
   await expect(page.getByTestId('ai-brief')).toBeHidden(); // collapsed by default
   await page.getByRole('button', { name: 'Copy my request' }).click();
   await expect(page.getByRole('status').filter({ hasText: '✓ Copied' })).toBeVisible();

@@ -1,27 +1,17 @@
 export const folio = (n: number) => String(n).padStart(2, '0');
-export function Seal() {
-  return (
-    <span class="seal" aria-hidden="true">
-      FS
-      <br />
-      TG
-    </span>
-  );
-}
 export function Label({
   title,
-  number,
+
   count,
 }: {
   title: string;
-  number?: number;
+
   count?: number;
 }) {
   return (
     <span class="packet-label">
-      {number !== undefined && <span aria-hidden="true">No. {folio(number)} · </span>}
       {title}
-      {count !== undefined && <span class="folio"> / {folio(count)}</span>}
+      {count !== undefined && <span class="folio">{count}</span>}
     </span>
   );
 }

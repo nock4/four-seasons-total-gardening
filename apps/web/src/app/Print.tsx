@@ -120,9 +120,6 @@ export function PrintSheet() {
         </button>
         <button onClick={() => setState({ dialog: 'phases' })}>Phase plan</button>
         <BuyLink />
-        <p class="muted small">
-          In the print window, choose “Save as PDF” as the printer to keep a copy.
-        </p>
       </div>
       <section class="sheet plan-page">
         <header class="sheet-head">

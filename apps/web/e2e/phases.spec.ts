@@ -61,7 +61,10 @@ test('Phase it, tint beds, buy for one year and preview a new budget', async ({ 
   await expect(page.locator('.phase-sheet')).toContainText(
     'over your $1,000 limit (high estimate)',
   );
-  await page.locator('.phase-sheet h2').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page
+    .locator('.phase-sheet article')
+    .first()
+    .evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await shot('summary');
   await page.getByRole('button', { name: 'Save & show phases' }).click();
   await expect(page.locator('[data-phase="2"]').first()).toBeVisible();

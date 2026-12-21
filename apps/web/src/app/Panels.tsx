@@ -84,9 +84,7 @@ export function Details() {
     return (
       <section class="details empty">
         <h2>Nothing selected</h2>
-        <p class="muted">
-          Use the Select tool and tap something on the plan to see and change its details.
-        </p>
+        <p class="muted">Select something on the plan to edit it.</p>
         <LotSummary />
       </section>
     );
@@ -669,9 +667,7 @@ export function Checks() {
   const infos = r.issues.filter((i) => i.severity === 'info');
   return (
     <section class="totals" aria-label="Things to check">
-      <button onClick={() => setState({ dialog: 'neighbour' })}>
-        Looks intentional · Good-neighbour kit
-      </button>
+      <button onClick={() => setState({ dialog: 'neighbour' })}>Good-neighbour kit</button>
       {!r.issues.length && <p class="ok">No problems found.</p>}
       {(
         [

@@ -218,7 +218,7 @@ export function FirstRun() {
         {step === 'where' && (
           <section class="fr-where">
             <h1 class="fr-title">Where’s your yard?</h1>
-            <p class="fr-lede">We’ll show it on an aerial photo so you can pick a spot.</p>
+
             <form
               class="fr-search"
               onSubmit={(e) => {
@@ -261,7 +261,7 @@ export function FirstRun() {
               </p>
             )}
             <p class="muted small fr-privacy">
-              Your address is only used to find the photo. It isn’t saved.
+              Your address finds the aerial photo and isn’t saved.
             </p>
           </section>
         )}
@@ -318,7 +318,9 @@ export function FirstRun() {
                 <h1 class="fr-title fr-size" data-testid="fr-size">
                   {bedSizeText(bed)}
                 </h1>
-                <p class="fr-lede small">Drag the bed to move it, or a corner dot to resize it.</p>
+                <p class="fr-lede small">
+                  Drag a corner to resize the bed or the middle to move it.
+                </p>
               </>
             ) : (
               <p class="fr-lede small">
@@ -355,7 +357,7 @@ export function FirstRun() {
             )}
             {photo?.credit === USGS_IMAGERY_CREDIT && (
               <p class="small fr-note" data-testid="fr-lowres">
-                The detailed photo didn’t load, so this is a blurrier backup photo.
+                Only the low-resolution photo loaded.
               </p>
             )}
             {photo && (
@@ -390,7 +392,7 @@ export function FirstRun() {
               { value: 'full', title: 'Full sun', text: '6 or more hours of direct sun' },
               { value: 'part', title: 'Part sun', text: '3 to 6 hours, or bright dappled light' },
               { value: 'shade', title: 'Shade', text: 'Less than 3 hours; under big trees' },
-              { value: 'unsure', title: 'Not sure', text: 'We’ll plan for part sun' },
+              { value: 'unsure', title: 'Not sure', text: 'Assume part sun' },
             ]}
           />
         )}
@@ -404,7 +406,7 @@ export function FirstRun() {
               { value: 'sandy', title: 'Sandy', text: 'Dries fast; water runs straight through' },
               { value: 'loam', title: 'Ordinary garden soil', text: 'Crumbly and dark' },
               { value: 'clay', title: 'Heavy clay', text: 'Sticky when wet, cracks when dry' },
-              { value: 'unknown', title: 'I don’t know', text: 'We’ll plan for ordinary soil' },
+              { value: 'unknown', title: 'I don’t know', text: 'Assume ordinary soil' },
             ]}
           />
         )}
@@ -428,7 +430,7 @@ export function FirstRun() {
               {
                 value: 'high',
                 title: 'Plenty',
-                text: 'A few hours a month, with more kinds of plants',
+                text: 'A few hours a month',
               },
             ]}
           />
@@ -548,7 +550,6 @@ function StyleQuiz(props: {
           onClick={() => choose('none')}
         >
           <strong>No preference</strong>
-          <span>We’ll pick the best fit for your spot</span>
         </button>
       </div>
     </section>

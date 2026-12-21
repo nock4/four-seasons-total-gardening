@@ -1,11 +1,10 @@
-import { Tip } from './Tip';
 import { useState } from 'preact/hooks';
 import { neighbourCheck, proposal, cities, preferences, unchecked } from '../core/neighbour';
 import { careFor, plantsInPlan, sources } from '../core/care';
 import { previewCommands, diffPlans } from '../core/ai';
 import { safety } from '../core/swaps';
 import { useStore, setState, allSpecies, speciesById, ctx } from './store';
-import { Label } from './Catalogue';
+
 import './neighbour.css';
 const tabs = ['Looks intentional', 'Local rules', 'Yard sign', 'About this garden'];
 export function Neighbour() {
@@ -70,7 +69,6 @@ export function Neighbour() {
       </div>
       <div class="nb-page">
         <header class="no-print">
-          <Label title="Good-neighbour kit" />
           <nav>
             {tabs.map((t, i) => (
               <button aria-pressed={tab === i} onClick={() => show(i)}>
@@ -82,7 +80,7 @@ export function Neighbour() {
         {tab === 0 && (
           <>
             <h1 class="tab-heading">Looks intentional</h1>
-            <Tip feature="neighbour" />
+
             {check.cues.map((c) => (
               <div class="nb-line">
                 <strong>{c.name}</strong>
@@ -94,7 +92,6 @@ export function Neighbour() {
             </p>
             {p.planting.beds.length ? (
               <section class="nb-frame">
-                <h2>Neat edge, wild middle</h2>
                 <p>A low native border leaves the middle loose.</p>
                 <nav>
                   <select
@@ -283,7 +280,6 @@ export function Neighbour() {
               </svg>
               <h1>Native garden</h1>
               <p>Bees & birds</p>
-              <strong>Planned with care.</strong>
             </article>
           </>
         )}
