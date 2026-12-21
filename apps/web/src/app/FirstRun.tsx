@@ -13,7 +13,6 @@ import { photoCredits } from '@fstg/region-us-mi-se';
 import { USGS_IMAGERY_CREDIT, imageKeyFor, makeBackdrop, type Place } from '../core/aerial';
 import { photoCreditText, photoUrl } from '../core/card';
 import {
-  AERIAL_SIDE_M,
   FT,
   LOT_DRAWINGS,
   styleChoicesFor,
@@ -36,7 +35,7 @@ import {
   type SunPick,
 } from '../core/firstrun';
 import { makeProjectId, newProject } from '../core/projectFile';
-import { saveBackdropImage } from '../core/storage';
+import { keepAerial } from '../core/geo/session';
 import type { AerialPicture } from './Backdrop';
 import { flushSave, openProject, run, setState } from './store';
 import { rememberWork } from './Summary';
@@ -44,6 +43,8 @@ import './firstrun.css';
 
 type Step = 'where' | 'loading' | 'drawings' | 'place' | 'sun' | 'soil' | 'style' | 'work';
 const QUIZ: Step[] = ['sun', 'soil', 'style', 'work'];
+
+const AERIAL_SIDE_M = 60;
 
 interface Photo extends AerialPicture {
   url: string;
@@ -139,7 +140,7 @@ export function FirstRun() {
     if (drawing) cmds.push(drawingHouseCommand(drawing));
     if (photo) {
       const key = imageKeyFor(id);
-      await saveBackdropImage({
+      await keepAerial({
         key,
         projectId: id,
         blob: photo.blob,
@@ -259,7 +260,7 @@ export function FirstRun() {
               </p>
             )}
             <p class="muted small fr-privacy">
-              Your address finds the aerial photo and isn’t saved.
+              Your address is only used to find the photo. It isn't saved.
             </p>
           </section>
         )}

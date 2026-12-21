@@ -48,6 +48,7 @@ import {
 import { fmtFtIn, fmtPrime, parseLen } from '../core/units';
 import { getState, run, setState, toast, useStore } from './store';
 import './backdrop.css';
+import { keepAerial, sessionView } from '../core/geo/session';
 import { Address } from '../core/geo/Address';
 import { Pin, CheckHouse, shifted } from '../core/geo/Photo';
 
@@ -76,7 +77,7 @@ async function fetchImage(url: string, ms = IMAGE_TIMEOUT_MS): Promise<Blob> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), ms);
   try {
-    const res = await fetch(url, { signal: ctl.signal });
+    const res = await fetch(url, { signal: ctl.signal, cache: 'no-store' });
     const type = res.headers.get('content-type') ?? '';
     if (!res.ok || !type.startsWith('image/')) throw new Error('no picture');
     return await res.blob();
@@ -247,7 +248,7 @@ export async function loadAerialAt(
   if (!got)
     return "Couldn't get an aerial photo for that spot. Check your connection, or use your own photo.";
   const key = imageKeyFor(p.id);
-  await saveBackdropImage({
+  await keepAerial({
     key,
     projectId: p.id,
     blob: got.blob,
@@ -381,7 +382,11 @@ export function BackdropLayer() {
   const st = useStore();
   const lv = useLive();
   const b0 = st.session?.project.site.backdrop;
-  if (!b0 || b0.hidden || st.backdropUrl?.key !== b0.imageKey) return null;
+  if (!b0 || b0.hidden) return null;
+  const url =
+    sessionView(b0.imageKey)?.url ??
+    (st.backdropUrl?.key === b0.imageKey ? st.backdropUrl.url : null);
+  if (!url) return null;
   const b = { ...b0, ...(lv ?? {}) };
   const { w, h } = backdropSize(b);
   return (
@@ -395,7 +400,7 @@ export function BackdropLayer() {
       pointer-events="none"
     >
       <image
-        href={st.backdropUrl.url}
+        href={url}
         x={-w / 2}
         y={-h / 2}
         width={w}
@@ -704,6 +709,9 @@ export function MeasurePill(props: { at: Vec2; k: number; text: string; testid?:
 export function AerialDialog() {
   const st = useStore();
   const b = st.session!.project.site.backdrop;
+  const view = b && sessionView(b.imageKey);
+  const photoUrl =
+    view?.url ?? (b && st.backdropUrl?.key === b.imageKey ? st.backdropUrl.url : null);
   const [q, setQ] = useState('');
   const [coords, setCoords] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
@@ -771,10 +779,7 @@ export function AerialDialog() {
         data-testid="aerial-dialog"
       >
         <h2 id="aerial-h">Aerial photo</h2>
-        <p class="muted small">
-          Photon suggests addresses as you type. Search uses OpenStreetMap. Only the photo and
-          coordinates stay on this device.
-        </p>
+        <p class="muted small">Your address is only used to find the photo. It isn't saved.</p>
         <form
           class="aerial-search"
           onSubmit={(e) => {
@@ -884,13 +889,13 @@ export function AerialDialog() {
         )}
         {b && (
           <section class="aerial-controls" aria-label="The photo under your plan">
-            {b.kind === 'aerial' && st.backdropUrl?.key === b.imageKey && (
+            {b.kind === 'aerial' && photoUrl && (
               <CheckHouse
-                url={st.backdropUrl.url}
+                url={photoUrl}
                 side={backdropSize(b).w}
                 onPick={(point) =>
                   void work('Loading the photo…', async () => {
-                    const rec = await loadBackdropImage(b.imageKey);
+                    const rec = view ?? (await loadBackdropImage(b.imageKey));
                     if (!rec?.geo) return 'Search again to move the pin.';
                     return loadAerialAt(shifted(rec.geo, backdropSize(b).w, point), setBusy);
                   })
@@ -985,6 +990,7 @@ export function AerialDialog() {
             </p>
           </section>
         )}
+        {b?.credit === STATE && !photoUrl && <p>Search again to see the view-only photo.</p>}
         {b?.credit && <p class="muted small aerial-credit">{b.credit}</p>}
         <div class="dialog-actions">
           <button onClick={close}>Close</button>

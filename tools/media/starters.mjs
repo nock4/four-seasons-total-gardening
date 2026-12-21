@@ -35,7 +35,7 @@ try {
     // Frame the planted beds only. Preserve the plan’s species colours and glyphs.
     await page.locator('svg.plan .bed').first().waitFor();
     await page.evaluate(() => {
-      const plan = document.querySelector('svg.plan').cloneNode(true);
+      const plan = window.document.querySelector('svg.plan').cloneNode(true);
       const world = plan.querySelector('.world');
       plan.replaceChildren(...plan.querySelectorAll(':scope > defs'), world);
       world
@@ -43,7 +43,7 @@ try {
           ':scope > :not(.planting):not(.woody),.lawn,text,.existing,.existing + circle',
         )
         .forEach((el) => el.remove());
-      document.body.replaceChildren(plan);
+      window.document.body.replaceChildren(plan);
       plan.style.cssText = 'position:fixed;inset:0;width:1600px;height:900px;background:#f6efda';
       world.removeAttribute('transform');
       world
