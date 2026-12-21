@@ -3753,7 +3753,10 @@ table,
   font-size: 14px;
   padding: 5px;
 }
-.field-marks label input {
+.field-marks label input[type='radio'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
   min-height: 0;
   margin: 0 2px;
   accent-color: var(--ink);

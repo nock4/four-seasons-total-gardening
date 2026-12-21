@@ -23,25 +23,6 @@ export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) 
   );
   return (
     <section class="plan-review small">
-      <strong>Steps{plan.constraints?.phase ? ` · ${plan.constraints.phase}` : ''}</strong>
-      <ol>
-        {plan.steps.map((step) => (
-          <li>{step.note}</li>
-        ))}
-      </ol>
-      <strong>Constraint check</strong>
-      {audit.map((a) => (
-        <div class={a.ok ? '' : 'warn'}>
-          {a.estimate && !a.label.includes('(high estimate)') ? (
-            <strong class="estimate-tag">estimate</strong>
-          ) : a.ok ? (
-            '✓'
-          ) : (
-            '✗'
-          )}{' '}
-          {a.label}
-        </div>
-      ))}
       <div style={{ display: 'flex', gap: 8, marginBlock: 8 }}>
         {pair.map((p, i) => (
           <button
@@ -70,6 +51,25 @@ export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) 
           </figure>
         ))}
       </dialog>
+      <strong>Constraint check</strong>
+      {audit.map((a) => (
+        <div class={a.ok ? '' : 'warn'}>
+          {a.estimate && !a.label.includes('(high estimate)') ? (
+            <strong class="estimate-tag">estimate</strong>
+          ) : a.ok ? (
+            '✓'
+          ) : (
+            '✗'
+          )}{' '}
+          {a.label}
+        </div>
+      ))}
+      <strong>Steps{plan.constraints?.phase ? ` · ${plan.constraints.phase}` : ''}</strong>
+      <ol>
+        {plan.steps.map((step) => (
+          <li>{step.note}</li>
+        ))}
+      </ol>
       {hazards.map((r) => (
         <div class="warn">
           {catalog.get(r.id)?.common ?? r.id}: {r.toxicity}{' '}

@@ -40,6 +40,11 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
   const bytes = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 12;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#647748';
+    ctx.fillRect(0, 0, 12, 12);
+    ctx.fillStyle = '#ffe482';
+    ctx.fillRect(4, 4, 4, 4);
     return canvas.toDataURL('image/jpeg').split(',')[1]!;
   });
   const jpeg = Buffer.from(bytes, 'base64');
