@@ -156,7 +156,10 @@ function summary(s: Pick<Session, 'project' | 'report'>) {
   const totals = s.report.totals!;
   return {
     cost: totals.cost,
-    checks: checks(s.report),
+    checks: checks(s.report).map((check, i) => ({
+      ...check,
+      message: s.report.issues[i]!.message,
+    })),
     safety: catalog
       .filter((p) => totals.quantities[p.id])
       .map(({ common, toxicity, cautions }) => ({ common, toxicity, cautions })),

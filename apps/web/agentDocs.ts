@@ -36,12 +36,16 @@ function commands() {
 }
 
 export function agentDocs(): Plugin {
+  const remote = process.env.REMOTE_MCP_URL?.trim() ?? '';
+  if (remote && !/^https:\/\/[a-z0-9.-]+\/mcp$/.test(remote))
+    throw Error('Expected an HTTPS /mcp endpoint.');
   return {
+    config: () => ({ define: { 'import.meta.env.REMOTE_MCP_URL': JSON.stringify(remote) } }),
     name: 'fstg-agent-docs',
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
         if (
-          /^\/(agents\/(commands|LOCAL-MCP)\.md|AGENTS\.md|llms(-full)?\.txt)(\?|$)/.test(
+          /^\/(agents\/(commands|LOCAL-MCP|REMOTE-MCP)\.md|AGENTS\.md|llms(-full)?\.txt)(\?|$)/.test(
             req.url ?? '',
           )
         )
@@ -72,8 +76,16 @@ export function agentDocs(): Plugin {
         files['agents/commands.md'],
         read('docs/units.md'),
       ].join('\n');
+      if (remote)
+        files['agents/REMOTE-MCP.md'] = read('docs/agents/REMOTE-MCP.md').replaceAll(
+          'https://fstg-mcp.<account>.workers.dev/mcp',
+          remote,
+        );
       files['llms.txt'] =
         read('llms.txt').split('## Docs')[0] +
+        (remote
+          ? `## Remote MCP\n\nStreamable HTTP: ${remote}. Never send addresses or photos. Preview only.\n\n`
+          : '') +
         `## Reply format\n\nReturn one JSON object: {"revision":"<from request>","note":"One sentence.","commands":[]}. Only use commands in the guide. The gardener previews and approves edits.\n\n## Docs\n\n` +
         Object.keys(files)
           .map((path) => `- [${path}](${base}/${path})`)

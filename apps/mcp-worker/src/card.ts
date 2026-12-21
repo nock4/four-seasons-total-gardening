@@ -37,8 +37,10 @@ addEventListener('message',({source,data:m})=>{
  const d=m.params?.structuredContent;button.hidden=image.hidden=true;document.querySelector('strong').textContent='';
  if(!d?.svg){statusLine.textContent=d?.error||'Check the reply in the chat.';return}
  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.svg);image.hidden=false;
- document.querySelector('strong').textContent='$'+Math.floor(d.cost.low)+' to $'+Math.ceil(d.cost.high)+' · '+d.checks.length+' checks';
- statusLine.textContent=[...d.checks.map(c=>c.severity+': '+c.code),...d.safety.map(p=>p.common+': '+[p.toxicity,...p.cautions].join(' '))].join('\\n');
+ document.querySelector('strong').textContent='Estimate: $'+Math.floor(d.cost.low)+' to $'+Math.ceil(d.cost.high)+' · '+d.checks.length+(d.checks.length===1?' check':' checks');
+ const notices=new Map();
+ for(const p of d.safety){const note=[p.toxicity,...p.cautions].join(' ');notices.set(note,[...(notices.get(note)||[]),p.common])}
+ statusLine.textContent=[...Array.from(notices,([note,names])=>names.join(', ')+': '+note),...d.checks.map(c=>c.severity+': '+c.message)].join('\\n\\n');
  if(/^https:\\/\\/four-seasons-total-gardening\\.pages\\.dev\\/#\\/(plan|propose)\\?v=1&d=[\\w-]+$/.test(d.link)){
  button.hidden=false;button.onclick=()=>send('ui/open-link',{url:d.link},2)}
 });
