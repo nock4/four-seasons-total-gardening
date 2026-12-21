@@ -1,6 +1,5 @@
 import { ShapeSwap } from './ShapeSwap';
 import { FormMark } from './FormMark';
-import { Label } from './Catalogue';
 import { BuyLink, WhereToBuy } from './Buy';
 /** Plant palette (search + filters + fit badge) and the plant info card. */
 import { Fragment } from 'preact';
@@ -617,7 +616,6 @@ export function InfoCard() {
         onKeyDown={(e) => e.key === 'Escape' && close()}
       >
         <header>
-          <Label title="Plant library" />
           <div class="title-row">
             <h2 id="info-title">{s.commonName}</h2>
             <button class="ghost close" onClick={close} aria-label="Close plant info" autoFocus>
@@ -779,7 +777,6 @@ export function InfoCard() {
             ? 'Source: your entry; traits you didn’t give are shown as not given.'
             : 'Source: our plant list. Estimates haven’t been verified.'}
         </p>
-        <Label title="Growing notes" />
         <dl class="traits">
           <dt>Form</dt>
           <dd>

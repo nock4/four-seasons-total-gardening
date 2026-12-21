@@ -609,11 +609,10 @@ export function LayersPanel() {
       </div>
       {more && (
         <div class="lfade" data-testid="layers-more" aria-hidden="true">
-          Scroll for more ↓
+          ↓
         </div>
       )}
       <div class="pane-body" ref={bodyRef}>
-        <div class="plate-title">Planting plate</div>
         {(
           [
             ['Beds', tree.beds],

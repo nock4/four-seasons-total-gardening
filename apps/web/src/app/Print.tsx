@@ -3,7 +3,6 @@ import { purchases } from '../core/phases';
 import { PrepPages, PrepShopping } from './Prep';
 import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
-import { Label } from './Catalogue';
 import { BuyLink, WhereToBuy } from './Buy';
 /**
  * Printable plan sheet: a full-page plan drawing (5 ft stake-out grid, scale bar, numbered
@@ -127,7 +126,6 @@ export function PrintSheet() {
       </div>
       <section class="sheet plan-page">
         <header class="sheet-head">
-          <Label title="Planting plate" />
           <h1>{sheetTitle(p.name, style?.name)}</h1>
           <p>
             {style ? `${style.name} · ` : ''}
@@ -289,7 +287,7 @@ export function PrintSheet() {
 
 function KeyChip({ e }: { e: Pick<KeyEntry, 'n' | 'colour' | 'edge'> }) {
   return (
-    <span class="keyno" style={{ background: e.colour, borderColor: e.edge, color: '#3a3530' }}>
+    <span class="keyno" style={{ background: e.colour, borderColor: e.edge, color: '#000' }}>
       {e.n}
     </span>
   );

@@ -178,7 +178,7 @@ export function CareSheet() {
       </div>
       <header class="kit">
         <Label title="Year one" />
-        <h1>
+        <h1 class={phase ? undefined : 'tab-heading'}>
           {tabs[tab]}
           {phase && ' · Year ' + phase.year}
         </h1>

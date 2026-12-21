@@ -1,4 +1,3 @@
-import { Label } from './Catalogue';
 /**
  * "Design my yard": find the house on an aerial photo (or pick a lot drawing), tap a spot
  * for one bed and drag its corners, answer 4 questions, then see the plan's summary.
@@ -199,7 +198,6 @@ export function FirstRun() {
     <div class="start firstrun" data-testid="firstrun">
       <div class="start-inner fr-inner packet">
         <header class="fr-head">
-          <Label title={qi >= 0 ? 'Planting' : 'Your yard'} />
           <button class="ghost fr-back" onClick={back}>
             ← Back
           </button>
@@ -314,22 +312,19 @@ export function FirstRun() {
 
         {step === 'place' && (
           <section class="fr-place">
-            <h1 class="fr-title">
-              {bed ? 'Here’s your new bed' : 'Tap where you’d like a flower bed'}
-            </h1>
+            {!bed && <h1 class="fr-title">Tap where you’d like a flower bed</h1>}
             {bed ? (
-              <p class="fr-lede small">
-                <strong class="fr-size" data-testid="fr-size">
+              <>
+                <h1 class="fr-title fr-size" data-testid="fr-size">
                   {bedSizeText(bed)}
-                </strong>
-                <br />
-                Drag the bed to move it, or a corner dot to resize it.
-              </p>
+                </h1>
+                <p class="fr-lede small">Drag the bed to move it, or a corner dot to resize it.</p>
+              </>
             ) : (
               <p class="fr-lede small">
                 {photo
                   ? 'Pick a sunny or open spot you can see from the house or the street.'
-                  : 'Your house is the grey box; the street is at the bottom.'}
+                  : 'Your house is the grey box.'}
               </p>
             )}
             <PlaceMap

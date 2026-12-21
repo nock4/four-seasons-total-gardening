@@ -80,7 +80,6 @@ export function Summary() {
   return (
     <div class="start summary" data-testid="summary">
       <div class="start-inner fr-inner packet">
-        <Label title="Your plan is ready" />
         <h1 class="fr-title" data-testid="summary-line">
           {line}
         </h1>

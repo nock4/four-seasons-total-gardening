@@ -81,7 +81,7 @@ export function Neighbour() {
         </header>
         {tab === 0 && (
           <>
-            <h1>Looks intentional</h1>
+            <h1 class="tab-heading">Looks intentional</h1>
             <Tip feature="neighbour" />
             {check.cues.map((c) => (
               <div class="nb-line">
@@ -194,7 +194,7 @@ export function Neighbour() {
         )}
         {tab === 1 && (
           <>
-            <h1>Local rules</h1>
+            <h1 class="tab-heading">Local rules</h1>
             <label>
               Michigan city{' '}
               <select
@@ -289,7 +289,7 @@ export function Neighbour() {
         )}
         {tab === 3 && (
           <article class="nb-about">
-            <h1>About this garden</h1>
+            <h1 class="tab-heading">About this garden</h1>
             <p>
               Flowers can feed{' '}
               <a href="https://grandrapidsmi.gov/Government/Departments/Sustainability/Climate-Change/Pollinator-Guide">

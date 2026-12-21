@@ -169,7 +169,7 @@ export function Finish() {
   if (st.session?.project.id !== DEMO_ID || st.lesson !== steps.length) return null;
   return (
     <div class="lesson finish no-print">
-      <strong role="status">Tour done. Here's your first year.</strong>
+      <strong role="status">Tour done.</strong>
       <button
         class="primary"
         onClick={() => setState({ lesson: undefined, dialog: null, screen: 'firstrun' })}

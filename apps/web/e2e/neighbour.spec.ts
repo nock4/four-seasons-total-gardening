@@ -28,6 +28,7 @@ test('Good-neighbour kit: city, heights, print and preview', async ({ page }, in
   await expect(page.getByText('Over ·').first()).toBeVisible();
   await button('Local rules').click();
   await expect(page.getByText(/Not checked yet/)).toBeVisible();
+  await expect(page.getByText(/Not legal advice/)).toBeVisible();
   await shot('other');
   await page.getByLabel('Michigan city').selectOption('East Lansing');
   await expect(page.getByText(/Lawn grass may not be taller than 6 in/)).toBeVisible();

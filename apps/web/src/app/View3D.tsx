@@ -208,8 +208,9 @@ export function View3D() {
           )}
       </div>
       <details class="v3-look" open={!narrow && project.id !== 'demo-prairie'}>
-        <summary class="v3-chip" aria-label="Season, age and quality">
+        <summary class="v3-chip">
           {SEASON_SHORT[st.season]} · {AGE_LABEL[st.age]} ▾
+          <span class="sr-only">Season, age and quality</span>
         </summary>
         <label>
           <span>
