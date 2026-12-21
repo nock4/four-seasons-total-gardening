@@ -1,9 +1,9 @@
 /**
  * The picture under the plan (Site → Aerial photo): find the yard by address, typed
- * coordinates or this device's location and load a free public-domain aerial photo, or use
+ * coordinates or this device's location and load a free aerial photo, or use
  * your own photo or survey; then fade, hide, lock, move/turn/resize or calibrate it.
  *
- * Privacy: nothing is fetched until the owner presses Search or Load. The typed address is
+ * Privacy: Photon suggests matches while typing. The typed address is
  * kept only in this dialog's memory. The picture and where it was taken are stored only on
  * this device (IndexedDB); the project keeps the picture's size, position and look.
  * Every change to the project goes through the command layer (setBackdrop, updateBackdrop,
@@ -32,6 +32,14 @@ import {
 } from '../core/aerial';
 import { bounds } from '../core/geo';
 import {
+  COUNTY,
+  STATE,
+  actualSize,
+  regionalSources,
+  countyRequest,
+  stateGrid,
+} from '../core/geo/imagery';
+import {
   deleteUnderlay,
   loadBackdropImage,
   loadUnderlay,
@@ -40,6 +48,8 @@ import {
 import { fmtFtIn, fmtPrime, parseLen } from '../core/units';
 import { getState, run, setState, toast, useStore } from './store';
 import './backdrop.css';
+import { Address } from '../core/geo/Address';
+import { Pin, CheckHouse, shifted } from '../core/geo/Photo';
 
 // ---------- loading pictures ----------
 
@@ -162,26 +172,64 @@ export interface AerialPicture {
   req: ImageRequest;
 }
 
-/**
- * The aerial photo of a `sideM` ground square around a point: NAIP whole, then NAIP in four
- * pieces, then the blurrier backup map. Null when none came.
- */
+async function statewide(lat: number, lon: number, side: number): Promise<AerialPicture | null> {
+  const { tiles, req, left, top, span } = stateGrid(lat, lon, side);
+  const mosaic = document.createElement('canvas');
+  const first = tiles[0]!,
+    last = tiles[tiles.length - 1]!;
+  mosaic.width = last.x - first.x + 256;
+  mosaic.height = last.y - first.y + 256;
+  const ctx = mosaic.getContext('2d');
+  if (!ctx) return null;
+  const ok = await Promise.all(
+    tiles.map(async (t) => {
+      const piece = await getPicture(t.url, 9000);
+      if (!piece || piece.img.naturalWidth !== 256 || piece.img.naturalHeight !== 256) return false;
+      ctx.drawImage(piece.img, t.x - first.x, t.y - first.y);
+      return true;
+    }),
+  );
+  if (!ok.every(Boolean)) return null;
+  const crop = document.createElement('canvas');
+  crop.width = crop.height = req.px;
+  const g = crop.getContext('2d');
+  if (!g) return null;
+  g.drawImage(mosaic, left - first.x, top - first.y, span, span, 0, 0, req.px, req.px);
+  const blob = await new Promise<Blob | null>((resolve) => crop.toBlob(resolve, 'image/png'));
+  if (!blob) return null;
+  const img = await decode(blob);
+  return blank(img) ? null : { img, blob, credit: STATE, req };
+}
+
+/** First usable north-up square. Never combine different providers in one photo. */
 export async function fetchAerial(
   at: { lat: number; lon: number },
   sideM: number,
   progress: (text: string) => void = () => undefined,
 ): Promise<AerialPicture | null> {
-  // NAIP is 0.3-0.6 m a pixel: ask for 0.2 m, smoothly resampled, so it scales up cleanly
+  for (const credit of regionalSources(at.lat, at.lon)) {
+    if (credit === COUNTY) {
+      const { url, req } = countyRequest(at.lat, at.lon, sideM);
+      const photo = await getPicture(url, 12000);
+      if (photo && photo.img.naturalWidth === req.px && photo.img.naturalHeight === req.px)
+        return { ...photo, req, credit };
+    } else {
+      const photo = await statewide(at.lat, at.lon, sideM).catch(() => null);
+      if (photo) return photo;
+    }
+  }
   const req = imageRequest(at.lat, at.lon, sideM, 0.2, 1024);
   progress('Loading the detailed photo… the free imagery service can take up to a minute.');
   // the whole square first (quick when the service has it ready), then four smaller
   // pieces, then the blurrier backup map
   const whole = await getPicture(naipUrl(req), WHOLE_TIMEOUT_MS);
   const naip = whole ?? (await naipInPieces(req, progress));
-  if (naip) return { ...naip, credit: NAIP_CREDIT, req };
+  if (naip) return { ...naip, credit: NAIP_CREDIT, req: actualSize(req, naip.img.naturalWidth) };
   progress('The detailed photo didn’t come. Loading the backup map…');
   const fb = await getPicture(usgsImageryUrl(req), IMAGE_TIMEOUT_MS);
-  return fb ? { ...fb, credit: USGS_IMAGERY_CREDIT, req } : null;
+  return fb
+    ? { ...fb, credit: USGS_IMAGERY_CREDIT, req: actualSize(req, fb.img.naturalWidth) }
+    : null;
 }
 
 /**
@@ -199,7 +247,13 @@ export async function loadAerialAt(
   if (!got)
     return "Couldn't get an aerial photo for that spot. Check your connection, or use your own photo.";
   const key = imageKeyFor(p.id);
-  await saveBackdropImage({ key, projectId: p.id, blob: got.blob, geo: at, credit: got.credit });
+  await saveBackdropImage({
+    key,
+    projectId: p.id,
+    blob: got.blob,
+    geo: { lat: at.lat, lon: at.lon },
+    credit: got.credit,
+  });
   const w = got.img.naturalWidth;
   const b = makeBackdrop({
     kind: 'aerial',
@@ -284,7 +338,7 @@ export async function backdropDataUrl(key: string): Promise<{
   geo?: { lat: number; lon: number } | undefined;
 } | null> {
   const rec = await loadBackdropImage(key).catch(() => null);
-  if (!rec) return null;
+  if (!rec || rec.credit === STATE) return null;
   const image = await new Promise<string>((ok, bad) => {
     const r = new FileReader();
     r.onload = () => ok(String(r.result));
@@ -349,6 +403,7 @@ export function BackdropLayer() {
         opacity={b.opacity}
         preserveAspectRatio="none"
       />
+      {b.kind === 'aerial' && <Pin at={[0, 0]} r={0.35} />}
     </g>
   );
 }
@@ -717,9 +772,8 @@ export function AerialDialog() {
       >
         <h2 id="aerial-h">Aerial photo</h2>
         <p class="muted small">
-          Find your yard on a free aerial photo (US only) and trace your lot, house and paving over
-          it. Your address goes only to OpenStreetMap’s search, and your location only to the photo
-          service as a map square. This app saves neither.
+          Photon suggests addresses as you type. Search uses OpenStreetMap. Only the photo and
+          coordinates stay on this device.
         </p>
         <form
           class="aerial-search"
@@ -728,16 +782,16 @@ export function AerialDialog() {
             void search();
           }}
         >
-          <label class="field">
-            Address
-            <input
-              value={q}
-              autoComplete="off"
-              placeholder="Street, town, state"
-              data-testid="aerial-address"
-              onInput={(e) => setQ((e.target as HTMLInputElement).value)}
-            />
-          </label>
+          <Address
+            id="aerial-address"
+            value={q}
+            change={(text) => {
+              setQ(text);
+              setResults(null);
+            }}
+            busy={!!busy}
+            pick={(p) => void work('Loading the photo…', () => loadAerialAt(p, setBusy))}
+          />
           <button class="primary" type="submit" disabled={!!busy}>
             Search
           </button>
@@ -830,7 +884,19 @@ export function AerialDialog() {
         )}
         {b && (
           <section class="aerial-controls" aria-label="The photo under your plan">
-            <h3>The photo under your plan</h3>
+            {b.kind === 'aerial' && st.backdropUrl?.key === b.imageKey && (
+              <CheckHouse
+                url={st.backdropUrl.url}
+                side={backdropSize(b).w}
+                onPick={(point) =>
+                  void work('Loading the photo…', async () => {
+                    const rec = await loadBackdropImage(b.imageKey);
+                    if (!rec?.geo) return 'Search again to move the pin.';
+                    return loadAerialAt(shifted(rec.geo, backdropSize(b).w, point), setBusy);
+                  })
+                }
+              />
+            )}
             <label class="field">
               Fade
               <input
@@ -919,14 +985,7 @@ export function AerialDialog() {
             </p>
           </section>
         )}
-        <p class="muted small aerial-credit">
-          {b?.credit ?? 'Imagery: USDA NAIP via USGS The National Map (public domain)'}. Address
-          search: data ©{' '}
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-            OpenStreetMap contributors
-          </a>
-          , ODbL.
-        </p>
+        {b?.credit && <p class="muted small aerial-credit">{b.credit}</p>}
         <div class="dialog-actions">
           <button onClick={close}>Close</button>
         </div>
