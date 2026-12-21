@@ -56,6 +56,12 @@ it('reviews the scratch result and replays just a selected prefix', () => {
 it('charges only the increase over the starting garden', () => {
   const session = replay(p, { goal }, [step('one')], data);
   const { budgetUsed } = finish(session, data);
+  expect(finish(session, data).audit.map((a) => a.label)).toContain(
+    `New plants: +$${budgetUsed.toLocaleString('en-US')} (high estimate)`,
+  );
+  expect(
+    finish({ ...session, constraints: { budget: 800 } }, data).audit.map((a) => a.label),
+  ).toContain(`New plants: +$${budgetUsed.toLocaleString('en-US')} (high estimate) of your $800`);
   expect(budgetUsed).toBeGreaterThan(0);
   expect(budgetUsed).toBeLessThan(session.report.totals!.cost.high);
   expect(

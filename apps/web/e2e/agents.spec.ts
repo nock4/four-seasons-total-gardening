@@ -94,7 +94,7 @@ test('save instructions once, then copy and apply a short request', async ({
   const long = await page.getByTestId('ai-brief').inputValue();
   await page.getByLabel('My AI is already set up').check();
   await setup.locator('summary').click();
-  await page.getByRole('button', { name: 'Copy my request' }).click();
+  await page.getByRole('button', { name: 'Copy request' }).click();
   await expect(page.locator('.ai-copied').first()).toBeVisible();
   const request = await clipboard();
   expect(request).toContain('MY REQUEST: Add a bird bath');

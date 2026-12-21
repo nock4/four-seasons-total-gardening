@@ -116,9 +116,11 @@ export function auditPlan(s: PlanSession) {
     },
   ];
   audit.push({
-    label: `${delta < 0 ? '−' : '+'}${dollars(Math.abs(delta))} this change${c.budget === undefined ? '' : ' of ' + dollars(c.budget)} · whole garden ${dollars(Math.ceil(t.cost.high))} (high estimate)`,
+    label: Object.entries(t.quantities).some(([id, n]) => n > (s.baseCounts[id] ?? 0))
+      ? `New plants: +${dollars(delta)} (high estimate)${c.budget === undefined ? '' : ' of your ' + dollars(c.budget)}`
+      : 'No new plants',
     ok: c.budget === undefined || delta <= c.budget,
-    estimate: true,
+    estimate: delta > 0,
   });
   for (const id of c.keepZones ?? []) audit.push({ label: `Kept ${id} unchanged`, ok: true });
   for (const id of c.mustInclude ?? [])

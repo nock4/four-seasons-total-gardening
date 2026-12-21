@@ -1,4 +1,4 @@
-import { useMemo } from 'preact/hooks';
+import { useMemo, useRef } from 'preact/hooks';
 import { validate, type PlanSession } from '@fstg/engine';
 import { finish } from '../agent/planning';
 import { affected, picture } from '../agent/images';
@@ -7,6 +7,7 @@ import { catalog } from '../agent/review';
 import type { AiData } from '../core/ai';
 
 export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) {
+  const zoom = useRef<HTMLDialogElement>(null);
   const { audit, review } = useMemo(() => finish(plan, data), [plan, data]);
   const pair = useMemo(() => {
     const rect = affected(plan.base, plan.project, combined(plan, data).diff);
@@ -31,21 +32,44 @@ export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) 
       <strong>Constraint check</strong>
       {audit.map((a) => (
         <div class={a.ok ? '' : 'warn'}>
-          {a.estimate ? <strong class="estimate-tag">estimate</strong> : a.ok ? '✓' : '✗'} {a.label}
+          {a.estimate && !a.label.includes('(high estimate)') ? (
+            <strong class="estimate-tag">estimate</strong>
+          ) : a.ok ? (
+            '✓'
+          ) : (
+            '✗'
+          )}{' '}
+          {a.label}
         </div>
       ))}
       <div style={{ display: 'flex', gap: 8, marginBlock: 8 }}>
         {pair.map((p, i) => (
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <button
+            class="plan-thumb"
+            onClick={() => {
+              const dialog = zoom.current!;
+              dialog.showModal();
+              dialog.querySelectorAll('img')[i]?.scrollIntoView({ block: 'center' });
+            }}
+          >
             {i ? 'After' : 'Before'}
             <img
               style={{ width: '100%', display: 'block' }}
               alt={p.caption}
               src={'data:image/png;base64,' + p.image.data}
             />
-          </div>
+          </button>
         ))}
       </div>
+      <dialog class="plan-zoom" ref={zoom} aria-label="Compare changes">
+        <button onClick={() => zoom.current?.close()}>Close</button>
+        {pair.map((p, i) => (
+          <figure>
+            <figcaption>{i ? 'After' : 'Before'}</figcaption>
+            <img alt={p.caption} src={'data:image/png;base64,' + p.image.data} />
+          </figure>
+        ))}
+      </dialog>
       {hazards.map((r) => (
         <div class="warn">
           {catalog.get(r.id)?.common ?? r.id}: {r.toxicity}{' '}

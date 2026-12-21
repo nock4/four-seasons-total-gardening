@@ -232,7 +232,7 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
     );
   await page.locator('.ai-setup summary').click();
   await expect(page.getByTestId('ai-brief')).toBeHidden(); // collapsed by default
-  await page.getByRole('button', { name: 'Copy my request' }).click();
+  await page.getByRole('button', { name: 'Copy request' }).click();
   await expect(page.getByRole('status').filter({ hasText: '✓ Copied' })).toBeVisible();
   await expect(page.getByLabel('Paste the AI reply')).toBeInViewport();
   await shot(page, 'ai-1-three-steps');
