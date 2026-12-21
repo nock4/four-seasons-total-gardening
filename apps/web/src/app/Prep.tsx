@@ -1,6 +1,6 @@
 import type { Phase } from '../core/phases';
 import { useState } from 'preact/hooks';
-import { Label } from './Catalogue';
+
 import { setState, useStore } from './store';
 import { costRange } from '../core/units';
 import {
@@ -255,8 +255,7 @@ export function PrepPages() {
     <>
       {prepBeds(p).map((b) => (
         <section class="sheet prep-page">
-          <Label title="Site prep" />
-          <h1>{b.name}</h1>
+          <h1>{b.name} · Site prep</h1>
           <p>
             {b.s.ground || 'Ground not checked'} · {b.light} · {b.ft.toFixed(1)} sq ft
           </p>

@@ -110,7 +110,7 @@ function GardenView({ month }: { month: number }) {
     <section class="insp insp-garden" aria-label="Garden summary" data-testid="insp-garden">
       <h2 class="sr-only">Garden</h2>
       <p class="muted small">
-        Click something on the plan to see and change it, or drag a plant from the{' '}
+        Drag a plant from the{' '}
         <button class="link" onClick={() => setState({ panel: 'plants' })}>
           plant library
         </button>{' '}

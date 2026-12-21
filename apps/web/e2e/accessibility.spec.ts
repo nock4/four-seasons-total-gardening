@@ -57,5 +57,6 @@ test('editor and plant card have no serious or critical axe violations', async (
   await expect(card.getByText(/Toxicity not checked yet/)).toBeVisible();
   await expect(card.getByText(/Kevin Ellis, CC BY 4.0/)).toBeVisible();
   await expect(card.getByText(/Estimates haven’t been verified/)).toBeVisible();
+  await expect(card).not.toContainText(/not (known to be )?toxic/i);
   await audit(page, 'plant card');
 });

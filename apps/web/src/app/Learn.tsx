@@ -73,16 +73,17 @@ export function Learn() {
                   stroke-linejoin="round"
                 />
               </svg>
-              <h2>{title}</h2>
+              <h2>
+                <button
+                  class="link"
+                  aria-describedby={`lesson-${id}`}
+                  aria-label={`Show me: ${title}`}
+                  onClick={() => void lessonDemo(id)}
+                >
+                  {title}
+                </button>
+              </h2>
               <p id={`lesson-${id}`}>{copy}</p>
-              <button
-                class="link"
-                aria-describedby={`lesson-${id}`}
-                aria-label={`Show me: ${title}`}
-                onClick={() => void lessonDemo(id)}
-              >
-                Show me <span aria-hidden="true">›</span>
-              </button>
             </article>
           );
         })}

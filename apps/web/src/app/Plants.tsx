@@ -379,7 +379,7 @@ export function Palette() {
       <p class="muted small" aria-live="polite">
         {ordered.length} plant{ordered.length === 1 ? '' : 's'}
         {spot ? `, best fits for ${spot.name} first` : ''}.
-        {!spot && ' Select a bed to see how well each plant fits it.'}
+        {!spot && ' Select a bed to rank by fit.'}
       </p>
       {named && <NameHelp query={f.query} res={named} onPick={(name) => set({ query: name })} />}
       {!named && (
@@ -775,7 +775,7 @@ export function InfoCard() {
         <p class="muted small src-note" data-testid="src-note">
           {isUserSpecies(s)
             ? 'Source: your entry; traits you didn’t give are shown as not given.'
-            : 'Source: our plant list. Estimates haven’t been verified.'}
+            : 'Estimates haven’t been verified.'}
         </p>
         <dl class="traits">
           <dt>Form</dt>

@@ -120,7 +120,8 @@ test('practice the six actions in the demo without touching another garden', asy
   await expect(page.locator('.v3-busy')).toBeHidden({ timeout: 30000 });
   await step(5);
   await tap(button('Ask AI for a bench'));
-  await expect(tour).toContainText('Example AI reply');
+  await expect(tour).toContainText('Review the bench');
+  await expect(page.getByText(/Example AI reply: a patio bench/).first()).toBeVisible();
   await expect(button('Apply changes')).toHaveCSS('background-color', gold);
   await shot(page, 'reply');
   await tap(button('Apply changes'));
@@ -139,7 +140,7 @@ test('practice the six actions in the demo without touching another garden', asy
   expect(await bench()).toBe(false);
   await tap(tour.getByText('Year one', { exact: true }));
   await expect(page.getByText(/Tour done/)).toBeInViewport();
-  await expect(page.getByText(/Set a planting date to make this yours/)).toBeVisible();
+  await expect(page.getByText(/Set a planting date for your schedule/)).toBeVisible();
   await shot(page, 'end');
   await tap(button('Start my own garden'));
   await expect(page.getByTestId('firstrun')).toBeVisible();
@@ -159,7 +160,7 @@ test('Learn leads to Winter ink and the tip appears once', async ({ page }) => {
   await expect(card.getByRole('button', { name: /Show me: Months/ })).toBeVisible();
   await card.click({ position: { x: 25, y: 25 } });
   const winter = page.getByRole('dialog', { name: 'Winter ink' });
-  await expect(winter.locator('.first-tip')).toContainText('This shows your garden in January.');
+  await expect(winter.locator('.first-tip')).toContainText('In January,');
   await expect(winter.locator('.winter-key')).toContainText('Still standing');
   await expect(winter.locator('.winter-key')).toContainText('Flattened');
   await shot(page, 'tip');

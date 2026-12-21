@@ -157,7 +157,6 @@
 .learn::backdrop {
   background: rgb(58 53 48 / 45%);
 }
-.learn h1,
 .learn h2 {
   margin: 0;
   font: normal 32px/1.12 var(--display);
@@ -189,12 +188,11 @@
   margin: 0;
 }
 .learn article button {
-  grid-column: 2;
-  justify-self: start;
+  font: inherit;
+  text-align: left;
   position: static;
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-weight: 700;
   min-height: 32px;
   padding: 0;
 }
@@ -210,9 +208,6 @@
   .learn article:hover {
     background: var(--sage-soft);
   }
-}
-.learn article button span {
-  font-size: 20px;
 }
 .learn article.prairie-lesson {
   background: var(--sage-soft);

@@ -17,7 +17,7 @@ function example() {
   while (ids.has(`lesson-seat-${n}`)) n++;
   const r = parseReply(
     JSON.stringify({
-      note: 'Example AI reply: Add a bench on the patio.',
+      note: 'Example AI reply: a patio bench.',
       commands: [
         {
           type: 'placeObject',
@@ -98,14 +98,14 @@ export function Tour() {
   const step = steps[i];
   if (!step) return null;
   const prompts = {
-    plant: 'Tap a gold number to see the plant’s name.',
-    july: `${name ? name + '. ' : ''}Choose July to see what blooms across the yard.`,
-    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for tips on soil and planting.`,
-    '3d': 'Choose 3D to see the tall plants at the back of each bed.',
+    plant: 'Tap a gold number to identify a plant.',
+    july: 'Choose July to see what blooms.',
+    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for planting problems.`,
+    '3d': 'Switch to 3D to compare heights.',
     apply: st.aiPreview?.example
-      ? 'Example AI reply. Review and apply the bench.'
-      : 'Try an example AI reply without sending your plan.',
-    care: 'You can undo the change. Open Year one for monthly jobs.',
+      ? 'Review the bench before applying.'
+      : 'This example stays on your device.',
+    care: 'Open Year one for monthly jobs.',
   };
   return (
     <section class="lesson" data-testid="tour" aria-label="Demo tour">

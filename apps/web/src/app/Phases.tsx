@@ -163,16 +163,13 @@ export function Phases() {
           )}
         </section>
         <section>
-          <h2>Phase plan</h2>
           {!valid ? (
             <p>Enter a budget or hours and a year from 2000 to 2200.</p>
           ) : !beds.length ? (
             <p>Plant a bed or choose a prep method first.</p>
           ) : (
             <>
-              <p class="no-print">
-                Drag a bed or choose its year. Changing limits or priority resets moves.
-              </p>
+              <p class="no-print">Changing limits or priority resets bed moves.</p>
               {warning && <p role="alert">{warning}</p>}
               {years.map((a) => (
                 <article

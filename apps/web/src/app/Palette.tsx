@@ -1,4 +1,3 @@
-import { Label } from './Catalogue';
 /**
  * Desktop power tools: the Cmd+K quick-actions palette and the "?" keyboard shortcut sheet.
  * Every action the palette runs is an existing path (selectTool, usePlant, the selection
@@ -448,7 +447,6 @@ export function QuickActions({ onClose }: { onClose: () => void }) {
       onPointerDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div class="qa packet" role="dialog" aria-label="Quick actions" data-testid="quick-actions">
-        <Label title="Quick actions" />
         <div class="qa-search">
           <Icon name="search" />
           <input

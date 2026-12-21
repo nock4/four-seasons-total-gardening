@@ -1,7 +1,7 @@
 import { usePhaseFilter } from './Phases';
 import { carePlan, plantsInPlan } from '../core/care';
 import { prepBeds, type PrepBed } from '../core/prep';
-import { Label } from './Catalogue';
+
 /**
  * Care calendar: this month's jobs in the Inspector's Garden view, and a full-screen sheet
  * (one printed page per season) with an .ics file to add to your own calendar. Built on
@@ -153,11 +153,8 @@ export function CareSheet() {
   return (
     <div class="print-sheet care-sheet" data-testid="care-sheet">
       <Finish />
-      {p.id === DEMO_ID && !tab && (
-        <p class="demo-calendar">
-          <strong>This is the demo yard.</strong>{' '}
-          {!date && 'Set a planting date to make this yours.'}
-        </p>
+      {p.id === DEMO_ID && !tab && !date && (
+        <p class="demo-calendar">Set a planting date for your schedule.</p>
       )}
       <div class="print-bar no-print">
         <button class="ghost" onClick={() => setState({ dialog: null })}>
@@ -177,7 +174,6 @@ export function CareSheet() {
         )}
       </div>
       <header class="kit">
-        <Label title="Year one" />
         <h1 class={phase ? undefined : 'tab-heading'}>
           {tabs[tab]}
           {phase && ' · Year ' + phase.year}
@@ -236,7 +232,7 @@ export function CareSheet() {
         </section>
       )}
       {!plan.plantCount ? (
-        <p>No plants in this garden yet. Plant a bed and its care shows up here.</p>
+        <p>Plant a bed to see its care schedule.</p>
       ) : tab === 2 ? (
         <Guide beds={beds} open={() => show(1)} />
       ) : tab ? (
@@ -252,15 +248,13 @@ export function CareSheet() {
               ))}
             </nav>
             <h2>
-              Year {year + 1} · {stages[year]}
+              <span class="sr-only">Year {year + 1} · </span>
+              {stages[year]}
             </h2>
-            <p>
-              Sleep, creep, leap is a rule of thumb. Bloom months show the usual season, not a
-              promise.
-            </p>
+            <p>Growth and bloom times vary.</p>
             <p class="small no-print">
-              {!date && 'Preview starts in May. '}The file covers all three years, with a note on
-              the first of each month. Print one year at a time.
+              {!date && 'Preview starts in May. '}Calendar: all three years, on the first of each
+              month. Print: one year.
             </p>
             {safety.size > 0 && (
               <aside class="care-alert small">
@@ -287,10 +281,9 @@ export function CareSheet() {
               </p>
             </details>
           </div>
-          {sections.map((s, i) => (
+          {sections.map((s) => (
             <section class="sheet care-season" data-testid={`care-${s.id}`}>
               <header class="sheet-head">
-                <Label title="Care calendar" number={i + 1} />
                 <h1>{s.name} care</h1>
               </header>
               {s.months.map((n) => {

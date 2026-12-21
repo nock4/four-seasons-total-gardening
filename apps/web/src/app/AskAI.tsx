@@ -654,7 +654,9 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                     ? 'Winter accent preview'
                     : nothing
                       ? 'No changes suggested'
-                      : 'Preview of the AI’s changes'}
+                      : p.example
+                        ? p.note
+                        : 'Preview of the AI’s changes'}
             </strong>
             {p.plan && !compact && <PlanReview plan={p.plan} data={AI_DATA} />}
             {p.winterAccent && (
@@ -671,7 +673,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
               </p>
             )}
-            {!p.swapSafety && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
+            {!p.swapSafety && !p.example && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
             {p.stale && (
               <p class="warn small">
                 This answer was written for an earlier version of your plan. Check it carefully.
@@ -742,7 +744,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
             )}
-            {p.example ? <p>The planting stays the same.</p> : <DeltaTable p={p} />}
+            {!p.example && <DeltaTable p={p} />}
           </>
         )}
         {!compact && (
