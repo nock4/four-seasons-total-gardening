@@ -24,7 +24,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     }
   };
   await page.goto('/');
-  await button(/Files & setup/).click();
+  await button(/^Files$/).click();
   await button('Explore the showcase garden').click();
   // The first visit imports, builds and saves the showcase before drawing the beds.
   await expect(page.locator('.matrix-ground')).toHaveCount(4, { timeout: 15000 });
@@ -74,7 +74,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
   expect(errors).toEqual([]);
   if (process.env.G1_SHOTS) {
     await page.goto('/');
-    await button('Learn').click();
+    await button('How it works').click();
     await expect(page.getByText('Showcase garden', { exact: true })).toBeVisible();
     await shot('learn');
     await button('Close').click();

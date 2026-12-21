@@ -20,12 +20,9 @@ test('paste request first, attach PNG, inspect displaced groundcover', async ({
     }
   };
   await page.getByRole('button', { name: /Critique how it looks/ }).click();
-  const checkbox = page.getByLabel('Include a picture of my plan');
-  await expect(checkbox).toBeChecked();
-  await checkbox.uncheck();
-  await expect(page.locator('.ai-picture')).toBeHidden();
-  await checkbox.check();
-  await page.getByRole('button', { name: 'Copy my request' }).click();
+  await expect(page.locator('.ai-picture button:visible')).toHaveCount(1);
+  await expect(page.getByLabel(/Include a picture/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Copy request' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
     'Critique how it looks',
   );
@@ -37,6 +34,7 @@ test('paste request first, attach PNG, inspect displaced groundcover', async ({
   expect(await page.evaluate(async () => (await navigator.clipboard.read())[0]?.types)).toContain(
     'image/png',
   );
+  await page.getByLabel('More picture options').click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download picture', exact: true }).click();
   const file = await download;

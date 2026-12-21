@@ -29,7 +29,7 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
     });
   };
   await page.getByText('Use a desktop AI app', { exact: true }).click();
-  await shot('other', '.ask-ai h3');
+  await shot('other', '.ask-ai button');
   await page.getByText('Plan a bigger change', { exact: true }).click();
   await page.locator('#ai-ask').fill(goal);
   await page.getByLabel(/spend on new plants/).fill('15000');
@@ -41,7 +41,7 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
     page.getByLabel(/Avoid plants that are toxic or not yet safety-checked/),
   ).toBeAttached();
   await shot('goal', '.ask-ai input[inputmode=numeric]');
-  await page.getByRole('button', { name: 'Copy my request', exact: true }).click();
+  await page.getByRole('button', { name: 'Copy request', exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain('PLAN A BIGGER CHANGE');
@@ -76,10 +76,17 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
   await page.locator('.ask-ai .ai-actions').getByText('Reject').click();
   await check(steps);
   await expect(page.locator('.plan-review')).toContainText('Constraint check');
-  await expect(page.locator('.plan-review')).toContainText('+$0 this change of $15,000');
+  await expect(page.locator('.plan-review')).toContainText('No new plants');
   for (const button of await page.locator('.ask-ai .ai-actions button').all())
     await expect(button).toBeInViewport({ ratio: 1 });
   await shot('preview', '.ask-ai .ai-preview');
+  const thumbnails = page.locator('.plan-thumb img');
+  await expect(thumbnails).toHaveCount(2);
+  for (const img of await thumbnails.all())
+    expect((await img.boundingBox())!.height).toBeGreaterThanOrEqual(120);
+  await thumbnails.last().click();
+  await expect(page.locator('.plan-zoom')).toBeVisible();
+  await page.locator('.plan-zoom button').click();
   expect(await summary()).toEqual(before);
   await page.locator('.ask-ai .ai-preview').getByText('Apply changes', { exact: true }).click();
   expect(await summary()).not.toEqual(before);

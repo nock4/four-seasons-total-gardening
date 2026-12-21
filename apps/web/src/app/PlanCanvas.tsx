@@ -1221,7 +1221,14 @@ export function PlanCanvas({ month }: { month: number }) {
   ];
   const showNums = desk ? st.shell.numbers : project.id !== 'demo-prairie' || !month || k >= 45;
   // Anchor warnings to the bed, but keep the affected items for click selection.
-  const showPins = desk && !st.aiPreview && st.shell.pins;
+  const walks = desk
+    ? []
+    : site.hardscape.filter((h) => h.kind === 'walk').map((h) => sbox(h.polygon));
+  const clearsWalk = (x: number, y: number, r: number) =>
+    walks.every(([l, t, right, b]) => x + r < l || x - r > right || y + r < t || y - r > b);
+  const showPins =
+    !st.aiPreview &&
+    (desk ? st.shell.pins : st.panel === 'checks' && st.sheetOpen && st.lesson === undefined);
   const pins = useMemo(() => {
     // none on the selection, none over its handles, none when zoomed far out; zoomed
     // out a little, pins that crowd each other merge into one
@@ -1496,6 +1503,7 @@ export function PlanCanvas({ month }: { month: number }) {
           [size.w - 62, size.h - 170, size.w, size.h], // zoom buttons
           [0, size.h - 46, 360, size.h], // map key
         ];
+    obstacles.push(...walks);
     for (const { x, y, w, h } of pavingLabels) obstacles.push([x - w, y - h, x + w, y + h]);
     if (desk && st.shell.minimap) obstacles.push([size.w - 270, size.h - 170, size.w, size.h]);
     if (st.tool !== 'select' && st.tool !== 'hand') obstacles.push([0, 0, size.w, 118]); // tool hint
@@ -1527,7 +1535,9 @@ export function PlanCanvas({ month }: { month: number }) {
       drifts: pl.drifts.map((d) => sbox(d.polygon)),
       // plant labels never sit on the house walls
       walls: site.house ? [sbox(site.house.footprint)] : [],
-    });
+    }).filter(
+      (l) => !l.cls.includes('lbl-num') || clearsWalk(l.x, l.y, Math.max(l.w, l.h) / 2 + 2),
+    );
   }, [
     project,
     computed,
@@ -2105,7 +2115,6 @@ export function PlanCanvas({ month }: { month: number }) {
             )}
           </g>
 
-          <ObservationLayer k={k} />
           {/* selection */}
           {!desk && sel && !st.aiPreview && (
             <Selection project={project} id={sel} k={k} offset={off(sel)} />
@@ -2191,6 +2200,7 @@ export function PlanCanvas({ month }: { month: number }) {
                 const sx = view.tx + q[0] * k;
                 const sy = view.ty + q[1] * k;
                 return (
+                  clearsWalk(sx, sy, 11) &&
                   pavingLabels.every(
                     (l) => Math.abs(l.x - sx) > l.w + 10 || Math.abs(l.y - sy) > l.h + 10,
                   ) &&
@@ -2258,6 +2268,9 @@ export function PlanCanvas({ month }: { month: number }) {
             <ScreenLabel key={l.key} l={l} />
           ))}
         </g>
+        <g transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
+          <ObservationLayer k={k} />
+        </g>
         {st.aiPreview && !st.aiPreview.rhythmBed && (
           <g pointer-events="none" transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
             <defs>
@@ -2288,7 +2301,7 @@ export function PlanCanvas({ month }: { month: number }) {
           units={st.units}
           y={desk ? 10 : size.h - 38}
           maxWidth={size.w - (desk ? 78 : 112)}
-          kinds={pavingKinds}
+          kinds={st.observationFilter ? ['visits', ...pavingKinds] : pavingKinds}
         />
         {keyShown && (
           <PlanKey
@@ -2366,7 +2379,7 @@ export function PlanCanvas({ month }: { month: number }) {
         </div>
       )}
       {desk && !st.aiPreview && <PlanTip />}
-      {showPins && <CheckPins pins={pins} view={view} size={size} />}
+      {showPins && <CheckPins walks={walks} pins={pins} view={view} size={size} />}
       {desk && !st.aiPreview && st.tool === 'select' && <ActionBar />}
       {desk && (
         <NavControls
@@ -2746,6 +2759,7 @@ function Selection(props: {
 }
 
 const PAVING: Record<string, [string, string]> = {
+  visits: ['Observations', 'visits'],
   street: ['Street', 'hard-street'],
   drive: ['Driveway', 'hard-drive'],
   walk: ['Walk', 'hard-walk'],

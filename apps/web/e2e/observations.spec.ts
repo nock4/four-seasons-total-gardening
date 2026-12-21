@@ -22,16 +22,29 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
   await expect(page.getByLabel('Planted group').locator('option:checked')).toContainText(
     'Wild bergamot',
   );
+  for (const option of await page.getByLabel('Planted group').locator('option').all()) {
+    await expect(option).toHaveText(/^\d+ · .+/);
+    expect(await option.innerText()).not.toContain(await option.getAttribute('value'));
+  }
   await page.locator('.field-book').getByText('Close').click();
   await page.getByRole('button', { name: 'Project menu' }).click();
   await page.getByRole('menuitem', { name: 'Observations' }).click();
   await page.locator('.field-book').getByText('Log what I see').click();
   await page.getByText('Spreading past here').click();
   await page.getByLabel('Note (optional)').fill('Two stems beyond the path');
-  await shot('log');
+  await expect(page.locator('input[type=radio]:checked')).toHaveCount(1);
+  await expect(page.locator('.field-book input[type=file]')).toHaveAttribute(
+    'capture',
+    'environment',
+  );
   const bytes = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 12;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#647748';
+    ctx.fillRect(0, 0, 12, 12);
+    ctx.fillStyle = '#ffe482';
+    ctx.fillRect(4, 4, 4, 4);
     return canvas.toDataURL('image/jpeg').split(',')[1]!;
   });
   const jpeg = Buffer.from(bytes, 'base64');
@@ -45,6 +58,13 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
   await page
     .locator('.field-book input[type=file]')
     .setInputFiles({ name: 'garden.jpg', mimeType: 'image/jpeg', buffer: input });
+  await expect(page.getByAltText('Selected photo')).toBeVisible();
+  await shot('log');
+  await page.locator('.photo-row button').click();
+  await expect(page.getByAltText('Selected photo')).toHaveCount(0);
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByText('Take photo').click();
+  await (await chooser).setFiles({ name: 'garden.jpg', mimeType: 'image/jpeg', buffer: input });
   await page.getByText('Save observation').click();
   await expect(page.locator('.visit')).toContainText('What changed?');
   await expect(page.locator('.field-book img')).toBeVisible();
@@ -62,6 +82,10 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
   await page.getByText('Show on plan (1)').click();
   await settlePlan(page);
   await expect(page.getByTestId('spread-trace')).toBeVisible();
+  await expect(page.getByTestId('spread-trace')).toHaveCSS('stroke', 'rgb(113, 54, 162)');
+  await expect(page.locator('svg.plan [aria-label=Observations] text')).toHaveText(
+    /[A-Z][a-z]{2} \d+/,
+  );
   await shot('layer');
   for (const name of ['get_observations', 'get_design_review'] as const) {
     const result = await page.evaluate((n) => window.fstgAgent!.callTool(n, {}), name);

@@ -43,6 +43,44 @@ function example() {
   );
 }
 
+function Guide({ index }: { index: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const arrow = ref.current!;
+    if (isDesktop()) return;
+    const selector = [
+      '.num-ring[data-marker]',
+      '.season-strip select',
+      '.tabs button:nth-child(4)',
+      '.viewtoggle button:last-child',
+      '.lesson-task .primary, .ai-actions .primary',
+      '.lesson-task .primary',
+    ][index];
+    if (!selector) return;
+    const place = () => {
+      const box = document.querySelector(selector)?.getBoundingClientRect();
+      arrow.hidden = !box?.width;
+      if (!box?.width) return;
+      arrow.style.left = `${box.left + box.width / 2 - 9}px`;
+      const above = box.top > 55;
+      arrow.style.top = `${above ? box.top - 20 : box.bottom + 4}px`;
+      arrow.style.transform = above ? '' : 'rotate(180deg)';
+    };
+    const observer = new ResizeObserver(place);
+    observer.observe(document.querySelector('.stage') ?? document.body);
+    observer.observe(arrow.parentElement!);
+    const frame = requestAnimationFrame(place);
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+    };
+  }, [index]);
+  return <span ref={ref} class="tour-pointer" hidden aria-hidden="true" />;
+}
 export function begin(lesson = resume()) {
   const st = getState();
   if (st.session?.project.id !== DEMO_ID) return;
@@ -109,6 +147,7 @@ export function Tour() {
   };
   return (
     <section class="lesson" data-testid="tour" aria-label="Demo tour">
+      <Guide index={i} />{' '}
       <div class="progress-row">
         <b>
           {i + 1} of {steps.length}

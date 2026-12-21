@@ -67,9 +67,12 @@ function Picture({ session }: { session: Session }) {
           >
             Copy picture
           </button>
-          <button onClick={() => downloadBlob('garden-plan.png', png.blob)}>
-            Download picture
-          </button>
+          <details>
+            <summary aria-label="More picture options">⋯</summary>
+            <button onClick={() => downloadBlob('garden-plan.png', png.blob)}>
+              Download picture
+            </button>
+          </details>
         </div>
         <span role="status">{message}</span>
       </div>
@@ -152,7 +155,7 @@ export function AskAI() {
   const [busy, setBusy] = useState(false);
   const briefRef = useRef<HTMLTextAreaElement>(null);
   const [short, setShort] = useState(false);
-  const [include, setInclude] = useState(true);
+
   const simple = useMemo(
     () => buildBrief(ask, s.project, s.report, AI_DATA, short),
     [ask, s.project, s.report, short],
@@ -229,7 +232,7 @@ export function AskAI() {
 
       <button
         aria-pressed={big}
-        class="chip"
+        class="ai-mode"
         onClick={() => {
           setBig(!big);
           setCopied('no');
@@ -262,7 +265,7 @@ export function AskAI() {
         rows={3}
         value={ask}
         aria-label="Your request"
-        placeholder={big ? 'My goal' : 'My request'}
+        placeholder="Add flowers for late summer"
         onInput={(e) => {
           setAsk((e.target as HTMLTextAreaElement).value);
           setCopied('no');
@@ -286,10 +289,6 @@ export function AskAI() {
               onInput={(e) => setBudget(e.currentTarget.value.replace(/\D/g, '').slice(0, 9))}
             />
           </label>
-          <span class="muted">
-            Whole garden now: ${Math.ceil(s.report.totals!.cost.high).toLocaleString('en-US')} (high
-            estimate).
-          </span>
           <strong>Keep unchanged</strong>
           {[...s.project.planting.beds, ...s.project.planting.lawn].map((b, i) => (
             <label>
@@ -328,26 +327,11 @@ export function AskAI() {
           </label>
         </div>
       )}
-      <Setup
-        short={short}
-        onShort={(value) => {
-          setShort(value);
-          setCopied('no');
-        }}
-      />
-      <label class="ai-include small">
-        <input
-          type="checkbox"
-          checked={include}
-          onChange={(e) => setInclude(e.currentTarget.checked)}
-        />{' '}
-        Include a picture of my plan
-      </label>
       <div class="ai-step">
         <div>
           <div class="ai-row">
             <button class="primary" disabled={!ask.trim()} onClick={() => void copy()}>
-              <span aria-hidden="true">1. </span>Copy my request
+              <span aria-hidden="true">1. </span>Copy request
             </button>
             {copied === 'yes' && (
               <span class="ai-copied" role="status">
@@ -370,14 +354,14 @@ export function AskAI() {
 
       <div class="ai-step">
         <p class="small">
-          {short ? '2. Paste into my project or Gem' : '2. Paste into a new chat'}
+          {short ? '2. Paste into your project or Gem' : '2. Paste into a new chat'}
         </p>
-        {include && <Picture session={s} />}
+        <Picture session={s} />
       </div>
       <div class="ai-step" ref={step3Ref}>
         <div>
           <label class="small ai-step-t" for="ai-reply">
-            3. Paste the full reply or garden link
+            3. Paste the reply or garden link here
           </label>
           <textarea
             id="ai-reply"
@@ -434,6 +418,13 @@ export function AskAI() {
 
       {preview && <PreviewSummary />}
 
+      <Setup
+        short={short}
+        onShort={(value) => {
+          setShort(value);
+          setCopied('no');
+        }}
+      />
       <details class="ai-byo">
         <summary>Use a desktop AI app</summary>
 

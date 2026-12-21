@@ -76,7 +76,7 @@ export function Start() {
                 onClick={() => setState({ screen: 'firstrun' })}
               >
                 <strong>Design my yard</strong>
-                <span>Plant one bed with Michigan natives.</span>
+                <span>Start with a bed of Michigan natives.</span>
                 <i class="chev" aria-hidden="true">
                   ›
                 </i>
@@ -103,10 +103,10 @@ export function Start() {
                 aria-controls="start-more"
                 onClick={() => setMore(!more)}
               >
-                Files &amp; setup {more ? '▴' : '▾'}
+                Files
               </button>
               <button class="link" onClick={() => setState({ dialog: 'learn' })}>
-                Learn
+                How it works
               </button>
               <button
                 class="link"

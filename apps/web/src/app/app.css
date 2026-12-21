@@ -3605,7 +3605,6 @@ table,
 .ai-setup .ai-row {
   margin-bottom: 12px;
 }
-.ai-include,
 .ai-short {
   display: flex;
   align-items: center;
@@ -3726,11 +3725,50 @@ table,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.field-marks button {
+:root {
+  --visit-ink: #7136a2;
+}
+.visit-key {
+  color: var(--visit-ink);
+  border: 2px dashed currentColor;
+}
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.photo-row img {
+  object-fit: cover;
+}
+.field-book textarea {
+  font-family: var(--sans);
+}
+.field-book .field-marks label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   font-size: 14px;
   padding: 5px;
 }
-.field-marks [aria-pressed='true'] {
+.field-book .field-marks label input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.field-marks label:focus-within {
+  outline: 2px solid var(--ink);
+}
+.field-marks label:has(:checked) {
   background: #485c3e;
   color: white;
 }
@@ -3769,4 +3807,68 @@ table,
   padding: 4px 10px;
   font: 14px/1.4 var(--sans);
   margin-block: 6px;
+}
+
+.key-swatch.visits {
+  fill: none;
+  stroke: var(--visit-ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 2;
+}
+
+.ai-mode {
+  width: 100%;
+  border: 1px solid var(--ink);
+  margin-bottom: 10px;
+  min-height: 44px;
+}
+.ai-mode[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ai-picture > div > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-picture summary {
+  list-style: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 20px;
+  min-width: 44px;
+  line-height: 44px;
+}
+.ai-picture img {
+  height: 68px;
+}
+.plan-thumb {
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  cursor: zoom-in;
+}
+.plan-thumb img {
+  height: 132px;
+  object-fit: contain;
+  background: #faf7ed;
+}
+.plan-zoom {
+  width: min(96vw, 800px);
+  max-height: 92dvh;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  padding: 10px;
+}
+.plan-zoom button {
+  position: sticky;
+  top: 0;
+  float: right;
+}
+.plan-zoom figure {
+  margin: 10px 0;
+}
+.plan-zoom img {
+  width: 100%;
 }
