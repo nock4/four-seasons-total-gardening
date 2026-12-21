@@ -24,10 +24,12 @@ export async function storePlot({ blob, ...size }: Plot, projectId: string, cent
 
 type Mode = 'scale' | 'crop' | 'paper';
 export function PlotPicker({
+  lotWidth,
   apply,
   alternative,
   disabled,
 }: {
+  lotWidth?: number;
   apply: (p: Plot) => Promise<void> | void;
   alternative?: boolean;
   disabled?: boolean;
@@ -55,15 +57,17 @@ export function PlotPicker({
           e.currentTarget.value = '';
         }}
       />
-      {file && <Editor file={file} close={() => setFile(null)} apply={apply} />}
+      {file && <Editor lotWidth={lotWidth} file={file} close={() => setFile(null)} apply={apply} />}
     </>
   );
 }
 function Editor({
   file,
+  lotWidth,
   close,
   apply,
 }: {
+  lotWidth: number | undefined;
   file: File;
   close: () => void;
   apply: (p: Plot) => Promise<void> | void;
@@ -76,6 +80,33 @@ function Editor({
   const [mode, setMode] = useState<Mode>('scale');
   const [points, setPoints] = useState<Vec2[]>([]);
   const drag = useRef<number | null>(null);
+  const lens = useRef<HTMLCanvasElement>(null);
+  const touch = matchMedia('(pointer: coarse), (max-width: 600px)').matches;
+  const magnify = ([x, y]: Vec2) => {
+    const el = lens.current;
+    if (!touch || !el || !source || !preview.current) return;
+    el.style.display = 'block';
+    el.style.left = x > source.width / 2 ? '6px' : 'calc(100% - 102px)';
+    const span = (32 * source.width) / preview.current.clientWidth;
+    const g = el.getContext('2d')!;
+    g.clearRect(0, 0, 192, 192);
+    g.drawImage(source, x - span / 2, y - span / 2, span, span, 0, 0, 192, 192);
+    g.beginPath();
+    g.moveTo(65, 96);
+    g.lineTo(127, 96);
+    g.moveTo(96, 65);
+    g.lineTo(96, 127);
+    g.lineWidth = 7;
+    g.strokeStyle = 'white';
+    g.stroke();
+    g.lineWidth = 3;
+    g.strokeStyle = '#923819';
+    g.stroke();
+  };
+  const endDrag = () => {
+    drag.current = null;
+    if (lens.current) lens.current.style.display = 'none';
+  };
   const [length, setLength] = useState(''),
     [unit, setUnit] = useState('ft');
   const [err, setErr] = useState(''),
@@ -202,7 +233,7 @@ function Editor({
               : mode === 'crop'
                 ? 'Drag across the area to keep, from one corner to the opposite corner.'
                 : a && b && a[0] === 0 && b[0] === w
-                  ? 'Enter the lot width. If the drawing has margins, drag the dots to the lot edges.'
+                  ? 'Check the length against your drawing. Drag the dots to the lot edges.'
                   : b
                     ? 'Drag the dots to adjust the line, then enter its real length.'
                     : 'Tap both ends of a line you know the length of, or drag from one end to the other.'}
@@ -217,8 +248,9 @@ function Editor({
               const point = pos(e),
                 ratio = e.currentTarget.getBoundingClientRect().width / w;
               const hit = points.findIndex(
-                ([x, y]) => Math.hypot(x - point[0], y - point[1]) * ratio < 18,
+                ([x, y]) => Math.hypot(x - point[0], y - point[1]) * ratio < (touch ? 24 : 18),
               );
+              magnify(points[hit] ?? point);
               if (hit >= 0) {
                 drag.current = hit;
                 return;
@@ -232,6 +264,7 @@ function Editor({
               const i = drag.current;
               if (i === null || !e.isPrimary) return;
               const p = pos(e);
+              magnify(p);
               setPoints((old) => {
                 if (
                   i === 1 &&
@@ -247,14 +280,20 @@ function Editor({
                 return next;
               });
             }}
-            onPointerUp={() => {
-              drag.current = null;
-            }}
-            onLostPointerCapture={() => {
-              drag.current = null;
-            }}
+            onPointerUp={endDrag}
+            onLostPointerCapture={endDrag}
           >
             <canvas width={w} height={h} ref={preview} />
+            {touch && (
+              <canvas
+                class="plot-loupe"
+                aria-hidden="true"
+                width={192}
+                height={192}
+                ref={lens}
+                style={{ display: 'none' }}
+              />
+            )}
             <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
               {mode === 'crop' && a && b ? (
                 <rect
@@ -307,18 +346,21 @@ function Editor({
           {mode === 'scale' ? (
             <>
               <div class="plot-row plot-tools">
-                <button
-                  class="link"
-                  onClick={() => {
-                    reset('scale');
-                    setPoints([
-                      [0, h / 2],
-                      [w, h / 2],
-                    ]);
-                  }}
-                >
-                  Use lot width
-                </button>
+                {lotWidth && lotWidth > 0 ? (
+                  <button
+                    class="link"
+                    onClick={() => {
+                      reset('scale');
+                      setLength(String(Number((lotWidth / (unit === 'ft' ? FT : 1)).toFixed(3))));
+                      setPoints([
+                        [0, h / 2],
+                        [w, h / 2],
+                      ]);
+                    }}
+                  >
+                    Use lot width from this garden
+                  </button>
+                ) : null}
                 <button class="link" onClick={() => reset('crop')}>
                   Crop
                 </button>
@@ -361,7 +403,7 @@ function Editor({
                 </p>
               )}
               <button class="primary big" disabled={!valid || busy} onClick={() => void save()}>
-                Use this drawing
+                Set scale
               </button>
             </>
           ) : (

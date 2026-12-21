@@ -795,6 +795,7 @@ export function AerialDialog() {
           </ul>
         )}
         <PlotPicker
+          lotWidth={bounds(st.session!.project.site.lot).w}
           disabled={!!busy}
           apply={async (plot) => {
             const id = st.session!.project.id;

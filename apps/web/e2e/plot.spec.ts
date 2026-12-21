@@ -88,7 +88,7 @@ for (const kind of ['png', 'pdf', 'paper'])
       await expect
         .poll(() =>
           pad
-            .locator('canvas')
+            .locator('canvas:first-child')
             .evaluate(
               (c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(1024, 1024, 1, 1).data[0],
             ),
@@ -115,10 +115,16 @@ for (const kind of ['png', 'pdf', 'paper'])
     await page.mouse.move(box.x + box.width * 0.1, y);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.9, y, { steps: 5 });
+    if (kind === 'png' && info.project.name === 'phone') {
+      await expect(pad.locator('.plot-loupe')).toBeVisible();
+      await shot('loupe');
+    }
     await page.mouse.up();
+    await expect(page.getByText('Use lot width')).toHaveCount(0);
+    await expect(page.getByLabel('Real length')).toHaveValue('');
     await page.getByLabel('Real length').fill('80');
     if (kind === 'png') await shot('scale');
-    await page.getByText('Use this drawing').click();
+    await page.getByText('Set scale', { exact: true }).click();
     const map = page.getByTestId('fr-map');
     await expect(map.locator('image')).toHaveCount(1, { timeout: 15000 });
     const size = (await map.boundingBox())!;
