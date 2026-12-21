@@ -76,23 +76,6 @@ button.big:active {
   text-decoration: underline 2px var(--accent);
   text-underline-offset: 4px;
 }
-/* one row on a phone: Explore the demo yard · How it works · More options */
-@media (max-width: 480px) {
-  .start-links:not(.more) {
-    font-size: 0.86rem;
-    gap: 2px 6px;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-  .start-links:not(.more) .link {
-    white-space: nowrap;
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-.start-foot .foot-links {
-  align-items: center;
-}
 .start-links.more .link {
   font-size: 0.9em;
   color: var(--muted);

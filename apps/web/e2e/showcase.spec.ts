@@ -24,7 +24,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     }
   };
   await page.goto('/');
-  await button(/More options/).click();
+  await button(/Files & setup/).click();
   await button('Explore the showcase garden').click();
   await expect(page.locator('.matrix-ground')).toHaveCount(4);
   for (const [value, name] of [

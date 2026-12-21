@@ -56,7 +56,7 @@ test('choose, reject, paste and apply a garden link', async ({ page }, info) => 
   await page.getByRole('button', { name: 'Check the changes' }).click();
   await modal.getByText('Reject').click();
   await page.reload();
-  await expect(page.getByText(/Explore the demo yard/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Explore the demo yard' })).toBeVisible();
   await expect(modal).toHaveCount(0);
   await page.goto(path);
   await modal.getByText('Preview changes').click();

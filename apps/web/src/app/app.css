@@ -334,10 +334,6 @@ input[type='radio'] {
 .saved-list li .small {
   flex: 1;
 }
-.start-foot {
-  margin-top: 36px;
-}
-
 /* ---------- editor layout ---------- */
 .editor {
   height: 100%;
@@ -2305,12 +2301,6 @@ button:disabled {
   min-height: 34px;
   font-size: 0.82rem;
 }
-.ai-field {
-  display: grid;
-  gap: 4px;
-  margin-bottom: 8px;
-}
-.ai-field textarea,
 .ai-brief textarea {
   width: 100%;
   box-sizing: border-box;
@@ -2329,10 +2319,6 @@ button:disabled {
   cursor: pointer;
   margin: 8px 0;
   font-size: 0.85rem;
-}
-.ai-steps {
-  margin: 0 0 6px;
-  padding-left: 20px;
 }
 .ai-errors {
   background: #f6e4df;
@@ -2479,47 +2465,6 @@ a.btn {
 a.btn:hover {
   border-color: #c4b99f;
 }
-.ai-guide {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  margin: 6px 0 10px;
-  padding: 6px 8px;
-  background: #ebefe9;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  color: var(--ink-2);
-}
-.ai-guide li {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.ai-guide li + li::before {
-  content: '→';
-  color: var(--muted);
-  margin-right: 2px;
-}
-.ai-guide b,
-.ai-num {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--sage);
-  color: var(--ink);
-  font-size: 12px;
-  flex: none;
-}
-.ai-num {
-  width: 26px;
-  height: 26px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-top: 6px;
-}
 .ai-ask {
   width: 100%;
   box-sizing: border-box;
@@ -2531,15 +2476,11 @@ a.btn:hover {
   margin-bottom: 8px;
 }
 .ai-step {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  gap: 10px;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
+  margin-block: 12px;
 }
 .ai-step-t {
   display: block;
-  margin: 6px 0;
+  margin-bottom: 6px;
 }
 .ai-row {
   display: flex;
@@ -2760,21 +2701,6 @@ a.btn:hover {
   padding-left: 18px;
   display: grid;
   gap: 2px;
-}
-.start-foot p {
-  margin: 0 0 6px;
-  color: var(--muted);
-}
-.foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 8px;
-}
-.foot-links a,
-.foot-links button.link {
-  color: var(--ink);
-  min-height: 32px;
 }
 .plan-empty button {
   pointer-events: auto;
@@ -3653,8 +3579,6 @@ table,
 }
 
 .ai-setup {
-  border-block: 1px solid var(--line);
-  margin: 10px 0 14px;
   line-height: 1.45;
 }
 .ai-setup summary {

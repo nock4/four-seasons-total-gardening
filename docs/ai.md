@@ -133,7 +133,7 @@ For care, use get_care_plan({startMonth:5}) when connected. Replace 5 with the p
 
 ## Set up your AI once
 
-In Ask AI, expand **Set up your AI once**. Copy the instructions into a Claude Project,
+In Ask AI, expand **Set up my AI**. Copy the instructions into a Claude Project,
 ChatGPT Project (free), custom GPT (paid plan) or Gemini Gem. Upload `plants.json` there.
 Tick **My AI is already set up** and paste each short request into that same assistant.
 It gets the revision, your words and a plan summary, not the manual or plant list.

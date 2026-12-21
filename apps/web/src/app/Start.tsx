@@ -1,4 +1,4 @@
-import { Meadow, Seal } from './Catalogue';
+import { Meadow } from './Catalogue';
 /**
  * Start screen: two big ways in ("Design my yard", "Pick a ready-made plan"), small links
  * for a file, the demo yard and how it works, and the gardens on this device (shown first
@@ -61,8 +61,8 @@ export function Start() {
         <header class="hero">
           <h1>Four Seasons Total Gardening</h1>
           <Meadow />
-          <p class="lede">Plan a native garden with Michigan plants that suit each spot.</p>
-          <p class="small">Free. No account. Your garden stays on this device.</p>
+
+          <p class="small">No account. Your garden stays on this device.</p>
         </header>
         {gardens}
         {creating ? (
@@ -76,39 +76,44 @@ export function Start() {
                 onClick={() => setState({ screen: 'firstrun' })}
               >
                 <strong>Design my yard</strong>
-                <span>Find your house on a photo and plant one flower bed.</span>
+                <span>Plant one bed with Michigan natives.</span>
                 <i class="chev" aria-hidden="true">
                   ›
                 </i>
               </button>
               <button class="card-btn go outline" onClick={() => setState({ screen: 'starters' })}>
                 <strong>Pick a ready-made plan</strong>
-                <span>Sunny border, shade garden, rain garden and more.</span>
+                <span>Sunny border, shade garden, rain garden.</span>
                 <i class="chev" aria-hidden="true">
                   ›
                 </i>
               </button>
             </div>
             <nav class="start-links" aria-label="Other ways to start">
-              <button class="link" onClick={() => void openDemo()}>
-                Explore the demo yard
+              <button
+                class="link"
+                aria-label="Explore the demo yard"
+                onClick={() => void openDemo()}
+              >
+                Demo yard
               </button>
-              <span class="dot" aria-hidden="true">
-                ·
-              </span>
-              <button class="link" onClick={() => setState({ dialog: 'help' })}>
-                How it works
-              </button>
-              <span class="dot" aria-hidden="true">
-                ·
-              </span>
               <button
                 class="link"
                 aria-expanded={more}
                 aria-controls="start-more"
                 onClick={() => setMore(!more)}
               >
-                More options {more ? '▴' : '▾'}
+                Files &amp; setup {more ? '▴' : '▾'}
+              </button>
+              <button class="link" onClick={() => setState({ dialog: 'learn' })}>
+                Learn
+              </button>
+              <button
+                class="link"
+                aria-label="About and credits"
+                onClick={() => setState({ dialog: 'about' })}
+              >
+                About
               </button>
             </nav>
             {more && (
@@ -141,17 +146,6 @@ export function Start() {
             />
           </>
         )}
-        <footer class="start-foot small">
-          <nav class="foot-links" aria-label="About this app">
-            <button class="link" onClick={() => setState({ dialog: 'learn' })}>
-              Learn
-            </button>
-            <Seal />
-            <button class="link" onClick={() => setState({ dialog: 'about' })}>
-              About and credits
-            </button>
-          </nav>
-        </footer>
       </div>
       {st.dialog === 'learn' && <Learn />}
       {st.dialog === 'help' && <HelpSheet />}

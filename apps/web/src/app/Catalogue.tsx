@@ -1,13 +1,4 @@
 export const folio = (n: number) => String(n).padStart(2, '0');
-export function Seal() {
-  return (
-    <span class="seal" aria-hidden="true">
-      FS
-      <br />
-      TG
-    </span>
-  );
-}
 export function Label({
   title,
   number,

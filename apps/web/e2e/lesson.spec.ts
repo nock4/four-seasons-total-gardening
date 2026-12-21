@@ -174,13 +174,13 @@ test('browser lessons need the demo and cannot apply a change', async ({ page })
   await page.goto('/');
   const start = () =>
     page.evaluate(() => window.fstgAgent!.callTool('start_lesson', { id: 'checks' }));
-  await expect(page.getByText('Explore the demo yard')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Explore the demo yard' })).toBeVisible();
   expect(await start()).toHaveProperty('error');
   expect(await page.evaluate(() => window.fstgAgent!.callTool('get_lessons'))).toHaveProperty(
     'steps',
     ['plant', 'july', 'checks', '3d', 'apply', 'care'],
   );
-  await page.getByText('Explore the demo yard').click();
+  await page.getByRole('button', { name: 'Explore the demo yard' }).click();
   await settlePlan(page);
   expect(await start()).toEqual({ opened: 'checks' });
   await expect(page.getByTestId('tour')).toContainText('3 of 6');

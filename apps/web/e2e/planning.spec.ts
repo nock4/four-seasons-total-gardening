@@ -41,7 +41,7 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
     page.getByLabel(/Avoid plants that are toxic or not yet safety-checked/),
   ).toBeAttached();
   await shot('goal', '.ask-ai input[inputmode=numeric]');
-  await page.getByText('Copy my request', { exact: true }).click();
+  await page.getByRole('button', { name: 'Copy my request', exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain('PLAN A BIGGER CHANGE');

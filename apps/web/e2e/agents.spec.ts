@@ -53,7 +53,7 @@ test('save instructions once, then copy and apply a short request', async ({
   const setup = page.locator('.ai-setup');
   const select = setup.getByRole('combobox');
   await expect(select).toBeHidden();
-  await page.getByText('Set up your AI once', { exact: true }).click();
+  await page.getByText('Set up my AI', { exact: true }).click();
   for (const [i, label] of [
     'Claude Project instructions',
     'Gem instructions',
@@ -89,17 +89,18 @@ test('save instructions once, then copy and apply a short request', async ({
     expect(result.suggestedFilename()).toBe(file);
     expect(statSync(await result.path()).size).toBeGreaterThan(1024);
   }
-  await setup.locator('summary').click();
+
   await page.getByRole('button', { name: 'Add a bird bath and a bench' }).click();
   const long = await page.getByTestId('ai-brief').inputValue();
   await page.getByLabel('My AI is already set up').check();
+  await setup.locator('summary').click();
   await page.getByRole('button', { name: 'Copy my request' }).click();
   await expect(page.locator('.ai-copied').first()).toBeVisible();
   const request = await clipboard();
   expect(request).toContain('MY REQUEST: Add a bird bath');
   expect(request).not.toMatch(/COMMAND SHAPES|SPECIES/);
   await page.locator('.ai-brief summary').click();
-  await page.locator('.ai-short').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.locator('.ai-setup summary').evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await shot('short');
   const revision = /PROJECT \(revision (r\w+)\)/.exec(request)![1];
   if (dir) {
