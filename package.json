@@ -6,6 +6,8 @@
   "description": "Free, open-source browser app for designing native gardens by hand or by prompting AI.",
   "license": "MIT",
   "scripts": {
+    "mcp:local": "pnpm --filter @fstg/mcp-worker dev",
+    "mcp:test": "vitest run apps/mcp-worker/test",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tools/data/tsconfig.json",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

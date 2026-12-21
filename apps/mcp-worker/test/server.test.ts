@@ -1,0 +1,138 @@
+import { test, expect } from 'vitest';
+import { build } from 'esbuild';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { data, definitions, invoke } from '../src/tools';
+import { resource } from '../src/card';
+import worker from '../src/index';
+import { decodeLink } from '../../web/src/core/links';
+import { parseReply, previewCommands } from '../../web/src/core/ai';
+import { publicPlants } from '../../web/src/core/agentCatalog';
+import { replay } from '../../web/src/agent/planning';
+import type { Project } from '@fstg/schemas';
+const request = {
+  goal: 'Pollinators',
+  size: { width: 4, depth: 3 },
+  sun: 'full',
+  soil: 'loam',
+  budget: 100,
+};
+const change = {
+  note: 'Add a seat',
+  commands: [
+    { type: 'placeObject', object: { id: 'seat', typeId: 'bench', at: [2, 2.6], rotation: 0 } },
+  ],
+};
+test('lessons, instructions, starters, allowed commands and public plant safety', async () => {
+  expect((await invoke('get_lessons', {})).cards).toBeTruthy();
+  expect((await invoke('how_to_use', {})).instructions).toMatch(/Apply/);
+  expect((await invoke('list_starters', {})).starters).toBeTruthy();
+  expect((await invoke('get_allowed_commands', {})).limit).toBe(60);
+  const plants = publicPlants();
+  const p = plants.find((p) => p.bloomMonths.length)!;
+  expect((await invoke('get_plant', { id: p.id })).plant).toEqual(p);
+  const { plants: filtered } = await invoke('search_plants', {
+    sun: p.light[0],
+    water: p.moisture[0],
+    soil: p.soil[0],
+    height: p.height,
+    bloomMonth: p.bloomMonths[0],
+    text: p.common,
+  });
+  expect(filtered).toContainEqual(expect.objectContaining(p));
+  const trees = await invoke('search_plants', { keystone: true });
+  expect(trees.plants).toContainEqual(expect.objectContaining({ keystone: true }));
+});
+test('garden, review, render, proposal and caller-held planning replay', async () => {
+  const { garden, link, cost, safety } = await invoke('make_plan', request);
+  expect(cost).toMatchObject({ high: expect.any(Number) });
+  expect((cost as { high: number }).high).toBeLessThanOrEqual(100);
+  expect((await invoke('get_checks', { garden })).safety).toEqual(safety);
+  expect((await invoke('get_design_review', { garden: link })).review).toBeTruthy();
+  expect((await invoke('render_plan', { garden })).svg).toMatch(/^<svg/);
+  const { session } = await invoke('start_plan_session', { garden: link, goal: 'Rest' });
+  const next = await invoke('add_step', { session, ...change });
+  await expect(invoke('finish_session', { session })).rejects.toThrow();
+  const finished = await invoke('finish_session', { session: next.session });
+  expect(finished.link).toMatch(/#\/propose/);
+  expect((await invoke('propose_changes', { garden, ...change })).costDelta).toBeTruthy();
+});
+test('rejects private, invalid, oversized, forbidden and over-budget input', async () => {
+  for (const key of ['aerial', 'backdrop', 'streetAddress'])
+    await expect(invoke('get_checks', { garden: { site: { [key]: 'secret' } } })).rejects.toThrow(
+      /Remove/,
+    );
+  await expect(invoke('get_checks', { garden: 'x'.repeat(8193) })).rejects.toThrow();
+  await expect(invoke('make_plan', { ...request, budget: 0 })).rejects.toThrow();
+  const { garden } = await invoke('make_plan', request);
+  for (const commands of [Array(61).fill(change.commands[0]), [{ type: 'setLot' }]])
+    await expect(invoke('propose_changes', { garden, note: 'No', commands })).rejects.toThrow();
+});
+test('bounds streaming requests, rejects foreign origins and enforces rate limits', async () => {
+  const call = (body: string, origin: string, success = true) =>
+    worker.fetch(
+      new Request('https://example.org/mcp', {
+        method: 'POST',
+        body,
+        headers: { origin, 'Content-Type': 'application/json' },
+      }),
+      { LIMIT: { limit: async () => ({ success }) } },
+    );
+  expect((await call('{}', 'https://example.net')).status).toBe(403);
+  expect((await call('{}', 'https://claude.ai', false)).status).toBe(429);
+  expect((await call('x'.repeat(262145), 'https://claude.ai')).status).toBe(413);
+});
+test('real workerd HTTP brings the official client from initialize to a replayable preview', async () => {
+  const { outputFiles } = await build({
+    entryPoints: ['apps/mcp-worker/src/index.ts'],
+    bundle: true,
+    format: 'esm',
+    write: false,
+    minify: true,
+  });
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modules: true,
+      script: outputFiles[0]!.text,
+      compatibilityDate: '2026-12-17',
+      ratelimits: { LIMIT: { namespace_id: '4348', simple: { limit: 120, period: 60 } } },
+    }),
+  );
+  const client = new Client({ name: 'garden-test', version: '1' });
+  try {
+    await client.connect(new StreamableHTTPClientTransport(new URL('/mcp', await mf.ready)));
+    expect((await client.listTools()).tools.map((t) => t.name)).toEqual(
+      definitions.map((t) => t.name),
+    );
+    expect((await client.readResource({ uri: resource.uri })).contents[0]?.mimeType).toBe(
+      resource.mimeType,
+    );
+    const call = async (name: string, args: Record<string, unknown>) => {
+      const result = await client.callTool({ name, arguments: args });
+      expect(result.isError, JSON.stringify(result.content).slice(0, 300)).toBeFalsy();
+      return result.structuredContent as { garden: Project; link: string };
+    };
+    const made = await call('make_plan', request);
+    expect((await decodeLink(made.link)).plan).toBe(true);
+    const proposed = await call('propose_changes', { garden: made.link, ...change });
+    const { payload } = await decodeLink(proposed.link);
+    const parsed = parseReply(JSON.stringify(payload), made.garden, data);
+    expect(parsed.ok).toBe(true);
+    expect(parsed.stale).toBe(false);
+    expect(previewCommands(made.garden, parsed.commands, data.ctx)?.project.objects).toEqual(
+      proposed.garden.objects,
+    );
+    expect(
+      replay(
+        made.garden,
+        { goal: payload.note },
+        [{ note: payload.planning!.steps[0]!.note, commands: parsed.commands }],
+        data,
+      ).project.objects,
+    ).toEqual(proposed.garden.objects);
+  } finally {
+    await client.close();
+    await mf.dispose();
+  }
+}, 30000);

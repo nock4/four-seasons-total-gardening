@@ -229,6 +229,7 @@ interface Host {
   requestUndo(): boolean;
 }
 const invalid = { error: 'Invalid input. Check the tool schema.' };
+export { search as searchPublicPlants, filters as plantFilters };
 function search(f: Record<string, unknown>) {
   for (const key of ['light', 'moisture', 'soil'] as const) {
     if (key in f && !filters[key].enum.some((v) => v === f[key])) return invalid;
