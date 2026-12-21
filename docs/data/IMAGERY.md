@@ -1,5 +1,7 @@
 # Yard photos
 
+[Photon](https://github.com/komoot/photon#demo-server) allows very occasional searches without an availability guarantee. Use the demo only at that scale. Suggestions send typed text directly to Photon after four characters and a 400 ms pause, at least 1.1 s apart per page. Errors disable suggestions until reload. For more traffic, disable suggestions or host Photon separately. [Nominatim](https://operations.osmfoundation.org/policies/nominatim/) is for explicit submissions only. Both use [OpenStreetMap contributor data](https://www.openstreetmap.org/copyright) (ODbL). Addresses are not saved.
+
 Checked 2026-12-21. These services need no account or key. Their imagery is not part of the MIT distribution. Never check photos, coordinates from private searches or address logs into git.
 
 1. [Oakland County 2023 orthophoto](https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoTC2023ImageService/ImageServer): 0.25 US survey feet per pixel (about 0.0762 m), EPSG:2253. Ask exportImage for visible bands in EPSG:3857 within the [simplified Census boundary](https://github.com/plotly/datasets/blob/master/geojson-counties-fips.json) (26125). [County Open Data Terms §3](https://oakgov.com/government/open-data-agreement) allow reuse for any lawful purpose, not trademark rights or a warranty.

@@ -2,10 +2,10 @@
  * "Design my yard": find the house on an aerial photo (or pick a lot drawing), tap a spot
  * for one bed and drag its corners, answer 4 questions, then see the plan's summary.
  *
- * Privacy: the address is only in this screen's memory and goes only to OpenStreetMap's
- * search; the photo and its location are stored on this device only (see Backdrop.tsx).
- * The garden is made with commands in one undoable step.
+ * Photon suggests addresses and Nominatim handles explicit searches. Labels stay in memory.
  */
+import { Address } from '../core/geo/Address';
+import { usePhoto, Pin, CheckHouse, shifted } from '../core/geo/Photo';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Command, Vec2 } from '@fstg/schemas';
 import type { Level } from '@fstg/engine';
@@ -226,18 +226,16 @@ export function FirstRun() {
                 void search();
               }}
             >
-              <label class="field">
-                Your address
-                <input
-                  value={q}
-                  type="text"
-                  autoComplete="street-address"
-                  enterKeyHint="search"
-                  placeholder="Street, town, state"
-                  data-testid="fr-address"
-                  onInput={(e) => setQ((e.target as HTMLInputElement).value)}
-                />
-              </label>
+              <Address
+                id="fr-address"
+                value={q}
+                change={setQ}
+                busy={!!busy}
+                pick={(p) => {
+                  setPlaces([]);
+                  void loadPhoto(p);
+                }}
+              />
               <button class="primary big" type="submit" disabled={!!busy}>
                 Show my yard
               </button>
@@ -343,6 +341,13 @@ export function FirstRun() {
                 setBed(b);
               }}
             />
+            {photo && !bed && (
+              <CheckHouse
+                side={lot.w}
+                url={photo.url}
+                onPick={(point) => void loadPhoto(shifted(photo.geo, lot.w, point))}
+              />
+            )}
             {prevBed && (
               <button
                 class="ghost fr-undo"
@@ -625,13 +630,14 @@ function PlaceMap(props: {
   const street = photo ? 0 : 3;
   const vbH = lot.d + street;
   // on the photo, once a bed is down, look closer: half the photo around where it went
-  const [focus, setFocus] = useState<Vec2 | null>(null);
-  const zoomed = !!(photo && bed && focus);
-  const vw = zoomed ? lot.w / 2 : lot.w;
-  const vh = zoomed ? vbH / 2 : vbH;
-  const vx = zoomed ? Math.max(0, Math.min(lot.w - vw, focus![0] - vw / 2)) : 0;
-  const vy = zoomed ? Math.max(0, Math.min(vbH - vh, focus![1] - vh / 2)) : 0;
-  const view = { x: vx, y: vy, w: vw, h: vh };
+  const map = usePhoto(lot.w, (at) => {
+    const b = placeBed(at, lot, lot.house);
+    if (!zoomed || !inView(b)) map.focus([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]);
+    if (bed) props.onReplace(b);
+    else props.onBed(b);
+  });
+  const zoomed = !!photo && map.view.w < lot.w;
+  const view = photo ? map.view : { x: 0, y: 0, w: lot.w, h: vbH };
   const scale = pxW / view.w || 10; // px per metre
   const viewRef = useRef(view);
   viewRef.current = view;
@@ -651,7 +657,7 @@ function PlaceMap(props: {
     const at = toPlan(e);
     if (kind === 'tap' || !bed) {
       const b = placeBed(at, lot, lot.house);
-      if (!zoomed || !inView(b)) setFocus([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]);
+
       if (bed) props.onReplace(b);
       else props.onBed(b);
       return;
@@ -669,14 +675,13 @@ function PlaceMap(props: {
         : dragCorner(d.start, d.kind, at, lot),
     );
   };
-  // keep the bed on screen (after Undo move, or a drag past the edge)
-  useEffect(() => {
-    if (zoomed && bed && !drag.current && !inView(bed))
-      setFocus([(bed.x0 + bed.x1) / 2, (bed.y0 + bed.y1) / 2]);
-  });
-  const up = () => {
+  const up = (e: PointerEvent) => {
+    if (!drag.current) {
+      if (photo) map.events.onPointerUp(e);
+      return;
+    }
     drag.current = null;
-    if (zoomed && bed && !inView(bed)) setFocus([(bed.x0 + bed.x1) / 2, (bed.y0 + bed.y1) / 2]);
+    if (zoomed && bed && !inView(bed)) map.focus([(bed.x0 + bed.x1) / 2, (bed.y0 + bed.y1) / 2]);
   };
   const r = HANDLE_PX / scale;
   const corners: [Corner, number, number][] = bed
@@ -722,10 +727,17 @@ function PlaceMap(props: {
         data-testid="fr-map"
         role="img"
         aria-label={bed ? 'Your yard with the new bed' : 'Your yard: tap to place a bed'}
-        onPointerDown={(e) => down(e, 'tap')}
-        onPointerMove={move}
+        onWheel={photo ? map.events.onWheel : undefined}
+        onPointerDown={photo ? map.events.onPointerDown : (e) => down(e, 'tap')}
+        onPointerMove={(e) => {
+          if (photo) map.events.onPointerMove(e);
+          move(e);
+        }}
         onPointerUp={up}
-        onPointerCancel={up}
+        onPointerCancel={(e) => {
+          map.events.onPointerCancel(e);
+          drag.current = null;
+        }}
       >
         {photo ? (
           <image
@@ -753,6 +765,7 @@ function PlaceMap(props: {
             </text>
           </>
         )}
+        {photo && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
         {bed && (
           <g data-testid="fr-bed">
             <path d={bedPath} class="fr-bed-halo" style={{ strokeWidth: 6 / scale }} />
@@ -794,7 +807,7 @@ function PlaceMap(props: {
       </svg>
       <ScaleBar pxPerM={scale} />
       {zoomed && (
-        <button type="button" class="fr-whole" onClick={() => setFocus(null)}>
+        <button type="button" class="fr-whole" onClick={map.reset}>
           Show whole photo
         </button>
       )}

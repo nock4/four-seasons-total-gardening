@@ -1,9 +1,9 @@
 /**
  * The picture under the plan (Site → Aerial photo): find the yard by address, typed
- * coordinates or this device's location and load a free public-domain aerial photo, or use
+ * coordinates or this device's location and load a free aerial photo, or use
  * your own photo or survey; then fade, hide, lock, move/turn/resize or calibrate it.
  *
- * Privacy: nothing is fetched until the owner presses Search or Load. The typed address is
+ * Privacy: Photon suggests matches while typing. The typed address is
  * kept only in this dialog's memory. The picture and where it was taken are stored only on
  * this device (IndexedDB); the project keeps the picture's size, position and look.
  * Every change to the project goes through the command layer (setBackdrop, updateBackdrop,
@@ -48,6 +48,8 @@ import {
 import { fmtFtIn, fmtPrime, parseLen } from '../core/units';
 import { getState, run, setState, toast, useStore } from './store';
 import './backdrop.css';
+import { Address } from '../core/geo/Address';
+import { Pin, CheckHouse, shifted } from '../core/geo/Photo';
 
 // ---------- loading pictures ----------
 
@@ -401,6 +403,7 @@ export function BackdropLayer() {
         opacity={b.opacity}
         preserveAspectRatio="none"
       />
+      {b.kind === 'aerial' && <Pin at={[0, 0]} r={0.35} />}
     </g>
   );
 }
@@ -769,9 +772,8 @@ export function AerialDialog() {
       >
         <h2 id="aerial-h">Aerial photo</h2>
         <p class="muted small">
-          Find your yard on a free aerial photo (US only) and trace your lot, house and paving over
-          it. Your address goes only to OpenStreetMap’s search, and your location only to the photo
-          service as a map square. This app saves neither.
+          Photon suggests addresses as you type. Search uses OpenStreetMap. Only the photo and
+          coordinates stay on this device.
         </p>
         <form
           class="aerial-search"
@@ -780,16 +782,16 @@ export function AerialDialog() {
             void search();
           }}
         >
-          <label class="field">
-            Address
-            <input
-              value={q}
-              autoComplete="off"
-              placeholder="Street, town, state"
-              data-testid="aerial-address"
-              onInput={(e) => setQ((e.target as HTMLInputElement).value)}
-            />
-          </label>
+          <Address
+            id="aerial-address"
+            value={q}
+            change={(text) => {
+              setQ(text);
+              setResults(null);
+            }}
+            busy={!!busy}
+            pick={(p) => void work('Loading the photo…', () => loadAerialAt(p, setBusy))}
+          />
           <button class="primary" type="submit" disabled={!!busy}>
             Search
           </button>
@@ -882,7 +884,19 @@ export function AerialDialog() {
         )}
         {b && (
           <section class="aerial-controls" aria-label="The photo under your plan">
-            <h3>The photo under your plan</h3>
+            {b.kind === 'aerial' && st.backdropUrl?.key === b.imageKey && (
+              <CheckHouse
+                url={st.backdropUrl.url}
+                side={backdropSize(b).w}
+                onPick={(point) =>
+                  void work('Loading the photo…', async () => {
+                    const rec = await loadBackdropImage(b.imageKey);
+                    if (!rec?.geo) return 'Search again to move the pin.';
+                    return loadAerialAt(shifted(rec.geo, backdropSize(b).w, point), setBusy);
+                  })
+                }
+              />
+            )}
             <label class="field">
               Fade
               <input
@@ -971,14 +985,7 @@ export function AerialDialog() {
             </p>
           </section>
         )}
-        <p class="muted small aerial-credit">
-          {b?.credit ?? 'Imagery: USDA NAIP via USGS The National Map (public domain)'}. Address
-          search: data ©{' '}
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-            OpenStreetMap contributors
-          </a>
-          , ODbL.
-        </p>
+        {b?.credit && <p class="muted small aerial-credit">{b.credit}</p>}
         <div class="dialog-actions">
           <button onClick={close}>Close</button>
         </div>

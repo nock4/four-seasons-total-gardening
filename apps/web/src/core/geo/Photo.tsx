@@ -1,0 +1,171 @@
+import { useRef, useState } from 'preact/hooks';
+import type { Vec2 } from '@fstg/schemas';
+import { fromMercator, groundPerMercator, toMercator } from '../aerial';
+
+type Point = { lat: number; lon: number };
+export function shifted(at: Point, side: number, p: Vec2) {
+  const [x, y] = toMercator(at.lat, at.lon);
+  const k = groundPerMercator(at.lat);
+  return fromMercator(x + (p[0] - side / 2) / k, y - (p[1] - side / 2) / k);
+}
+
+/** All positions are in the unrotated photo's ground metres. Defer a tap until
+ * release: neither the first finger of a pinch nor a pan should plant a bed. */
+export function usePhoto(side: number, tap: (p: Vec2) => void) {
+  const full = { x: 0, y: 0, w: side, h: side };
+  const [view, set] = useState(full);
+  const current = useRef(view);
+  const fingers = useRef(new Map<number, Vec2>());
+  const start = useRef<Vec2 | null>(null);
+  function show(x: number, y: number, w: number) {
+    const clip = (n: number) => Math.max(0, Math.min(n, side - w));
+    current.current = { x: clip(x), y: clip(y), w, h: w };
+    set(current.current);
+  }
+  function focus(p: Vec2) {
+    const w = Math.min(current.current.w, side / 2);
+    show(p[0] - w / 2, p[1] - w / 2, w);
+  }
+  function point(e: MouseEvent): Vec2 {
+    const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+  }
+  function change(before: Vec2, after: Vec2, ratio: number) {
+    const v = current.current;
+    const w = Math.max(side / 4, Math.min(side, v.w * ratio));
+    show(v.x + before[0] * v.w - after[0] * w, v.y + before[1] * v.w - after[1] * w, w);
+  }
+  const points = fingers.current;
+  function pair() {
+    const [a, b] = Array.from(points.values());
+    const mid: Vec2 = b ? [(a![0] + b[0]) / 2, (a![1] + b[1]) / 2] : a!;
+    return { mid, d: b ? Math.max(0.01, Math.hypot(a![0] - b[0], a![1] - b[1])) : 1 };
+  }
+  const events = {
+    onWheel(e: WheelEvent) {
+      e.preventDefault();
+      change(point(e), point(e), Math.exp(e.deltaY * 0.002));
+    },
+    onPointerDown(e: PointerEvent) {
+      if (e.button !== 0 || points.size >= 2) return;
+      e.preventDefault();
+      (e.currentTarget as Element).setPointerCapture(e.pointerId);
+      points.set(e.pointerId, point(e));
+      start.current = points.size === 1 ? [e.clientX, e.clientY] : null;
+    },
+    onPointerMove(e: PointerEvent) {
+      if (!points.has(e.pointerId)) return;
+      const s = start.current;
+      if (s && Math.hypot(s[0] - e.clientX, s[1] - e.clientY) < 5) return;
+      start.current = null;
+      const before = pair();
+      points.set(e.pointerId, point(e));
+      const after = pair();
+      change(before.mid, after.mid, before.d / after.d);
+    },
+    onPointerUp(e: PointerEvent) {
+      if (!points.delete(e.pointerId) || !start.current) return;
+      start.current = null;
+      const p = point(e),
+        v = current.current;
+      tap([v.x + p[0] * v.w, v.y + p[1] * v.w]);
+    },
+    onPointerCancel(e: PointerEvent) {
+      points.delete(e.pointerId);
+      start.current = null;
+    },
+  };
+  return { view, events, focus, reset: () => show(0, 0, side) };
+}
+export function Pin({ at, r }: { at: Vec2; r: number }) {
+  return (
+    <circle
+      pointer-events="none"
+      cx={at[0]}
+      cy={at[1]}
+      r={r}
+      stroke="white"
+      strokeWidth={r * 0.4}
+      fill="#be401d"
+    />
+  );
+}
+
+export function CheckHouse({
+  side,
+  url,
+  onPick,
+}: {
+  side: number;
+  url: string;
+  onPick: (p: Vec2) => void;
+}) {
+  const [moving, move] = useState(false);
+  const [pin, setPin] = useState<Vec2>([side / 2, side / 2]);
+  const map = usePhoto(side, setPin);
+  const drag = useRef<number | null>(null);
+  const v = map.view;
+  return moving ? (
+    <div>
+      <p>Tap your house.</p>
+      <svg
+        viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`}
+        style={{
+          width: '100%',
+          maxHeight: '50svh',
+          aspectRatio: '1',
+          touchAction: 'none',
+          display: 'block',
+          margin: 'auto',
+          maxWidth: '50svh',
+        }}
+        {...map.events}
+      >
+        <image width={side} height={side} href={url} />
+        <Pin at={pin} r={v.w / 55} />
+        <circle
+          cx={pin[0]}
+          cy={pin[1]}
+          r={v.w / 14}
+          fill="transparent"
+          onPointerDown={(e) => {
+            e.stopPropagation();
+            drag.current = e.pointerId;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (e.pointerId !== drag.current) return;
+            const rect = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
+            const coord = (x: number) => Math.max(0, Math.min(v.w, (x * v.w) / rect.width));
+            setPin([v.x + coord(e.clientX - rect.left), v.y + coord(e.clientY - rect.top)]);
+          }}
+          onLostPointerCapture={() => {
+            drag.current = null;
+          }}
+        />
+      </svg>
+      <button
+        class="primary"
+        onClick={() => {
+          move(false);
+          onPick(pin);
+        }}
+      >
+        Use this spot
+      </button>{' '}
+      <button onClick={() => move(false)}>Cancel</button>
+    </div>
+  ) : (
+    <button
+      class="link"
+      type="button"
+      onClick={() => {
+        map.reset();
+        setPin([side / 2, side / 2]);
+        move(true);
+      }}
+    >
+      Not my house?
+    </button>
+  );
+}
