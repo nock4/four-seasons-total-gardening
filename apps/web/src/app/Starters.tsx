@@ -3,6 +3,7 @@
  * print sheet, and the "Goes well with" list on plant cards. Every change runs as a command.
  */
 import { useMemo, useState } from 'preact/hooks';
+import './Starters.css';
 import { Tip } from './Tip';
 import type { Project, Species, Starter, ValidationReport } from '@fstg/schemas';
 import { conditionsAt, executeAll, findItem } from '@fstg/engine';
@@ -59,8 +60,33 @@ export function suitsText(st: Starter): string {
   return `${light.charAt(0).toUpperCase()}${light.slice(1)} · ${water} ground · ${soil} soil`;
 }
 
-const sizeText = (st: Starter, u: UnitSystem) =>
-  `${fmtFtIn(st.bed.width, u)} × ${fmtFtIn(st.bed.depth, u)}`;
+const stepFor = (u: UnitSystem) => (u === 'ft' ? 1 : 0.5);
+function dimension(m: number, u: UnitSystem) {
+  const step = stepFor(u);
+  return Math.round(toDisplay(m, u) / step) * step;
+}
+const descriptions: Record<string, string> = {
+  'sunny-front-border': 'Long ribbons of flowers through low prairie grass.',
+  'part-sun-foundation': 'Compact shrubs and sedges below the windows.',
+  'dry-shade-side-yard': 'Woodland sedges where grass won’t grow.',
+  'rain-garden': 'Irises and rushes catch runoff in a shallow basin.',
+  'salt-tolerant-hellstrip': 'Low plants for the strip beside a salted road.',
+  'small-pollinator-patch': 'Flowers from May to October in a corner of lawn.',
+  'prairie-matrix': 'Pink blooms and pale spires among prairie dropseed.',
+};
+function StarterImage({ st }: { st: Starter }) {
+  const path = `./media/${st.id}`;
+  return (
+    <img
+      class="starter-image"
+      src={`${path}.webp`}
+      srcSet={`${path}@2x.webp 2x`}
+      width={800}
+      height={450}
+      alt={`${st.name} in July, year three (3D view)`}
+    />
+  );
+}
 
 /** Heights offered for a plan with a height limit (metres): 18, 24, 30 and 36 in. */
 const CAPS = [0.4572, 0.6096, 0.762, 0.9144];
@@ -79,7 +105,7 @@ export function StarterScreen() {
   const [pick, setPick] = useState<string | null>(null);
   const chosen = allStarters.find((s) => s.id === pick) ?? null;
   return (
-    <div class="start wizard starters">
+    <div key={pick ?? 'list'} class="start wizard starters">
       <div class="start-inner">
         <header class="wiz-head">
           <button
@@ -92,29 +118,26 @@ export function StarterScreen() {
         {!chosen ? (
           <section aria-labelledby="starters-h">
             <h2 id="starters-h">Pick a ready-made plan</h2>
-            <p class="muted small">
-              Six ready-made Michigan native plans for common spots. Tap one to see what's in it and
-              set your own bed size; the plan fits itself to the size you give it.
-            </p>
-            <div class="cards styles starter-list" role="list">
+            <ul class="cards starter-list">
               {allStarters.map((s) => (
-                <button
-                  key={s.id}
-                  role="listitem"
-                  class="choice starter-card"
-                  data-starter={s.id}
-                  onClick={() => setPick(s.id)}
-                >
-                  <strong>{s.name}</strong>
-                  <span class="small">{suitsText(s)}</span>
-                  <span class="small">About {sizeText(s, u)}</span>
-                  <span>{s.summary.split('. ')[0]}.</span>
-                  <span class="see-plan" aria-hidden="true">
-                    See the plan ›
-                  </span>
-                </button>
+                <li key={s.id}>
+                  <button
+                    class="choice starter-card"
+                    data-starter={s.id}
+                    onClick={() => setPick(s.id)}
+                  >
+                    <StarterImage st={s} />
+                    <strong>{s.name}</strong>
+                    <span>{descriptions[s.id] ?? s.summary.split('. ')[0]}</span>
+                    <span class="small">
+                      {suitsText(s)}
+                      <br />
+                      {dimension(s.bed.width, u)} × {dimension(s.bed.depth, u)} {u}
+                    </span>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ) : (
           <StarterDetail st={chosen} u={u} />
@@ -125,8 +148,8 @@ export function StarterScreen() {
 }
 
 function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
-  const [w, setW] = useState(String(toDisplay(st.bed.width, u)));
-  const [d, setD] = useState(String(toDisplay(st.bed.depth, u)));
+  const [w, setW] = useState(String(dimension(st.bed.width, u)));
+  const [d, setD] = useState(String(dimension(st.bed.depth, u)));
   const [cap, setCap] = useState<number | undefined>(st.maxHeight);
   const wm = parseLen(w, u) ?? st.bed.width;
   const dm = parseLen(d, u) ?? st.bed.depth;
@@ -148,45 +171,7 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
   return (
     <section aria-labelledby="starter-h" class="starter-detail">
       <h2 id="starter-h">{st.name}</h2>
-      {st.id === 'prairie-matrix' && (
-        <svg
-          role="img"
-          aria-label="July planting preview"
-          width="100%"
-          height="155"
-          viewBox={`0 0 ${size.w + 5} ${size.d + 3}`}
-        >
-          <g transform="translate(0 -6)">
-            {view.project.planting.matrix.map((m) => (
-              <polygon key={m.id} points={m.polygon.join(' ')} fill="#9ca762" />
-            ))}
-            {view.project.planting.drifts.map((d) => {
-              const plant = speciesById.get(d.speciesId);
-              return (
-                <polygon
-                  key={d.id}
-                  points={d.polygon.join(' ')}
-                  fill={plant?.bloom.months.includes(7) ? plant.bloom.colour : '#65784d'}
-                  stroke="#484631"
-                  stroke-width=".04"
-                />
-              );
-            })}
-            {view.project.planting.scatter.flatMap((s) =>
-              s.points.map(([cx, cy]) => (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r=".13"
-                  fill="#fffdf4"
-                  stroke="#484631"
-                  stroke-width=".04"
-                />
-              )),
-            )}
-          </g>
-        </svg>
-      )}
+      <StarterImage st={st} />
       <p>{st.summary}</p>
       {st.id === 'prairie-matrix' && <Tip feature="showcase" />}
       <p class="small">
@@ -197,6 +182,9 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
         <label class="field">
           Bed width ({u})
           <input
+            type="number"
+            min={1}
+            step={stepFor(u)}
             inputMode="decimal"
             value={w}
             onInput={(e) => setW((e.target as HTMLInputElement).value)}
@@ -205,6 +193,9 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
         <label class="field">
           Bed depth ({u})
           <input
+            type="number"
+            min={1}
+            step={stepFor(u)}
             inputMode="decimal"
             value={d}
             onInput={(e) => setD((e.target as HTMLInputElement).value)}
