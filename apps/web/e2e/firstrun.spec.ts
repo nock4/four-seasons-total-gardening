@@ -88,7 +88,7 @@ test('How to, About and credits, empty states', async ({ page }) => {
   await expect(about).toHaveCount(0);
 
   await page.getByRole('button', { name: 'How it works' }).click();
-  await page.getByRole('button', { name: 'How it works' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'How it works' }).click();
   await expect(page.getByRole('dialog', { name: 'How to use it' })).toContainText('Draw your yard');
   await shot(page, 'how-to');
   await page.getByRole('button', { name: 'Got it' }).click();

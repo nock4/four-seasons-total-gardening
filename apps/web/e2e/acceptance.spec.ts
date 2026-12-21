@@ -223,7 +223,7 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
   await page.getByRole('button', { name: 'Add a bird bath and a bench' }).click();
   await expect(page.locator('.ai-guide')).toHaveCount(0);
   await expect(page.getByText('2. Paste into a new chat')).toBeVisible();
-  await expect(page.getByText('3. Paste the full reply or garden link')).toBeVisible();
+  await expect(page.getByText('3. Paste the reply or garden link here')).toBeVisible();
   await page.locator('.ai-setup summary').click();
   for (const n of ['ChatGPT', 'Claude', 'Gemini'])
     await expect(page.getByRole('link', { name: new RegExp(`^Open ${n}`) })).toHaveAttribute(
