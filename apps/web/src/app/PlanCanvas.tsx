@@ -2105,7 +2105,6 @@ export function PlanCanvas({ month }: { month: number }) {
             )}
           </g>
 
-          <ObservationLayer k={k} />
           {/* selection */}
           {!desk && sel && !st.aiPreview && (
             <Selection project={project} id={sel} k={k} offset={off(sel)} />
@@ -2258,6 +2257,9 @@ export function PlanCanvas({ month }: { month: number }) {
             <ScreenLabel key={l.key} l={l} />
           ))}
         </g>
+        <g transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
+          <ObservationLayer k={k} />
+        </g>
         {st.aiPreview && !st.aiPreview.rhythmBed && (
           <g pointer-events="none" transform={`translate(${view.tx} ${view.ty}) scale(${k})`}>
             <defs>
@@ -2288,7 +2290,7 @@ export function PlanCanvas({ month }: { month: number }) {
           units={st.units}
           y={desk ? 10 : size.h - 38}
           maxWidth={size.w - (desk ? 78 : 112)}
-          kinds={pavingKinds}
+          kinds={st.observationFilter ? ['visits', ...pavingKinds] : pavingKinds}
         />
         {keyShown && (
           <PlanKey
@@ -2746,6 +2748,7 @@ function Selection(props: {
 }
 
 const PAVING: Record<string, [string, string]> = {
+  visits: ['Observations', 'visits'],
   street: ['Street', 'hard-street'],
   drive: ['Driveway', 'hard-drive'],
   walk: ['Walk', 'hard-walk'],

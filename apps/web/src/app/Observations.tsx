@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { ringToVecs, buffer, centroid, shapeOf } from '@fstg/engine';
 import {
   groups,
@@ -52,7 +52,7 @@ export function ObservationLayer({ k }: { k: number }) {
         if (!point) return null;
         const spread = seen.some((o) => o.mark === 'Spreading past here');
         return (
-          <g key={g.id} stroke="#793923" fill="none">
+          <g key={g.id} stroke="var(--visit-ink)" fill="none">
             <title>{seen.map((o) => o.date + ' ' + o.mark).join(', ')}</title>
             {spread && (
               <g
@@ -70,7 +70,14 @@ export function ObservationLayer({ k }: { k: number }) {
               </g>
             )}
             <g transform={`translate(${point.join(' ')}) scale(${1 / k})`}>
-              <circle r="10" fill="#f8f3e7" />
+              <rect x="-23" y="-33" width="46" height="18" rx="5" fill="var(--visit-ink)" />
+              <text y="-20" text-anchor="middle" stroke="none" fill="white" font-size="12">
+                {new Date(seen[0]!.date + 'T12:00:00').toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </text>
+              <circle r="10" stroke-width="2" fill="white" />
               <path d="M-5 0L-1 5L6 -6" stroke-width="2.7" />
             </g>
           </g>
@@ -92,12 +99,20 @@ export function ObservationSheet() {
   const [date, setDate] = useState(today);
   const [note, write] = useState('');
   const [file, attach] = useState<File>();
+  const camera = useRef<HTMLInputElement>(null);
+  const [preview, show] = useState('');
+  useEffect(() => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    show(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
   const [busy, wait] = useState(false);
   const [error, fail] = useState('');
   const [anchor, filterDate] = useState(st.observationFilter?.date ?? today);
   const [period, filter] = useState<Period>(st.observationFilter?.period ?? 'Week');
   const close = () => setState({ dialog: null });
-  const plant = (sid: string) => speciesById.get(sid)?.commonName ?? sid;
+  const plant = (sid: string) => speciesById.get(sid)?.commonName ?? 'Unknown plant';
   const key = `fstg.follow-up.${p.id}`;
   const [previous] = useState<string[]>(() => {
     try {
@@ -165,16 +180,17 @@ export function ObservationSheet() {
               <select value={group.id} onChange={(e) => setTarget(e.currentTarget.value)}>
                 {list.map((g, i) => (
                   <option value={g.id}>
-                    {i + 1}. {plant(g.speciesId)} · {g.id}
+                    {i + 1} · {plant(g.speciesId)}
                   </option>
                 ))}
               </select>
             </label>
-            <div class="field-marks">
+            <div class="field-marks" role="radiogroup" aria-label="What did you see?">
               {marks.map((m) => (
-                <button aria-pressed={m === mark} onClick={() => pick(m)}>
+                <label key={m}>
+                  <input type="radio" name="mark" checked={m === mark} onChange={() => pick(m)} />
                   {m}
-                </button>
+                </label>
               ))}
             </div>
             <label>
@@ -194,14 +210,40 @@ export function ObservationSheet() {
                 onInput={(e) => write(e.currentTarget.value)}
               />
             </label>
-            <label>
-              Photo (optional, only on this device)
+            <div class="photo-row">
               <input
+                hidden
+                ref={camera}
                 type="file"
                 accept="image/*"
-                onChange={(e) => attach(e.currentTarget.files?.[0])}
+                capture="environment"
+                onChange={(e) => {
+                  const next = e.currentTarget.files?.[0];
+                  if (next) attach(next);
+                  e.currentTarget.value = '';
+                }}
               />
-            </label>
+              {file ? (
+                <>
+                  <img src={preview || undefined} alt="Selected photo" width="64" height="48" />
+                  <button
+                    disabled={busy}
+                    onClick={() => {
+                      attach(undefined);
+                      show('');
+                      fail('');
+                    }}
+                  >
+                    Remove
+                  </button>
+                </>
+              ) : (
+                <button disabled={busy} onClick={() => camera.current?.click()}>
+                  Take photo
+                </button>
+              )}
+              <small>Only on this device</small>
+            </div>
             {error && <p role="alert">{error}</p>}
             <button
               class="primary"

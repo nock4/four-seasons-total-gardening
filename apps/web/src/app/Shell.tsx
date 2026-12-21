@@ -612,6 +612,17 @@ export function LayersPanel() {
         </div>
       )}
       <div class="pane-body" ref={bodyRef}>
+        <button
+          class="visit-key"
+          aria-pressed={!!st.observationFilter}
+          onClick={() =>
+            setState(
+              st.observationFilter ? { observationFilter: null } : { dialog: 'observations' },
+            )
+          }
+        >
+          Observations
+        </button>
         {(
           [
             ['Beds', tree.beds],

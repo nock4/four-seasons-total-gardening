@@ -3726,11 +3726,40 @@ table,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.field-marks button {
+:root {
+  --visit-ink: #7136a2;
+}
+.visit-key {
+  color: var(--visit-ink);
+  border: 2px dashed currentColor;
+}
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.photo-row img {
+  object-fit: cover;
+}
+.field-book textarea {
+  font-family: var(--sans);
+}
+.field-marks label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   font-size: 14px;
   padding: 5px;
 }
-.field-marks [aria-pressed='true'] {
+.field-marks label input {
+  min-height: 0;
+  margin: 0 2px;
+  accent-color: var(--ink);
+}
+.field-marks label:has(:checked) {
   background: #485c3e;
   color: white;
 }
@@ -3769,4 +3798,11 @@ table,
   padding: 4px 10px;
   font: 14px/1.4 var(--sans);
   margin-block: 6px;
+}
+
+.key-swatch.visits {
+  fill: none;
+  stroke: var(--visit-ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 2;
 }
