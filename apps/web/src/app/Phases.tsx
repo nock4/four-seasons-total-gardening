@@ -1,4 +1,3 @@
-import { Tip } from './Tip';
 import { useMemo, useState } from 'preact/hooks';
 import { bbox } from '@fstg/engine';
 import {
@@ -109,7 +108,6 @@ export function Phases() {
       <main>
         <section>
           <h1>Phase it</h1>
-          <Tip feature="phases" />
           <div class="phase-fields no-print">
             {field('budget', 'Yearly budget ($)')}
             {field('hours', 'Hours per year')}

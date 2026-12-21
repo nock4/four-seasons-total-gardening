@@ -1,4 +1,4 @@
-import { Label, Meadow, Seal } from './Catalogue';
+import { Meadow, Seal } from './Catalogue';
 /**
  * Start screen: two big ways in ("Design my yard", "Pick a ready-made plan"), small links
  * for a file, the demo yard and how it works, and the gardens on this device (shown first
@@ -59,14 +59,9 @@ export function Start() {
     <div class={`start cover${returning ? ' returning' : ''}`}>
       <div class="start-inner packet">
         <header class="hero">
-          <div class="imprint">
-            <Label title="Michigan natives" />
-          </div>
           <h1>Four Seasons Total Gardening</h1>
           <Meadow />
-          <p class="lede">
-            Plan a native garden for your yard, with Michigan plants that suit each spot.
-          </p>
+          <p class="lede">Plan a native garden with Michigan plants that suit each spot.</p>
           <p class="small">Free. No account. Your garden stays on this device.</p>
         </header>
         {gardens}
@@ -235,7 +230,7 @@ function NewForm({ units, onCancel }: { units: UnitSystem; onCancel: () => void 
           Metres
         </button>
       </div>
-      <p class="muted small">Not sure? Keep the defaults; you can trace the real shape later.</p>
+      <p class="muted small">You can trace the real shape later.</p>
       {err && <p class="error">{err}</p>}
       <div class="row end">
         <button type="button" class="ghost" onClick={onCancel}>

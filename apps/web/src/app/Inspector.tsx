@@ -108,9 +108,9 @@ function GardenView({ month }: { month: number }) {
   const issues = st.session!.report.issues.filter((i) => i.severity !== 'info').length;
   return (
     <section class="insp insp-garden" aria-label="Garden summary" data-testid="insp-garden">
-      <h2 class="insp-title">Garden</h2>
+      <h2 class="sr-only">Garden</h2>
       <p class="muted small">
-        Nothing selected. Click something on the plan to see and change it, or drag a plant from the{' '}
+        Click something on the plan to see and change it, or drag a plant from the{' '}
         <button class="link" onClick={() => setState({ panel: 'plants' })}>
           plant library
         </button>{' '}

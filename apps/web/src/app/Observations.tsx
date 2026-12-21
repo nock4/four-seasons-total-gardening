@@ -1,4 +1,3 @@
-import { Tip } from './Tip';
 import { useEffect, useState } from 'preact/hooks';
 import { ringToVecs, buffer, centroid, shapeOf } from '@fstg/engine';
 import {
@@ -157,7 +156,6 @@ export function ObservationSheet() {
           <h2>{logging ? 'Log what I see' : 'Observations'}</h2>
           <button onClick={close}>Close</button>
         </header>
-        {logging && <Tip feature="log" />}
         {!group ? (
           <p>Plant a group on the plan to start your log.</p>
         ) : logging ? (
@@ -215,10 +213,10 @@ export function ObservationSheet() {
           </>
         ) : (
           <>
-            <section class="visit">
-              <h3>This week</h3>
-              {last.length ? (
-                last.map((o) => (
+            {last.length > 0 && (
+              <section class="visit">
+                <h3>This week</h3>
+                {last.map((o) => (
                   <button
                     onClick={() => {
                       setTarget(o.targetId);
@@ -229,11 +227,9 @@ export function ObservationSheet() {
                     <br />
                     {o.mark}. What changed?
                   </button>
-                ))
-              ) : (
-                <p>Which patch caught your eye?</p>
-              )}
-            </section>
+                ))}
+              </section>
+            )}
             <button class="primary" onClick={() => log(true)}>
               Log what I see
             </button>

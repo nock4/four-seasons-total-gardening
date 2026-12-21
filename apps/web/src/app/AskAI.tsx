@@ -233,7 +233,7 @@ export function AskAI() {
     );
   return (
     <section class="ask-ai" aria-label="Ask an AI">
-      <h2>Ask an AI</h2>
+      <h2 class="sr-only">Ask an AI</h2>
 
       <ol class="ai-guide" aria-label="How it works">
         <li>
@@ -431,7 +431,6 @@ export function AskAI() {
           <label class="small ai-step-t" for="ai-reply">
             Copy the AI’s whole reply and paste it here.
           </label>
-          <p class="muted small ai-tip">Tip: most chat apps have a copy button under each reply.</p>
           <textarea
             id="ai-reply"
             class="ai-reply"
@@ -859,7 +858,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
               )
             ) {
               if (cur.example) act('apply');
-              toast('Applied. Undo puts it back in one step.');
+              toast('Applied.');
             }
           }}
         >

@@ -1956,6 +1956,15 @@ button:disabled {
   font: inherit;
   cursor: pointer;
 }
+@media screen {
+  .tab-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -2786,9 +2795,6 @@ a.btn:hover {
   box-shadow: var(--shadow);
   z-index: 4;
 }
-.ai-tip {
-  margin: 0 0 4px;
-}
 .pl-lookalike {
   display: block;
   color: #7a520c;
@@ -3064,9 +3070,6 @@ body.resizing * {
   letter-spacing: 0.04em;
   color: var(--ink-2);
   margin: 4px 6px 6px;
-}
-.pane-title {
-  font-size: 1.05rem;
 }
 .layer-plants {
   list-style: none;

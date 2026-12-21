@@ -98,7 +98,8 @@ for (const vp of [
       await expect(tabs).toHaveText(['Garden', 'Plants', 'Ask AI']);
       for (const t of await tabs.all())
         expect(await t.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
-      // scrolling over a panel scrolls the panel, never the page
+      // The summary fits on tall displays. Exercise overflow on a short desktop.
+      await page.setViewportSize({ width: vp.width, height: 650 });
       const side = await box(page, '.side');
       await page.mouse.move(side.x + side.width / 2, side.y + side.height / 2);
       await page.mouse.wheel(0, 800);
@@ -106,6 +107,7 @@ for (const vp of [
         .poll(() => page.locator('.side .panel-body').evaluate((e) => e.scrollTop))
         .toBeGreaterThan(0);
       expect(await noPageScroll(page)).toBe(true);
+      await page.setViewportSize(vp);
       await shot(page, `desktop-${tag}-demo-yard.png`);
 
       // the plan sits between the panels
@@ -349,7 +351,9 @@ for (const vp of [
         'true',
       );
       await page.locator('.checks-badge').click();
-      await expect(page.locator('.side .pane-title')).toHaveText('Things to check');
+      await expect(page.getByRole('heading', { name: 'Things to check', exact: true })).toHaveText(
+        'Things to check',
+      );
       expect(await noPageScroll(page)).toBe(true);
       expect(errors).toEqual([]);
     });

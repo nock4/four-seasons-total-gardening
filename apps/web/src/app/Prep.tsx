@@ -1,4 +1,3 @@
-import { Tip } from './Tip';
 import type { Phase } from '../core/phases';
 import { useState } from 'preact/hooks';
 import { Label } from './Catalogue';
@@ -129,9 +128,7 @@ export function Prep() {
         </button>
       </div>
       <section class="sheet">
-        <Label title="Site prep" />
         <h1>Get the ground ready</h1>
-        <Tip feature="prep" />
         {!b ? (
           <p>Draw a bed on the plan first.</p>
         ) : (

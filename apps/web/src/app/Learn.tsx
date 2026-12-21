@@ -52,7 +52,6 @@ export function Learn() {
         <h1>Learn</h1>
         <button onClick={() => ref.current?.close()}>Close</button>
       </header>
-      <p>Try it in the demo yard.</p>
       <button class="primary" onClick={() => void lessonDemo()}>
         {resume() ? 'Resume tour' : 'Take the 2-minute tour'}
       </button>

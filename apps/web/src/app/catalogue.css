@@ -59,23 +59,6 @@
   margin: 12px auto;
   max-width: 16ch;
 }
-.imprint {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.imprint:before,
-.imprint:after {
-  content: '';
-  flex: 1;
-  border-block: 1px solid;
-  height: 4px;
-  border-inline: 5px double var(--ink);
-}
-.imprint .packet-label {
-  background: var(--pink);
-  border: none;
-}
 .meadow {
   width: min(88%, 350px);
   margin: auto;
@@ -359,12 +342,6 @@
 .desk .side {
   border: 4px double var(--ink);
   background: var(--paper-2);
-}
-.plate-title {
-  font: 19px var(--display);
-  text-align: center;
-  padding: 6px 0;
-  border-block: 1px solid var(--ink);
 }
 .layers .pane-sub .packet-label {
   flex: 1;

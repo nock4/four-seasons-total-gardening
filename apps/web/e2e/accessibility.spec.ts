@@ -53,5 +53,9 @@ test('editor and plant card have no serious or critical axe violations', async (
   await page.getByLabel('Search plants').fill('wild bergamot');
   await page.getByRole('button', { name: 'Info about Wild bergamot' }).click();
   await expect(page.getByTestId('card-photo')).toBeVisible();
+  const card = page.getByRole('dialog', { name: 'Wild bergamot' });
+  await expect(card.getByText(/Toxicity not checked yet/)).toBeVisible();
+  await expect(card.getByText(/Kevin Ellis, CC BY 4.0/)).toBeVisible();
+  await expect(card.getByText(/Estimates haven’t been verified/)).toBeVisible();
   await audit(page, 'plant card');
 });

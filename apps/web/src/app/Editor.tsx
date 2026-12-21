@@ -847,7 +847,7 @@ export function Editor() {
         </div>
         <div class="panel-body" role="tabpanel" tabIndex={0}>
           {desk && st.panel === 'checks' && (
-            <h2 class="pane-title">{st.beginner ? 'Tips' : 'Things to check'}</h2>
+            <h2 class="sr-only">{st.beginner ? 'Tips' : 'Things to check'}</h2>
           )}
           {st.panel === 'plants' && <Palette />}
           {desk && (st.panel === 'details' || st.panel === 'totals') && (

@@ -17,7 +17,7 @@ export function CheckPins(props: {
   const pins = props.pins;
   const toPx = (w: Vec2) => [tx + w[0] * k, ty + w[1] * k] as const;
   return (
-    <div class="check-pins" aria-label="Problems on the plan">
+    <div class="check-pins" role="group" aria-label="Problems on the plan">
       {pins.map((p) => {
         const [x, y] = toPx(p.at);
         if (x < 8 || y < 8 || x > props.size.w - 8 || y > props.size.h - 8) return null;
