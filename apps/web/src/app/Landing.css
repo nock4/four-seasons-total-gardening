@@ -1,0 +1,187 @@
+.start.landing {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+}
+.landing .garden-walk {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+.landing .walk-toggle {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  top: max(18px, env(safe-area-inset-top));
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: 50%;
+  border: 1px solid;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  z-index: 1;
+}
+.landing .landing-inner {
+  --wash: color-mix(in srgb, var(--paper-2) 91%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  width: 100%;
+  max-width: none;
+  padding: 64px 0 56px 8vw;
+  background: linear-gradient(
+    90deg,
+    var(--paper-2),
+    var(--wash) max(35%, 510px),
+    transparent max(72%, 770px)
+  );
+}
+.landing-inner > * {
+  width: min(440px, 84vw);
+}
+.landing .hero {
+  text-align: left;
+  position: relative;
+}
+.landing .hero h1 {
+  font-size: clamp(44px, 5.3vw, 72px);
+  margin: 0 0 18px;
+  line-height: 1.01;
+  letter-spacing: -0.045em;
+  max-width: none;
+  width: max-content;
+}
+.landing .stamp {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  transform: rotate(12deg);
+  border: 1px solid;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font: 700 13px var(--sans);
+  letter-spacing: 0.08em;
+}
+.landing .hero p {
+  font-size: 16px;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+.landing .landing-inner .two {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.landing .landing-inner .two .go,
+.landing .ai-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 12px 18px;
+  border-radius: 2px;
+  border: 1px solid var(--sage-ink);
+  flex-direction: row;
+}
+.landing .go:not(.primary),
+.landing .ai-start {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.landing .two .go .chev {
+  position: static;
+  transform: none;
+  line-height: 1;
+}
+.landing .ai-start strong {
+  font: 700 20px var(--display);
+}
+.landing .ai-start span {
+  font-size: 14px;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.landing .ai-result {
+  font-size: 14px;
+}
+.ai-result:empty {
+  display: none;
+}
+.landing .start-links {
+  justify-content: space-between;
+  gap: 0 8px;
+  margin-top: 14px;
+}
+.landing .landing-inner .start-links .link {
+  color: var(--ink);
+}
+.landing :is(.saved-list, .new-form) {
+  background: var(--paper-2);
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .landing .go:not(.primary):hover,
+  .landing .ai-start:hover {
+    background: var(--sage-soft);
+  }
+}
+@media (max-width: 760px) {
+  .landing .landing-inner {
+    justify-content: start;
+    align-items: center;
+    padding: max(70px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom));
+    background:
+      linear-gradient(var(--paper-2), var(--wash) 190px, transparent 305px),
+      linear-gradient(transparent 0, var(--wash) 120px, var(--paper-2)) bottom / 100% 365px
+        no-repeat;
+  }
+  .landing-inner > * {
+    width: min(430px, 90vw);
+  }
+  .landing .hero {
+    margin-bottom: auto;
+    min-height: 260px;
+    text-align: center;
+  }
+  .landing .hero h1 {
+    font-size: min(10.9vw, 52px);
+    margin: 0 auto 12px;
+  }
+  .landing .stamp {
+    left: 0;
+    top: -54px;
+    width: 48px;
+    height: 48px;
+    font-size: 11px;
+  }
+  .landing .hero p {
+    font-size: min(3.7vw, 16px);
+  }
+  .landing .landing-inner .two .go,
+  .landing .ai-start {
+    padding: 10px 12px;
+    min-height: 56px;
+  }
+  .landing .landing-inner .two strong {
+    font-size: min(4.6vw, 19px);
+  }
+  .landing .start-links {
+    margin-top: 6px;
+  }
+  .landing .start-links.more,
+  .landing .ai-result:not(:empty) {
+    background: var(--paper-2);
+  }
+}

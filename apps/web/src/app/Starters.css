@@ -1,0 +1,71 @@
+.starters .start-inner:has(.starter-list) {
+  max-width: 1180px;
+}
+.starters .start-inner {
+  padding-top: 16px;
+}
+.starters :is(#starter-h, #starters-h) {
+  font: normal clamp(28px, 4vw, 44px)/1.1 var(--display);
+  letter-spacing: -0.035em;
+  margin: 16px 0 24px;
+}
+.starters .starter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px 18px;
+  padding: 0;
+  list-style: none;
+}
+.starters .starter-card {
+  padding: 0 0 16px;
+  gap: 6px;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  border-radius: 2px;
+}
+.starters .starter-card :is(strong, span) {
+  padding-inline: 16px;
+  white-space: normal;
+}
+.starters .starter-card strong {
+  font: 700 22px/1.2 var(--display);
+  margin-top: 8px;
+}
+.starters .starter-card .small {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.starters .starter-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.starter-detail .starter-image {
+  max-height: 330px;
+  margin-bottom: 20px;
+}
+.starter-detail .sticky-go {
+  background: var(--paper);
+  border-top: 1px solid var(--line-strong);
+}
+.starter-detail .row .field {
+  flex: 1;
+  min-width: 120px;
+}
+.starter-detail .field input {
+  width: 100%;
+  min-width: 0;
+}
+@media (hover: hover) {
+  .starters .starter-card:hover {
+    border-color: var(--sage-ink);
+    background: var(--sage-soft);
+  }
+}
