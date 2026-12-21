@@ -27,7 +27,7 @@ test('garden walk and clipboard starter', async ({ page, context }) => {
   const walk = page.locator('video.garden-walk');
   await expect(walk.locator('source')).toHaveCount(2);
   await expect(walk).toHaveJSProperty('muted', true);
-  await page.getByRole('button', { name: /Start with my AI/ }).click();
+  await page.getByRole('button', { name: /Use ChatGPT, Claude or Gemini/ }).click();
   await expect(page.getByText('Copied', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/llms.txt');
 });

@@ -1,54 +1,67 @@
-import { Buffer } from 'node:buffer';
 /** Requires cwebp. From repo root: pnpm build, serve apps/web/dist on 127.0.0.1:4397, then
  * CHROMIUM_PATH=... node tools/media/starters.mjs. Rebuild to include the results.
- * Each fresh page starts in July, Year 3 with the viewer's afternoon light.
  */
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-// Walk positions in lot metres, then yaw and pitch in radians.
-const views = {
-  'sunny-front-border': [3, 14.6, -1.2, -0.23],
-  'part-sun-foundation': [2, 10.8, -1.11, -0.34],
-  'dry-shade-side-yard': [11.7, 9.1, 1, -0.3],
-  'rain-garden': [2.1, 7.5, -0.96, -0.28],
-  'salt-tolerant-hellstrip': [0.5, 10.2, -1.15, -0.39],
-  'small-pollinator-patch': [1.9, 5.2, -0.83, -0.47],
-  'prairie-matrix': [12.9, 13.6, 1.16, -0.21],
-};
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
-  args: ['--enable-unsafe-swiftshader'],
 });
 try {
-  for (const [id, pose] of Object.entries(views)) {
+  const list = await browser.newPage({ serviceWorkers: 'block' });
+  await list.goto('http://127.0.0.1:4397/');
+  await list.getByText('Pick a ready-made plan').click();
+  await list.locator('[data-starter]').first().waitFor();
+  const ids = await list
+    .locator('[data-starter]')
+    .evaluateAll((cards) => cards.map((c) => c.dataset.starter));
+  await list.close();
+  for (const id of ids) {
     const page = await browser.newPage({
       viewport: { width: 1600, height: 900 },
       reducedMotion: 'reduce',
       serviceWorkers: 'block',
     });
-    await page.addInitScript(() => window.localStorage.setItem('fstg.quality3d', 'high'));
     await page.goto('http://127.0.0.1:4397/');
     await page.getByText('Pick a ready-made plan').click();
     await page.locator(`[data-starter="${id}"]`).click();
     await page.getByRole('button', { name: 'Open this plan' }).click();
-    await page.getByRole('radio', { name: '3D' }).click();
-    await page.addStyleTag({
-      content: '.v3-canvas {width:1600px !important;height:900px !important;}',
+    await page
+      .locator('.season-months')
+      .locator('..')
+      .getByText('Off', { exact: true })
+      .click({ timeout: 3000 });
+    // Frame the planted beds only. Preserve the plan’s species colours and glyphs.
+    await page.locator('svg.plan .bed').first().waitFor();
+    await page.evaluate(() => {
+      const plan = document.querySelector('svg.plan').cloneNode(true);
+      const world = plan.querySelector('.world');
+      plan.replaceChildren(...plan.querySelectorAll(':scope > defs'), world);
+      world
+        .querySelectorAll(
+          ':scope > :not(.planting):not(.woody),.lawn,text,.existing,.existing + circle',
+        )
+        .forEach((el) => el.remove());
+      document.body.replaceChildren(plan);
+      plan.style.cssText = 'position:fixed;inset:0;width:1600px;height:900px;background:#f6efda';
+      world.removeAttribute('transform');
+      world
+        .querySelectorAll('.drift,.matrix-ground,.single')
+        .forEach((el) => (el.style.fillOpacity = '0.94'));
+      const boxes = [...world.querySelectorAll('.bed')].map((el) => el.getBBox());
+      const x = Math.min(...boxes.map((b) => b.x)),
+        y = Math.min(...boxes.map((b) => b.y));
+      const w = Math.max(...boxes.map((b) => b.x + b.width)) - x,
+        h = Math.max(...boxes.map((b) => b.y + b.height)) - y;
+      const width = Math.max(w, (h * 16) / 9) * 1.12,
+        height = (width * 9) / 16;
+      plan.setAttribute(
+        'viewBox',
+        [x + (w - width) / 2, y + (h - height) / 2, width, height].join(' '),
+      );
     });
-    await page.waitForFunction(() => window.__fstg3d?.ready());
-    const png = await page.evaluate(async (pose) => {
-      const viewer = window.__fstg3d;
-      if (!viewer.free(pose.slice(0, 2))) throw Error('Camera outside walkable area');
-      viewer.walkTo(...pose);
-      const image = new window.Image();
-      image.src = viewer.snapshot();
-      await image.decode();
-      if (image.width < 1600 || image.width * 9 !== image.height * 16)
-        throw Error(`Unexpected render size ${image.width}x${image.height}`);
-      return image.src.split(',')[1];
-    }, pose);
+    const png = await page.screenshot({ animations: 'disabled' });
     for (const width of [800, 1600]) {
       const data = execFileSync(
         'cwebp',
@@ -67,7 +80,7 @@ try {
           '--',
           '-',
         ],
-        { input: Buffer.from(png, 'base64') },
+        { input: png },
       );
       if (data.length > 120000) throw Error(`Image exceeds budget: ${data.length}`);
       writeFileSync(`apps/web/public/media/${id}${width === 1600 ? '@2x' : ''}.webp`, data);

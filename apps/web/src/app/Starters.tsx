@@ -83,7 +83,7 @@ function StarterImage({ st }: { st: Starter }) {
       srcSet={`${path}@2x.webp 2x`}
       width={800}
       height={450}
-      alt={`${st.name} in July, year three (3D view)`}
+      alt={`${st.name} planting plan viewed from above`}
     />
   );
 }
@@ -265,11 +265,15 @@ export function StarterSummary(props: {
     <div class="starter-summary" data-testid="starter-summary">
       {!props.print && (
         <p class="stat-line">
-          <strong>{units.toLocaleString('en-US')}</strong> plants ·{' '}
-          <strong>
-            {money(t.cost.low)}–{money(t.cost.high)}
-          </strong>{' '}
-          estimated plant cost · {fmtArea(t.areas.beds, u)} planted
+          <span>
+            <strong>{units.toLocaleString('en-US')}</strong> plants in {fmtArea(t.areas.beds, u)}
+          </span>
+          <span>
+            <strong>
+              {money(t.cost.low)}–{money(t.cost.high)}
+            </strong>{' '}
+            estimated plant cost
+          </span>
         </p>
       )}
       <h3>Through the seasons</h3>

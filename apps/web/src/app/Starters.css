@@ -49,9 +49,20 @@
 }
 .starter-detail .starter-image {
   max-height: 330px;
+  object-fit: contain;
+  background: #f6efda;
   margin-bottom: 20px;
 }
-.starter-detail .sticky-go {
+.starter-detail .stat-line span {
+  display: block;
+  text-wrap: balance;
+}
+.starters .starter-detail .sticky-go {
+  z-index: 2;
+  align-self: stretch;
+  width: 100%;
+  padding-block: 12px max(12px, env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 12px -5px var(--paper);
   background: var(--paper);
   border-top: 1px solid var(--line-strong);
 }

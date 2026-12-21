@@ -76,11 +76,13 @@ export function StartWithAI() {
   return (
     <>
       <button
-        class="ai-start"
+        class="card-btn go outline"
         onClick={async () => setStatus((await copyText(landingPrompt())) ? 'copied' : 'manual')}
       >
-        <strong>Start with my AI</strong>
-        <span>{status === 'copied' ? 'Copied' : 'Copy prompt'}</span>
+        <strong>{status === 'copied' ? 'Copied' : 'Use ChatGPT, Claude or Gemini'}</strong>
+        <i class="chev" aria-hidden="true">
+          ›
+        </i>
       </button>
       <div role="status" class="ai-result">
         {status === 'copied' ? (

@@ -334,6 +334,19 @@ export function plantedIds(p: Project): string[] {
 }
 
 /** Season-by-season highlights computed from what is actually planted. */
+// Common names begin a sentence in the catalogue, but not in the middle of a list.
+function inSentence(s: Species, index: number) {
+  const name = s.commonName;
+  if (
+    !index ||
+    /^(?:New |Culver|Michigan|Virginia|Canada|Ohio|Pennsylvania|Missouri|Illinois|Carolina|Kentucky|American|Canadian|Great Lakes|St\.|[A-Z][a-z]+['’]s )/.test(
+      name,
+    )
+  )
+    return name;
+  return name.charAt(0).toLowerCase() + name.slice(1);
+}
+
 export function seasonHighlights(
   ids: readonly string[],
   species: Map<string, Species>,
@@ -363,7 +376,7 @@ export function seasonHighlights(
     const last = Math.max(
       ...inBloom.flatMap((s) => s.bloom.months.filter((m) => months.includes(m))),
     );
-    const names = inBloom.slice(0, 4).map((s) => s.commonName);
+    const names = inBloom.slice(0, 4).map(inSentence);
     const more = inBloom.length > 4 ? ` and ${inBloom.length - 4} more` : '';
     out[season] =
       `${listWords(names)}${more} in flower (${MONTH[first - 1]}${last !== first ? ` to ${MONTH[last - 1]}` : ''}).`;
@@ -377,8 +390,8 @@ export function seasonHighlights(
           (x) => (x.month === 1 || x.month === 12) && /standing|evergreen|berries/.test(x.look),
         ),
     )
-    .map((s) => s.commonName)
-    .sort((a, b) => a.localeCompare(b));
+    .sort((a, b) => a.commonName.localeCompare(b.commonName))
+    .map(inSentence);
   out.winter = winter.length
     ? `${listWords(winter.slice(0, 4))}${winter.length > 4 ? ` and ${winter.length - 4} more` : ''} keep${winter.length === 1 ? 's' : ''} shape or seed heads into winter.`
     : 'Cut back in spring; little stands above the snow.';
