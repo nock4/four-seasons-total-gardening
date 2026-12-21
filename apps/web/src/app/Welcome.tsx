@@ -181,8 +181,8 @@ export function AboutSheet() {
       </p>
       <h3>Your privacy</h3>
       <p class="small">
-        No accounts, ads or analytics. Gardens stay in this browser unless you export them, share
-        them or save to your own Google Drive.{' '}
+        No accounts, no ads, no analytics, no tracking. Gardens stay in this browser unless you
+        export them, share them or save to your own Google Drive.{' '}
         <a href="/privacy" target="_blank" rel="noopener">
           Privacy
         </a>
