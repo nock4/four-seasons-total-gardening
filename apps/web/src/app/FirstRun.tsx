@@ -39,6 +39,7 @@ import { keepAerial } from '../core/geo/session';
 import type { AerialPicture } from './Backdrop';
 import { flushSave, openProject, run, setState } from './store';
 import { rememberWork } from './Summary';
+import { PlotPicker, storePlot, type Plot } from './Plot';
 import './firstrun.css';
 
 type Step = 'where' | 'loading' | 'drawings' | 'place' | 'sun' | 'soil' | 'style' | 'work';
@@ -66,12 +67,32 @@ export function FirstRun() {
   const loadRun = useRef(0);
   useEffect(() => () => void (photo && URL.revokeObjectURL(photo.url)), [photo]);
 
-  const lot = drawing
-    ? (() => {
-        const s = drawingSite(drawing);
-        return { w: s.w, d: s.d, house: s.house };
-      })()
-    : { w: AERIAL_SIDE_M, d: AERIAL_SIDE_M, house: null };
+  const [plot, setPlot] = useState<(Plot & { url: string }) | null>(null);
+  useEffect(
+    () => () => {
+      if (plot) URL.revokeObjectURL(plot.url);
+    },
+    [plot],
+  );
+  const usePlot = (p: Plot) => {
+    loadRun.current++;
+    setPlot({ ...p, url: URL.createObjectURL(p.blob) });
+    setDrawing(null);
+    setPhoto(null);
+    setBusy('');
+    setErr('');
+    setBed(null);
+    setPrevBed(null);
+    setStep('place');
+  };
+  const lot = plot
+    ? { w: plot.widthPx * plot.mPerPx, d: plot.heightPx * plot.mPerPx, house: null }
+    : drawing
+      ? (() => {
+          const s = drawingSite(drawing);
+          return { w: s.w, d: s.d, house: s.house };
+        })()
+      : { w: AERIAL_SIDE_M, d: AERIAL_SIDE_M, house: null };
 
   const loadPhoto = async (at: { lat: number; lon: number }) => {
     const me = ++loadRun.current;
@@ -84,11 +105,12 @@ export function FirstRun() {
     if (me !== loadRun.current) return; // they moved on (picked a drawing)
     setBusy('');
     if (!got) {
-      setErr('The aerial photo didn’t load. Pick the lot size closest to yours instead.');
+      setErr('The aerial photo didn’t load. Pick a lot size or use your drawing.');
       setStep('drawings');
       return;
     }
     if (photo) URL.revokeObjectURL(photo.url);
+    setPlot(null);
     setPhoto({ ...got, url: URL.createObjectURL(got.blob), geo: { lat: at.lat, lon: at.lon } });
     setDrawing(null);
     setBed(null);
@@ -137,6 +159,17 @@ export function FirstRun() {
     const id = makeProjectId();
     const base = newProject({ id, name: 'My garden', width: lot.w, depth: lot.d });
     const cmds: Command[] = [];
+    if (plot) {
+      try {
+        cmds.push({
+          type: 'setBackdrop',
+          backdrop: await storePlot(plot, id, [lot.w / 2, lot.d / 2]),
+        });
+      } catch {
+        setErr('Couldn’t save the drawing. Check the space on this device.');
+        return;
+      }
+    }
     if (drawing) cmds.push(drawingHouseCommand(drawing));
     if (photo) {
       const key = imageKeyFor(id);
@@ -184,7 +217,7 @@ export function FirstRun() {
   const back = () => {
     if (step === 'where') return setState({ screen: 'start' });
     if (step === 'loading' || step === 'drawings') return toWhere();
-    if (step === 'place') return photo ? toWhere() : setStep('drawings');
+    if (step === 'place') return photo || plot ? toWhere() : setStep('drawings');
     const i = QUIZ.indexOf(step);
     setStep(i === 0 ? 'place' : QUIZ[i - 1]!);
   };
@@ -208,6 +241,7 @@ export function FirstRun() {
             </p>
           )}
         </header>
+        {qi >= 0 && err && <p role="alert">{err}</p>}
         {qi >= 0 && (
           <ol class="wiz-dots" aria-hidden="true">
             {QUIZ.map((s, i) => (
@@ -245,6 +279,7 @@ export function FirstRun() {
               <button class="link" disabled={!!busy} onClick={useLocation}>
                 Use my location
               </button>
+              <PlotPicker apply={usePlot} disabled={!!busy} />
               <button class="link" onClick={toDrawings} data-testid="fr-to-drawings">
                 Pick a lot size instead
               </button>
@@ -260,7 +295,8 @@ export function FirstRun() {
               </p>
             )}
             <p class="muted small fr-privacy">
-              Your address is only used to find the photo. It isn't saved.
+              Your address is only used to find the photo. It isn't saved. Drawings stay on this
+              device.
             </p>
           </section>
         )}
@@ -282,6 +318,7 @@ export function FirstRun() {
                 {err}
               </p>
             )}
+            <PlotPicker apply={usePlot} alternative />
             <div class="fr-lots">
               {(Object.keys(LOT_DRAWINGS) as LotSize[]).map((k) => (
                 <button
@@ -290,6 +327,7 @@ export function FirstRun() {
                   class="fr-lot"
                   data-testid={`fr-lot-${k}`}
                   onClick={() => {
+                    setPlot(null);
                     setDrawing(k);
                     setPhoto(null);
                     setBed(null);
@@ -323,7 +361,7 @@ export function FirstRun() {
               </>
             ) : (
               <p class="fr-lede small">
-                {photo
+                {photo || plot
                   ? 'Pick a sunny or open spot you can see from the house or the street.'
                   : 'Your house is the grey box.'}
               </p>
@@ -331,6 +369,7 @@ export function FirstRun() {
             <PlaceMap
               lot={lot}
               photo={photo}
+              plotUrl={plot?.url}
               drawing={drawing}
               bed={bed}
               onBed={(b) => {
@@ -349,6 +388,7 @@ export function FirstRun() {
                 onPick={(point) => void loadPhoto(shifted(photo.geo, lot.w, point))}
               />
             )}
+            {photo && <PlotPicker apply={usePlot} alternative />}
             {prevBed && (
               <button
                 class="ghost fr-undo"
@@ -608,6 +648,7 @@ function ScaleBar({ pxPerM }: { pxPerM: number }) {
 function PlaceMap(props: {
   lot: { w: number; d: number; house: Box | null };
   photo: Photo | null;
+  plotUrl?: string;
   drawing: LotSize | null;
   bed: Box | null;
   onBed: (b: Box) => void;
@@ -628,7 +669,7 @@ function PlaceMap(props: {
     return () => ro.disconnect();
   }, []);
   // drawings show the street below the lot
-  const street = photo ? 0 : 3;
+  const street = photo || props.plotUrl ? 0 : 3;
   const vbH = lot.d + street;
   // on the photo, once a bed is down, look closer: half the photo around where it went
   const map = usePhoto(lot.w, (at) => {
@@ -700,7 +741,10 @@ function PlaceMap(props: {
         .join('L')}Z`
     : '';
   return (
-    <div class={`fr-map${photo ? ' photo' : ' drawing'}`}>
+    <div
+      style={props.plotUrl ? { maxWidth: `min(100%, ${(55 * lot.w) / lot.d}svh)` } : undefined}
+      class={`fr-map${photo ? ' photo' : ' drawing'}`}
+    >
       <button
         type="button"
         class="fr-keyboard"
@@ -740,9 +784,9 @@ function PlaceMap(props: {
           drag.current = null;
         }}
       >
-        {photo ? (
+        {photo || props.plotUrl ? (
           <image
-            href={photo.url}
+            href={photo?.url ?? props.plotUrl}
             x={0}
             y={0}
             width={lot.w}
