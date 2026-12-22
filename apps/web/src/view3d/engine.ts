@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { bearing, daylightSky, distantHedge, fitLight, previewSun } from './daylight';
 import { picture } from './picture';
 import { blades } from './blades';
-import { roofs, surfaces } from './surfaces';
+import { surfaces } from './surfaces';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
@@ -97,7 +97,7 @@ export class Viewer {
   private hedge = distantHedge();
   private direction = new THREE.Vector3();
   private finishes = surfaces();
-  private skyline = roofs();
+
   private breeze = { value: 0 };
   private reduced = matchMedia('(prefers-reduced-motion: reduce)');
   private motionChange = () => void this.rebuild();
@@ -147,7 +147,7 @@ export class Viewer {
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.shadowMap.autoUpdate = false;
     this.sun.shadow.camera.layers.set(2);
-    this.hedge.add(this.skyline);
+
     this.scene.add(this.sky, this.hedge);
     this.scene.fog = this.haze;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -228,16 +228,16 @@ export class Viewer {
     this.direction.copy(bearing(d));
     const warm = THREE.MathUtils.smoothstep(22 - d.elevation, 0, 17);
     this.gain.value = warm;
-    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffc996'), warm);
-    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
-    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ffe8cd'), warm);
-    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d8bfa4'), warm);
-    this.hemi.intensity = 1.83 - warm * 0.39;
-    this.haze.color.set('#deebf5').lerp(new THREE.Color('#efd4ae'), warm);
+    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffd2a1'), warm);
+    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 2.45;
+    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#e9edff'), warm);
+    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d3c6b6'), warm);
+    this.hemi.intensity = 2.12 - warm * 0.93;
+    this.haze.color.set('#deebf5').lerp(new THREE.Color('#ffce98'), warm);
     this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
     const radius = Math.max(34, r * 1.1);
-    this.hedge.scale.setScalar(radius);
+    this.hedge.scale.setScalar(Math.max(260, radius));
     this.ground.scale.setScalar(radius * 1.52);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
       GROUND_COLOURS[this.look.season].lot,
@@ -389,7 +389,7 @@ export class Viewer {
       disposeOwned(this.yard);
     }
     this.yard = built.group;
-    this.skyline.visible = this.look.scenery !== false;
+    this.hedge.visible = this.look.scenery !== false;
 
     this.renderer.shadowMap.needsUpdate = true;
     this.yard.traverse((o) => {

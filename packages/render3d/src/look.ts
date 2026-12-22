@@ -1,3 +1,4 @@
+import border from '../../../regions/us-mi-se/render/border.json';
 /** Season, age and quality settings for the 3D view (pure; no three.js). */
 import type { Species } from '@fstg/schemas';
 
@@ -81,10 +82,24 @@ export function monthLook(s: Species, month: number) {
     snapshot === 'bare' ||
     snapshot === 'collapsed' ||
     (woody && (entry ? dormant : winter && !snapshot && !s.form.evergreen));
+  // Estimated persistence, only until leaf-out. A direct March observation wins.
+  const retained =
+    border.march.retainDormantStanding &&
+    month === 3 &&
+    !snapshot &&
+    dormant &&
+    !woody &&
+    !bare &&
+    !inBloom &&
+    s.seasons.some((x) => x.month === 1 && x.look === 'dormant-standing');
   const heads =
-    !bare && !inBloom && (snapshot === 'seedheads' || interest === 'standing stems and seed heads');
+    !bare &&
+    !inBloom &&
+    (snapshot === 'seedheads' ||
+      (retained ? s.appearance.winterInterest : interest) === 'standing stems and seed heads');
   const standing =
     heads ||
+    retained ||
     snapshot === 'dormant-standing' ||
     (dormant &&
       !bare &&
@@ -110,12 +125,12 @@ export function monthLook(s: Species, month: number) {
             ? '#3e593a'
             : '#587740'
           : null;
-  // A warmer neutral for missing March observations. Do not infer standing
-  // stems, copper leaves or seed heads from the January snapshot.
+  // Missing observations without a persistence estimate stay neutral.
   const unknown = month === 3 ? '#a08b71' : '#88877c';
   // Flattened spring litter is a ground material, not the standing winter plant.
   const litter = !woody && (bare || ((winter || dormant) && !leaf && !standing && !inBloom));
-  const material = litter && month === 3 ? foliage.colours.tan : s.appearance.winterColour;
+  const material =
+    (litter || retained) && month === 3 ? foliage.colours.tan : s.appearance.winterColour;
   const tint = leaf ?? (standing || bare || dormant ? material : unknown);
   return {
     litter,

@@ -68,24 +68,34 @@ export function distantHedge() {
   const n = 1536;
   for (let i = 0; i <= n; i++) {
     const a = ((i % n) * 2 * Math.PI) / n;
-    // Warped, overlapping crown groups, with softer gaps between stands.
-    const phase = a + 0.027 * Math.sin(19 * a) + 0.012 * Math.cos(31 * a);
-    const crown =
-      0.5 +
-      0.35 * Math.sin(47 * phase) +
-      0.2 * Math.cos(73 * phase) +
-      0.07 * Math.sin(213 * a) +
-      0.04 * Math.cos(347 * a);
-    const top = 0.105 + 0.026 * Math.sin(5 * a) + 0.018 * Math.cos(11 * a) + 0.042 * crown;
-    const v = 0.17 + 0.024 * crown + 0.02 * Math.cos(31 * a);
+    // Sample the upper envelope of overlapping rounded crowns at 260 m.
+    // The ground stays level. Wrap tree indices, not just the sample angle.
+    const trees = 155,
+      x = ((i % n) * trees) / n;
+    let top = 14,
+      v = 0.17;
+    for (let k = Math.floor(x) - 1; k <= Math.floor(x) + 1; k++) {
+      const id = (k + trees) % trees;
+      const d = Math.abs(x - k - 0.14 * Math.sin(id * 41));
+      const evergreen = id % 23 === 9;
+      const crown = evergreen
+        ? Math.max(0, 1 - 2.4 * d)
+        : Math.sqrt(Math.max(0, 1 - (d / 0.67) ** 2));
+      const y = 12 + (evergreen ? 11 : 7 + 2 * Math.sin(id * 17) + 1.3 * Math.cos(id * 5)) * crown;
+      if (y > top) {
+        top = y;
+        v = 0.15 + 0.019 * Math.cos(id * 34);
+      }
+    }
+    top = (top + 0.25 * Math.cos(593 * a)) / 260;
     for (const [y, alpha] of [
       [0, 0],
-      [top * 0.48, 0.56],
-      [top - 0.012, 0.64],
+      [top * 0.55, 0.28],
+      [top - 0.004, 0.59],
       [top, 0],
     ] as const) {
       positions.push(Math.cos(a), y, Math.sin(a));
-      colours.push(v * 0.94, v * 1.1, v, alpha);
+      colours.push(v * 0.61, v * 1.32, v * 0.77, alpha);
     }
     if (i < n)
       for (const j of [4 * i, 4 * i + 1, 4 * i + 2])

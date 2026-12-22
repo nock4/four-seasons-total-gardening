@@ -39,9 +39,16 @@ export function specimen(
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
-  const leaf = bladeColour(s, state),
+  const tone = bladeColour(s, state);
+  const leaf =
+      month === 11 && !state.bare && !s.form.evergreen
+        ? new T.Color(tone).offsetHSL(0, -0.06, 0.01).getStyle()
+        : month === 3 && state.standing
+          ? shade(tone, rand(0.74, 1.13))
+          : tone,
     stalk = shade(leaf, state.standing ? 1.48 : 0.74),
-    flower = state.flower;
+    flower =
+      state.flower && s.id === 'showy-goldenrod' ? border.showyGoldenrod.petal : state.flower;
   const pos: number[] = [],
     colors: number[] = [];
   const thin: number[] = [];
@@ -83,6 +90,28 @@ export function specimen(
         j % 2 ? shade(c, 0.85) : c,
       );
   }
+  function rays(tip: T.Vector3, r: number, petal: string) {
+    const disc = border.rays.disc;
+    for (let j = 0; j < 12; j++) {
+      const a = (j * tau) / 12,
+        b = ((j + 1) * tau) / 12;
+      const p = radial(tip, a, r * 0.38),
+        q = radial(tip, b, r * 0.38),
+        u = radial(tip, a, r * 0.29, r * 0.27),
+        v = radial(tip, b, r * 0.29, r * 0.27);
+      tri(p, q, u, disc);
+      tri(q, v, u, disc);
+      tri(u, v, radial(tip, 0, 0, r * 0.4), shade(disc, 1.35));
+    }
+    for (let j = 0; j < 15; j++) {
+      const a = (j * tau) / 15,
+        drop = r * border.rays.drop * rand(0.55, 1.15);
+      const root = radial(tip, a, r * 0.29),
+        mid = radial(tip, a, r * 0.72, -drop * 0.28);
+      strip(root, mid, a, r * 0.12, r * 0.31, petal);
+      strip(mid, radial(tip, a, r * rand(0.91, 1.04), -drop), a, r * 0.31, r * 0.13, petal);
+    }
+  }
   const countFor = (n: number) => Math.max(1, Math.round(n * shoots));
   if (state.litter) {
     // Low crossed fragments, never a summer flower model squashed upright.
@@ -121,6 +150,27 @@ export function specimen(
           for (let j = 0; j < 8; j++)
             dome(tip.clone().multiplyScalar(1 - j * 0.021), r * (0.45 + j * 0.12), r, c, 5);
         else {
+          if (button) {
+            // A globe rather than two cones meeting at their bases.
+            const radius = r * 0.72;
+            const ring = (j: number, y: number) =>
+              radial(tip, (j * tau) / 9, radius * 0.86, y * radius * 0.5);
+            for (let j = 0; j < 9; j++) {
+              const l = ring(j, -1),
+                u = ring(j, 1),
+                next = ring(j + 1, 1),
+                base = ring(j + 1, -1);
+              tri(l, u, next, c);
+              tri(l, next, base, c);
+              tri(u, next, radial(tip, 0, 0, radius), shade(c, 1.12));
+              tri(l, base, radial(tip, 0, 0, -radius), shade(c, 0.77));
+            }
+            continue;
+          }
+          if (flower && (s.id === 'sweet-black-eyed-susan' || s.id === 'blackeyed-susan')) {
+            rays(tip, r * 1.7, border.rays.yellow);
+            continue;
+          }
           dome(tip, r, r, c);
           dome(tip, r, -r, c);
           if (form === 'daisy' && flower)
@@ -137,7 +187,8 @@ export function specimen(
         a = fan ? (i % 2) * Math.PI + rand(-0.38, 0.38) : i * 2.4 + rand(-0.17, 0.17);
       const r = w * 0.49 * Math.sqrt(f),
         y = h * card.foliageHeight * rand(0.78, 1.02),
-        width = card.bladeWidth;
+        width = card.bladeWidth * (fan || fern ? 1 : rand(0.67, 0.95));
+      const taper = fan || fern ? 4 : border.bunch.taper;
       const c = shade(leaf, rand(state.standing ? 1 : 0.62, 1.42));
       const point = (t: number) =>
         radial(origin, a, r * (0.25 + 0.75 * t * t), y * (t + card.arch * f * t * (2 - 3 * t)));
@@ -151,8 +202,8 @@ export function specimen(
           prev,
           p,
           a,
-          (fern ? 0.004 : width) * (1 - (t - 1 / steps) ** 4),
-          (fern ? 0.004 : width) * (1 - t ** 4),
+          (fern ? 0.004 : width) * (1 - (t - 1 / steps) ** taper),
+          (fern ? 0.004 : width) * (1 - t ** taper),
           shade(c, (state.standing ? 0.84 : 0.57) + 0.67 * t),
         );
         if (fern && j > 3)
@@ -242,24 +293,29 @@ export function specimen(
           const { tiers, sides } = border.spike;
           for (let k = 0; k < tiers; k++) {
             const u = k / tiers,
-              width = r * (1 - u * u);
+              width = r * border.spike.core * (1 - 0.88 * u);
             for (let n = 0; n < sides; n++) {
               const angle = b + k * 2.4 + (n * tau) / sides;
               const rim = (i: number) =>
                 radial(at(u), angle + (i * tau) / sides, width * rand(0.82, 1.14));
+              const edge = rim(0);
               tri(
-                rim(0),
+                edge,
+                at(u),
+                radial(edge, angle, width * rand(0.62, 1.42), length * 0.04),
+                card.petal,
+              );
+              tri(
+                edge,
                 rim(1),
                 at(Math.min(1, u + 1.9 / tiers)),
-                shade(card.petal, rand(0.82, 1.16)),
+                shade(card.petal, rand(0.96, 1.24)),
               );
             }
           }
         }
       } else if (habit === 'rays') {
-        dome(tip, r * 0.39, r * 0.55, '#452817', 12);
-        for (let j = 0; j < 15; j++)
-          blade(tip, (j * tau) / 15, r, rand(-0.017, 0), r * 0.36, flower);
+        rays(tip, r, flower);
       } else if (habit === 'tubes') {
         dome(tip, r * 0.86, r * 0.72, flower, 12);
         for (let j = 0; j < 52; j++) {
