@@ -10,7 +10,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, type Page } from 'playwright';
 import { resolveReviewer } from '../apply';
@@ -219,7 +219,7 @@ async function main() {
     await formatMd(
       reviewMarkdown(
         pack,
-        sheets.map((s) => s.slice(REPO_ROOT.length + 1)),
+        sheets.map((s) => (args.out ? basename(s) : s.slice(REPO_ROOT.length + 1))),
       ),
     ),
   );

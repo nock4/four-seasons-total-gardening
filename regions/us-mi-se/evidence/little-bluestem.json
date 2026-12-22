@@ -6,6 +6,47 @@
   "conceptId": "wcvp:441401",
   "claims": [
     {
+      "claimId": "41e9f03be67537ac",
+      "taxon": "Schizachyrium scoparium",
+      "conceptId": "wcvp:441401",
+      "field": "bloom.colour",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f510",
+      "recordId": "plant-form-review.md card 22",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": "purple-bronze",
+      "normalizedValue": "purple-bronze",
+      "unit": null,
+      "scope": "Flower colour only",
+      "method": "Missouri describes purplish bronze flowers, distinct from later seed heads.",
+      "packValue": "#cda272",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 22",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": "purple-bronze",
+        "valueB": "purple-bronze"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "pending",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f510",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": null
+    },
+    {
       "claimId": "2984581fdb8ee70e",
       "taxon": "Schizachyrium scoparium",
       "conceptId": "wcvp:441401",
@@ -222,6 +263,12 @@
         "2e41ee6d84f11bd6",
         "b38962ed0948de4d"
       ],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["41e9f03be67537ac"],
       "changed": []
     }
   ]

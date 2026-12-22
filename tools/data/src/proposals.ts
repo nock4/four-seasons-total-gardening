@@ -223,7 +223,9 @@ export function buildCredits(ledger: RightsLedger, sidecars: EvidenceSidecar[]) 
         accessed: [...u.accessed].sort(),
         claims: u.claims,
         changes:
-          'Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged.',
+          id === 'fstg-plant-form-2026-12'
+            ? 'Flower names normalised for display swatches. Unsupported winter estimates marked for withdrawal.'
+            : 'Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged.',
       };
     });
   return {

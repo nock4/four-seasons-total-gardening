@@ -16,6 +16,18 @@
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
+      "id": "fstg-plant-form-2026-12",
+      "title": "FSTG plant form review (project-authored facts with citations)",
+      "credit": "Four Seasons Total Gardening plant form review (2026-12-22), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/blob/main/regions/us-mi-se/evidence/plant-form-review.md",
+      "releases": ["2026-12-22"],
+      "accessed": ["2026-12-22"],
+      "claims": 8,
+      "changes": "Flower names normalised for display swatches. Unsupported winter estimates marked for withdrawal."
+    },
+    {
       "id": "gbif-cmu-herbarium",
       "title": "Central Michigan University Herbarium (via GBIF)",
       "credit": "Central Michigan University Herbarium. Occurrence dataset https://doi.org/10.15468/iykbez accessed via GBIF.org.",

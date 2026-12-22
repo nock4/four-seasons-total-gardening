@@ -6,6 +6,47 @@
   "conceptId": "wcvp:2952799",
   "claims": [
     {
+      "claimId": "35aa0204219f97e7",
+      "taxon": "Physocarpus opulifolius",
+      "conceptId": "wcvp:2952799",
+      "field": "bloom.colour",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://canr.msu.edu/resources/smart_trees_and_shrubs_for_michigan_landscapes",
+      "recordId": "plant-form-review.md card 26",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": "pink-white",
+      "normalizedValue": "pink-white",
+      "unit": null,
+      "scope": "Flower colour only",
+      "method": "MSU identifies the flower tint separately from the fruit.",
+      "packValue": "#70936a",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 26",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": "pink-white",
+        "valueB": "pink-white"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "pending",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://canr.msu.edu/resources/smart_trees_and_shrubs_for_michigan_landscapes",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": null
+    },
+    {
       "claimId": "0f1a69db379c3e3a",
       "taxon": "Physocarpus opulifolius",
       "conceptId": "wcvp:2952799",
@@ -216,6 +257,12 @@
         "a89094026388a121",
         "922e78cf24432b8b"
       ],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["35aa0204219f97e7"],
       "changed": []
     }
   ]

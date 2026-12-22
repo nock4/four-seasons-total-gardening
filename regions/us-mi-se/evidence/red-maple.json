@@ -6,6 +6,47 @@
   "conceptId": "wcvp:2616329",
   "claims": [
     {
+      "claimId": "0e251838dd46d06d",
+      "taxon": "Acer rubrum",
+      "conceptId": "wcvp:2616329",
+      "field": "bloom.colour",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://canr.msu.edu/resources/forest_types_of_michigan_swamp_hardwood_e3202_6",
+      "recordId": "plant-form-review.md card 24",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": "red",
+      "normalizedValue": "red",
+      "unit": null,
+      "scope": "Flower colour only",
+      "method": "MSU describes spring flower clusters, distinct from buds.",
+      "packValue": "#526e50",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 24",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": "red",
+        "valueB": "red"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "pending",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://canr.msu.edu/resources/forest_types_of_michigan_swamp_hardwood_e3202_6",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": null
+    },
+    {
       "claimId": "052a219b986261a8",
       "taxon": "Acer rubrum",
       "conceptId": "wcvp:2616329",
@@ -222,6 +263,12 @@
         "346f60e10da464c4",
         "9a7872e421bf96e1"
       ],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["0e251838dd46d06d"],
       "changed": []
     }
   ]

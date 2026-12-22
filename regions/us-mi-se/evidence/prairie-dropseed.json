@@ -6,6 +6,47 @@
   "conceptId": "wcvp:444230",
   "claims": [
     {
+      "claimId": "279ebb549c414e77",
+      "taxon": "Sporobolus heterolepis",
+      "conceptId": "wcvp:444230",
+      "field": "bloom.colour",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285254",
+      "recordId": "plant-form-review.md card 02",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": "pink-brown",
+      "normalizedValue": "pink-brown",
+      "unit": null,
+      "scope": "Flower colour only",
+      "method": "Missouri describes pink and brown tints in the flowers, not the blades.",
+      "packValue": "#e5d995",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 02",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": "pink-brown",
+        "valueB": "pink-brown"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "pending",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285254",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": null
+    },
+    {
       "claimId": "b679c59d122ff758",
       "taxon": "Sporobolus heterolepis",
       "conceptId": "wcvp:444230",
@@ -217,6 +258,12 @@
         "04dd027292cd79a1",
         "f1cf1c57137951c1"
       ],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["279ebb549c414e77"],
       "changed": []
     }
   ]
