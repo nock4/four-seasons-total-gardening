@@ -94,6 +94,7 @@ export interface BuildOptions {
   maxPerMatrix?: number;
   triangleBudget?: number;
   scenery?: boolean;
+  lightDirection?: THREE.Vector3;
   houseHeight?: number;
   extras?: ExtraModels;
 }
@@ -137,6 +138,27 @@ export function countTriangles(o: THREE.Object3D): number {
 
 const mat = (color: string, roughness = 0.95) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, side: THREE.DoubleSide });
+
+function mulch(color: string) {
+  const surface = mat(color);
+  const rng = createRng(83);
+  const pixels = new Uint8Array(128 * 128 * 4);
+  for (let i = 0; i < pixels.length; i += 4) {
+    const v = rng.range(151, 255);
+    pixels.set([v, v, v, 255], i);
+  }
+  const map = new THREE.DataTexture(pixels, 128, 128);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(0.38, 0.84);
+  map.magFilter = THREE.LinearFilter;
+  map.minFilter = THREE.LinearMipMapLinearFilter;
+  map.generateMipmaps = true;
+  map.anisotropy = 4;
+  map.userData.meadow = true;
+  map.needsUpdate = true;
+  surface.map = map;
+  return surface;
+}
 
 function gravel() {
   const surface = mat('#c8bca9');
@@ -653,8 +675,9 @@ export function buildYard(
     };
     group.add(pick(flatShape(l.polygon, 0.01, turf), { kind: 'lawn', itemId: l.id }));
   }
+  const soil = mulch(colours.bed);
   for (const b of project.planting.beds)
-    group.add(pick(flatShape(b.polygon, 0.015, mat(colours.bed)), { kind: 'bed', itemId: b.id }));
+    group.add(pick(flatShape(b.polygon, 0.015, soil), { kind: 'bed', itemId: b.id }));
   for (const r of project.planting.rainGardens)
     group.add(pick(flatShape(r.polygon, 0.016, mat('#4f5f6b')), { kind: 'rain', itemId: r.id }));
   for (const p of project.planting.paths)
@@ -855,12 +878,13 @@ export function buildYard(
       if (!b) batches.set(p, (b = { mats: [], picks: [] }));
       tmpQ.setFromAxisAngle(up, rot);
       const cone = s.id === 'orange-coneflower';
-      const width = cone ? rng.range(0.72, 0.88) : sc;
+      const bergamot = s.id === 'wild-bergamot';
+      const width = cone ? rng.range(0.72, 0.88) : bergamot ? sc * rng.range(0.81, 1.13) : sc;
       if (p.detail && !isCarpetSpecies(s))
         tmpQ.multiply(
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(1, 0, 0),
-            rng.range(-0.035, 0.035),
+            bergamot ? rng.range(-0.115, 0.115) : rng.range(-0.035, 0.035),
           ),
         );
       b.mats.push(
@@ -978,7 +1002,7 @@ export function buildYard(
       continue;
     }
     // green-brown ground under the matrix so gaps read as low growth, not bare soil
-    group.add(pick(flatShape(m.polygon, 0.018, mat(colours.bed)), info));
+    group.add(pick(flatShape(m.polygon, 0.018, soil), info));
     if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season).litter) {
       const carpet = buildCarpet({
         growth: growth(s, age),
@@ -1161,12 +1185,12 @@ export function buildYard(
       im.receiveShadow = q.shadows;
       im.userData.picks = b.picks;
       im.name = p.object.name;
-      if (q.shadows && p.height >= 0.55 && p.detail) {
+      if (q.shadows && p.height >= 0.28 && p.detail) {
         const caster = im.clone();
         caster.name = 'shadow';
         caster.layers.set(2);
         group.add(caster);
-      } else if (q.shadows && !p.detail && p.height >= 0.55) im.layers.enable(2);
+      } else if (q.shadows && !p.detail && p.height >= 0.28) im.layers.enable(2);
       if (p.detail) {
         const near = new THREE.InstancedMesh(p.detail.geometry, p.detail.material, b.mats.length);
         near.count = 0;
@@ -1199,12 +1223,32 @@ export function buildYard(
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        uniforms: { strength: { value: age === 'year1' ? 0.21 : q.shadows ? 0.39 : 0.42 } },
-        vertexShader: `varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-        fragmentShader: `varying vec2 v;uniform float strength;void main(){gl_FragColor=vec4(.085,.06,.04,strength*(1.-smoothstep(.0,1.,dot(v,v))));}`,
+        uniforms: { strength: { value: age === 'year1' ? 0.21 : q.shadows ? 0.66 : 0.42 } },
+        vertexShader: `varying vec2 v; varying float reach; uniform vec3 sunward;
+          void main(){
+            reach = (1.-smoothstep(.12,.55,sunward.y))*smoothstep(.0,.1,sunward.y);
+            vec2 axis = sunward.xz / max(.001,length(sunward.xz));
+            if(length(axis)<.5) axis=vec2(1.,0.);
+            v = vec2(position.x, position.z*(1.+1.65*reach)+1.65*reach);
+            vec2 p = vec2(-axis.y,axis.x)*v.x-axis*v.y;
+            gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p.x,0.,p.y,1.);
+          }`,
+        fragmentShader: `varying vec2 v; varying float reach; uniform float strength;
+          void main(){
+            float contact=1.-smoothstep(.0,1.,dot(v,v));
+            vec2 penumbra=vec2(v.x*1.55,(v.y-1.65*reach)/(1.+1.65*reach));
+            float shadow=reach*.62*(1.-smoothstep(.0,1.,dot(penumbra,penumbra)));
+            gl_FragColor=vec4(.085,.06,.04,strength*max(contact,shadow));
+          }`,
       }),
       contacts.length,
     );
+    // Extend the soft foot of the cached shadows away from a low sun.
+    shade.material.uniforms.sunward = {
+      value: (q.shadows && opts.lightDirection) || new THREE.Vector3(0, 1, 0),
+    };
+    shade.material.side = THREE.DoubleSide;
+    shade.material.forceSinglePass = true;
     contacts.forEach((m, i) => shade.setMatrixAt(i, m));
     shade.userData.picks = [];
     shade.raycast = () => {};

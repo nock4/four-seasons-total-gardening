@@ -384,6 +384,7 @@ export class Viewer {
       age: this.look.age,
       quality: QUALITY[this.look.quality],
       scenery: this.look.scenery,
+      lightDirection: this.direction,
       extras: this.extras,
     });
     if (this.yard) {
