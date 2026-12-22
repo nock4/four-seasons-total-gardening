@@ -4,7 +4,7 @@
     "habit": "bunch",
     "bladeWidth": 0.007,
     "arch": 0.17,
-    "blades": 96,
+    "blades": 126,
     "foliageHeight": 0.74
   },
   "prairie-dropseed": {
@@ -12,16 +12,16 @@
     "habit": "bunch",
     "bladeWidth": 0.003,
     "arch": 0.82,
-    "blades": 166,
-    "foliageHeight": 0.62
+    "blades": 206,
+    "foliageHeight": 0.67
   },
   "pennsylvania-sedge": {
     "estimate": true,
     "habit": "bunch",
     "bladeWidth": 0.004,
-    "arch": 0.62,
-    "blades": 92,
-    "foliageHeight": 0.88
+    "arch": 0.78,
+    "blades": 128,
+    "foliageHeight": 0.57
   },
   "christmas-fern": {
     "estimate": true,
@@ -45,11 +45,12 @@
     "habit": "whorl",
     "stems": 5,
     "nodeSpacing": 0.145,
-    "headDiameter": 0.031,
+    "headDiameter": 0.021,
     "leafLength": 0.16,
     "leafWidth": 0.036,
-    "spikeLength": 0.26,
-    "petal": "#f8f6ed"
+    "spikeLength": 0.32,
+    "petal": "#f8f6ed",
+    "sideSpikes": 4
   },
   "butterfly-milkweed": {
     "estimate": true,
@@ -90,10 +91,14 @@
   "red-maple": {
     "estimate": true,
     "habit": "oval",
-    "tiers": 14,
+    "tiers": 26,
     "arch": 0.4,
     "flare": 0.034,
-    "headDiameter": 0.04
+    "headDiameter": 0.04,
+    "firstLimb": 2.5,
+    "forks": 12,
+    "spray": 0.054,
+    "bark": "#71635a"
   },
   "pagoda-dogwood": {
     "estimate": true,
@@ -101,14 +106,22 @@
     "tiers": 5,
     "arch": 0.07,
     "flare": 0.026,
-    "headDiameter": 0.07
+    "headDiameter": 0.108,
+    "firstLimb": 1.45,
+    "forks": 10,
+    "spray": 0.067,
+    "bark": "#655348"
   },
   "ninebark": {
     "estimate": true,
     "habit": "canes",
-    "tiers": 18,
-    "arch": 0.38,
+    "tiers": 22,
+    "arch": 0.65,
     "flare": 0.008,
-    "headDiameter": 0.054
+    "headDiameter": 0.075,
+    "firstLimb": 0,
+    "forks": 9,
+    "spray": 0.064,
+    "bark": "#905239"
   }
 }

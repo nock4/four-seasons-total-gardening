@@ -428,11 +428,16 @@ export function samplePositions(poly: Vec2[], spacing: number, max: number, seed
   const [x0, y0, x1, y1] = bbox(poly);
   const rng = createRng(seed);
   const pts: Vec2[] = [];
-  for (let y = y0 + spacing / 2; y < y1; y += spacing)
+  for (let y = y0 + spacing / 2; y < y1; y += spacing) {
+    const shift = rng.range(-0.24, 0.24) * spacing;
     for (let x = x0 + spacing / 2; x < x1; x += spacing) {
-      const q: Vec2 = [x + rng.range(-0.3, 0.3) * spacing, y + rng.range(-0.3, 0.3) * spacing];
+      const q: Vec2 = [
+        x + shift + rng.range(-0.25, 0.25) * spacing,
+        y + rng.range(-0.41, 0.41) * spacing,
+      ];
       if (contains(shape, q)) pts.push(q);
     }
+  }
   if (pts.length <= max) return pts;
   const step = pts.length / max;
   return Array.from({ length: max }, (_, i) => pts[Math.floor(i * step)]!);
@@ -590,7 +595,7 @@ export function buildYard(
     if (hit) return hit;
     const plant = specimen(s, MONTH[season], height * seasonLook(s, season).height, spread);
     if (plant) {
-      const distant = cutout(plant);
+      const distant = woody ? specimen(s, MONTH[season], height, spread, true)! : cutout(plant);
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
       object.add(plant);
@@ -602,7 +607,7 @@ export function buildYard(
         detail: plant,
         height,
         spread,
-        tris: 6,
+        tris: woody ? countTriangles(distant) : 6,
         parts: [
           { geometry: distant.geometry, material: distant.material, rel: new THREE.Matrix4() },
         ],
@@ -726,8 +731,8 @@ export function buildYard(
     const p = proto(s, height, diameter);
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
-    const sc = p.detail ? 1 : 0.85 + rng.next() * 0.3;
-    const rot = s.form.kind === 'flower' ? rng.next() * Math.PI * 2 : (seed % 628) / 100;
+    const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
+    const rot = rng.next() * Math.PI * 2;
     drawn++;
     if (!isWoody(s)) {
       let b = batches.get(p);
@@ -737,7 +742,7 @@ export function buildYard(
         new THREE.Matrix4().compose(
           new THREE.Vector3(at[0], 0, at[1]),
           tmpQ,
-          new THREE.Vector3(sc, sc, sc),
+          new THREE.Vector3(sc, isCarpetSpecies(s) ? 0.5 + 0.5 * sc : sc, sc),
         ),
       );
       b.picks.push(info);
@@ -767,7 +772,28 @@ export function buildYard(
     const s = sp(d.speciesId);
     if (!s) continue;
     const seed = hashString(d.id);
-    const pts = samplePositions(d.polygon, s.size.spacing, Math.min(d.count, q.maxPerItem), seed);
+    const limit =
+      habitFor(s.id) && !isWoody(s)
+        ? Math.min(d.count, CARPET_MAX[q.name])
+        : Math.min(d.count, q.maxPerItem);
+    const pts = samplePositions(d.polygon, s.size.spacing, limit, seed);
+    // A half-cell inset can miss narrow borders and small islands entirely.
+    if (pts.length < limit && habitFor(s.id) && !isWoody(s)) {
+      const [x, y, X, Y] = bbox(d.polygon),
+        shape = shapeOf(d.polygon),
+        rng = createRng(seed);
+      for (let i = 0; i < limit * 32 && pts.length < limit; i++) {
+        const q: Vec2 = [rng.range(x, X), rng.range(y, Y)];
+        if (
+          contains(shape, q) &&
+          pts.every(
+            ([a, b]) =>
+              Math.hypot(a - q[0], b - q[1]) > s.size.spacing * (i < limit * 16 ? 0.54 : 0.25),
+          )
+        )
+          pts.push(q);
+      }
+    }
     const info: PickInfo = { kind: 'plant', itemId: d.id, speciesId: s.id };
     const extra = opts.extras?.drift?.({
       id: d.id,
@@ -840,7 +866,7 @@ export function buildYard(
     if (!s) continue;
     const info: PickInfo = { kind: 'plant', itemId: sc.id, speciesId: s.id };
     sc.points
-      .slice(0, q.maxPerItem)
+      .slice(0, habitFor(s.id) && !isWoody(s) ? CARPET_MAX[q.name] : q.maxPerItem)
       .forEach((p, i) => plantAt(s, p, H(s), hashString(sc.id) + i, info));
   }
   const types = new Map(objectTypes.map((o) => [o.id, o]));
