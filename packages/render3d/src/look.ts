@@ -29,7 +29,8 @@ export function plantHeight(s: Species, age: Age): number {
   return Math.max(0.1, yr3 * 0.55);
 }
 
-const swatches: Record<string, { july: string; holdBloom?: string }> = foliage;
+const swatches: Record<string, { july: string; holdBloom?: string; greenMonths?: number[] }> =
+  foliage;
 
 /** Resolve evidence once per species, not per plug. Unknown is a grey silhouette. */
 export function monthLook(s: Species, month: number) {
@@ -43,16 +44,18 @@ export function monthLook(s: Species, month: number) {
   const heads =
     !bare && !inBloom && (snapshot === 'seedheads' || interest === 'standing stems and seed heads');
   const standing = heads || snapshot === 'dormant-standing';
+  const green = entry?.greenMonths?.includes(month);
   const leafy =
     !bare &&
     !standing &&
-    (snapshot === 'leafy' ||
+    (green ||
+      snapshot === 'leafy' ||
       snapshot === 'evergreen' ||
       (snapshot === 'flowering' && inBloom) ||
       s.form.evergreen ||
       interest === 'evergreen foliage');
   const leaf = leafy
-    ? ((month === 7 ? entry?.july : undefined) ?? (winter ? '#3e593a' : '#587740'))
+    ? ((month === 7 || green ? entry?.july : undefined) ?? (winter ? '#3e593a' : '#587740'))
     : null;
   const tint = leaf ?? (standing || bare ? s.appearance.winterColour : '#88877c');
   return { inBloom, flower, heads, bare, standing, leaf, tint };

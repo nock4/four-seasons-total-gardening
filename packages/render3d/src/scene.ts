@@ -738,11 +738,24 @@ export function buildYard(
       let b = batches.get(p);
       if (!b) batches.set(p, (b = { mats: [], picks: [] }));
       tmpQ.setFromAxisAngle(up, rot);
+      const cone = s.id === 'orange-coneflower';
+      const width = cone ? rng.range(0.72, 0.88) : sc;
+      if (cone)
+        tmpQ.multiply(
+          new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(1, 0, 0),
+            rng.range(-0.035, 0.035),
+          ),
+        );
       b.mats.push(
         new THREE.Matrix4().compose(
           new THREE.Vector3(at[0], 0, at[1]),
           tmpQ,
-          new THREE.Vector3(sc, isCarpetSpecies(s) ? 0.5 + 0.5 * sc : sc, sc),
+          new THREE.Vector3(
+            width,
+            cone ? rng.range(0.78, 0.98) : isCarpetSpecies(s) ? 0.5 + 0.5 * sc : sc,
+            width,
+          ),
         ),
       );
       b.picks.push(info);

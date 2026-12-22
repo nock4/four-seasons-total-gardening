@@ -832,6 +832,15 @@ export function spawnPoint(
     !plantedShapes.some((s) => contains(s, q)) &&
     crowns.every(([c, r]) => Math.hypot(q[0] - c[0], q[1] - c[1]) >= r + 0.6);
 
+  // The demo's approach between the two borders. Recheck after edits.
+  const approach: Vec2 = [8.6, 34];
+  if (
+    p?.id === 'demo-yard' &&
+    p.site.hardscape.some((h) => h.id === 'front-walk' && contains(shapeOf(h.polygon), approach)) &&
+    clear(approach) &&
+    openGround(approach)
+  )
+    return { at: approach, yaw: 0.28, pitch: -0.18 };
   let target: Vec2 = [(x0 + x1) / 2, (z0 + z1) / 2];
   let radius = 3;
   let main: Vec2[] | null = null;

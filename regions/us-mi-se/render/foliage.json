@@ -2,12 +2,16 @@
   "little-bluestem": {
     "july": "#638571",
     "source": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
-    "holdBloom": "#cda272"
+    "holdBloom": "#cda272",
+    "greenMonths": [8],
+    "estimate": true
   },
   "prairie-dropseed": {
     "july": "#658442",
     "source": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
-    "holdBloom": "#e5d995"
+    "holdBloom": "#e5d995",
+    "greenMonths": [8],
+    "estimate": true
   },
   "red-maple": {
     "july": "#487344",
@@ -22,5 +26,10 @@
   "pagoda-dogwood": {
     "july": "#395d38",
     "source": "https://plants.ces.ncsu.edu/plants/cornus-alternifolia/"
+  },
+  "golden-alexanders": {
+    "july": "#65883e",
+    "estimate": true,
+    "greenMonths": [5, 6]
   }
 }
