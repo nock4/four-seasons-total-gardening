@@ -12,6 +12,7 @@ import {
 } from '../app/store';
 import { createAgent, tools, type ToolName } from './tools';
 
+import { sideView } from '../app/sideRead';
 interface Registry {
   registerTool(definition: object, options: { signal: AbortSignal }): void | Promise<void>;
   unregisterTool?(name: string): void;
@@ -82,7 +83,14 @@ const invoke = createAgent({
     return true;
   },
   session: () => (getState().screen === 'editor' ? getState().session : null),
-  data: { species: allSpecies, starters: allStarters, styles: allStyles, objectTypes, ctx },
+  data: {
+    sideView,
+    species: allSpecies,
+    starters: allStarters,
+    styles: allStyles,
+    objectTypes,
+    ctx,
+  },
   review,
   requestUndo() {
     if (

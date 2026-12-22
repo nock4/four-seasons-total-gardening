@@ -1,0 +1,136 @@
+.side-sheet {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(12px, 3vw, 40px);
+}
+.side-inner {
+  max-width: 1160px;
+  margin: auto;
+}
+.side-tools,
+.side-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.side-tools {
+  margin-bottom: 16px;
+  justify-content: space-between;
+}
+.side-sheet :is(select, button) {
+  min-height: 44px;
+}
+.side-map {
+  display: block;
+  width: 100%;
+  height: 200px;
+  cursor: crosshair;
+  overflow: hidden;
+}
+.side-map polygon,
+.side-map line {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.65px;
+}
+.side-map line {
+  stroke-width: 2px;
+}
+.side-map circle {
+  stroke-width: 0.04px;
+}
+.side-map text {
+  font-size: 0.8px;
+  text-anchor: middle;
+}
+.side-tools select {
+  width: auto;
+  min-width: 116px;
+}
+.side-controls label {
+  font-size: 14px;
+}
+.side-picker {
+  text-align: center;
+  font: 22px var(--display);
+}
+.side-picker .side-map {
+  height: 60dvh;
+  margin: 20px auto;
+}
+.side-art {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 43vh, 460px);
+  cursor: pointer;
+  border-radius: 4px;
+}
+.side-info {
+  min-height: 60px;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 8px 0;
+  font-size: 14px;
+}
+.side-info button {
+  margin-left: auto;
+  border-bottom: 4px solid #d1a93a;
+}
+.side-controls {
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 1fr 260px 1.3fr;
+  gap: 36px;
+}
+.side-controls label,
+.side-controls input,
+.side-controls select {
+  display: block;
+  margin: 10px 0;
+  width: 100%;
+}
+.side-list {
+  max-height: 220px;
+  overflow: auto;
+  font-size: 14px;
+}
+.side-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.side-list b {
+  white-space: nowrap;
+}
+@media (max-width: 750px) {
+  .side-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 12px;
+    padding-top: 12px;
+  }
+  .side-list {
+    grid-column: 1/-1;
+  }
+  .side-info {
+    gap: 8px;
+  }
+  .side-info button {
+    margin: 0;
+  }
+  .side-tools {
+    gap: 5px;
+  }
+  .side-controls select {
+    font-size: 14px;
+  }
+  .side-art {
+    height: 245px;
+  }
+  .side-picker {
+    font-size: 19px;
+  }
+}
