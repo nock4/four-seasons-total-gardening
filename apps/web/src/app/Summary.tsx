@@ -193,7 +193,7 @@ export function Summary() {
             <details class="drive-files">
               <summary>Files</summary>
               <div role="menu">
-                <DriveActions close={() => {}} />
+                <DriveActions big close={() => {}} />
               </div>
             </details>
           )}
@@ -209,6 +209,9 @@ export function Summary() {
             </p>
           )}
         </section>
+        {top.some(({ species }) => photoCredits.photos[species.id]?.length) && (
+          <strong class="small sum-credit-label">Photo credits</strong>
+        )}
         <ul class="muted small sum-credit" aria-label="Photo credits">
           {top.map(({ species: sp }) => {
             const ph = photoCredits.photos[sp.id]?.[0];

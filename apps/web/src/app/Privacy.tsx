@@ -4,15 +4,18 @@ export function Privacy() {
       <a href="/">Four Seasons Total Gardening</a>
       <h1>Privacy</h1>
       <p>
-        No app account. We don’t use analytics or set cookies. Your gardens stay in this browser
-        unless you save a file, share them or choose Google Drive. Clearing site data can erase
-        local gardens.
+        No app account. We don’t use analytics or set cookies. Your gardens stay on this device
+        unless you save a file, share them or choose Google Drive.
+      </p>
+      <p>
+        Clearing site data can erase gardens on this device. Save to Drive or a file to keep a
+        backup.
       </p>
       <h2>Google Drive</h2>
       <p>
         When you choose a Drive action, Google loads its sign-in tool and sees your IP address and
-        this site. Google may use cookies to sign you in. We keep permission in memory for this tab,
-        not your password.
+        this site. Google may use cookies to sign you in. Access lasts until you close this tab or
+        disconnect, unless it expires sooner. We never see your Google password.
       </p>
       <p>
         Google stores the file name and garden, including notes, in your Drive. Only this app can

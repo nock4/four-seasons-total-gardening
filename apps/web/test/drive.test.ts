@@ -9,6 +9,17 @@ import {
 } from '../src/core/drive';
 import { newProject } from '../src/core/projectFile';
 import { makeBackdrop } from '../src/core/aerial';
+import { saveTime } from '../src/core/saveTime';
+
+it('shows local calendar days across New Year without seconds', () => {
+  const now = new Date(2027, 0, 1, 0, 1);
+  expect(saveTime(now.getTime(), now)).toMatch(/^today /);
+  expect(saveTime(new Date(2026, 11, 31, 23, 59).toISOString(), now)).toMatch(/^yesterday /);
+  const older = saveTime(new Date(2026, 11, 20, 10, 0, 33).getTime(), now);
+  expect(older).toContain('2026');
+  expect(older).not.toContain(':33');
+  expect(saveTime(undefined)).toBe('time unavailable');
+});
 const p = newProject({ id: 'test-garden', name: 'Rain garden' });
 const file = {
   id: 'f',
