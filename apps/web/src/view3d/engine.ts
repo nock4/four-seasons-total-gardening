@@ -3,7 +3,7 @@
  * plan editor never downloads three.js / TreeGen until someone opens 3D.
  */
 import * as THREE from 'three';
-import { bearing, daylightSky, fitLight, previewSun } from './daylight';
+import { bearing, daylightSky, distantHedge, fitLight, previewSun } from './daylight';
 import { backlight } from './evening';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
@@ -90,12 +90,14 @@ export class Viewer {
   private sun = new THREE.DirectionalLight('#fff3dc', 2.4);
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
-  private sky = daylightSky();
+  private haze = new THREE.FogExp2('#deebf5', 0.007);
+  private hedge = distantHedge();
   private direction = new THREE.Vector3();
   private golden = false;
   private refreshes = 0;
   private shadowTris = 0;
   private gain = { value: 0 };
+  private sky = daylightSky(this.direction, this.haze.color, this.gain);
   private yard: THREE.Group | null = null;
   private highlight = new THREE.Group();
   private project: Project | null = null;
@@ -129,11 +131,12 @@ export class Viewer {
       antialias: q.antialias,
       powerPreference: 'high-performance',
     });
-    this.renderer.toneMapping = THREE.NeutralToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    // Match the neutral specimen viewer: linear lighting, one sRGB encode.
+    this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.shadowMap.autoUpdate = false;
     this.sun.shadow.camera.layers.set(2);
-    this.scene.add(this.sky);
+    this.scene.add(this.sky, this.hedge);
+    this.scene.fog = this.haze;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene.add(this.hemi, this.sun, this.sun.target, this.highlight);
     this.ground = new THREE.Mesh(
@@ -196,14 +199,11 @@ export class Viewer {
     this.gain.value = warm;
     this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffbe82'), warm);
     this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
-    this.hemi.color.set('#f4f8ff');
-    this.hemi.groundColor.set('#d7cebf');
-    this.hemi.intensity = 1.95 - warm * 0.78;
-    this.sky.material.uniforms.sunPosition!.value = this.direction;
-    this.scene.fog = new THREE.FogExp2(
-      new THREE.Color('#deebf5').lerp(new THREE.Color('#f3decd'), warm),
-      0.008,
-    );
+    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#fff2df'), warm);
+    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#e8cfa4'), warm);
+    this.hemi.intensity = 1.83 - warm * 0.66;
+    this.haze.color.set('#deebf5').lerp(new THREE.Color('#f5e1c4'), warm);
+    this.hedge.position.set(cx, 0, cz);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
       GROUND_COLOURS[this.look.season].lot,
     );
@@ -316,6 +316,7 @@ export class Viewer {
     this.orbit.dispose();
     this.sun.shadow.dispose();
     disposeOwned(this.sky);
+    disposeOwned(this.hedge);
     if (this.yard) disposeOwned(this.yard);
     this.renderer.dispose();
     delete (window as unknown as { __fstg3d?: unknown }).__fstg3d;

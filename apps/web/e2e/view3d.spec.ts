@@ -375,6 +375,74 @@ test('3D: toggle, orbit, walk, tap plant -> card, nudge + undo, season', async (
   expect(errors).toEqual([]);
 });
 
+// Fixed Year 3 Walk crops, away from the house, path and sky. Measure display
+// luma and HSV saturation rather than matching individual antialiased blades.
+for (const showcase of [false, true]) {
+  test(`3D: January ${showcase ? 'straw' : 'copper'} and cached daylight`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'Fixed desktop camera');
+    await page.goto('/');
+    if (showcase) await page.getByRole('button', { name: 'Open a saved garden' }).click();
+    await page
+      .getByRole('button', {
+        name: showcase ? 'Explore the showcase garden' : 'Explore the demo yard',
+      })
+      .click();
+    await open3d(page);
+    if (showcase) await page.locator('.v3-look > .v3-chip').click();
+    await page.getByRole('slider', { name: 'Season' }).press('End');
+    await expect.poll(() => hook(page, 'stats')).toMatchObject({ season: 'winter', age: 'year3' });
+    await page.getByRole('radio', { name: 'Walk' }).click();
+    await expect.poll(() => hook(page, 'mode')).toBe('walk');
+    const sample = await page.evaluate(async (prairie) => {
+      const v = (window as unknown as { __fstg3d: { snapshot(): string } }).__fstg3d;
+      const img = new Image();
+      img.src = v.snapshot();
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(
+        img.width * (prairie ? 0.16 : 0.07),
+        img.height * 0.5,
+        img.width * (prairie ? 0.68 : 0.32),
+        img.height * 0.25,
+      );
+      let luma = 0,
+        sat = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i]!,
+          g = data[i + 1]!,
+          b = data[i + 2]!;
+        luma += 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        sat += 1 - Math.min(r, g, b) / Math.max(1, r, g, b);
+      }
+      return { luma: (4 * luma) / data.length, sat: (4 * sat) / data.length };
+    }, showcase);
+    expect(sample.luma).toBeGreaterThan(75);
+    expect(sample.luma).toBeLessThan(155);
+    expect(sample.sat).toBeGreaterThan(0.23);
+    expect(sample.sat).toBeLessThan(showcase ? 0.47 : 0.54);
+    const light = () => hook<{ refreshes: number; shadowTris: number }>(page, 'info');
+    const start = await light();
+    await page.getByRole('combobox', { name: 'Time of day' }).selectOption('golden');
+    await expect.poll(async () => (await light()).refreshes).toBe(start.refreshes + 1);
+    expect((await light()).shadowTris).toBeGreaterThan(0);
+    await page.getByRole('radio', { name: 'Orbit' }).click();
+    await hook(page, 'setOrbit', 0.3, 0.87);
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    expect((await light()).refreshes).toBe(start.refreshes + 1);
+  });
+}
+
 test('3D falls back to a friendly note without WebGL', async ({ page }) => {
   const errors = watchErrors(page);
   await page.addInitScript(() => {

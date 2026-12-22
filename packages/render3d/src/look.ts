@@ -64,7 +64,10 @@ export function monthLook(s: Species, month: number) {
   const leaf = leafy
     ? ((month === 7 || green ? entry?.july : undefined) ?? (winter ? '#3e593a' : '#587740'))
     : null;
-  const tint = leaf ?? (standing || bare ? s.appearance.winterColour : '#88877c');
+  // A warmer neutral for missing March observations. Do not infer standing
+  // stems, copper leaves or seed heads from the January snapshot.
+  const unknown = month === 3 ? '#a08b71' : '#88877c';
+  const tint = leaf ?? (standing || bare ? s.appearance.winterColour : unknown);
   return { inBloom, flower, heads, bare, standing, leaf, tint };
 }
 export function seasonLook(s: Species, season: Season) {

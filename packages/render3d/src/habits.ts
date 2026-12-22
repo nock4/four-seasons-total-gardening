@@ -14,6 +14,13 @@ const radial = (p: T.Vector3, a: number, r: number, y = 0) =>
   new V(p.x + r * Math.cos(a), p.y + y, p.z + r * Math.sin(a));
 const shade = (c: string, k: number) => new T.Color(c).multiplyScalar(k).getStyle();
 
+/** Quiet the dense copper cutouts, not every straw blade or dark stem. */
+export function bladeColour(s: Species, state: ReturnType<typeof monthLook>) {
+  return state.standing && s.id === 'little-bluestem'
+    ? new T.Color(state.tint).offsetHSL(0, -0.25, 0).getStyle()
+    : state.tint;
+}
+
 /** One vertex-coloured mesh per habit. Coordinates and card lengths in metres. */
 export function specimen(s: Species, month: number, h: number, w: number, distant = false) {
   const card = habitFor(s.id);
@@ -21,10 +28,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
-  // Dry blades keep their winter hue, with less chroma on the dense cutouts.
-  const leaf = state.standing
-      ? new T.Color(state.tint).offsetHSL(0, -0.19, 0).getStyle()
-      : state.tint,
+  const leaf = bladeColour(s, state),
     stalk = shade(leaf, state.standing ? 1.24 : 0.74),
     flower = state.flower;
   const pos: number[] = [],
