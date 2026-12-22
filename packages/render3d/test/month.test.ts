@@ -4,6 +4,20 @@ import foliage from '../../../regions/us-mi-se/render/foliage.json';
 import { monthLook } from '../src/look';
 import { carpetColour } from '../src/procedural';
 const by = (id: string) => species.find((s) => s.id === id)!;
+it('keeps July orange and separates prairie stems from documented January heads', () => {
+  expect(monthLook(by('butterfly-milkweed'), 7).flower).toBe('#ef8a2c');
+  for (const id of [
+    'wild-bergamot',
+    'orange-coneflower',
+    'culvers-root',
+    'golden-alexanders',
+    'new-england-aster',
+    'showy-goldenrod',
+    'rattlesnake-master',
+  ])
+    expect(monthLook(by(id), 1).heads).toBe(false);
+  expect(monthLook(by('prairie-dropseed'), 1).heads).toBe(true);
+});
 it('validates the foliage schema and regional keys', () => {
   for (const [id, row] of Object.entries(foliage)) {
     expect(by(id)).toBeDefined();

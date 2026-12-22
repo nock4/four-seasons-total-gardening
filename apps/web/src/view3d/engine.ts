@@ -9,6 +9,7 @@ import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
 import {
   GROUND_COLOURS,
+  updatePlants,
   QUALITY,
   buildYard,
   pickInfoOf,
@@ -92,7 +93,7 @@ export class Viewer {
   readonly camera = new THREE.PerspectiveCamera(50, 1, 0.1, 500);
   private orbit: OrbitControls;
   private sun = new THREE.DirectionalLight('#fff3dc', 2.4);
-  private hemi = new THREE.HemisphereLight('#eaf4ff', '#5d6b3a', 1.5);
+  private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
   private horizon?: ReturnType<typeof skyline>;
   private gain = { value: 0 };
@@ -192,7 +193,7 @@ export class Viewer {
       this.look.season === 'summer' &&
       !(d && d.elevation > 1);
     this.gain.value = evening ? 1 : 0;
-    this.hemi.intensity = evening ? 1.21 : 1.5;
+    this.hemi.intensity = evening ? 1.7 : 1.5;
     if (this.horizon) this.horizon.visible = evening;
     this.applySeasonSky();
     this.configureShadows();
@@ -210,15 +211,15 @@ export class Viewer {
       // afternoon sun from the south-west, so shadows fall across the view
       if (evening) {
         this.sun.position.set(cx, 0, cz).addScaledVector(eveningSun, r * 1.6);
-        this.sun.color.set('#ffdc9f');
-        this.sun.intensity = 6.25;
+        this.sun.color.set('#fffaf1');
+        this.sun.intensity = 2.45;
         if (!this.horizon) {
           this.horizon = skyline();
           this.scene.add(this.horizon);
         }
         this.horizon.position.set(cx, 29, cz);
-        this.scene.background = new THREE.Color('#a4bfcd');
-        this.scene.fog = new THREE.FogExp2('#b6b688', this.camera.position.y > 10 ? 0.006 : 0.019);
+        this.scene.background = new THREE.Color('#86b5dc');
+        this.scene.fog = new THREE.FogExp2('#d4e3ef', this.camera.position.y > 10 ? 0.006 : 0.019);
       } else this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
     }
     this.sun.target.position.set(cx, 0, cz);
@@ -614,6 +615,7 @@ export class Viewer {
     // From above the distant hedge reads as a planting outside the property.
     // Keep the plan overview clear of the eye-level scenery.
     if (this.horizon) this.horizon.visible = this.gain.value > 0 && this.camera.position.y < 10;
+    if (this.yard) updatePlants(this.yard, this.camera);
     this.renderer.render(this.scene, this.camera);
     const now = performance.now();
     this.frameTimes.push(now);
@@ -656,7 +658,7 @@ export class Viewer {
     // Static meadow: camera motion doesn't change the light-space depth map.
     this.renderer.shadowMap.autoUpdate = !evening;
     this.renderer.shadowMap.needsUpdate = true;
-    this.renderer.shadowMap.enabled = this.sun.castShadow = evening || q.shadows;
+    this.renderer.shadowMap.enabled = this.sun.castShadow = q.shadows;
     shadow.radius = evening ? 1.6 : 1;
     shadow.bias = evening ? -0.00012 : -0.0006;
     shadow.normalBias = evening ? 0.014 : 0.06;

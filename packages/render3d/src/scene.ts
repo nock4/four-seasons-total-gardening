@@ -8,6 +8,9 @@
  * for instanced plants) so the app can open plant cards and nudge items.
  */
 import { meadowPlant } from './meadow';
+import { habitFor, specimen } from './habits';
+import { cutout, detailBatch } from './plantDetail';
+import { MONTH } from './look';
 import { slattedBench } from './bench';
 import * as THREE from 'three';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
@@ -15,6 +18,7 @@ import { bbox, contains, createRng, hashString, shapeOf } from '@fstg/engine';
 import { presetFor } from './presets';
 import {
   buildCarpet,
+  CARPET_MAX,
   buildVine,
   buildVineSprawl,
   isCarpetSpecies,
@@ -435,6 +439,7 @@ export function samplePositions(poly: Vec2[], spacing: number, max: number, seed
 }
 
 interface Proto {
+  detail?: THREE.Mesh;
   object: THREE.Object3D;
   tris: number;
   /** Mesh parts with their transform relative to the prototype root (for instancing). */
@@ -481,8 +486,21 @@ export function buildYard(
     return o;
   };
 
-  group.add(pick(flatShape(site.lot, 0, mat(colours.lot)), { kind: 'lot', itemId: 'lot' }));
-  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, mat(colours.lot)));
+  const neutral = mat(colours.lot);
+  const grain = createRng(417);
+  const pixels = new Uint8Array(64 * 64 * 4);
+  for (let i = 0; i < pixels.length; i += 4) {
+    pixels.fill(244 + grain.next() * 11, i, i + 3);
+    pixels[i + 3] = 255;
+  }
+  const map = new THREE.DataTexture(pixels, 64, 64);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.minFilter = map.magFilter = THREE.LinearFilter;
+  map.userData.meadow = true;
+  map.needsUpdate = true;
+  neutral.map = map;
+  group.add(pick(flatShape(site.lot, 0, neutral), { kind: 'lot', itemId: 'lot' }));
+  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, neutral));
   for (const h of site.hardscape)
     group.add(
       pick(
@@ -570,6 +588,28 @@ export function buildYard(
     const key = `${s.id}@${height}:${spread}`;
     const hit = protos.get(key);
     if (hit) return hit;
+    const plant = specimen(s, MONTH[season], height * seasonLook(s, season).height, spread);
+    if (plant) {
+      const distant = cutout(plant);
+      const object = new THREE.Group();
+      object.name = `plant:${s.id}`;
+      object.add(plant);
+      plant.castShadow = plant.receiveShadow = q.shadows;
+      distant.castShadow = distant.receiveShadow = q.shadows;
+      const p: Proto = {
+        object,
+        far: woody ? distant : undefined,
+        detail: plant,
+        height,
+        spread,
+        tris: 6,
+        parts: [
+          { geometry: distant.geometry, material: distant.material, rel: new THREE.Matrix4() },
+        ],
+      };
+      protos.set(key, p);
+      return p;
+    }
     const choice = presetFor(s);
     if (choice.proxy) proxies.add(s.id);
     const meadow =
@@ -686,7 +726,7 @@ export function buildYard(
     const p = proto(s, height, diameter);
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
-    const sc = 0.85 + rng.next() * 0.3;
+    const sc = p.detail ? 1 : 0.85 + rng.next() * 0.3;
     const rot = s.form.kind === 'flower' ? rng.next() * Math.PI * 2 : (seed % 628) / 100;
     drawn++;
     if (!isWoody(s)) {
@@ -706,7 +746,12 @@ export function buildYard(
     const near = p.object.clone();
     const lod = new THREE.LOD();
     lod.addLevel(near, 0);
-    if (p.far) lod.addLevel(p.far.clone(), Math.max(q.woodyLod, p.height * 2.2));
+    if (p.far)
+      lod.addLevel(
+        p.far.clone(),
+        p.detail ? p.height * 3 : Math.max(q.woodyLod, p.height * 2.2),
+        0.12,
+      );
     lod.position.set(at[0], 0, at[1]);
 
     lod.name = `plant:${s.id}`;
@@ -763,12 +808,12 @@ export function buildYard(
     }
     // green-brown ground under the matrix so gaps read as low growth, not bare soil
     group.add(pick(flatShape(m.polygon, 0.018, mat(colours.bed)), info));
-    if (isCarpetSpecies(s)) {
+    if (isCarpetSpecies(s) && !habitFor(s.id)) {
       const carpet = buildCarpet({
         bladeDetail: project.id === 'demo-prairie',
         polygon: m.polygon,
-        // Foliage extends beneath the flowers; this doesn't add planting quantities.
-        exclude: [],
+        // Matrix crowns can overhang, but must not grow through a drift's roots.
+        exclude: driftShapes,
         species: s,
         height: H(s),
         season,
@@ -784,7 +829,9 @@ export function buildYard(
       continue;
     }
     const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
-    samplePositions(m.polygon, spacing, q.maxPerMatrix, seed)
+    const crowns = isCarpetSpecies(s);
+    if (crowns) carpets++;
+    samplePositions(m.polygon, spacing, crowns ? CARPET_MAX[q.name] : q.maxPerMatrix, seed)
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
   }
@@ -942,8 +989,21 @@ export function buildYard(
       im.receiveShadow = q.shadows;
       im.userData.picks = b.picks;
       im.name = p.object.name;
+      if (p.detail) {
+        const near = new THREE.InstancedMesh(p.detail.geometry, p.detail.material, b.mats.length);
+        near.count = 0;
+        near.visible = false;
+        near.castShadow = near.receiveShadow = q.shadows;
+        near.userData.picks = [];
+        instancedMeshes++;
+        near.name = im.name + ':detail';
+        group.add(near);
+        detailBatch(group, near, im, b.mats, b.picks, p.height, q.name === 'low' ? 13000 : 60000);
+        if (isCarpetSpecies(byId.get(b.picks[0]!.speciesId!)!))
+          im.name = im.name.replace('plant:', 'carpet:');
+      }
       group.add(im);
-      instancedMeshes++;
+      if (im.name.startsWith('plant:')) instancedMeshes++;
     }
   }
 

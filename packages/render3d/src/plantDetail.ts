@@ -1,0 +1,133 @@
+import * as T from 'three';
+import type { PickInfo } from './scene';
+
+/** Project the actual vertex colours onto two elevations and a plan view. */
+export function cutout(model: T.Mesh) {
+  if (typeof document === 'undefined') return model.clone();
+  const g = model.geometry,
+    p = g.getAttribute('position'),
+    rgb = g.getAttribute('color'),
+    box = g.boundingBox!,
+    size = box.getSize(new T.Vector3());
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return model.clone();
+  const planes: number[] = [],
+    uv: number[] = [];
+  const color = new T.Color();
+  for (const [i, x, y, z] of [
+    [0, 0, 1, 2],
+    [1, 2, 1, 0],
+    [2, 0, 2, 1],
+  ] as const) {
+    const dx = size.getComponent(x),
+      dy = size.getComponent(y),
+      left = box.min.getComponent(x),
+      bottom = box.min.getComponent(y);
+    const order = Array.from({ length: p.count / 3 }, (_, k) => k * 3).sort(
+      (a, b) => p.getComponent(a, z) - p.getComponent(b, z),
+    );
+    ctx.save();
+    ctx.translate(i * 256, 0);
+    ctx.beginPath();
+    ctx.rect(0, 0, 256, 256);
+    ctx.clip();
+    ctx.lineWidth = 0.65;
+    for (const k of order) {
+      ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
+      ctx.beginPath();
+      for (let j = k; j < k + 3; j++)
+        ctx.lineTo(
+          ((p.getComponent(j, x) - left) * 256) / dx,
+          256 - ((p.getComponent(j, y) - bottom) * 256) / dy,
+        );
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+    for (const k of [0, 1, 2, 2, 1, 3]) {
+      const u = k % 2,
+        v = k >> 1,
+        q = new T.Vector3();
+      q.setComponent(x, left + u * dx);
+      q.setComponent(y, bottom + v * dy);
+      if (i === 2) q.y = size.y * 0.66;
+      planes.push(...q.toArray());
+      uv.push((i + u) / 3, v);
+    }
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(planes, 3));
+  geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  geo.computeVertexNormals();
+  const map = new T.CanvasTexture(canvas);
+  map.colorSpace = T.SRGBColorSpace;
+  map.userData.meadow = true;
+  return new T.Mesh(
+    geo,
+    new T.MeshLambertMaterial({
+      map,
+      emissiveMap: map,
+      emissive: 0x777777,
+      side: T.DoubleSide,
+      alphaTest: 0.19,
+    }),
+  );
+}
+
+type Update = (eye: T.Vector3, focal: number) => void;
+const updates = new WeakMap<T.Group, Update[]>();
+export function updatePlants(yard: T.Group, camera: T.PerspectiveCamera) {
+  const focal = camera.projectionMatrix.elements[5]! * 0.5;
+  for (const update of updates.get(yard) ?? []) update(camera.position, focal);
+}
+/** Hysteresis in fractions of viewport height. Repack only at crossings. */
+export function detailBatch(
+  yard: T.Group,
+  near: T.InstancedMesh,
+  far: T.InstancedMesh,
+  mats: T.Matrix4[],
+  picks: PickInfo[],
+  height: number,
+  budget: number,
+) {
+  const positions = mats.map((m) => new T.Vector3().setFromMatrixPosition(m));
+  const active = new Set<number>();
+  const cap = Math.floor(budget / (near.geometry.getAttribute('position').count / 3));
+  const list = updates.get(yard) ?? [];
+  updates.set(yard, list);
+  list.push((eye, focal) => {
+    let changed = false;
+    for (let i = 0; i < positions.length; i++) {
+      const projected = (height * focal) / positions[i]!.distanceTo(eye);
+      if (active.has(i)) {
+        if (projected < 0.115) {
+          active.delete(i);
+          changed = true;
+        }
+      } else if (projected > 0.145 && active.size < cap) {
+        active.add(i);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    for (const mesh of [near, far]) {
+      mesh.count = 0;
+      mesh.userData.picks = [];
+    }
+    mats.forEach((m, i) => {
+      const mesh = active.has(i) ? near : far;
+      mesh.setMatrixAt(mesh.count++, m);
+      mesh.userData.picks.push(picks[i]);
+    });
+    for (const mesh of [near, far]) {
+      mesh.visible = mesh.count > 0;
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.boundingSphere = null;
+      mesh.boundingBox = null;
+    }
+  });
+}
