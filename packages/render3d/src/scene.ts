@@ -481,8 +481,21 @@ export function buildYard(
     return o;
   };
 
-  group.add(pick(flatShape(site.lot, 0, mat(colours.lot)), { kind: 'lot', itemId: 'lot' }));
-  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, mat(colours.lot)));
+  const neutral = mat(colours.lot);
+  const grain = createRng(417);
+  const pixels = new Uint8Array(64 * 64 * 4);
+  for (let i = 0; i < pixels.length; i += 4) {
+    pixels.fill(244 + grain.next() * 11, i, i + 3);
+    pixels[i + 3] = 255;
+  }
+  const map = new THREE.DataTexture(pixels, 64, 64);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.minFilter = map.magFilter = THREE.LinearFilter;
+  map.userData.meadow = true;
+  map.needsUpdate = true;
+  neutral.map = map;
+  group.add(pick(flatShape(site.lot, 0, neutral), { kind: 'lot', itemId: 'lot' }));
+  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, neutral));
   for (const h of site.hardscape)
     group.add(
       pick(
@@ -767,8 +780,8 @@ export function buildYard(
       const carpet = buildCarpet({
         bladeDetail: project.id === 'demo-prairie',
         polygon: m.polygon,
-        // Foliage extends beneath the flowers; this doesn't add planting quantities.
-        exclude: [],
+        // Matrix crowns can overhang, but must not grow through a drift's roots.
+        exclude: driftShapes,
         species: s,
         height: H(s),
         season,

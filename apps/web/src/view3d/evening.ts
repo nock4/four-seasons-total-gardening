@@ -4,7 +4,7 @@ import { createRng } from '@fstg/engine';
 // A fixed compass bearing, not a headlight. The walk bends towards and away from it.
 export const eveningSun = new THREE.Vector3(
   -0.37,
-  Math.tan(Math.PI / 18),
+  Math.tan(Math.PI / 4),
   -Math.sqrt(1 - 0.37 ** 2),
 );
 
@@ -16,10 +16,10 @@ export function skyline() {
   const c = canvas.getContext('2d')!;
   const rng = createRng(714);
   const sky = c.createLinearGradient(0, 0, 0, 440);
-  sky.addColorStop(0, '#a4bfcd');
-  sky.addColorStop(0.12, '#a4bfcd'); // match the clear colour above the cylinder
-  sky.addColorStop(0.69, '#f8dac0');
-  sky.addColorStop(1, '#ffe9ba');
+  sky.addColorStop(0, '#86b5dc');
+  sky.addColorStop(0.12, '#86b5dc'); // match the clear colour above the cylinder
+  sky.addColorStop(0.69, '#bedaeb');
+  sky.addColorStop(1, '#edf3f6');
   c.fillStyle = sky;
   c.fillRect(0, 0, 4096, 512);
   // Cylinder u=0 faces south, u=.5 north. Radius 100, from -10 to 68 m.
@@ -122,7 +122,7 @@ export function backlight(material: THREE.Material, strength: { value: number })
         '#include <opaque_fragment>',
         `
       float topLight = smoothstep(.51,.69,vMapUv.y) * throughLight * transmissionGain;
-      outgoingLight += diffuseColor.rgb * vec3(1.,.73,.32) * topLight * ${spray ? '6.4' : grass ? '.43' : '.91'};
+      outgoingLight += diffuseColor.rgb * vec3(1.,.98,.93) * topLight * ${spray ? '6.4' : grass ? '.43' : '.91'};
       ${spray ? 'diffuseColor.a = mix(diffuseColor.a, sqrt(diffuseColor.a), topLight * .55);' : ''}
       #include <opaque_fragment>`,
       );
