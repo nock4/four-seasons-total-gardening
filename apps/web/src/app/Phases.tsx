@@ -13,7 +13,6 @@ import {
 import { costRange } from '../core/units';
 import { ctx, speciesById, useStore, run, setState, getState } from './store';
 import './phases.css';
-import { GardenName } from './GardenName';
 const prepDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
@@ -172,7 +171,7 @@ export function Phases() {
           ) : (
             <>
               <p class="no-print">Changing limits or priority resets bed moves.</p>
-              {warning && <p role="alert">{warning}</p>}
+              {warning && <p>Beds stay together. Draw smaller beds or raise the limit.</p>}
               {years.map((a) => (
                 <article
                   key={a.year}
@@ -188,7 +187,7 @@ export function Phases() {
                     Year {a.year} · {a.date}
                   </h3>
                   <b>
-                    {costRange(a.low, a.high)} · {a.hours} h estimated
+                    {costRange(a.low, a.high)} · {a.hours.toLocaleString('en-US')} h estimated
                   </b>
                   <small class="phase-cost">
                     {a.beds.some((b) => b.method)
@@ -207,7 +206,8 @@ export function Phases() {
                   )}
                   {s.hours > 0 && a.hours > s.hours && (
                     <strong>
-                      {(a.hours - s.hours).toLocaleString('en-US')} h over your {s.hours} h limit
+                      {(a.hours - s.hours).toLocaleString('en-US')} h over your{' '}
+                      {s.hours.toLocaleString('en-US')} h limit
                     </strong>
                   )}
                   {a.beds.map((b) => (
@@ -217,8 +217,9 @@ export function Phases() {
                       onDragStart={(e) => e.dataTransfer?.setData('application/x-bed', b.id)}
                     >
                       <span>
-                        <GardenName name={b.name} />
-                        <br />
+                        <span class="phase-bed-name" title={b.name}>
+                          {b.name}
+                        </span>
                         <small>Start prep {prepDate.format(new Date(b.start))}</small>
                       </span>
                       <select

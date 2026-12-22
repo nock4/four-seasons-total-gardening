@@ -96,9 +96,8 @@ export function SeasonBar({
               <span key={state}>
                 <i aria-hidden="true" class={`swatch-${state}`} />
                 {state === 'unknown' && [12, 1, 2].includes(month)
-                  ? 'No winter record yet'
-                  : stateNames[state]}{' '}
-                ({n})
+                  ? `${n} without winter data`
+                  : `${stateNames[state]} (${n})`}
               </span>
             );
           })}

@@ -241,9 +241,11 @@ export function printScale(
   wM: number,
   hM: number,
   units: UnitSystem,
+  // Physical gutters for axis labels, independent of the size of the lot.
+  gutter = { w: 0, h: 0 },
 ): { label: string; w: number; h: number } {
-  const maxW = 7.4;
-  const maxH = 8.4;
+  const maxW = 7.4 - gutter.w;
+  const maxH = 8.4 - gutter.h;
   if (units === 'm') {
     for (const n of [50, 100, 125, 200, 250, 500, 1000, 2000]) {
       const w = (wM * 39.37) / n;
