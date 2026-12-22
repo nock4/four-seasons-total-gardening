@@ -387,10 +387,11 @@ export function FirstRun() {
               />
             )}{' '}
             {photo && <PlotPicker apply={usePlot} alternative />}
-            {prevBed && (
+            {(prevBed || (photo && bed)) && (
               <button
                 class="ghost fr-undo"
-                data-testid="fr-undo"
+                style={{ visibility: prevBed ? 'visible' : 'hidden' }}
+                data-testid={prevBed ? 'fr-undo' : undefined}
                 onClick={() => {
                   setBed(prevBed);
                   setPrevBed(null);
@@ -673,17 +674,22 @@ function PlaceMap(props: {
   // Keep the house in the crop when possible. At distant spots the
   // whole-photo control doubles as a locator, never moving the pin.
   function focusBed(b: Box) {
-    const w = Math.min(lot.w, Math.max(3 * (b.x1 - b.x0), 2 * (b.y1 - b.y0), lot.w / 16));
     if (props.plotUrl) {
+      const w = Math.min(lot.w, Math.max(3 * (b.x1 - b.x0), 2 * (b.y1 - b.y0), lot.w / 16));
       const width = Math.min(lot.w, Math.max(w, (2 * (b.y1 - b.y0) * lot.w) / lot.d));
       map.focus((b.x0 + b.x1 - width) / 2, (b.y0 + b.y1 - (width * lot.d) / lot.w) / 2, width);
       return;
     }
+    // Leave room for the pin 60 ft away plus a full corner target.
+    // Tighten only when adjacent corners would be less than 44 px apart.
+    const short = Math.min(b.x1 - b.x0, b.y1 - b.y0);
+    const w = Math.min(5.2 * (b.x1 - b.x0), (short * (pxW || 390)) / 44);
     const axis = (a: number, z: number) => {
       const center = (a + z - w) / 2,
         pin = lot.w / 2;
       const origin = Math.min(pin - w * 0.07, Math.max(pin - w * 0.93, center));
-      return a - origin >= 0.1 * w && origin + w - z >= 0.1 * w ? origin : center;
+      const margin = (HANDLE_PX * w) / (pxW || 390);
+      return a - origin >= margin && origin + w - z >= margin ? origin : center;
     };
     map.focus(axis(b.x0, b.x1), axis(b.y0, b.y1), w);
   }
