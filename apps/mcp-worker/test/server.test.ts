@@ -45,7 +45,11 @@ test('lessons, instructions, starters, allowed commands and public plant safety'
   expect(trees.plants).toContainEqual(expect.objectContaining({ keystone: true }));
 });
 test('garden, review, render, proposal and caller-held planning replay', async () => {
-  const { garden, link, cost, safety } = await invoke('make_plan', request);
+  const plan = await invoke('make_plan', request);
+  const { garden, link, cost, safety } = plan;
+  expect(plan.beds).toEqual(['11 × 8 ft']);
+  expect(plan.estimate).toMatch(/^About \$\d+–\$\d+ in plants \(estimate\)$/);
+  expect(plan.legend).toContainEqual({ name: expect.any(String), colour: expect.any(String) });
   expect(cost).toMatchObject({ high: expect.any(Number) });
   expect((cost as { high: number }).high).toBeLessThanOrEqual(100);
   expect((await invoke('get_checks', { garden })).safety).toEqual(safety);
@@ -111,6 +115,7 @@ test('real workerd HTTP brings the official client from initialize to a replayab
     const call = async (name: string, args: Record<string, unknown>) => {
       const result = await client.callTool({ name, arguments: args });
       expect(result.isError, JSON.stringify(result.content).slice(0, 300)).toBeFalsy();
+      expect(JSON.stringify(result.content)).not.toMatch(/warning:|month\(s\)/i);
       return result.structuredContent as { garden: Project; link: string };
     };
     const made = await call('make_plan', request);
