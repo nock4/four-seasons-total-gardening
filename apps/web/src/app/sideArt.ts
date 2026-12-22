@@ -132,7 +132,10 @@ export function drawSide(
   }
   c.save();
   c.translate(person, 0);
-  c.scale(scale / 100, scale / 100);
+  // Use a taller adult at small scales, keeping the caption and metres in sync.
+  const adult = scale < 22 ? 1.85 : 1.7;
+  const figure = (adult * scale) / 170;
+  c.scale(figure, figure);
   shape(
     c,
     'M-13 0L-15 -77L-19 -125L-9 -141L-6 -145Q-23 -170 1 -170Q22 -170 8 -145L18 -136L24 -87L18 -82L11 -119L14 -75L9 -8L19 0L1 0L-2 -67L-6 0Z',
@@ -184,7 +187,7 @@ export function drawSide(
   for (const t of [0, bar * scale]) c.fillRect(t, 36, 1, 9);
   c.fillText(fmtLen(bar, u), bar * scale + 8, 46);
   c.textAlign = 'right';
-  if (person >= 0 && person <= w - 36) c.fillText(`Person ${fmtLen(1.7, u)}`, w - 36, 46);
+  if (person >= 0 && person <= w - 36) c.fillText(`Person ${fmtLen(adult, u)}`, w - 36, 46);
   c.textAlign = 'center';
   c.font = '600 12px "Schibsted Grotesk", sans-serif';
   if (zoom > 1 && (person < 0 || person > w - 36 || scale * 1.7 > ground)) {
@@ -200,12 +203,14 @@ export function drawSide(
   const placed = labelRail(p, x, scale, w - 36, ground);
   c.save();
   c.strokeStyle = '#574635bb';
+  const staggered = placed.some((label) => label.y !== placed[0]!.y);
   for (const { at, ends, y } of placed) {
     for (const { anchor, tip } of ends) {
       c.beginPath();
       c.moveTo(at, y);
-      // Finish the fan above the tallest stalk, then drop straight to each top.
-      if (tip > y + 26)
+      // Clear the lower row before turning. On one row, turn above the plants.
+      if (staggered && tip > y + 36) c.lineTo(at, y + 24);
+      if (!staggered && tip > y + 26)
         c.lineTo(anchor + Math.sign(at - anchor) * Math.min(3, Math.abs(at - anchor)), y + 22);
       c.lineTo(anchor, tip);
       c.stroke();

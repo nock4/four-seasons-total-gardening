@@ -35,10 +35,11 @@ export function labelRail(
   }
   // Stagger only when one row is full. Beyond two rows, keep consecutive
   // list numbers together and retain a separate leader for every crossing.
-  const grouped = targets.length > 1 + Math.floor(width / 13);
-  const inset = grouped ? 14 : 0;
+  const grouped = targets.length > 1 + Math.floor((width - 28) / 13);
+  const inset = grouped ? 25 : 14;
   const available = width - 2 * inset;
-  const capacity = Math.max(1, 1 + Math.floor(available / 52));
+  const groupPitch = 50;
+  const capacity = Math.max(1, 1 + Math.floor(available / groupPitch));
   const batch = grouped ? Math.ceil(targets.length / capacity) : 1;
   const placed = [];
   for (let i = 0; i < targets.length; i += batch) {
@@ -48,8 +49,11 @@ export function labelRail(
     const at = ends.reduce((sum, t) => sum + t.anchor, 0) / ends.length;
     placed.push({ ends, text: a === b ? String(a) : `${a}–${b}`, at, y: 0 });
   }
-  const stagger = !grouped && (placed.length - 1) * 26 > width;
-  const pitch = grouped ? 52 : stagger ? 13 : 26;
+  const stagger =
+    !grouped &&
+    ((placed.length - 1) * 34 > available ||
+      placed.some((l, i, row) => i > 1 && l.at - row[i - 2]!.at < 38));
+  const pitch = grouped ? groupPitch : stagger ? 13 : 26;
   y = Math.max(16 - ground, y - (stagger ? 22 : 0));
   // Centre each colliding run, reserving room for all later badges at B.
   let start = 0;
