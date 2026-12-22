@@ -2,7 +2,7 @@
  * The short "How to" sheet and the About / credits sheet.
  * Plain words for a first-time gardener on a phone; no network, no tracking.
  */
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { photoCredits } from '@fstg/region-us-mi-se';
 import { photoCreditText } from '../core/card';
@@ -57,6 +57,15 @@ function Sheet(props: {
 
 /** The short how-to. */
 export function HelpSheet() {
+  const [copyState, setCopyState] = useState('Copy');
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(import.meta.env.REMOTE_MCP_URL);
+      setCopyState('Copied');
+    } catch {
+      setCopyState('Select the address to copy it.');
+    }
+  }
   const close = () => setState({ dialog: null });
   return (
     <Sheet id="help" title="How to use it" onClose={close}>
@@ -73,8 +82,8 @@ export function HelpSheet() {
           sunny, shady, wet or clay. Tap corners, or type sizes.
         </li>
         <li>
-          <strong>Plant</strong> (Plant): draw a bed, pick a plant in the Plants tab, then tap or
-          draw in the bed. Plants that suit the spot come first.
+          <strong>Plant</strong>: draw a bed, pick a plant in the Plants tab, then tap or draw in
+          the bed. Plants that suit the spot come first.
         </li>
         <li>
           <strong>Check</strong> the Things to check and Totals tabs: spacing, sun and soil fit,
@@ -99,9 +108,14 @@ export function HelpSheet() {
             <li>
               ChatGPT (paid plans): turn on developer mode in Settings → Apps, then create an app.
             </li>
-            <li>Other MCP agents: add a Streamable HTTP server.</li>
+            <li>Other AI apps that support connectors (MCP): add this address.</li>
           </ul>
-          <code style={{ overflowWrap: 'anywhere' }}>{import.meta.env.REMOTE_MCP_URL}</code>
+          <div class="connector">
+            <code tabIndex={0}>{import.meta.env.REMOTE_MCP_URL}</code>
+            <button aria-live="polite" onClick={copyAddress}>
+              {copyState}
+            </button>
+          </div>
           <p>
             Leave out your address and photos. Review the plan here before you apply it.{' '}
             <a href="/agents/REMOTE-MCP.md" target="_blank" rel="noreferrer">

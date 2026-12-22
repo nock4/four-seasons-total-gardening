@@ -94,7 +94,21 @@ test('How to, About and credits, empty states', async ({ page }) => {
   const url = process.env.REMOTE_MCP_URL?.trim() ?? 'https://fstg-mcp.powahgen.workers.dev/mcp';
   if (url) {
     const docs = await (await page.request.get('/llms.txt')).text();
-    for (const text of [url, 'Add custom connector', 'developer mode', 'Streamable HTTP']) {
+    expect(docs).toContain('Streamable HTTP');
+    const help = page.locator('.sheet-dialog');
+    await expect(help).not.toContainText('Plant (Plant)');
+    await expect(page.locator('#help-title')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.walk-toggle')).not.toBeVisible();
+    await expect(help.locator('code')).toHaveCSS('white-space', 'nowrap');
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async (text: string) => sessionStorage.setItem('copied', text) },
+      }),
+    );
+    await help.getByRole('button', { name: 'Copy', exact: true }).click();
+    await expect(help.getByText('Copied', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.getItem('copied'))).toBe(url);
+    for (const text of [url, 'Add custom connector', 'developer mode']) {
       expect(docs).toContain(text);
       await expect(page.getByRole('dialog')).toContainText(text);
     }

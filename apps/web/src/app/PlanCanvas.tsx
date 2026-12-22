@@ -2379,7 +2379,7 @@ export function PlanCanvas({ month }: { month: number }) {
         </div>
       )}
       {desk && !st.aiPreview && <PlanTip />}
-      {showPins && <CheckPins walks={walks} pins={pins} view={view} size={size} />}
+      {showPins && <CheckPins phone={!desk} walks={walks} pins={pins} view={view} size={size} />}
       {desk && !st.aiPreview && st.tool === 'select' && <ActionBar />}
       {desk && (
         <NavControls

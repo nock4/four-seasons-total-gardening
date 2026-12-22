@@ -610,9 +610,13 @@ button.big {
     gap: 0;
   }
   .topbar .title h1 {
+    max-width: 100%;
     line-height: 1.15;
   }
   .topbar .saved {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     display: block;
     font-size: 12px;
     line-height: 1.2;

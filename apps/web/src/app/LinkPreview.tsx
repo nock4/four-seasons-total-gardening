@@ -1,4 +1,5 @@
 import { render } from 'preact';
+import { fmtLen, localizeMessage } from '../core/units';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Project } from '@fstg/schemas';
 import { decodeLink, type Payload } from '../core/links';
@@ -55,7 +56,8 @@ function review(base: Project, payload: Payload) {
     : affected(base, after.project, diff);
   const key = plantKey(after.project, after.report.totals, new Map(species.map((s) => [s.id, s])));
   const canvas = document.createElement('canvas');
-  drawPlan(after, ctx, { rect }, canvas, undefined, 'm', { key, pins: [] });
+  const { units } = getState();
+  drawPlan(after, ctx, { rect }, canvas, undefined, units, { key, pins: [] });
   const image = encode(canvas).data;
   const safety = safetyLines(
     key.map(
@@ -73,6 +75,7 @@ function review(base: Project, payload: Payload) {
     session,
     key: payload.lot ? key : key.filter((e) => changed.has(e.id)),
     safety,
+    units,
     warnings,
   };
 }
@@ -229,7 +232,9 @@ function LinkPreview({
             {plan
               ? `${preview.diff.plants[1]} plants`
               : `Plants: ${preview.diff.plants.join(' → ')}`}
-            {plan && request?.lot && ` · ${request.lot.join(' × ')} m`}
+            {plan &&
+              request?.lot &&
+              ` · ${request.lot.map((length) => fmtLen(length, preview.units)).join(' × ')}`}
           </strong>
           {preview.key.map((e) => (
             <div class="link-key">
@@ -251,7 +256,7 @@ function LinkPreview({
             <p class="small">{line}</p>
           ))}
           {preview.warnings.map((w) => (
-            <p class="warn">{w}</p>
+            <p class="warn">{localizeMessage(w, preview.units)}</p>
           ))}
           {preview.parsed.fixes.map((f) => (
             <div class="small">{f}</div>

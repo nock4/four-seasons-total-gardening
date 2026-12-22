@@ -387,9 +387,14 @@ export function drawPlan(
     },
   };
 }
-export function picture(plan: Plan, ctx: AiData['ctx'], view: PlanView = {}) {
+export function picture(
+  plan: Plan,
+  ctx: AiData['ctx'],
+  view: PlanView = {},
+  units: UnitSystem = 'm',
+) {
   const canvas = document.createElement('canvas');
-  const info = drawPlan(plan, ctx, view, canvas);
+  const info = drawPlan(plan, ctx, view, canvas, undefined, units);
   return { ...info, image: encode(canvas) };
 }
 export async function perspective(plan: Plan, ctx: AiData['ctx'], options: Perspective) {
