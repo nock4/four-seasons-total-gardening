@@ -90,6 +90,37 @@ function sprig(c: Brush, item: Silhouette, w: number, h: number, seed: number) {
   } else herb(c, item, w, h, seed);
   c.restore();
 }
+// Midpoints are sorted. Fan nearby leaders apart without reordering them.
+// When even a short diagonal won't fit, leave the number in the list only.
+export function labelRail(
+  p: Profile,
+  x: (m: number) => number,
+  scale: number,
+  width: number,
+  ground: number,
+) {
+  const placed: { at: number; anchor: number; tip: number; i: number }[] = [];
+  let y = -26;
+  for (const [i, item] of p.items.entries()) {
+    if (x(item.right) < 0 || x(item.left) > width) continue;
+    const anchor = x((item.left + item.right) / 2);
+    const tip = item.state === 'collapsed' ? 0 : -(item.height ?? 0) * scale;
+    y = Math.min(y, tip - 26);
+    if (anchor < 0 || anchor > width || tip < 42 - ground) continue;
+    const prev = placed.at(-1);
+    if (prev && anchor - prev.anchor < 2) continue;
+    const at = Math.max(anchor - 13, prev ? prev.at + 26 : 0);
+    if (at > width || at > anchor + 13) continue;
+    placed.push({ at, anchor, tip, i });
+  }
+  let right = width;
+  for (let i = placed.length - 1; i >= 0; i--) {
+    const label = placed[i]!;
+    label.at = Math.min(right, Math.max(label.at, label.anchor));
+    right = label.at - 26;
+  }
+  return { placed, y: Math.max(16 - ground, y) };
+}
 export function drawSide(
   canvas: HTMLCanvasElement,
   p: Profile,
@@ -111,7 +142,7 @@ export function drawSide(
   const fit = fitProfile(p, w - 36, ground - 42);
   const scale = fit.scale * zoom;
   const centre = (w - 36) / 2;
-  const project = (v: number) => centre + (v - centre) * zoom + pan * w;
+  const project = (v: number) => centre + (v - centre) * zoom + pan * (w - 36);
   const x = (m: number) => project(fit.x(m));
   const person = project(fit.person);
   c.translate(18, ground);
@@ -193,35 +224,25 @@ export function drawSide(
   if (person >= 0 && person <= w - 36) c.fillText(`Person ${fmtLen(1.7, u)}`, w - 36, 46);
   c.textAlign = 'center';
   c.font = '600 12px "Schibsted Grotesk", sans-serif';
-  const placed: { at: number; y: number; i: number }[] = [];
-  for (const [i, item] of p.items.entries()) {
-    const at = x((item.left + item.right) / 2);
-    if (at < -5 || at > w - 31) continue;
-    const tip = item.state === 'collapsed' ? 0 : -(item.height ?? 0) * scale;
-    let top = tip;
-    for (const neighbour of p.items) {
-      if (
-        neighbour.state !== 'collapsed' &&
-        x(neighbour.left) < at + 12 &&
-        x(neighbour.right) > at - 12
-      )
-        top = Math.min(top, -(neighbour.height ?? 0) * scale);
-    }
-    let y = Math.max(15 - ground, top - 21);
-    while (placed.some((l) => Math.abs(at - l.at) < 27 && Math.abs(y - l.y) < 26)) y -= 27;
-    if (y < 12 - ground) continue;
-    placed.push({ at, y, i });
-    c.fillStyle = '#57463588';
-    c.fillRect(at - 0.5, y, 1, tip - y);
+  const { placed, y } = labelRail(p, x, scale, w - 36, ground);
+  c.save();
+  c.strokeStyle = '#574635aa';
+  for (const { at, anchor, tip } of placed) {
+    c.beginPath();
+    c.moveTo(at, y);
+    c.lineTo(anchor, y + 18);
+    c.lineTo(anchor, tip);
+    c.stroke();
   }
-  for (const { at, y, i } of placed) {
+  c.restore();
+  for (const { at, i } of placed) {
     c.fillStyle = paper;
     c.beginPath();
     c.arc(at, y, 10, 0, 2 * Math.PI);
     c.fill();
     c.stroke();
     c.fillStyle = ink;
-    c.fillText(String(i + 1), at, y + 4);
+    c.fillText(String(i + 1), at, y + 4, 17);
   }
   return { x: (d: number) => 18 + x(d), scale };
 }

@@ -1,9 +1,9 @@
 import { useMemo, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { bbox, months, objectFootprint } from '@fstg/engine';
 import type { Vec2 } from '@fstg/schemas';
-import { profile, seasonalHeight, transect } from '../core/profile';
+import { fitProfile, profile, seasonalHeight, transect } from '../core/profile';
 import { plantKey } from '../core/key';
-import { fmtLen, plural } from '../core/units';
+import { fmtFtIn, fmtLen, plural } from '../core/units';
 import { ctx, setState, speciesById, useStore } from './store';
 import { drawSide, scenes, exportSide } from './sideArt';
 import { useSideZoom } from './sideZoom';
@@ -28,6 +28,19 @@ export function Side() {
     const at = (offset - geo.x(0)) / geo.scale;
     select(view.gaps.findIndex((t) => at >= t.left && at <= t.right));
   });
+  // Frame a new cut once. Switching months must not undo Fit or a manual pan.
+  useLayoutEffect(() => {
+    const el = canvas.current;
+    if (!el || !view) return;
+    const width = el.clientWidth - 36;
+    const height = el.clientHeight - 101;
+    const fit = fitProfile(view, width, height);
+    zoom.open(
+      width < 715 && view.items.length * 26 > width
+        ? Math.min(6, Math.max(1, Math.min(96, height / fit.top) / fit.scale))
+        : 1,
+    );
+  }, [cut?.a, cut?.b, cut?.band]);
   const svgRef = useRef<SVGSVGElement>(null);
   const [unit, setUnit] = useState(1);
   const drag = useRef<{ id: number; end: 'a' | 'b' }>();
@@ -125,20 +138,26 @@ export function Side() {
         ...pl.woody,
         ...p.site.existingTrees.filter((t) => !t.remove),
         ...pl.scatter.flatMap((t) => t.points.map((at) => ({ at, speciesId: t.speciesId }))),
-      ].map((t) => (
-        <circle
-          cx={t.at[0]}
-          cy={t.at[1]}
-          r={
-            (('crownDiameter' in t ? t.crownDiameter : undefined) ??
-              speciesById.get(t.speciesId ?? '')?.size.spread ??
-              0.5) / 2
-          }
-          fill={key.get(t.speciesId ?? '') ?? 'var(--sage)'}
-          stroke="var(--ink)"
-          strokeWidth=".04"
-        />
-      ))}
+      ].map((t) => {
+        const species = speciesById.get(t.speciesId ?? '');
+        const tree = species?.form.kind === 'tree' || (!species && 'crownDiameter' in t);
+        const bare = tree && !species?.form.evergreen && (month <= 3 || month >= 11);
+        return (
+          <circle
+            class={tree ? 'side-canopy' : undefined}
+            cx={t.at[0]}
+            cy={t.at[1]}
+            r={
+              (('crownDiameter' in t ? t.crownDiameter : undefined) ??
+                species?.size.spread ??
+                0.5) / 2
+            }
+            fill={bare ? 'none' : (key.get(t.speciesId ?? '') ?? 'var(--sage)')}
+            stroke="var(--ink)"
+            strokeWidth=".04"
+          />
+        );
+      })}
       {cut && (
         <>
           <polygon points={transect(cut)!.corners.join(' ')} fill="white" opacity=".65" />
@@ -178,6 +197,7 @@ export function Side() {
       )}
     </svg>
   );
+  const overview = view && zoom.frame.zoom > 1 ? fitProfile(view, 1000, Infinity) : null;
   const active = view?.gaps[gap];
   const length = (m: number) => fmtLen(m, units);
   const count = view?.items.length ?? 0;
@@ -227,6 +247,44 @@ export function Side() {
               aria-label={`Side view in ${months[month - 1]}`}
               {...zoom.events}
             />
+            {overview && (
+              <svg
+                aria-label="Visible part of the line"
+                role="img"
+                width="100%"
+                height="30"
+                viewBox="-4 0 1008 30"
+                preserveAspectRatio="none"
+              >
+                {view.items.map((item) => {
+                  const h =
+                    item.state === 'collapsed'
+                      ? 1
+                      : Math.max(2, (22 * (item.height ?? 0)) / overview.top);
+                  return (
+                    <rect
+                      x={overview.x(item.left)}
+                      y={26 - h}
+                      width={Math.max(1, (item.right - item.left) * overview.scale)}
+                      height={h}
+                      fill="var(--sage)"
+                    />
+                  );
+                })}
+                <rect y="26" width="1000" height="1" fill="var(--ink)" />
+                <rect
+                  class="side-window"
+                  x={500 - (500 + zoom.frame.pan * 1000) / zoom.frame.zoom}
+                  y="2"
+                  width={1000 / zoom.frame.zoom}
+                  height="26"
+                  fill="#d1a93a44"
+                  stroke="var(--ink)"
+                  strokeWidth="2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            )}
             <div class="side-info">
               <strong data-testid="side-count">
                 {plural(view.items.filter((t) => t.state !== 'block').length, 'plant')} along the
@@ -330,7 +388,7 @@ export function Side() {
                       {t.state !== 'block' && (
                         <>
                           <br />
-                          {months[month - 1]?.slice(0, 3)}: {seasonalHeight(t, length)}
+                          {seasonalHeight(t, length)}
                         </>
                       )}
                       {t.species?.toxic.toxic === true && <strong class="hazard"> · Toxic</strong>}
@@ -339,11 +397,13 @@ export function Side() {
                       ))}
                     </span>
                     <span>
-                      {length((t.left + t.right) / 2)} from A
+                      {fmtFtIn((t.left + t.right) / 2, units)} from A
                       <small>
-                        {t.height === null
-                          ? 'Height not known'
-                          : `${length(t.height)}${t.state === 'block' ? ' high' : ' at maturity'}`}
+                        {t.species?.size.height
+                          ? `${length(t.species.size.height)} at maturity`
+                          : t.height === null
+                            ? 'Height not known'
+                            : `${length(t.height)} high`}
                       </small>
                     </span>
                   </div>

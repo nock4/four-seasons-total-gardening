@@ -68,7 +68,7 @@ export function herb(c: Brush, item: Silhouette, w: number, h: number, seed: num
       c.beginPath();
       c.moveTo(j, 0);
       c.quadraticCurveTo(tip * 0.4 - 6, -rise, bend, -rise * 0.72);
-      c.quadraticCurveTo(tip * 0.5, -rise * 0.91, j + 5, 0);
+      c.quadraticCurveTo(tip * 0.54 + 4, -rise * 0.84, j + 9, 0);
       c.fill();
     }
   }
@@ -76,7 +76,7 @@ export function herb(c: Brush, item: Silhouette, w: number, h: number, seed: num
     const x = j * 16,
       y = (head ? depth : 0) - (j === 0 ? 100 : 85 - 5 * Math.abs(j) + 7 * Math.sin(j * 3 + seed));
     c.strokeStyle = shade;
-    c.lineWidth = Math.min(5, Math.max(1.8, 65 / w));
+    c.lineWidth = Math.min(8, Math.max(3.5, 140 / w));
     c.beginPath();
     c.moveTo(x * 0.18, 0);
     c.quadraticCurveTo(x * 1.08, y * 0.53, x, y);
@@ -87,7 +87,7 @@ export function herb(c: Brush, item: Silhouette, w: number, h: number, seed: num
         c.translate(x * (0.18 + 0.27 * n), y * n * 0.19);
         c.scale((j + n) % 2 ? -1 : 1, 1);
         c.fillStyle = n % 2 ? shade : colour;
-        c.fill(new Path2D('M0 0Q6 -12 17 -10L13 -4L8 -1Z'));
+        c.fill(new Path2D('M0 0Q4 -15 20 -13L16 -5L9 1Z'));
         c.restore();
       }
     }

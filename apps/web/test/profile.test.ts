@@ -3,6 +3,7 @@ import { contextFromPack } from '@fstg/engine';
 import { objects, rules, species, styles } from '@fstg/region-us-mi-se';
 import type { Project } from '@fstg/schemas';
 import demo from '../src/demo-yard.json';
+import { labelRail } from '../src/app/sideArt';
 import { seasonalHeight, profile, profileState, fitProfile, type Cut } from '../src/core/profile';
 const ctx = contextFromPack(species, rules, styles, objects);
 const plants = new Map(species.map((s) => [s.id, s]));
@@ -55,8 +56,10 @@ it('uses one scale and keeps mature dimensions, opening a gap for collapsed stem
   expect(result.items[0]).toMatchObject({ height: s.size.height, spread: s.size.spread });
   const { x, scale } = fitProfile(result, 550, 200);
   expect(x(3) - x(2)).toBeCloseTo(scale);
-  expect(scale).toBeGreaterThan(50);
-  expect(fitProfile({ ...result, length: 100 }, 550, 200).scale).toBe(scale);
+  expect(scale).toBe(50);
+  const long = fitProfile({ ...result, length: 100 }, 550, 200);
+  expect(long.x(0)).toBeGreaterThanOrEqual(0);
+  expect(long.x(100)).toBeCloseTo(550);
   expect(result.gaps).toHaveLength(2);
   expect(profile(p, ctx, plants, { ...cut, month: 1 })!.gaps).toEqual([{ left: 0, right: 10 }]);
 });
@@ -69,6 +72,7 @@ it('never labels a missing or collapsed winter plant with a current height', () 
         spread: 1,
         left: 0,
         right: 1,
+        species: plants.get(id),
         state: profileState(plants.get(id), 1),
       },
       (n) => `${n} m`,
@@ -77,6 +81,31 @@ it('never labels a missing or collapsed winter plant with a current height', () 
   expect(describe('missing')).toBe('not known');
   expect(describe('swamp-milkweed')).toBe('standing, ~1 m');
   expect(describe('red-maple')).toBe('bare, ~1 m');
+});
+it('fans coincident crossings into one bounded rail without shared leaders', () => {
+  const items = Array.from({ length: 100 }, (_, i) => ({
+    left: i * 0.1,
+    right: i * 0.1 + 0.2,
+    height: 1,
+    spread: 0.2,
+    kind: 'plant' as const,
+    state: 'green' as const,
+  }));
+  const { placed, y } = labelRail(
+    { length: 11, month: 7, band: 1, items, gaps: [] },
+    (m) => m * 30,
+    30,
+    300,
+    180,
+  );
+  expect(y).toBe(-56);
+  expect(placed.length).toBeGreaterThan(9);
+  for (const [i, l] of placed.entries()) {
+    expect(l.at).toBeGreaterThanOrEqual(i ? placed[i - 1]!.at + 26 : 0);
+    expect(l.at).toBeLessThanOrEqual(300);
+    expect(Math.abs(l.at - l.anchor)).toBeLessThanOrEqual(13);
+    if (i) expect(l.anchor).toBeGreaterThan(placed[i - 1]!.anchor);
+  }
 });
 it('distinguishes missing records from winter evidence and bloom', () => {
   for (const [id, state] of [
