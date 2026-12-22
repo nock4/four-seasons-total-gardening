@@ -31,7 +31,7 @@ export function addStep(s: PlanSession, input: unknown, data: AiData) {
     Object.keys(step).some((k) => !['note', 'commands'].includes(k))
   )
     throw Error('Give each step a note and commands.');
-  const parsed = parseReply(JSON.stringify(step), s.project, data);
+  const parsed = parseReply(JSON.stringify(step), s.project, data, 'advance');
   if (!parsed.ok) throw Error(parsed.errors.join(' '));
   return advance(s, { note: step.note, commands: parsed.commands }, data.ctx);
 }
