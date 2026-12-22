@@ -11,6 +11,7 @@ import {
 import type { EvidenceClaim } from '../src/evidence';
 import { listSidecars } from '../src/evidence';
 import { loadRights } from '../src/rights';
+import { classify } from '../src/proposals';
 import { rollbackRun } from '../src/run';
 import { validateEvidence } from '../src/validate';
 import { fixtureSandbox, tempDir } from './helpers';
@@ -36,6 +37,33 @@ describe('reviewer', () => {
 
 describe('mapClaim', () => {
   const claim = (field: string, v: unknown) => ({ field, normalizedValue: v }) as EvidenceClaim;
+  const cited = (field: string, v: unknown): EvidenceClaim => ({
+    ...claim(field, v),
+    state: 'pending',
+    packProvenance: 'estimate',
+    citations: [{ url: 'https://example.org/plant', accessed: '2026-12-22' }],
+  });
+  it('maps only cited flower names to swatches, preserving the name for review', () => {
+    for (const path of ['bloom.colour', 'bloom.accentColour']) {
+      expect(mapClaim(cited(path, 'yellow'))).toMatchObject({
+        path,
+        value: '#e8c547',
+        mapped: expect.stringContaining('yellow'),
+      });
+      for (const bad of ['#e8c547', 'constructor', 'golden', null, ['red']])
+        expect(mapClaim(cited(path, bad))).toHaveProperty('skip');
+      expect(mapClaim(claim(path, 'red'))).toHaveProperty('skip');
+    }
+  });
+  it('distinguishes unknown retention from a positive claim and protects sourced values', () => {
+    const path = 'appearance.winterInterest';
+    const clear = cited(path, null);
+    expect(classify(clear)).toBe('estimate->unknown');
+    expect(mapClaim(clear)).toMatchObject({ path, value: null });
+    expect(mapClaim({ ...clear, packProvenance: 'sourced' })).toHaveProperty('skip');
+    expect(mapClaim(cited(path, 'standing stems'))).toEqual({ path, value: 'standing stems' });
+    expect(mapClaim(cited(path, 'unknown'))).toHaveProperty('skip');
+  });
   it('maps scale words and records the mapping', () => {
     expect(mapClaim(claim('soil.salt', 'none'))).toMatchObject({ path: 'soil.salt', value: 'low' });
     expect(mapClaim(claim('soil.salt', 'none'))).toHaveProperty('mapped');

@@ -1,0 +1,90 @@
+{
+  "schema": "fstg.data-loop.apply-log",
+  "version": 1,
+  "file": "regions/us-mi-se/data-loop/proposals/2026-12-22-form.json",
+  "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+  "auto": true,
+  "at": "2026-12-22T15:03:30.004Z",
+  "counts": { "applied": 8, "alreadyApplied": 0, "skipped": 0 },
+  "outcomes": [
+    {
+      "kind": "trait",
+      "speciesId": "red-maple",
+      "field": "bloom.colour",
+      "claimId": "0e251838dd46d06d",
+      "result": "applied",
+      "reason": "bloom.colour",
+      "before": "#526e50",
+      "after": "#b8322a"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "ninebark",
+      "field": "bloom.colour",
+      "claimId": "35aa0204219f97e7",
+      "result": "applied",
+      "reason": "bloom.colour",
+      "before": "#70936a",
+      "after": "#f1dcdc"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "wild-columbine",
+      "field": "bloom.colour",
+      "claimId": "24fa8455ff8a0a19",
+      "result": "applied",
+      "reason": "bloom.colour",
+      "before": "#d9503f",
+      "after": "#b8322a"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "wild-columbine",
+      "field": "bloom.accentColour",
+      "claimId": "97fa35555c097bb9",
+      "result": "applied",
+      "reason": "bloom.accentColour",
+      "after": "#e8c547"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "prairie-dropseed",
+      "field": "bloom.colour",
+      "claimId": "279ebb549c414e77",
+      "result": "applied",
+      "reason": "bloom.colour",
+      "before": "#e5d995",
+      "after": "#b38478"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "little-bluestem",
+      "field": "bloom.colour",
+      "claimId": "41e9f03be67537ac",
+      "result": "applied",
+      "reason": "bloom.colour",
+      "before": "#cda272",
+      "after": "#906573"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "fox-sedge",
+      "field": "appearance.winterInterest",
+      "claimId": "141d078a89b7cd57",
+      "result": "applied",
+      "reason": "appearance.winterInterest",
+      "before": "standing stems and seed heads",
+      "after": null
+    },
+    {
+      "kind": "trait",
+      "speciesId": "pennsylvania-sedge",
+      "field": "appearance.winterInterest",
+      "claimId": "f870742792c59acc",
+      "result": "applied",
+      "reason": "appearance.winterInterest",
+      "before": "standing stems and seed heads",
+      "after": null
+    }
+  ]
+}

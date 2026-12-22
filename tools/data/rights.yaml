@@ -238,6 +238,19 @@ datasets:
     status: use
     exclude: copied prose from the cited pages (facts in our own words only)
     credit: Four Seasons Total Gardening garden dossiers (2026-12), each fact citing its own sources.
+  - id: fstg-plant-form-2026-12
+    title: FSTG plant form review (project-authored facts with citations)
+    publisher: Four Seasons Total Gardening contributors
+    version: 2026-12-22
+    access: archive
+    url: https://github.com/nock4/four-seasons-total-gardening/blob/main/regions/us-mi-se/evidence/plant-form-review.md
+    license: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+    fields: [bloom.colour, bloom.accentColour, appearance.winterInterest]
+    geography: Southeast Michigan garden use
+    status: use
+    exclude: third-party text, images and datasets; only our compiled facts
+    credit: Four Seasons Total Gardening plant form review (2026-12-22), individual references in evidence.
   # Plant photos (images only; never used for trait values).
   - id: inaturalist-photos
     title: iNaturalist observation photos (research grade, CC0 / CC BY only)

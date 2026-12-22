@@ -6,6 +6,53 @@
   "conceptId": "wcvp:229630",
   "claims": [
     {
+      "claimId": "f870742792c59acc",
+      "taxon": "Carex pensylvanica",
+      "conceptId": "wcvp:229630",
+      "field": "appearance.winterInterest",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f237",
+      "recordId": "plant-form-review.md card 18",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": null,
+      "normalizedValue": null,
+      "unit": null,
+      "scope": "Winter retention unverified",
+      "method": "Missouri describes spring flowering and leaf habit, not winter retention of stems or heads.",
+      "packValue": "standing stems and seed heads",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 18",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": null,
+        "valueB": null
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "citations": [
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f237",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json appearance.winterInterest; winter retention unverified; remove estimate (unknown)",
+        "auto": true
+      }
+    },
+    {
       "claimId": "c2c8764880cd8813",
       "taxon": "Carex pensylvanica",
       "conceptId": "wcvp:229630",
@@ -46,6 +93,12 @@
       "runId": "2026-12-16-us-mi-se",
       "at": "2026-12-16",
       "added": ["c2c8764880cd8813"],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["f870742792c59acc"],
       "changed": []
     }
   ]

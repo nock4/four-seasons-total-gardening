@@ -1145,7 +1145,7 @@
         9,
         10
       ],
-      "colour": "#cda272",
+      "colour": "#906573",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -1244,6 +1244,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "41e9f03be67537ac",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "purple-bronze → #906573 (display swatch)"
       }
     }
   },
@@ -2407,8 +2415,9 @@
         5,
         6
       ],
-      "colour": "#d9503f",
-      "src": "fstg-kit"
+      "colour": "#b8322a",
+      "src": "fstg-kit",
+      "accentColour": "#e8c547"
     },
     "appearance": {
       "winterColour": "#9a8a70",
@@ -2485,6 +2494,22 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:47.951Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "24fa8455ff8a0a19",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "red → #b8322a (display swatch)"
+      },
+      "bloom.accentColour": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "97fa35555c097bb9",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "yellow → #e8c547 (display swatch)"
       }
     },
     "conservation": {
@@ -3150,7 +3175,7 @@
         8,
         9
       ],
-      "colour": "#e5d995",
+      "colour": "#b38478",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -3236,6 +3261,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "279ebb549c414e77",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "pink-brown → #b38478 (display swatch)"
       }
     }
   },
@@ -3689,8 +3722,7 @@
     },
     "appearance": {
       "winterColour": "#b39c68",
-      "src": "fstg-kit",
-      "winterInterest": "standing stems and seed heads"
+      "src": "fstg-kit"
     },
     "wildlife": {
       "pollinators": "low",
@@ -3726,7 +3758,6 @@
     "estimated": [
       "water.drought",
       "water.flood",
-      "appearance.winterInterest",
       "seasons"
     ],
     "render": {
@@ -3771,6 +3802,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "appearance.winterInterest": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "141d078a89b7cd57",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "winter retention unverified; remove estimate (unknown)"
       }
     }
   },
@@ -6352,7 +6391,7 @@
         3,
         4
       ],
-      "colour": "#526e50",
+      "colour": "#b8322a",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -6450,6 +6489,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "0e251838dd46d06d",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "red → #b8322a (display swatch)"
       }
     }
   },
@@ -7469,7 +7516,7 @@
         5,
         6
       ],
-      "colour": "#70936a",
+      "colour": "#f1dcdc",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -7561,6 +7608,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-20T07:04:18.351Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "35aa0204219f97e7",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "pink-white → #f1dcdc (display swatch)"
       }
     }
   },
@@ -10339,8 +10394,7 @@
     },
     "appearance": {
       "winterColour": "#a7a27a",
-      "src": "fstg-kit",
-      "winterInterest": "standing stems and seed heads"
+      "src": "fstg-kit"
     },
     "wildlife": {
       "pollinators": "low",
@@ -10376,7 +10430,6 @@
     "estimated": [
       "water.drought",
       "water.flood",
-      "appearance.winterInterest",
       "seasons"
     ],
     "render": {
@@ -10397,7 +10450,17 @@
         "look": "dormant-standing"
       }
     ],
-    "review": "unreviewed"
+    "review": "unreviewed",
+    "traitReview": {
+      "appearance.winterInterest": {
+        "src": "fstg-plant-form-2026-12",
+        "claimId": "f870742792c59acc",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T15:03:30.004Z",
+        "auto": true,
+        "mapped": "winter retention unverified; remove estimate (unknown)"
+      }
+    }
   },
   {
     "schema": "fstg.species",

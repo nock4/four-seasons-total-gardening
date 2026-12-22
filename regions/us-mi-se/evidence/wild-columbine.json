@@ -6,6 +6,100 @@
   "conceptId": "wcvp:2644676",
   "claims": [
     {
+      "claimId": "97fa35555c097bb9",
+      "taxon": "Aquilegia canadensis",
+      "conceptId": "wcvp:2644676",
+      "field": "bloom.accentColour",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://canr.msu.edu/nativeplants/plant_facts/columbine",
+      "recordId": "plant-form-review.md card 15",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": "yellow",
+      "normalizedValue": "yellow",
+      "unit": null,
+      "scope": "Flower colour only",
+      "method": "MSU names yellow on the same flower as red.",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 15",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": "yellow",
+        "valueB": "yellow"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://canr.msu.edu/nativeplants/plant_facts/columbine",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json bloom.accentColour; yellow → #e8c547 (display swatch)",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "24fa8455ff8a0a19",
+      "taxon": "Aquilegia canadensis",
+      "conceptId": "wcvp:2644676",
+      "field": "bloom.colour",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://canr.msu.edu/nativeplants/plant_facts/columbine",
+      "recordId": "plant-form-review.md card 15",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": "red",
+      "normalizedValue": "red",
+      "unit": null,
+      "scope": "Flower colour only",
+      "method": "MSU names red and yellow on one flower. Red is the primary display choice.",
+      "packValue": "#d9503f",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 15",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": "red",
+        "valueB": "red"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://canr.msu.edu/nativeplants/plant_facts/columbine",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json bloom.colour; red → #b8322a (display swatch)",
+        "auto": true
+      }
+    },
+    {
       "claimId": "77079dd096468848",
       "taxon": "Aquilegia canadensis",
       "conceptId": "wcvp:2644676",
@@ -93,6 +187,18 @@
       "runId": "2026-12-16-joins-us-mi-se",
       "at": "2026-12-16",
       "added": ["ab09ca01932a0def", "77079dd096468848"],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["24fa8455ff8a0a19"],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["97fa35555c097bb9"],
       "changed": []
     }
   ]

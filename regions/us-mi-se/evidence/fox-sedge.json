@@ -6,6 +6,53 @@
   "conceptId": "wcvp:232159",
   "claims": [
     {
+      "claimId": "141d078a89b7cd57",
+      "taxon": "Carex vulpinoidea",
+      "conceptId": "wcvp:232159",
+      "field": "appearance.winterInterest",
+      "source": "fstg-plant-form-2026-12",
+      "sourceTitle": "FSTG plant form review (project-authored facts with citations)",
+      "release": "2026-12-22",
+      "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=g760",
+      "recordId": "plant-form-review.md card 09",
+      "accessed": "2026-12-22",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d7e619655bd5ab1a7b3d4ab417b56dd32ad4698d28089aaca4bc49f6ecc9debf",
+      "quotedValue": null,
+      "normalizedValue": null,
+      "unit": null,
+      "scope": "Winter retention unverified",
+      "method": "Missouri reports brief head persistence. Neither winter heads nor standing stems verified.",
+      "packValue": "standing stems and seed heads",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Plant form review, card 09",
+        "extractorB": "Cited publication recheck (manual reading)",
+        "agree": true,
+        "valueA": null,
+        "valueB": null
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "citations": [
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=g760",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json appearance.winterInterest; winter retention unverified; remove estimate (unknown)",
+        "auto": true
+      }
+    },
+    {
       "claimId": "38374f67af8aa8b8",
       "taxon": "Carex vulpinoidea",
       "conceptId": "wcvp:232159",
@@ -219,6 +266,12 @@
         "393335b61047f915",
         "93fb2beb0317983b"
       ],
+      "changed": []
+    },
+    {
+      "runId": "2026-12-22-form",
+      "at": "2026-12-22T14:18:47.263Z",
+      "added": ["141d078a89b7cd57"],
       "changed": []
     }
   ]
