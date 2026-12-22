@@ -305,8 +305,9 @@ export function FirstRun() {
         {step === 'loading' && (
           <section class="fr-loading" aria-busy="true">
             <p role="status">Loading the aerial photo…</p>
+            <progress aria-label="Aerial photo" />
             <PlotPicker apply={usePlot} alternative />
-            <button onClick={toDrawings}>Pick a lot size instead</button>
+            <button onClick={toDrawings}>Choose a lot size</button>
           </section>
         )}
 
@@ -315,10 +316,8 @@ export function FirstRun() {
             <h1 class="fr-title">Which lot is closest to yours?</h1>
             {retryAt && (
               <div class="fr-note">
-                <span role="status">Aerial photo didn't load</span>{' '}
-                <button class="link" onClick={() => void loadPhoto(retryAt)}>
-                  Retry
-                </button>
+                <span role="status">Aerial photo didn't load</span>
+                <button onClick={() => void loadPhoto(retryAt)}>Retry</button>
               </div>
             )}
             <PlotPicker apply={usePlot} alternative />

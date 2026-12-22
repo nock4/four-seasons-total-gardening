@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import { bbox } from '@fstg/engine';
 import {
+  prepLabel,
   phaseBeds,
   phaseCommand,
   savedSchedule,
@@ -13,12 +14,7 @@ import {
 import { costRange } from '../core/units';
 import { ctx, speciesById, useStore, run, setState, getState } from './store';
 import './phases.css';
-const prepDate = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+
 export const tint = (year: number) =>
   ['#e5ad38', '#739cc3', '#db837b', '#71ae91', '#ac90c2'][(year - 1) % 5]!;
 export function useYears() {
@@ -62,7 +58,7 @@ export function Phases() {
         moves: [],
       },
   );
-  const { years, warning } = split(beds, s),
+  const { years } = split(beds, s),
     valid = validLimits(s);
   const [x, y, r, t] = bbox(p.site.lot);
   function field(k: 'budget' | 'hours' | 'startYear', text: string) {
@@ -130,9 +126,12 @@ export function Phases() {
               </select>
             </label>
           </div>
+          {s.moves.length > 0 && (
+            <p class="no-print">Changing these settings resets your bed moves.</p>
+          )}
           <p>
-            Each year includes fall prep and spring planting. We use the high plant price and add
-            material costs only when you choose a prep method.
+            The budget uses the high end of the range. Prep materials count only when you choose a
+            prep method.
           </p>
           <details>
             <summary>How we estimate hours</summary>Allow 2 hours per 100 sq ft for prep, then 5
@@ -170,8 +169,6 @@ export function Phases() {
             <p>Plant a bed or choose a prep method first.</p>
           ) : (
             <>
-              <p class="no-print">Changing limits or priority resets bed moves.</p>
-              {warning && <p>Beds stay together. Draw smaller beds or raise the limit.</p>}
               {years.map((a) => (
                 <article
                   key={a.year}
@@ -198,17 +195,23 @@ export function Phases() {
                     {a.count.toLocaleString('en-US')} plants in the plan ·{' '}
                     {Math.round(a.ft).toLocaleString('en-US')} sq ft · Plant May–June
                   </p>
-                  {s.budget > 0 && a.high > s.budget && (
-                    <strong>
-                      ${Math.ceil(a.high - s.budget).toLocaleString('en-US')} over your $
-                      {s.budget.toLocaleString('en-US')} limit (high estimate)
-                    </strong>
-                  )}
-                  {s.hours > 0 && a.hours > s.hours && (
-                    <strong>
-                      {(a.hours - s.hours).toLocaleString('en-US')} h over your{' '}
-                      {s.hours.toLocaleString('en-US')} h limit
-                    </strong>
+                  {a.over && (
+                    <p class="phase-over">
+                      {s.budget > 0 && a.high > s.budget && (
+                        <strong>
+                          ${Math.ceil(a.high - s.budget).toLocaleString('en-US')} over your $
+                          {s.budget.toLocaleString('en-US')} limit (high estimate)
+                        </strong>
+                      )}
+                      {s.hours > 0 && a.hours > s.hours && (
+                        <strong>
+                          {(a.hours - s.hours).toLocaleString('en-US')} h over your{' '}
+                          {s.hours.toLocaleString('en-US')} h limit
+                        </strong>
+                      )}
+                      {a.beds.some((b) => b.over) &&
+                        'Beds stay together. Draw smaller beds or raise the limit.'}
+                    </p>
                   )}
                   {a.beds.map((b) => (
                     <div
@@ -220,7 +223,7 @@ export function Phases() {
                         <span class="phase-bed-name" title={b.name}>
                           {b.name}
                         </span>
-                        <small>Start prep {prepDate.format(new Date(b.start))}</small>
+                        <small>{prepLabel(b.start, b.method)}</small>
                       </span>
                       <select
                         class="no-print"

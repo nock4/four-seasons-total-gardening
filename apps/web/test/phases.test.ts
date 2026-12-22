@@ -29,7 +29,20 @@ it('includes private plants in phase prices without adding them to the shared pa
   expect(result[0]).toMatchObject({ count: 1, low: plant.cost.low, high: plant.cost.high });
   expect(ctx.species[id]).toBeUndefined();
 });
-import { phaseCommand, savedSchedule } from '../src/core/phases';
+import { phaseCommand, prepLabel, savedSchedule } from '../src/core/phases';
+
+it('keeps today’s prep date and moves missed seasonal treatments to a valid window', () => {
+  const winter = new Date(2026, 11, 22);
+  expect(prepLabel('2026-10-15', '', winter)).toBe('Prep this spring before planting');
+  expect(prepLabel('2026-10-15', 'sheet', winter)).toBe(
+    'Next prep: Oct 15, 2027. Plan to plant in May 2028.',
+  );
+  expect(prepLabel('2026-07-01', 'solar', winter)).toContain('Jul 1, 2027');
+  expect(prepLabel('2026-10-15', 'winter', new Date(2026, 9, 15, 23))).toBe(
+    'Start prep Oct 15, 2026',
+  );
+  expect(prepLabel('2027-04-01', '', winter)).toBe('Start prep Apr 1, 2027');
+});
 import { openSession, applyCommands, undo } from '../src/core/session';
 it('undo restores the exact plan and site after scheduling', () => {
   const result = applyCommands(openSession(p, ctx), [phaseCommand(s)], 'Phase plan', ctx);

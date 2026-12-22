@@ -12,6 +12,7 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
       speciesId: 'christmas-fern',
       at: [3 + (i % 20) * 2, 4 + Math.floor(i / 20) * 3],
     });
+  await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
   await page.goto('/');
   await page.getByTestId('start-import-input').setInputFiles({
     name: 'yard.fstg.json',
@@ -39,7 +40,11 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
     '$1,700 over your $1,000 limit (high estimate)',
   );
   await expect(sheet).not.toContainText('exceeds the yearly limit');
-  await expect(sheet).toContainText('Draw smaller beds');
+  await expect(sheet.locator('.phase-over')).toContainText('Beds stay together. Draw smaller beds');
+  await expect(sheet).toContainText('Prep this spring before planting');
+  await expect(sheet).not.toContainText('Oct 15, 2026');
+  await expect(sheet).not.toContainText('resets');
+  await expect(sheet).toContainText('high end of the range');
   // Schibsted's tabular punctuation takes a full digit even with no extra spaces.
   const widths = await sheet.evaluate(async (el) => {
     await document.fonts.ready;

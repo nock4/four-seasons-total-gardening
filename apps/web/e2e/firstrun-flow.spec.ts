@@ -300,6 +300,9 @@ test('aerial map image failure offers a retry without another address lookup', a
   await page.getByLabel('Your address').fill('Fictional park');
   await page.getByRole('button', { name: 'Show my yard' }).click();
   await expect(page.getByText('Loading the aerial photo…')).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: 'Aerial photo' })).toBeVisible();
+  await expect(page.locator('.fr-loading').getByText('Use a plot plan instead')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Choose a lot size' })).toBeVisible();
   resume();
   const image = page.getByTestId('fr-map').locator('image');
   await expect(image).toBeVisible();
@@ -307,7 +310,9 @@ test('aerial map image failure offers a retry without another address lookup', a
   await image.evaluate((el) => el.setAttribute('href', 'data:image/png,invalid'));
   await expect(page.getByText("Aerial photo didn't load")).toBeVisible();
   await expect(image).toHaveCount(0);
-  await page.getByRole('button', { name: 'Retry' }).click();
+  const retry = page.getByRole('button', { name: 'Retry' });
+  await expect(retry).toHaveCSS('border-top-style', 'solid');
+  await retry.click();
   await expect(image).toBeVisible();
   await expect(page.locator('.fr-map-loading')).toHaveCount(0);
   expect(net.lookups).toBe(1);

@@ -142,10 +142,42 @@ button.big {
 .fr-privacy {
   margin-top: 18px;
 }
+.firstrun .fr-inner:has(.fr-loading) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin-block: 0;
+}
 .fr-loading {
+  flex: 1;
   display: grid;
-  justify-items: start;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
   gap: 12px;
+  padding-block: 32px;
+}
+.fr-loading p {
+  margin: 0;
+}
+.fr-loading progress {
+  accent-color: var(--sage-ink);
+  height: 6px;
+  width: 10rem;
+  margin-bottom: 12px;
+}
+.fr-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.fr-note button {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+  padding-inline: 16px;
 }
 .fr-map-loading {
   position: absolute;
