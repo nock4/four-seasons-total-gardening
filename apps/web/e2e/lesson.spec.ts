@@ -70,7 +70,7 @@ test('practice the six actions in the demo without touching another garden', asy
   await tap(button('Explore the demo yard'));
   await settlePlan(page);
   const before = await own(page, true);
-  await expect(page.getByTestId('month-legend')).toContainText(/\d+ species lacks? winter data/);
+  await expect(page.getByTestId('month-legend')).toContainText(/\d+ without winter data/);
   await expect(button('Fit to screen')).toBeVisible();
   await expect(button('Grid')).toBeVisible();
   if (phone) {

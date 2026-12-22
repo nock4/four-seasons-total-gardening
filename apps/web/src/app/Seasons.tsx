@@ -96,7 +96,7 @@ export function SeasonBar({
               <span key={state}>
                 <i aria-hidden="true" class={`swatch-${state}`} />
                 {state === 'unknown' && [12, 1, 2].includes(month)
-                  ? `${n} ${n === 1 ? 'species lacks' : 'species lack'} winter data`
+                  ? `${n} without winter data`
                   : `${stateNames[state]} (${n})`}
               </span>
             );
