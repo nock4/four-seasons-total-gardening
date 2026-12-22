@@ -70,7 +70,7 @@ export function distantHedge() {
     const a = ((i % n) * 2 * Math.PI) / n;
     // Sample the upper envelope of overlapping rounded crowns at 260 m.
     // The ground stays level. Wrap tree indices, not just the sample angle.
-    const trees = 128,
+    const trees = 155,
       x = ((i % n) * trees) / n;
     let top = 14,
       v = 0.17;
@@ -80,7 +80,7 @@ export function distantHedge() {
       const evergreen = id % 23 === 9;
       const crown = evergreen
         ? Math.max(0, 1 - 2.4 * d)
-        : Math.sqrt(Math.max(0, 1 - (d / 0.78) ** 2));
+        : Math.sqrt(Math.max(0, 1 - (d / 0.67) ** 2));
       const y = 12 + (evergreen ? 11 : 7 + 2 * Math.sin(id * 17) + 1.3 * Math.cos(id * 5)) * crown;
       if (y > top) {
         top = y;
@@ -90,12 +90,12 @@ export function distantHedge() {
     top = (top + 0.25 * Math.cos(593 * a)) / 260;
     for (const [y, alpha] of [
       [0, 0],
-      [top * 0.38, 0.4],
-      [top - 0.006, 0.55],
+      [top * 0.55, 0.28],
+      [top - 0.004, 0.59],
       [top, 0],
     ] as const) {
       positions.push(Math.cos(a), y, Math.sin(a));
-      colours.push(v * 0.75, v * 1.16, v * 0.92, alpha);
+      colours.push(v * 0.61, v * 1.32, v * 0.77, alpha);
     }
     if (i < n)
       for (const j of [4 * i, 4 * i + 1, 4 * i + 2])

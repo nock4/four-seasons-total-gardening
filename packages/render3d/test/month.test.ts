@@ -34,7 +34,26 @@ it('separates early flowers from leaf-out', () => {
   expect(monthLook(by('red-maple'), 11).bare).toBe(true);
   expect(monthLook(by('little-bluestem'), 11).tint).toBe(colours['reddish bronze']);
   expect(monthLook(by('prairie-dropseed'), 11).tint).toBe(colours.copper);
-  expect(monthLook(by('little-bluestem'), 3)).toMatchObject({ litter: true, tint: colours.tan });
+  expect(monthLook(by('little-bluestem'), 3)).toMatchObject({
+    litter: false,
+    standing: true,
+    heads: true,
+    tint: colours.tan,
+  });
+  expect(monthLook(by('orange-coneflower'), 3)).toMatchObject({ standing: true, heads: false });
+  expect(monthLook(by('sweet-black-eyed-susan'), 3).standing).toBe(false);
+  expect(
+    monthLook(
+      {
+        ...by('prairie-dropseed'),
+        seasons: [
+          { name: 'January', month: 1, look: 'dormant-standing' },
+          { name: 'March', month: 3, look: 'collapsed' },
+        ],
+      },
+      3,
+    ),
+  ).toMatchObject({ standing: false, heads: false });
   expect(monthLook(by('trout-lily'), 7).litter).toBe(true);
   expect(monthLook({ ...by('red-maple'), id: 'unlisted' }, 9).tint).toBe('#88877c');
 });
@@ -99,7 +118,7 @@ it.each(cards)('%s separates foliage, flowers and heads for all twelve months', 
     expect(state.inBloom).toBe(s.bloom.months.includes(m));
     if (!state.inBloom) expect(state.flower).toBeNull();
     if (state.heads) {
-      expect([12, 1, 2]).toContain(m);
+      expect([12, 1, 2, 3]).toContain(m);
       expect(s.appearance.winterInterest).toBe('standing stems and seed heads');
     }
     if (id === 'butterfly-milkweed')

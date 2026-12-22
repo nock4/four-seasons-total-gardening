@@ -1,4 +1,33 @@
 {
-  "forb": { "estimate": true, "leaves": 13, "stems": 4, "leafWidth": 0.105, "headRadius": 0.055 },
-  "spike": { "estimate": true, "tiers": 10, "sides": 5 }
+  "forb": {
+    "estimate": true,
+    "leaves": 13,
+    "stems": 4,
+    "leafWidth": 0.105,
+    "headRadius": 0.055
+  },
+  "spike": {
+    "estimate": true,
+    "tiers": 17,
+    "sides": 3,
+    "core": 0.47
+  },
+  "march": {
+    "estimate": true,
+    "retainDormantStanding": true
+  },
+  "rays": {
+    "estimate": true,
+    "disc": "#452817",
+    "drop": 0.41,
+    "yellow": "#e7a41e"
+  },
+  "showyGoldenrod": {
+    "estimate": true,
+    "petal": "#edb82b"
+  },
+  "bunch": {
+    "estimate": true,
+    "taper": 1.55
+  }
 }

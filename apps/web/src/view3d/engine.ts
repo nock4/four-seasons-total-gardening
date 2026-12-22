@@ -228,12 +228,12 @@ export class Viewer {
     this.direction.copy(bearing(d));
     const warm = THREE.MathUtils.smoothstep(22 - d.elevation, 0, 17);
     this.gain.value = warm;
-    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffc996'), warm);
-    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
-    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ffe8cd'), warm);
-    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d8bfa4'), warm);
-    this.hemi.intensity = 1.83 - warm * 0.39;
-    this.haze.color.set('#deebf5').lerp(new THREE.Color('#efd4ae'), warm);
+    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffd2a1'), warm);
+    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 2.45;
+    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#e9edff'), warm);
+    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d3c6b6'), warm);
+    this.hemi.intensity = 2.12 - warm * 0.93;
+    this.haze.color.set('#deebf5').lerp(new THREE.Color('#ffce98'), warm);
     this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
     const radius = Math.max(34, r * 1.1);

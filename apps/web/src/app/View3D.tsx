@@ -311,7 +311,7 @@ export function View3D() {
               checked={scenery}
               onChange={(e) => setScenery(e.currentTarget.checked)}
             />{' '}
-            Estimated house details and nearby roofs
+            Estimated house details and tree line
           </label>
           <p>Plant shapes and movement are estimates. Scenery stays out of design checks.</p>
           <p>

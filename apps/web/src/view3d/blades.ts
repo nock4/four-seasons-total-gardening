@@ -50,7 +50,7 @@ export function blades(
       'varying float back; uniform float warmth;\n' +
       shader.fragmentShader.replace(
         '#include <opaque_fragment>',
-        `outgoingLight+=diffuseColor.rgb*vec3(.62,.46,.19)*back*warmth;
+        `outgoingLight+=diffuseColor.rgb*vec3(1.02,.77,.29)*back*warmth;
  #include <opaque_fragment>`,
       );
   };

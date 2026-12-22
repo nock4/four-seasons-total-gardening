@@ -34,7 +34,7 @@ export function cutout(model: T.Mesh) {
     ctx.beginPath();
     ctx.rect(0, 0, 256, 256);
     ctx.clip();
-    ctx.lineWidth = 1.05;
+    ctx.lineWidth = !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
     for (const k of order) {
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
       ctx.beginPath();
@@ -73,7 +73,7 @@ export function cutout(model: T.Mesh) {
       emissiveMap: map,
       emissive: 0x777777,
       side: T.DoubleSide,
-      alphaTest: 0.13,
+      alphaTest: 0.22,
     }),
   );
   // The horizontal projection is for Orbit only. Seen edge-on it detaches

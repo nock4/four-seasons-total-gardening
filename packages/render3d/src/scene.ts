@@ -632,7 +632,7 @@ export function buildYard(
   for (const l of project.planting.lawn) {
     // Keep the surveyed edge, but break up the flat wedge of turf at eye level.
     const turf = mat(colours.lawn);
-    turf.color.lerp(new THREE.Color(colours.bed), 0.38);
+    turf.color.lerp(new THREE.Color(colours.bed), 0.58);
     turf.onBeforeCompile = (shader) => {
       shader.vertexShader =
         'varying vec2 turfPos;\n' +
@@ -856,7 +856,7 @@ export function buildYard(
       tmpQ.setFromAxisAngle(up, rot);
       const cone = s.id === 'orange-coneflower';
       const width = cone ? rng.range(0.72, 0.88) : sc;
-      if (cone)
+      if (p.detail && !isCarpetSpecies(s))
         tmpQ.multiply(
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(1, 0, 0),
@@ -869,7 +869,13 @@ export function buildYard(
           tmpQ,
           new THREE.Vector3(
             width,
-            cone ? rng.range(0.78, 0.98) : isCarpetSpecies(s) ? 0.5 + 0.5 * sc : sc,
+            cone
+              ? rng.range(0.81, 0.99)
+              : p.detail
+                ? rng.range(0.82, 1)
+                : isCarpetSpecies(s)
+                  ? 0.5 + 0.5 * sc
+                  : sc,
             width,
           ),
         ),
