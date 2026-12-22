@@ -130,7 +130,21 @@ for (const kind of ['png', 'pdf', 'paper'])
     const size = (await map.boundingBox())!;
     await map.click({ position: { x: size.width * 0.48, y: size.height * 0.31 } });
     await expect(page.getByTestId('fr-bed')).toBeVisible();
-    if (kind === 'png') await shot('bed');
+    if (kind === 'png') {
+      const whole = page.getByRole('button', { name: 'Whole drawing' });
+      await expect(whole).toBeVisible();
+      await expect
+        .poll(async () => (await page.locator('.fr-bed').boundingBox())!.width / size.width)
+        .toBeGreaterThan(0.28);
+      await shot('bed');
+      await whole.click();
+      await expect(whole).toBeHidden();
+      const full = await map.getAttribute('viewBox');
+      await map.hover({ position: { x: size.width / 2, y: size.height / 2 } });
+      await page.mouse.wheel(0, -300);
+      await expect(map).not.toHaveAttribute('viewBox', full!);
+      await expect(whole).toBeVisible();
+    }
     await page.getByTestId('fr-next').click();
     for (const name of [/Full sun/, /I don’t know/, /Meadow/, /A little/])
       await page.getByRole('radio', { name }).click();

@@ -229,6 +229,11 @@ export function AskAI() {
   return (
     <section class="ask-ai" aria-label="Ask an AI">
       <h2 class="sr-only">Ask an AI</h2>
+      {import.meta.env.REMOTE_MCP_URL && (
+        <button class="ghost connector-link" onClick={() => setState({ dialog: 'connector' })}>
+          Use it inside Claude or ChatGPT
+        </button>
+      )}
 
       <button
         aria-pressed={big}

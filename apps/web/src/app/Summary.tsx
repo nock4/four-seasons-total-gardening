@@ -175,7 +175,15 @@ export function Summary() {
         </div>
         <section class="sum-save" aria-label="Saving">
           <p class="sum-saveline">
-            <span data-testid="summary-saved">Saved on this {deviceWord()}</span>
+            <span data-testid="summary-saved">
+              {st.saved === 'error'
+                ? "Couldn't save on this device"
+                : st.saved === 'saving'
+                  ? 'Saving…'
+                  : st.driveSnapshot === p
+                    ? `Saved on this ${deviceWord()} and Drive`
+                    : `Saved on this ${deviceWord()}`}
+            </span>
             <span aria-hidden="true">·</span>
             <button class="link" onClick={() => setCopied(saveCopy(p))} data-testid="save-copy">
               Save a copy
@@ -189,6 +197,11 @@ export function Summary() {
               i
             </button>
           </p>
+          {st.driveSnapshot === p && (
+            <p class="small" role="status">
+              To reopen, choose “Open from Google Drive” in Files.
+            </p>
+          )}
           {enabled && (
             <details class="drive-files">
               <summary>Files</summary>

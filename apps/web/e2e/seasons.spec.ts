@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('July shows wild bergamot and Off restores the plan', async ({ page }, info) => {
+test('July shows wild bergamot and All seasons restores the plan', async ({ page }, info) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore the demo yard' }).click();
   const legend = page.getByTestId('month-legend');
@@ -48,7 +48,8 @@ test('July shows wild bergamot and Off restores the plan', async ({ page }, info
       animations: 'disabled',
       scale: 'css',
     });
-  await season.getByRole('button', { name: 'Off', exact: true }).click();
+  if (info.project.name === 'phone') await season.getByLabel('Plan month').selectOption('0');
+  else await season.getByRole('button', { name: 'All seasons', exact: true }).click();
   await expect(legend).toHaveCount(0);
   await expect(page.locator('svg.plan [data-season]')).toHaveCount(0);
 });

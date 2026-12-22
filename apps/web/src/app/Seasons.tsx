@@ -67,6 +67,9 @@ export function SeasonBar({
           ))}
         </select>
         <div class="season-months">
+          <button class="all-seasons" onClick={() => choose(0)} aria-pressed={!month}>
+            All seasons
+          </button>
           {months.map((name, i) => (
             <button
               key={name}
@@ -81,9 +84,6 @@ export function SeasonBar({
         </div>
         <button disabled={!!getState().aiPreview} onClick={() => setState({ winterBed: 0 })}>
           Winter ink
-        </button>
-        <button onClick={() => choose(0)} aria-pressed={!month}>
-          Off
         </button>
       </div>
       {!!month && (

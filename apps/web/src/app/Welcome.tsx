@@ -56,7 +56,7 @@ function Sheet(props: {
 }
 
 /** The short how-to. */
-export function HelpSheet() {
+export function HelpSheet({ connectorOnly = false }: { connectorOnly?: boolean }) {
   const [copyState, setCopyState] = useState('Copy');
   async function copyAddress() {
     try {
@@ -68,41 +68,52 @@ export function HelpSheet() {
   }
   const close = () => setState({ dialog: null });
   return (
-    <Sheet id="help" title="How to use it" onClose={close}>
-      <button class="primary" onClick={() => void import('./Learn').then((m) => m.lessonDemo())}>
-        Take the 2-minute tour
-      </button>
-      <ol class="help-steps">
-        <li>
-          <strong>Start.</strong> Choose Design my yard to place a bed and answer four questions.
-          Pick a ready-made plan to start with a planted example.
-        </li>
-        <li>
-          <strong>Draw your yard</strong> (Site): the lot, house, paving and trees, then where it’s
-          sunny, shady, wet or clay. Tap corners, or type sizes.
-        </li>
-        <li>
-          <strong>Plant</strong>: draw a bed, pick a plant in the Plants tab, then tap or draw in
-          the bed. Plants that suit the spot come first.
-        </li>
-        <li>
-          <strong>Check</strong> Tips and Totals: spacing, sun and soil fit, plant counts, cost and
-          bloom through the year.
-        </li>
-        <li>
-          <strong>See it in 3D</strong>: Plan → 3D. Walk around, tap a plant to read about it.
-        </li>
-        <li>
-          <strong>Ask an AI</strong> (optional): copy your request, paste it into ChatGPT, Claude or
-          Gemini, paste the reply back. You see every change before it happens.
-        </li>
-        <li>
-          <strong>Print</strong>: ⋯ menu → plan sheet, plant list and install sheet.
-        </li>
-      </ol>
+    <Sheet
+      id="help"
+      title={connectorOnly ? 'Use it inside Claude or ChatGPT' : 'How to use it'}
+      onClose={close}
+    >
+      {!connectorOnly && (
+        <>
+          <button
+            class="primary"
+            onClick={() => void import('./Learn').then((m) => m.lessonDemo())}
+          >
+            Take the 2-minute tour
+          </button>
+          <ol class="help-steps">
+            <li>
+              <strong>Start.</strong> Choose Design my yard to place a bed and answer four
+              questions. Pick a ready-made plan to start with a planted example.
+            </li>
+            <li>
+              <strong>Draw your yard</strong> (Site): the lot, house, paving and trees, then where
+              it’s sunny, shady, wet or clay. Tap corners, or type sizes.
+            </li>
+            <li>
+              <strong>Plant</strong>: draw a bed, pick a plant in the Plants tab, then tap or draw
+              in the bed. Plants that suit the spot come first.
+            </li>
+            <li>
+              <strong>Check</strong> Tips and Totals: spacing, sun and soil fit, plant counts, cost
+              and bloom through the year.
+            </li>
+            <li>
+              <strong>See it in 3D</strong>: Plan → 3D. Walk around, tap a plant to read about it.
+            </li>
+            <li>
+              <strong>Ask an AI</strong> (optional): copy your request, paste it into ChatGPT,
+              Claude or Gemini, paste the reply back. You see every change before it happens.
+            </li>
+            <li>
+              <strong>Print</strong>: ⋯ menu → plan sheet, plant list and install sheet.
+            </li>
+          </ol>
+        </>
+      )}
       {import.meta.env.REMOTE_MCP_URL && (
         <section>
-          <h3>Use it inside Claude or ChatGPT</h3>
+          {!connectorOnly && <h3>Use it inside Claude or ChatGPT</h3>}
           <ul>
             <li>Claude: Settings → Connectors → Add custom connector.</li>
             <li>
@@ -124,9 +135,11 @@ export function HelpSheet() {
           </p>
         </section>
       )}
-      <p class="muted small">
-        Undo is always one tap away (↶). Everything saves on this device as you go.
-      </p>
+      {!connectorOnly && (
+        <p class="muted small">
+          Undo is always one tap away (↶). Everything saves on this device as you go.
+        </p>
+      )}
       <div class="row end">
         <button class="primary" onClick={close}>
           Got it

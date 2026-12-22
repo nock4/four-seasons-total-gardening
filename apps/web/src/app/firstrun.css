@@ -664,6 +664,19 @@ button.big {
     line-height: 1.2;
   }
 }
+@media (max-width: 380px) {
+  .topbar .saved {
+    white-space: normal;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  .topbar .tb-actions {
+    gap: 1px;
+  }
+  .topbar .tb-actions button {
+    padding-inline: 6px;
+  }
+}
 .fr-whole svg {
   width: 34px;
   height: 34px;

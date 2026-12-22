@@ -125,11 +125,7 @@ test('create, draw, plant, undo/redo, reload, export/import', async ({ page }) =
   // undo / redo
   await page.getByRole('button', { name: 'Undo' }).click();
   expect((await state(page)).session!.project.planting.drifts).toHaveLength(0);
-  if (test.info().project.name === 'phone') {
-    // narrow screens keep Redo in the project menu
-    await page.getByRole('button', { name: 'Project menu' }).click();
-    await page.getByRole('menuitem', { name: 'Redo' }).click();
-  } else await page.getByRole('button', { name: 'Redo' }).click();
+  await page.getByRole('button', { name: 'Redo' }).click();
   expect((await state(page)).session!.project.planting.drifts).toHaveLength(1);
   await page.keyboard.press('Escape');
 

@@ -157,6 +157,8 @@ export interface State {
   /** The Add a plant form: open with a name to start from, or editing one of your plants. */
   plantForm: { name: string; editId?: string } | null;
   toast: { text: string; kind: 'info' | 'error' } | null;
+  /** Only the exact immutable snapshot written to Drive is marked saved. */
+  driveSnapshot?: Project | null;
   saved: 'saved' | 'saving' | 'error';
   /** Points of the shape being drawn (metres). */
   draft: [number, number][];
@@ -177,6 +179,7 @@ export interface State {
     | 'poster'
     | 'export'
     | 'help'
+    | 'connector'
     | 'about'
     | 'shortcuts'
     | 'neighbour'
@@ -454,7 +457,14 @@ export function openProject(p: Project): void {
 
 export function closeProject(): void {
   flushSave();
-  setState({ screen: 'start', session: null, selected: null, underlay: null, view: 'plan' });
+  setState({
+    screen: 'start',
+    session: null,
+    driveSnapshot: null,
+    selected: null,
+    underlay: null,
+    view: 'plan',
+  });
   history.replaceState(null, '', '#/');
 }
 

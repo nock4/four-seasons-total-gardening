@@ -308,7 +308,9 @@ export function Editor() {
           <GardenTitle name={s.project.name.trim() || 'My garden'} />
           <span class={`saved ${st.saved}`} aria-live="polite" data-testid="save-status">
             {st.saved === 'saved'
-              ? `Saved on this ${deviceWord()}`
+              ? st.driveSnapshot === s.project
+                ? `Saved: ${deviceWord()} + Drive`
+                : `Saved on this ${deviceWord()}`
               : st.saved === 'saving'
                 ? 'Saving…'
                 : "Couldn't save"}
@@ -405,6 +407,44 @@ export function Editor() {
               <div class="menu" role="menu">
                 <button
                   role="menuitem"
+                  data-testid="menu-save-copy"
+                  onClick={() => {
+                    setMenu(false);
+                    saveCopy(s.project);
+                  }}
+                >
+                  Save a copy
+                </button>
+                <DriveActions close={() => setMenu(false)} />
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
+                    fileRef.current?.click();
+                  }}
+                >
+                  Open a project file…
+                </button>
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
+                    setState({ dialog: 'print' });
+                  }}
+                >
+                  Print / PDF: Plan sheet, plant list and install sheet
+                </button>
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
+                    setState({ dialog: 'export' });
+                  }}
+                >
+                  Export pictures and TreeGen Studio scene…
+                </button>
+                <button
+                  role="menuitem"
                   onClick={() => {
                     setMenu(false);
                     setState({ dialog: 'learn' });
@@ -433,17 +473,6 @@ export function Editor() {
                   Plan summary
                 </button>
                 <button
-                  role="menuitem"
-                  data-testid="menu-save-copy"
-                  onClick={() => {
-                    setMenu(false);
-                    saveCopy(s.project);
-                  }}
-                >
-                  Save a copy
-                </button>
-                <DriveActions close={() => setMenu(false)} />
-                <button
                   role="menuitemcheckbox"
                   aria-checked={!st.beginner}
                   onClick={() => {
@@ -452,17 +481,6 @@ export function Editor() {
                   }}
                 >
                   {st.beginner ? '' : '✓ '}Show all tools
-                </button>
-                <button
-                  role="menuitem"
-                  class="narrow-only"
-                  disabled={!canRedo(s)}
-                  onClick={() => {
-                    setMenu(false);
-                    redo();
-                  }}
-                >
-                  Redo
                 </button>
                 <button
                   role="menuitem"
@@ -482,15 +500,6 @@ export function Editor() {
                   }}
                 >
                   Plant beds in a style or plan…
-                </button>
-                <button
-                  role="menuitem"
-                  onClick={() => {
-                    setMenu(false);
-                    setState({ dialog: 'print' });
-                  }}
-                >
-                  Plan sheet, plant list and install sheet (print / PDF)
                 </button>
                 <button
                   role="menuitem"
@@ -622,24 +631,6 @@ export function Editor() {
                     Keyboard shortcuts <kbd>?</kbd>
                   </button>
                 )}
-                <button
-                  role="menuitem"
-                  onClick={() => {
-                    setMenu(false);
-                    setState({ dialog: 'export' });
-                  }}
-                >
-                  Export pictures and TreeGen Studio scene…
-                </button>
-                <button
-                  role="menuitem"
-                  onClick={() => {
-                    setMenu(false);
-                    fileRef.current?.click();
-                  }}
-                >
-                  Open a project file…
-                </button>
                 <button
                   role="menuitem"
                   onClick={() => {
@@ -895,7 +886,9 @@ export function Editor() {
       {st.dialog === 'restyle' && <RestyleDialog />}
       {st.dialog === 'export' && <ExportDialog />}
       {st.dialog === 'learn' && <Learn />}
-      {st.dialog === 'help' && <HelpSheet />}
+      {(st.dialog === 'help' || st.dialog === 'connector') && (
+        <HelpSheet connectorOnly={st.dialog === 'connector'} />
+      )}
       {st.dialog === 'about' && <AboutSheet />}
       {st.dialog === 'shortcuts' && <ShortcutSheet />}
       <QuickActionsHost />
