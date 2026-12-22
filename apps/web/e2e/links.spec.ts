@@ -50,7 +50,7 @@ test('front walk from make_plan', async ({ page }, info) => {
       });
   await page.goto(path);
   const dialog = page.locator('dialog.link-preview');
-  await expect(dialog).toContainText('4 × 2.5 m');
+  await expect(dialog).toContainText('13 ft × 8.2 ft');
   await expect(dialog.locator('.link-key i')).toHaveCount(3);
   await expect(dialog).toContainText('Nothing blooms from April to June.');
   await expect(dialog).not.toContainText('Things to check:');
@@ -61,6 +61,9 @@ test('front walk from make_plan', async ({ page }, info) => {
   ).toHaveLength(2);
   if (info.project.name === 'phone') expect((await dialog.boundingBox())?.height).toBe(844);
   await shot(page, info, 'mcp-preview');
+  await page.evaluate(() => localStorage.setItem('fstg.units', 'm'));
+  await page.goto('/?metric' + path.slice(1));
+  await expect(dialog).toContainText('4 m × 2.5 m');
 });
 const request = {
   note: 'A bench beside the walk.',

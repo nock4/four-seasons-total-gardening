@@ -8,6 +8,7 @@ import type { PinCluster } from '../core/pins';
 import { setState, useStore } from './store';
 
 export function CheckPins(props: {
+  phone: boolean;
   walks: readonly (readonly number[])[];
   pins: readonly PinCluster[];
   view: { tx: number; ty: number; k: number };
@@ -17,23 +18,33 @@ export function CheckPins(props: {
   const { k, tx, ty } = props.view;
   const pins = props.pins;
   const toPx = (w: Vec2) => [tx + w[0] * k, ty + w[1] * k] as const;
+  // Walking paths can push several pins to the same spot even at close zoom.
+  const placed: { x: number; y: number; p: PinCluster }[] = [];
+  for (const p of pins) {
+    const [anchor, y] = toPx(p.at);
+    // Keep the whole pin off walks, even when the anchor is inside one.
+    const x = [anchor, ...props.walks.flatMap(([l, , r]) => [l! - 18, r! + 18])]
+      .sort((a, b) => Math.abs(a - anchor) - Math.abs(b - anchor))
+      .find(
+        (px) =>
+          px >= 8 &&
+          px <= props.size.w - 8 &&
+          props.walks.every(
+            ([l, t, r, b]) => px + 16 < l! || px - 16 > r! || y + 6 < t! || y - 30 > b!,
+          ),
+      );
+    if (x === undefined) continue;
+    if (x < 8 || y < 8 || x > props.size.w - 8 || y > props.size.h - 8) continue;
+    const near = props.phone && placed.find((q) => Math.hypot(q.x - x, q.y - y) < 40);
+    if (near) {
+      near.p.itemIds.push(...p.itemIds);
+      near.p.messages = [...new Set([...near.p.messages, ...p.messages])];
+      if (p.severity === 'error') near.p.severity = 'error';
+    } else placed.push({ x, y, p: { ...p, itemIds: [...p.itemIds] } });
+  }
   return (
     <div class="check-pins" role="group" aria-label="Problems on the plan">
-      {pins.map((p) => {
-        const [anchor, y] = toPx(p.at);
-        // Keep the whole pin off walks, even when the anchor is inside one.
-        const x = [anchor, ...props.walks.flatMap(([l, , r]) => [l! - 18, r! + 18])]
-          .sort((a, b) => Math.abs(a - anchor) - Math.abs(b - anchor))
-          .find(
-            (px) =>
-              px >= 8 &&
-              px <= props.size.w - 8 &&
-              props.walks.every(
-                ([l, t, r, b]) => px + 16 < l! || px - 16 > r! || y + 6 < t! || y - 30 > b!,
-              ),
-          );
-        if (x === undefined) return null;
-        if (x < 8 || y < 8 || x > props.size.w - 8 || y > props.size.h - 8) return null;
+      {placed.map(({ x, y, p }) => {
         const n = p.messages.length;
         const many = p.itemIds.length > 1;
         const what = many

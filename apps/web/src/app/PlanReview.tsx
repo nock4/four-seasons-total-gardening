@@ -5,17 +5,24 @@ import { affected, picture } from '../agent/images';
 import { combined } from '../agent/planning';
 import { catalog } from '../agent/review';
 import type { AiData } from '../core/ai';
+import { useStore } from './store';
 
 export function PlanReview({ plan, data }: { plan: PlanSession; data: AiData }) {
   const zoom = useRef<HTMLDialogElement>(null);
   const { audit, review } = useMemo(() => finish(plan, data), [plan, data]);
+  const { units } = useStore();
   const pair = useMemo(() => {
     const rect = affected(plan.base, plan.project, combined(plan, data).diff);
     return [
-      picture({ project: plan.base, report: validate(plan.base, data.ctx) }, data.ctx, { rect }),
-      picture(plan, data.ctx, { rect }),
+      picture(
+        { project: plan.base, report: validate(plan.base, data.ctx) },
+        data.ctx,
+        { rect },
+        units,
+      ),
+      picture(plan, data.ctx, { rect }, units),
     ];
-  }, [plan, data]);
+  }, [plan, data, units]);
   const before = validate(plan.base, data.ctx).totals!.quantities;
   const added = review.records.filter((r) => r.count > (before[r.id] ?? 0));
   const hazards = added.filter(

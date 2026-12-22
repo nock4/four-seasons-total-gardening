@@ -281,7 +281,15 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
   // nothing is applied yet
   expect((await snap(page)).beds).toHaveLength(0);
   // the diff is drawn on the plan
-  if (phone()) await page.getByRole('button', { name: 'Show the changes on the plan' }).click();
+  if (phone()) {
+    const show = page.getByRole('button', { name: 'Show the changes on the plan' });
+    const key = await page
+      .locator('.plankey-toggle')
+      .evaluateAll((els) => els[0]?.getBoundingClientRect());
+    if (key) expect((await show.boundingBox())!.x).toBeGreaterThan(key.x + key.width);
+    expect(await preview.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await show.click();
+  }
   await expect(page.locator('[data-diff="add"]')).toHaveCount(7);
   await settlePlan(page);
   // the plan pans/zooms so no changed item sits under the preview card or off screen

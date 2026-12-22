@@ -179,9 +179,18 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   await expect(page.getByRole('heading', { name: /Tap where/ })).toBeVisible();
   await expect(page.locator('[data-testid="fr-map"] image')).toHaveCount(1);
   await shot(page, '03-photo');
+  const camera = await page.getByTestId('fr-map').getAttribute('viewBox');
   await placeOnMap(tap, page);
   await expect(page.getByTestId('fr-size')).toHaveText('10 × 15 ft · 150 sq ft');
-  await expect(page.getByTestId('address-pin')).toHaveCount(0);
+  await expect(page.getByTestId('address-pin')).toBeVisible();
+  await expect(page.getByTestId('fr-map')).toHaveAttribute('viewBox', camera!);
+  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.26');
+  expect(
+    await page.locator('.fr-bed').evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === el;
+    }),
+  ).toBe(true);
   await expect(page.getByTestId('fr-next')).toBeEnabled();
   await shot(page, '04-photo-bed');
   await tap(page.getByTestId('fr-next'), 'next');

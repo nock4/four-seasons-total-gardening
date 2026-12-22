@@ -265,7 +265,7 @@ export function AskAI() {
         rows={3}
         value={ask}
         aria-label="Your request"
-        placeholder="Add flowers for late summer"
+        placeholder="Try: Add flowers for late summer"
         onInput={(e) => {
           setAsk((e.target as HTMLTextAreaElement).value);
           setCopied('no');

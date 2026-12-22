@@ -91,6 +91,30 @@ const BEGINNER_TOOLS: ToolId[] = ['select', 'plant', 'drift', 'bed'];
 
 const View3D = deferred(() => import('./View3D').then((m) => m.View3D), 'Loading 3D…');
 
+function GardenTitle({ name }: { name: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const [short, setShort] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    // Measure the full name, even while its qualifier is hidden.
+    const measure = () => setShort(el.firstElementChild!.scrollWidth > el.clientWidth);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(el.firstElementChild!);
+    measure();
+    return () => observer.disconnect();
+  }, [name]);
+  const base = name.split('(')[0]!.trim();
+  return (
+    <h1 ref={ref} aria-label={name} title={name}>
+      <span class="title-measure" aria-hidden="true">
+        {name}
+      </span>
+      {short && base && base !== name ? `${base}…` : name}
+    </h1>
+  );
+}
+
 export function Editor() {
   const st = useStore();
   const s = st.session!;
@@ -281,7 +305,7 @@ export function Editor() {
           </button>
         )}
         <div class="title">
-          <h1>{s.project.name.trim() || 'My garden'}</h1>
+          <GardenTitle name={s.project.name.trim() || 'My garden'} />
           <span class={`saved ${st.saved}`} aria-live="polite" data-testid="save-status">
             {st.saved === 'saved'
               ? `Saved on this ${deviceWord()}`
@@ -777,9 +801,10 @@ export function Editor() {
             st.sheetOpen && (
               <button
                 class="ai-show-plan narrow-only"
+                aria-label="Show the changes on the plan"
                 onClick={() => setState({ sheetOpen: false })}
               >
-                Show the changes on the plan
+                Show changes
               </button>
             )}
           {st.view === 'plan' && <EmptyHint />}

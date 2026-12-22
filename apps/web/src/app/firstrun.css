@@ -229,6 +229,18 @@ button.big {
   margin: 0 auto;
   max-width: min(100%, 62svh);
 }
+.fr-map.photo {
+  border-radius: 16px;
+  clip-path: inset(0 round 16px);
+}
+.fr-map.photo .fr-svg {
+  -webkit-tap-highlight-color: transparent;
+}
+.fr-map.photo .fr-bed {
+  fill: var(--accent);
+  fill-opacity: 0.26;
+  stroke: var(--paper-2);
+}
 .fr-map.drawing {
   max-width: min(100%, 34svh);
 }
@@ -610,9 +622,13 @@ button.big {
     gap: 0;
   }
   .topbar .title h1 {
+    max-width: 100%;
     line-height: 1.15;
   }
   .topbar .saved {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     display: block;
     font-size: 12px;
     line-height: 1.2;
