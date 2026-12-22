@@ -1,0 +1,52 @@
+import { it, expect } from 'vitest';
+import { species } from '@fstg/region-us-mi-se';
+import foliage from '../../../regions/us-mi-se/render/foliage.json';
+import { monthLook } from '../src/look';
+import { carpetColour } from '../src/procedural';
+const by = (id: string) => species.find((s) => s.id === id)!;
+it('validates the foliage schema and regional keys', () => {
+  for (const [id, row] of Object.entries(foliage)) {
+    expect(by(id)).toBeDefined();
+    expect(
+      Object.keys(row).every((k) => ['july', 'holdBloom', 'source', 'estimate'].includes(k)),
+    ).toBe(true);
+    expect(row.july).toMatch(/^#[0-9a-f]{6}$/i);
+    if ('holdBloom' in row) expect(row.holdBloom).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(
+      ('estimate' in row && row.estimate === true) || new URL(row.source).protocol === 'https:',
+    ).toBe(true);
+  }
+});
+const cards =
+  `golden-alexanders prairie-dropseed orange-coneflower virginia-mountain-mint new-england-aster wild-bergamot culvers-root nodding-onion fox-sedge rattlesnake-master prairie-alumroot showy-goldenrod foxglove-beardtongue smooth-aster wild-columbine heart-leaved-aster wild-geranium pennsylvania-sedge zigzag-goldenrod swamp-milkweed butterfly-milkweed little-bluestem christmas-fern red-maple pagoda-dogwood ninebark`.split(
+    ' ',
+  );
+it.each(cards)('%s separates foliage, flowers and heads for all twelve months', (id) => {
+  const s = by(id);
+  for (let m = 1; m <= 12; m++) {
+    const state = monthLook(s, m);
+    expect(state.inBloom).toBe(s.bloom.months.includes(m));
+    if (!state.inBloom) expect(state.flower).toBeNull();
+    if (state.heads) {
+      expect([12, 1, 2]).toContain(m);
+      expect(s.appearance.winterInterest).toBe('standing stems and seed heads');
+    }
+    if (id === 'butterfly-milkweed')
+      expect(state.flower).toBe(m >= 6 && m <= 8 ? s.bloom.colour : null);
+    if (id.endsWith('-aster') && m < 9) expect(state.flower).toBeNull();
+    if (m === 7) expect(state.leaf).not.toBeNull();
+  }
+});
+it('July blades are not straw or inflorescences', () => {
+  for (const id of ['prairie-dropseed', 'little-bluestem'] as const) {
+    const s = by(id);
+    expect(carpetColour(s, 'summer')).toBe(foliage[id].july);
+    expect(monthLook(s, 7)).toMatchObject({ heads: false, inBloom: false, flower: null });
+    expect(monthLook(s, 8).inBloom).toBe(true);
+  }
+  expect(monthLook(by('prairie-dropseed'), 4)).toMatchObject({
+    heads: false,
+    leaf: null,
+    flower: null,
+  });
+});

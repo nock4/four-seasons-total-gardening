@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import type { Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, shapeOf } from '@fstg/engine';
-import type { Quality, Season } from './look';
+import { seasonLook, type Quality, type Season } from './look';
 
 const BLADES = 13;
 const SEGS = 3;
@@ -73,24 +73,10 @@ export const isCarpetSpecies = (s: Species): boolean =>
 /** Most tufts drawn per matrix fill, by quality. */
 export const CARPET_MAX: Record<Quality['name'], number> = { low: 1400, medium: 3000, high: 6000 };
 
-/** Carpet colour for a season (species summer colour, autumn straw, winter colour). */
 export function carpetColour(s: Species, season: Season): string {
-  const summer = s.render.summerColour ?? '#9fb06a';
-  if (season === 'summer') return s.id === 'prairie-dropseed' ? '#a0ad55' : summer;
-  if (season === 'spring') return '#9cc463';
-  if (season === 'fall') return '#bfa265';
-  return s.appearance.winterColour ?? '#b39c68';
+  return seasonLook(s, season).tint;
 }
 
-/** Colour of the ground under a matrix: a green-brown so gaps read as low growth, not soil. */
-export function carpetGround(season: Season): string {
-  return season === 'winter' ? '#8c7c5c' : season === 'fall' ? '#7c7344' : '#87914b';
-}
-
-/**
- * A closed carpet of tufts filling `polygon` (minus `exclude` shapes such as drifts).
- * `height` is the species height for the chosen age; tufts vary +-15%.
- */
 export function buildCarpet(a: {
   bladeDetail?: boolean;
   polygon: Vec2[];
@@ -112,7 +98,8 @@ export function buildCarpet(a: {
   const q = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
   const tints: number[] = [];
-  const h = a.height * (a.season === 'spring' ? 0.55 : a.season === 'winter' ? 0.8 : 1);
+  const look = seasonLook(a.species, a.season);
+  const h = a.height * look.height;
   for (let y = y0 + spacing / 2; y < y1; y += spacing)
     for (let x = x0 + spacing / 2; x < x1; x += spacing) {
       const p: Vec2 = [x + rng.range(-0.45, 0.45) * spacing, y + rng.range(-0.45, 0.45) * spacing];
@@ -163,15 +150,10 @@ export function buildCarpet(a: {
         ctx.moveTo(128 + rng.range(-30, 30), 256);
         ctx.quadraticCurveTo(128, rng.range(65, 160), x, y);
         ctx.lineWidth = rng.range(1, 3);
-        ctx.strokeStyle =
-          a.season === 'summer'
-            ? i % 2
-              ? '#aeba66'
-              : '#627437'
-            : carpetColour(a.species, a.season);
+        ctx.strokeStyle = look.tint;
         ctx.stroke();
       }
-      if (a.species.id === 'prairie-dropseed')
+      if (a.species.id === 'prairie-dropseed' && (look.heads || look.inBloom))
         for (let j = 0; j < 9; j++) {
           const x = rng.range(44, 212),
             y = rng.range(10, 83);
@@ -179,11 +161,11 @@ export function buildCarpet(a: {
           ctx.moveTo(128, 240);
           ctx.lineTo(x, y);
           ctx.lineWidth = 0.65;
-          ctx.strokeStyle = '#e4c68c';
+          ctx.strokeStyle = look.tint;
           ctx.stroke();
           for (let k = 0; k < 34; k++) {
             const t = rng.next();
-            ctx.fillStyle = k % 3 ? '#fff2b5' : '#daac69';
+            ctx.fillStyle = look.flower ?? look.tint;
             ctx.fillRect(x + (128 - x) * 0.23 * t + rng.range(-14, 14) * t, y + 44 * t, 1.5, 2.6);
           }
         }
@@ -223,7 +205,8 @@ export function buildCarpet(a: {
             128 + dx,
             Math.abs(dx) * 1.05 + rng.range(14, 94),
           );
-          ctx.strokeStyle = ['#647535', '#8b9744', '#46562e', '#a3ad5f'][i % 4]!;
+          ctx.strokeStyle =
+            '#' + new THREE.Color(look.tint).multiplyScalar(0.65 + (i % 4) * 0.24).getHexString();
           ctx.lineWidth = rng.range(1, 5);
           ctx.stroke();
         }
@@ -310,12 +293,10 @@ function leafGeometry(): THREE.BufferGeometry {
   return g;
 }
 
-const LEAF_COLOURS: Record<Season, string[]> = {
-  spring: ['#8fbf55', '#a3cc66', '#7fb04a'],
-  summer: ['#3f6b2f', '#4d7a35', '#5d8a3a', '#355e2a'],
-  fall: ['#a8282a', '#c2452b', '#8e1f3a', '#b8563a'],
-  winter: [],
-};
+function vineColours(s: Species, season: Season) {
+  const state = seasonLook(s, season);
+  return state.bare || state.standing ? [] : [state.tint];
+}
 
 export interface VineFrame {
   /** Point on the climbing surface (plan metres). */
@@ -383,7 +364,7 @@ export function buildVine(a: {
     curves.push(curve);
     g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.012, 4, false), stemMat));
   }
-  const colours = LEAF_COLOURS[a.season];
+  const colours = vineColours(a.species, a.season);
   if (colours.length) {
     const density = a.quality.name === 'low' ? 90 : a.quality.name === 'medium' ? 120 : 160;
     const n = Math.min(2400, Math.round(W * H * density));
@@ -454,7 +435,7 @@ export function buildVineSprawl(a: {
 }): THREE.Group {
   const g = new THREE.Group();
   g.name = `vine-sprawl:${a.species.id}`;
-  const colours = LEAF_COLOURS[a.season];
+  const colours = vineColours(a.species, a.season);
   const rng = createRng(a.seed);
   const R = Math.max(0.4, a.radius);
   const n = colours.length ? Math.min(900, Math.round(Math.PI * R * R * 60)) : 0;

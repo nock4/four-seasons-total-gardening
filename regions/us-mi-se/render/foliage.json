@@ -1,0 +1,26 @@
+{
+  "little-bluestem": {
+    "july": "#547f71",
+    "source": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
+    "holdBloom": "#cda272"
+  },
+  "prairie-dropseed": {
+    "july": "#658442",
+    "source": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+    "holdBloom": "#e5d995"
+  },
+  "red-maple": {
+    "july": "#487344",
+    "source": "https://plants.ces.ncsu.edu/plants/acer-rubrum/",
+    "holdBloom": "#526e50"
+  },
+  "ninebark": {
+    "july": "#597541",
+    "source": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+    "holdBloom": "#70936a"
+  },
+  "pagoda-dogwood": {
+    "july": "#395d38",
+    "source": "https://plants.ces.ncsu.edu/plants/cornus-alternifolia/"
+  }
+}
