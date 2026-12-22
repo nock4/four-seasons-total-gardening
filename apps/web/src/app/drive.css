@@ -74,6 +74,11 @@
 .drive-entry {
   border-bottom: 1px solid var(--line-strong);
 }
+.drive-entry-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 12px;
+}
 .drive-entry .link {
   display: block;
   text-align: left;

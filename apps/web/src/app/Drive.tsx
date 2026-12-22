@@ -22,19 +22,23 @@ import { STATE } from '../core/geo/imagery';
 import { parseProjectText } from '../core/projectFile';
 import { openImported } from './files';
 import { getState, packSpecies, setState, toast, useStore } from './store';
+import { saveTime } from '../core/saveTime';
+import { loadSavedProject } from '../core/storage';
+import { isDesktop } from './desktop';
 import './drive.css';
 
 export const enabled = driveAvailable(globalThis.location?.origin ?? '');
 const revisions = new Map<string, DriveFile>();
 const close = () => setState({ dialog: null });
-const date = (f: DriveFile) => new Date(f.modifiedTime).toLocaleString();
-export function DriveActions({ close: hide }: { close?: () => void }) {
+
+export function DriveActions({ close: hide, big }: { close?: () => void; big?: boolean }) {
   if (!enabled) return null;
   return (
     <>
       {hide && (
         <button
           role="menuitem"
+          class={big ? 'big' : ''}
           onClick={() => {
             hide();
             setState({ dialog: 'drive-save' });
@@ -45,7 +49,7 @@ export function DriveActions({ close: hide }: { close?: () => void }) {
       )}
       <button
         role={hide ? 'menuitem' : 'button'}
-        class={hide ? '' : 'link'}
+        class={!hide ? 'link' : big ? 'big' : ''}
         onClick={() => {
           hide?.();
           setState({ dialog: 'drive-open' });
@@ -117,6 +121,10 @@ function DriveSheet({
   const [keep, setKeep] = useState(!!auto);
   const [files, setFiles] = useState<DriveFile[] | null>(null);
   const [conflict, setConflict] = useState<DriveFile | null>(null);
+  const [localTime, setLocalTime] = useState<number>();
+  const current = getState().session?.project;
+  const openId =
+    current && files ? matchDrive(files, current, revisions.get(current.id))?.id : undefined;
   const bd = p?.site.backdrop;
   async function run(task: () => Promise<void>) {
     setBusy(true);
@@ -151,6 +159,9 @@ function DriveSheet({
     const file = matchDrive(await listDrive(), p, base);
     if (file && !sameRevision(base, file)) {
       setAuto(null);
+      // Read the existing save, without flushing and changing its timestamp.
+      const local = await loadSavedProject(p.id).catch(() => undefined);
+      setLocalTime(getState().saved === 'saved' ? local?.updatedAt : undefined);
       setConflict(file);
       return;
     }
@@ -168,7 +179,9 @@ function DriveSheet({
   async function open(file: DriveFile) {
     const r = parseProjectText(await readDrive(file), new Set(packSpecies.map((s) => s.id)));
     if (!r.ok)
-      throw new DriveError('This file isn’t a valid garden. Your local garden hasn’t changed.');
+      throw new DriveError(
+        'This file isn’t a valid garden. Your garden on this device hasn’t changed.',
+      );
     setAuto(null);
     await openImported({ ...r.project, name: gardenName(file) }, 'Drive');
     revisions.set(getState().session!.project.id, file);
@@ -184,7 +197,7 @@ function DriveSheet({
   async function remove(file: DriveFile) {
     if (
       !confirm(
-        `Permanently delete “${gardenName(file)}” from Drive? This won’t delete local gardens.`,
+        `Permanently delete “${gardenName(file)}” from Drive? Gardens on this device won’t be deleted.`,
       )
     )
       return;
@@ -221,17 +234,20 @@ function DriveSheet({
       <fieldset disabled={busy}>
         {conflict && p ? (
           <>
+            <strong>{gardenName(conflict)}</strong>
             <p>
-              Drive last saved “{gardenName(conflict)}” on {date(conflict)}. Opening it keeps your
-              local garden too.
+              On Drive: {saveTime(conflict.modifiedTime)}
+              <br />
+              On this {isDesktop() ? 'computer' : 'phone'}: {saveTime(localTime)}
             </p>
-            <p>
-              Replacing it with the garden on this device will erase any changes made elsewhere.
-            </p>
+            <p>Your garden on this device stays as it is if you open the Drive copy.</p>
             <button class="primary" onClick={() => void run(() => open(conflict))}>
               Open Drive copy
             </button>
-            <button onClick={() => void run(() => finish(p, conflict))}>Replace Drive copy</button>
+            <p>Replacing the Drive copy erases changes saved from other devices.</p>
+            <button class="danger" onClick={() => void run(() => finish(p, conflict))}>
+              Replace Drive copy
+            </button>
           </>
         ) : files && connected() ? (
           <>
@@ -241,13 +257,18 @@ function DriveSheet({
                 <button class="link" onClick={() => void run(() => open(file))}>
                   {gardenName(file)}
                 </button>
-                <div class="small muted">{date(file)}</div>
-                <button class="ghost" onClick={() => void run(() => rename(file))}>
-                  Rename
-                </button>
-                <button class="ghost" onClick={() => void run(() => remove(file))}>
-                  Delete
-                </button>
+                <div class="small muted">
+                  {file.id === openId && <strong>Currently open · </strong>}
+                  {saveTime(file.modifiedTime)}
+                </div>
+                <div class="drive-entry-actions">
+                  <button class="ghost" onClick={() => void run(() => rename(file))}>
+                    Rename
+                  </button>
+                  <button class="danger" onClick={() => void run(() => remove(file))}>
+                    Delete
+                  </button>
+                </div>
               </div>
             ))}
           </>
@@ -265,20 +286,25 @@ function DriveSheet({
             {p && (
               <>
                 <p>
-                  “{p.name}” goes in a private folder. Use “Open from Google Drive” here to find it
-                  again.
+                  “{p.name}” goes in a hidden app folder, not your Drive file list; remove all app
+                  data in Drive settings → Manage apps.
                 </p>
-                {bd && bd.credit !== STATE && (
+                {bd && (
                   <>
                     <label>
                       <input
                         type="checkbox"
+                        disabled={bd.credit === STATE}
                         checked={picture}
                         onChange={(e) => setPicture(e.currentTarget.checked)}
                       />
                       Include my aerial/plan picture
                     </label>
-                    <small>The picture may show your address.</small>
+                    <small>
+                      {bd.credit === STATE
+                        ? 'This aerial is view-only.'
+                        : 'The picture may show your address.'}
+                    </small>
                   </>
                 )}
                 <label>
@@ -287,7 +313,7 @@ function DriveSheet({
                     checked={keep}
                     onChange={(e) => setKeep(e.currentTarget.checked)}
                   />
-                  Keep this garden saved to Drive
+                  Save changes to Drive automatically
                 </label>
                 {keep && (
                   <small>
@@ -317,7 +343,7 @@ function DriveSheet({
               close();
             }}
           >
-            Disconnect this tab
+            Disconnect Google Drive
           </button>
         )}
       </fieldset>

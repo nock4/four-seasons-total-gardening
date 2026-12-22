@@ -74,12 +74,30 @@ test('Drive uses private storage and checks revisions before replacing', async (
   }
   await expect(item(save)).toBeVisible();
   await shot('menu');
+  await item('Aerial photo or your own picture…').click();
+  await page.getByTestId('aerial-file').setInputFiles({
+    name: 'plan.png',
+    mimeType: 'image/png',
+    buffer: await page.screenshot({ clip: { x: 0, y: 0, width: 320, height: 240 } }),
+  });
+  await page.getByText('Use lot width').click();
+  await page.getByLabel('Real length').fill('60');
+  await page.getByText('Set scale', { exact: true }).click();
+  await expect(page.getByTestId('aerial-dialog')).toHaveCount(0, { timeout: 15000 });
+  await menu.click();
   await item('Plan summary').click();
   await page.locator('.drive-files summary').click();
   await shot('files');
   await item(save).click();
   await expect(page.getByRole('button', { name: 'Connect Google Drive and save' })).toBeEnabled();
-  await shot('consent');
+  const picture = page.getByRole('checkbox', { name: 'Include my aerial/plan picture' });
+  await expect(picture).toBeVisible();
+  await expect(picture).not.toBeChecked();
+  await expect(
+    page.getByRole('checkbox', { name: 'Save changes to Drive automatically' }),
+  ).not.toBeChecked();
+  await expect(page.locator('dialog')).toContainText('Drive settings → Manage apps');
+  await shot('save');
   await click('Connect Google Drive and save');
   await expect(page.locator('dialog')).toHaveCount(0);
   expect(uploads).toBe(1);
@@ -91,6 +109,14 @@ test('Drive uses private storage and checks revisions before replacing', async (
   await item(save).click();
   await click('Save');
   await expect(page.getByText('Replace Drive copy')).toBeVisible();
+  const sheet = page.locator('dialog');
+  await expect(sheet).toContainText(/On Drive: .+\d+:\d\d/);
+  await expect(sheet).toContainText(
+    `On this ${info.project.name === 'phone' ? 'phone' : 'computer'}: today`,
+  );
+  await expect(sheet).not.toContainText(/\d+:\d+:\d+/);
+  await expect(sheet).toContainText('Your garden on this device stays as it is');
+  await expect(sheet).toContainText('changes saved from other devices');
   await shot('conflict');
   expect(uploads).toBe(2);
   await click('Open Drive copy');
@@ -102,10 +128,20 @@ test('Drive uses private storage and checks revisions before replacing', async (
     .filter({ hasText: 'Opened' })
     .first()
     .waitFor({ state: 'hidden' });
+  await expect(sheet).toContainText('Currently open');
+  await expect(sheet).toContainText('Disconnect Google Drive');
   await shot('list');
   page.once('dialog', (d) => d.accept('Front border'));
   await click('Rename');
   await expect(page.locator('dialog')).toContainText('Front border');
+  page.once('dialog', async (d) => {
+    expect(d.type()).toBe('confirm');
+    expect(d.message()).toContain('Front border');
+    await d.dismiss();
+  });
+  await click('Delete');
+  await expect(sheet).toContainText('Front border');
+  expect(exists).toBe(true);
   page.once('dialog', (d) => d.accept());
   await click('Delete');
   await expect(page.locator('dialog')).toContainText('No gardens');
@@ -113,6 +149,9 @@ test('Drive uses private storage and checks revisions before replacing', async (
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('mock-only');
   await page.goto(`${url}privacy`);
   await expect(page.getByRole('heading', { name: 'Privacy' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Save to Drive or a file to keep a backup');
+  await expect(page.locator('main')).toContainText('Access lasts until you close this tab');
+  await expect(page.locator('main')).toContainText('We never see your Google password');
   await shot('privacy-viewport');
   await shot('privacy');
   expect(scripts).toBe(1);

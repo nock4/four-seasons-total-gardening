@@ -1,3 +1,4 @@
+import { saveTime } from '../core/saveTime';
 import { DriveActions } from './Drive';
 import { GardenWalk, StartWithAI } from './Landing';
 /**
@@ -39,7 +40,7 @@ export function Start() {
             <button class="link big" onClick={() => void openSaved(p.id)}>
               {p.name.trim() || 'My garden'}
             </button>
-            <span class="muted small">edited {new Date(p.updatedAt).toLocaleString()}</span>
+            <span class="muted small">edited {saveTime(p.updatedAt)}</span>
             <button
               class="ghost small"
               aria-label={`Delete ${p.name.trim() || 'My garden'}`}

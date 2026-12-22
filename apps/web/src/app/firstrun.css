@@ -572,7 +572,14 @@ button.big {
   left: 11px;
   top: 11px;
 }
+.sum-credit-label {
+  display: block;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+}
 .sum-credit {
+  margin-top: 6px;
   list-style: none;
   padding: 0;
   font-size: 12px;

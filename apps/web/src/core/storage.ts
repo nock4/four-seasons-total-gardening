@@ -78,9 +78,12 @@ export async function saveProject(p: Project, now = Date.now()): Promise<void> {
   await run('projects', 'readwrite', (s) => s.put(rec));
 }
 
+export function loadSavedProject(id: string) {
+  return run<SavedProject | undefined>('projects', 'readonly', (s) => s.get(id));
+}
+
 export async function loadProject(id: string): Promise<Project | null> {
-  const rec = await run<SavedProject | undefined>('projects', 'readonly', (s) => s.get(id));
-  return rec?.project ?? null;
+  return (await loadSavedProject(id))?.project ?? null;
 }
 
 export async function listProjects(): Promise<SavedProjectMeta[]> {
