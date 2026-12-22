@@ -281,6 +281,13 @@
       "note": "Tree shade-tolerance classes, read from each species account."
     },
     {
+      "id": "fstg-bloom-2026-12",
+      "name": "FSTG bloom months, December 2026",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/blob/main/regions/us-mi-se/species.json",
+      "license": "CC0-1.0",
+      "note": "Project summaries only. See fieldCitations for the sources for each bloom window."
+    },
+    {
       "id": "fstg-garden-dossier-2026-12",
       "name": "FSTG garden dossiers, December 2026 (project-authored research; each fact cites 1-3 sources)",
       "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/dossiers",
