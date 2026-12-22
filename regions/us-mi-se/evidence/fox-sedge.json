@@ -36,7 +36,7 @@
       },
       "conflicts": [],
       "holdReasons": [],
-      "state": "pending",
+      "state": "reviewed",
       "confidence": null,
       "citations": [
         {
@@ -44,7 +44,13 @@
           "accessed": "2026-12-22"
         }
       ],
-      "review": null
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json appearance.winterInterest; winter retention unverified; remove estimate (unknown)",
+        "auto": true
+      }
     },
     {
       "claimId": "38374f67af8aa8b8",

@@ -36,7 +36,7 @@
       },
       "conflicts": [],
       "holdReasons": [],
-      "state": "pending",
+      "state": "reviewed",
       "confidence": "high",
       "citations": [
         {
@@ -44,7 +44,13 @@
           "accessed": "2026-12-22"
         }
       ],
-      "review": null
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json bloom.accentColour; yellow → #e8c547 (display swatch)",
+        "auto": true
+      }
     },
     {
       "claimId": "24fa8455ff8a0a19",
@@ -77,7 +83,7 @@
       },
       "conflicts": [],
       "holdReasons": [],
-      "state": "pending",
+      "state": "reviewed",
       "confidence": "high",
       "citations": [
         {
@@ -85,7 +91,13 @@
           "accessed": "2026-12-22"
         }
       ],
-      "review": null
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json bloom.colour; red → #b8322a (display swatch)",
+        "auto": true
+      }
     },
     {
       "claimId": "77079dd096468848",

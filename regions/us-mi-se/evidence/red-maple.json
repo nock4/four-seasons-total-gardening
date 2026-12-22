@@ -36,7 +36,7 @@
       },
       "conflicts": [],
       "holdReasons": [],
-      "state": "pending",
+      "state": "reviewed",
       "confidence": "high",
       "citations": [
         {
@@ -44,7 +44,13 @@
           "accessed": "2026-12-22"
         }
       ],
-      "review": null
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T15:03:30.004Z",
+        "decision": "approved",
+        "note": "applied to species.json bloom.colour; red → #b8322a (display swatch)",
+        "auto": true
+      }
     },
     {
       "claimId": "052a219b986261a8",
