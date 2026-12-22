@@ -32,11 +32,11 @@ export function roofs() {
       y,
       Math.sin(a) * 1.04 + x * Math.cos(a),
     ];
-    const e = 0.116 + 0.02 * Math.cos(13 * a);
-    const l = point(-0.14, e),
-      r = point(0.14, e),
-      peak = point(-0.06, e + 0.056),
-      end = point(0.075, e + 0.056);
+    const e = 0.084 + 0.011 * Math.cos(13 * a);
+    const l = point(-0.095, e),
+      r = point(0.095, e),
+      peak = point(-0.04, e + 0.043),
+      end = point(0.045, e + 0.043);
     points.push(
       ...l,
       ...r,
@@ -46,10 +46,10 @@ export function roofs() {
       ...end,
       ...l,
       ...r,
-      ...point(-0.14, 0.039),
+      ...point(-0.095, 0),
       ...r,
-      ...point(-0.14, 0.039),
-      ...point(0.14, 0.039),
+      ...point(-0.095, 0),
+      ...point(0.095, 0),
     );
   }
   const g = new T.BufferGeometry();
@@ -60,7 +60,7 @@ export function roofs() {
       color: 0x655d55,
       side: T.DoubleSide,
       transparent: true,
-      opacity: 0.21,
+      opacity: 0.14,
       depthWrite: false,
     }),
   );

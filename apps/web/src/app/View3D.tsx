@@ -1,7 +1,7 @@
 /** 3D view of the current project: orbit / walk, pick -> plant card + nudge, season/age. */
 import { downloadBlob } from './download';
 import { useStudySun } from './SunStudy';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Vec2 } from '@fstg/schemas';
 import type { PickInfo } from '@fstg/render3d';
 import { autoQuality, type QualityName } from '@fstg/render3d/look';
@@ -129,14 +129,15 @@ export function View3D() {
     viewer.current?.setLook(look);
     setBusy(true);
   }, [look.season, look.age, look.quality, look.weeds, scenery]);
-  useEffect(() => {
+  // A camera choice can precede the lazy renderer. Sync before enabling Save.
+  useLayoutEffect(() => {
     viewer.current?.setMode(mode);
     setPadOpen(mode !== 'walk');
     if (mode !== 'walk') return;
     setHint(true);
     const t = setTimeout(() => setHint(false), 6000);
     return () => clearTimeout(t);
-  }, [mode]);
+  }, [mode, status]);
 
   // outline the selected item
   useEffect(() => {

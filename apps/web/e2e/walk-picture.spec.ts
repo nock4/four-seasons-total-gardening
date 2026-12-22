@@ -59,7 +59,13 @@ test('Walk saves a local geometry-only picture without aerial pixels or project 
   await page.getByRole('radio', { name: 'Walk' }).click();
   const save = page.getByRole('button', { name: 'Save picture', exact: true });
   if (!(await save.isVisible())) await page.locator('.v3-look summary').first().click();
-  await expect(save).toBeEnabled();
+  await expect(save).toBeEnabled({ timeout: 30000 });
+  const camera = await page.evaluate(() => {
+    const v = (window as unknown as { __fstg3d: { mode(): string; camera(): { y: number } } })
+      .__fstg3d;
+    return [v.mode(), v.camera().y];
+  });
+  expect(camera).toEqual(['walk', 1.6]);
   const network: string[] = [];
   page.on('request', (r) => {
     if (/^https?:/.test(r.url())) network.push(r.url());
