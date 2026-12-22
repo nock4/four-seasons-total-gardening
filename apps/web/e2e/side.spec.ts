@@ -35,8 +35,16 @@ for (const garden of ['demo', 'showcase'])
     ] as const) {
       await page.getByLabel('Side month').selectOption(month);
       await expect(page.getByLabel(`Side view in ${name}`)).toBeVisible();
-      await expect(page.locator('.side-list div').first()).toContainText(`${name.slice(0, 3)}:`);
-      await expect(page.locator('.side-list div').first()).toContainText('from A');
+      const first = page.locator('.side-list div').first();
+      await expect(first).not.toContainText(`${name.slice(0, 3)}:`);
+      await expect(first).not.toContainText('~');
+      await expect(first).toContainText(month === '1' ? 'standing' : demo ? 'green' : 'in bloom');
+      await expect(first).toContainText(/ft( \d+ in)? from A/);
+      if (demo)
+        await expect(map.locator('.side-canopy').first()).toHaveAttribute(
+          'fill',
+          month === '1' ? 'none' : /^(?!none).+/,
+        );
       await expect(page.locator('.side-list')).toContainText('Toxic');
       const summary = await page.evaluate(() => window.fstgAgent!.callTool('get_plan_summary', {}));
       expect(JSON.stringify(summary)).toContain(`Side view in ${name}`);
@@ -55,6 +63,20 @@ for (const garden of ['demo', 'showcase'])
       const box = (await art.boundingBox())!;
       await art.click({ position: { x: box.width * 0.57, y: box.height / 2 } });
       await expect(page.getByText(/Open view here/)).toBeVisible();
+    }
+    if (!demo && info.project.name === 'phone') {
+      const window = page.locator('.side-window');
+      const initial = await window.getAttribute('x');
+      const art = (await page.locator('.side-art').boundingBox())!;
+      await page.mouse.move(art.x + 190, art.y + 120);
+      await page.mouse.down();
+      await page.mouse.move(art.x + 80, art.y + 120, { steps: 4 });
+      await page.mouse.up();
+      await expect(window).not.toHaveAttribute('x', initial!);
+      await page.getByRole('button', { name: 'Fit', exact: true }).click();
+      await expect(window).toHaveCount(0);
+      if (process.env.SIDE_SHOTS)
+        await page.screenshot({ path: `${process.env.SIDE_SHOTS}/fit.png`, scale: 'css' });
     }
     const hit = page.locator('.side-handle rect').first();
     expect((await hit.boundingBox())!.width).toBeGreaterThanOrEqual(44);

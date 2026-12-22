@@ -45,7 +45,10 @@ export function seasonalHeight(item: Silhouette, length: (n: number) => string) 
     stems: 'standing',
     seedheads: 'standing',
   }[state];
-  return item.height === null ? label : `${label}, ~${length(item.height)}`;
+  const mature = item.species?.size.height;
+  return item.height !== null && mature && length(item.height) !== length(mature)
+    ? `${label}, ~${length(item.height)}`
+    : label;
 }
 export function transect({ a, b, band }: Cut) {
   const dx = b[0] - a[0],
@@ -154,8 +157,8 @@ export function profile(
 }
 export type Profile = NonNullable<ReturnType<typeof profile>>;
 export function fitProfile(p: Profile, width: number, height: number) {
-  let start = p.items[0]?.left ?? 0,
-    end = p.items[0]?.right ?? p.length,
+  let start = 0,
+    end = p.length,
     top = 1.7;
   for (const i of p.items) {
     start = Math.min(start, i.left);
@@ -166,6 +169,7 @@ export function fitProfile(p: Profile, width: number, height: number) {
   const origin = (width - (end - start + 1) * scale) / 2;
   return {
     scale,
+    top,
     x: (m: number) => origin + (m - start + 1) * scale,
     person: origin + 0.4 * scale,
   };

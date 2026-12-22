@@ -43,7 +43,7 @@ export function useSideZoom(tap: (offset: number) => void) {
         return;
       start.current = null;
       const rect = (e.currentTarget as Element).getBoundingClientRect();
-      const fraction = (x: number) => (x - rect.left) / rect.width - 0.5;
+      const fraction = (x: number) => (x - rect.left - 18) / (rect.width - 36) - 0.5;
       change(after.d / before.d, fraction(before.x), fraction(after.x));
     },
     onPointerUp(e: PointerEvent) {
@@ -56,5 +56,11 @@ export function useSideZoom(tap: (offset: number) => void) {
       start.current = null;
     },
   };
-  return { frame, events, change, reset: () => show(fit) };
+  return {
+    frame,
+    events,
+    change,
+    reset: () => show(fit),
+    open: (zoom: number) => show({ zoom, pan: 0 }),
+  };
 }

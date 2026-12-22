@@ -64,7 +64,7 @@
 .side-art {
   display: block;
   width: 100%;
-  height: clamp(260px, 46vh, 460px);
+  height: clamp(260px, 38vh, 380px);
   cursor: pointer;
   border-radius: 4px;
 }
@@ -184,7 +184,7 @@
     font-size: 14px;
   }
   .side-art {
-    height: clamp(270px, 36svh, 350px);
+    height: clamp(264px, 32svh, 320px);
   }
   .side-controls .side-map {
     height: 195px;
