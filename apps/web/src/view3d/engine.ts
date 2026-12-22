@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import { bearing, daylightSky, distantHedge, fitLight, previewSun } from './daylight';
+import { picture } from './picture';
 import { blades } from './blades';
 import { roofs, surfaces } from './surfaces';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -666,6 +667,19 @@ export class Viewer {
     this.frameTimes.push(now);
     while (this.frameTimes.length && now - this.frameTimes[0]! > 2000) this.frameTimes.shift();
   };
+
+  walkPicture() {
+    if (this.mode !== 'walk' || !this.yard || this.disposed) throw new Error('Walk unavailable');
+    this.applyWalkCamera();
+    this.sky.position.copy(this.camera.position);
+    updatePlants(this.yard, this.camera);
+    return picture(
+      this.renderer,
+      this.camera,
+      [this.sky, this.hedge, this.hemi, this.sun, this.sun.target, this.ground, this.yard],
+      this.haze,
+    );
+  }
 
   fps(): number {
     const t = this.frameTimes;

@@ -1,4 +1,5 @@
 /** 3D view of the current project: orbit / walk, pick -> plant card + nudge, season/age. */
+import { downloadBlob } from './download';
 import { useStudySun } from './SunStudy';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Vec2 } from '@fstg/schemas';
@@ -7,6 +8,7 @@ import { autoQuality, type QualityName } from '@fstg/render3d/look';
 import { itemPoints, locate } from '../core/edit';
 import { moveSelected, rotateSelected } from './actions';
 import {
+  toast,
   allSpecies,
   objectTypes,
   setState,
@@ -69,6 +71,7 @@ export function View3D() {
   const viewer = useRef<Viewer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'nogl' | 'error'>('loading');
   const [mode, setMode] = useState<CamMode>('orbit');
+  const [saving, setSaving] = useState(false);
   const [scenery, setScenery] = useState(true);
   const [golden, setGolden] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -280,6 +283,24 @@ export function View3D() {
               <option value="golden">Golden hour</option>
             </select>
           </label>
+        )}
+        {mode === 'walk' && (
+          <button
+            disabled={busy || saving || status !== 'ready'}
+            onClick={async () => {
+              if (!viewer.current) return;
+              setSaving(true);
+              try {
+                downloadBlob('garden-view.png', await viewer.current.walkPicture());
+              } catch {
+                toast('Could not save the picture. Try again.', 'error');
+              } finally {
+                setSaving(false);
+              }
+            }}
+          >
+            Save picture
+          </button>
         )}
         <details class="v3-more">
           <summary>Details</summary>
