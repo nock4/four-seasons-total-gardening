@@ -59,51 +59,59 @@ export function daylightSky(direction: T.Vector3, horizon: T.Color, warmth: { va
   );
 }
 
-/** Illustrative scenery only. One closed ribbon beyond the beds, with
- * overlapping crowns and a feathered edge. Never part of the plan or picks. */
-export function distantHedge() {
-  const positions: number[] = [],
-    colours: number[] = [],
-    indices: number[] = [];
-  const n = 1536;
-  for (let i = 0; i <= n; i++) {
-    const a = ((i % n) * 2 * Math.PI) / n;
-    // Sample the upper envelope of overlapping rounded crowns at 260 m.
-    // The ground stays level. Wrap tree indices, not just the sample angle.
-    const trees = 155,
-      x = ((i % n) * trees) / n;
-    let top = 14,
-      v = 0.17;
-    for (let k = Math.floor(x) - 1; k <= Math.floor(x) + 1; k++) {
-      const id = (k + trees) % trees;
-      const d = Math.abs(x - k - 0.14 * Math.sin(id * 41));
-      const evergreen = id % 23 === 9;
-      const crown = evergreen
-        ? Math.max(0, 1 - 2.4 * d)
-        : Math.sqrt(Math.max(0, 1 - (d / 0.67) ** 2));
-      const y = 12 + (evergreen ? 11 : 7 + 2 * Math.sin(id * 17) + 1.3 * Math.cos(id * 5)) * crown;
+// A continuous wood edge in angular units. Smooth shoulders even on the
+// occasional evergreen; no isolated cones above the canopy.
+export function woodlotProfile(n = 3072) {
+  const count = 112;
+  return Array.from({ length: n }, (_, i) => {
+    const x = (i * count) / n;
+    let top = 0,
+      tree = 0;
+    for (let k = Math.floor(x) - 2; k <= Math.floor(x) + 2; k++) {
+      const id = (k + count) % count;
+      const d =
+        (x - k - 0.23 * Math.sin(41 * id)) /
+        (id % 17 === 5 ? 0.68 : 1.04 + 0.29 * Math.cos(11 * id));
+      const y =
+        0.065 +
+        0.012 * Math.sin(id * 17) +
+        0.009 * Math.cos(id * 3) +
+        0.036 * Math.exp(-d * d * 1.45);
       if (y > top) {
         top = y;
-        v = 0.15 + 0.019 * Math.cos(id * 34);
+        tree = id;
       }
     }
-    top = (top + 0.25 * Math.cos(593 * a)) / 260;
-    for (const [y, alpha] of [
-      [0, 0],
-      [top * 0.55, 0.28],
-      [top - 0.004, 0.59],
-      [top, 0],
-    ] as const) {
+    const a = (i * 2 * Math.PI) / n;
+    return {
+      top: top + 0.002 * Math.sin(239 * a) + 0.0015 * Math.cos(403 * a) + 0.001 * Math.sin(889 * a),
+      tree,
+    };
+  });
+}
+
+export function distantHedge() {
+  const positions: number[] = [],
+    indices: number[] = [];
+  const profile = woodlotProfile(),
+    n = profile.length;
+  for (let i = 0; i < n; i++) {
+    const a = (i * 2 * Math.PI) / n,
+      { top } = profile[i]!;
+    // Foot below grade, mown verge, understorey, crown and fine outer twigs.
+    for (const y of [-0.025, 0.006, 0.009, top * 0.52, top - 0.009, top]) {
+      const j = positions.length / 3;
       positions.push(Math.cos(a), y, Math.sin(a));
-      colours.push(v * 0.61, v * 1.32, v * 0.77, alpha);
+      if (j % 6 !== 5) {
+        const next = (j + 6) % (n * 6);
+        indices.push(j, j + 1, next, j + 1, next + 1, next);
+      }
     }
-    if (i < n)
-      for (const j of [4 * i, 4 * i + 1, 4 * i + 2])
-        indices.push(j, j + 1, j + 4, j + 1, j + 5, j + 4);
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new T.Float32BufferAttribute(colours, 4));
+  const colors = new T.BufferAttribute(new Float32Array(n * 6 * 4), 4);
+  geometry.setAttribute('color', colors);
   geometry.setIndex(indices);
   const hedge = new T.Mesh(
     geometry,
@@ -112,11 +120,48 @@ export function distantHedge() {
       transparent: true,
       depthWrite: false,
       side: T.DoubleSide,
+      fog: false,
     }),
   );
   hedge.material.forceSinglePass = true;
   hedge.renderOrder = -1;
-  return hedge;
+  let painted = 0;
+  function tint(month: number) {
+    if (painted === month) return;
+    painted = month;
+    const bare = month <= 3 || month === 12;
+    const color = new T.Color();
+    profile.forEach(({ tree }, i) => {
+      const pine = tree % 17 === 5;
+      // Illustrative mix: retain green into September, then red, gold and
+      // late oak browns, following the regional foliage calendar.
+      const autumn = month === 10 || month === 11 || (month === 9 && tree % 4 === 0);
+      const crown = pine
+        ? '#405d50'
+        : bare
+          ? '#82766d'
+          : autumn
+            ? tree % 2
+              ? '#a65d39'
+              : '#ba873f'
+            : '#61794b';
+      const twig = bare && !pine;
+      const v =
+        0.96 + 0.16 * Math.cos(tree * 34) + 0.09 * Math.sin(i * 37) + 0.07 * Math.sin(i * 0.67);
+      function set(row: number, hex: string, value: number, alpha = 1) {
+        color.set(hex).multiplyScalar(value);
+        colors.setXYZW(i * 6 + row, color.r, color.g, color.b, alpha);
+      }
+      set(0, bare ? '#ad9877' : '#939655', 1);
+      set(1, bare ? '#ad9877' : '#939655', 1.12);
+      set(2, bare ? '#65594b' : '#414e32', v);
+      set(3, crown, v * 0.65, twig ? 0.68 + 0.27 * Math.sin(i * 19) : 1);
+      set(4, crown, v * 1.18, twig ? 0.32 + 0.27 * Math.cos(i * 29) : 0.96);
+      set(5, crown, v, 0);
+    });
+    colors.needsUpdate = true;
+  }
+  return Object.assign(hedge, { tint });
 }
 /** Fixed lot bounds, not the camera frustum. Snap in the two axes of the light plane. */
 export function fitLight(
