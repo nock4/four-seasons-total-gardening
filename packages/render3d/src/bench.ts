@@ -20,6 +20,7 @@ export function slattedBench(width: number, depth: number, seat: number) {
   map.magFilter = THREE.LinearFilter;
   map.minFilter = THREE.LinearMipMapLinearFilter;
   map.needsUpdate = true;
+  timber.name = 'wood';
   timber.map = map;
   function part(
     m: THREE.Material,

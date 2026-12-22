@@ -35,3 +35,34 @@ it('keeps January litter low and does not promote standing stems to seed heads',
   }
   expect(seasonLook(by('christmas-fern'), 'winter').leaf).toBeTruthy();
 });
+
+it('varies nursery stock and covers roughly half the year-three crown area in year two', () => {
+  const sizes = ['little-bluestem', 'culvers-root', 'prairie-dropseed', 'sky-blue-aster'].map(
+    (id) => {
+      const s = by(id);
+      expect((growth(s, 'year2').width / growth(s, 'year3').width) ** 2).toBeCloseTo(0.45);
+      return growth(s, 'year1').height;
+    },
+  );
+  expect(new Set(sizes).size).toBeGreaterThan(2);
+});
+it('builds solid border specimens through the seasons', () => {
+  for (const id of ['rattlesnake-master', 'showy-goldenrod', 'sky-blue-aster', 'culvers-root'])
+    for (const month of [1, 3, 5, 7, 9, 11]) {
+      const g = specimen(by(id), month, 1, 0.5)!.geometry;
+      expect(g.getAttribute('position').count).toBeGreaterThan(36);
+      expect(g.boundingBox!.max.y).toBeCloseTo(1);
+    }
+});
+
+it('keeps transmission off flower spikes and pins the clump base', () => {
+  const g = specimen(by('culvers-root'), 7, 1.5, 0.8)!.geometry;
+  const mask = g.getAttribute('thin'),
+    pos = g.getAttribute('position');
+  let leaves = 0;
+  for (let i = 0; i < mask.count; i++) {
+    if (pos.getY(i) > 1.35) expect(mask.getX(i)).toBe(0);
+    if (mask.getX(i) > 0) leaves++;
+  }
+  expect(leaves).toBeGreaterThan(0);
+});

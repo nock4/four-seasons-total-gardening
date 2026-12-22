@@ -1,12 +1,14 @@
 /** 3D view of the current project: orbit / walk, pick -> plant card + nudge, season/age. */
+import { downloadBlob } from './download';
 import { useStudySun } from './SunStudy';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Vec2 } from '@fstg/schemas';
 import type { PickInfo } from '@fstg/render3d';
 import { autoQuality, type QualityName } from '@fstg/render3d/look';
 import { itemPoints, locate } from '../core/edit';
 import { moveSelected, rotateSelected } from './actions';
 import {
+  toast,
   allSpecies,
   objectTypes,
   setState,
@@ -69,6 +71,8 @@ export function View3D() {
   const viewer = useRef<Viewer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'nogl' | 'error'>('loading');
   const [mode, setMode] = useState<CamMode>('orbit');
+  const [saving, setSaving] = useState(false);
+  const [scenery, setScenery] = useState(true);
   const [golden, setGolden] = useState(false);
   const [busy, setBusy] = useState(true);
   const [hint, setHint] = useState(true);
@@ -78,7 +82,7 @@ export function View3D() {
   const touch = narrow || matchMedia('(pointer: coarse)').matches;
   const project = st.session!.project;
   const quality: QualityName = st.quality === 'auto' ? deviceQuality() : st.quality;
-  const look = { season: st.season, age: st.age, quality, weeds: st.weeds3d };
+  const look = { scenery, season: st.season, age: st.age, quality, weeds: st.weeds3d };
 
   useEffect(() => {
     let dead = false;
@@ -124,15 +128,16 @@ export function View3D() {
   useEffect(() => {
     viewer.current?.setLook(look);
     setBusy(true);
-  }, [look.season, look.age, look.quality, look.weeds]);
-  useEffect(() => {
+  }, [look.season, look.age, look.quality, look.weeds, scenery]);
+  // A camera choice can precede the lazy renderer. Sync before enabling Save.
+  useLayoutEffect(() => {
     viewer.current?.setMode(mode);
     setPadOpen(mode !== 'walk');
     if (mode !== 'walk') return;
     setHint(true);
     const t = setTimeout(() => setHint(false), 6000);
     return () => clearTimeout(t);
-  }, [mode]);
+  }, [mode, status]);
 
   // outline the selected item
   useEffect(() => {
@@ -280,8 +285,35 @@ export function View3D() {
             </select>
           </label>
         )}
+        {mode === 'walk' && (
+          <button
+            disabled={busy || saving || status !== 'ready'}
+            onClick={async () => {
+              if (!viewer.current) return;
+              setSaving(true);
+              try {
+                downloadBlob('garden-view.png', await viewer.current.walkPicture());
+              } catch {
+                toast('Could not save the picture. Try again.', 'error');
+              } finally {
+                setSaving(false);
+              }
+            }}
+          >
+            Save picture
+          </button>
+        )}
         <details class="v3-more">
           <summary>Details</summary>
+          <label class="v3-check">
+            <input
+              type="checkbox"
+              checked={scenery}
+              onChange={(e) => setScenery(e.currentTarget.checked)}
+            />{' '}
+            Estimated house details and nearby roofs
+          </label>
+          <p>Plant shapes and movement are estimates. Scenery stays out of design checks.</p>
           <p>
             Illustrative shadows. North is up on the plan.{' '}
             {studySun

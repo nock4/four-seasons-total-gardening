@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { createRng, hashString } from '@fstg/engine';
 import type { Species } from '@fstg/schemas';
+import border from '../../../regions/us-mi-se/render/border.json';
 import habits from '../../../regions/us-mi-se/render/habits.json';
 import { monthLook } from './look';
 
@@ -31,7 +32,10 @@ export function specimen(
   shoots = 1,
 ) {
   const card = habitFor(s.id);
-  if (!card && !monthLook(s, month).litter) return null;
+  const form =
+    s.form.kind === 'flower' &&
+    s.form.shape?.tags.find((t) => ['button', 'plume', 'daisy'].includes(t));
+  if (!card && !form && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
@@ -40,10 +44,13 @@ export function specimen(
     flower = state.flower;
   const pos: number[] = [],
     colors: number[] = [];
+  const thin: number[] = [];
+  let bladeMask = 0;
   function tri(a: T.Vector3, b: T.Vector3, c: T.Vector3, color: string) {
     const rgb = new T.Color(color);
     for (const p of [a, b, c]) {
       pos.push(p.x, p.y, p.z);
+      thin.push(bladeMask);
       colors.push(rgb.r, rgb.g, rgb.b);
     }
   }
@@ -88,6 +95,39 @@ export function specimen(
         w * 0.058,
         shade(leaf, rand(0.65, 1.24)),
       );
+  } else if (!card && form) {
+    const { leaves, stems, leafWidth, headRadius } = border.forb;
+    const button = form === 'button';
+    for (let i = 0; i < countFor(stems); i++) {
+      const a = i * 2.4,
+        tip = radial(origin, a, w * rand(0.12, 0.34), h * rand(0.71, 1));
+      stem(origin, tip, 0.006);
+      if (!state.standing && !state.bare)
+        for (let j = 0; j < countFor(leaves); j++) {
+          const t = button ? 0.015 : (j / leaves) * 0.79;
+          blade(
+            tip.clone().multiplyScalar(t),
+            a + j * 2.4,
+            w * rand(0.18, 0.45) * (1 - t),
+            h * rand(0.09, button ? 0.52 : 0.19),
+            w * leafWidth * (1 - t),
+            shade(leaf, rand(0.75, 1.36)),
+          );
+        }
+      if (flower || state.heads) {
+        const c = flower ?? leaf,
+          r = Math.min(w * headRadius, h * 0.08);
+        if (form === 'plume')
+          for (let j = 0; j < 8; j++)
+            dome(tip.clone().multiplyScalar(1 - j * 0.021), r * (0.45 + j * 0.12), r, c, 5);
+        else {
+          dome(tip, r, r, c);
+          dome(tip, r, -r, c);
+          if (form === 'daisy' && flower)
+            for (let j = 0; j < 11; j++) blade(tip, (j * tau) / 11, r * 1.7, 0, r * 0.48, c);
+        }
+      }
+    }
   } else if (!card) return null;
   else if ('blades' in card) {
     const fern = card.habit === 'fern',
@@ -101,6 +141,7 @@ export function specimen(
       const c = shade(leaf, rand(state.standing ? 1 : 0.62, 1.42));
       const point = (t: number) =>
         radial(origin, a, r * (0.25 + 0.75 * t * t), y * (t + card.arch * f * t * (2 - 3 * t)));
+      bladeMask = fern ? 0 : 1;
       const steps = fern ? 27 : 5;
       for (let j = 1; j <= steps; j++) {
         const t = j / steps,
@@ -119,6 +160,7 @@ export function specimen(
             blade(p, a + sign * 1.24, w * 0.088 * (1 - t ** 3), 0.009, width, c);
       }
     }
+    bladeMask = 0;
     if (!fern && (state.heads || state.inBloom)) {
       for (let i = 0; i < countFor(fan ? 3 : 12); i++) {
         const a = i * 2.4,
@@ -171,7 +213,9 @@ export function specimen(
             const b = a + j * (count === 2 ? Math.PI / 2 : 2.4) + (k * tau) / count,
               c = shade(leaf, rand(0.64, 1.35)),
               length = leafLength * (1.12 - 0.48 * t);
+            bladeMask = 0.57;
             const end = blade(p, b, length, rand(-0.025, 0.043), leafWidth, c);
+            bladeMask = 0;
             if (habit === 'umbel')
               for (const sign of [-1, 1])
                 blade(
@@ -193,20 +237,23 @@ export function specimen(
             q = j ? radial(tip, b, rand(0.074, 0.118), -rand(0.014, 0.09)) : tip;
           if (j) stem(fork, q, 0.004);
           const length = spike * (j ? rand(0.56, 0.84) : 1);
-          // A continuous taper, not a chain of round flower heads.
+          // Overlapping whorls around a tapered rachis, not two flat ribbons.
           const at = (u: number) => radial(q, b, (j ? 0.041 : 0.009) * u, length * u);
-          for (let k = 0; k < 7; k++) {
-            const u = k / 7,
-              v = (k + 1) / 7;
-            for (const angle of [b, b + Math.PI / 2])
-              strip(
-                at(u),
-                at(v),
-                angle,
-                2 * r * (1 - u * u),
-                2 * r * (1 - v * v),
-                shade(card.petal, rand(0.87, 1.09)),
+          const { tiers, sides } = border.spike;
+          for (let k = 0; k < tiers; k++) {
+            const u = k / tiers,
+              width = r * (1 - u * u);
+            for (let n = 0; n < sides; n++) {
+              const angle = b + k * 2.4 + (n * tau) / sides;
+              const rim = (i: number) =>
+                radial(at(u), angle + (i * tau) / sides, width * rand(0.82, 1.14));
+              tri(
+                rim(0),
+                rim(1),
+                at(Math.min(1, u + 1.9 / tiers)),
+                shade(card.petal, rand(0.82, 1.16)),
               );
+            }
           }
         }
       } else if (habit === 'rays') {
@@ -422,5 +469,12 @@ export function specimen(
   geo.scale(w / size.x, height / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
-  return new T.Mesh(geo, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
+  const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  if (!card || !('branches' in card)) {
+    if (!state.litter && (form || (card && ('blades' in card || 'stems' in card)))) {
+      geo.setAttribute('thin', new T.Float32BufferAttribute(thin, 1));
+      mat.name = card && 'blades' in card ? 'grass' : 'forb';
+    }
+  }
+  return new T.Mesh(geo, mat);
 }

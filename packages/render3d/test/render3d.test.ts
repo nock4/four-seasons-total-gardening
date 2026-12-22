@@ -143,6 +143,10 @@ describe('3D layer (pass 1C)', () => {
 
   it('house massing has walls, a roof and a door', () => {
     const house = buildHouse(project.site.house!);
+    expect(house.getObjectByName('estimated-trim')).toBeDefined();
+    const plain = buildHouse({ ...project.site.house!, doors: [], windows: [] }, 6, false);
+    expect(plain.getObjectByName('estimated-trim')).toBeUndefined();
+    expect(plain.children.some((c) => /^(window|door):/.test(c.name))).toBe(false);
     expect(house.getObjectByName('house-walls')).toBeDefined();
     expect(house.getObjectByName('house-roof')).toBeDefined();
     expect(house.children.some((c) => c.name.startsWith('door:'))).toBe(

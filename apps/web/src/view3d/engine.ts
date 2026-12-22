@@ -4,7 +4,9 @@
  */
 import * as THREE from 'three';
 import { bearing, daylightSky, distantHedge, fitLight, previewSun } from './daylight';
-import { backlight } from './evening';
+import { picture } from './picture';
+import { blades } from './blades';
+import { roofs, surfaces } from './surfaces';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
@@ -29,6 +31,7 @@ export interface Look {
   season: Season;
   age: Age;
   quality: QualityName;
+  scenery?: boolean;
   weeds: boolean;
 }
 
@@ -93,6 +96,15 @@ export class Viewer {
   private haze = new THREE.FogExp2('#deebf5', 0.004);
   private hedge = distantHedge();
   private direction = new THREE.Vector3();
+  private finishes = surfaces();
+  private skyline = roofs();
+  private breeze = { value: 0 };
+  private reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  private motionChange = () => void this.rebuild();
+  private lastInput = performance.now();
+  private wake = () => {
+    this.lastInput = performance.now();
+  };
   private golden = false;
   private refreshes = 0;
   private shadowTris = 0;
@@ -135,6 +147,7 @@ export class Viewer {
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.shadowMap.autoUpdate = false;
     this.sun.shadow.camera.layers.set(2);
+    this.hedge.add(this.skyline);
     this.scene.add(this.sky, this.hedge);
     this.scene.fog = this.haze;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -170,6 +183,8 @@ export class Viewer {
     this.camera.rotation.order = 'YXZ';
     this.applyQuality();
     this.placeSun();
+    this.reduced.addEventListener('change', this.motionChange);
+    canvas.addEventListener('wheel', this.wake);
     canvas.addEventListener('pointerdown', this.onDown);
     canvas.addEventListener('pointermove', this.onMoveP);
     canvas.addEventListener('pointerup', this.onUp);
@@ -215,10 +230,11 @@ export class Viewer {
     this.gain.value = warm;
     this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffc996'), warm);
     this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
-    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ccdefa'), warm);
-    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#b8b1a9'), warm);
-    this.hemi.intensity = 1.83 - warm * 0.51;
-    this.haze.color.set('#deebf5').lerp(new THREE.Color('#f6d6bb'), warm);
+    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ffe8cd'), warm);
+    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d8bfa4'), warm);
+    this.hemi.intensity = 1.83 - warm * 0.39;
+    this.haze.color.set('#deebf5').lerp(new THREE.Color('#efd4ae'), warm);
+    this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
     const radius = Math.max(34, r * 1.1);
     this.hedge.scale.setScalar(radius);
@@ -240,6 +256,7 @@ export class Viewer {
       prev.season !== look.season ||
       prev.age !== look.age ||
       prev.quality !== look.quality ||
+      prev.scenery !== look.scenery ||
       prev.weeds !== look.weeds
     )
       void this.rebuild();
@@ -259,6 +276,7 @@ export class Viewer {
   }
   setMode(m: CamMode): void {
     if (m === this.mode) return;
+    this.wake();
     this.mode = m;
     this.orbit.enabled = m === 'orbit';
     if (m === 'showcase') {
@@ -333,6 +351,9 @@ export class Viewer {
     window.removeEventListener('blur', this.onBlur);
     this.resizeObs.disconnect();
     this.orbit.dispose();
+    this.reduced.removeEventListener('change', this.motionChange);
+    this.canvas.removeEventListener('wheel', this.wake);
+    this.finishes.dispose();
     this.sun.shadow.dispose();
     disposeOwned(this.sky);
     disposeOwned(this.hedge);
@@ -360,6 +381,7 @@ export class Viewer {
       season: this.look.season,
       age: this.look.age,
       quality: QUALITY[this.look.quality],
+      scenery: this.look.scenery,
       extras: this.extras,
     });
     if (this.yard) {
@@ -367,17 +389,22 @@ export class Viewer {
       disposeOwned(this.yard);
     }
     this.yard = built.group;
-    const prairie = p.id === 'demo-prairie' && this.look.season === 'summer';
+    this.skyline.visible = this.look.scenery !== false;
 
     this.renderer.shadowMap.needsUpdate = true;
     this.yard.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (prairie && m.isMesh && !Array.isArray(m.material)) {
-        const name = m.material.name;
-        if (name === 'seed-spray' || name === 'flower-top' || name === 'basal-grass')
-          backlight(m.material, this.gain, this.direction);
-        // The opaque crowns cast the silhouette, not every fine blade.
-        if (name === 'flower-top' || name === 'basal-grass') m.castShadow = true;
+      if (m.isMesh && !Array.isArray(m.material)) {
+        this.finishes.apply(m.material);
+        if (m.geometry.hasAttribute('thin') && m instanceof THREE.InstancedMesh)
+          blades(
+            m.material,
+            this.gain,
+            this.direction,
+            this.breeze,
+            m.geometry.boundingBox!.max.y,
+            this.look.quality !== 'low' && !this.reduced.matches,
+          );
       }
       if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh) {
         m.receiveShadow = true;
@@ -546,6 +573,7 @@ export class Viewer {
   private onKeyUp = (e: KeyboardEvent) => this.keys.delete(e.key.toLowerCase());
   private onBlur = () => this.keys.clear();
   private onDown = (e: PointerEvent) => {
+    this.wake();
     this.drag = {
       x: e.clientX,
       y: e.clientY,
@@ -558,6 +586,7 @@ export class Viewer {
   private onMoveP = (e: PointerEvent) => {
     const d = this.drag;
     if (!d || d.id !== e.pointerId) return;
+    this.wake();
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
     d.moved += Math.abs(dx) + Math.abs(dy);
@@ -616,6 +645,14 @@ export class Viewer {
   // ---------- loop ----------
   private frame = () => {
     const dt = Math.min(0.1, this.clock.getDelta());
+    if (this.keys.size || this.move.lengthSq() || this.mode === 'showcase') this.wake();
+    if (
+      !document.hidden &&
+      !this.reduced.matches &&
+      this.look.quality !== 'low' &&
+      performance.now() - this.lastInput < 15000
+    )
+      this.breeze.value += dt;
     if (this.mode === 'showcase') this.alongPath(dt);
     else if (this.mode === 'walk') this.stepWalk(dt);
     else this.orbit.update();
@@ -630,6 +667,19 @@ export class Viewer {
     this.frameTimes.push(now);
     while (this.frameTimes.length && now - this.frameTimes[0]! > 2000) this.frameTimes.shift();
   };
+
+  walkPicture() {
+    if (this.mode !== 'walk' || !this.yard || this.disposed) throw new Error('Walk unavailable');
+    this.applyWalkCamera();
+    this.sky.position.copy(this.camera.position);
+    updatePlants(this.yard, this.camera);
+    return picture(
+      this.renderer,
+      this.camera,
+      [this.sky, this.hedge, this.hemi, this.sun, this.sun.target, this.ground, this.yard],
+      this.haze,
+    );
+  }
 
   fps(): number {
     const t = this.frameTimes;
@@ -689,6 +739,7 @@ export class Viewer {
         yaw: this.yaw,
       }),
       info: () => ({
+        wind: this.breeze.value,
         sun: this.direction.toArray(),
         refreshes: this.refreshes,
         shadowTris: this.shadowTris,

@@ -106,3 +106,11 @@ Load in Site → Aerial photo; the picture and its location are kept on the user
   or photos copied.
 - Plants of the World Online / IPNI (https://powo.science.kew.org, https://www.ipni.org):
   identifiers linked; check each dataset's license before reuse.
+
+## 3D surface roughness
+
+Poly Haven, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Local grayscale roughness samples rescaled to 256 × 256 with compressed contrast, no colour maps:
+
+- [Gravelly Sand](https://polyhaven.com/a/gravelly_sand), Dario Barresi
+- [Wood Table 001](https://polyhaven.com/a/wood_table_001), Dimitrios Savva and Rico Cilliers
+- [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02), Rob Tuytel
