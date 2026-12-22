@@ -6727,7 +6727,8 @@
     },
     "bloom": {
       "months": [
-        7
+        7,
+        8
       ],
       "colour": "#f06a1c",
       "src": "fstg-kit"
@@ -6807,11 +6808,35 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-20T07:04:18.351Z",
         "auto": true
+      },
+      "bloom.months": {
+        "src": "fstg-bloom-2026-12",
+        "claimId": "b31933545e31bbea",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T02:15:41.755Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "bloom.months": {
+        "src": "fstg-bloom-2026-12",
+        "confidence": "high",
+        "text": "Michigan lily blooms in July and August.",
+        "citations": [
+          {
+            "url": "https://wildflower.org/plants/result.php?id_plant=LIMI9",
+            "accessed": "2026-12-21"
+          },
+          {
+            "url": "https://arb.umn.edu/plantsale/plants?page=47",
+            "accessed": "2026-12-21"
+          }
+        ]
+      }
     }
   },
   {
@@ -8214,7 +8239,33 @@
       }
     ],
     "review": "unreviewed",
-    "coefficientOfConservatism": 9
+    "coefficientOfConservatism": 9,
+    "fieldCitations": {
+      "bloom.months": {
+        "src": "fstg-bloom-2026-12",
+        "confidence": "high",
+        "text": "July and August are the core bloom months. The wider North American range includes earlier flowering in the Southeast.",
+        "citations": [
+          {
+            "url": "https://wildflower.org/plants/result.php?id_plant=modi",
+            "accessed": "2026-12-21"
+          },
+          {
+            "url": "https://newmoonnursery.com/nursery-plants/monarda-didyma/",
+            "accessed": "2026-12-21"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "bloom.months": {
+        "src": "fstg-bloom-2026-12",
+        "claimId": "bc33dce137ffd839",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2026-12-22T02:15:41.755Z",
+        "auto": true
+      }
+    }
   },
   {
     "schema": "fstg.species",

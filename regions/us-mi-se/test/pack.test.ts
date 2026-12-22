@@ -4,6 +4,22 @@ import { describe, expect, it } from 'vitest';
 import { ObjectType, RegionPack, RegionRule, Species, Style, check } from '@fstg/schemas';
 import { contextFromPack } from '@fstg/engine';
 import { manifest, objects, rules, species, styles } from '../index';
+import sellers from '../buy/nurseries.json';
+
+it('links to the River City chapter rather than an expired fundraiser', () => {
+  const chapter = sellers.find((s) => s.name === 'Wild Ones River City');
+  expect(chapter?.url).toBe('https://rivercitygrandrapids.wildones.org/');
+  expect(chapter?.sources).not.toContainEqual(expect.stringContaining('2024-native-plant-sale'));
+});
+
+it.each(['oswego-tea', 'michigan-lily'])('cites the summer bloom window for %s', (id) => {
+  const plant = species.find((s) => s.id === id)!;
+  const citation = plant.fieldCitations?.['bloom.months'];
+  expect(plant.bloom.months).toEqual([7, 8]);
+  expect(citation?.citations).toHaveLength(2);
+  expect(manifest.sources.some((s) => s.id === citation?.src)).toBe(true);
+  expect(plant.traitReview?.['bloom.months']?.src).toBe(citation?.src);
+});
 
 const TRAIT_GROUPS = [
   'form',
