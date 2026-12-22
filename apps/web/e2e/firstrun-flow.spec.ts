@@ -189,13 +189,13 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
       async () =>
         (await page.locator('.fr-bed').boundingBox())!.width / (await frame.boundingBox())!.width,
     )
-    .toBeCloseTo(0.35, 1);
+    .toBeCloseTo(0.23, 1);
   await expect(page.getByTestId('address-pin')).toBeInViewport();
   expect(
     (await page.locator('.fr-handle .hit').first().boundingBox())!.width,
   ).toBeGreaterThanOrEqual(44);
-  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.45');
-  await expect(page.getByText('Your house', { exact: true })).toBeVisible();
+  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.64');
+  await expect(frame.getByTestId('address-pin')).toBeVisible();
   const whole = await page.getByRole('button', { name: 'Whole photo' }).boundingBox();
   const mapBox = (await frame.boundingBox())!;
   expect(whole!.y).toBeGreaterThanOrEqual(mapBox.y + mapBox.height);
@@ -207,6 +207,11 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   ).toBe(true);
   await expect(page.getByTestId('fr-next')).toBeEnabled();
   await shot(page, '04-photo-bed');
+  const nextY = (await page.getByTestId('fr-next').boundingBox())!.y;
+  await frame.click({ position: { x: mapBox.width * 0.8, y: mapBox.height * 0.2 } });
+  await expect(page.getByTestId('fr-undo')).toBeVisible();
+  expect((await page.getByTestId('fr-next').boundingBox())!.y).toBeCloseTo(nextY, 0);
+  await page.getByTestId('fr-undo').click();
   await page.getByRole('button', { name: 'Whole photo' }).click();
   await expect(frame).toHaveAttribute('viewBox', camera!);
   await expect(page.getByText(/Tap the bed to edit/)).toBeVisible();

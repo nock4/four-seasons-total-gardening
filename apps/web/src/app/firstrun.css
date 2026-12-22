@@ -237,11 +237,12 @@ button.big {
   -webkit-tap-highlight-color: transparent;
 }
 .fr-map.photo .fr-bed-halo {
-  stroke: #162922;
+  stroke: #201c16;
+  filter: drop-shadow(0 0 0.22px rgb(0 0 0 / 80%));
 }
 .fr-map.photo .fr-bed {
-  fill: #ffac39;
-  fill-opacity: 0.45;
+  fill: #ffad24;
+  fill-opacity: 0.64;
   stroke: white;
 }
 .fr-map.drawing {

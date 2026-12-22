@@ -1,5 +1,5 @@
 import type { Command, Project, Species } from '@fstg/schemas';
-import { bbox, type EngineContext } from '@fstg/engine';
+import { bbox, withUserPlants, type EngineContext } from '@fstg/engine';
 import { plantingRecord } from './record';
 import { prepBeds, timeline } from './prep';
 import type { KeyEntry } from './key';
@@ -54,6 +54,7 @@ export function moveBed(s: Schedule, id: string, year: number): Schedule {
   return { ...s, moves: [...new Map(s.moves).set(id, year)] };
 }
 export function phaseBeds(p: Project, ctx: EngineContext, species: Map<string, Species>) {
+  ctx = withUserPlants(ctx, p);
   const prep = prepBeds(p, '');
   const street = p.site.roadEdge?.length ? bbox(p.site.roadEdge) : undefined;
   return plantingRecord(p, ctx, species)
