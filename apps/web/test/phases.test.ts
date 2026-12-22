@@ -2,6 +2,33 @@ import { expect, it } from 'vitest';
 import { contextFromPack, totals } from '@fstg/engine';
 import { species, rules, styles, objects } from '@fstg/region-us-mi-se';
 import { buildDemo } from '../src/core/demo';
+import { newProject } from '../src/core/projectFile';
+import { userPlantToSpecies } from '../src/core/userPlants';
+
+it('includes private plants in phase prices without adding them to the shared pack', () => {
+  const project = newProject();
+  const id = 'user:aster';
+  project.userPlants = [
+    {
+      id,
+      commonName: 'Garden aster',
+      kind: 'flower',
+      height: 1,
+      spread: 0.3,
+      soil: [],
+      light: ['full'],
+      water: ['medium'],
+      bloomMonths: [],
+      bloomColour: '#ff8844',
+    },
+  ];
+  const plant = userPlantToSpecies(project.userPlants[0]!);
+  project.planting.beds.push({ id: 'front', polygon: project.site.lot });
+  project.planting.plants.push({ id: 'single', speciesId: id, at: [1, 1] });
+  const result = phaseBeds(project, ctx, new Map([[id, plant]]));
+  expect(result[0]).toMatchObject({ count: 1, low: plant.cost.low, high: plant.cost.high });
+  expect(ctx.species[id]).toBeUndefined();
+});
 import { phaseCommand, savedSchedule } from '../src/core/phases';
 import { openSession, applyCommands, undo } from '../src/core/session';
 it('undo restores the exact plan and site after scheduling', () => {

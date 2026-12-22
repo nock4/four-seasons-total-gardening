@@ -498,6 +498,11 @@ input[type='radio'] {
 .sheet-handle {
   display: none;
 }
+/* Imported names and private plant labels can be one long accession code. */
+.panel-body,
+.print-sheet {
+  overflow-wrap: anywhere;
+}
 .panel-body {
   overflow-y: auto;
   padding: 14px 16px 24px;
@@ -1658,7 +1663,12 @@ fieldset.where {
 .bloomchart td:first-child,
 .bloomchart th:first-child {
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+}
+@media screen and (max-width: 650px) {
+  .print-sheet .stake .n {
+    white-space: normal;
+  }
 }
 .bloomchart tr.sum td {
   font-weight: 700;

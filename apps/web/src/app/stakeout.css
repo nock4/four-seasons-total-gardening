@@ -2,9 +2,12 @@
 .stake-sheet .print-bar label {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   gap: 6px;
 }
 .stake-sheet .print-bar select {
+  min-width: 0;
+  max-width: 100%;
   width: auto;
   min-height: 34px;
 }
