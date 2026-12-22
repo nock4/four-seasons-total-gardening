@@ -5,7 +5,8 @@ import { profile, seasonalHeight, transect } from '../core/profile';
 import { plantKey } from '../core/key';
 import { fmtLen, plural } from '../core/units';
 import { ctx, setState, speciesById, useStore } from './store';
-import { drawSide, scenes } from './sideArt';
+import { drawSide, scenes, exportSide } from './sideArt';
+import { useSideZoom } from './sideZoom';
 import { downloadBlob } from './download';
 import './side.css';
 
@@ -21,17 +22,34 @@ export function Side() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const geometry = useRef<ReturnType<typeof drawSide>>();
   const view = useMemo(() => (cut ? profile(p, ctx, speciesById, cut) : null), [p, cut]);
+  const zoom = useSideZoom((offset) => {
+    const geo = geometry.current;
+    if (!geo || !view) return;
+    const at = (offset - geo.x(0)) / geo.scale;
+    select(view.gaps.findIndex((t) => at >= t.left && at <= t.right));
+  });
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [unit, setUnit] = useState(1);
+  const drag = useRef<{ id: number; end: 'a' | 'b' }>();
+  useLayoutEffect(() => {
+    const svg = svgRef.current!;
+    const measure = () => setUnit(1 / (svg.getScreenCTM()?.a || 1));
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    measure();
+    return () => observer.disconnect();
+  }, [!!cut]);
   useLayoutEffect(() => {
     const el = canvas.current;
     if (!el || !view) return;
     const draw = () => {
-      geometry.current = drawSide(el, view, units, scene, shift, gap);
+      geometry.current = drawSide(el, view, units, scene, shift, gap, zoom.frame);
     };
     draw();
     const observer = new ResizeObserver(draw);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [view, scene, shift, units, gap]);
+  }, [view, scene, shift, units, gap, zoom.frame]);
   const [x, y, r, b] = bbox(p.site.lot),
     width = r - x,
     height = b - y;
@@ -48,6 +66,7 @@ export function Side() {
   const pl = p.planting;
   function point(at: Vec2) {
     select(-1);
+    zoom.reset();
     if (!start) {
       setStart(at);
       setState({ profileCut: undefined });
@@ -61,6 +80,26 @@ export function Side() {
   const a = cut?.a ?? start;
   const map = (
     <svg
+      ref={svgRef}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!cut || !d || e.pointerId !== d.id) return;
+        const v = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+          e.currentTarget.getScreenCTM()!.inverse(),
+        );
+        const next = {
+          ...cut,
+          [d.end]: [Math.min(r, Math.max(x, v.x)), Math.min(b, Math.max(y, v.y))],
+        };
+        if (transect(next)) {
+          select(-1);
+          zoom.reset();
+          setState({ profileCut: next });
+        }
+      }}
+      onLostPointerCapture={(e) => {
+        if (drag.current?.id === e.pointerId) drag.current = undefined;
+      }}
       class="side-map"
       role="img"
       aria-label="Choose two points on the plan"
@@ -118,8 +157,18 @@ export function Side() {
         (pt, i) =>
           pt && (
             <g
-              transform={`translate(${pt.join(' ')}) scale(${Math.max(width, height) / (cut ? 13 : 22)})`}
+              class={cut ? 'side-handle' : undefined}
+              onClick={(e) => {
+                if (cut) e.stopPropagation();
+              }}
+              onPointerDown={(e) => {
+                if (!cut || drag.current) return;
+                drag.current = { id: e.pointerId, end: i ? 'b' : 'a' };
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              transform={`translate(${pt.join(' ')}) scale(${unit * 20})`}
             >
+              {cut && <rect x="-1.15" y="-1.15" width="2.3" height="2.3" fill="transparent" />}
               <circle r=".58" fill="var(--ink)" />
               <text text-anchor="middle" y=".27" font-size=".8" fill="white">
                 {i ? 'B' : 'A'}
@@ -158,7 +207,9 @@ export function Side() {
               <button
                 class="primary"
                 onClick={() =>
-                  canvas.current?.toBlob((blob) => {
+                  view &&
+                  canvas.current &&
+                  exportSide(canvas.current, view, units, scene).toBlob((blob) => {
                     if (blob) downloadBlob(`garden-${months[month - 1]}.png`, blob);
                   })
                 }
@@ -174,23 +225,51 @@ export function Side() {
               class="side-art"
               ref={canvas}
               aria-label={`Side view in ${months[month - 1]}`}
-              onClick={(e) => {
-                const geo = geometry.current!;
-                const at =
-                  (e.clientX - e.currentTarget.getBoundingClientRect().left - geo.x(0)) / geo.scale;
-                select(view.gaps.findIndex((t) => at >= t.left && at <= t.right));
-              }}
+              {...zoom.events}
             />
             <div class="side-info">
-              <strong data-testid="side-count">{plural(count, 'crossing')}</strong>
+              <strong data-testid="side-count">
+                {plural(view.items.filter((t) => t.state !== 'block').length, 'plant')} along the
+                line
+              </strong>
+              <div class="side-zoom">
+                <button
+                  aria-label="Zoom out"
+                  disabled={zoom.frame.zoom === 1}
+                  onClick={() => zoom.change(1 / 1.5)}
+                >
+                  −
+                </button>
+                <button onClick={zoom.reset} disabled={zoom.frame.zoom === 1}>
+                  Fit
+                </button>
+                <button
+                  aria-label="Zoom in"
+                  disabled={zoom.frame.zoom === 6}
+                  onClick={() => zoom.change(1.5)}
+                >
+                  +
+                </button>
+              </div>
               {!!unknown && <span>Dotted: {unknown} with no seasonal record</span>}
               {view.items.some((i) => i.height === null) && <span>? Height unknown</span>}
               {view.gaps.length > 0 && (
-                <button onClick={() => select((gap + 1) % view.gaps.length)}>
-                  {active
-                    ? `Open view here · ${length(active.right - active.left)}`
-                    : `Gold: open above ${length(0.5)}`}
-                </button>
+                <>
+                  <span class="side-gap">
+                    {active
+                      ? `Open view here · ${length(active.right - active.left)}`
+                      : `Open above ${length(0.5)}`}
+                  </span>
+                  <button
+                    class="link"
+                    onClick={() => {
+                      zoom.reset();
+                      select((gap + 1) % view.gaps.length);
+                    }}
+                  >
+                    Next gap
+                  </button>
+                </>
               )}
             </div>
             <div class="side-controls">
@@ -213,6 +292,7 @@ export function Side() {
                     value={Math.round(band * 10)}
                     onInput={(e) => {
                       const value = +e.currentTarget.value / 10;
+                      zoom.reset();
                       setBand(value);
                       select(-1);
                       setState({ profileCut: { ...cut, band: value } });
@@ -240,9 +320,9 @@ export function Side() {
                 )}
               </div>
               <div class="side-list">
-                <strong>Heights at maturity</strong>
-                {view.items.map((t) => (
+                {view.items.map((t, i) => (
                   <div>
+                    <b>{i + 1}</b>
                     <span>
                       {t.species?.commonName ??
                         (t.kind === 'house' ? 'House' : t.kind === 'object' ? 'Object' : 'Plant')}
@@ -258,7 +338,14 @@ export function Side() {
                         <small class="hazard"> · {c.text}</small>
                       ))}
                     </span>
-                    <b>{t.height === null ? '?' : length(t.height)}</b>
+                    <span>
+                      {length((t.left + t.right) / 2)} from A
+                      <small>
+                        {t.height === null
+                          ? 'Height not known'
+                          : `${length(t.height)}${t.state === 'block' ? ' high' : ' at maturity'}`}
+                      </small>
+                    </span>
                   </div>
                 ))}
                 {!count && 'No crossings. Try a wider band.'}

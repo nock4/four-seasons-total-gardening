@@ -97,6 +97,7 @@ export function drawSide(
   scene: number,
   shift: number,
   gap: number,
+  { zoom, pan }: { zoom: number; pan: number },
 ) {
   const w = canvas.clientWidth,
     h = canvas.clientHeight;
@@ -107,7 +108,12 @@ export function drawSide(
   c.fillStyle = paper;
   c.fillRect(0, 0, w, h);
   const ground = h - 59;
-  const { scale, x, person } = fitProfile(p, w - 36, ground - 49);
+  const fit = fitProfile(p, w - 36, ground - 42);
+  const scale = fit.scale * zoom;
+  const centre = (w - 36) / 2;
+  const project = (v: number) => centre + (v - centre) * zoom + pan * w;
+  const x = (m: number) => project(fit.x(m));
+  const person = project(fit.person);
   c.translate(18, ground);
   c.font = '14px "Schibsted Grotesk", sans-serif';
   c.textAlign = 'center';
@@ -162,15 +168,19 @@ export function drawSide(
   grain(c, w, h);
   c.restore();
   for (const [i, g] of p.gaps.entries()) {
-    c.fillStyle = i === gap ? '#9f6713' : '#d1a93a';
-    c.fillRect(x(g.left), 2, (g.right - g.left) * scale, 4);
+    c.fillStyle = i === gap ? '#ffe08a' : '#efbe3d';
+    c.fillRect(x(g.left), 1, (g.right - g.left) * scale, 8);
   }
   c.fillStyle = ink;
   for (const [at, label] of [
     [0, 'A'],
     [p.length, 'B'],
   ] as const)
-    c.fillText(label, x(at), 22);
+    c.fillText(
+      x(at) < 0 ? '← A' : x(at) > w - 36 ? 'B →' : label,
+      Math.max(1, Math.min(w - 37, x(at))),
+      28,
+    );
   const unit = u === 'ft' ? 0.3048 : 1;
   const bar =
     ([1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5].find((v) => v * unit * scale < w * 0.2) ??
@@ -180,17 +190,60 @@ export function drawSide(
   for (const t of [0, bar * scale]) c.fillRect(t, 36, 1, 9);
   c.fillText(fmtLen(bar, u), bar * scale + 8, 46);
   c.textAlign = 'right';
-  c.fillText(`Person ${fmtLen(1.7, u)}`, w - 36, 46);
-  c.textAlign = 'left';
-  c.fillText(`${months[p.month - 1]} · ${fmtLen(p.length, u)}`, 0, 25 - ground);
-  if (p.items.some((i) => i.state === 'unknown')) {
-    c.font = '12px sans-serif';
-    c.fillText('Dotted: no seasonal record', 0, 42 - ground);
+  if (person >= 0 && person <= w - 36) c.fillText(`Person ${fmtLen(1.7, u)}`, w - 36, 46);
+  c.textAlign = 'center';
+  c.font = '600 12px "Schibsted Grotesk", sans-serif';
+  const placed: { at: number; y: number; i: number }[] = [];
+  for (const [i, item] of p.items.entries()) {
+    const at = x((item.left + item.right) / 2);
+    if (at < -5 || at > w - 31) continue;
+    const tip = item.state === 'collapsed' ? 0 : -(item.height ?? 0) * scale;
+    let top = tip;
+    for (const neighbour of p.items) {
+      if (
+        neighbour.state !== 'collapsed' &&
+        x(neighbour.left) < at + 12 &&
+        x(neighbour.right) > at - 12
+      )
+        top = Math.min(top, -(neighbour.height ?? 0) * scale);
+    }
+    let y = Math.max(15 - ground, top - 21);
+    while (placed.some((l) => Math.abs(at - l.at) < 27 && Math.abs(y - l.y) < 26)) y -= 27;
+    if (y < 12 - ground) continue;
+    placed.push({ at, y, i });
+    c.fillStyle = '#57463588';
+    c.fillRect(at - 0.5, y, 1, tip - y);
   }
-  if (scene) {
-    c.textAlign = 'right';
-    c.font = '12px sans-serif';
-    c.fillText(`${scenes[scene]} · illustration`, w - 36, 25 - ground, w - 158);
+  for (const { at, y, i } of placed) {
+    c.fillStyle = paper;
+    c.beginPath();
+    c.arc(at, y, 10, 0, 2 * Math.PI);
+    c.fill();
+    c.stroke();
+    c.fillStyle = ink;
+    c.fillText(String(i + 1), at, y + 4);
   }
   return { x: (d: number) => 18 + x(d), scale };
+}
+export function exportSide(source: HTMLCanvasElement, p: Profile, u: UnitSystem, scene: number) {
+  const copy = document.createElement('canvas');
+  copy.width = source.width;
+  copy.height = source.height + 108;
+  const c = copy.getContext('2d')!;
+  c.fillStyle = paper;
+  c.fillRect(0, 0, copy.width, 108);
+  c.drawImage(source, 0, 108);
+  c.fillStyle = ink;
+  c.font = '40px "Schibsted Grotesk", sans-serif';
+  const note = [
+    months[p.month - 1],
+    `A–B ${fmtLen(p.length, u)}`,
+    scene ? scenes[scene] : null,
+    'illustration',
+    p.items.some((t) => t.state === 'unknown') ? 'Dotted: no seasonal record' : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  c.fillText(note, 54, 72, copy.width - 108);
+  return copy;
 }

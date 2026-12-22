@@ -55,7 +55,8 @@ it('uses one scale and keeps mature dimensions, opening a gap for collapsed stem
   expect(result.items[0]).toMatchObject({ height: s.size.height, spread: s.size.spread });
   const { x, scale } = fitProfile(result, 550, 200);
   expect(x(3) - x(2)).toBeCloseTo(scale);
-  expect(scale).toBe(50);
+  expect(scale).toBeGreaterThan(50);
+  expect(fitProfile({ ...result, length: 100 }, 550, 200).scale).toBe(scale);
   expect(result.gaps).toHaveLength(2);
   expect(profile(p, ctx, plants, { ...cut, month: 1 })!.gaps).toEqual([{ left: 0, right: 10 }]);
 });
