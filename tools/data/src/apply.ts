@@ -112,6 +112,14 @@ export function defaultSourceMatcher(cacheDir: string, root: string = REPO_ROOT)
 // ---------- claim -> pack leaf mapping ----------
 
 const LEVEL3 = ['low', 'medium', 'high'];
+// Display approximations, not measured colours. See docs/data/RUNBOOK.md.
+const BLOOM_SWATCHES = new Map([
+  ['red', '#b8322a'],
+  ['pink-white', '#f1dcdc'],
+  ['yellow', '#e8c547'],
+  ['pink-brown', '#b38478'],
+  ['purple-bronze', '#906573'],
+]);
 const WETLAND = ['OBL', 'FACW', 'FAC', 'FACU', 'UPL'];
 
 export type Mapping = { path: string; value: unknown; mapped?: string } | { skip: string };
@@ -131,6 +139,31 @@ function level3(v: unknown, what: string): Mapping | { value: string; mapped?: s
 export function mapClaim(c: EvidenceClaim): Mapping {
   const v = c.normalizedValue;
   switch (c.field) {
+    case 'bloom.colour':
+    case 'bloom.accentColour':
+    case 'appearance.winterInterest': {
+      if (
+        !c.citations?.some(
+          ({ url, accessed }) => /^https:\/\//.test(url) && Number.isFinite(Date.parse(accessed)),
+        )
+      )
+        return { skip: 'plant form needs a dated citation' };
+      if (c.field === 'appearance.winterInterest') {
+        if (v === null && c.packProvenance === 'estimate')
+          return {
+            path: c.field,
+            value: null,
+            mapped: 'winter retention unverified; remove estimate (unknown)',
+          };
+        return v === 'standing stems' || v === 'standing stems and seed heads'
+          ? { path: c.field, value: v }
+          : { skip: 'unsupported winter interest or not an estimate' };
+      }
+      const value = typeof v === 'string' && BLOOM_SWATCHES.get(v);
+      return value
+        ? { path: c.field, value, mapped: `${String(v)} → ${value} (display swatch)` }
+        : { skip: 'expected a named flower colour from the swatch table' };
+    }
     case 'soil.ph': {
       if (!Array.isArray(v) || v.length !== 2) return { skip: 'pH is not a [min, max] pair' };
       const [a, b] = v.map(Number) as [number, number];
@@ -194,7 +227,9 @@ function setPath(obj: Record<string, unknown>, path: string, value: unknown, gro
     g = { src: groupSrc };
     obj[group] = g;
   }
-  g[leaf] = value;
+  // Omission is the schema's unknown state for this optional string.
+  if (path === 'appearance.winterInterest' && value === null) delete g[leaf];
+  else g[leaf] = value;
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -401,7 +436,10 @@ export async function applyProposals(opts: ApplyOptions): Promise<ApplyResult> {
         continue;
       }
       const current = getPath(sp, m.path);
-      if (m.path === c.field && !same(current, c.packValue)) {
+      if (
+        m.path === c.field &&
+        (!same(current, c.packValue) || (m.value === null && !sp.estimated?.includes(m.path)))
+      ) {
         outcomes.push({
           ...base,
           result: 'skipped',

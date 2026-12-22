@@ -285,6 +285,24 @@ pnpm data:nightly --ids wild-columbine,wild-mint --label joins --replay --offlin
 
 `data:review-pack <date>` and the apply loop above pick up every `<date>*.json`.
 
+## Cited flower and winter corrections
+
+Use the [plant form review](../../regions/us-mi-se/evidence/plant-form-review.md) and check the linked plant entry independently. The `fstg-plant-form-2026-12` rights entry covers only our own compiled facts (CC0), not the linked publications. Include the record URL and access date in `citations`. Keep the old leaf and provenance in the claim. Compare readings before proposing; hold disagreements. Never infer flower colour from foliage, fruit or mature seed heads.
+
+For `bloom.colour` and optional `bloom.accentColour`, propose a **name**, never a hex. `mapClaim` records the mapping in the leaf review. These are display approximations, not measurements. Use one swatch for a tint or blend and an accent for a distinct second colour on the same flower. Single-colour views keep using `bloom.colour`.
+
+| Source description  | Normalized name | Swatch    |
+| ------------------- | --------------- | --------- |
+| red                 | red             | `#b8322a` |
+| pink-white          | pink-white      | `#f1dcdc` |
+| yellow              | yellow          | `#e8c547` |
+| pink and brown tint | pink-brown      | `#b38478` |
+| purplish bronze     | purple-bronze   | `#906573` |
+
+For `appearance.winterInterest`, propose `standing stems` or `standing stems and seed heads` only with evidence of winter persistence. To retract an unsupported estimate, propose JSON `null` (`estimate->unknown`). Approval removes the optional field and its estimate flag. The review records the withdrawal, not evidence of absence.
+
+Use `mergeClaims` and `buildProposals` for a labelled batch. Run `pnpm data:review-pack 2026-12-22 --label form` to inspect the form batch separately from nightly proposals. Check the diff tables, including accents the card does not display. Stop for the visual verdict before applying the matching `2026-12-22-form.json` file.
+
 ## Names the join quarantines
 
 `tools/data/name-overrides.json` records documented concept decisions (WCVP row by id and author,
@@ -404,5 +422,4 @@ item. To reject, set the sidecar claim to `rejected` with a `review` record and 
 - Michigan Flora record ids: link-only source with unknown reuse terms; new species cite WCVP and
   cleared vouchers, and a person adds the Michigan Flora record id later.
 - USDA `Leaf Retention`, `Flower Color`, `Toxicity` and `Palatable Browse Animal` are not in the
-  rights allowlist fields, so evergreen, bloom colour, toxicity and deer stay estimates until a
-  person extends `rights.yaml`.
+  rights allowlist fields for those traits. Use separately cleared sources instead.

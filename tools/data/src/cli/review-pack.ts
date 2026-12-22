@@ -118,6 +118,13 @@ function estimateList(r: PackSpecies): string[] {
   return [...(r.estimated ?? []), ...groups];
 }
 
+function cell(path: string, value: unknown) {
+  if (path === 'appearance.winterInterest' && value === null) return 'unknown';
+  if (path.startsWith('bloom.') && typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value))
+    return `<span style="display:inline-block;width:2em;height:1em;border:1px solid #555;background:${value}"></span> ${value}`;
+  return esc(fmt(value));
+}
+
 function rowHtml(e: ReviewEntry, before: Buffer | null, after: Buffer): string {
   const img = (b: Buffer) => `<img src="data:image/png;base64,${b.toString('base64')}">`;
   const table = e.isNew
@@ -126,7 +133,7 @@ function rowHtml(e: ReviewEntry, before: Buffer | null, after: Buffer): string {
     : `<table><tr><th>Field</th><th>Now</th><th>After</th><th>Card</th></tr>${e.diffs
         .map(
           (d) =>
-            `<tr><td>${esc(d.path)}</td><td>${esc(fmt(d.before))}</td><td class="hi">${esc(fmt(d.after))}</td><td>${CARD_FIELDS.includes(d.path) ? 'yes' : 'not yet'}</td></tr>`,
+            `<tr><td>${esc(d.path)}</td><td>${cell(d.path, d.before)}</td><td class="hi">${cell(d.path, d.after)}</td><td>${CARD_FIELDS.includes(d.path) ? 'yes' : 'not yet'}</td></tr>`,
         )
         .join('')}${confirmations(e)
         .map(
@@ -142,12 +149,15 @@ function rowHtml(e: ReviewEntry, before: Buffer | null, after: Buffer): string {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const date = process.argv.slice(2).find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a)) ?? detroitDate();
-  const out = str(args.out) ?? join(REPO_ROOT, 'tools', 'data', '.review', date);
+  const label = str(args.label);
+  if (label && !/^[a-z0-9-]+$/.test(label)) throw new Error('Invalid proposal label');
+  const batch = label ? `${date}-${label}` : date;
+  const out = str(args.out) ?? join(REPO_ROOT, 'tools', 'data', '.review', batch);
   mkdirSync(out, { recursive: true });
   const cacheDir =
     process.env.FSTG_DATA_CACHE ?? join(process.env.HOME ?? '.', '.cache', 'fstg-data');
   const pack = await buildReviewPack({
-    date,
+    date: batch,
     pack: str(args.pack),
     cacheDir,
     reviewer: resolveReviewer('vivi-auto'),

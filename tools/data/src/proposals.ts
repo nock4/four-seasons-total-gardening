@@ -1,7 +1,8 @@
 import type { EvidenceClaim, EvidenceSidecar } from './evidence';
 import type { RightsLedger } from './rights';
 
-export type ChangeKind = 'estimate->sourced' | 'unknown->sourced' | 'kit->sourced' | 'held';
+export type ChangeKind =
+  'estimate->sourced' | 'unknown->sourced' | 'kit->sourced' | 'estimate->unknown' | 'held';
 
 export interface ProposalItem {
   speciesId: string;
@@ -10,7 +11,7 @@ export interface ProposalItem {
   change: ChangeKind;
   from: { value: unknown; provenance: EvidenceClaim['packProvenance'] };
   checkedAgainst: EvidenceClaim['related'];
-  to: { value: unknown; provenance: 'sourced' } | null;
+  to: { value: unknown; provenance: 'sourced' | 'unknown' } | null;
   /** The value the source gave, also for held items. */
   found: unknown;
   claimId: string;
@@ -31,6 +32,7 @@ export interface ProposalFile {
     taxa: number;
     claims: number;
     estimateToSourced: number;
+    estimateToUnknown?: number;
     unknownToSourced: number;
     kitToSourced: number;
     held: number;
@@ -47,6 +49,8 @@ export interface ProposalFile {
 
 export function classify(c: EvidenceClaim): ChangeKind {
   if (c.state !== 'pending') return 'held';
+  if (c.field === 'appearance.winterInterest' && c.normalizedValue === null)
+    return c.packProvenance === 'estimate' ? 'estimate->unknown' : 'held';
   if (c.packProvenance === 'estimate') return 'estimate->sourced';
   if (c.packProvenance === 'unknown') return 'unknown->sourced';
   if (c.packProvenance === 'fstg-kit') return 'kit->sourced';
@@ -78,7 +82,13 @@ export function buildProposals(args: {
       change,
       from: { value: c.packValue, provenance: c.packProvenance },
       checkedAgainst: c.related,
-      to: change === 'held' ? null : { value: c.normalizedValue, provenance: 'sourced' },
+      to:
+        change === 'held'
+          ? null
+          : {
+              value: c.normalizedValue,
+              provenance: change === 'estimate->unknown' ? 'unknown' : 'sourced',
+            },
       found: c.normalizedValue,
       claimId: c.claimId,
       source: c.source,
@@ -105,6 +115,7 @@ export function buildProposals(args: {
       taxa: args.taxa,
       claims: items.length,
       estimateToSourced: n('estimate->sourced'),
+      ...(n('estimate->unknown') ? { estimateToUnknown: n('estimate->unknown') } : {}),
       unknownToSourced: n('unknown->sourced'),
       kitToSourced: n('kit->sourced'),
       held: n('held'),
@@ -142,6 +153,7 @@ export function proposalsMarkdown(p: ProposalFile): string {
     '',
   );
   const ready = p.items.filter((i) => i.change !== 'held');
+  if (c.estimateToUnknown) lines.push(`${c.estimateToUnknown} estimates to remove (unknown).`, '');
   const held = p.items.filter((i) => i.change === 'held');
   if (ready.length) {
     lines.push(
@@ -152,7 +164,7 @@ export function proposalsMarkdown(p: ProposalFile): string {
     );
     for (const i of ready) {
       lines.push(
-        `| ${i.taxon} | ${i.field} | ${fmt(i.from.value)} (${i.from.provenance}) | ${fmt(i.to?.value)} | ${ctxOf(i)} | [${i.source}](${i.url}) |`,
+        `| ${i.taxon} | ${i.field} | ${fmt(i.from.value)} (${i.from.provenance}) | ${i.change === 'estimate->unknown' ? 'unknown' : fmt(i.to?.value)} | ${ctxOf(i)} | [${i.source}](${i.url}) |`,
       );
     }
     lines.push('');

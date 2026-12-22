@@ -215,6 +215,8 @@ export const Species = Obj(
     bloom: Obj({
       months: Type.Array(Month, { uniqueItems: true }),
       colour: HexColour,
+      /** Second colour on the flower. Single-swatch views use colour. */
+      accentColour: Type.Optional(HexColour),
       colourName: Type.Optional(Type.String()),
       src: Src,
     }),

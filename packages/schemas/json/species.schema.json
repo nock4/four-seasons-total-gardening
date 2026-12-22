@@ -812,6 +812,10 @@
           "pattern": "^#[0-9a-fA-F]{6}$",
           "type": "string"
         },
+        "accentColour": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": "string"
+        },
         "colourName": {
           "type": "string"
         },
