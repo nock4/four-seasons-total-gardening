@@ -59,10 +59,14 @@ function check(text: string, plan: boolean): Payload {
     throw Error('A starter plan needs a bed and can contain only beds and plantings.');
   return obj;
 }
-export async function encodeLink(payload: Payload, kind: 'propose' | 'plan' = 'propose') {
+export function linkText(payload: Payload, kind: 'propose' | 'plan' = 'propose') {
   const text = JSON.stringify(payload);
   if (new TextEncoder().encode(text).length > bytes) throw Error(tooLong);
   check(text, kind === 'plan');
+  return text;
+}
+export async function encodeLink(payload: Payload, kind: 'propose' | 'plan' = 'propose') {
+  const text = linkText(payload, kind);
   const compressed = await new Response(
     new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw')),
   ).arrayBuffer();

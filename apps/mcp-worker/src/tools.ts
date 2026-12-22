@@ -1,6 +1,8 @@
 import { Validator, type Schema } from '@cfworker/json-schema';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
-import { contextFromPack, startPlan, type Intent, type Step } from '@fstg/engine';
+import { advance, contextFromPack, startPlan, type Intent, type Step } from '@fstg/engine';
+import { allIds } from '../../web/src/core/edit';
+import { CallToolRequestSchema, CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
 import { Command, type Project } from '@fstg/schemas';
 import { species, objects, rules, styles, starters } from '@fstg/region-us-mi-se';
 import { plantFilters, searchPublicPlants, tools } from '../../web/src/agent/tools';
@@ -16,7 +18,7 @@ import {
   MAX_AI_COMMANDS,
 } from '../../web/src/core/ai';
 import { openSession, type Session } from '../../web/src/core/session';
-import { decodeLink, encodeLink, type Payload } from '../../web/src/core/links';
+import { decodeLink, encodeLink, linkText, type Payload } from '../../web/src/core/links';
 import { publicPlants } from '../../web/src/core/agentCatalog';
 import { resource, picture } from './card';
 import { safetyLines } from '../../web/src/core/safetyLines';
@@ -316,6 +318,45 @@ function draft(a: Record<string, unknown>): Payload {
     }
   return { note: goal, lot: [w, h], commands };
 }
+// With no constraints and no name/id repairs, only the last placement report
+// is observable. Keep the step boundaries for the audit and proposal link.
+// advance still checks each command in the engine. Fall back to replay for
+// indexed errors, repairs, or anything needing intermediate reports.
+function placements(base: Project, intent: Intent, steps: Step[]) {
+  if (!steps.length || intent.constraints || steps.length > 12) return;
+  const ids = allIds(base);
+  for (const step of steps) {
+    if (
+      !step.note.trim() ||
+      step.note.length > 500 ||
+      Object.keys(step).some((k) => k !== 'commands' && k !== 'note') ||
+      !step.commands.length
+    )
+      return;
+    for (const c of step.commands) {
+      if (
+        c.type !== 'placePlant' ||
+        typeof c.id !== 'string' ||
+        !/^[a-z0-9][a-z0-9-]*$/i.test(c.id) ||
+        ids.has(c.id) ||
+        !known.has(c.speciesId)
+      )
+        return;
+      ids.add(c.id);
+    }
+  }
+  const initial = startPlan(base, intent, ctx);
+  try {
+    const plan = advance(
+      initial,
+      { note: steps[0]!.note, commands: steps.flatMap((s) => s.commands) },
+      ctx,
+    );
+    return { ...plan, steps };
+  } catch {
+    return;
+  }
+}
 // V8 lazily compiles geometry, schema checks and planning on first use. Exercise
 // one small public example at isolate startup. Never keep a caller's garden or
 // open a stream here: compression and all I/O belong to the request.
@@ -340,13 +381,27 @@ function primePlanner() {
   const session = { garden: parsed.project, intent: { goal }, steps };
   inspect(session);
   validators.get('finish_session')!.validate({ session });
-  const plan = replay(parsed.project, session.intent, steps, data);
+  const plan =
+    placements(parsed.project, session.intent, steps as Step[]) ??
+    replay(parsed.project, session.intent, steps, data);
   progress(plan);
-  combined(plan, data);
-  draw(plan);
+  const { commands } = combined(plan, data);
+  linkText({ note: goal, revision: revisionOf(parsed.project), commands });
+  addStep(plan, { note: goal, commands: [{ ...steps[0]!.commands[0], id: 'sample-last' }] }, data);
+  const structuredContent = draw(plan);
+  CallToolRequestSchema.parse({
+    method: 'tools/call',
+    params: { name: 'finish_session', arguments: { session } },
+  });
+  CallToolResultSchema.parse({
+    structuredContent,
+    content: [{ type: 'text', text: replyText('finish_session', structuredContent) }],
+  });
   designReview(plan, ctx);
 }
 try {
+  // A second pass exercises the compiled paths with fresh objects.
+  primePlanner();
   primePlanner();
 } catch {
   // A future pack without matching plugs must still serve all tools.
@@ -423,10 +478,15 @@ export async function invoke(
   )
     throw Error('Use at most 60 changes across all steps.');
   const base = await read(state.garden);
-  const before = state.steps.length
-    ? replay(base, state.intent, state.steps, data)
-    : startPlan(base, state.intent, ctx);
-  const s = append ? addStep(before, { note: a.note, commands: a.commands }, data) : before;
+  const change = { note: a.note, commands: a.commands } as Step;
+  const batch = placements(base, state.intent, name === 'propose_changes' ? [change] : state.steps);
+  const before =
+    batch ??
+    (state.steps.length
+      ? replay(base, state.intent, state.steps, data)
+      : startPlan(base, state.intent, ctx));
+  const s =
+    append && !(batch && name === 'propose_changes') ? addStep(before, change, data) : before;
   const next = { ...state, steps: s.steps.map(({ note, commands }) => ({ note, commands })) };
   if (name !== 'finish_session' && name !== 'propose_changes')
     return { session: next, ...progress(s, before), ...summary(s) };

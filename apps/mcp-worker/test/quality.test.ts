@@ -25,6 +25,26 @@ test('feet convert once and text previews retain the link and warnings', async (
       invoke('make_plan', { ...request, unit, size: { width: 51, depth: 2 } }),
     ).rejects.toThrow(/Invalid/);
 });
+test('placement replay preserves step boundaries, validation and repairs', async () => {
+  const { garden, commands } = await invoke('make_plan', request);
+  const plant = (commands as Command[]).find((c) => c.type === 'placePlant')!;
+  const steps = ['first', 'second'].map((note) => ({ note, commands: [{ ...plant, id: note }] }));
+  const session = { garden, intent: { goal: 'Extend' }, steps };
+  const result = await invoke('finish_session', { session });
+  expect(result.planning).toMatchObject({ steps: steps.map(({ note }) => ({ note, count: 1 })) });
+  expect(result.commands).toEqual(steps.flatMap((s) => s.commands));
+  await expect(
+    invoke('finish_session', {
+      session: { ...session, intent: { goal: 'Extend', constraints: { budget: 0 } } },
+    }),
+  ).rejects.toThrow(/Over budget/);
+  steps[1]!.commands[0]!.id = 'first';
+  const fixed = await invoke('finish_session', { session });
+  expect((fixed.commands as { id: string }[])[1]?.id).not.toBe('first');
+  steps[1]!.commands[0]!.id = 'second';
+  Object.assign(steps[1]!.commands[0]!, { at: 'invalid' });
+  await expect(invoke('finish_session', { session })).rejects.toThrow(/Step 2 stopped/);
+});
 test('rating filters are exact and do not relax silently', async () => {
   for (const filters of [{ deer: 'high' }, { salt: 'medium' }]) {
     const hits = await invoke('search_plants', filters);
