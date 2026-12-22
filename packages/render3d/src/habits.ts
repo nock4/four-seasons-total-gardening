@@ -265,6 +265,16 @@ export function specimen(
               c = shade(leaf, rand(0.64, 1.35)),
               length = leafLength * (1.12 - 0.48 * t);
             bladeMask = 0.57;
+            if (habit === 'tubes') {
+              const rise = rand(-0.024, 0.035);
+              const point = (t: number) =>
+                radial(p, b, t * length, rise * t + length * 0.14 * Math.sin(Math.PI * t));
+              strip(p, point(0.32), b, 0, leafWidth * 0.8, c);
+              strip(point(0.32), point(0.65), b, leafWidth * 0.8, leafWidth * 0.62, c);
+              strip(point(0.65), point(1), b, leafWidth * 0.62, 0, c);
+              bladeMask = 0;
+              continue;
+            }
             const end = blade(p, b, length, rand(-0.025, 0.043), leafWidth, c);
             bladeMask = 0;
             if (habit === 'umbel')
@@ -291,42 +301,43 @@ export function specimen(
           // Overlapping whorls around a tapered rachis, not two flat ribbons.
           const at = (u: number) => radial(q, b, (j ? 0.041 : 0.009) * u, length * u);
           const { tiers, sides } = border.spike;
+          // Join adjacent rings so the MSAA silhouette is continuous even
+          // when individual florets project to less than one sample.
+          const rim = (k: number, n: number) => {
+            const u = k / tiers;
+            return radial(
+              at(u),
+              b + (n * tau) / sides + u * 1.4,
+              r *
+                border.spike.core *
+                1.65 *
+                Math.sqrt(1 - u) *
+                (1 + 0.17 * Math.sin(k * 5 + (n % sides))),
+            );
+          };
           for (let k = 0; k < tiers; k++) {
-            const u = k / tiers,
-              width = r * border.spike.core * (1 - 0.88 * u);
             for (let n = 0; n < sides; n++) {
-              const angle = b + k * 2.4 + (n * tau) / sides;
-              const rim = (i: number) =>
-                radial(at(u), angle + (i * tau) / sides, width * rand(0.82, 1.14));
-              const edge = rim(0);
-              tri(
-                edge,
-                at(u),
-                radial(edge, angle, width * rand(0.62, 1.42), length * 0.04),
-                card.petal,
-              );
-              tri(
-                edge,
-                rim(1),
-                at(Math.min(1, u + 1.9 / tiers)),
-                shade(card.petal, rand(0.96, 1.24)),
-              );
+              const cream = shade(card.petal, rand(0.52, 0.74));
+              tri(rim(k, n), rim(k, n + 1), rim(k + 1, n), cream);
+              if (k + 1 < tiers) tri(rim(k + 1, n), rim(k, n + 1), rim(k + 1, n + 1), cream);
             }
           }
         }
       } else if (habit === 'rays') {
         rays(tip, r, flower);
       } else if (habit === 'tubes') {
-        dome(tip, r * 0.86, r * 0.72, flower, 12);
+        const size = r * rand(0.8, 1.17);
+        dome(tip, size * 0.76, -size * 0.32, shade(flower, 0.66), 12);
+        dome(tip, size * 0.76, size * 0.61, flower, 12);
         for (let j = 0; j < 52; j++) {
           const u = j / 52,
-            b = j * 2.4;
+            b = j * 2.4 + rand(-0.18, 0.18);
           blade(
             tip,
             b,
-            r * Math.sqrt(u),
-            r * (1.1 - u * 0.78),
-            0.009,
+            size * Math.sqrt(u) * rand(0.89, 1.19),
+            size * (Math.sqrt(1 - u) * 0.92 + rand(-0.25, 0.22)),
+            size * 0.17,
             shade(flower, rand(0.7, 1.4)),
           );
         }

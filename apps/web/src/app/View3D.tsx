@@ -73,6 +73,7 @@ export function View3D() {
   const [mode, setMode] = useState<CamMode>('orbit');
   const [saving, setSaving] = useState(false);
   const [scenery, setScenery] = useState(true);
+  const [snow, setSnow] = useState(false);
   const [golden, setGolden] = useState(false);
   const [busy, setBusy] = useState(true);
   const [hint, setHint] = useState(true);
@@ -82,7 +83,14 @@ export function View3D() {
   const touch = narrow || matchMedia('(pointer: coarse)').matches;
   const project = st.session!.project;
   const quality: QualityName = st.quality === 'auto' ? deviceQuality() : st.quality;
-  const look = { scenery, season: st.season, age: st.age, quality, weeds: st.weeds3d };
+  const look = {
+    scenery,
+    snow: snow && st.season === 'winter',
+    season: st.season,
+    age: st.age,
+    quality,
+    weeds: st.weeds3d,
+  };
 
   useEffect(() => {
     let dead = false;
@@ -128,7 +136,7 @@ export function View3D() {
   useEffect(() => {
     viewer.current?.setLook(look);
     setBusy(true);
-  }, [look.season, look.age, look.quality, look.weeds, scenery]);
+  }, [look.season, look.age, look.quality, look.weeds, scenery, look.snow]);
   // A camera choice can precede the lazy renderer. Sync before enabling Save.
   useLayoutEffect(() => {
     viewer.current?.setMode(mode);
@@ -250,6 +258,16 @@ export function View3D() {
             }
           />
         </label>
+        {st.season === 'winter' && (
+          <label class="v3-check" title="Preview only, not a forecast">
+            <input
+              type="checkbox"
+              checked={snow}
+              onChange={(e) => setSnow(e.currentTarget.checked)}
+            />
+            Snow
+          </label>
+        )}
         <label>
           <span>
             Estimated age: <strong>{AGE_LABEL[st.age]}</strong>

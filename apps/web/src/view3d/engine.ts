@@ -32,6 +32,7 @@ export interface Look {
   age: Age;
   quality: QualityName;
   scenery?: boolean;
+  snow?: boolean;
   weeds: boolean;
 }
 
@@ -237,10 +238,12 @@ export class Viewer {
     this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
     const radius = Math.max(34, r * 1.1);
-    this.hedge.scale.setScalar(Math.max(260, radius));
-    this.ground.scale.setScalar(radius * 1.52);
+    const edge = Math.max(145, radius * 1.5);
+    this.hedge.scale.setScalar(edge);
+    this.hedge.tint(MONTH[this.look.season]);
+    this.ground.scale.setScalar(edge * 1.6);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
-      GROUND_COLOURS[this.look.season].lot,
+      GROUND_COLOURS[this.look.season].lawn,
     );
     fitLight(this.sun, this.direction, cx, cz, r);
     this.renderer.shadowMap.needsUpdate = true;
@@ -257,6 +260,7 @@ export class Viewer {
       prev.age !== look.age ||
       prev.quality !== look.quality ||
       prev.scenery !== look.scenery ||
+      prev.snow !== look.snow ||
       prev.weeds !== look.weeds
     )
       void this.rebuild();
@@ -382,6 +386,8 @@ export class Viewer {
       age: this.look.age,
       quality: QUALITY[this.look.quality],
       scenery: this.look.scenery,
+      snow: this.look.snow,
+      lightDirection: this.direction,
       extras: this.extras,
     });
     if (this.yard) {
