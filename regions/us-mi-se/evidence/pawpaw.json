@@ -1,0 +1,223 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "pawpaw",
+  "scientificName": "Asimina triloba",
+  "conceptId": "wcvp:2655435",
+  "claims": [
+    {
+      "claimId": "94ead7c7b529cc67",
+      "taxon": "Asimina triloba",
+      "conceptId": "wcvp:2655435",
+      "field": "soil.ph",
+      "source": "usda-plants-characteristics",
+      "sourceTitle": "USDA PLANTS plant characteristics",
+      "release": "PLANTS API 2026-12-21",
+      "url": "https://plants.usda.gov/plant-profile/ASTR/characteristics",
+      "recordId": "plantId=71503;characteristic=pH, Minimum+pH, Maximum",
+      "accessed": "2026-12-21",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.usda.gov/policies-and-links",
+      "contentSha256": "ba62cb72540778cfe0a0a55be7d9b48e11e9d7591465d0ea060b6f5e5f4a57e0",
+      "quotedValue": { "min": 4.7, "max": 7.2 },
+      "normalizedValue": [4.7, 7.2],
+      "unit": "pH",
+      "scope": "US national species profile; tolerance range, not optimum",
+      "method": "deterministic read of two characteristic cells",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "usda-json@1",
+        "extractorB": "usda-regex@1",
+        "agree": true,
+        "valueA": [4.7, 7.2],
+        "valueB": [4.7, 7.2]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-21T07:04:02.523Z",
+        "decision": "approved",
+        "note": "applied to species.json soil.ph",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "df89a4a749084b5b",
+      "taxon": "Asimina triloba",
+      "conceptId": "wcvp:2655435",
+      "field": "soil.salt",
+      "source": "usda-plants-characteristics",
+      "sourceTitle": "USDA PLANTS plant characteristics",
+      "release": "PLANTS API 2026-12-21",
+      "url": "https://plants.usda.gov/plant-profile/ASTR/characteristics",
+      "recordId": "plantId=71503;characteristic=Salinity Tolerance",
+      "accessed": "2026-12-21",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.usda.gov/policies-and-links",
+      "contentSha256": "ba62cb72540778cfe0a0a55be7d9b48e11e9d7591465d0ea060b6f5e5f4a57e0",
+      "quotedValue": "None",
+      "normalizedValue": "none",
+      "unit": null,
+      "scope": "US national species profile; soil salinity, not road spray",
+      "method": "deterministic read; lower-cased",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "usda-json@1",
+        "extractorB": "usda-regex@1",
+        "agree": true,
+        "valueA": "none",
+        "valueB": "none"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-21T07:04:02.523Z",
+        "decision": "approved",
+        "note": "applied to species.json soil.salt; source says \"None\"; pack scale low/medium/high has no none, so low",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "41993668239a0fa3",
+      "taxon": "Asimina triloba",
+      "conceptId": "wcvp:2655435",
+      "field": "soil.textureClasses",
+      "source": "usda-plants-characteristics",
+      "sourceTitle": "USDA PLANTS plant characteristics",
+      "release": "PLANTS API 2026-12-21",
+      "url": "https://plants.usda.gov/plant-profile/ASTR/characteristics",
+      "recordId": "plantId=71503;characteristic=Adapted to Coarse/Medium/Fine Textured Soils",
+      "accessed": "2026-12-21",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.usda.gov/policies-and-links",
+      "contentSha256": "ba62cb72540778cfe0a0a55be7d9b48e11e9d7591465d0ea060b6f5e5f4a57e0",
+      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "No" },
+      "normalizedValue": ["coarse", "medium"],
+      "unit": null,
+      "scope": "US national species profile; texture CLASSES, kept separate from named textures",
+      "method": "deterministic read of three Yes/No cells",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": { "field": "soil.textures", "value": ["loam", "clay"], "provenance": "estimate" },
+      "verifier": {
+        "extractorA": "usda-json@1",
+        "extractorB": "usda-regex@1",
+        "agree": true,
+        "valueA": ["coarse", "medium"],
+        "valueB": ["coarse", "medium"]
+      },
+      "conflicts": [
+        {
+          "kind": "opposing-category",
+          "detail": "pack estimate lists clay (fine class) but USDA says not adapted to fine-textured soils"
+        }
+      ],
+      "holdReasons": [
+        "opposing-category: pack estimate lists clay (fine class) but USDA says not adapted to fine-textured soils"
+      ],
+      "state": "held",
+      "confidence": null,
+      "review": null
+    },
+    {
+      "claimId": "1988a93f08fdc9f6",
+      "taxon": "Asimina triloba",
+      "conceptId": "wcvp:2655435",
+      "field": "water.drought",
+      "source": "usda-plants-characteristics",
+      "sourceTitle": "USDA PLANTS plant characteristics",
+      "release": "PLANTS API 2026-12-21",
+      "url": "https://plants.usda.gov/plant-profile/ASTR/characteristics",
+      "recordId": "plantId=71503;characteristic=Drought Tolerance",
+      "accessed": "2026-12-21",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.usda.gov/policies-and-links",
+      "contentSha256": "ba62cb72540778cfe0a0a55be7d9b48e11e9d7591465d0ea060b6f5e5f4a57e0",
+      "quotedValue": "Low",
+      "normalizedValue": "low",
+      "unit": null,
+      "scope": "US national species profile",
+      "method": "deterministic read; lower-cased",
+      "packValue": "medium",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "usda-json@1",
+        "extractorB": "usda-regex@1",
+        "agree": true,
+        "valueA": "low",
+        "valueB": "low"
+      },
+      "conflicts": [{ "kind": "different-category", "detail": "drought tolerance medium vs Low" }],
+      "holdReasons": ["different-category: drought tolerance medium vs Low"],
+      "state": "held",
+      "confidence": null,
+      "review": null
+    },
+    {
+      "claimId": "bd1bdebbd8e05c6f",
+      "taxon": "Asimina triloba",
+      "conceptId": "wcvp:2655435",
+      "field": "water.wetlandIndicator",
+      "source": "usace-nwpl-2022",
+      "sourceTitle": "National Wetland Plant List 2022 (national workbook)",
+      "release": "2022 (v3.6 national workbook)",
+      "url": "https://wetland-plants.sec.usace.army.mil/static/reports/2022_NWPL_National.xlsx",
+      "recordId": "sheet1:row=507;Scientific Name=Asimina triloba;columns=MW,NCNE",
+      "accessed": "2026-12-21",
+      "license": "US-PD-federal",
+      "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
+      "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
+      "quotedValue": { "MW": "FAC", "NCNE": "FAC" },
+      "normalizedValue": "FAC",
+      "unit": null,
+      "scope": "MW and NCNE national ratings before Great Lakes subregion check",
+      "method": "exact name and column; no conversion",
+      "packValue": "FAC",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "nwpl-header@1",
+        "extractorB": "nwpl-scan@1",
+        "agree": true,
+        "valueA": { "MW": "FAC", "NCNE": "FAC" },
+        "valueB": { "MW": "FAC", "NCNE": "FAC" }
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-21T07:04:02.523Z",
+        "decision": "approved",
+        "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-21-us-mi-se",
+      "at": "2026-12-21",
+      "added": [
+        "94ead7c7b529cc67",
+        "1988a93f08fdc9f6",
+        "df89a4a749084b5b",
+        "41993668239a0fa3",
+        "bd1bdebbd8e05c6f"
+      ],
+      "changed": []
+    }
+  ]
+}
