@@ -89,6 +89,7 @@ const PLANT_TOOLS_UI: ToolId[] = ['select', 'bed', 'drift', 'matrix', 'scatter',
 /** The calmer editor's tools (phone): the rest come back with "Show all tools". */
 const BEGINNER_TOOLS: ToolId[] = ['select', 'plant', 'drift', 'bed'];
 
+const Side = deferred(() => import('./Side').then((m) => m.Side));
 const View3D = deferred(() => import('./View3D').then((m) => m.View3D), 'Loading 3D…');
 
 function GardenTitle({ name }: { name: string }) {
@@ -134,6 +135,10 @@ export function Editor() {
   // keyboard shortcuts (a layout effect, so they work from the first frame after a reload)
   useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (getState().dialog === 'side') {
+        if (e.key === 'Escape') setState({ dialog: null });
+        return;
+      }
       const t = e.target as HTMLElement;
       const typing =
         t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA');
@@ -268,6 +273,7 @@ export function Editor() {
   }, [bdKey]);
 
   const tools = st.beginner ? BEGINNER_TOOLS : st.mode === 'site' ? SITE_TOOLS : PLANT_TOOLS_UI;
+  if (st.dialog === 'side') return <Side />;
   if (st.dialog === 'print') return <PrintSheet />;
   if (st.dialog === 'poster') return <Poster close={() => setState({ dialog: null })} />;
   if (st.dialog === 'neighbour') return <Neighbour />;
@@ -322,6 +328,15 @@ export function Editor() {
               onClick={() => setState({ view: 'plan' })}
             >
               Plan
+            </button>
+            <button
+              role="radio"
+              aria-checked="false"
+              onClick={() =>
+                setState({ dialog: 'side', sideMonth: st.profileCut?.month || month || 7 })
+              }
+            >
+              Side
             </button>
             <button
               role="radio"

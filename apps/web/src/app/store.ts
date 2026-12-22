@@ -162,7 +162,10 @@ export interface State {
   draft: [number, number][];
   phaseMode?: boolean;
   prepBed?: string | undefined;
+  sideMonth?: number;
+  profileCut?: import('../core/profile').Cut | undefined;
   dialog:
+    | 'side'
     | 'drive-save'
     | 'drive-open'
     | 'phases'
@@ -428,6 +431,7 @@ export function openProject(p: Project): void {
     lesson: undefined,
     winterBed: undefined,
     session: openSession(p, ctx),
+    profileCut: undefined,
     aiPreview: null,
     selected: null,
     tool: 'select',

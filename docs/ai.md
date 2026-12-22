@@ -17,6 +17,7 @@ Agents call `start_plan_session` with `goal`, optional `todo` and `constraints` 
 Open a garden. If your agent supports WebMCP it can discover the tools directly.
 For agents that run page JavaScript, inspect `window.fstgAgent.tools` for the same names,
 examples and input schemas. Try `await window.fstgAgent.callTool('get_plan_summary', {})`.
+After you mark two points in Side, this summary and Ask AI include the month, heights and open stretches along that line until you clear it or reopen the garden. The line is read-only for agents. Distances start at A. A patch is a planted area, not a count of individual plants.
 This shares local dimensions and item ids, not saved names, address, geographic coordinates or photos.
 Only use agents you trust: a browser extension may also see what's on screen.
 

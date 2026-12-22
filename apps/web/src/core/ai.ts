@@ -23,6 +23,7 @@ import { normName, rankNames, resolvePlant, similarity } from './names';
 import { lightLevelOf, spotConditions, WATER_LABEL } from './plants';
 
 export interface AiData {
+  sideView?: (p: Project) => string | undefined;
   species: readonly Species[];
   objectTypes: readonly ObjectType[];
   styles: readonly Style[];
@@ -178,6 +179,8 @@ export function projectSummary(p: Project, report: ValidationReport, data: AiDat
   }
   const warn = report.issues.filter((i) => i.severity !== 'info').slice(0, 12);
   if (warn.length) lines.push(`Warnings: ${warn.map((w) => w.code).join(' | ')}`);
+  const side = data.sideView?.(p);
+  if (side) lines.push(side);
   return lines.join('\n');
 }
 

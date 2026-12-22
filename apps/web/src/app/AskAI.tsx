@@ -87,7 +87,9 @@ import { fmtArea, localizeMessage } from '../core/units';
 
 const fmtMoney = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
+import { sideView } from './sideRead';
 export const AI_DATA: AiData = {
+  sideView,
   species: allSpecies,
   objectTypes,
   styles: allStyles,
