@@ -10,6 +10,7 @@ import { BloomNotes } from './Seasons';
  */
 import type { Project } from '@fstg/schemas';
 import type { Level } from '@fstg/engine';
+import { DriveActions, enabled } from './Drive';
 import { useState } from 'preact/hooks';
 import { photoCredits } from '@fstg/region-us-mi-se';
 import { photoCreditText, photoUrl } from '../core/card';
@@ -188,6 +189,14 @@ export function Summary() {
               i
             </button>
           </p>
+          {enabled && (
+            <details class="drive-files">
+              <summary>Files</summary>
+              <div role="menu">
+                <DriveActions close={() => {}} />
+              </div>
+            </details>
+          )}
           {why && (
             <p class="small" data-testid="save-why">
               Plans stay on this {deviceWord()}. To open one on another phone or computer, save a

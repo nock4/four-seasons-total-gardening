@@ -90,3 +90,27 @@
   box-shadow: 0 0 0 1px #442619;
   cursor: grab;
 }
+@media (pointer: coarse), (max-width: 600px) {
+  .plot-pad button {
+    width: 36px;
+    height: 36px;
+  }
+  .plot-pad button::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+  .plot-pad canvas.plot-loupe {
+    display: block;
+    position: absolute;
+    top: 6px;
+    width: 96px;
+    height: 96px;
+    pointer-events: none;
+    background: white;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow);
+    z-index: 2;
+  }
+}

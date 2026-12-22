@@ -338,8 +338,9 @@ test.describe('aerial photo', () => {
       buffer: await mockPicture(page, '#d9d4c4'),
     });
     await page.getByText('Use lot width').click();
+    await expect(page.getByLabel('Real length')).toHaveValue('50');
     await page.getByLabel('Real length').fill('60');
-    await page.getByText('Use this drawing').click();
+    await page.getByText('Set scale', { exact: true }).click();
     await expect(page.getByTestId('aerial-dialog')).toHaveCount(0);
     const b = await backdrop(page);
     expect(b.kind).toBe('photo');

@@ -46,6 +46,7 @@ import {
   type ToolId,
   type Panel,
 } from './store';
+import { DriveActions } from './Drive';
 import { importFile } from './files';
 import { RestyleDialog } from './Wizard';
 import { PrintSheet } from './Print';
@@ -417,6 +418,7 @@ export function Editor() {
                 >
                   Save a copy
                 </button>
+                <DriveActions close={() => setMenu(false)} />
                 <button
                   role="menuitemcheckbox"
                   aria-checked={!st.beginner}
