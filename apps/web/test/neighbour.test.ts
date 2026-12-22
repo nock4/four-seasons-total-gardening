@@ -11,10 +11,33 @@ it('only lists dated municipal sources', () => {
   for (const r of cities) {
     expect(new URL(r.url).protocol).toBe('https:');
     if (r.additional) expect(new URL(r.additional).protocol).toBe('https:');
-    expect(r.checked).toMatch(/^2026-12-19$/);
+    expect(r.checked).toMatch(/^2026-12-(19|21)$/);
     expect(['city', 'city + minutes', 'city + news', 'minutes']).toContain(r.sourceType);
     expect(r.exemption).toBeTruthy();
   }
+});
+it.each([
+  ['Dearborn', '6 in'],
+  ['Ferndale', 'sight lines'],
+  ['Grand Rapids', '12 in'],
+  ['Lansing', '8 in'],
+  ['Marquette', 'Check with your city'],
+  ['Traverse City', 'no mowing'],
+  ['Troy', 'October 31'],
+])('returns dated city guidance and a disclaimer for %s', (name, phrase) => {
+  const city = rulesFor(name);
+  const { localRules } = neighbourCheck(demo as unknown as Project, ctx, {
+    city,
+    key: '',
+    limit: 0,
+  });
+  expect(localRules).toMatchObject({
+    city: name,
+    sourceType: 'city',
+    checked: '2026-12-21',
+    height: expect.stringContaining(phrase),
+    advice: expect.stringMatching(/not legal advice/i),
+  });
 });
 it('detects placed cues and flags tall edge plants only with a limit', () => {
   const p = structuredClone(demo) as unknown as Project;

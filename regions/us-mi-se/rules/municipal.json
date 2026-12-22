@@ -11,12 +11,12 @@
   },
   {
     "city": "Dearborn",
-    "height": "Grass and weeds may not be taller than 6 in year-round.",
-    "exemption": "Visible front and side yards need maintained landscaping. Native exemption not checked.",
-    "url": "https://codelibrary.amlegal.com/codes/dearborn/latest/dearborn_mi/0-0-0-7459",
-    "checked": "2026-12-19",
+    "height": "Keep grass and weeds at 6 in or less.",
+    "exemption": "Check with your city about native plantings.",
+    "url": "https://dearborn.gov/residents/home-property/property-maintenance-requirements/property-maintenance-requirements",
+    "checked": "2026-12-21",
     "sourceType": "city",
-    "sourceTitle": "Ordinance §11-309"
+    "sourceTitle": "Property Maintenance Requirements"
   },
   {
     "city": "Detroit",
@@ -49,22 +49,21 @@
   },
   {
     "city": "Ferndale",
-    "height": "Lawn grass may not be taller than 7 in.",
-    "exemption": "Natural landscaping exemption not checked.",
-    "url": "https://ferndalemi.gov/services/code-enforcement",
-    "checked": "2026-12-19",
+    "height": "Keep sight lines clear at driveways, street corners and in the easement.",
+    "exemption": "The city offers registration for planned natural landscapes. Check with your city about height limits.",
+    "url": "https://ferndalemi.gov/planned-natural-landscaping",
+    "checked": "2026-12-21",
     "sourceType": "city",
-    "additional": "https://ferndalemi.gov/resources/natural-landscaping",
-    "sourceTitle": "Code Enforcement"
+    "sourceTitle": "Planned Natural Landscaping"
   },
   {
     "city": "Grand Rapids",
-    "height": "Grass and weeds may not be taller than 12 in.",
-    "exemption": "Native exemption not checked.",
+    "height": "The city takes reports of grass or weeds taller than 12 in.",
+    "exemption": "Check with your city about native plantings.",
     "url": "https://grandrapidsmi.gov/departments/code-compliance/report-a-complaint-about-tall-grass-or-trash-in-a-yard",
-    "checked": "2026-12-19",
+    "checked": "2026-12-21",
     "sourceType": "city",
-    "sourceTitle": "Report a Complaint About Tall Grass or Trash in a Yard"
+    "sourceTitle": "Tall grass complaints"
   },
   {
     "city": "Kalamazoo",
@@ -78,10 +77,10 @@
   },
   {
     "city": "Lansing",
-    "height": "Grass and weeds may not be taller than 8 in.",
-    "exemption": "Parkway non-turf plants: 24 in, flowers 36 in. Native exemption not checked.",
+    "height": "Keep grass and weeds at 8 in or less.",
+    "exemption": "In the parkway, other plants can reach 24 in and blossoms 36 in. Keep sidewalks and intersection sight lines clear.",
     "url": "https://neighborhoods.lansingmi.gov/nuisance-inspections-abatements",
-    "checked": "2026-12-19",
+    "checked": "2026-12-21",
     "sourceType": "city",
     "sourceTitle": "Nuisance Inspections and Abatements"
   },
@@ -97,12 +96,12 @@
   },
   {
     "city": "Marquette",
-    "height": "Height not checked.",
-    "exemption": "City minutes mention certification for alternative landscaping. Final text not checked.",
-    "url": "https://marquettemi.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=377,plainText=false)",
-    "checked": "2026-12-19",
-    "sourceType": "minutes",
-    "sourceTitle": "City Commission minutes, May 27, 2025"
+    "height": "Check with your city.",
+    "exemption": "Ask about height limits, setbacks and registration for natural landscapes before planting along the street.",
+    "url": "https://library.municode.com/mi/marquette/codes/code_of_ordinances",
+    "checked": "2026-12-21",
+    "sourceType": "city",
+    "sourceTitle": "Marquette City Code"
   },
   {
     "city": "Novi",
@@ -123,11 +122,20 @@
     "sourceTitle": "Property Maintenance §302.4"
   },
   {
+    "city": "Traverse City",
+    "height": "Native plant lawns need no mowing or prior zoning request.",
+    "exemption": "You can plant in the tree lawn, but the city may remove plants for sidewalk or utility work.",
+    "url": "https://www.traversecitymi.gov/community/pollination-gardens.html",
+    "checked": "2026-12-21",
+    "sourceType": "city",
+    "sourceTitle": "Pollination Gardens"
+  },
+  {
     "city": "Troy",
-    "height": "Lawn grass and weeds may not be taller than 8 in May through October.",
-    "exemption": "Ornamental plants and grasses are exempt.",
+    "height": "Keep lawn grass and weeds at 8 in or less from May 1 through October 31.",
+    "exemption": "Ornamental plants and grasses are exempt. You also maintain the grass between your property and the road.",
     "url": "https://troymi.gov/departments/code_enforcement/common_codes_enforced.php",
-    "checked": "2026-12-19",
+    "checked": "2026-12-21",
     "sourceType": "city",
     "sourceTitle": "Common Codes Enforced"
   }
