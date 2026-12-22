@@ -7,6 +7,7 @@ import {
   moveBed,
   split,
   validLimits,
+  springYear,
   type Schedule,
 } from '../core/phases';
 import { costRange } from '../core/units';
@@ -54,7 +55,7 @@ export function Phases() {
   const [s, set] = useState<Schedule>(
     () =>
       savedSchedule(p) ?? {
-        startYear: new Date().getFullYear() + 1,
+        startYear: springYear(),
         budget: 1000,
         hours: 0,
         priority: 'front',

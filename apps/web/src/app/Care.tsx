@@ -1,4 +1,5 @@
 import { usePhaseFilter } from './Phases';
+import { calendarStart } from '../core/phases';
 import { carePlan, plantsInPlan } from '../core/care';
 import { prepBeds, type PrepBed } from '../core/prep';
 
@@ -134,7 +135,7 @@ export function CareSheet() {
   const prefix = `fstg.record.${p.id}.`;
   const [customDate, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
   const date = phase ? phase.date + '-05-15' : customDate;
-  const start = date || `${new Date().getFullYear()}-05-01`;
+  const start = calendarStart(p, date);
   const prep = prepBeds(p, date)
     .filter((b) => b.info && (!phase || phase.beds.some((a) => a.id === b.id)))
     .sort((a, b) => a.start.localeCompare(b.start));

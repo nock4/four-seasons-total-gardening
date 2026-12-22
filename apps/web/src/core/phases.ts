@@ -44,6 +44,15 @@ export function savedSchedule(p: Project): Schedule | undefined {
     /* Ignore unrelated or damaged notes. */
   }
 }
+// Calendar reminders begin on the first of the month.
+export function springYear(now = new Date()) {
+  return (
+    now.getFullYear() + Number(now.getMonth() > 4 || (now.getMonth() === 4 && now.getDate() > 1))
+  );
+}
+export function calendarStart(p: Project, date: string, now = new Date()) {
+  return date || `${savedSchedule(p)?.startYear ?? springYear(now)}-05-15`;
+}
 export function phaseCommand(s: Schedule): Command {
   return {
     type: 'addNote',
@@ -136,10 +145,12 @@ export function split(beds: Bed[], s: Schedule) {
     years.set(y, row);
   }
   const cheapest = beds.filter((b) => b.count).sort((a, b) => a.low - b.low)[0];
-  const warning =
-    s.budget && cheapest && s.budget < cheapest.low
-      ? `Even the cheapest planting costs about $${Math.ceil(cheapest.low)} at the low end. Start with a small patch of ground cover in ${cheapest.name}.`
-      : '';
+  const warning = beds.some((b) => exceeds(b.high, b.hours))
+    ? (s.budget && cheapest && s.budget < cheapest.low
+        ? `Even the cheapest planting costs about $${Math.ceil(cheapest.low).toLocaleString('en-US')} at the low end. `
+        : '') +
+      'A bed exceeds the yearly limit. We can’t split a bed across years. Draw smaller beds or raise the limit.'
+    : '';
   return { years: [...years.values()].sort((a, b) => a.year - b.year), warning };
 }
 export type Phase = ReturnType<typeof split>['years'][number];
