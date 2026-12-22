@@ -14,10 +14,17 @@ import {
   type EngineContext,
 } from '@fstg/engine';
 import { species } from '@fstg/region-us-mi-se';
-import cities from '@fstg/region-us-mi-se/rules/municipal.json';
+import records from '@fstg/region-us-mi-se/rules/municipal.json';
 import type { Project, Command, Vec2 } from '@fstg/schemas';
 import { plantFit, spotConditions } from './plants';
-export { cities };
+export const cities = records.map((r) =>
+  r.sourceType === 'guidance'
+    ? {
+        ...r,
+        height: `City guidance says ${r.height.startsWith('Keep ') ? 'to ' : ''}${r.height[0]!.toLowerCase()}${r.height.slice(1)}`,
+      }
+    : r,
+);
 export const advice = 'This is not legal advice. Check the current ordinance or call your city.';
 export const unchecked = 'Not checked yet — check with your city.';
 export const rulesFor = (name: string) => cities.find((r) => r.city === name);

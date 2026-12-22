@@ -31,8 +31,25 @@ test('Good-neighbour kit: city, heights, print and preview', async ({ page }, in
   await expect(page.getByText(/State sources checked Dec 2026/)).toBeVisible();
   await expect(page.getByText(/Not legal advice/)).toBeVisible();
   await shot('other');
+  for (const [city, lead] of [
+    ['Traverse City', 'native plant lawns'],
+    ['Ferndale', 'you can register'],
+  ] as const) {
+    await page.getByLabel('Michigan city').selectOption(city);
+    const frame = page.locator('.nb-frame');
+    await expect(frame).toHaveCount(1);
+    await expect(frame.locator('strong')).toContainText(`City guidance says ${lead}`);
+    await expect(frame).toContainText('checked Dec 21, 2026');
+    await expect(frame.getByText(/Not legal advice/)).toHaveCSS(
+      'font-size',
+      await frame.evaluate((el) => getComputedStyle(el).fontSize),
+    );
+    await shot(city.replace(' ', ''));
+  }
   await page.getByLabel('Michigan city').selectOption('East Lansing');
-  await expect(page.getByText(/Lawn grass may not be taller than 6 in/)).toBeVisible();
+  await expect(
+    page.getByText(/City guidance says lawn grass may not be taller than 6 in/),
+  ).toBeVisible();
   await expect(page.locator('.nb-frame')).toContainText('Not legal advice');
   await expect(page.locator('.nb-frame a').first()).toContainText('Supporting Native Landscapes');
   await shot('east');

@@ -1,4 +1,12 @@
-import { bbox, compute, ringToVecs, type Shape, type EngineContext } from '@fstg/engine';
+import {
+  bbox,
+  compute,
+  ringToVecs,
+  objectFootprint,
+  shapeOf,
+  type Shape,
+  type EngineContext,
+} from '@fstg/engine';
 import { species } from '@fstg/region-us-mi-se';
 import { plantKey } from '../../web/src/core/key';
 import type { Session } from '../../web/src/core/session';
@@ -15,7 +23,7 @@ export function picture(
   const [x, y, r, b] = bbox(p.site.lot);
   const path = (shape: Shape, fill: string) =>
     `<path fill="${fill}" fill-rule="evenodd" d="${shape.map((ring) => 'M' + ringToVecs(ring).join('L') + 'Z').join('')}"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - 0.2} ${y - 0.2} ${r - x + 0.4} ${b - y + 0.4}" stroke="#374832" stroke-width=".018">${path(c.region, '#dce6be')}${path(c.hard, '#d3c9b8')}${path(c.house, '#998778')}${path(c.beds, '#edd7b7')}${path(c.rain, '#b9d6df')}${path(c.pathUnion, '#ddd1bc')}${[...c.matrix, ...c.drifts].map((m) => path(m.shape, colour(m.speciesId))).join('')}${[...c.points, ...c.shrubs, ...c.trees].map((q) => `<circle cx="${q.at[0]}" cy="${q.at[1]}" r="${'crown' in q ? q.crown / 2 : 0.17}" fill="${colour(q.speciesId ?? '')}" opacity="${'crown' in q ? 0.4 : 1}"/>`).join('')}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - 0.2} ${y - 0.2} ${r - x + 0.4} ${b - y + 0.4}" stroke="#374832" stroke-width=".018">${path(c.region, '#dce6be')}${path(c.hard, '#d3c9b8')}${path(c.house, '#998778')}${path(c.beds, '#edd7b7')}${path(c.rain, '#b9d6df')}${path(c.pathUnion, '#ddd1bc')}${p.objects.map((o) => path(shapeOf(objectFootprint(o, ctx.objects?.[o.typeId])), ctx.objects?.[o.typeId]?.category === 'path' ? '#b0a597' : '#826045')).join('')}${[...c.matrix, ...c.drifts].map((m) => path(m.shape, colour(m.speciesId))).join('')}${[...c.points, ...c.shrubs, ...c.trees].map((q) => `<circle cx="${q.at[0]}" cy="${q.at[1]}" r="${'crown' in q ? q.crown / 2 : 0.17}" fill="${colour(q.speciesId ?? '')}" opacity="${'crown' in q ? 0.4 : 1}"/>`).join('')}</svg>`;
   const feet = (m: number) => Math.round(m / 0.3048) || '<1';
   const beds = p.planting.beds.map(({ polygon }) => {
     const [left, top, right, bottom] = bbox(polygon);

@@ -226,12 +226,20 @@ export function Neighbour() {
                       </a>
                     </>
                   )}{' '}
-                  · checked Dec 2026
+                  · checked{' '}
+                  <time dateTime={city.checked}>
+                    {new Date(city.checked).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      timeZone: 'UTC',
+                    })}
+                  </time>
                 </>
               ) : (
                 unchecked
               )}
-              <p class="small">Not legal advice. Check the current ordinance or call your city.</p>
+              <p>Not legal advice. Check the current ordinance or call your city.</p>
             </section>
             <p>
               The Michigan{' '}
