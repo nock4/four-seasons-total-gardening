@@ -2140,6 +2140,8 @@ button:disabled {
   box-shadow: var(--shadow);
 }
 .v3-look {
+  max-height: calc(100% - 20px);
+  overflow: auto;
   position: absolute;
   right: 10px;
   bottom: 10px;

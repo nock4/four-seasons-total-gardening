@@ -22,6 +22,7 @@ export const WEEDS_COMMIT = 'b3c8e62b61fcedf9d8fecfe404374a0e5214b059';
 export const WEEDS_VERSION = '0.24.0';
 
 const SEASON: Record<Season, string> = {
+  march: 'spring',
   spring: 'spring',
   summer: 'summer',
   fall: 'autumn',
@@ -206,7 +207,7 @@ export function weedsExtras(): ExtraModels {
         spread: Math.min(1.2, half),
         season: SEASON[season],
         // maturity drives the autumn red; keep it green until fall
-        maturity: { spring: 0.3, summer: 0.5, fall: 0.95, winter: 0.95 }[season],
+        maturity: { march: 0.2, spring: 0.3, summer: 0.5, fall: 0.95, winter: 0.95 }[season],
       });
       const g = new THREE.Group();
       tintStand(geo, seasonLook(species, season).tint);

@@ -2,18 +2,25 @@
 import type { Species } from '@fstg/schemas';
 
 import foliage from '../../../regions/us-mi-se/render/foliage.json';
-export type Season = 'spring' | 'summer' | 'fall' | 'winter';
+export type Season = 'march' | 'spring' | 'summer' | 'fall' | 'winter';
 export type Age = 'year1' | 'year3' | 'mature';
 export type QualityName = 'low' | 'medium' | 'high';
 
 /** Day of year used for TreeGen's Michigan phenology calendar. */
 export const SEASON_DAY: Record<Season, number> = {
+  march: 74,
   spring: 135, // mid May
   summer: 200, // mid July
   fall: 290, // mid October
   winter: 15, // mid January
 };
-export const MONTH: Record<Season, number> = { spring: 5, summer: 7, fall: 10, winter: 1 };
+export const MONTH: Record<Season, number> = {
+  march: 3,
+  spring: 5,
+  summer: 7,
+  fall: 10,
+  winter: 1,
+};
 
 const WOODY = new Set(['tree', 'shrub', 'berry', 'vine']);
 export const isWoody = (s: Species): boolean => WOODY.has(s.form.kind);
@@ -29,7 +36,8 @@ export function plantHeight(s: Species, age: Age): number {
   return Math.max(0.1, yr3 * 0.55);
 }
 
-const swatches: Record<string, { july: string; holdBloom?: string }> = foliage;
+const swatches: Record<string, { july: string; holdBloom?: string; greenMonths?: number[] }> =
+  foliage;
 
 /** Resolve evidence once per species, not per plug. Unknown is a grey silhouette. */
 export function monthLook(s: Species, month: number) {
@@ -43,18 +51,23 @@ export function monthLook(s: Species, month: number) {
   const heads =
     !bare && !inBloom && (snapshot === 'seedheads' || interest === 'standing stems and seed heads');
   const standing = heads || snapshot === 'dormant-standing';
+  const green = entry?.greenMonths?.includes(month);
   const leafy =
     !bare &&
     !standing &&
-    (snapshot === 'leafy' ||
+    (green ||
+      snapshot === 'leafy' ||
       snapshot === 'evergreen' ||
       (snapshot === 'flowering' && inBloom) ||
       s.form.evergreen ||
       interest === 'evergreen foliage');
   const leaf = leafy
-    ? ((month === 7 ? entry?.july : undefined) ?? (winter ? '#3e593a' : '#587740'))
+    ? ((month === 7 || green ? entry?.july : undefined) ?? (winter ? '#3e593a' : '#587740'))
     : null;
-  const tint = leaf ?? (standing || bare ? s.appearance.winterColour : '#88877c');
+  // A warmer neutral for missing March observations. Do not infer standing
+  // stems, copper leaves or seed heads from the January snapshot.
+  const unknown = month === 3 ? '#a08b71' : '#88877c';
+  const tint = leaf ?? (standing || bare ? s.appearance.winterColour : unknown);
   return { inBloom, flower, heads, bare, standing, leaf, tint };
 }
 export function seasonLook(s: Species, season: Season) {
@@ -73,6 +86,7 @@ export function seasonLook(s: Species, season: Season) {
 
 export const GROUND_COLOURS: Record<Season, { lawn: string; lot: string; bed: string }> = {
   // Neutral planting surface; only explicit lawn polygons get turf.
+  march: { lawn: '#989a76', lot: '#acb7aa', bed: '#7d6a56' },
   spring: { lawn: '#79b257', lot: '#acb7aa', bed: '#7a6046' },
   summer: { lawn: '#6f9e4c', lot: '#acb7aa', bed: '#806449' },
   fall: { lawn: '#86984f', lot: '#acb7aa', bed: '#806449' },
@@ -114,7 +128,7 @@ export const QUALITY: Record<QualityName, Quality> = {
     triangleBudget: 900_000,
     woodyLod: 24,
     shadows: true,
-    shadowMap: 2048,
+    shadowMap: 1024,
     pixelRatio: 1.75,
     antialias: true,
   },
@@ -125,7 +139,7 @@ export const QUALITY: Record<QualityName, Quality> = {
     triangleBudget: 2_400_000,
     woodyLod: 45,
     shadows: true,
-    shadowMap: 4096,
+    shadowMap: 1024,
     pixelRatio: 2,
     antialias: true,
   },

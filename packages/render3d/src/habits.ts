@@ -14,6 +14,13 @@ const radial = (p: T.Vector3, a: number, r: number, y = 0) =>
   new V(p.x + r * Math.cos(a), p.y + y, p.z + r * Math.sin(a));
 const shade = (c: string, k: number) => new T.Color(c).multiplyScalar(k).getStyle();
 
+/** Quiet the dense copper cutouts, not every straw blade or dark stem. */
+export function bladeColour(s: Species, state: ReturnType<typeof monthLook>) {
+  return state.standing && s.id === 'little-bluestem'
+    ? new T.Color(state.tint).offsetHSL(0, -0.25, 0).getStyle()
+    : state.tint;
+}
+
 /** One vertex-coloured mesh per habit. Coordinates and card lengths in metres. */
 export function specimen(s: Species, month: number, h: number, w: number, distant = false) {
   const card = habitFor(s.id);
@@ -21,8 +28,8 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
-  const leaf = state.tint,
-    stalk = shade(leaf, state.standing ? 1.62 : 0.74),
+  const leaf = bladeColour(s, state),
+    stalk = shade(leaf, state.standing ? 1.24 : 0.74),
     flower = state.flower;
   const pos: number[] = [],
     colors: number[] = [];
@@ -114,6 +121,19 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
     }
   } else if ('stems' in card) {
     const { habit, stems, nodeSpacing, leafLength, leafWidth } = card;
+    if (state.standing || state.bare) {
+      for (let i = 0; i < 14; i++) {
+        const a = i * 2.4;
+        blade(
+          origin,
+          a,
+          w * rand(0.18, 0.48),
+          h * rand(0.015, 0.09),
+          w * 0.047,
+          shade(leaf, rand(0.72, 1.24)),
+        );
+      }
+    }
     const spike = 'spikeLength' in card ? card.spikeLength : 0;
     for (let i = 0; i < stems; i++) {
       const a = i * 2.4,
@@ -267,8 +287,11 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
           ? Math.sqrt(t)
           : maple
             ? Math.sqrt(1 - (1.65 * t - 0.69) ** 2)
-            : 1 - 0.28 * t * t;
-        const radius = w * 0.425 * profile * rand(0.83, 1.05);
+            : 1 - 0.06 * t * t;
+        const radius =
+          maple || shrub
+            ? w * 0.425 * profile * rand(0.83, 1.05)
+            : w * 0.49 * profile * rand(0.94, 1);
         const rise = shrub
           ? h * (1 - card.arch * t)
           : maple
@@ -342,7 +365,14 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
                 head = radial(center, a, maple ? 0 : r * 1.6, r * (maple ? 1 : 2.4));
               stem(center, head, 0.003, bark);
               dome(head, r, r * (maple || shrub ? 0.78 : 0.22), flower, 6);
-              if (!distant)
+              // Short, opposite tufts around the terminal bud, not a lone horizontal disc.
+              if (maple) {
+                for (const sign of [-1, 1]) {
+                  const tuft = radial(center, angle, sign * r * 1.35, -r);
+                  dome(tuft, r, r * 1.75, flower, 4);
+                }
+              }
+              if (!distant && !maple)
                 for (let l = 0; l < 6; l++)
                   dome(
                     radial(head, (l * tau) / 6, r * 0.76, r * 0.12),

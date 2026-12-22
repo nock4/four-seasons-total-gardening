@@ -29,7 +29,7 @@ function draw() {
   title.textContent = `${s.id} · ${h.toFixed(2)} × ${w.toFixed(2)} m · ${ref ? photoCreditText(ref) : 'No photo (unverified)'}`;
   sheet.append(title);
   const bloom = s.bloom.months.includes(7) ? 7 : (s.bloom.months[0] ?? 7);
-  for (const month of [bloom, s.bloom.months.includes(7) || !s.bloom.months.length ? 1 : 7]) {
+  for (const month of new Set([bloom, 7, 1])) {
     const model = specimen(s, month, h, w)!;
     scene.add(model);
     const row = document.createElement('div');

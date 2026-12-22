@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, shapeOf } from '@fstg/engine';
 import { seasonLook, type Quality, type Season } from './look';
+import { bladeColour } from './habits';
 
 const BLADES = 13;
 const SEGS = 3;
@@ -74,7 +75,7 @@ export const isCarpetSpecies = (s: Species): boolean =>
 export const CARPET_MAX: Record<Quality['name'], number> = { low: 1400, medium: 3000, high: 6000 };
 
 export function carpetColour(s: Species, season: Season): string {
-  return seasonLook(s, season).tint;
+  return bladeColour(s, seasonLook(s, season));
 }
 
 export function buildCarpet(a: {
@@ -150,7 +151,7 @@ export function buildCarpet(a: {
         ctx.moveTo(128 + rng.range(-30, 30), 256);
         ctx.quadraticCurveTo(128, rng.range(65, 160), x, y);
         ctx.lineWidth = rng.range(1, 3);
-        ctx.strokeStyle = look.tint;
+        ctx.strokeStyle = material.color.getStyle();
         ctx.stroke();
       }
       if (a.species.id === 'prairie-dropseed' && (look.heads || look.inBloom))
