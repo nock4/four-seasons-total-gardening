@@ -1,0 +1,4 @@
+{
+  "forb": { "estimate": true, "leaves": 13, "stems": 4, "leafWidth": 0.105, "headRadius": 0.055 },
+  "spike": { "estimate": true, "tiers": 10, "sides": 5 }
+}

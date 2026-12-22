@@ -747,7 +747,7 @@ export function buildYard(
     const rng = createRng(seed);
     const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
     const rot = rng.next() * Math.PI * 2;
-    const radius = Math.max(0.11, p.spread * (isWoody(s) ? 0.19 : 0.5));
+    const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : 0.5));
     contacts.push(
       new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(at[0], 0.023, at[1]),
     );
@@ -1072,7 +1072,15 @@ export function buildYard(
         instancedMeshes++;
         near.name = im.name + ':detail';
         group.add(near);
-        detailBatch(group, near, im, b.mats, b.picks, p.height, q.name === 'low' ? 13000 : 60000);
+        detailBatch(
+          group,
+          near,
+          im,
+          b.mats,
+          b.picks,
+          Math.max(p.height, p.spread, 0.85),
+          q.name === 'low' ? 13000 : 60000,
+        );
         if (isCarpetSpecies(byId.get(b.picks[0]!.speciesId!)!))
           im.name = im.name.replace('plant:', 'carpet:');
       }
@@ -1087,7 +1095,7 @@ export function buildYard(
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        uniforms: { strength: { value: q.shadows ? 0.39 : 0.42 } },
+        uniforms: { strength: { value: age === 'year1' ? 0.21 : q.shadows ? 0.39 : 0.42 } },
         vertexShader: `varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
         fragmentShader: `varying vec2 v;uniform float strength;void main(){gl_FragColor=vec4(.085,.06,.04,strength*(1.-smoothstep(.0,1.,dot(v,v))));}`,
       }),

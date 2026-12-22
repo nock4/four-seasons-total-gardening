@@ -39,11 +39,19 @@ export function growth(s: Species, age: Age) {
   if (age === 'mature') return { height: Math.max(size.height, h), width: size.spread, shoots: 1 };
   if (age === 'year3') return { height: h, width: w, shoots: 1 };
   const start = s.form.kind === 'tree' ? stock.tree : isWoody(s) ? stock.container : stock.plug;
+  const plug = stock.plug;
+  const height =
+    start === plug ? Math.min(plug.maxHeightM, plug.heightM + h * plug.heightShare) : start.heightM;
+  const width =
+    start === plug ? Math.min(plug.maxWidthM, plug.widthM + w * plug.widthShare) : start.widthM;
   const between = (from: number, to: number, progress: number) =>
     Math.min(from, to) + Math.max(0, to - from) * (age === 'year2' ? progress : 0);
   return {
-    height: between(start.heightM, h, stock.year2.heightProgress),
-    width: between(start.widthM, w, stock.year2.widthProgress),
+    height: between(height, h, stock.year2.heightProgress),
+    width: Math.min(
+      w,
+      age === 'year1' ? width : Math.max(width, w * Math.sqrt(stock.year2.areaShare)),
+    ),
     shoots: between(start.shoots, 1, stock.year2.shootProgress),
   };
 }

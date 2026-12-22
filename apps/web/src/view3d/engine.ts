@@ -215,10 +215,11 @@ export class Viewer {
     this.gain.value = warm;
     this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffc996'), warm);
     this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
-    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ccdefa'), warm);
-    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#b8b1a9'), warm);
-    this.hemi.intensity = 1.83 - warm * 0.51;
-    this.haze.color.set('#deebf5').lerp(new THREE.Color('#f6d6bb'), warm);
+    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ffe8cd'), warm);
+    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d8bfa4'), warm);
+    this.hemi.intensity = 1.83 - warm * 0.39;
+    this.haze.color.set('#deebf5').lerp(new THREE.Color('#efd4ae'), warm);
+    this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
     const radius = Math.max(34, r * 1.1);
     this.hedge.scale.setScalar(radius);
