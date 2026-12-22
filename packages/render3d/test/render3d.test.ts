@@ -157,7 +157,7 @@ describe('3D layer (pass 1C)', () => {
     expect(plantHeight(s, 'year3')).toBeLessThanOrEqual(plantHeight(s, 'mature'));
     const tree = species.find((x) => x.form.kind === 'tree')!;
     expect(plantHeight(tree, 'year1')).toBeLessThan(plantHeight(tree, 'mature') / 3);
-    expect(seasonLook(s, 'summer').mix).toBe(0);
+    expect(seasonLook(s, 'summer').inBloom).toBe(s.bloom.months.includes(7));
     expect(seasonLook(s, 'winter').tint).toBe(s.appearance.winterColour);
     const winterTris = build({ season: 'winter' }).stats;
     const y1 = build({ age: 'year1' }).group;

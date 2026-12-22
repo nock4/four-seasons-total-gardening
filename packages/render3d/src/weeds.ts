@@ -16,7 +16,7 @@ import { createPlantGeometry, createStandGeometry, plantCatalog } from 'weedsjs/
 import type { Species, Vec2 } from '@fstg/schemas';
 import { createRng } from '@fstg/engine';
 import { samplePositions, type ExtraModels } from './scene';
-import type { Season } from './look';
+import { seasonLook, type Season } from './look';
 
 export const WEEDS_COMMIT = 'b3c8e62b61fcedf9d8fecfe404374a0e5214b059';
 export const WEEDS_VERSION = '0.24.0';
@@ -98,6 +98,16 @@ function tintOrgans(geo: THREE.BufferGeometry, targets: Record<string, string>, 
   col.needsUpdate = true;
 }
 
+function tintStand(geo: THREE.BufferGeometry, tint: string) {
+  const col = geo.getAttribute('color');
+  const c = new THREE.Color(tint);
+  if (!col) return;
+  for (let i = 0; i < col.count; i++) {
+    const gain = 0.55 + col.getY(i);
+    col.setXYZ(i, c.r * gain, c.g * gain, c.b * gain);
+  }
+}
+
 function mesh(geo: THREE.BufferGeometry, name: string, shadows: boolean): THREE.Mesh {
   const m = new THREE.Mesh(geo, material(geo));
   m.name = name;
@@ -135,11 +145,13 @@ export function weedsExtras(): ExtraModels {
         season: SEASON[season],
         lod: quality.name === 'high' ? 'mid' : 'far',
       });
+      tintStand(geo, seasonLook(species, season).tint);
       return mesh(geo, `weeds:matrix:${id}`, false);
     },
     drift: ({ id, points, species, height, season, seed, quality }) => {
       const key = weedsModelFor(species, 'drift');
-      if (!key || !points.length) return null;
+      const state = seasonLook(species, season);
+      if (!key || !points.length || !state.flower) return null;
       const rng = createRng(seed);
       const scale = Math.max(0.5, Math.min(2.4, height / nominal(key)));
       // fill each plug position with a small clump so a drift reads as a mass
@@ -159,17 +171,14 @@ export function weedsExtras(): ExtraModels {
         lod: quality.name === 'low' ? 'far' : 'mid',
       });
       const look = DRIFT_LOOK[species.scientificName.split(' ')[0]!]!;
-      if (season === 'summer' || season === 'fall')
-        tintOrgans(
-          geo,
-          Object.fromEntries(
-            Object.entries(look.tint).map(([k, v]) => [
-              k,
-              v === 'bloom' ? species.bloom.colour : v,
-            ]),
-          ),
-          0.85,
-        );
+      tintStand(geo, state.tint);
+      tintOrgans(
+        geo,
+        Object.fromEntries(
+          Object.entries(look.tint).map(([k, v]) => [k, v === 'bloom' ? species.bloom.colour : v]),
+        ),
+        1,
+      );
       return mesh(geo, `weeds:drift:${id}`, quality.shadows);
     },
     vine: ({ id, species, season, seed, support, at }) => {
@@ -200,6 +209,7 @@ export function weedsExtras(): ExtraModels {
         maturity: { spring: 0.3, summer: 0.5, fall: 0.95, winter: 0.95 }[season],
       });
       const g = new THREE.Group();
+      tintStand(geo, seasonLook(species, season).tint);
       const m = mesh(geo, `weeds:vine:${id}`, true);
       // wall frame: x along the fence, y up, z out of the face we picked (the planted side)
       const nrm: Vec2 = [-ax[1], ax[0]];

@@ -586,15 +586,22 @@ export function buildYard(
     });
     const box = new THREE.Box3().setFromObject(raw);
     const h = Math.max(0.01, box.max.y - box.min.y);
-    const look = made.userData.seasonal ? null : seasonLook(s, season);
-    const target = meadow ? h : height * (look?.height ?? 1);
+    const look = seasonLook(s, season);
+    const target = meadow ? h : height * look.height;
     raw.scale.multiplyScalar(target / h);
     raw.position.y -= box.min.y * (target / h);
-    if (look?.tint && look.mix > 0) {
+    if (!meadow) {
       const tint = new THREE.Color(look.tint);
       raw.traverse((m) => {
         const mesh = m as THREE.Mesh;
         if (!mesh.isMesh) return;
+        // TreeGen cards bake multiple organs into one texture. Preserve luminance,
+        // never a preset flower hue. Bark is a separate mesh.
+        if (mesh.name === 'bark') return;
+        if (woody && look.bare) {
+          mesh.visible = false;
+          return;
+        }
         const tintOne = (mm: THREE.Material) => {
           const c = mm.clone() as THREE.MeshStandardMaterial;
           // Keep TreeGen's shader patches, then re-colour in the shader: a multiply can't turn
@@ -608,10 +615,10 @@ export function buildYard(
               '#include <color_fragment>',
               `#include <color_fragment>
               { float fstgL = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
-                diffuseColor.rgb = mix(diffuseColor.rgb, ${v} * (.45 + 1.6 * fstgL), ${look.mix.toFixed(3)}); }`,
+                diffuseColor.rgb = mix(diffuseColor.rgb, ${v} * (.45 + 1.6 * fstgL), 1.0); }`,
             );
           };
-          c.customProgramCacheKey = () => `${key}|season:${v}:${look.mix}`;
+          c.customProgramCacheKey = () => `${key}|season:${v}`;
           return c;
         };
         mesh.material = Array.isArray(mesh.material)
@@ -638,7 +645,7 @@ export function buildYard(
       Math.min(target * 0.9, (isWoody(s) ? s.size.spreadYr3 : s.size.spread) || target * 0.6),
     );
     let far: THREE.Object3D | undefined;
-    if (woody) far = farCrown(s, target, spread, season, made.userData.seasonal === true);
+    if (woody) far = farCrown(s, target, spread, season);
     const p: Proto = {
       object: wrap,
       tris: countTriangles(wrap),
@@ -1018,19 +1025,9 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
 
 const farCache = new Map<string, THREE.BufferGeometry>();
 /** A cheap trunk + crown used past the LOD distance. */
-function farCrown(
-  s: Species,
-  height: number,
-  spread: number,
-  season: Season,
-  leafless: boolean,
-): THREE.Object3D {
+function farCrown(s: Species, height: number, spread: number, season: Season): THREE.Object3D {
   const g = new THREE.Group();
-  const bare =
-    !s.form.evergreen &&
-    (season === 'winter' || (leafless && season !== 'summer' && season !== 'fall'));
-  const crownCol =
-    season === 'fall' && !s.form.evergreen ? '#b8743a' : s.form.evergreen ? '#3f5a35' : '#5f8a45';
+  const { bare, tint: crownCol } = seasonLook(s, season);
   const tree = s.form.kind === 'tree';
   const trunkH = tree ? height * 0.35 : 0;
   if (tree) {

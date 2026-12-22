@@ -16,8 +16,7 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
   const c = canvas.getContext('2d');
   if (!c) return null;
   const look = seasonLook(s, season);
-  const winter = season === 'winter';
-  const fall = season === 'fall';
+  const winter = look.heads;
   const rng = createRng(seed);
   const rand = (a: number, b: number) => rng.range(a, b);
   const width = Math.max(s.size.spacing * 1.35, Math.min(1.1, s.size.spread * 1.3));
@@ -32,29 +31,22 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
     c.fill();
   };
   const airy = s.id === 'culvers-root';
-  const green =
-    airy && !fall
-      ? ['#829465', '#a9b880', '#708660']
-      : fall
-        ? ['#756436', '#a37b39', '#b1974d']
-        : ['#29472c', '#547039', '#85a044', '#466339', '#a0ae55'];
-  const petal = s.bloom.colour ?? '#eee5c8';
+  const petal = look.flower;
   const colour = (base: string) =>
     '#' + new THREE.Color(base).multiplyScalar(rand(0.72, 1.4)).getHexString();
-  const bloom =
-    look.inBloom && s.bloom.months.includes({ spring: 5, summer: 7, fall: 10, winter: 1 }[season]);
+  const bloom = petal !== null;
   for (let j = 0; j < (form === 'groundcover' ? 48 : 12); j++) {
     const x = rand(-0.41, 0.41) * width;
     const y = h * rand(0.58, 0.94) * (bloom || winter ? 1 : 0.76);
     const base = x * 0.46;
-    const stem = winter ? '#92693d' : '#55622f';
+    const stem = look.tint;
     c.strokeStyle = stem;
     c.lineWidth = 0.006;
     c.beginPath();
     c.moveTo(base, 0);
     c.lineTo(x, y);
     c.stroke();
-    if (!winter)
+    if (!look.standing && !look.bare)
       for (let k = 0; k < 10; k++) {
         const f = rand(0.04, bloom ? 0.7 : 1);
         const sign = k % 2 ? 1 : -1;
@@ -65,11 +57,11 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
           length,
           length * (form === 'groundcover' ? 0.7 : 0.24),
           sign * rand(-0.35, 0.86),
-          green[Math.floor(rand(0, green.length))]!,
+          colour(look.tint),
         );
       }
     if (!bloom && !winter) continue;
-    const flower = winter ? '#654120' : colour(petal);
+    const flower = petal ? colour(petal) : colour(look.tint);
     if (form === 'spire' || form === 'plume') {
       for (let k = 0; k < 25; k++) {
         const t = k / 25;
