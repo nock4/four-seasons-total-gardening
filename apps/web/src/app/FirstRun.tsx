@@ -696,7 +696,18 @@ function PlaceMap(props: {
   const map = usePhoto(
     lot.w,
     (at) => {
-      const b = placeBed(at, lot, lot.house);
+      // The address pin is a point, not a surveyed footprint. Leave room
+      // for a 40 × 30 ft house on first placement only; drags stay free.
+      const clearance =
+        photo && !bed
+          ? {
+              x0: lot.w / 2 - 20 * FT,
+              x1: lot.w / 2 + 20 * FT,
+              y0: lot.d / 2 - 15 * FT,
+              y1: lot.d / 2 + 15 * FT,
+            }
+          : null;
+      const b = placeBed(at, lot, lot.house ?? clearance);
       if (bed) props.onReplace(b);
       else props.onBed(b);
       focusBed(b);
@@ -760,8 +771,11 @@ function PlaceMap(props: {
   const r = HANDLE_PX / scale;
   // Shift the invisible targets outward on small drawings. Keep the dots
   // on the true corners, and resize by displacement, not by finger position.
-  const dx = bed ? Math.max(0, r + 10 / scale - (bed.x1 - bed.x0) / 2) : 0;
-  const dy = bed ? Math.max(0, r + 10 / scale - (bed.y1 - bed.y0) / 2) : 0;
+  const compact = image && bed && Math.min(bed.x1 - bed.x0, bed.y1 - bed.y0) * scale < 80;
+  // Offset diagonally by a radius so the hit circles just touch the corners.
+  const inset = compact ? r * Math.SQRT1_2 : 0;
+  const dx = bed ? Math.max(inset, r + 10 / scale - (bed.x1 - bed.x0) / 2) : 0;
+  const dy = bed ? Math.max(inset, r + 10 / scale - (bed.y1 - bed.y0) / 2) : 0;
   const dot = (dx || dy ? 6 : DOT_PX) / scale;
   const overview =
     image && bed && !zoomed && (photo || (bed.x1 - bed.x0) * scale < 90) ? bed : null;
@@ -899,7 +913,7 @@ function PlaceMap(props: {
                   } else down(e, 'move');
                 }}
               />
-              {image && !overview && (
+              {image && !overview && !compact && (
                 <g
                   aria-hidden="true"
                   pointer-events="none"
@@ -943,7 +957,7 @@ function PlaceMap(props: {
                       cy={y}
                       r={dot}
                       class="dot"
-                      style={{ pointerEvents: 'all', strokeWidth: 2 / scale }}
+                      style={{ pointerEvents: compact ? 'none' : 'all', strokeWidth: 2 / scale }}
                     />
                   </g>
                 ))}
@@ -981,7 +995,7 @@ function PlaceMap(props: {
               class="fr-whole"
               onClick={() => (overview ? focusBed(overview) : map.reset())}
             >
-              {photo && !pinInFrame && bed && (
+              {photo && zoomed && bed && (
                 <svg aria-hidden="true" width="54" height="54" viewBox={`0 0 ${lot.w} ${lot.d}`}>
                   <image href={photo.url} width={lot.w} height={lot.d} />
                   <rect
