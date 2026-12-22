@@ -25,7 +25,7 @@ import {
 import { matrixSpacingText, plantKey, type KeyEntry } from '../core/key';
 import { MONTHS } from '../core/plants';
 import { crownPath, polyPath, sketchPath } from '../core/sketch';
-import { fmtArea, fmtFtIn } from '../core/units';
+import { fmtArea, fmtFtIn, fmtPrime } from '../core/units';
 import { ObjectShape } from './PlanCanvas';
 import {
   allStarters,
@@ -449,6 +449,11 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
   // Allow room for a four-digit distance and unit, retaining every grid line.
   const base = ft ? 2 : 5;
   const every = base * Math.ceil((5 * labelSize) / (base * step));
+  // Keep the last coordinate even when the lot ends between grid lines.
+  const endpoint = (length: number) => {
+    const full = fmtFtIn(length, st.units);
+    return full.length > 7 ? fmtPrime(length, st.units) : full;
+  };
   const num = (at: Vec2, e: KeyEntry | undefined, id: string, dashed = false) =>
     e ? (
       <g key={`n-${id}`}>
@@ -645,8 +650,8 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
                 y2={lot.y + lot.h}
                 stroke-width={px(i % every ? 0.55 : 1.05)}
               />
-              {i % every === 0 && (
-                <text x={x} y={lot.y - px(5)} font-size={labelSize} class="gl">
+              {i % every === 0 && lot.x + lot.w - x > 5 * labelSize && (
+                <text x={x} y={lot.y - labelSize * 0.6} font-size={labelSize} class="gl">
                   {fmtFtIn(x - lot.x, st.units)}
                 </text>
               )}
@@ -661,13 +666,24 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
                 y2={y}
                 stroke-width={px(i % every ? 0.55 : 1.05)}
               />
-              {i > 0 && i % every === 0 && (
-                <text x={lot.x - px(4)} y={y + px(3)} font-size={labelSize} class="gl end">
+              {i > 0 && i % every === 0 && lot.y + lot.h - y > 1.5 * labelSize && (
+                <text
+                  x={lot.x - labelSize * 0.6}
+                  y={y + px(3)}
+                  font-size={labelSize}
+                  class="gl end"
+                >
                   {fmtFtIn(y - lot.y, st.units)}
                 </text>
               )}
             </g>
           ))}
+          <text x={lot.x + lot.w} y={lot.y - labelSize * 0.6} font-size={labelSize} class="gl end">
+            {endpoint(lot.w)}
+          </text>
+          <text x={lot.x - labelSize * 0.6} y={lot.y + lot.h} font-size={labelSize} class="gl end">
+            {endpoint(lot.h)}
+          </text>
         </g>
         <path
           d={sketchPath(p.site.lot, 'lot', 0.03)}
@@ -712,7 +728,7 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
               font-size={px(8.5)}
               class="plbl bedname"
             >
-              {(b.label ?? b.id).toUpperCase()}
+              {b.label ?? b.id}
             </text>
           );
         })}
@@ -737,12 +753,12 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
             : null;
         })}
         {/* north arrow and scale bar */}
-        <g transform={`translate(${lot.x + lot.w + pad * 0.5} ${lot.y - pad * 0.45})`}>
+        <g class="north-arrow" transform={`translate(${lot.x + lot.w + pad * 0.5} ${lot.y})`}>
           <path
-            d={`M0 ${px(-9)}L${px(4)} ${px(5)}L0 ${px(2)}L${px(-4)} ${px(5)}Z`}
+            d={`M0 ${-labelSize}L${labelSize / 2} ${labelSize}L0 ${labelSize / 2}L${-labelSize / 2} ${labelSize}Z`}
             fill="#3a3530"
           />
-          <text y={px(-11)} font-size={px(8)} class="plbl">
+          <text y={-labelSize * 1.3} font-size={labelSize} class="plbl">
             N
           </text>
         </g>

@@ -289,9 +289,6 @@ export function CareSheet() {
           </div>
           {sections.map((s) => (
             <section class="sheet care-season" data-testid={`care-${s.id}`}>
-              <header class="sheet-head">
-                <h1>{s.name} care</h1>
-              </header>
               {s.months.map((n) => {
                 const m = months.find((a) => a.month === n)!;
                 return (

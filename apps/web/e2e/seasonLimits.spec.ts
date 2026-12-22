@@ -28,6 +28,11 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
   } else {
     await expect(page.getByRole('button', { name: 'Grid (Ground cover)' })).toBeVisible();
   }
+  const toggle = page.locator('.sheet-handle');
+  if (await toggle.isVisible()) {
+    const last = (await page.locator('.side .tabs [role=tab]').last().boundingBox())!;
+    expect(last.x + last.width).toBeLessThanOrEqual((await toggle.boundingBox())!.x);
+  }
   const menu = async (name: RegExp) => {
     await page.getByRole('button', { name: 'Project menu' }).click();
     await page.getByRole('menuitem', { name }).click();
@@ -101,6 +106,13 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
       await page.emulateMedia({ media: 'print' });
       const grid = page.locator('.pgrid');
       await expect(grid.locator('line')).toHaveCount(102);
+      await expect(grid.getByText('200 ft', { exact: true })).toHaveCount(1);
+      await expect(grid.getByText('300 ft', { exact: true })).toHaveCount(1);
+      await expect(page.locator('.plan-print .bedname')).toHaveText(bedName);
+      const plan = (await page.locator('.plan-print').boundingBox())!;
+      const arrow = (await page.locator('.plan-print .north-arrow').boundingBox())!;
+      expect(arrow.y).toBeGreaterThan(plan.y);
+      expect(arrow.x + arrow.width).toBeLessThan(plan.x + plan.width);
       const points = await grid.locator('text').evaluateAll((labels) =>
         labels.map((el) => {
           const text = el as SVGTextElement;
@@ -112,6 +124,8 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
       expect(Math.min(...points)).toBeGreaterThanOrEqual(8);
       await page.emulateMedia({ media: 'screen' });
     } else {
+      await expect(page.locator('.care-season h1')).toHaveCount(0);
+      await expect(page.locator('.care-month h2').first()).toContainText('May 2027');
       await expect(bar.getByRole('button', { name: 'Observations' })).toBeVisible();
     }
     const heading = page.locator('.garden-heading').first();
