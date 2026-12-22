@@ -34,6 +34,7 @@ it('separates early flowers from leaf-out', () => {
   expect(monthLook(by('red-maple'), 11).bare).toBe(true);
   expect(monthLook(by('little-bluestem'), 11).tint).toBe(colours['reddish bronze']);
   expect(monthLook(by('prairie-dropseed'), 11).tint).toBe(colours.copper);
+  expect(monthLook(by('little-bluestem'), 3)).toMatchObject({ litter: true, tint: colours.tan });
   expect(monthLook(by('trout-lily'), 7).litter).toBe(true);
   expect(monthLook({ ...by('red-maple'), id: 'unlisted' }, 9).tint).toBe('#88877c');
 });

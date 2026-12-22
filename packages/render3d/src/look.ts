@@ -105,9 +105,12 @@ export function monthLook(s: Species, month: number) {
   // A warmer neutral for missing March observations. Do not infer standing
   // stems, copper leaves or seed heads from the January snapshot.
   const unknown = month === 3 ? '#a08b71' : '#88877c';
-  const tint = leaf ?? (standing || bare || dormant ? s.appearance.winterColour : unknown);
+  // Flattened spring litter is a ground material, not the standing winter plant.
+  const litter = !woody && (bare || ((winter || dormant) && !leaf && !standing && !inBloom));
+  const material = litter && month === 3 ? foliage.colours.tan : s.appearance.winterColour;
+  const tint = leaf ?? (standing || bare || dormant ? material : unknown);
   return {
-    litter: !woody && (bare || ((winter || dormant) && !leaf && !standing && !inBloom)),
+    litter,
     inBloom,
     flower,
     heads,
