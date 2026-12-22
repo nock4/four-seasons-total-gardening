@@ -629,8 +629,30 @@ export function buildYard(
         ),
       );
     }
-  for (const l of project.planting.lawn)
-    group.add(pick(flatShape(l.polygon, 0.01, mat(colours.lawn)), { kind: 'lawn', itemId: l.id }));
+  for (const l of project.planting.lawn) {
+    // Keep the surveyed edge, but break up the flat wedge of turf at eye level.
+    const turf = mat(colours.lawn);
+    turf.color.lerp(new THREE.Color(colours.bed), 0.38);
+    turf.onBeforeCompile = (shader) => {
+      shader.vertexShader =
+        'varying vec2 turfPos;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+      turfPos=(modelMatrix*vec4(position,1.)).xz;`,
+        );
+      shader.fragmentShader =
+        'varying vec2 turfPos;\n' +
+        shader.fragmentShader.replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+      vec2 cell=floor(turfPos*vec2(120.,65.));
+      float grain=fract(52.982*fract(dot(cell,vec2(.06711,.00584))));
+      diffuseColor.rgb*=.93+.07*sin(7.*turfPos.x+sin(5.*turfPos.y))+.44*(grain-.5)*(1.-smoothstep(3.,10.,length(vViewPosition)));`,
+        );
+    };
+    group.add(pick(flatShape(l.polygon, 0.01, turf), { kind: 'lawn', itemId: l.id }));
+  }
   for (const b of project.planting.beds)
     group.add(pick(flatShape(b.polygon, 0.015, mat(colours.bed)), { kind: 'bed', itemId: b.id }));
   for (const r of project.planting.rainGardens)

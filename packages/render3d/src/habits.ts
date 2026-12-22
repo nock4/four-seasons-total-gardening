@@ -121,6 +121,23 @@ export function specimen(
           for (let j = 0; j < 8; j++)
             dome(tip.clone().multiplyScalar(1 - j * 0.021), r * (0.45 + j * 0.12), r, c, 5);
         else {
+          if (button) {
+            // A globe rather than two cones meeting at their bases.
+            const radius = r * 0.72;
+            const ring = (j: number, y: number) =>
+              radial(tip, (j * tau) / 9, radius * 0.86, y * radius * 0.5);
+            for (let j = 0; j < 9; j++) {
+              const l = ring(j, -1),
+                u = ring(j, 1),
+                next = ring(j + 1, 1),
+                base = ring(j + 1, -1);
+              tri(l, u, next, c);
+              tri(l, next, base, c);
+              tri(u, next, radial(tip, 0, 0, radius), shade(c, 1.12));
+              tri(l, base, radial(tip, 0, 0, -radius), shade(c, 0.77));
+            }
+            continue;
+          }
           dome(tip, r, r, c);
           dome(tip, r, -r, c);
           if (form === 'daisy' && flower)

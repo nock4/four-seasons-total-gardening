@@ -66,7 +66,7 @@ export function cutout(model: T.Mesh) {
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.userData.meadow = true;
-  return new T.Mesh(
+  const mesh = new T.Mesh(
     geo,
     new T.MeshLambertMaterial({
       map,
@@ -76,6 +76,25 @@ export function cutout(model: T.Mesh) {
       alphaTest: 0.13,
     }),
   );
+  // The horizontal projection is for Orbit only. Seen edge-on it detaches
+  // flower heads from their stems and cuts solid shelves through the grass.
+  mesh.material.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'varying float planCard;\n' +
+      shader.vertexShader.replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
+    planCard=abs(normal.y)*float(abs(dot(normalize(mvPosition.xyz),viewMatrix[1].xyz)) < .52);`,
+      );
+    shader.fragmentShader =
+      'varying float planCard;\n' +
+      shader.fragmentShader.replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+    if(planCard>.5) discard;`,
+      );
+  };
+  return mesh;
 }
 
 type Update = (eye: T.Vector3, focal: number) => void;
