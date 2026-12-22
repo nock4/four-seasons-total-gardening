@@ -15,6 +15,37 @@ dialog.link-preview {
 .link-preview::backdrop {
   background: #302b2680;
 }
+.link-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 4px;
+}
+.link-key i {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+}
+@media (max-width: 600px) {
+  .link-preview::backdrop {
+    background: var(--panel);
+  }
+  dialog.link-preview {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding-top: max(16px, env(safe-area-inset-top));
+    border: none;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+  dialog.link-preview footer {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
 .link-preview h2 {
   margin: 0;
   font-size: 22px;

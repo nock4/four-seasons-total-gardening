@@ -20,6 +20,48 @@ async function shot(page: Page, info: TestInfo, name: string) {
     });
   }
 }
+test('front walk from make_plan', async ({ page }, info) => {
+  // Recorded make_plan output. Allow a freshly generated Worker URL for visual review.
+  const path = process.env.MCP_PLAN_URL
+    ? '/' + new URL(process.env.MCP_PLAN_URL).hash
+    : link('plan', {
+        note: 'pollinator bed by the front walk',
+        lot: [4, 2.5],
+        commands: [
+          {
+            type: 'addBed',
+            bed: {
+              id: 'border',
+              polygon: [
+                [0.3, 0.3],
+                [3.7, 0.3],
+                [3.7, 2.2],
+                [0.3, 2.2],
+              ],
+            },
+          },
+          ...['sky-blue-aster', 'wild-bergamot', 'rattlesnake-master'].map((speciesId, i) => ({
+            type: 'placePlant',
+            speciesId,
+            id: `plug-${i}-0`,
+            at: [0.8 + i, 0.8],
+          })),
+        ],
+      });
+  await page.goto(path);
+  const dialog = page.locator('dialog.link-preview');
+  await expect(dialog).toContainText('4 × 2.5 m');
+  await expect(dialog.locator('.link-key i')).toHaveCount(3);
+  await expect(dialog).toContainText('Nothing blooms from April to June.');
+  await expect(dialog).not.toContainText('Things to check:');
+  expect(
+    (await dialog.innerText()).split(
+      'not checked for toxicity yet. Check before planting near pets or children.',
+    ),
+  ).toHaveLength(2);
+  if (info.project.name === 'phone') expect((await dialog.boundingBox())?.height).toBe(844);
+  await shot(page, info, 'mcp-preview');
+});
 const request = {
   note: 'A bench beside the walk.',
   commands: [
@@ -96,6 +138,8 @@ test('starter preview resolves plant names and saves separately', async ({ page 
   await expect(save).toBeVisible();
   await shot(page, info, 'plan');
   await save.click();
+  // The editor mounts before the IndexedDB save finishes. The dialog closes after flushSave.
+  await expect(save).toHaveCount(0);
   await expect(page.locator('.topbar')).toBeVisible();
   await page.reload();
   await expect(page.locator('.topbar')).toBeVisible();

@@ -18,6 +18,31 @@ const request = {
   soil: 'loam',
   budget: 100,
 };
+test('front walk retains requested lot and names bloom months', async () => {
+  const plan = await invoke('make_plan', {
+    ...request,
+    goal: 'pollinator bed by the front walk',
+    water: 'medium',
+    size: { width: 4, depth: 2.5 },
+    budget: 150,
+  });
+  expect((await decodeLink(String(plan.link))).payload.lot).toEqual([4, 2.5]);
+  expect((plan.garden as Project).site.lot).toContainEqual([4, 2.5]);
+  expect(plan.checks).toContainEqual(
+    expect.objectContaining({ message: 'Nothing blooms from April to June.' }),
+  );
+});
+test('reports missing and invalid fields without repeating values', async () => {
+  await expect(invoke('make_plan', { ...request, size: { width: 4 } })).rejects.toThrow(
+    /size.depth/,
+  );
+  await expect(
+    invoke('make_plan', { goal: 'Test', sun: 'full', soil: 'loam', size: request.size }),
+  ).rejects.toThrow('Missing budget.');
+  await expect(invoke('make_plan', { ...request, size: { width: -1, depth: 3 } })).rejects.toThrow(
+    'Invalid size.width.',
+  );
+});
 const change = {
   note: 'Add a seat',
   commands: [

@@ -94,9 +94,13 @@ export function HelpSheet() {
       {import.meta.env.REMOTE_MCP_URL && (
         <section>
           <h3>Use it inside Claude or ChatGPT</h3>
-          <p>
-            Add this address as a custom connector in Claude or a developer mode app in ChatGPT:
-          </p>
+          <ul>
+            <li>Claude: Settings → Connectors → Add custom connector.</li>
+            <li>
+              ChatGPT (paid plans): turn on developer mode in Settings → Apps, then create an app.
+            </li>
+            <li>Other MCP agents: add a Streamable HTTP server.</li>
+          </ul>
           <code style={{ overflowWrap: 'anywhere' }}>{import.meta.env.REMOTE_MCP_URL}</code>
           <p>
             Leave out your address and photos. Review the plan here before you apply it.{' '}

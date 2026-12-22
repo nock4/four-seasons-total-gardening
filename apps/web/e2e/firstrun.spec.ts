@@ -90,6 +90,20 @@ test('How to, About and credits, empty states', async ({ page }) => {
   await page.getByRole('button', { name: 'How it works' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'How it works' }).click();
   await expect(page.getByRole('dialog', { name: 'How to use it' })).toContainText('Draw your yard');
+  const connector = page.getByRole('heading', { name: 'Use it inside Claude or ChatGPT' });
+  const url = process.env.REMOTE_MCP_URL?.trim() ?? 'https://fstg-mcp.powahgen.workers.dev/mcp';
+  if (url) {
+    const docs = await (await page.request.get('/llms.txt')).text();
+    for (const text of [url, 'Add custom connector', 'developer mode', 'Streamable HTTP']) {
+      expect(docs).toContain(text);
+      await expect(page.getByRole('dialog')).toContainText(text);
+    }
+    await connector.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    await shot(page, 'connector');
+  }
   await shot(page, 'how-to');
   await page.getByRole('button', { name: 'Got it' }).click();
 
