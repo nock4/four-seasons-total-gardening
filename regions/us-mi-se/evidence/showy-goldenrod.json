@@ -1,0 +1,58 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "showy-goldenrod",
+  "scientificName": "Solidago speciosa",
+  "conceptId": "wcvp:3101893",
+  "claims": [
+    {
+      "claimId": "93fddf54b4011c25",
+      "taxon": "Solidago speciosa",
+      "conceptId": "wcvp:3101893",
+      "field": "conservation.miStateRank",
+      "source": "natureserve-explorer",
+      "sourceTitle": "NatureServe Explorer (open CC BY slice)",
+      "release": "Explorer API",
+      "url": "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.161090/Solidago_speciosa",
+      "recordId": "elementGlobalId=161090;nation=US;subnation=MI",
+      "accessed": "2026-12-22",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
+      "contentSha256": "9a9d4951c961485eab3694c10c1cfcc99f9f5b9b49105aa10f1891f76ae439b1",
+      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "normalizedValue": "SNR",
+      "unit": null,
+      "scope": "Michigan subnation rank; check assessment date before use",
+      "method": "deterministic read of the MI subnation rank",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "natureserve-json@1",
+        "extractorB": "natureserve-regex@1",
+        "agree": true,
+        "valueA": "SNR",
+        "valueB": "SNR"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T07:03:58.196Z",
+        "decision": "approved",
+        "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-22-us-mi-se",
+      "at": "2026-12-22",
+      "added": ["93fddf54b4011c25"],
+      "changed": []
+    }
+  ]
+}
