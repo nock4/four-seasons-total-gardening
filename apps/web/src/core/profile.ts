@@ -33,6 +33,20 @@ export function profileState(s: Species | undefined, month: number) {
       : 'stems';
   return state;
 }
+export function seasonalHeight(item: Silhouette, length: (n: number) => string) {
+  const state = item.state;
+  if (state === 'block') return item.height === null ? 'Height not known' : length(item.height);
+  if (state === 'collapsed') return 'died back';
+  if (state === 'unknown') return 'not known';
+  const label = {
+    bloom: 'in bloom',
+    green: 'green',
+    bare: 'bare',
+    stems: 'standing',
+    seedheads: 'standing',
+  }[state];
+  return item.height === null ? label : `${label}, ~${length(item.height)}`;
+}
 export function transect({ a, b, band }: Cut) {
   const dx = b[0] - a[0],
     dy = b[1] - a[1],
@@ -134,12 +148,14 @@ export function profile(
     end = Math.max(end, item.right);
   }
   if (end < length - 0.001) gaps.push({ left: end, right: length });
+  // Number by the midpoint shown in the list, after sweeping the left edges for gaps.
+  items.sort((a, b) => a.left + a.right - (b.left + b.right));
   return { length, items, gaps, month: cut.month, band: cut.band };
 }
 export type Profile = NonNullable<ReturnType<typeof profile>>;
 export function fitProfile(p: Profile, width: number, height: number) {
-  let start = 0,
-    end = p.length,
+  let start = p.items[0]?.left ?? 0,
+    end = p.items[0]?.right ?? p.length,
     top = 1.7;
   for (const i of p.items) {
     start = Math.min(start, i.left);

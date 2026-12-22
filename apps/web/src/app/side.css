@@ -64,7 +64,7 @@
 .side-art {
   display: block;
   width: 100%;
-  height: clamp(260px, 43vh, 460px);
+  height: clamp(260px, 46vh, 460px);
   cursor: pointer;
   border-radius: 4px;
 }
@@ -75,13 +75,69 @@
   font-size: 14px;
 }
 .side-info button {
+  min-width: 44px;
+  padding: 4px 8px;
+}
+.side-zoom {
+  display: flex;
   margin-left: auto;
-  border-bottom: 4px solid #d1a93a;
+  gap: 4px;
+}
+.side-gap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.side-gap::before {
+  content: '';
+  width: 22px;
+  height: 9px;
+  background: #efbe3d;
+  border-block: 1px solid #765640;
+}
+.side-art,
+.side-handle {
+  touch-action: none;
+}
+.side-handle {
+  cursor: grab;
+}
+.side-handle:active {
+  cursor: grabbing;
+}
+.side-controls .side-map {
+  height: 260px;
+  overflow: visible;
+}
+.side-list div > span:first-of-type {
+  flex: 1;
+}
+.side-list div > span:last-of-type {
+  text-align: right;
+}
+.side-list small:not(.hazard) {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.side-list div > b {
+  min-width: 22px;
+  text-align: center;
+}
+@media (min-width: 751px) {
+  .side-controls > :not(.side-list) {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+  .side-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 22%) minmax(320px, 1.6fr);
+  }
 }
 .side-controls {
   padding: 22px 0;
   display: grid;
-  grid-template-columns: 1fr 260px 1.3fr;
+  align-items: start;
   gap: 36px;
 }
 .side-controls label,
@@ -92,8 +148,8 @@
   width: 100%;
 }
 .side-list {
-  max-height: 220px;
-  overflow: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 14px;
 }
 .side-list div {
@@ -128,7 +184,26 @@
     font-size: 14px;
   }
   .side-art {
-    height: 245px;
+    height: clamp(270px, 36svh, 350px);
+  }
+  .side-controls .side-map {
+    height: 195px;
+  }
+  .side-controls label,
+  .side-controls select {
+    margin: 4px 0;
+  }
+  .side-info .side-zoom {
+    order: 1;
+  }
+  .side-info .side-gap {
+    order: 2;
+  }
+  .side-info > button {
+    order: 3;
+  }
+  .side-info strong {
+    font-size: 13px;
   }
   .side-picker {
     font-size: 19px;

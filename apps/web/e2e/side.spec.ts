@@ -27,7 +27,7 @@ for (const garden of ['demo', 'showcase'])
     await expect(page.locator('.side-art')).toBeVisible();
     const count = await page.locator('.side-list div').count();
     expect(count).toBe(demo ? 9 : 33);
-    await expect(page.getByTestId('side-count')).toHaveText(`${count} crossings`);
+    await expect(page.getByTestId('side-count')).toHaveText(`${count} plants along the line`);
     await page.getByLabel('Illustrated backdrop').selectOption(demo ? '1' : '2');
     for (const [month, name] of [
       ['7', 'July'],
@@ -35,6 +35,9 @@ for (const garden of ['demo', 'showcase'])
     ] as const) {
       await page.getByLabel('Side month').selectOption(month);
       await expect(page.getByLabel(`Side view in ${name}`)).toBeVisible();
+      await expect(page.locator('.side-list div').first()).toContainText(`${name.slice(0, 3)}:`);
+      await expect(page.locator('.side-list div').first()).toContainText('from A');
+      await expect(page.locator('.side-list')).toContainText('Toxic');
       const summary = await page.evaluate(() => window.fstgAgent!.callTool('get_plan_summary', {}));
       expect(JSON.stringify(summary)).toContain(`Side view in ${name}`);
       if (process.env.SIDE_SHOTS) {
@@ -53,7 +56,21 @@ for (const garden of ['demo', 'showcase'])
       await art.click({ position: { x: box.width * 0.57, y: box.height / 2 } });
       await expect(page.getByText(/Open view here/)).toBeVisible();
     }
+    const hit = page.locator('.side-handle rect').first();
+    expect((await hit.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await page.getByRole('button', { name: 'Fit', exact: true }).click();
     const save = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Save PNG' }).click();
     expect((await save).suggestedFilename()).toBe('garden-January.png');
+    const line = map.locator('line');
+    const origin = await line.getAttribute('y1');
+    await hit.scrollIntoViewIfNeeded();
+    const box = (await hit.boundingBox())!;
+    await page.mouse.move(box.x + 23, box.y + 23);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 23, box.y + 11, { steps: 3 });
+    await page.mouse.up();
+    await expect(line).not.toHaveAttribute('y1', origin!);
+    await expect(page.locator('.side-art')).toBeVisible();
   });
