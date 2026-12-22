@@ -14,22 +14,25 @@ import { bladeColour } from './habits';
 const BLADES = 13;
 const SEGS = 3;
 
-let tuftGeo: THREE.BufferGeometry | null = null;
+const tufts = new Map<string, THREE.BufferGeometry>();
 /**
  * One arching tuft, 1 m tall and about 1 m across at the tips (scaled per instance).
  * Vertex colours run dark at the base to light at the tip; normals lean up so the carpet
  * reads light and soft rather than as dark cards.
  */
-export function grassTuftGeometry(): THREE.BufferGeometry {
-  if (tuftGeo) return tuftGeo;
+export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeometry {
+  const blades = Math.max(3, Math.round(BLADES * shoots));
+  const key = `${blades}:${heads}`;
+  const cached = tufts.get(key);
+  if (cached) return cached;
   const pos: number[] = [];
   const col: number[] = [];
   const nor: number[] = [];
   const idx: number[] = [];
   const rng = createRng(7);
-  for (let b = 0; b < BLADES; b++) {
-    const a = (b / BLADES) * Math.PI * 2 + rng.range(-0.3, 0.3);
-    const head = b % 5 === 0;
+  for (let b = 0; b < blades; b++) {
+    const a = (b / blades) * Math.PI * 2 + rng.range(-0.3, 0.3);
+    const head = heads && b % 5 === 0;
     const lean = head ? 0.14 : 0.35 + rng.next() * 0.34;
     const h = head ? 1 : 0.5 + rng.next() * 0.28;
     const w = 0.006 + rng.next() * 0.008;
@@ -63,7 +66,7 @@ export function grassTuftGeometry(): THREE.BufferGeometry {
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
   g.userData.shared = true;
-  tuftGeo = g;
+  tufts.set(key, g);
   return g;
 }
 
@@ -79,6 +82,7 @@ export function carpetColour(s: Species, season: Season): string {
 }
 
 export function buildCarpet(a: {
+  growth?: { width: number; shoots: number };
   bladeDetail?: boolean;
   polygon: Vec2[];
   exclude: ReturnType<typeof shapeOf>[];
@@ -106,7 +110,8 @@ export function buildCarpet(a: {
       const p: Vec2 = [x + rng.range(-0.45, 0.45) * spacing, y + rng.range(-0.45, 0.45) * spacing];
       if (!contains(shape, p) || a.exclude.some((e) => contains(e, p))) continue;
       const hh = h * (0.7 + rng.next() * 0.5) * (a.species.id === 'prairie-dropseed' ? 0.74 : 1);
-      const wide = Math.max(spacing * 2.2, hh * 1.04) * (0.8 + rng.next() * 0.4);
+      const wide =
+        (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) * (0.8 + rng.next() * 0.4);
       tints.push(0.88 + rng.next() * 0.24);
       q.setFromAxisAngle(up, rng.next() * Math.PI * 2);
       mats.push(
@@ -125,7 +130,11 @@ export function buildCarpet(a: {
     roughness: 0.92,
     side: THREE.DoubleSide,
   });
-  const im = new THREE.InstancedMesh(grassTuftGeometry(), material, mats.length);
+  const im = new THREE.InstancedMesh(
+    grassTuftGeometry(a.growth?.shoots, look.heads || look.inBloom),
+    material,
+    mats.length,
+  );
   const c = new THREE.Color();
   mats.forEach((m, i) => {
     im.setMatrixAt(i, m);

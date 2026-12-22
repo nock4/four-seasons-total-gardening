@@ -25,6 +25,8 @@ const SEASON: Record<Season, string> = {
   march: 'spring',
   spring: 'spring',
   summer: 'summer',
+  september: 'autumn',
+  november: 'autumn',
   fall: 'autumn',
   winter: 'winter',
 };
@@ -207,7 +209,15 @@ export function weedsExtras(): ExtraModels {
         spread: Math.min(1.2, half),
         season: SEASON[season],
         // maturity drives the autumn red; keep it green until fall
-        maturity: { march: 0.2, spring: 0.3, summer: 0.5, fall: 0.95, winter: 0.95 }[season],
+        maturity: {
+          march: 0.2,
+          spring: 0.3,
+          summer: 0.5,
+          september: 0.8,
+          november: 0.95,
+          fall: 0.95,
+          winter: 0.95,
+        }[season],
       });
       const g = new THREE.Group();
       tintStand(geo, seasonLook(species, season).tint);

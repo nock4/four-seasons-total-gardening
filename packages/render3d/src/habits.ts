@@ -17,19 +17,26 @@ const shade = (c: string, k: number) => new T.Color(c).multiplyScalar(k).getStyl
 /** Quiet the dense copper cutouts, not every straw blade or dark stem. */
 export function bladeColour(s: Species, state: ReturnType<typeof monthLook>) {
   return state.standing && s.id === 'little-bluestem'
-    ? new T.Color(state.tint).offsetHSL(0, -0.25, 0).getStyle()
+    ? new T.Color(state.tint).offsetHSL(0, -0.34, 0.015).getStyle()
     : state.tint;
 }
 
 /** One vertex-coloured mesh per habit. Coordinates and card lengths in metres. */
-export function specimen(s: Species, month: number, h: number, w: number, distant = false) {
+export function specimen(
+  s: Species,
+  month: number,
+  h: number,
+  w: number,
+  distant = false,
+  shoots = 1,
+) {
   const card = habitFor(s.id);
-  if (!card) return null;
+  if (!card && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
   const leaf = bladeColour(s, state),
-    stalk = shade(leaf, state.standing ? 1.24 : 0.74),
+    stalk = shade(leaf, state.standing ? 1.48 : 0.74),
     flower = state.flower;
   const pos: number[] = [],
     colors: number[] = [];
@@ -69,11 +76,24 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
         j % 2 ? shade(c, 0.85) : c,
       );
   }
-  if ('blades' in card) {
+  const countFor = (n: number) => Math.max(1, Math.round(n * shoots));
+  if (state.litter) {
+    // Low crossed fragments, never a summer flower model squashed upright.
+    for (let i = 0; i < countFor(18); i++)
+      blade(
+        origin,
+        i * 2.4,
+        w * rand(0.24, 0.49),
+        h * rand(0.1, 1),
+        w * 0.058,
+        shade(leaf, rand(0.65, 1.24)),
+      );
+  } else if (!card) return null;
+  else if ('blades' in card) {
     const fern = card.habit === 'fern',
       fan = card.habit === 'fan';
-    for (let i = 0; i < card.blades; i++) {
-      const f = (i + 0.5) / card.blades,
+    for (let i = 0; i < countFor(card.blades); i++) {
+      const f = (i + 0.5) / countFor(card.blades),
         a = fan ? (i % 2) * Math.PI + rand(-0.38, 0.38) : i * 2.4 + rand(-0.17, 0.17);
       const r = w * 0.49 * Math.sqrt(f),
         y = h * card.foliageHeight * rand(0.78, 1.02),
@@ -100,7 +120,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
       }
     }
     if (!fern && (state.heads || state.inBloom)) {
-      for (let i = 0; i < (fan ? 3 : 12); i++) {
+      for (let i = 0; i < countFor(fan ? 3 : 12); i++) {
         const a = i * 2.4,
           p = radial(origin, a, w * rand(0.05, 0.39), h * rand(0.75, 1));
         stem(origin, p, 0.004);
@@ -120,7 +140,8 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
       }
     }
   } else if ('stems' in card) {
-    const { habit, stems, nodeSpacing, leafLength, leafWidth } = card;
+    const stems = countFor(card.stems);
+    const { habit, nodeSpacing, leafLength, leafWidth } = card;
     if (state.standing || state.bare) {
       for (let i = 0; i < 14; i++) {
         const a = i * 2.4;
@@ -134,7 +155,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
         );
       }
     }
-    const spike = 'spikeLength' in card ? card.spikeLength : 0;
+    const spike = 'spikeLength' in card ? Math.min(h * 0.42, card.spikeLength) : 0;
     for (let i = 0; i < stems; i++) {
       const a = i * 2.4,
         reach = Math.max(0.015, w / 2 - leafLength) * Math.sqrt(i / stems),
@@ -272,8 +293,8 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
     }
     const leafy = state.leaf || (flower && month >= 5 && !state.bare);
     const green = state.leaf ?? '#587740';
-    for (let i = 0; i < card.tiers; i++) {
-      const t = i / (card.tiers - 1),
+    for (let i = 0; i < Math.max(2, countFor(card.tiers)); i++) {
+      const t = i / (Math.max(2, countFor(card.tiers)) - 1),
         count = maple || shrub ? 1 : 5;
       for (let j = 0; j < count; j++) {
         const a = i * 2.4 + (j * tau) / count + rand(-0.21, 0.21);
@@ -393,7 +414,10 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
   geo.computeBoundingBox();
   const box = geo.boundingBox!,
     size = box.getSize(new V());
-  const height = 'blades' in card && !state.inBloom && !state.heads ? h * card.foliageHeight : h;
+  const height =
+    card && !state.litter && 'blades' in card && !state.inBloom && !state.heads
+      ? h * card.foliageHeight
+      : h;
   geo.translate(0, -box.min.y, 0);
   geo.scale(w / size.x, height / size.y, w / size.z);
   geo.computeVertexNormals();

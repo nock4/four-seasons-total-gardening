@@ -224,8 +224,8 @@ export interface State {
   beginner: boolean;
 }
 
-export type Season3d = 'march' | 'spring' | 'summer' | 'fall' | 'winter';
-export type Age3d = 'year1' | 'year3' | 'mature';
+export type Season3d = 'march' | 'spring' | 'summer' | 'september' | 'fall' | 'november' | 'winter';
+export type Age3d = 'year1' | 'year2' | 'year3' | 'mature';
 export type Quality3d = 'auto' | 'low' | 'medium' | 'high';
 
 /** WeedsJS flag: ?weeds=1 / ?weeds=0 overrides the default (see WEEDS_DEFAULT). */

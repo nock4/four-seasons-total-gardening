@@ -90,7 +90,7 @@ export class Viewer {
   private sun = new THREE.DirectionalLight('#fff3dc', 2.4);
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
-  private haze = new THREE.FogExp2('#deebf5', 0.007);
+  private haze = new THREE.FogExp2('#deebf5', 0.004);
   private hedge = distantHedge();
   private direction = new THREE.Vector3();
   private golden = false;
@@ -139,12 +139,28 @@ export class Viewer {
     this.scene.fog = this.haze;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene.add(this.hemi, this.sun, this.sun.target, this.highlight);
+    // The lot receives shadows. Beyond it, fade the illustrative ground into
+    // the sky instead of stretching shadows across an infinite receiver.
+    const apron = new THREE.RingGeometry(0, 1, 64, 12).rotateX(-Math.PI / 2);
+    const positions = apron.getAttribute('position');
+    const fade = [];
+    for (let i = 0; i < positions.count; i++) {
+      const r = Math.hypot(positions.getX(i), positions.getZ(i));
+      fade.push(1, 1, 1, 1 - THREE.MathUtils.smoothstep(r, 0.5, 1));
+    }
+    apron.setAttribute('color', new THREE.Float32BufferAttribute(fade, 4));
     this.ground = new THREE.Mesh(
-      new THREE.CircleGeometry(160, 48).rotateX(-Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: GROUND_COLOURS[look.season].lot, roughness: 1 }),
+      apron,
+      new THREE.MeshStandardMaterial({
+        color: GROUND_COLOURS[look.season].lot,
+        roughness: 1,
+        transparent: true,
+        vertexColors: true,
+        depthWrite: false,
+      }),
     );
+    this.ground.renderOrder = -2;
     this.ground.position.y = -0.03;
-    this.ground.receiveShadow = true;
     this.scene.add(this.ground);
     this.orbit = new OrbitControls(this.camera, canvas);
     this.orbit.enableDamping = true;
@@ -197,13 +213,16 @@ export class Viewer {
     this.direction.copy(bearing(d));
     const warm = THREE.MathUtils.smoothstep(22 - d.elevation, 0, 17);
     this.gain.value = warm;
-    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffbe82'), warm);
+    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffc996'), warm);
     this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
-    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#fff2df'), warm);
-    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#e8cfa4'), warm);
-    this.hemi.intensity = 1.83 - warm * 0.66;
-    this.haze.color.set('#deebf5').lerp(new THREE.Color('#f5e1c4'), warm);
+    this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#ccdefa'), warm);
+    this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#b8b1a9'), warm);
+    this.hemi.intensity = 1.83 - warm * 0.51;
+    this.haze.color.set('#deebf5').lerp(new THREE.Color('#f6d6bb'), warm);
     this.hedge.position.set(cx, 0, cz);
+    const radius = Math.max(34, r * 1.1);
+    this.hedge.scale.setScalar(radius);
+    this.ground.scale.setScalar(radius * 1.52);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
       GROUND_COLOURS[this.look.season].lot,
     );

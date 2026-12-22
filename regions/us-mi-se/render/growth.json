@@ -1,0 +1,6 @@
+{
+  "plug": { "estimate": true, "heightM": 0.19, "widthM": 0.12, "shoots": 0.26 },
+  "container": { "estimate": true, "heightM": 0.48, "widthM": 0.32, "shoots": 0.38 },
+  "tree": { "estimate": true, "heightM": 1.6, "widthM": 0.62, "shoots": 0.45 },
+  "year2": { "estimate": true, "heightProgress": 0.6, "widthProgress": 0.48, "shootProgress": 0.55 }
+}
