@@ -101,8 +101,10 @@ it('keeps coincident numbers distinct and groups overflow without losing crossin
     expect(placed.map((l) => l.text)).toEqual(crossings.map((_, i) => String(i + 1)));
     expect(new Set(placed.map((l) => l.y)).size).toBeLessThanOrEqual(2);
     for (const [i, l] of placed.entries()) {
-      expect(l.at).toBeGreaterThanOrEqual(0);
-      expect(l.at).toBeLessThanOrEqual(260);
+      expect(l.at).toBeGreaterThanOrEqual(14);
+      expect(l.at).toBeLessThanOrEqual(246);
+      if (n === 10) expect(new Set(placed.map((v) => v.y)).size).toBe(2);
+
       for (const prev of placed.slice(0, i))
         expect(Math.hypot(l.at - prev.at, l.y - prev.y)).toBeGreaterThan(20);
     }
