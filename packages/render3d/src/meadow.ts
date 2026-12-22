@@ -5,7 +5,14 @@ import { seasonLook, type Season } from './look';
 
 // Two crossed botanical cutouts per plug, painted once per species, not per instance.
 // Keeping the alpha test (rather than blending) lets stems interleave in depth.
-export function meadowPlant(s: Species, season: Season, height: number, seed: number) {
+export function meadowPlant(
+  s: Species,
+  season: Season,
+  height: number,
+  seed: number,
+  width: number,
+  shoots: number,
+) {
   const form = s.form.shape?.tags.find((t) =>
     ['daisy', 'spire', 'button', 'plume', 'umbel', 'groundcover'].includes(t),
   );
@@ -19,7 +26,7 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
   const winter = look.heads;
   const rng = createRng(seed);
   const rand = (a: number, b: number) => rng.range(a, b);
-  const width = Math.max(s.size.spacing * 1.35, Math.min(1.1, s.size.spread * 1.3));
+
   const h = Math.max(0.08, height * look.height);
   c.scale(384 / width, 512 / h);
   c.translate(width / 2, h);
@@ -35,7 +42,7 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
   const colour = (base: string) =>
     '#' + new THREE.Color(base).multiplyScalar(rand(0.72, 1.4)).getHexString();
   const bloom = petal !== null;
-  for (let j = 0; j < (form === 'groundcover' ? 48 : 12); j++) {
+  for (let j = 0; j < Math.ceil(shoots * (form === 'groundcover' ? 48 : 12)); j++) {
     const x = rand(-0.41, 0.41) * width;
     const y = h * rand(0.58, 0.94) * (bloom || winter ? 1 : 0.76);
     const base = x * 0.46;
@@ -44,7 +51,9 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
       oval(x, h * rand(0.12, 0.44), width * 0.085, h * 0.052, rand(-0.18, 0.18), colour(look.tint));
       continue;
     }
-    const stem = look.standing ? colour(look.tint) : look.tint;
+    const stem = look.standing
+      ? new THREE.Color(colour(look.tint)).multiplyScalar(1.45).getStyle()
+      : look.tint;
     c.strokeStyle = stem;
     c.lineWidth = 0.006;
     c.beginPath();

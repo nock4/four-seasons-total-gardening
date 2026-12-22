@@ -260,8 +260,7 @@ test('3D: toggle, orbit, walk, tap plant -> card, nudge + undo, season', async (
   expect(Buffer.compare(summer, winter)).not.toBe(0);
   await shot(page, '3d-winter');
   await season.focus();
-  await page.keyboard.press('ArrowLeft');
-  await page.keyboard.press('ArrowLeft');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowLeft');
   await expect
     .poll(() => hook<{ season: string }>(page, 'stats').then((s) => s.season))
     .toBe('summer');

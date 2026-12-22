@@ -29,6 +29,7 @@ import {
   QUALITY,
   SEASON_DAY,
   isWoody,
+  growth,
   plantHeight,
   seasonLook,
   type Age,
@@ -588,18 +589,24 @@ export function buildYard(
 
   const proto = (s: Species, height: number, diameter?: number): Proto => {
     const woody = isWoody(s);
-    const spread =
-      diameter ??
-      (age === 'mature'
-        ? s.size.spread
-        : (s.size.spreadYr3 || s.size.spread) *
-          (age === 'year1' ? height / Math.max(height, s.size.heightYr3) : 1));
+    const shape = growth(s, age);
+    const spread = diameter ?? shape.width;
+    const shoots = diameter === undefined ? shape.shoots : 1;
     const key = `${s.id}@${height}:${spread}`;
     const hit = protos.get(key);
     if (hit) return hit;
-    const plant = specimen(s, MONTH[season], height * seasonLook(s, season).height, spread);
+    const plant = specimen(
+      s,
+      MONTH[season],
+      height * seasonLook(s, season).height,
+      spread,
+      false,
+      shoots,
+    );
     if (plant) {
-      const distant = woody ? specimen(s, MONTH[season], height, spread, true)! : cutout(plant);
+      const distant = woody
+        ? specimen(s, MONTH[season], height, spread, true, shoots)!
+        : cutout(plant);
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
       object.add(plant);
@@ -622,7 +629,9 @@ export function buildYard(
     const choice = presetFor(s);
     if (choice.proxy) proxies.add(s.id);
     const meadow =
-      !woody && s.form.kind === 'flower' ? meadowPlant(s, season, height, hashString(s.id)) : null;
+      !woody && s.form.kind === 'flower'
+        ? meadowPlant(s, season, height, hashString(s.id), spread, shoots)
+        : null;
     const made = meadow ?? opts.createPlant(choice.preset, hashString(s.id) % 1000, { day, woody });
     // Re-parent into a plain Group: TreeGen's Group subclass regenerates a default tree
     // when cloned (Object3D.clone calls its constructor), which is slow and wrong.
@@ -866,8 +875,9 @@ export function buildYard(
     }
     // green-brown ground under the matrix so gaps read as low growth, not bare soil
     group.add(pick(flatShape(m.polygon, 0.018, mat(colours.bed)), info));
-    if (isCarpetSpecies(s) && !habitFor(s.id)) {
+    if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season).litter) {
       const carpet = buildCarpet({
+        growth: growth(s, age),
         bladeDetail: project.id === 'demo-prairie',
         polygon: m.polygon,
         // Matrix crowns can overhang, but must not grow through a drift's roots.
@@ -919,7 +929,7 @@ export function buildYard(
     support: { o: Project['objects'][number]; t: ObjectType } | null,
   ): THREE.Object3D => {
     const seed = hashString(pl.id);
-    const spread = age === 'mature' ? s.size.spread : age === 'year3' ? s.size.spreadYr3 : 0.8;
+    const spread = growth(s, age).width;
     const h = H(s);
     if (support) {
       const size = objectSize(support.o, support.t);

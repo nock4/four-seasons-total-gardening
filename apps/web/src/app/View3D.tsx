@@ -17,11 +17,21 @@ import {
 } from './store';
 import type { CamMode, Viewer } from '../view3d/engine';
 
-const SEASONS: Season3d[] = ['march', 'spring', 'summer', 'fall', 'winter'];
+const SEASONS: Season3d[] = [
+  'march',
+  'spring',
+  'summer',
+  'september',
+  'fall',
+  'november',
+  'winter',
+];
 const SEASON_LABEL: Record<Season3d, string> = {
   march: 'March',
   spring: 'Spring (May)',
   summer: 'Summer (July)',
+  september: 'September',
+  november: 'November',
   fall: 'Fall (October)',
   winter: 'Winter (January)',
 };
@@ -29,12 +39,15 @@ const SEASON_SHORT: Record<Season3d, string> = {
   march: 'Mar',
   spring: 'May',
   summer: 'July',
+  september: 'Sep',
+  november: 'Nov',
   fall: 'Oct',
   winter: 'Jan',
 };
-const AGES: Age3d[] = ['year1', 'year3', 'mature'];
+const AGES: Age3d[] = ['year1', 'year2', 'year3', 'mature'];
 const AGE_LABEL: Record<Age3d, string> = {
   year1: 'Year 1',
+  year2: 'Year 2',
   year3: 'Year 3',
   mature: 'Mature',
 };
@@ -234,12 +247,12 @@ export function View3D() {
         </label>
         <label>
           <span>
-            Age: <strong>{AGE_LABEL[st.age]}</strong>
+            Estimated age: <strong>{AGE_LABEL[st.age]}</strong>
           </span>
           <input
             type="range"
             min={0}
-            max={2}
+            max={AGES.length - 1}
             step={1}
             value={AGES.indexOf(st.age)}
             aria-valuetext={AGE_LABEL[st.age]}
@@ -249,6 +262,11 @@ export function View3D() {
             }
           />
         </label>
+        {(st.age === 'year1' || st.age === 'year2') && (
+          <small>
+            Sizes are estimates. Flowers show the season, not when a plant first blooms.
+          </small>
+        )}
         {!studySun && (
           <label>
             Time of day

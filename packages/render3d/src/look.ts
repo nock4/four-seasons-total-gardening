@@ -1,9 +1,10 @@
 /** Season, age and quality settings for the 3D view (pure; no three.js). */
 import type { Species } from '@fstg/schemas';
 
+import stock from '../../../regions/us-mi-se/render/growth.json';
 import foliage from '../../../regions/us-mi-se/render/foliage.json';
-export type Season = 'march' | 'spring' | 'summer' | 'fall' | 'winter';
-export type Age = 'year1' | 'year3' | 'mature';
+export type Season = 'march' | 'spring' | 'summer' | 'september' | 'fall' | 'november' | 'winter';
+export type Age = 'year1' | 'year2' | 'year3' | 'mature';
 export type QualityName = 'low' | 'medium' | 'high';
 
 /** Day of year used for TreeGen's Michigan phenology calendar. */
@@ -11,6 +12,8 @@ export const SEASON_DAY: Record<Season, number> = {
   march: 74,
   spring: 135, // mid May
   summer: 200, // mid July
+  september: 258,
+  november: 319,
   fall: 290, // mid October
   winter: 15, // mid January
 };
@@ -18,6 +21,8 @@ export const MONTH: Record<Season, number> = {
   march: 3,
   spring: 5,
   summer: 7,
+  september: 9,
+  november: 11,
   fall: 10,
   winter: 1,
 };
@@ -25,15 +30,25 @@ export const MONTH: Record<Season, number> = {
 const WOODY = new Set(['tree', 'shrub', 'berry', 'vine']);
 export const isWoody = (s: Species): boolean => WOODY.has(s.form.kind);
 
-/** Drawn height for a plant of this age (metres). */
-export function plantHeight(s: Species, age: Age): number {
-  const yr3 = s.size.heightYr3 > 0 ? s.size.heightYr3 : s.size.height;
-  const mature = Math.max(s.size.height, yr3);
-  if (age === 'mature') return mature;
-  if (age === 'year3') return yr3;
-  // year 1: herbaceous plugs reach about half their year-3 height; woody plants are nursery size
-  if (isWoody(s)) return Math.min(yr3, Math.max(0.45, Math.min(1.8, yr3 * 0.3)));
-  return Math.max(0.1, yr3 * 0.55);
+/** Illustrative stock sizes in metres, not survival or flowering predictions.
+ * Year two progresses separately along each axis toward the pack's year three. */
+export function growth(s: Species, age: Age) {
+  const size = s.size,
+    h = size.heightYr3 || size.height,
+    w = size.spreadYr3 || size.spread;
+  if (age === 'mature') return { height: Math.max(size.height, h), width: size.spread, shoots: 1 };
+  if (age === 'year3') return { height: h, width: w, shoots: 1 };
+  const start = s.form.kind === 'tree' ? stock.tree : isWoody(s) ? stock.container : stock.plug;
+  const between = (from: number, to: number, progress: number) =>
+    Math.min(from, to) + Math.max(0, to - from) * (age === 'year2' ? progress : 0);
+  return {
+    height: between(start.heightM, h, stock.year2.heightProgress),
+    width: between(start.widthM, w, stock.year2.widthProgress),
+    shoots: between(start.shoots, 1, stock.year2.shootProgress),
+  };
+}
+export function plantHeight(s: Species, age: Age) {
+  return growth(s, age).height;
 }
 
 const swatches: Record<string, { july: string; holdBloom?: string; greenMonths?: number[] }> =
@@ -47,7 +62,10 @@ export function monthLook(s: Species, month: number) {
   const inBloom = s.bloom.months.includes(month);
   const entry = swatches[s.id];
   const flower = inBloom && entry?.holdBloom !== s.bloom.colour ? s.bloom.colour : null;
-  const bare = snapshot === 'bare' || snapshot === 'collapsed';
+  const bare =
+    snapshot === 'bare' ||
+    snapshot === 'collapsed' ||
+    (winter && !snapshot && isWoody(s) && !s.form.evergreen);
   const heads =
     !bare && !inBloom && (snapshot === 'seedheads' || interest === 'standing stems and seed heads');
   const standing = heads || snapshot === 'dormant-standing';
@@ -68,14 +86,23 @@ export function monthLook(s: Species, month: number) {
   // stems, copper leaves or seed heads from the January snapshot.
   const unknown = month === 3 ? '#a08b71' : '#88877c';
   const tint = leaf ?? (standing || bare ? s.appearance.winterColour : unknown);
-  return { inBloom, flower, heads, bare, standing, leaf, tint };
+  return {
+    litter: !isWoody(s) && (bare || (winter && !leaf && !standing && !inBloom)),
+    inBloom,
+    flower,
+    heads,
+    bare,
+    standing,
+    leaf,
+    tint,
+  };
 }
 export function seasonLook(s: Species, season: Season) {
   const state = monthLook(s, MONTH[season]);
   const height = isWoody(s)
     ? 1
-    : state.bare
-      ? 0.15
+    : state.litter
+      ? 0.08
       : state.standing
         ? 0.8
         : season === 'spring'
@@ -89,6 +116,8 @@ export const GROUND_COLOURS: Record<Season, { lawn: string; lot: string; bed: st
   march: { lawn: '#989a76', lot: '#acb7aa', bed: '#7d6a56' },
   spring: { lawn: '#79b257', lot: '#acb7aa', bed: '#7a6046' },
   summer: { lawn: '#6f9e4c', lot: '#acb7aa', bed: '#806449' },
+  september: { lawn: '#819558', lot: '#acb7aa', bed: '#806449' },
+  november: { lawn: '#a79c70', lot: '#acb7aa', bed: '#7d6a56' },
   fall: { lawn: '#86984f', lot: '#acb7aa', bed: '#806449' },
   winter: { lawn: '#b09b76', lot: '#acb7aa', bed: '#7d6a56' },
 };
