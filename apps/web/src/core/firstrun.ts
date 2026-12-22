@@ -328,10 +328,13 @@ export function drawingHouseCommand(size: LotSize): Command {
 
 const SUN_WORD = { full: 'sunny', part: 'part-sun', shade: 'shady' } as const;
 
-/** "April to October" from per-month bloom counts (Jan..Dec); null when nothing blooms. */
+/** "April to October" from per-month bloom counts (Jan..Dec); null for gaps or no blooms. */
 export function bloomSpan(bloom: readonly number[]): string | null {
   const on = bloom.map((n, i) => (n > 0 ? i : -1)).filter((i) => i >= 0);
   if (!on.length) return null;
+  // A gap would make a continuous range misleading. The summary already
+  // lists the best months and the months with no recorded blooms.
+  if (on.at(-1)! - on[0]! + 1 !== on.length) return null;
   const first = MONTH_NAMES[on[0]!]!;
   const last = MONTH_NAMES[on[on.length - 1]!]!;
   return first === last ? `in ${first}` : `${first} to ${last}`;

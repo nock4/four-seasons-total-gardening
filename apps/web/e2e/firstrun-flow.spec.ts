@@ -205,6 +205,7 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   await shot(page, '04-photo-bed');
   await page.getByRole('button', { name: 'Whole photo' }).click();
   await expect(frame).toHaveAttribute('viewBox', camera!);
+  await expect(page.getByText(/Tap the bed to edit/)).toBeVisible();
   await page.getByRole('button', { name: 'Zoom to bed' }).click();
   await expect(page.locator('.fr-handle')).toHaveCount(4);
   await tap(page.getByTestId('fr-next'), 'next');

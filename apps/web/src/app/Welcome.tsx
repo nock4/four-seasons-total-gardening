@@ -74,8 +74,8 @@ export function HelpSheet() {
       </button>
       <ol class="help-steps">
         <li>
-          <strong>Start.</strong> Answer 6 quick questions for a ready-made plan, or start a blank
-          lot. The demo yard is an invented example to play with.
+          <strong>Start.</strong> Choose Design my yard to place a bed and answer four questions.
+          Pick a ready-made plan to start with a planted example.
         </li>
         <li>
           <strong>Draw your yard</strong> (Site): the lot, house, paving and trees, then where it’s
@@ -86,8 +86,8 @@ export function HelpSheet() {
           the bed. Plants that suit the spot come first.
         </li>
         <li>
-          <strong>Check</strong> the Things to check and Totals tabs: spacing, sun and soil fit,
-          plant counts, cost and bloom through the year.
+          <strong>Check</strong> Tips and Totals: spacing, sun and soil fit, plant counts, cost and
+          bloom through the year.
         </li>
         <li>
           <strong>See it in 3D</strong>: Plan → 3D. Walk around, tap a plant to read about it.

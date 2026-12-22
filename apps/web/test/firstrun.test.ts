@@ -186,6 +186,7 @@ describe('summary', () => {
     expect(
       summaryLine({ sun: 'shade', styleId: 'woodland-edge', bloom: new Array(12).fill(0) }),
     ).toBe('A shady woodland bed');
+    expect(bloomSpan([0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0])).toBeNull();
     expect(bloomSpan([0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0])).toBe('in May');
   });
   it('main plants are the most numerous, then by id', () => {
