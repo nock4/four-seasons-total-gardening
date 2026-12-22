@@ -1,20 +1,8 @@
 import type { Species } from '@fstg/schemas';
 import { plantFit, type SpotConditions } from './plants';
 
-export const months = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+import { months } from '@fstg/engine';
+export { months };
 export const stateNames = {
   bloom: 'In bloom',
   green: 'Green',

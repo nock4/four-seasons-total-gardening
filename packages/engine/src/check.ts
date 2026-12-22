@@ -28,6 +28,7 @@ import {
 } from './geom';
 import { compute, pathStones, speciesOf, totals, type Computed } from './compute';
 import { K } from './constants';
+import { checkMessage, bloomGap } from './checkCopy';
 import { starterFits } from './style';
 import { USER_PLANT_LABEL, withUserPlants, type EngineContext, type SpeciesTraits } from './traits';
 
@@ -158,11 +159,26 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
   const ctx = withUserPlants(packCtx, p);
   const issues: Issue[] = [];
   const E = (code: string, message: string, itemId?: string) =>
-    issues.push({ code, severity: 'error', message, ...(itemId ? { itemId } : {}) });
+    issues.push({
+      code,
+      severity: 'error',
+      message: checkMessage(message),
+      ...(itemId ? { itemId } : {}),
+    });
   const W = (code: string, message: string, itemId?: string) =>
-    issues.push({ code, severity: 'warning', message, ...(itemId ? { itemId } : {}) });
+    issues.push({
+      code,
+      severity: 'warning',
+      message: checkMessage(message),
+      ...(itemId ? { itemId } : {}),
+    });
   const I = (code: string, message: string, itemId?: string) =>
-    issues.push({ code, severity: 'info', message, ...(itemId ? { itemId } : {}) });
+    issues.push({
+      code,
+      severity: 'info',
+      message: checkMessage(message),
+      ...(itemId ? { itemId } : {}),
+    });
 
   for (const id of speciesIdsUsed(p))
     if (!ctx.species[id]) E('E_SPECIES', 'A plant in this plan is missing from the plant list.');
@@ -413,7 +429,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
     W('W_REMAINDER', `${f1(t.areas.remainder)} m² of the yard is not bed, lawn, path or paving`);
   if (used.size) {
     const gaps = K.BLOOM_SEASON.filter((mo) => !t.bloomMonths[mo - 1]);
-    if (gaps.length) W('W_BLOOM_GAP', `nothing in flower in month(s) ${gaps.join(', ')}`);
+    if (gaps.length) W('W_BLOOM_GAP', bloomGap(gaps));
   }
   // beds whose light and water suit only a few plants in the list: say so plainly, so a
   // one- or two-plant bed is explained rather than looking like a mistake

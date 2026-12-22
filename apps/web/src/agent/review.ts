@@ -56,7 +56,20 @@ export function agentCare(p: Project, startMonth: number) {
 }
 export const catalog = new Map(publicPlants().map((p) => [p.id, p]));
 export const checks = (report: ValidationReport) =>
-  report.issues.map(({ code, severity, itemId }) => ({ code, severity, itemId }));
+  report.issues.map(({ code, severity, itemId, message }) => ({
+    code,
+    severity,
+    itemId,
+    // These three engine messages interpolate private bed labels.
+    message:
+      (
+        {
+          I_FEW_KINDS: 'Few plants match this bed’s light and water.',
+          W_STARTER_FEW: 'Few plants match this bed’s growing conditions.',
+          W_STARTER_TALL: 'A plant exceeds this bed’s height limit.',
+        } as Record<string, string>
+      )[code] ?? message,
+  }));
 const round = (x: number) => Math.round(x * 100) / 100;
 export function designReview(
   { project: p, report }: { project: Project; report: ValidationReport },

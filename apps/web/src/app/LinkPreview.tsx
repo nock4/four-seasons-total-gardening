@@ -8,7 +8,11 @@ import { userPlantToSpecies } from '../core/userPlants';
 import { newProject } from '../core/projectFile';
 import { buildDemo } from '../core/demo';
 import { listProjects, loadProject, type SavedProjectMeta } from '../core/storage';
-import { picture, affected } from '../agent/images';
+import { drawPlan, encode, affected } from '../agent/images';
+import { plantKey } from '../core/key';
+import { safetyLines } from '../core/safetyLines';
+import { toxicityAnswer } from '../core/plants';
+import { bbox } from '@fstg/engine';
 import { catalog } from '../agent/review';
 import { AI_DATA, changeList } from './AskAI';
 import { ctx, flushSave, getState, openProject, packSpecies, run, setState } from './store';
@@ -45,9 +49,32 @@ function review(base: Project, payload: Payload) {
   if (!after) throw Error('These changes cannot be made together.');
   const diff = diffPlans(openSession(base, ctx), after, species, ctx);
   const changes = changeList({ ...parsed, ...after, diff }, base);
-  const rect = affected(base, after.project, diff);
-  const image = picture(after, ctx, { rect }).image.data;
-  return { base, parsed, diff, changes, image, session };
+  const [x, y, right, bottom] = bbox(after.project.site.lot);
+  const rect = payload.lot
+    ? { x, y, w: right - x, h: bottom - y }
+    : affected(base, after.project, diff);
+  const key = plantKey(after.project, after.report.totals, new Map(species.map((s) => [s.id, s])));
+  const canvas = document.createElement('canvas');
+  drawPlan(after, ctx, { rect }, canvas, undefined, 'm', { key, pins: [] });
+  const image = encode(canvas).data;
+  const safety = safetyLines(
+    key.map(
+      (e) => catalog.get(e.id) ?? { common: e.name, toxicity: toxicityAnswer(null), cautions: [] },
+    ),
+  );
+  const warnings = after.report.issues.filter((i) => i.severity !== 'info').map((i) => i.message);
+  const changed = new Set(diff.species.filter((s) => s.before !== s.after).map((s) => s.id));
+  return {
+    base,
+    parsed,
+    diff,
+    changes,
+    image,
+    session,
+    key: payload.lot ? key : key.filter((e) => changed.has(e.id)),
+    safety,
+    warnings,
+  };
 }
 let dismiss: (() => void) | undefined;
 export function showLink(link: string, pasted = false) {
@@ -95,6 +122,7 @@ function LinkPreview({
       const { plan, payload } = await decodeLink(link);
       setPlan(plan);
       if (plan) {
+        setRequest(payload);
         setPreview(
           review(
             newProject({
@@ -198,23 +226,31 @@ function LinkPreview({
             </button>
           ))}
           <strong>
-            Plants: {preview.diff.plants.join(' → ')} · Things to check:{' '}
-            {preview.diff.checks.join(' → ')}
+            {plan
+              ? `${preview.diff.plants[1]} plants`
+              : `Plants: ${preview.diff.plants.join(' → ')}`}
+            {plan && request?.lot && ` · ${request.lot.join(' × ')} m`}
           </strong>
-          {preview.changes.map(({ kind, text }) => (
-            <div>
-              {{ add: 'Added', del: 'Removed', chg: 'Changed' }[kind]}: {text}
+          {preview.key.map((e) => (
+            <div class="link-key">
+              <i style={{ backgroundColor: e.colour }} />
+              {e.name} × {e.count}
             </div>
           ))}
-          {preview.diff.species
-            .filter((s) => s.after > 0)
-            .map((s) => (
-              <p class="small">
-                {s.name}: {s.before} → {s.after}.{' '}
-                {catalog.get(s.id)?.toxicity ?? 'Toxicity not checked.'}
-              </p>
-            ))}
-          {preview.diff.newWarnings.map((w) => (
+          {(!plan || preview.changes.length > 0) && (
+            <details open={!plan}>
+              <summary>Changes ({preview.changes.length})</summary>
+              {preview.changes.map(({ kind, text }) => (
+                <div>
+                  {{ add: 'Added', del: 'Removed', chg: 'Changed' }[kind]}: {text}
+                </div>
+              ))}
+            </details>
+          )}
+          {preview.safety.map((line) => (
+            <p class="small">{line}</p>
+          ))}
+          {preview.warnings.map((w) => (
             <p class="warn">{w}</p>
           ))}
           {preview.parsed.fixes.map((f) => (

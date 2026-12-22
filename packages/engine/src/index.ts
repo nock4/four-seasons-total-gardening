@@ -5,6 +5,7 @@ export * from './traits';
 export * from './constants';
 export * from './compute';
 export * from './check';
+export * from './checkCopy';
 export * from './execute';
 export * from './objects';
 export * from './style';
