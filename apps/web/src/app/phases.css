@@ -66,6 +66,24 @@
   cursor: grab;
   overflow-wrap: anywhere;
 }
+.phase-sheet article div > span {
+  min-width: 0;
+}
+.phase-bed-name {
+  display: block;
+}
+@media screen {
+  .phase-bed-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phase-sheet article select {
+    flex: none;
+    width: auto;
+    min-width: 6em;
+  }
+}
 .phase-sheet article strong {
   display: block;
   color: #903819;

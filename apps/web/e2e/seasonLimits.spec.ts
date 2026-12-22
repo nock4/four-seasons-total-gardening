@@ -4,7 +4,8 @@ import { newProject } from '../src/core/projectFile';
 test('long names and single-bed estimates stay legible', async ({ page }) => {
   const name = 'PrairieGarden_SchoolyardHabitat_'.repeat(6);
   const p = newProject({ id: 'schoolyard', width: 60.96, depth: 91.44, name });
-  p.planting.beds.push({ id: 'front', polygon: p.site.lot, label: 'SchoolyardHabitat_WestGarden' });
+  const bedName = 'SchoolyardHabitat_WestGarden_LongWesternBed_NearThePlaygroundAndTrack';
+  p.planting.beds.push({ id: 'front', polygon: p.site.lot, label: bedName });
   for (let i = 0; i < 300; i++)
     p.planting.plants.push({
       id: `fern-${i}`,
@@ -62,10 +63,52 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
   await expect(sheet).toContainText('only when you choose a prep method');
   await expect(sheet).toContainText('Plants only');
   await expect(sheet).not.toContainText(/\s[.,]/);
+  const bed = sheet.locator('.phase-bed-name');
+  await expect(bed).toHaveAttribute('title', bedName);
+  await expect(bed).toHaveCSS('text-overflow', 'ellipsis');
+  const move = sheet.locator('article select');
+  await expect(move).toHaveCSS('flex-shrink', '0');
+  const rect = (await bed.boundingBox())!;
+  expect(rect.width).toBeGreaterThan(120);
+  expect((await move.boundingBox())!.width).toBeGreaterThanOrEqual(90);
+  expect(rect.x + rect.width).toBeLessThan((await move.boundingBox())!.x);
   await expect(sheet.locator('.phase-map')).toHaveCount(0);
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   for (const label of [/Plan sheet/, /Year one/]) {
     await menu(label);
+    const bar = page.locator('.print-bar');
+    if (label.test('Plan sheet')) {
+      const stake = bar.getByRole('button', { name: 'Stake-out grid', exact: true });
+      await expect(stake).toBeVisible();
+      expect(await stake.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+      const links = bar.locator('.link');
+      await expect(links).toHaveText(['Phase plan', 'Plant list', 'Where to buy']);
+      expect(
+        new Set(
+          await links.evaluateAll((items) =>
+            items.map((el) => {
+              const s = getComputedStyle(el);
+              return [s.color, s.fontWeight, s.textDecorationLine].join();
+            }),
+          ),
+        ).size,
+      ).toBe(1);
+      await page.emulateMedia({ media: 'print' });
+      const grid = page.locator('.pgrid');
+      await expect(grid.locator('line')).toHaveCount(102);
+      const points = await grid.locator('text').evaluateAll((labels) =>
+        labels.map((el) => {
+          const text = el as SVGTextElement;
+          return (parseFloat(getComputedStyle(el).fontSize) * text.getScreenCTM()!.a * 72) / 96;
+        }),
+      );
+      expect(points.length).toBeGreaterThan(2);
+      expect(points.length).toBeLessThan(52);
+      expect(Math.min(...points)).toBeGreaterThanOrEqual(8);
+      await page.emulateMedia({ media: 'screen' });
+    } else {
+      await expect(bar.getByRole('button', { name: 'Observations' })).toBeVisible();
+    }
     const heading = page.locator('.garden-heading').first();
     await expect(heading).toHaveAttribute('title', name);
     await expect(heading.locator('wbr').first()).toBeAttached();

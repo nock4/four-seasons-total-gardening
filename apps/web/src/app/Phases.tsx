@@ -13,7 +13,6 @@ import {
 import { costRange } from '../core/units';
 import { ctx, speciesById, useStore, run, setState, getState } from './store';
 import './phases.css';
-import { GardenName } from './GardenName';
 const prepDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
@@ -218,8 +217,9 @@ export function Phases() {
                       onDragStart={(e) => e.dataTransfer?.setData('application/x-bed', b.id)}
                     >
                       <span>
-                        <GardenName name={b.name} />
-                        <br />
+                        <span class="phase-bed-name" title={b.name}>
+                          {b.name}
+                        </span>
                         <small>Start prep {prepDate.format(new Date(b.start))}</small>
                       </span>
                       <select

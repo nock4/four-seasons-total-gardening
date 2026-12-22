@@ -115,11 +115,13 @@ export function PrintSheet() {
         <button class="primary" onClick={() => window.print()}>
           Print or save as PDF
         </button>
-        <button onClick={() => setState({ dialog: 'stakeout' })}>Stake-out grid…</button>
+        <button onClick={() => setState({ dialog: 'stakeout' })}>Stake-out grid</button>
         <button onClick={() => setState({ dialog: 'prep', prepBed: undefined })}>
           Get the ground ready
         </button>
-        <button onClick={() => setState({ dialog: 'phases' })}>Phase plan</button>
+        <button class="link" onClick={() => setState({ dialog: 'phases' })}>
+          Phase plan
+        </button>
         <button
           class="link"
           onClick={() => {
@@ -427,20 +429,26 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
   const c = compute(p, ctx);
   const keyOf = new Map(entries.map((e) => [e.id, e]));
   const lot = bounds(p.site.lot);
-  const pad = 2.2;
-  const vb = [lot.x - pad, lot.y - pad, lot.w + pad * 2, lot.h + pad * 2 + 1.6];
-  // nominal px per metre at print size; keeps strokes and text readable
+  const ft = st.units !== 'm';
+  // Size the gutters on paper, not in garden metres: a fixed 2 m inset clips
+  // the west labels as soon as a large lot is scaled down to Letter.
+  const gutter = { w: 1, h: 0.8 };
+  const scale = printScale(lot.w, lot.h, st.units, gutter);
+  const inch = Math.max(lot.w / scale.w, lot.h / scale.h);
+  const sc = { ...scale, w: scale.w + gutter.w, h: scale.h + gutter.h };
+  const pad = 0.35 * inch;
+  const vb = [lot.x - 0.65 * inch, lot.y - pad, lot.w + gutter.w * inch, lot.h + gutter.h * inch];
   const k = 700 / Math.max(vb[2]!, vb[3]! * 0.75);
   const px = (n: number) => n / k;
-  const ft = st.units !== 'm';
-  // printed at a fixed, stated scale on a Letter page
-  const sc = printScale(vb[2]!, vb[3]!, st.units);
+  const labelSize = (8.5 / 72) * inch;
   const step = ft ? 1.524 : 2; // 5 ft or 2 m squares
   const gx: number[] = [];
   for (let x = lot.x; x <= lot.x + lot.w + 1e-6; x += step) gx.push(x);
   const gy: number[] = [];
   for (let y = lot.y; y <= lot.y + lot.h + 1e-6; y += step) gy.push(y);
-  const every = ft ? 2 : 5; // labels every 10 ft / 10 m
+  // Allow room for a four-digit distance and unit, retaining every grid line.
+  const base = ft ? 2 : 5;
+  const every = base * Math.ceil((5 * labelSize) / (base * step));
   const num = (at: Vec2, e: KeyEntry | undefined, id: string, dashed = false) =>
     e ? (
       <g key={`n-${id}`}>
@@ -485,9 +493,11 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
       }
     return out;
   };
-  // scale bar: 20 ft or 5 m
-  const barLen = ft ? 6.096 : 5;
-  const by = lot.y + lot.h + pad * 0.75;
+  // A roughly inch-long bar even when a single grid square is tiny.
+  const unit = ft ? 0.3048 : 1;
+  const barUnits = Math.max(1, Math.round(inch / unit));
+  const barLen = barUnits * unit;
+  const by = lot.y + lot.h + 0.16 * inch;
   const HARD: Record<string, string> = {
     street: 'STREET',
     drive: 'DRIVEWAY',
@@ -636,7 +646,7 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
                 stroke-width={px(i % every ? 0.55 : 1.05)}
               />
               {i % every === 0 && (
-                <text x={x} y={lot.y - px(5)} font-size={px(8)} class="gl">
+                <text x={x} y={lot.y - px(5)} font-size={labelSize} class="gl">
                   {fmtFtIn(x - lot.x, st.units)}
                 </text>
               )}
@@ -651,8 +661,8 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
                 y2={y}
                 stroke-width={px(i % every ? 0.55 : 1.05)}
               />
-              {i % every === 0 && (
-                <text x={lot.x - px(4)} y={y + px(3)} font-size={px(8)} class="gl end">
+              {i > 0 && i % every === 0 && (
+                <text x={lot.x - px(4)} y={y + px(3)} font-size={labelSize} class="gl end">
                   {fmtFtIn(y - lot.y, st.units)}
                 </text>
               )}
@@ -749,17 +759,14 @@ function PlanDrawing({ entries }: { entries: KeyEntry[] }) {
               stroke-width={px(0.6)}
             />
           ))}
-          <text x={0} y={px(14)} font-size={px(8)} class="gl">
+          <text x={0} y={labelSize * 1.6} font-size={labelSize} class="gl">
             0
           </text>
-          <text x={barLen / 2} y={px(14)} font-size={px(8)} class="gl">
-            {ft ? '10' : '2.5'}
+          <text x={barLen / 2} y={labelSize * 1.6} font-size={labelSize} class="gl">
+            {barUnits / 2}
           </text>
-          <text x={barLen} y={px(14)} font-size={px(8)} class="gl">
-            {ft ? '20 ft' : '5 m'}
-          </text>
-          <text x={barLen + px(30)} y={px(5)} font-size={px(8)} class="gl start">
-            grid squares {ft ? '5 ft' : '2 m'} · scale {sc.label}
+          <text x={barLen} y={labelSize * 1.6} font-size={labelSize} class="gl">
+            {barUnits} {ft ? 'ft' : 'm'}
           </text>
         </g>
       </svg>

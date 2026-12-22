@@ -44,7 +44,8 @@
   break-inside: avoid;
 }
 .buy a,
-.buy-link {
+.buy-link,
+.print-bar .link {
   font-weight: 650;
   color: var(--moss);
   text-decoration: underline;
