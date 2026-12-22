@@ -1,10 +1,22 @@
 import { existsSync } from 'node:fs';
+import seedlings from '../src/core/seedlings.json';
+import { validatePhotoCredits } from '../../../tools/data/src/photos/store';
+import { loadRights } from '../../../tools/data/src/rights';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { photoCredits, species } from '@fstg/region-us-mi-se';
 import { photoAltText, photoCreditText, photoUrl } from '../src/core/card';
 
 const PHOTOS = join(import.meta.dirname, '..', '..', '..', 'regions', 'us-mi-se', 'photos');
+
+it('checks seedling file hashes, size limits and image licences against the pack rules', () => {
+  const keys = species.map(
+    (s) => `seedling-${s.scientificName.toLowerCase().replaceAll(' ', '-')}`,
+  );
+  // The original guide includes a coneflower outside this region's current plant list.
+  keys.push('seedling-echinacea-purpurea');
+  expect(validatePhotoCredits(seedlings, PHOTOS, keys, loadRights())).toEqual([]);
+});
 
 describe('plant card photos', () => {
   it('credit line: "Photo: <author>, <licence short> via <source>"', () => {

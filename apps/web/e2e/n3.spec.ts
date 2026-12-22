@@ -309,6 +309,20 @@ test('Year one: local record, seedling guide, calendar and shopping advice', asy
   await button('Seedling guide').click();
   await expect(page.getByText(/No seedling photo yet/).first()).toBeVisible();
   await shot('guide');
+  const dogwood = page.getByAltText('Pagoda dogwood (Cornus alternifolia) seedling');
+  await dogwood.evaluate(async (img: HTMLImageElement) => img.decode());
+  await expect(dogwood).toHaveJSProperty('naturalWidth', 640);
+  const row = page.locator('.plant-row').filter({ has: dogwood });
+  await expect(row.getByRole('link', { name: 'Superior National Forest' })).toHaveAttribute(
+    'href',
+    /commons\.wikimedia\.org\/wiki\/File:Cornus_alternifolia/,
+  );
+  await expect(row.getByRole('link', { name: 'CC-BY-2.0' })).toHaveAttribute(
+    'href',
+    'https://creativecommons.org/licenses/by/2.0/',
+  );
+  await row.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await shot('seedling');
   await button('← Back to the plan').click();
   await menu(page, /Plan sheet, plant list/);
   const note = page.getByText(/Ask for the straight species/).first();
