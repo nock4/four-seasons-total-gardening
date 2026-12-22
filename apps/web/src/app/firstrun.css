@@ -240,8 +240,8 @@ button.big {
   stroke: #162922;
 }
 .fr-map.photo .fr-bed {
-  fill: #039581;
-  fill-opacity: 0.32;
+  fill: #ffac39;
+  fill-opacity: 0.45;
   stroke: white;
 }
 .fr-map.drawing {
@@ -320,13 +320,37 @@ button.big {
   dominant-baseline: central;
   pointer-events: none;
 }
+.fr-direction {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  padding: 4px 7px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--panel);
+  border-radius: 6px;
+  color: var(--ink);
+}
+.fr-map-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: min(100%, 62svh);
+  margin: 4px auto 0;
+  min-height: 44px;
+}
+.fr-map-tools .fr-scale {
+  position: static;
+}
 .fr-whole {
   display: flex;
   align-items: center;
   gap: 6px;
-  position: absolute;
-  right: 8px;
-  top: 8px;
   min-height: 44px;
   padding: 4px 10px;
   border-radius: 99px;
@@ -639,6 +663,24 @@ button.big {
     font-size: 12px;
     line-height: 1.2;
   }
+}
+@media (max-width: 380px) {
+  .topbar .saved {
+    white-space: normal;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  .topbar .tb-actions {
+    gap: 1px;
+  }
+  .topbar .tb-actions button {
+    padding-inline: 6px;
+  }
+}
+.fr-whole svg {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
 }
 /* phone: clear of the zoom buttons on the right */
 .fr-map.drawing .fr-scale {

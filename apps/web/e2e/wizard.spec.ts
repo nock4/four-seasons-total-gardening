@@ -123,11 +123,7 @@ for (const yard of Object.keys(YARDS) as (keyof typeof YARDS)[])
       if (id === 'tidy-neighbour') {
         await page.getByRole('button', { name: 'Undo' }).click();
         expect((await state(page)).session!.project.planting.drifts).toEqual([]);
-        if (test.info().project.name === 'phone') {
-          // narrow screens keep Redo in the project menu
-          await page.getByRole('button', { name: 'Project menu' }).click();
-          await page.getByRole('menuitem', { name: 'Redo' }).click();
-        } else await page.getByRole('button', { name: 'Redo' }).click();
+        await page.getByRole('button', { name: 'Redo' }).click();
         expect((await state(page)).session!.project.planting.drifts.length).toBeGreaterThan(5);
       }
     }

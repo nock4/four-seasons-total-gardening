@@ -111,6 +111,9 @@ test('Drive uses private storage and checks revisions before replacing', async (
   await click('Connect Google Drive and save');
   await expect(page.locator('dialog')).toHaveCount(0);
   expect(uploads).toBe(1);
+  await expect(page.getByTestId('summary-saved')).toContainText('and Drive');
+  await expect(page.getByText(/To reopen, choose/)).toBeVisible();
+  await shot('saved');
   await item(save).click();
   await click('Save');
   await expect(page.locator('dialog')).toHaveCount(0);

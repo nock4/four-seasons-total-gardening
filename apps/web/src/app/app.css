@@ -1754,7 +1754,7 @@ button:disabled {
 }
 @media (max-width: 560px) {
   .tb-actions .units,
-  .tb-actions .redo-btn {
+  .tb-actions .undo-word {
     display: none;
   }
   .narrow-only {
@@ -3951,6 +3951,12 @@ table,
   stroke-dasharray: 4 2;
 }
 
+.ask-ai .connector-link {
+  display: block;
+  text-decoration: underline;
+  font-size: 0.875rem;
+  padding-inline: 0;
+}
 .ai-mode {
   width: 100%;
   border: 1px solid var(--ink);

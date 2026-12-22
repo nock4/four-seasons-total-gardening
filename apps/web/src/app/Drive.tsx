@@ -69,6 +69,7 @@ async function save(p: Project, file: DriveFile | undefined, pictureKey?: string
     throw new DriveError('Picture unavailable. Uncheck the picture to save without it.');
   const saved = await writeDrive(p, driveText(p, picture ?? undefined), file);
   revisions.set(p.id, saved);
+  if (getState().session?.project === p) setState({ driveSnapshot: p });
 }
 interface Auto {
   last: Project;
@@ -174,7 +175,10 @@ function DriveSheet({
     await save(project, file, key);
     setAuto(keep ? { last: project, key } : null);
     close();
-    toast(keep ? 'Saved. Drive saves are on for this garden.' : 'Saved to Google Drive.');
+    if (getState().screen !== 'summary')
+      toast(
+        `${keep ? 'Automatic saves are on. ' : ''}To reopen, choose “Open from Google Drive” in the ⋯ menu.`,
+      );
   }
   async function open(file: DriveFile) {
     const r = parseProjectText(await readDrive(file), new Set(packSpecies.map((s) => s.id)));
@@ -205,6 +209,7 @@ function DriveSheet({
     for (const [id, f] of revisions)
       if (f.id === file.id) {
         revisions.delete(id);
+        if (getState().driveSnapshot?.id === id) setState({ driveSnapshot: null });
         if (auto?.last.id === id) setAuto(null);
       }
     await refresh();
@@ -352,6 +357,7 @@ function DriveSheet({
               setAuto(null);
               disconnect();
               revisions.clear();
+              setState({ driveSnapshot: null });
               close();
             }}
           >

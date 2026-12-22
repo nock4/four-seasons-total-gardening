@@ -98,10 +98,14 @@
   height: 16px;
   border: 2px solid var(--ink);
 }
+.season-months .all-seasons {
+  width: auto;
+  white-space: nowrap;
+}
 .season-strip select {
   display: none;
 }
-@container (max-width:680px) {
+@container (max-width:730px) {
   .season-months,
   .season-key strong {
     display: none;

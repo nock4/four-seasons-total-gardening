@@ -11,15 +11,20 @@ export function shifted(at: Point, side: number, p: Vec2) {
 
 /** All positions are in the unrotated photo's ground metres. Defer a tap until
  * release: neither the first finger of a pinch nor a pan should plant a bed. */
-export function usePhoto(side: number, tap: (p: Vec2) => void) {
-  const full = { x: 0, y: 0, w: side, h: side };
+export function usePhoto(side: number, tap: (p: Vec2) => void, depth = side) {
+  const full = { x: 0, y: 0, w: side, h: depth };
   const [view, set] = useState(full);
   const current = useRef(view);
   const fingers = useRef(new Map<number, Vec2>());
   const start = useRef<Vec2 | null>(null);
   function show(x: number, y: number, w: number) {
-    const clip = (n: number) => Math.max(0, Math.min(n, side - w));
-    current.current = { x: clip(x), y: clip(y), w, h: w };
+    const h = (depth * w) / side;
+    current.current = {
+      x: Math.max(0, Math.min(x, side - w)),
+      y: Math.max(0, Math.min(y, depth - h)),
+      w,
+      h,
+    };
     set(current.current);
   }
   const frame = useRef(0);
@@ -45,13 +50,20 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
   function change(before: Vec2, after: Vec2, ratio: number) {
     const v = current.current;
     const w = Math.max(side / 16, Math.min(side, v.w * ratio));
-    show(v.x + before[0] * v.w - after[0] * w, v.y + before[1] * v.w - after[1] * w, w);
+    show(
+      v.x + before[0] * v.w - after[0] * w,
+      v.y + before[1] * v.h - (after[1] * w * depth) / side,
+      w,
+    );
   }
   const points = fingers.current;
   function pair() {
     const [a, b] = Array.from(points.values());
     const mid: Vec2 = b ? [(a![0] + b[0]) / 2, (a![1] + b[1]) / 2] : a!;
-    return { mid, d: b ? Math.max(0.01, Math.hypot(a![0] - b[0], a![1] - b[1])) : 1 };
+    return {
+      mid,
+      d: b ? Math.max(0.01, Math.hypot(a![0] - b[0], ((a![1] - b[1]) * depth) / side)) : 1,
+    };
   }
   const events = {
     onWheel(e: WheelEvent) {
@@ -82,14 +94,21 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
       start.current = null;
       const p = point(e),
         v = current.current;
-      tap([v.x + p[0] * v.w, v.y + p[1] * v.w]);
+      tap([v.x + p[0] * v.w, v.y + p[1] * v.h]);
     },
     onPointerCancel(e: PointerEvent) {
       points.delete(e.pointerId);
       start.current = null;
     },
   };
-  return { view, events, stop, focus, reset: () => focus(0, 0, side) };
+  return {
+    view,
+    events,
+    stop,
+    focus,
+    gesturing: () => points.size > 0,
+    reset: () => focus(0, 0, side),
+  };
 }
 export function Pin({ at, r }: { at: Vec2; r: number }) {
   return (
