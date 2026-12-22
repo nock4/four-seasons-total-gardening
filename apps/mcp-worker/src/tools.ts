@@ -192,7 +192,7 @@ function inspect(v: unknown, depth = 0) {
       inspect(x, depth + 1);
     }
 }
-function fromCommands(payload: Payload) {
+function fromCommands(payload: Payload, generated = false) {
   inspect(payload);
   const base = newProject({
     id: 'starter',
@@ -200,7 +200,17 @@ function fromCommands(payload: Payload) {
     width: payload.lot?.[0],
     depth: payload.lot?.[1],
   });
-  const parsed = parseReply(JSON.stringify(payload), base, data);
+  // Drafts always start with one bed. Split it off so the remaining placements
+  // are dry-run as a batch by previewCommands. Imported links stay intact.
+  if (generated && payload.commands.length > 2) {
+    const [bed, ...plants] = payload.commands;
+    const first = preview(base, { ...payload, commands: [bed] });
+    return preview(first.project, { ...payload, commands: plants }, 'advance');
+  }
+  return preview(base, payload);
+}
+function preview(base: Project, payload: Payload, mode: 'preview' | 'advance' = 'preview') {
+  const parsed = parseReply(JSON.stringify(payload), base, data, mode);
   if (!parsed.ok || parsed.commands.length !== payload.commands.length)
     throw Error('Check starter commands.');
   const after = previewCommands(base, parsed.commands, ctx);
@@ -306,6 +316,42 @@ function draft(a: Record<string, unknown>): Payload {
     }
   return { note: goal, lot: [w, h], commands };
 }
+// V8 lazily compiles geometry, schema checks and planning on first use. Exercise
+// one small public example at isolate startup. Never keep a caller's garden or
+// open a stream here: compression and all I/O belong to the request.
+function primePlanner() {
+  const goal = 'Flower border';
+  const input = { goal, sun: 'full', soil: 'loam', size: { width: 8, depth: 12 }, budget: 300 };
+  validators.get('make_plan')!.validate(input);
+  const starter = fromCommands(draft(input), true);
+  const parsed = parseProjectText(JSON.stringify(starter.project), known);
+  if (!parsed.ok) return;
+  const plant = parsed.project.planting.plants[0];
+  if (!plant) return;
+  const steps = Array.from({ length: 8 }, (_, row) => ({
+    note: goal,
+    commands: Array.from({ length: 6 }, (_, col) => ({
+      type: 'placePlant',
+      speciesId: plant.speciesId,
+      id: `sample-${row}-${col}`,
+      at: [col + 1, 4 + row],
+    })),
+  }));
+  const session = { garden: parsed.project, intent: { goal }, steps };
+  inspect(session);
+  validators.get('finish_session')!.validate({ session });
+  const plan = replay(parsed.project, session.intent, steps, data);
+  progress(plan);
+  combined(plan, data);
+  draw(plan);
+  designReview(plan, ctx);
+}
+try {
+  primePlanner();
+} catch {
+  // A future pack without matching plugs must still serve all tools.
+}
+
 type State = { garden: Project | string; intent: Intent; steps: Step[] };
 export async function invoke(
   name: string,
@@ -353,7 +399,7 @@ export async function invoke(
       };
     case 'make_plan': {
       const payload = draft(a);
-      const s = fromCommands(payload);
+      const s = fromCommands(payload, true);
       if (s.report.totals!.cost.high > Number(a.budget)) throw Error('Over budget.');
       return { ...payload, garden: s.project, link: await encodeLink(payload, 'plan'), ...draw(s) };
     }
