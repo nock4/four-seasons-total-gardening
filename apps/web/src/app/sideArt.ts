@@ -2,6 +2,7 @@ import { months } from '@fstg/engine';
 import { fitProfile, type Profile, type Silhouette } from '../core/profile';
 import { fmtLen, type UnitSystem } from '../core/units';
 import { grain, herb } from './sidePaper';
+import { labelRail, stalks } from './sideRail';
 
 type Brush = CanvasRenderingContext2D;
 const ink = '#3a3530',
@@ -90,37 +91,6 @@ function sprig(c: Brush, item: Silhouette, w: number, h: number, seed: number) {
   } else herb(c, item, w, h, seed);
   c.restore();
 }
-// Midpoints are sorted. Fan nearby leaders apart without reordering them.
-// When even a short diagonal won't fit, leave the number in the list only.
-export function labelRail(
-  p: Profile,
-  x: (m: number) => number,
-  scale: number,
-  width: number,
-  ground: number,
-) {
-  const placed: { at: number; anchor: number; tip: number; i: number }[] = [];
-  let y = -26;
-  for (const [i, item] of p.items.entries()) {
-    if (x(item.right) < 0 || x(item.left) > width) continue;
-    const anchor = x((item.left + item.right) / 2);
-    const tip = item.state === 'collapsed' ? 0 : -(item.height ?? 0) * scale;
-    y = Math.min(y, tip - 26);
-    if (anchor < 0 || anchor > width || tip < 42 - ground) continue;
-    const prev = placed.at(-1);
-    if (prev && anchor - prev.anchor < 2) continue;
-    const at = Math.max(anchor - 13, prev ? prev.at + 26 : 0);
-    if (at > width || at > anchor + 13) continue;
-    placed.push({ at, anchor, tip, i });
-  }
-  let right = width;
-  for (let i = placed.length - 1; i >= 0; i--) {
-    const label = placed[i]!;
-    label.at = Math.min(right, Math.max(label.at, label.anchor));
-    right = label.at - 26;
-  }
-  return { placed, y: Math.max(16 - ground, y) };
-}
 export function drawSide(
   canvas: HTMLCanvasElement,
   p: Profile,
@@ -169,19 +139,16 @@ export function drawSide(
     ink,
   );
   c.restore();
+  c.beginPath();
+  c.rect(0, -ground, w - 36, ground);
+  c.clip();
   for (const [seed, item] of [...p.items]
     .sort((a, b) => (b.height ?? 0) - (a.height ?? 0))
     .entries()) {
-    const width = (item.right - item.left) * scale;
-    const count =
-      item.kind === 'patch' && item.spread
-        ? Math.max(1, Math.min(150, Math.ceil(width / (item.spread * scale))))
-        : 1;
-    const size =
-      item.kind === 'patch' && item.spread ? Math.min(width, item.spread * scale) : width;
+    const { size, count, step } = stalks(item, scale);
     for (let i = 0; i < count; i++) {
       c.save();
-      c.translate(x(item.left) + size / 2 + ((width - size) * i) / Math.max(count - 1, 1), 0);
+      c.translate(x(item.left) + size / 2 + step * i, 0);
       sprig(c, item, size, (item.height ?? 0) * scale, seed + i);
       c.restore();
     }
@@ -207,11 +174,7 @@ export function drawSide(
     [0, 'A'],
     [p.length, 'B'],
   ] as const)
-    c.fillText(
-      x(at) < 0 ? '← A' : x(at) > w - 36 ? 'B →' : label,
-      Math.max(1, Math.min(w - 37, x(at))),
-      28,
-    );
+    c.fillText(label, Math.max(1, Math.min(w - 37, x(at))), 28);
   const unit = u === 'ft' ? 0.3048 : 1;
   const bar =
     ([1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5].find((v) => v * unit * scale < w * 0.2) ??
@@ -224,25 +187,40 @@ export function drawSide(
   if (person >= 0 && person <= w - 36) c.fillText(`Person ${fmtLen(1.7, u)}`, w - 36, 46);
   c.textAlign = 'center';
   c.font = '600 12px "Schibsted Grotesk", sans-serif';
-  const { placed, y } = labelRail(p, x, scale, w - 36, ground);
+  if (zoom > 1 && (person < 0 || person > w - 36 || scale * 1.7 > ground)) {
+    const reference = u === 'ft' ? 3 * unit : 1;
+    const rise = Math.min(ground - 45, scale * reference);
+    c.fillRect(-12, -rise, 1.5, rise);
+    for (const t of [0, -rise]) c.fillRect(-15, t, 8, 1.5);
+    c.fillStyle = paper;
+    c.fillRect(-16, -rise - 19, 32, 17);
+    c.fillStyle = ink;
+    c.fillText(fmtLen(rise / scale, u), 0, -rise - 6, 30);
+  }
+  const placed = labelRail(p, x, scale, w - 36, ground);
   c.save();
-  c.strokeStyle = '#574635aa';
-  for (const { at, anchor, tip } of placed) {
-    c.beginPath();
-    c.moveTo(at, y);
-    c.lineTo(anchor, y + 18);
-    c.lineTo(anchor, tip);
-    c.stroke();
+  c.strokeStyle = '#574635bb';
+  for (const { at, ends, y } of placed) {
+    for (const { anchor, tip } of ends) {
+      c.beginPath();
+      c.moveTo(at, y);
+      // Finish the fan above the tallest stalk, then drop straight to each top.
+      if (tip > y + 26)
+        c.lineTo(anchor + Math.sign(at - anchor) * Math.min(3, Math.abs(at - anchor)), y + 22);
+      c.lineTo(anchor, tip);
+      c.stroke();
+    }
   }
   c.restore();
-  for (const { at, i } of placed) {
+  for (const { at, text, y, ends } of placed) {
+    const radius = ends.length > 1 ? 23 : 10;
     c.fillStyle = paper;
     c.beginPath();
-    c.arc(at, y, 10, 0, 2 * Math.PI);
+    c.roundRect(at - radius, y - 10, radius * 2, 20, 10);
     c.fill();
     c.stroke();
     c.fillStyle = ink;
-    c.fillText(String(i + 1), at, y + 4, 17);
+    c.fillText(text, at, y + 4, radius * 2 - 3);
   }
   return { x: (d: number) => 18 + x(d), scale };
 }

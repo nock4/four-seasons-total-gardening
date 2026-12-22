@@ -61,6 +61,6 @@ export function useSideZoom(tap: (offset: number) => void) {
     events,
     change,
     reset: () => show(fit),
-    open: (zoom: number) => show({ zoom, pan: 0 }),
+    open: (zoom: number) => show({ zoom, pan: (zoom - 1) / 2 }),
   };
 }
