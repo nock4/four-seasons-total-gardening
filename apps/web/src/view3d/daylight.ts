@@ -8,7 +8,7 @@ import {
   type SunPos,
 } from '../core/sun';
 
-/** Local civil noon or the last six degrees of evening sunlight. */
+/** Local civil noon or early golden light, while paths still get direct sun. */
 export function previewSun(month: number, golden: boolean) {
   const { lat, lon } = REGION_DEFAULT_PLACE;
   const at = (minutes: number) =>
@@ -18,7 +18,7 @@ export function previewSun(month: number, golden: boolean) {
     hi = 1320;
   while (hi - lo > 1) {
     const mid = Math.floor((lo + hi) / 2);
-    if (at(mid).elevation > 6) lo = mid;
+    if (at(mid).elevation > 9) lo = mid;
     else hi = mid;
   }
   return at(lo);
@@ -48,7 +48,7 @@ export function fitLight(
   r: number,
 ) {
   const shadow = light.shadow,
-    half = Math.max(12, r * 0.8),
+    half = Math.max(16, r * 0.8),
     texel = (2 * half) / shadow.mapSize.x;
   const right = new T.Vector3(dir.z, 0, -dir.x).normalize(),
     up = dir.clone().cross(right);
@@ -57,6 +57,9 @@ export function fitLight(
     const v = target.dot(axis);
     target.addScaledVector(axis, Math.round(v / texel) * texel - v);
   }
+  // A long shadow travels along the optical axis, not across the map.
+  // Allow a 12 m crown's projection beyond the lot without losing texel density.
+  const reach = Math.max(35, 12 / Math.max(0.1, dir.y));
   light.position.copy(target).addScaledVector(dir, 2 * half + 35);
   Object.assign(shadow.camera, {
     left: -half,
@@ -64,10 +67,10 @@ export function fitLight(
     top: half,
     bottom: -half,
     near: 0.1,
-    far: 4 * half + 70,
+    far: 4 * half + 35 + reach,
   });
   shadow.camera.updateProjectionMatrix();
-  shadow.normalBias = texel * 0.65;
+  shadow.normalBias = texel * 0.38;
   shadow.bias = (-texel * 0.22) / shadow.camera.far;
-  shadow.radius = 1.65;
+  shadow.radius = 1.3;
 }

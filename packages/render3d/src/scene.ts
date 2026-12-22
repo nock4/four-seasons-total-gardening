@@ -1074,7 +1074,7 @@ export function buildYard(
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        uniforms: { strength: { value: q.shadows ? 0.25 : 0.42 } },
+        uniforms: { strength: { value: q.shadows ? 0.39 : 0.42 } },
         vertexShader: `varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
         fragmentShader: `varying vec2 v;uniform float strength;void main(){gl_FragColor=vec4(.085,.06,.04,strength*(1.-smoothstep(.0,1.,dot(v,v))));}`,
       }),

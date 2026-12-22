@@ -195,10 +195,10 @@ export class Viewer {
     const warm = THREE.MathUtils.smoothstep(22 - d.elevation, 0, 17);
     this.gain.value = warm;
     this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffbe82'), warm);
-    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 0.6;
+    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 1.85;
     this.hemi.color.set('#f4f8ff');
     this.hemi.groundColor.set('#d7cebf');
-    this.hemi.intensity = 1.95 - warm * 0.32;
+    this.hemi.intensity = 1.95 - warm * 0.78;
     this.sky.material.uniforms.sunPosition!.value = this.direction;
     this.scene.fog = new THREE.FogExp2(
       new THREE.Color('#deebf5').lerp(new THREE.Color('#f3decd'), warm),
@@ -348,7 +348,7 @@ export class Viewer {
     }
     this.yard = built.group;
     const prairie = p.id === 'demo-prairie' && this.look.season === 'summer';
-    const shadows = QUALITY[this.look.quality].shadows;
+
     this.renderer.shadowMap.needsUpdate = true;
     this.yard.traverse((o) => {
       const m = o as THREE.Mesh;
@@ -360,7 +360,6 @@ export class Viewer {
         if (name === 'flower-top' || name === 'basal-grass') m.castShadow = true;
       }
       if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh) {
-        m.castShadow = shadows && m.castShadow !== false;
         m.receiveShadow = true;
       }
     });
@@ -637,11 +636,13 @@ export class Viewer {
 
   private configureShadows() {
     const q = QUALITY[this.look.quality];
-    this.sun.shadow.mapSize.setScalar(q.shadowMap);
-    this.renderer.shadowMap.enabled = this.sun.castShadow = q.shadows;
-    if (!q.shadows) {
+    // Low retains site shadows at half resolution. buildYard omits the
+    // plant proxies there, leaving just their cheap contact shade.
+    this.renderer.shadowMap.enabled = this.sun.castShadow = true;
+    if (this.sun.shadow.mapSize.x !== q.shadowMap) {
       this.sun.shadow.map?.dispose();
       this.sun.shadow.map = null;
+      this.sun.shadow.mapSize.setScalar(q.shadowMap);
     }
   }
   private hook() {
