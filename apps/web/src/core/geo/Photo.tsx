@@ -1,4 +1,4 @@
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Vec2 } from '@fstg/schemas';
 import { fromMercator, groundPerMercator, toMercator } from '../aerial';
 
@@ -22,13 +22,29 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
     current.current = { x: clip(x), y: clip(y), w, h: w };
     set(current.current);
   }
+  const frame = useRef(0);
+  const stop = () => cancelAnimationFrame(frame.current);
+  useEffect(() => stop, []);
+  function focus(x: number, y: number, w: number) {
+    stop();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return show(x, y, w);
+    const from = current.current,
+      start = performance.now();
+    function tick(now: number) {
+      const t = Math.min(1, Math.max(0, (now - start) / 260));
+      const mix = (a: number, b: number) => b + (a - b) * (1 - t) ** 3;
+      show(mix(from.x, x), mix(from.y, y), mix(from.w, w));
+      if (t < 1) frame.current = requestAnimationFrame(tick);
+    }
+    frame.current = requestAnimationFrame(tick);
+  }
   function point(e: MouseEvent): Vec2 {
     const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
     return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
   }
   function change(before: Vec2, after: Vec2, ratio: number) {
     const v = current.current;
-    const w = Math.max(side / 4, Math.min(side, v.w * ratio));
+    const w = Math.max(side / 16, Math.min(side, v.w * ratio));
     show(v.x + before[0] * v.w - after[0] * w, v.y + before[1] * v.w - after[1] * w, w);
   }
   const points = fingers.current;
@@ -39,10 +55,12 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
   }
   const events = {
     onWheel(e: WheelEvent) {
+      stop();
       e.preventDefault();
       change(point(e), point(e), Math.exp(e.deltaY * 0.002));
     },
     onPointerDown(e: PointerEvent) {
+      stop();
       if (e.button !== 0 || points.size >= 2) return;
       e.preventDefault();
       (e.currentTarget as Element).setPointerCapture(e.pointerId);
@@ -71,7 +89,7 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
       start.current = null;
     },
   };
-  return { view, events, reset: () => show(0, 0, side) };
+  return { view, events, stop, focus, reset: () => focus(0, 0, side) };
 }
 export function Pin({ at, r }: { at: Vec2; r: number }) {
   return (

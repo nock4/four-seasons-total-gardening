@@ -236,10 +236,13 @@ button.big {
 .fr-map.photo .fr-svg {
   -webkit-tap-highlight-color: transparent;
 }
+.fr-map.photo .fr-bed-halo {
+  stroke: #162922;
+}
 .fr-map.photo .fr-bed {
-  fill: var(--accent);
-  fill-opacity: 0.26;
-  stroke: var(--paper-2);
+  fill: #039581;
+  fill-opacity: 0.32;
+  stroke: white;
 }
 .fr-map.drawing {
   max-width: min(100%, 34svh);
@@ -318,10 +321,13 @@ button.big {
   pointer-events: none;
 }
 .fr-whole {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   position: absolute;
   right: 8px;
   top: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 4px 10px;
   border-radius: 99px;
   background: var(--panel);

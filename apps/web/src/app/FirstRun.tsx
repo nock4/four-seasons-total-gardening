@@ -387,7 +387,7 @@ export function FirstRun() {
                 url={photo.url}
                 onPick={(point) => void loadPhoto(shifted(photo.geo, lot.w, point))}
               />
-            )}
+            )}{' '}
             {photo && <PlotPicker apply={usePlot} alternative />}
             {prevBed && (
               <button
@@ -671,11 +671,23 @@ function PlaceMap(props: {
   // drawings show the street below the lot
   const street = photo || props.plotUrl ? 0 : 3;
   const vbH = lot.d + street;
-  // Only explicit pan, pinch, wheel and reset gestures change the camera.
+  // Keep the house in the crop when possible. At distant spots the
+  // whole-photo control doubles as a locator, never moving the pin.
+  function focusBed(b: Box) {
+    const w = Math.min(lot.w, Math.max(2 * (b.x1 - b.x0), 1.4 * (b.y1 - b.y0), lot.w / 16));
+    const axis = (a: number, z: number) => {
+      const center = (a + z - w) / 2,
+        pin = lot.w / 2;
+      const origin = Math.min(pin - w * 0.07, Math.max(pin - w * 0.93, center));
+      return a - origin >= 0.1 * w && origin + w - z >= 0.1 * w ? origin : center;
+    };
+    map.focus(axis(b.x0, b.x1), axis(b.y0, b.y1), w);
+  }
   const map = usePhoto(lot.w, (at) => {
     const b = placeBed(at, lot, lot.house);
     if (bed) props.onReplace(b);
     else props.onBed(b);
+    focusBed(b);
   });
   const zoomed = !!photo && map.view.w < lot.w;
   const view = photo ? map.view : { x: 0, y: 0, w: lot.w, h: vbH };
@@ -691,6 +703,7 @@ function PlaceMap(props: {
     ];
   };
   const down = (e: PointerEvent, kind: 'move' | Corner | 'tap') => {
+    map.stop();
     e.stopPropagation();
     e.preventDefault();
     const at = toPlan(e);
@@ -721,11 +734,12 @@ function PlaceMap(props: {
     }
     drag.current = null;
   };
-  // At whole-photo scale a 46px corner target can cover the entire bed.
-  // Leave the centre draggable and let the dots shrink with the bed.
-  const shortSide = bed && photo ? Math.min(bed.x1 - bed.x0, bed.y1 - bed.y0) : Infinity;
-  const r = Math.min(HANDLE_PX / scale, shortSide * 0.45);
-  const dot = Math.min(DOT_PX / scale, shortSide * 0.2);
+  const r = HANDLE_PX / scale;
+  const dot = DOT_PX / scale;
+  const overview = photo && bed && !zoomed;
+  const pinInFrame = [view.x, view.y].every(
+    (p) => Math.abs(p + view.w / 2 - lot.w / 2) < 0.46 * view.w,
+  );
   const corners: [Corner, number, number][] = bed
     ? [
         ['nw', bed.x0, bed.y0],
@@ -753,6 +767,7 @@ function PlaceMap(props: {
           const b = placeBed([lot.w / 2, lot.d * 0.15], lot, lot.house);
           if (bed) props.onReplace(b);
           else props.onBed(b);
+          if (photo) focusBed(b);
         }}
         onKeyDown={(e) => {
           if (bed && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
@@ -810,17 +825,26 @@ function PlaceMap(props: {
             </text>
           </>
         )}
-        {photo && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
+
         {bed && (
           <g data-testid="fr-bed">
-            <path d={bedPath} class="fr-bed-halo" style={{ strokeWidth: 6 / scale }} />
+            <path
+              d={bedPath}
+              class="fr-bed-halo"
+              style={{ strokeWidth: (photo ? 8 : 6) / scale }}
+            />
             <path
               d={bedPath}
               class="fr-bed"
               style={{ strokeWidth: 3 / scale }}
-              onPointerDown={(e) => down(e, 'move')}
+              onPointerDown={(e) => {
+                if (overview) {
+                  e.stopPropagation();
+                  focusBed(bed);
+                } else down(e, 'move');
+              }}
             />
-            {(bed.x1 - bed.x0) * scale > 96 && (bed.y1 - bed.y0) * scale > 40 && (
+            {!photo && (bed.x1 - bed.x0) * scale > 96 && (bed.y1 - bed.y0) * scale > 40 && (
               <text
                 x={(bed.x0 + bed.x1) / 2}
                 y={(bed.y0 + bed.y1) / 2}
@@ -830,24 +854,44 @@ function PlaceMap(props: {
                 {bedDims(bed)}
               </text>
             )}
-            {corners.map(([c, x, y]) => (
-              <g
-                key={c}
-                class="fr-handle"
-                data-testid={`fr-corner-${c}`}
-                onPointerDown={(e) => down(e, c)}
-              >
-                <circle cx={x} cy={y} r={r} class="hit" />
-                <circle cx={x} cy={y} r={dot} class="dot" style={{ strokeWidth: 2 / scale }} />
-              </g>
-            ))}
+            {!overview &&
+              corners.map(([c, x, y]) => (
+                <g
+                  key={c}
+                  class="fr-handle"
+                  data-testid={`fr-corner-${c}`}
+                  onPointerDown={(e) => down(e, c)}
+                >
+                  <circle cx={x} cy={y} r={r} class="hit" />
+                  <circle cx={x} cy={y} r={dot} class="dot" style={{ strokeWidth: 2 / scale }} />
+                </g>
+              ))}
           </g>
         )}
+        {photo && pinInFrame && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
       </svg>
       <ScaleBar pxPerM={scale} />
-      {zoomed && (
-        <button type="button" class="fr-whole" onClick={map.reset}>
-          Show whole photo
+      {photo && (zoomed || bed) && (
+        <button
+          type="button"
+          class="fr-whole"
+          onClick={() => (overview ? focusBed(bed) : map.reset())}
+        >
+          {!pinInFrame && bed && (
+            <svg aria-hidden="true" width="54" height="54" viewBox={`0 0 ${lot.w} ${lot.d}`}>
+              <image href={photo.url} width={lot.w} height={lot.d} />
+              <rect
+                x={bed.x0}
+                y={bed.y0}
+                width={bed.x1 - bed.x0}
+                height={bed.y1 - bed.y0}
+                stroke="white"
+                fill="black"
+              />
+              <Pin at={[lot.w / 2, lot.d / 2]} r={lot.w / 13} />
+            </svg>
+          )}
+          {overview ? 'Zoom to bed' : bed ? 'Whole photo' : 'Show whole photo'}
         </button>
       )}
     </div>

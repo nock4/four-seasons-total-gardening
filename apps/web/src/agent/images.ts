@@ -1,4 +1,4 @@
-import { fmtLen, type UnitSystem } from '../core/units';
+import { fmtDimensions, type UnitSystem } from '../core/units';
 import {
   area,
   bbox,
@@ -122,7 +122,7 @@ export function drawPlan(
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.fillStyle = ink;
   g.font = winter ? 'italic 27px "Xanh Mono",serif' : 'bold 23px sans-serif';
-  const dimensions = `${fmtLen(w, units)} × ${fmtLen(h, units)}`;
+  const dimensions = fmtDimensions(w, h, units);
   if (winter) canvas.setAttribute?.('aria-label', `January plan · ${dimensions}`);
   if (!comparison)
     g.fillText(

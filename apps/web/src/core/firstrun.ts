@@ -5,6 +5,7 @@
  */
 import type { Command, Moisture, Project, SoilTexture, Species, Vec2 } from '@fstg/schemas';
 import type { Level } from '@fstg/engine';
+import { fmtDimensions } from './units';
 import { LIGHT_DEFAULT_HOURS } from './plants';
 
 const MONTH_NAMES =
@@ -155,8 +156,9 @@ export const boxAreaSqFt = (b: Box) => (b.x1 - b.x0) * (b.y1 - b.y0) * SQFT_PER_
 
 /** "10 × 15 ft" (short side first), whole feet. */
 export function bedDims(b: Box): string {
-  const [a, c] = [b.x1 - b.x0, b.y1 - b.y0].map((m) => Math.round(m / FT)).sort((x, y) => x - y);
-  return `${a} × ${c} ft`;
+  const w = b.x1 - b.x0,
+    d = b.y1 - b.y0;
+  return fmtDimensions(Math.min(w, d), Math.max(w, d), 'ft');
 }
 
 /** "10 × 15 ft · 150 sq ft" (area to the nearest 10 sq ft). */

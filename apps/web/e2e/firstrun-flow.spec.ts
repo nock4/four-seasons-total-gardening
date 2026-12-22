@@ -183,8 +183,18 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   await placeOnMap(tap, page);
   await expect(page.getByTestId('fr-size')).toHaveText('10 × 15 ft · 150 sq ft');
   await expect(page.getByTestId('address-pin')).toBeVisible();
-  await expect(page.getByTestId('fr-map')).toHaveAttribute('viewBox', camera!);
-  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.26');
+  const frame = page.getByTestId('fr-map');
+  await expect
+    .poll(
+      async () =>
+        (await page.locator('.fr-bed').boundingBox())!.width / (await frame.boundingBox())!.width,
+    )
+    .toBeCloseTo(0.5, 1);
+  await expect(page.getByTestId('address-pin')).toBeInViewport();
+  expect(
+    (await page.locator('.fr-handle .hit').first().boundingBox())!.width,
+  ).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.32');
   expect(
     await page.locator('.fr-bed').evaluate((el) => {
       const box = el.getBoundingClientRect();
@@ -193,6 +203,10 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   ).toBe(true);
   await expect(page.getByTestId('fr-next')).toBeEnabled();
   await shot(page, '04-photo-bed');
+  await page.getByRole('button', { name: 'Whole photo' }).click();
+  await expect(frame).toHaveAttribute('viewBox', camera!);
+  await page.getByRole('button', { name: 'Zoom to bed' }).click();
+  await expect(page.locator('.fr-handle')).toHaveCount(4);
   await tap(page.getByTestId('fr-next'), 'next');
   await quiz(tap, page, true);
   await expect(page.getByTestId('summary')).toBeVisible();
