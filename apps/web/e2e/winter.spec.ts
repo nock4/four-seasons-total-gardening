@@ -20,7 +20,7 @@ test('winter drawing saves a window and previews an accent without planting', as
   await expect(dialog).toContainText('No winter record yet');
   const plan = dialog.locator('.snow canvas');
   await expect(plan).toBeVisible();
-  await expect(plan).toHaveAttribute('aria-label', /ft × .*ft/);
+  await expect(plan).toHaveAttribute('aria-label', /\d+ × \d+ ft$/);
   const whole = await page.evaluate(() => window.fstgAgent!.callTool('get_design_review'));
   const counts = (whole.winterStructure as { counts: Record<string, number> }).counts;
   await expect(plan).toHaveAttribute(
@@ -39,7 +39,7 @@ test('winter drawing saves a window and previews an accent without planting', as
   await page.reload();
   await open.click();
   await expect(dialog).toContainText('In view from the kitchen window');
-  await expect(plan).toHaveAttribute('aria-label', /m × .*m/);
+  await expect(plan).toHaveAttribute('aria-label', /\d+ × \d+ m$/);
   const review = await page.evaluate(() => window.fstgAgent!.callTool('get_design_review'));
   expect(review.winterStructure).toMatchObject({ views: [{ view: 1 }] });
   await page.getByLabel('Winter bed').selectOption('1');

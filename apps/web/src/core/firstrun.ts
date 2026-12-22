@@ -5,6 +5,7 @@
  */
 import type { Command, Moisture, Project, SoilTexture, Species, Vec2 } from '@fstg/schemas';
 import type { Level } from '@fstg/engine';
+import { fmtDimensions } from './units';
 import { LIGHT_DEFAULT_HOURS } from './plants';
 
 const MONTH_NAMES =
@@ -155,8 +156,9 @@ export const boxAreaSqFt = (b: Box) => (b.x1 - b.x0) * (b.y1 - b.y0) * SQFT_PER_
 
 /** "10 × 15 ft" (short side first), whole feet. */
 export function bedDims(b: Box): string {
-  const [a, c] = [b.x1 - b.x0, b.y1 - b.y0].map((m) => Math.round(m / FT)).sort((x, y) => x - y);
-  return `${a} × ${c} ft`;
+  const w = b.x1 - b.x0,
+    d = b.y1 - b.y0;
+  return fmtDimensions(Math.min(w, d), Math.max(w, d), 'ft');
 }
 
 /** "10 × 15 ft · 150 sq ft" (area to the nearest 10 sq ft). */
@@ -326,10 +328,13 @@ export function drawingHouseCommand(size: LotSize): Command {
 
 const SUN_WORD = { full: 'sunny', part: 'part-sun', shade: 'shady' } as const;
 
-/** "April to October" from per-month bloom counts (Jan..Dec); null when nothing blooms. */
+/** "April to October" from per-month bloom counts (Jan..Dec); null for gaps or no blooms. */
 export function bloomSpan(bloom: readonly number[]): string | null {
   const on = bloom.map((n, i) => (n > 0 ? i : -1)).filter((i) => i >= 0);
   if (!on.length) return null;
+  // A gap would make a continuous range misleading. The summary already
+  // lists the best months and the months with no recorded blooms.
+  if (on.at(-1)! - on[0]! + 1 !== on.length) return null;
   const first = MONTH_NAMES[on[0]!]!;
   const last = MONTH_NAMES[on[on.length - 1]!]!;
   return first === last ? `in ${first}` : `${first} to ${last}`;

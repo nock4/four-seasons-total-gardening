@@ -162,6 +162,11 @@ test('hellstrip: low salt-aware plants, Things to check, 3D and the print sheet 
   await expect(page.getByTestId('print-starter')).toContainText(/Winter road salt/);
   await expect(page.getByTestId('print-starter')).toContainText(/Snow piles/);
   await shot(page, 'hellstrip-print');
+  await page.getByRole('button', { name: 'Plant list', exact: true }).click();
+  await expect(page.locator('#print-plants')).toBeFocused();
+  await expect(page.locator('#print-plants')).toBeInViewport();
+  const costs = page.locator('.plist tbody td:last-child').first();
+  expect((await costs.boundingBox())!.x).toBeLessThan(page.viewportSize()!.width);
   if (SHOTS) {
     await page.emulateMedia({ media: 'print' });
     await shot(page, 'hellstrip-print-full', true);

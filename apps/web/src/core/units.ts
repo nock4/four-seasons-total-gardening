@@ -17,6 +17,13 @@ export function fmtLen(m: number, u: UnitSystem): string {
   return `${num(ft, Math.abs(ft) < 10 ? 1 : 0)} ft`;
 }
 
+/** One precision and unit per pair. Keep tenths for small beds. */
+export function fmtDimensions(w: number, d: number, u: UnitSystem): string {
+  const pair = u === 'ft' ? [mToFt(w), mToFt(d)] : [w, d];
+  const digits = Math.max(...pair) >= 10 ? 0 : 1;
+  return `${pair.map((n) => num(n, n < 1 ? 1 : digits)).join(' × ')} ${u}`;
+}
+
 /** "1,240 sq ft" or "115 m²". */
 export function fmtArea(m2: number, u: UnitSystem): string {
   if (u === 'm') return `${num(m2, m2 < 10 ? 1 : 0)} m²`;

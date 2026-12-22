@@ -355,9 +355,6 @@ export function FirstRun() {
                 <h1 class="fr-title fr-size" data-testid="fr-size">
                   {bedSizeText(bed)}
                 </h1>
-                <p class="fr-lede small">
-                  Drag a corner to resize the bed or the middle to move it.
-                </p>
               </>
             ) : (
               <p class="fr-lede small">
@@ -387,7 +384,7 @@ export function FirstRun() {
                 url={photo.url}
                 onPick={(point) => void loadPhoto(shifted(photo.geo, lot.w, point))}
               />
-            )}
+            )}{' '}
             {photo && <PlotPicker apply={usePlot} alternative />}
             {prevBed && (
               <button
@@ -671,11 +668,23 @@ function PlaceMap(props: {
   // drawings show the street below the lot
   const street = photo || props.plotUrl ? 0 : 3;
   const vbH = lot.d + street;
-  // Only explicit pan, pinch, wheel and reset gestures change the camera.
+  // Keep the house in the crop when possible. At distant spots the
+  // whole-photo control doubles as a locator, never moving the pin.
+  function focusBed(b: Box) {
+    const w = Math.min(lot.w, Math.max(2 * (b.x1 - b.x0), 1.4 * (b.y1 - b.y0), lot.w / 16));
+    const axis = (a: number, z: number) => {
+      const center = (a + z - w) / 2,
+        pin = lot.w / 2;
+      const origin = Math.min(pin - w * 0.07, Math.max(pin - w * 0.93, center));
+      return a - origin >= 0.1 * w && origin + w - z >= 0.1 * w ? origin : center;
+    };
+    map.focus(axis(b.x0, b.x1), axis(b.y0, b.y1), w);
+  }
   const map = usePhoto(lot.w, (at) => {
     const b = placeBed(at, lot, lot.house);
     if (bed) props.onReplace(b);
     else props.onBed(b);
+    focusBed(b);
   });
   const zoomed = !!photo && map.view.w < lot.w;
   const view = photo ? map.view : { x: 0, y: 0, w: lot.w, h: vbH };
@@ -691,6 +700,7 @@ function PlaceMap(props: {
     ];
   };
   const down = (e: PointerEvent, kind: 'move' | Corner | 'tap') => {
+    map.stop();
     e.stopPropagation();
     e.preventDefault();
     const at = toPlan(e);
@@ -711,7 +721,15 @@ function PlaceMap(props: {
     props.onBed(
       d.kind === 'move'
         ? moveBed(d.start, [at[0] - d.from[0], at[1] - d.from[1]], lot)
-        : dragCorner(d.start, d.kind, at, lot),
+        : dragCorner(
+            d.start,
+            d.kind,
+            [
+              (d.kind.endsWith('w') ? d.start.x0 : d.start.x1) + at[0] - d.from[0],
+              (d.kind.startsWith('n') ? d.start.y0 : d.start.y1) + at[1] - d.from[1],
+            ],
+            lot,
+          ),
     );
   };
   const up = (e: PointerEvent) => {
@@ -721,11 +739,16 @@ function PlaceMap(props: {
     }
     drag.current = null;
   };
-  // At whole-photo scale a 46px corner target can cover the entire bed.
-  // Leave the centre draggable and let the dots shrink with the bed.
-  const shortSide = bed && photo ? Math.min(bed.x1 - bed.x0, bed.y1 - bed.y0) : Infinity;
-  const r = Math.min(HANDLE_PX / scale, shortSide * 0.45);
-  const dot = Math.min(DOT_PX / scale, shortSide * 0.2);
+  const r = HANDLE_PX / scale;
+  // Shift the invisible targets outward on small drawings. Keep the dots
+  // on the true corners, and resize by displacement, not by finger position.
+  const dx = bed ? Math.max(0, r + 10 / scale - (bed.x1 - bed.x0) / 2) : 0;
+  const dy = bed ? Math.max(0, r + 10 / scale - (bed.y1 - bed.y0) / 2) : 0;
+  const dot = (dx || dy ? 6 : DOT_PX) / scale;
+  const overview = photo && bed && !zoomed;
+  const pinInFrame = [view.x, view.y].every(
+    (p) => Math.abs(p + view.w / 2 - lot.w / 2) < 0.46 * view.w,
+  );
   const corners: [Corner, number, number][] = bed
     ? [
         ['nw', bed.x0, bed.y0],
@@ -741,115 +764,171 @@ function PlaceMap(props: {
         .join('L')}Z`
     : '';
   return (
-    <div
-      style={props.plotUrl ? { maxWidth: `min(100%, ${(55 * lot.w) / lot.d}svh)` } : undefined}
-      class={`fr-map${photo ? ' photo' : ' drawing'}`}
-    >
-      <button
-        type="button"
-        class="fr-keyboard"
-        data-testid="fr-keyboard"
-        onClick={() => {
-          const b = placeBed([lot.w / 2, lot.d * 0.15], lot, lot.house);
-          if (bed) props.onReplace(b);
-          else props.onBed(b);
-        }}
-        onKeyDown={(e) => {
-          if (bed && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
-            e.preventDefault();
-            const dx = e.key === 'ArrowLeft' ? -0.3 : e.key === 'ArrowRight' ? 0.3 : 0;
-            const dy = e.key === 'ArrowUp' ? -0.3 : e.key === 'ArrowDown' ? 0.3 : 0;
-            props.onReplace(moveBed(bed, [dx, dy], lot));
-          }
-        }}
-      >
-        {bed ? 'Reset bed. Use arrow keys to move it.' : 'Place a bed'}
-      </button>
-      <svg
-        ref={svg}
-        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-        class="fr-svg"
-        data-testid="fr-map"
-        role="img"
-        aria-label={bed ? 'Your yard with the new bed' : 'Your yard: tap to place a bed'}
-        onWheel={photo ? map.events.onWheel : undefined}
-        onPointerDown={photo ? map.events.onPointerDown : (e) => down(e, 'tap')}
-        onPointerMove={(e) => {
-          if (photo) map.events.onPointerMove(e);
-          move(e);
-        }}
-        onPointerUp={up}
-        onPointerCancel={(e) => {
-          map.events.onPointerCancel(e);
-          drag.current = null;
-        }}
-      >
-        {photo || props.plotUrl ? (
-          <image
-            href={photo?.url ?? props.plotUrl}
-            x={0}
-            y={0}
-            width={lot.w}
-            height={lot.d}
-            preserveAspectRatio="none"
-          />
-        ) : (
-          <>
-            <rect x={0} y={0} width={lot.w} height={lot.d} class="fr-lawn" />
-            {h && (
-              <>
-                <rect x={h.x0} y={h.y0} width={h.x1 - h.x0} height={h.y1 - h.y0} class="fr-house" />
-                <text x={(h.x0 + h.x1) / 2} y={(h.y0 + h.y1) / 2} class="fr-label">
-                  House
-                </text>
-              </>
-            )}
-            <rect x={0} y={lot.d} width={lot.w} height={street} class="fr-street" />
-            <text x={lot.w / 2} y={lot.d + street / 2} class="fr-label">
-              Street
-            </text>
-          </>
-        )}
-        {photo && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
-        {bed && (
-          <g data-testid="fr-bed">
-            <path d={bedPath} class="fr-bed-halo" style={{ strokeWidth: 6 / scale }} />
-            <path
-              d={bedPath}
-              class="fr-bed"
-              style={{ strokeWidth: 3 / scale }}
-              onPointerDown={(e) => down(e, 'move')}
-            />
-            {(bed.x1 - bed.x0) * scale > 96 && (bed.y1 - bed.y0) * scale > 40 && (
-              <text
-                x={(bed.x0 + bed.x1) / 2}
-                y={(bed.y0 + bed.y1) / 2}
-                class="fr-bed-label"
-                style={{ fontSize: `${13 / scale}px`, strokeWidth: 3 / scale }}
-              >
-                {bedDims(bed)}
-              </text>
-            )}
-            {corners.map(([c, x, y]) => (
-              <g
-                key={c}
-                class="fr-handle"
-                data-testid={`fr-corner-${c}`}
-                onPointerDown={(e) => down(e, c)}
-              >
-                <circle cx={x} cy={y} r={r} class="hit" />
-                <circle cx={x} cy={y} r={dot} class="dot" style={{ strokeWidth: 2 / scale }} />
-              </g>
-            ))}
-          </g>
-        )}
-      </svg>
-      <ScaleBar pxPerM={scale} />
-      {zoomed && (
-        <button type="button" class="fr-whole" onClick={map.reset}>
-          Show whole photo
-        </button>
+    <>
+      {bed && (
+        <p class="fr-lede small">
+          {overview
+            ? 'Tap the bed to edit it or tap a new spot to move it.'
+            : 'Drag a corner to resize the bed or the middle to move it.'}
+        </p>
       )}
-    </div>
+      <div
+        style={props.plotUrl ? { maxWidth: `min(100%, ${(55 * lot.w) / lot.d}svh)` } : undefined}
+        class={`fr-map${photo ? ' photo' : ' drawing'}`}
+      >
+        <button
+          type="button"
+          class="fr-keyboard"
+          data-testid="fr-keyboard"
+          onClick={() => {
+            const b = placeBed([lot.w / 2, lot.d * 0.15], lot, lot.house);
+            if (bed) props.onReplace(b);
+            else props.onBed(b);
+            if (photo) focusBed(b);
+          }}
+          onKeyDown={(e) => {
+            if (bed && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+              e.preventDefault();
+              const dx = e.key === 'ArrowLeft' ? -0.3 : e.key === 'ArrowRight' ? 0.3 : 0;
+              const dy = e.key === 'ArrowUp' ? -0.3 : e.key === 'ArrowDown' ? 0.3 : 0;
+              props.onReplace(moveBed(bed, [dx, dy], lot));
+            }
+          }}
+        >
+          {bed ? 'Reset bed. Use arrow keys to move it.' : 'Place a bed'}
+        </button>
+        <svg
+          ref={svg}
+          viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+          class="fr-svg"
+          data-testid="fr-map"
+          role="img"
+          aria-label={bed ? 'Your yard with the new bed' : 'Your yard: tap to place a bed'}
+          onWheel={photo ? map.events.onWheel : undefined}
+          onPointerDown={photo ? map.events.onPointerDown : (e) => down(e, 'tap')}
+          onPointerMove={(e) => {
+            if (photo) map.events.onPointerMove(e);
+            move(e);
+          }}
+          onPointerUp={up}
+          onPointerCancel={(e) => {
+            map.events.onPointerCancel(e);
+            drag.current = null;
+          }}
+        >
+          {photo || props.plotUrl ? (
+            <image
+              href={photo?.url ?? props.plotUrl}
+              x={0}
+              y={0}
+              width={lot.w}
+              height={lot.d}
+              preserveAspectRatio="none"
+            />
+          ) : (
+            <>
+              <rect x={0} y={0} width={lot.w} height={lot.d} class="fr-lawn" />
+              {h && (
+                <>
+                  <rect
+                    x={h.x0}
+                    y={h.y0}
+                    width={h.x1 - h.x0}
+                    height={h.y1 - h.y0}
+                    class="fr-house"
+                  />
+                  <text x={(h.x0 + h.x1) / 2} y={(h.y0 + h.y1) / 2} class="fr-label">
+                    House
+                  </text>
+                </>
+              )}
+              <rect x={0} y={lot.d} width={lot.w} height={street} class="fr-street" />
+              <text x={lot.w / 2} y={lot.d + street / 2} class="fr-label">
+                Street
+              </text>
+            </>
+          )}
+
+          {bed && (
+            <g data-testid="fr-bed">
+              <path
+                d={bedPath}
+                class="fr-bed-halo"
+                style={{ strokeWidth: (photo ? 8 : 6) / scale }}
+              />
+              <path
+                d={bedPath}
+                class="fr-bed"
+                style={{ strokeWidth: 3 / scale }}
+                onPointerDown={(e) => {
+                  if (overview) {
+                    e.stopPropagation();
+                    focusBed(bed);
+                  } else down(e, 'move');
+                }}
+              />
+              {!photo && (bed.x1 - bed.x0) * scale > 96 && (bed.y1 - bed.y0) * scale > 40 && (
+                <text
+                  x={(bed.x0 + bed.x1) / 2}
+                  y={(bed.y0 + bed.y1) / 2}
+                  class="fr-bed-label"
+                  style={{ fontSize: `${13 / scale}px`, strokeWidth: 3 / scale }}
+                >
+                  {bedDims(bed)}
+                </text>
+              )}
+              {!overview &&
+                corners.map(([c, x, y]) => (
+                  <g
+                    key={c}
+                    class="fr-handle"
+                    data-testid={`fr-corner-${c}`}
+                    onPointerDown={(e) => down(e, c)}
+                  >
+                    <circle
+                      cx={x + (c.endsWith('w') ? -dx : dx)}
+                      cy={y + (c.startsWith('n') ? -dy : dy)}
+                      r={r}
+                      class="hit"
+                    />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={dot}
+                      class="dot"
+                      style={{ pointerEvents: 'all', strokeWidth: 2 / scale }}
+                    />
+                  </g>
+                ))}
+            </g>
+          )}
+          {photo && pinInFrame && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
+        </svg>
+        <ScaleBar pxPerM={scale} />
+        {photo && (zoomed || bed) && (
+          <button
+            type="button"
+            class="fr-whole"
+            onClick={() => (overview ? focusBed(bed) : map.reset())}
+          >
+            {!pinInFrame && bed && (
+              <svg aria-hidden="true" width="54" height="54" viewBox={`0 0 ${lot.w} ${lot.d}`}>
+                <image href={photo.url} width={lot.w} height={lot.d} />
+                <rect
+                  x={bed.x0}
+                  y={bed.y0}
+                  width={bed.x1 - bed.x0}
+                  height={bed.y1 - bed.y0}
+                  stroke="white"
+                  fill="black"
+                />
+                <Pin at={[lot.w / 2, lot.d / 2]} r={lot.w / 13} />
+              </svg>
+            )}
+            {overview ? 'Zoom to bed' : bed ? 'Whole photo' : 'Show whole photo'}
+          </button>
+        )}
+      </div>
+    </>
   );
 }

@@ -119,6 +119,16 @@ export function PrintSheet() {
           Get the ground ready
         </button>
         <button onClick={() => setState({ dialog: 'phases' })}>Phase plan</button>
+        <button
+          class="link"
+          onClick={() => {
+            const heading = document.getElementById('print-plants');
+            heading?.focus({ preventScroll: true });
+            heading?.scrollIntoView({ block: 'center' });
+          }}
+        >
+          Plant list
+        </button>
         <BuyLink />
       </div>
       <section class="sheet plan-page">
@@ -158,7 +168,7 @@ export function PrintSheet() {
           ))}
         </ul>
         {filter}
-        <h2 class="shopping-title">
+        <h2 class="shopping-title" id="print-plants" tabIndex={-1}>
           Plant list{phase && ' · Year ' + phase.year + ' · ' + phase.count + ' plants'}
         </h2>
         <ShoppingNote />
@@ -319,12 +329,12 @@ function PlantTable({ rows, u }: { rows: ListRow[]; u: 'ft' | 'm' }) {
               </strong>{' '}
               <em>{r.latin}</em>
             </td>
-            <td>{LAYER[r.layer]}</td>
-            <td class="n">
+            <td data-label="Use">{LAYER[r.layer]}</td>
+            <td data-label="Height" class="n">
               {fmtFtIn(r.height, u)}
               {r.estimate ? ' est.' : ''}
             </td>
-            <td>
+            <td data-label="Bloom">
               {r.months.length ? (
                 <>
                   <span class="bloom-dot" style={{ background: r.bloomColour }} />{' '}
@@ -334,12 +344,14 @@ function PlantTable({ rows, u }: { rows: ListRow[]; u: 'ft' | 'm' }) {
                 'foliage'
               )}
             </td>
-            <td class="n">{r.bulb ? `${fmtFtIn(0.1, u)} in a cluster` : fmtFtIn(r.spacing, u)}</td>
-            <td class="n">
+            <td data-label="Spacing" class="n">
+              {r.bulb ? `${fmtFtIn(0.1, u)} in a cluster` : fmtFtIn(r.spacing, u)}
+            </td>
+            <td data-label="How many" class="n">
               {r.bulb ? `${r.count} groups (${r.buy} plants)` : r.buy.toLocaleString('en-US')}
               {r.per === 'each' || r.per === 'plug' ? '' : ` ${r.per}${r.buy === 1 ? '' : 's'}`}
             </td>
-            <td class="n">
+            <td data-label="Cost" class="n">
               {money(r.low)}–{money(r.high)}
             </td>
           </tr>

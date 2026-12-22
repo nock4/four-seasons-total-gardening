@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { fmtLen, localizeMessage } from '../core/units';
+import { fmtDimensions, localizeMessage } from '../core/units';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Project } from '@fstg/schemas';
 import { decodeLink, type Payload } from '../core/links';
@@ -234,7 +234,7 @@ function LinkPreview({
               : `Plants: ${preview.diff.plants.join(' → ')}`}
             {plan &&
               request?.lot &&
-              ` · ${request.lot.map((length) => fmtLen(length, preview.units)).join(' × ')}`}
+              ` · ${fmtDimensions(request.lot[0], request.lot[1], preview.units)}`}
           </strong>
           {preview.key.map((e) => (
             <div class="link-key">
