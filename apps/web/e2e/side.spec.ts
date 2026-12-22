@@ -40,6 +40,7 @@ for (const garden of ['demo', 'showcase'])
       await expect(first).not.toContainText('~');
       await expect(first).toContainText(month === '1' ? 'standing' : demo ? 'green' : 'in bloom');
       await expect(first).toContainText(/ft( \d+ in)? from A/);
+      if (!demo) await expect(first).toContainText('2 ft 6 in at maturity');
       if (demo)
         await expect(map.locator('.side-canopy').first()).toHaveAttribute(
           'fill',
@@ -67,12 +68,15 @@ for (const garden of ['demo', 'showcase'])
     if (!demo && info.project.name === 'phone') {
       const window = page.locator('.side-window');
       const initial = await window.getAttribute('x');
+      expect(Number(initial)).toBeCloseTo(0);
       const art = (await page.locator('.side-art').boundingBox())!;
       await page.mouse.move(art.x + 190, art.y + 120);
       await page.mouse.down();
       await page.mouse.move(art.x + 80, art.y + 120, { steps: 4 });
       await page.mouse.up();
       await expect(window).not.toHaveAttribute('x', initial!);
+      if (process.env.SIDE_SHOTS)
+        await page.screenshot({ path: `${process.env.SIDE_SHOTS}/pan.png`, scale: 'css' });
       await page.getByRole('button', { name: 'Fit', exact: true }).click();
       await expect(window).toHaveCount(0);
       if (process.env.SIDE_SHOTS)

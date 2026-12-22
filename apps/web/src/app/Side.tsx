@@ -3,7 +3,7 @@ import { bbox, months, objectFootprint } from '@fstg/engine';
 import type { Vec2 } from '@fstg/schemas';
 import { fitProfile, profile, seasonalHeight, transect } from '../core/profile';
 import { plantKey } from '../core/key';
-import { fmtFtIn, fmtLen, plural } from '../core/units';
+import { fmtFtIn, plural } from '../core/units';
 import { ctx, setState, speciesById, useStore } from './store';
 import { drawSide, scenes, exportSide } from './sideArt';
 import { useSideZoom } from './sideZoom';
@@ -36,7 +36,7 @@ export function Side() {
     const height = el.clientHeight - 101;
     const fit = fitProfile(view, width, height);
     zoom.open(
-      width < 715 && view.items.length * 26 > width
+      width < 715 && view.items.length > 15 && view.items.length * 26 > width
         ? Math.min(6, Math.max(1, Math.min(96, height / fit.top) / fit.scale))
         : 1,
     );
@@ -199,7 +199,7 @@ export function Side() {
   );
   const overview = view && zoom.frame.zoom > 1 ? fitProfile(view, 1000, Infinity) : null;
   const active = view?.gaps[gap];
-  const length = (m: number) => fmtLen(m, units);
+  const length = (m: number) => fmtFtIn(m, units);
   const count = view?.items.length ?? 0;
   const unknown = view?.items.filter((t) => t.state === 'unknown').length;
   return (

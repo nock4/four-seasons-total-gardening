@@ -3,7 +3,7 @@ import { contextFromPack } from '@fstg/engine';
 import { objects, rules, species, styles } from '@fstg/region-us-mi-se';
 import type { Project } from '@fstg/schemas';
 import demo from '../src/demo-yard.json';
-import { labelRail } from '../src/app/sideArt';
+import { labelRail } from '../src/app/sideRail';
 import { seasonalHeight, profile, profileState, fitProfile, type Cut } from '../src/core/profile';
 const ctx = contextFromPack(species, rules, styles, objects);
 const plants = new Map(species.map((s) => [s.id, s]));
@@ -82,7 +82,7 @@ it('never labels a missing or collapsed winter plant with a current height', () 
   expect(describe('swamp-milkweed')).toBe('standing, ~1 m');
   expect(describe('red-maple')).toBe('bare, ~1 m');
 });
-it('fans coincident crossings into one bounded rail without shared leaders', () => {
+it('keeps coincident numbers distinct and groups overflow without losing crossings', () => {
   const items = Array.from({ length: 100 }, (_, i) => ({
     left: i * 0.1,
     right: i * 0.1 + 0.2,
@@ -91,21 +91,33 @@ it('fans coincident crossings into one bounded rail without shared leaders', () 
     kind: 'plant' as const,
     state: 'green' as const,
   }));
-  const { placed, y } = labelRail(
-    { length: 11, month: 7, band: 1, items, gaps: [] },
-    (m) => m * 30,
+  const view = { length: 11, month: 7, band: 1, items, gaps: [] };
+  const groups = labelRail(view, (m) => m * 30, 30, 300, 180);
+  expect(groups[0]!.text).toBe('1–17');
+  expect(groups.flatMap((g) => g.ends.map((t) => t.number))).toEqual(items.map((_, i) => i + 1));
+  for (let n = 1; n <= 15; n++) {
+    const crossings = items.slice(0, n).map(() => items[0]!);
+    const placed = labelRail({ ...view, items: crossings }, (m) => m * 30, 30, 260, 180);
+    expect(placed.map((l) => l.text)).toEqual(crossings.map((_, i) => String(i + 1)));
+    expect(new Set(placed.map((l) => l.y)).size).toBeLessThanOrEqual(2);
+    for (const [i, l] of placed.entries()) {
+      expect(l.at).toBeGreaterThanOrEqual(0);
+      expect(l.at).toBeLessThanOrEqual(260);
+      for (const prev of placed.slice(0, i))
+        expect(Math.hypot(l.at - prev.at, l.y - prev.y)).toBeGreaterThan(20);
+    }
+  }
+  const patch = { ...items[0]!, kind: 'patch' as const, right: 4, spread: 1 };
+  const visible = labelRail(
+    { ...view, items: [items[0]!, patch] },
+    (m) => m * 30 - 85,
     30,
     300,
     180,
   );
-  expect(y).toBe(-56);
-  expect(placed.length).toBeGreaterThan(9);
-  for (const [i, l] of placed.entries()) {
-    expect(l.at).toBeGreaterThanOrEqual(i ? placed[i - 1]!.at + 26 : 0);
-    expect(l.at).toBeLessThanOrEqual(300);
-    expect(Math.abs(l.at - l.anchor)).toBeLessThanOrEqual(13);
-    if (i) expect(l.anchor).toBeGreaterThan(placed[i - 1]!.anchor);
-  }
+  expect(visible).toEqual([
+    { text: '2', at: 20, y: -56, ends: [{ number: 2, anchor: 20, tip: -30 }] },
+  ]);
 });
 it('distinguishes missing records from winter evidence and bloom', () => {
   for (const [id, state] of [
