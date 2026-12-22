@@ -94,6 +94,7 @@ export interface BuildOptions {
   maxPerMatrix?: number;
   triangleBudget?: number;
   scenery?: boolean;
+  snow?: boolean;
   lightDirection?: THREE.Vector3;
   houseHeight?: number;
   extras?: ExtraModels;
@@ -576,7 +577,11 @@ export function buildYard(
     ...(opts.triangleBudget ? { triangleBudget: opts.triangleBudget } : {}),
   };
   const day = SEASON_DAY[season];
-  const colours = GROUND_COLOURS[season];
+  // Only horizontal ground surfaces. Winter represents January in this view.
+  const colours =
+    opts.snow && season === 'winter'
+      ? { lot: '#e6e8ea', lawn: '#dedfdb', bed: '#d2cfca' }
+      : GROUND_COLOURS[season];
   const group = new THREE.Group();
   group.name = 'yard';
   const site = project.site;

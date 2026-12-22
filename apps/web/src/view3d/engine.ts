@@ -32,6 +32,7 @@ export interface Look {
   age: Age;
   quality: QualityName;
   scenery?: boolean;
+  snow?: boolean;
   weeds: boolean;
 }
 
@@ -259,6 +260,7 @@ export class Viewer {
       prev.age !== look.age ||
       prev.quality !== look.quality ||
       prev.scenery !== look.scenery ||
+      prev.snow !== look.snow ||
       prev.weeds !== look.weeds
     )
       void this.rebuild();
@@ -384,6 +386,7 @@ export class Viewer {
       age: this.look.age,
       quality: QUALITY[this.look.quality],
       scenery: this.look.scenery,
+      snow: this.look.snow,
       lightDirection: this.direction,
       extras: this.extras,
     });
