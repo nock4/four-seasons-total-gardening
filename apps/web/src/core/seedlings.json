@@ -2,8 +2,29 @@
   "schema": "fstg.photo-credits",
   "version": 1,
   "packId": "us-mi-se",
-  "generated": "2026-12-19",
+  "generated": "2026-12-21",
   "photos": {
+    "seedling-cornus-alternifolia": [
+      {
+        "role": "primary",
+        "file": "seedling-cornus-alternifolia/1.webp",
+        "thumb": "seedling-cornus-alternifolia/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Pagoda dogwood (Cornus alternifolia)",
+        "author": "Superior National Forest",
+        "credit": "Cornus alternifolia 1-jgreenlee, Superior National Forest (cropped and resized)",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "Wikimedia Commons",
+        "dataset": "wikimedia-commons-photos",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornus_alternifolia_1-jgreenlee_(5097473495).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Cornus_alternifolia_1-jgreenlee_%285097473495%29.jpg",
+        "retrieved": "2026-12-21",
+        "sha256": "fb3b5c6ccc2e170c746b955df6d7c09af75727a0c27b714b3745fe08e0bb6ba1",
+        "thumbSha256": "665ff1d9255bb13727f81dd66c6b899849829c1d4e3a3e472172ab5e9637687c"
+      }
+    ],
     "seedling-echinacea-purpurea": [
       {
         "role": "primary",

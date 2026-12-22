@@ -191,10 +191,8 @@ export function Guide({ beds, open }: { beds: Beds; open: () => void }) {
         What I planted where
       </button>
       {[...plants.values()].map((g) => {
-        const photo =
-          g.latin === 'Echinacea purpurea'
-            ? credits.photos['seedling-echinacea-purpurea'][0]
-            : undefined;
+        const key = `seedling-${g.latin.toLowerCase().replaceAll(' ', '-')}`;
+        const photo = credits.photos[key as keyof typeof credits.photos]?.[0];
         return (
           <div class="plant-row">
             <strong>
@@ -216,7 +214,7 @@ export function Guide({ beds, open }: { beds: Beds; open: () => void }) {
                   alt={`${photo.alt} seedling`}
                 />
                 <figcaption>
-                  <a href={photo.sourceUrl}>{photo.author}</a> ·{' '}
+                  <a href={photo.sourceUrl}>{photo.credit}</a> ·{' '}
                   <a href={photo.licenseUrl}>{photo.license}</a> · checked Dec 2026
                 </figcaption>
               </figure>
