@@ -1,35 +1,996 @@
 {
-  "little-bluestem": {
-    "july": "#638571",
-    "source": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
-    "holdBloom": "#cda272",
-    "greenMonths": [8],
-    "estimate": true
+  "colours": {
+    "green": "#587740",
+    "fresh green": "#749547",
+    "dark green": "#395d38",
+    "light green": "#82a556",
+    "blue-green": "#638571",
+    "gray-green": "#778866",
+    "yellow-green": "#94a449",
+    "red": "#b8322a",
+    "burgundy": "#913948",
+    "reddish bronze": "#996349",
+    "copper": "#b68e68",
+    "orange": "#c57830",
+    "yellow": "#d6aa3a",
+    "purple": "#824765",
+    "tan": "#bf9f70",
+    "straw brown": "#b09660"
   },
-  "prairie-dropseed": {
-    "july": "#658442",
-    "source": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
-    "holdBloom": "#e5d995",
-    "greenMonths": [8],
-    "estimate": true
-  },
-  "red-maple": {
-    "july": "#487344",
-    "source": "https://plants.ces.ncsu.edu/plants/acer-rubrum/",
-    "holdBloom": "#526e50"
-  },
-  "ninebark": {
-    "july": "#597541",
-    "source": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
-    "holdBloom": "#70936a"
-  },
-  "pagoda-dogwood": {
-    "july": "#395d38",
-    "source": "https://plants.ces.ncsu.edu/plants/cornus-alternifolia/"
-  },
-  "golden-alexanders": {
-    "july": "#65883e",
-    "estimate": true,
-    "greenMonths": [5, 6]
+  "plants": {
+    "american-elderberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/sambucus-canadensis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "american-hazelnut": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/corylus-americana/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "american-highbush-cranberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/viburnum-trilobum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "american-hophornbeam": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/ostrya-virginiana/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "american-plum": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/prunus-americana/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "american-smoketree": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/cotinus-obovatus/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "american-witch-hazel": {
+      "sources": [
+        "https://www.canr.msu.edu/news/native_plants_for_michigan_landscapes_shrubs",
+        "https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "arrowwood-viburnum": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/viburnum-dentatum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "big-leaved-aster": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "black-chokeberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/aronia-melanocarpa/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "red"
+      },
+      "dormant": 11
+    },
+    "black-raspberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/rubus-occidentalis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "blackeyed-susan": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "blue-flag-iris": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/iris-versicolor/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "blue-vervain": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/verbena-hastata/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "bluejoint": {
+      "sources": ["https://www.minnesotawildflowers.info/grass-sedge-rush/canada-bluejoint"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "boneset": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "bottlebrush-grass": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/elymus-hystrix/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "gray-green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "bristleleaf-sedge": {
+      "sources": [
+        "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=279734"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "butterfly-milkweed": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "buttonbush": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "canada-wildrye": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/elymus-canadensis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "cardinal-flower": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/lobelia-cardinalis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "chokecherry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/prunus-virginiana/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "orange"
+      },
+      "dormant": 11
+    },
+    "christmas-fern": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/"],
+      "estimate": true,
+      "habit": "evergreen",
+      "green": "dark green",
+      "greenMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "fall": {},
+      "dormant": null
+    },
+    "cinnamon-fern": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/osmundastrum-cinnamomeum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "common-blue-violet": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/viola-sororia/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "common-milkweed": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/asclepias-syriaca/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "creeping-juniper": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/juniperus-horizontalis/"],
+      "estimate": true,
+      "habit": "evergreen",
+      "green": "blue-green",
+      "greenMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "fall": {},
+      "dormant": null
+    },
+    "culvers-root": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/veronicastrum-virginicum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "eastern-redbud": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/cercis-canadensis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "fox-sedge": {
+      "sources": ["https://illinoiswildflowers.info/grasses/plants/brfx_sedge.htm"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "foxglove-beardtongue": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/penstemon-digitalis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "fragrant-sumac": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/rhus-aromatica/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "golden-alexanders": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/zizia-aurea/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "gray-dogwood": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/cornus-racemosa/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11,
+      "basis": "Gray dogwood in the C. racemosa sense, not southern stiff dogwood."
+    },
+    "grays-sedge": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/carex-grayi/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "great-blue-lobelia": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/lobelia-siphilitica/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "light green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "hairy-beardtongue": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/penstemon-hirsutus/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "heart-leaved-aster": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "june-grass": {
+      "sources": [
+        "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285326"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "kinnikinnick": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/"],
+      "estimate": true,
+      "habit": "evergreen",
+      "green": "dark green",
+      "greenMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 12],
+      "fall": {
+        "10": "burgundy",
+        "11": "burgundy"
+      },
+      "dormant": null
+    },
+    "lance-leaved-coreopsis": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/coreopsis-lanceolata/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "little-bluestem": {
+      "sources": [
+        "https://www.canr.msu.edu/news/starting-a-grasses-and-sedges-garden",
+        "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "reddish bronze",
+        "11": "reddish bronze"
+      },
+      "dormant": 12
+    },
+    "lowbush-blueberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/vaccinium-angustifolium/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "marginal-woodfern": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/dryopteris-marginalis/"],
+      "estimate": true,
+      "habit": "evergreen",
+      "green": "blue-green",
+      "greenMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "fall": {},
+      "dormant": null
+    },
+    "marsh-blazing-star": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/liatris-spicata/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "michigan-lily": {
+      "sources": ["https://www.minnesotawildflowers.info/flower/michigan-lily"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {},
+      "dormant": 10,
+      "basis": "Leaf photograph"
+    },
+    "nannyberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/viburnum-lentago/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "purple"
+      },
+      "dormant": 11
+    },
+    "new-england-aster": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "new-jersey-tea": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/ceanothus-americanus/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "ninebark": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "nodding-onion": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/allium-cernuum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "northern-bush-honeysuckle": {
+      "sources": [
+        "https://www.canr.msu.edu/news/native_plants_for_michigan_landscapes_shrubs",
+        "https://www.minnesotawildflowers.info/shrub/bush-honeysuckle"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "reddish bronze"
+      },
+      "dormant": 11
+    },
+    "northern-white-cedar": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/thuja-occidentalis/"],
+      "estimate": true,
+      "habit": "evergreen",
+      "green": "green",
+      "greenMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "fall": {},
+      "dormant": null
+    },
+    "orange-coneflower": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/rudbeckia-fulgida/"],
+      "estimate": true,
+      "habit": "semi-evergreen",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "oswego-tea": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/monarda-didyma/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "pagoda-dogwood": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/cornus-alternifolia/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "paper-birch": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/betula-papyrifera/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "pawpaw": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/asimina-triloba/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "pennsylvania-sedge": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/carex-pensylvanica/"],
+      "estimate": true,
+      "habit": "semi-evergreen",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "prairie-alumroot": {
+      "sources": ["https://www.minnesotawildflowers.info/flower/prairie-alumroot"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11,
+      "basis": "Leaf photograph"
+    },
+    "prairie-dropseed": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "orange",
+        "11": "copper"
+      },
+      "dormant": 12
+    },
+    "prairie-smoke": {
+      "sources": ["https://www.minnesotawildflowers.info/flower/prairie-smoke"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11,
+      "basis": "Leaf photograph"
+    },
+    "rattlesnake-master": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/eryngium-yuccifolium/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "red-maple": {
+      "sources": [
+        "https://www.canr.msu.edu/news/early_fall_color_in_trees_and_shrubs_may_be_a_sign_of_stress",
+        "https://plants.ces.ncsu.edu/plants/acer-rubrum/"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "red"
+      },
+      "dormant": 11
+    },
+    "red-osier-dogwood": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/cornus-sericea/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "rough-blazing-star": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/liatris-aspera/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "sensitive-fern": {
+      "sources": ["https://www.minnesotawildflowers.info/fern/sensitive-fern"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "serviceberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/amelanchier-laevis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "showy-goldenrod": {
+      "sources": ["https://www.minnesotawildflowers.info/flower/showy-goldenrod"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11,
+      "basis": "Leaf photograph"
+    },
+    "sky-blue-aster": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/symphyotrichum-oolentangiense/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "smooth-aster": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "smooth-wild-rose": {
+      "sources": ["https://www.minnesotawildflowers.info/shrub/smooth-wild-rose"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "soft-rush": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/juncus-effusus/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "solomons-seal": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/polygonatum-pubescens/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "southern-blue-flag": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/iris-virginica/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "spotted-joe-pye": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/eutrochium-maculatum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "swamp-milkweed": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/asclepias-incarnata/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "sweet-black-eyed-susan": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "switchgrass": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/panicum-virgatum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "blue-green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow",
+        "11": "tan"
+      },
+      "dormant": 12
+    },
+    "tamarack": {
+      "sources": [
+        "https://www.canr.msu.edu/news/introducing_michigans_fall_color_lineup",
+        "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=284985"
+      ],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "trout-lily": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/erythronium-americanum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5],
+      "fall": {},
+      "dormant": 6
+    },
+    "tussock-sedge": {
+      "sources": [
+        "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=279745"
+      ],
+      "estimate": true,
+      "habit": "semi-evergreen",
+      "green": "yellow-green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {
+        "11": "straw brown"
+      },
+      "dormant": 12
+    },
+    "twoleaf-miterwort": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/mitella-diphylla/"],
+      "estimate": true,
+      "habit": "semi-evergreen",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "virginia-creeper": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "red"
+      },
+      "dormant": 11
+    },
+    "virginia-mountain-mint": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/pycnanthemum-virginianum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "wild-bergamot": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/monarda-fistulosa/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "gray-green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "wild-columbine": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "wild-geranium": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/geranium-maculatum/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "wild-ginger": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/asarum-canadense/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "wild-mint": {
+      "sources": ["https://www.minnesotawildflowers.info/flower/wild-mint"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11,
+      "basis": "Leaf photograph; see the North American naming note under M. arvensis."
+    },
+    "wild-strawberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/fragaria-virginiana/"],
+      "estimate": true,
+      "habit": "semi-evergreen",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "winterberry": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/ilex-verticillata/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "woodland-phlox": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/phlox-divaricata/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "yellow-birch": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/betula-alleghaniensis/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "zigzag-goldenrod": {
+      "sources": ["https://www.minnesotawildflowers.info/flower/zigzag-goldenrod"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11,
+      "basis": "Leaf photograph"
+    }
   }
 }

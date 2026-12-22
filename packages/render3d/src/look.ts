@@ -51,43 +51,66 @@ export function plantHeight(s: Species, age: Age) {
   return growth(s, age).height;
 }
 
-const swatches: Record<string, { july: string; holdBloom?: string; greenMonths?: number[] }> =
-  foliage;
-
 /** Resolve evidence once per species, not per plug. Unknown is a grey silhouette. */
 export function monthLook(s: Species, month: number) {
   const snapshot = s.seasons.find((x) => x.month === month)?.look;
   const winter = month === 1 || month === 2 || month === 12;
   const interest = winter ? s.appearance.winterInterest : undefined;
   const inBloom = s.bloom.months.includes(month);
-  const entry = swatches[s.id];
-  const flower = inBloom && entry?.holdBloom !== s.bloom.colour ? s.bloom.colour : null;
+  const flower = inBloom ? s.bloom.colour : null;
+  const plants: Record<
+    string,
+    { green: string; greenMonths: number[]; fall: Record<number, string>; dormant: number | null }
+  > = foliage.plants;
+  const colours: Record<string, string> = foliage.colours;
+  const entry = plants[s.id];
+  // The first green month is leaf-out. A fall blade can persist after summer green.
+  const green = entry?.greenMonths.includes(month);
+  const fall = entry?.fall[month];
+  const dormant = !!entry && !green && !fall;
+  const woody = isWoody(s);
   const bare =
     snapshot === 'bare' ||
     snapshot === 'collapsed' ||
-    (winter && !snapshot && isWoody(s) && !s.form.evergreen);
+    (woody && (entry ? dormant : winter && !snapshot && !s.form.evergreen));
   const heads =
     !bare && !inBloom && (snapshot === 'seedheads' || interest === 'standing stems and seed heads');
-  const standing = heads || snapshot === 'dormant-standing';
-  const green = entry?.greenMonths?.includes(month);
+  const standing =
+    heads ||
+    snapshot === 'dormant-standing' ||
+    (dormant &&
+      !bare &&
+      entry.dormant !== null &&
+      month >= entry.dormant &&
+      month === 11 &&
+      s.seasons.some((x) => x.month === 1 && x.look === 'dormant-standing'));
   const leafy =
-    !bare &&
-    !standing &&
-    (green ||
-      snapshot === 'leafy' ||
-      snapshot === 'evergreen' ||
-      (snapshot === 'flowering' && inBloom) ||
-      s.form.evergreen ||
-      interest === 'evergreen foliage');
-  const leaf = leafy
-    ? ((month === 7 || green ? entry?.july : undefined) ?? (winter ? '#3e593a' : '#587740'))
-    : null;
+    snapshot === 'leafy' ||
+    snapshot === 'evergreen' ||
+    (snapshot === 'flowering' && inBloom) ||
+    s.form.evergreen ||
+    interest === 'evergreen foliage';
+  const spring = month <= 5 && entry?.dormant != null && entry.green === 'green';
+  const swatch = fall ?? (green ? (spring ? 'fresh green' : entry.green) : undefined);
+  const leaf =
+    bare || standing
+      ? null
+      : swatch
+        ? (colours[swatch] ?? null)
+        : !entry && leafy
+          ? winter
+            ? '#3e593a'
+            : '#587740'
+          : null;
   // A warmer neutral for missing March observations. Do not infer standing
   // stems, copper leaves or seed heads from the January snapshot.
   const unknown = month === 3 ? '#a08b71' : '#88877c';
-  const tint = leaf ?? (standing || bare ? s.appearance.winterColour : unknown);
+  // Flattened spring litter is a ground material, not the standing winter plant.
+  const litter = !woody && (bare || ((winter || dormant) && !leaf && !standing && !inBloom));
+  const material = litter && month === 3 ? foliage.colours.tan : s.appearance.winterColour;
+  const tint = leaf ?? (standing || bare || dormant ? material : unknown);
   return {
-    litter: !isWoody(s) && (bare || (winter && !leaf && !standing && !inBloom)),
+    litter,
     inBloom,
     flower,
     heads,
