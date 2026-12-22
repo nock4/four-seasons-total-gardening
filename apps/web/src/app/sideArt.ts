@@ -1,7 +1,7 @@
 import { months } from '@fstg/engine';
 import { fitProfile, type Profile, type Silhouette } from '../core/profile';
 import { fmtLen, type UnitSystem } from '../core/units';
-import { darker } from '../core/key';
+import { grain, herb } from './sidePaper';
 
 type Brush = CanvasRenderingContext2D;
 const ink = '#3a3530',
@@ -13,7 +13,9 @@ function shape(c: Brush, d: string, colour: string) {
 }
 const crown =
   'M-50 -36Q-51 -52 -41 -54Q-47 -70 -28 -74Q-28 -91 -10 -88Q-2 -100 17 -90Q34 -91 34 -74Q50 -73 46 -56Q56 -42 39 -34L20 -30L4 -34L-22 -29Z';
-function woods(c: Brush, w: number, h: number, scene: number, shift: number) {
+const limbs =
+  'M-4 0L-1 -37L-36 -60L-50 -78L-34 -63L-29 -84L-31 -60L-2 -43L-6 -74L-22 -90L-4 -77L1 -100L0 -73L3 -52L31 -80L37 -97L34 -77L50 -82L31 -76L4 -45L3 -28L5 0Z';
+function woods(c: Brush, w: number, h: number, scene: number, shift: number, month: number) {
   const n = scene === 1 ? 4 : 14;
   c.save();
   c.globalAlpha = 0.16;
@@ -24,8 +26,9 @@ function woods(c: Brush, w: number, h: number, scene: number, shift: number) {
       (scene === 1 ? 0.0026 : 0.00125) * w * (1 + 0.14 * Math.sin(i * 5)),
       h * (0.0078 + 0.0017 * Math.sin(i * 2)),
     );
-    shape(c, crown, i % 2 ? '#788e72' : '#607d77');
-    shape(c, 'M-4 0L-1 -34L-30 -60L0 -40L12 -77L5 -39L35 -54L3 -32L5 0Z', '#514a3d');
+    c.transform(i % 2 ? -1 : 1, 0, Math.sin(i * 3.7) * 0.13, 1, 0, 0);
+    if (month > 3 && month < 11) shape(c, crown, i % 2 ? '#788e72' : '#607d77');
+    shape(c, limbs, '#514a3d');
     c.restore();
   }
   c.restore();
@@ -75,52 +78,16 @@ function sprig(c: Brush, item: Silhouette, w: number, h: number, seed: number) {
       c.restore();
       if (s?.form.kind === 'shrub') shape(c, 'M-45 -42 Q-55 -15 -33 -4L34 -4Q54 -14 42 -50Z', leaf);
     }
-    shape(
-      c,
-      'M-4 0L-1 -37L-36 -60L-50 -78L-34 -63L-29 -84L-31 -60L-2 -43L-6 -74L-22 -90L-4 -77L1 -100L0 -73L3 -52L31 -80L37 -97L34 -77L50 -82L31 -76L4 -45L3 -28L5 0Z',
-      '#65523f',
-    );
-    c.restore();
-    if (state !== 'bloom') {
-      c.restore();
-      return;
-    }
-  }
-  const growing = state === 'bloom' || state === 'green';
-  for (let j = -3; j <= 3; j++) {
-    const x = (w * j) / 7,
-      y = -h * (j === 0 ? 1 : 0.87 - 0.03 * Math.abs(j) + 0.1 * Math.sin(j * 7 + seed));
-    c.strokeStyle = growing ? darker(leaf, 0.25) : darker(winter, 0.32);
-    c.lineWidth = Math.min(2, Math.max(0.7, w / 36));
-    if (!woody) {
-      c.beginPath();
-      c.moveTo(x * 0.22, 0);
-      c.quadraticCurveTo(x * 1.1, y * 0.5, x, y);
-      c.stroke();
-      if (growing) {
-        c.save();
-        c.scale(w / 100, h / 100);
-        const tip = j * 16;
-        c.fillStyle = j % 2 ? leaf : darker(leaf, 0.19);
+    shape(c, limbs, '#65523f');
+    if (state === 'bloom')
+      for (let i = -3; i <= 3; i++) {
+        c.fillStyle = s.bloom.colour;
         c.beginPath();
-        c.moveTo(0, 0);
-        c.quadraticCurveTo(tip * 0.6 - 10, -18, tip, -58 + 12 * Math.sin(seed + j));
-        c.quadraticCurveTo(tip * 0.75 + 8, -12, 0, 0);
+        c.arc(i * 11, -63 + 15 * Math.sin(i + seed), 5, 0, 2 * Math.PI);
         c.fill();
-        c.restore();
       }
-    }
-    if (state === 'bloom' || state === 'seedheads') {
-      const r = Math.min(w * 0.105, h * 0.087);
-      c.fillStyle = state === 'bloom' ? s!.bloom.colour : winter;
-      c.lineWidth = 0.6;
-      c.strokeStyle = ink;
-      c.beginPath();
-      c.ellipse(x, y + r, r, r * 0.8, j * 0.1, 0, Math.PI * 2);
-      c.fill();
-      c.stroke();
-    }
-  }
+    c.restore();
+  } else herb(c, item, w, h, seed);
   c.restore();
 }
 export function drawSide(
@@ -145,7 +112,12 @@ export function drawSide(
   c.font = '14px "Schibsted Grotesk", sans-serif';
   c.textAlign = 'center';
   c.strokeStyle = ink;
-  if (scene) woods(c, w - 36, ground - 36, scene, shift);
+  c.save();
+  c.shadowColor = '#402a1933';
+  c.shadowOffsetX = 4;
+  c.shadowOffsetY = 5;
+  c.shadowBlur = 6;
+  if (scene) woods(c, w - 36, ground - 36, scene, shift, p.month);
   const active = p.gaps[gap];
   if (active) {
     c.fillStyle = '#e6c25477';
@@ -177,8 +149,18 @@ export function drawSide(
       c.restore();
     }
   }
-  c.fillStyle = ink;
-  c.fillRect(0, 0, w - 36, 1.5);
+  c.restore();
+  c.fillStyle = '#765640';
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.lineTo(w - 36, 0);
+  for (let i = w - 36; i >= 0; i -= 6) c.lineTo(i, 11 + Math.sin(i * 17) + Math.cos(i * 0.15));
+  c.lineTo(0, 11);
+  c.fill();
+  c.save();
+  c.translate(-18, -ground);
+  grain(c, w, h);
+  c.restore();
   for (const [i, g] of p.gaps.entries()) {
     c.fillStyle = i === gap ? '#9f6713' : '#d1a93a';
     c.fillRect(x(g.left), 2, (g.right - g.left) * scale, 4);

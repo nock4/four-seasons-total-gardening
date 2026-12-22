@@ -3,7 +3,7 @@ import { contextFromPack } from '@fstg/engine';
 import { objects, rules, species, styles } from '@fstg/region-us-mi-se';
 import type { Project } from '@fstg/schemas';
 import demo from '../src/demo-yard.json';
-import { profile, profileState, fitProfile, type Cut } from '../src/core/profile';
+import { seasonalHeight, profile, profileState, fitProfile, type Cut } from '../src/core/profile';
 const ctx = contextFromPack(species, rules, styles, objects);
 const plants = new Map(species.map((s) => [s.id, s]));
 const cut: Cut = { a: [0, 0], b: [10, 0], band: 0.6, month: 7 };
@@ -58,6 +58,24 @@ it('uses one scale and keeps mature dimensions, opening a gap for collapsed stem
   expect(scale).toBe(50);
   expect(result.gaps).toHaveLength(2);
   expect(profile(p, ctx, plants, { ...cut, month: 1 })!.gaps).toEqual([{ left: 0, right: 10 }]);
+});
+it('never labels a missing or collapsed winter plant with a current height', () => {
+  const describe = (id: string) =>
+    seasonalHeight(
+      {
+        kind: 'plant',
+        height: 1,
+        spread: 1,
+        left: 0,
+        right: 1,
+        state: profileState(plants.get(id), 1),
+      },
+      (n) => `${n} m`,
+    );
+  expect(describe('cardinal-flower')).toBe('died back');
+  expect(describe('missing')).toBe('not known');
+  expect(describe('swamp-milkweed')).toBe('standing, ~1 m');
+  expect(describe('red-maple')).toBe('bare, ~1 m');
 });
 it('distinguishes missing records from winter evidence and bloom', () => {
   for (const [id, state] of [

@@ -1,7 +1,7 @@
 import { useMemo, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { bbox, months, objectFootprint } from '@fstg/engine';
 import type { Vec2 } from '@fstg/schemas';
-import { profile, transect } from '../core/profile';
+import { profile, seasonalHeight, transect } from '../core/profile';
 import { plantKey } from '../core/key';
 import { fmtLen, plural } from '../core/units';
 import { ctx, setState, speciesById, useStore } from './store';
@@ -247,8 +247,12 @@ export function Side() {
                       {t.species?.commonName ??
                         (t.kind === 'house' ? 'House' : t.kind === 'object' ? 'Object' : 'Plant')}
                       {t.kind === 'patch' ? ' patch' : ''}
-                      {t.state === 'collapsed' && ' (collapsed)'}
-                      {t.state === 'unknown' && ' (no seasonal record)'}
+                      {t.state !== 'block' && (
+                        <>
+                          <br />
+                          {months[month - 1]?.slice(0, 3)}: {seasonalHeight(t, length)}
+                        </>
+                      )}
                       {t.species?.toxic.toxic === true && <strong class="hazard"> · Toxic</strong>}
                       {t.species?.cautions?.map((c) => (
                         <small class="hazard"> · {c.text}</small>

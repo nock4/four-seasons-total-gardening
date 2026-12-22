@@ -33,6 +33,20 @@ export function profileState(s: Species | undefined, month: number) {
       : 'stems';
   return state;
 }
+export function seasonalHeight(item: Silhouette, length: (n: number) => string) {
+  const state = item.state;
+  if (state === 'block') return item.height === null ? 'Height not known' : length(item.height);
+  if (state === 'collapsed') return 'died back';
+  if (state === 'unknown') return 'not known';
+  const label = {
+    bloom: 'in bloom',
+    green: 'green',
+    bare: 'bare',
+    stems: 'standing',
+    seedheads: 'standing',
+  }[state];
+  return item.height === null ? label : `${label}, ~${length(item.height)}`;
+}
 export function transect({ a, b, band }: Cut) {
   const dx = b[0] - a[0],
     dy = b[1] - a[1],
