@@ -224,7 +224,7 @@ export interface State {
   beginner: boolean;
 }
 
-export type Season3d = 'spring' | 'summer' | 'fall' | 'winter';
+export type Season3d = 'march' | 'spring' | 'summer' | 'fall' | 'winter';
 export type Age3d = 'year1' | 'year3' | 'mature';
 export type Quality3d = 'auto' | 'low' | 'medium' | 'high';
 

@@ -202,6 +202,7 @@ function limestone(poly: Vec2[], bankShadow: boolean) {
         side: THREE.DoubleSide,
       }),
     );
+    shade.userData.picks = [];
     shade.raycast = () => undefined;
     walk.add(shade);
   }
@@ -720,6 +721,7 @@ export function buildYard(
   const tmpM = new THREE.Matrix4();
   const tmpQ = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
+  const contacts: THREE.Matrix4[] = [];
   const plantAt = (
     s: Species,
     at: Vec2,
@@ -733,6 +735,10 @@ export function buildYard(
     const rng = createRng(seed);
     const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
     const rot = rng.next() * Math.PI * 2;
+    const radius = Math.max(0.11, p.spread * (isWoody(s) ? 0.19 : 0.5));
+    contacts.push(
+      new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(at[0], 0.023, at[1]),
+    );
     drawn++;
     if (!isWoody(s)) {
       let b = batches.get(p);
@@ -775,6 +781,16 @@ export function buildYard(
     lod.name = `plant:${s.id}`;
     pick(lod, info);
     for (const l of lod.levels) pick(l.object, info);
+    // Shadow-only copies never change with camera LOD.
+    if (q.shadows && p.far) {
+      const caster = p.far.clone();
+      caster.position.copy(lod.position);
+      caster.traverse((o) => {
+        o.layers.set(2);
+        o.castShadow = true;
+      });
+      group.add(caster);
+    }
     group.add(lod);
     woodyLods++;
   };
@@ -1028,6 +1044,12 @@ export function buildYard(
       im.receiveShadow = q.shadows;
       im.userData.picks = b.picks;
       im.name = p.object.name;
+      if (q.shadows && p.height >= 0.55 && p.detail) {
+        const caster = im.clone();
+        caster.name = 'shadow';
+        caster.layers.set(2);
+        group.add(caster);
+      } else if (q.shadows && !p.detail && p.height >= 0.55) im.layers.enable(2);
       if (p.detail) {
         const near = new THREE.InstancedMesh(p.detail.geometry, p.detail.material, b.mats.length);
         near.count = 0;
@@ -1046,6 +1068,23 @@ export function buildYard(
     }
   }
 
+  if (contacts.length) {
+    const shade = new THREE.InstancedMesh(
+      new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2),
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { strength: { value: q.shadows ? 0.25 : 0.42 } },
+        vertexShader: `varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+        fragmentShader: `varying vec2 v;uniform float strength;void main(){gl_FragColor=vec4(.085,.06,.04,strength*(1.-smoothstep(.0,1.,dot(v,v))));}`,
+      }),
+      contacts.length,
+    );
+    contacts.forEach((m, i) => shade.setMatrixAt(i, m));
+    shade.userData.picks = [];
+    shade.raycast = () => {};
+    group.add(shade);
+  }
   // ---- objects ----
   for (const o of project.objects) {
     const t = types.get(o.typeId);

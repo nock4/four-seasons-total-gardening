@@ -3,11 +3,13 @@
  * plan editor never downloads three.js / TreeGen until someone opens 3D.
  */
 import * as THREE from 'three';
-import { backlight, eveningSun, skyline } from './evening';
+import { bearing, daylightSky, fitLight, previewSun } from './daylight';
+import { backlight } from './evening';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
 import {
+  MONTH,
   GROUND_COLOURS,
   updatePlants,
   QUALITY,
@@ -31,13 +33,6 @@ export interface Look {
 }
 
 export const EYE = 1.6;
-const SKY: Record<Season, string> = {
-  spring: '#d3e6f0',
-  summer: '#cfe3ef',
-  fall: '#dfe0dc',
-  winter: '#e4e8ec',
-};
-
 /** Cache TreeGen output as plain groups: cloning those is cheap and shares geometry. */
 const plantCache = new Map<string, THREE.Group>();
 const cachedPlant: PlantFactory = (preset, seed, opts) => {
@@ -95,7 +90,11 @@ export class Viewer {
   private sun = new THREE.DirectionalLight('#fff3dc', 2.4);
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
-  private horizon?: ReturnType<typeof skyline>;
+  private sky = daylightSky();
+  private direction = new THREE.Vector3();
+  private golden = false;
+  private refreshes = 0;
+  private shadowTris = 0;
   private gain = { value: 0 };
   private yard: THREE.Group | null = null;
   private highlight = new THREE.Group();
@@ -130,14 +129,13 @@ export class Viewer {
       antialias: q.antialias,
       powerPreference: 'high-performance',
     });
-    this.renderer.shadowMap.enabled = true;
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.sun.shadow.camera.layers.set(2);
+    this.scene.add(this.sky);
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene.add(this.hemi, this.sun, this.sun.target, this.highlight);
-    this.sun.castShadow = true;
-    // enough bias that sun-facing walls don't band (shadow acne), little enough that
-    // plants stay grounded
-    this.sun.shadow.bias = -0.0006;
-    this.sun.shadow.normalBias = 0.06;
     this.ground = new THREE.Mesh(
       new THREE.CircleGeometry(160, 48).rotateX(-Math.PI / 2),
       new THREE.MeshStandardMaterial({ color: GROUND_COLOURS[look.season].lot, roughness: 1 }),
@@ -152,7 +150,7 @@ export class Viewer {
     this.orbit.maxDistance = 140;
     this.camera.rotation.order = 'YXZ';
     this.applyQuality();
-    this.applySeasonSky();
+    this.placeSun();
     canvas.addEventListener('pointerdown', this.onDown);
     canvas.addEventListener('pointermove', this.onMoveP);
     canvas.addEventListener('pointerup', this.onUp);
@@ -177,60 +175,46 @@ export class Viewer {
 
   /**
    * Drive the light from the sun study (azimuth clockwise from north, elevation in degrees;
-   * plan y = south = +z here). Null, or a sun below the horizon, keeps the default
-   * afternoon light.
+   * plan y = south = +z here). Null restores the regional preview.
    */
-  setSun(dir: { azimuth: number; elevation: number } | null): void {
+  setSun(dir: { azimuth: number; elevation: number } | null, golden = false) {
+    if (
+      this.sunDir?.azimuth === dir?.azimuth &&
+      this.sunDir?.elevation === dir?.elevation &&
+      golden === this.golden
+    )
+      return;
+    this.golden = golden;
     this.sunDir = dir;
     this.placeSun();
   }
-
-  private placeSun(): void {
+  private placeSun() {
     const { cx, cz, r } = this.sunFrame;
-    const d = this.sunDir;
-    const evening =
-      this.project?.id === 'demo-prairie' &&
-      this.look.season === 'summer' &&
-      !(d && d.elevation > 1);
-    this.gain.value = evening ? 1 : 0;
-    this.hemi.intensity = evening ? 1.7 : 1.5;
-    if (this.horizon) this.horizon.visible = evening;
-    this.applySeasonSky();
-    this.configureShadows();
-    this.sun.color.set('#fff3dc');
-    if (d && d.elevation > 1) {
-      const az = (d.azimuth * Math.PI) / 180;
-      const el = (d.elevation * Math.PI) / 180;
-      const dist = r * 1.6;
-      this.sun.position.set(
-        cx + Math.sin(az) * Math.cos(el) * dist,
-        Math.sin(el) * dist,
-        cz - Math.cos(az) * Math.cos(el) * dist,
-      );
-    } else {
-      // afternoon sun from the south-west, so shadows fall across the view
-      if (evening) {
-        this.sun.position.set(cx, 0, cz).addScaledVector(eveningSun, r * 1.6);
-        this.sun.color.set('#fffaf1');
-        this.sun.intensity = 2.45;
-        if (!this.horizon) {
-          this.horizon = skyline();
-          this.scene.add(this.horizon);
-        }
-        this.horizon.position.set(cx, 29, cz);
-        this.scene.background = new THREE.Color('#86b5dc');
-        this.scene.fog = new THREE.FogExp2('#d4e3ef', this.camera.position.y > 10 ? 0.006 : 0.019);
-      } else this.sun.position.set(cx - r * 1.0, r * 0.95, cz + r * 0.35);
-    }
-    this.sun.target.position.set(cx, 0, cz);
+    const d = this.sunDir ?? previewSun(MONTH[this.look.season], this.golden);
+    this.direction.copy(bearing(d));
+    const warm = THREE.MathUtils.smoothstep(22 - d.elevation, 0, 17);
+    this.gain.value = warm;
+    this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffbe82'), warm);
+    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 0.6;
+    this.hemi.color.set('#f4f8ff');
+    this.hemi.groundColor.set('#d7cebf');
+    this.hemi.intensity = 1.95 - warm * 0.32;
+    this.sky.material.uniforms.sunPosition!.value = this.direction;
+    this.scene.fog = new THREE.FogExp2(
+      new THREE.Color('#deebf5').lerp(new THREE.Color('#f3decd'), warm),
+      0.008,
+    );
+    (this.ground.material as THREE.MeshStandardMaterial).color.set(
+      GROUND_COLOURS[this.look.season].lot,
+    );
+    fitLight(this.sun, this.direction, cx, cz, r);
+    this.renderer.shadowMap.needsUpdate = true;
   }
-
   setLook(look: Look): void {
     const prev = this.look;
     this.look = look;
     if (prev.quality !== look.quality) this.applyQuality();
     if (prev.season !== look.season) {
-      this.applySeasonSky();
       this.placeSun();
     }
     if (
@@ -269,7 +253,6 @@ export class Viewer {
         this.tour = new THREE.CatmullRomCurve3(mid);
         this.pathTime = 0;
         this.alongPath(0);
-        this.placeSun();
       }
     } else if (m === 'walk') this.enterWalk();
     else this.fitOrbit(true);
@@ -332,8 +315,7 @@ export class Viewer {
     this.resizeObs.disconnect();
     this.orbit.dispose();
     this.sun.shadow.dispose();
-    this.horizon?.material.map?.dispose();
-    if (this.horizon) disposeOwned(this.horizon);
+    disposeOwned(this.sky);
     if (this.yard) disposeOwned(this.yard);
     this.renderer.dispose();
     delete (window as unknown as { __fstg3d?: unknown }).__fstg3d;
@@ -366,14 +348,14 @@ export class Viewer {
     }
     this.yard = built.group;
     const prairie = p.id === 'demo-prairie' && this.look.season === 'summer';
-    const shadows = prairie || QUALITY[this.look.quality].shadows;
+    const shadows = QUALITY[this.look.quality].shadows;
     this.renderer.shadowMap.needsUpdate = true;
     this.yard.traverse((o) => {
       const m = o as THREE.Mesh;
       if (prairie && m.isMesh && !Array.isArray(m.material)) {
         const name = m.material.name;
         if (name === 'seed-spray' || name === 'flower-top' || name === 'basal-grass')
-          backlight(m.material, this.gain);
+          backlight(m.material, this.gain, this.direction);
         // The opaque crowns cast the silhouette, not every fine blade.
         if (name === 'flower-top' || name === 'basal-grass') m.castShadow = true;
       }
@@ -382,7 +364,26 @@ export class Viewer {
         m.receiveShadow = true;
       }
     });
+    // Buildings and site furniture share their visible geometry. Plants use
+    // static proxies on layer 2 instead of the moving near/far batches.
+    this.yard.traverse((o) => {
+      if (!(o instanceof THREE.Mesh) || !o.castShadow) return;
+      if (
+        !(o instanceof THREE.InstancedMesh) &&
+        !(o.parent?.parent instanceof THREE.LOD) &&
+        !(o.parent instanceof THREE.LOD)
+      )
+        o.layers.enable(2);
+      o.onBeforeShadow = () => {
+        this.shadowTris +=
+          ((o.geometry.index?.count ?? o.geometry.attributes.position!.count) / 3) *
+          (o instanceof THREE.InstancedMesh ? o.count : 1);
+      };
+    });
     this.scene.add(this.yard);
+    const b = this.lotBox();
+    this.sunFrame = { cx: b.cx, cz: b.cz, r: Math.max(b.x1 - b.x0, b.z1 - b.z0) };
+    this.placeSun();
     this.stats = {
       ...built.stats,
       buildMs: Math.round(performance.now() - t0),
@@ -440,9 +441,6 @@ export class Viewer {
         : new THREE.Vector3(-0.42, 0.6, 0.85).normalize();
       this.camera.position.set(b.cx + dir.x * dist, dir.y * dist, b.cz + dir.z * dist);
     }
-    const sx = b.x1 - b.x0;
-    const sz = b.z1 - b.z0;
-    const r = Math.max(sx, sz);
     if (this.project?.id === 'demo-prairie' && keepAngle) {
       const distance = Math.max(39, 28 / this.camera.aspect);
       this.camera.position.set(b.cx + distance * 0.22, distance * 0.8, b.cz + distance * 0.6);
@@ -451,16 +449,6 @@ export class Viewer {
       this.camera.position.set(11.5, 4.6, 14.6);
       this.orbit.update();
     }
-    Object.assign(this.sun.shadow.camera, {
-      left: -r * 0.8,
-      right: r * 0.8,
-      top: r * 0.8,
-      bottom: -r * 0.8,
-      far: 200,
-    });
-    this.sun.shadow.camera.updateProjectionMatrix();
-    this.sunFrame = { cx: b.cx, cz: b.cz, r };
-    this.placeSun();
     this.ground.position.x = b.cx;
     this.ground.position.z = b.cz;
     this.orbit.update();
@@ -612,9 +600,11 @@ export class Viewer {
     if (this.mode === 'showcase') this.alongPath(dt);
     else if (this.mode === 'walk') this.stepWalk(dt);
     else this.orbit.update();
-    // From above the distant hedge reads as a planting outside the property.
-    // Keep the plan overview clear of the eye-level scenery.
-    if (this.horizon) this.horizon.visible = this.gain.value > 0 && this.camera.position.y < 10;
+    this.sky.position.copy(this.camera.position);
+    if (this.renderer.shadowMap.enabled && this.renderer.shadowMap.needsUpdate) {
+      this.refreshes++;
+      this.shadowTris = 0;
+    }
     if (this.yard) updatePlants(this.yard, this.camera);
     this.renderer.render(this.scene, this.camera);
     const now = performance.now();
@@ -647,33 +637,13 @@ export class Viewer {
 
   private configureShadows() {
     const q = QUALITY[this.look.quality];
-    const evening = this.gain.value > 0;
-    const size = evening ? (q.name === 'low' ? 1024 : 2048) : q.shadowMap;
-    const shadow = this.sun.shadow;
-    if (shadow.mapSize.x !== size) {
-      shadow.map?.dispose();
-      shadow.map = null;
-      shadow.mapSize.set(size, size);
-    }
-    // Static meadow: camera motion doesn't change the light-space depth map.
-    this.renderer.shadowMap.autoUpdate = !evening;
-    this.renderer.shadowMap.needsUpdate = true;
+    this.sun.shadow.mapSize.setScalar(q.shadowMap);
     this.renderer.shadowMap.enabled = this.sun.castShadow = q.shadows;
-    shadow.radius = evening ? 1.6 : 1;
-    shadow.bias = evening ? -0.00012 : -0.0006;
-    shadow.normalBias = evening ? 0.014 : 0.06;
+    if (!q.shadows) {
+      this.sun.shadow.map?.dispose();
+      this.sun.shadow.map = null;
+    }
   }
-
-  private applySeasonSky() {
-    const c = SKY[this.look.season];
-    this.scene.background = new THREE.Color(c);
-    this.scene.fog = new THREE.Fog(c, 70, 170);
-    (this.ground.material as THREE.MeshStandardMaterial).color.set(
-      GROUND_COLOURS[this.look.season].lot,
-    );
-    this.sun.intensity = this.look.season === 'winter' ? 1.6 : 2.4;
-  }
-
   private hook() {
     return {
       ready: () => !!this.yard,
@@ -698,6 +668,10 @@ export class Viewer {
         yaw: this.yaw,
       }),
       info: () => ({
+        sun: this.direction.toArray(),
+        refreshes: this.refreshes,
+        shadowTris: this.shadowTris,
+        mapSize: this.sun.castShadow ? this.sun.shadow.mapSize.x : 0,
         calls: this.renderer.info.render.calls,
         triangles: this.renderer.info.render.triangles,
         geometries: this.renderer.info.memory.geometries,

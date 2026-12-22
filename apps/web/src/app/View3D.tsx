@@ -17,14 +17,16 @@ import {
 } from './store';
 import type { CamMode, Viewer } from '../view3d/engine';
 
-const SEASONS: Season3d[] = ['spring', 'summer', 'fall', 'winter'];
+const SEASONS: Season3d[] = ['march', 'spring', 'summer', 'fall', 'winter'];
 const SEASON_LABEL: Record<Season3d, string> = {
+  march: 'March',
   spring: 'Spring (May)',
   summer: 'Summer (July)',
   fall: 'Fall (October)',
   winter: 'Winter (January)',
 };
 const SEASON_SHORT: Record<Season3d, string> = {
+  march: 'Mar',
   spring: 'May',
   summer: 'July',
   fall: 'Oct',
@@ -54,6 +56,7 @@ export function View3D() {
   const viewer = useRef<Viewer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'nogl' | 'error'>('loading');
   const [mode, setMode] = useState<CamMode>('orbit');
+  const [golden, setGolden] = useState(false);
   const [busy, setBusy] = useState(true);
   const [hint, setHint] = useState(true);
   // the move pad stays folded while walking so it never reads as walking controls
@@ -103,8 +106,8 @@ export function View3D() {
   // the sun study's date and time drive the 3D light (when the study is on)
   const studySun = useStudySun();
   useEffect(() => {
-    viewer.current?.setSun(studySun);
-  }, [studySun?.azimuth, studySun?.elevation, viewer.current]);
+    viewer.current?.setSun(studySun, golden);
+  }, [studySun?.azimuth, studySun?.elevation, golden, viewer.current]);
   useEffect(() => {
     viewer.current?.setLook(look);
     setBusy(true);
@@ -219,7 +222,7 @@ export function View3D() {
           <input
             type="range"
             min={0}
-            max={3}
+            max={SEASONS.length - 1}
             step={1}
             value={SEASONS.indexOf(st.season)}
             aria-valuetext={SEASON_LABEL[st.season]}
@@ -246,6 +249,29 @@ export function View3D() {
             }
           />
         </label>
+        {!studySun && (
+          <label>
+            Time of day
+            <select
+              aria-label="Time of day"
+              value={golden ? 'golden' : 'noon'}
+              onChange={(e) => setGolden(e.currentTarget.value === 'golden')}
+            >
+              <option value="noon">Noon</option>
+              <option value="golden">Golden hour</option>
+            </select>
+          </label>
+        )}
+        <details class="v3-more">
+          <summary>Details</summary>
+          <p>
+            Illustrative shadows. North is up on the plan.{' '}
+            {studySun
+              ? 'Light follows the sun study.'
+              : 'Light follows the 15th of the month in southeast Michigan.'}{' '}
+            Check sunlight on site before choosing plants.
+          </p>
+        </details>
         <details class="v3-more">
           <summary>Quality</summary>
           <label>
