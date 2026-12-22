@@ -12,12 +12,13 @@ import { plantKey } from '../../web/src/core/key';
 import type { Session } from '../../web/src/core/session';
 
 // No canvas in workerd. Only computed geometry and public key colours enter the SVG.
+const speciesById = new Map(species.map((s) => [s.id, s]));
 export function picture(
   { project: p, report }: Pick<Session, 'project' | 'report'>,
   ctx: EngineContext,
 ) {
   const c = compute(p, ctx);
-  const key = plantKey(p, report.totals, new Map(species.map((s) => [s.id, s])));
+  const key = plantKey(p, report.totals, speciesById);
   const colours = new Map(key.map((e) => [e.id, e.colour]));
   const colour = (id: string) => colours.get(id) ?? '#598458';
   const [x, y, r, b] = bbox(p.site.lot);
