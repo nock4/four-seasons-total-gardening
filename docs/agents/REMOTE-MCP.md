@@ -8,6 +8,14 @@ Try: “Plan a sunny 4 by 3 metre garden in loam for pollinators. Keep plants un
 
 Open the plan in Four Seasons. Check the site conditions, plant warnings and price estimate. Apply or reject the changes there, not in chat. Open a new garden first, then open proposals against that same garden. Clients without inline cards can use the link in the reply.
 
+## Example prompts
+
+- Plan a 10 by 6 ft patch under a maple in dry loam. I have $200 for plants.
+- What blooms in July in sunny, wet clay near a downspout?
+- Which Michigan trees belong to keystone genera for caterpillars?
+- Find short plants for a sunny curb strip. What do we know about road salt?
+- Show me where a bench and gravel path could go in the plan we just made.
+
 ## Before sharing a garden
 
 Send only a clean garden JSON object or an open-this-plan link. Use local metres, not geographic coordinates. Remove the backdrop, address, photos, location and any identifying names, labels or notes **before** sending anything to your AI. The Worker refuses private fields, but cannot undo a submission or recognize every address in free text. Links contain the plan or changes. Anyone you share a link with can read it.
@@ -37,7 +45,7 @@ Client requirements checked 2026-12-21. These are setup instructions, not tests 
 Telegram itself doesn’t run MCP tools. In your agent’s MCP settings, add a server named `fstg`, choose **Streamable HTTP**, paste the connector URL and leave authentication off. Enable it for your private chat. No SSE-only transport, API key or Four Seasons account is needed.
 
 - Start with `how_to_use`, `get_lessons` or `list_starters`. Use `search_plants` and `get_plant` for public plants. Keystone means membership in a [priority woody genus](https://doi.org/10.1038/s41467-020-19565-4), not a species-level rating.
-- `make_plan` drafts a small rectangular bed of plugs. Give `goal`, `sun`, `soil`, `size` (`width` and `depth` in metres) and `budget` (USD). Sun, soil and optional water filter the plants. Confirm site facts in the planner. A link can’t set them.
+- `make_plan` drafts a small rectangular bed of plugs. Give `goal`, `sun`, `soil`, `size` (`width` and `depth` of the lot) and `budget` (USD). Set `unit` to `ft` for feet or `m` for metres (default). Commands always use metres. Sun, soil and optional `water`, `salt` and `deer` filter the plants. Salt tolerance and deer resistance are ratings, not guarantees. Confirm site facts in the planner. A link can’t set them.
 - Pass `garden` (JSON object or `#/plan` link) to `get_checks`, `get_design_review` or `render_plan`. The SVG is a planting sketch, not a survey. Use `get_allowed_commands` before `propose_changes`. A `#/propose` link needs the original garden.
 - For multiple changes, use `start_plan_session` with a garden, goal and optional constraints. Send the returned `session` with each `add_step` (`note` and `commands`). Pass the latest session to `finish_session`. Keep the previous session if a step fails. The server replays the steps and never applies them.
 

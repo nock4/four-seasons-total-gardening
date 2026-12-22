@@ -7,7 +7,7 @@ import {
   ReadResourceRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/cfworker-provider.js';
-import { definitions, instructions, invoke } from './tools';
+import { definitions, instructions, invoke, replyText } from './tools';
 import { html, resource } from './card';
 
 function server() {
@@ -38,7 +38,7 @@ function server() {
       const structuredContent = await invoke(params.name, params.arguments ?? {});
       return {
         structuredContent,
-        content: [{ type: 'text', text: JSON.stringify(structuredContent) }],
+        content: [{ type: 'text', text: replyText(params.name, structuredContent) }],
       };
     } catch (e) {
       const error = e instanceof Error ? e.message.slice(0, 600) : 'Check the garden and commands.';

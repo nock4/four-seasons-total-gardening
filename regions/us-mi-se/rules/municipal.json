@@ -15,7 +15,7 @@
     "exemption": "Check with your city about native plantings.",
     "url": "https://dearborn.gov/residents/home-property/property-maintenance-requirements/property-maintenance-requirements",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Property Maintenance Requirements"
   },
   {
@@ -24,7 +24,7 @@
     "exemption": "Cultivated, maintained gardens and flowers are excluded. Noxious weeds are still prohibited.",
     "url": "https://detroitmi.gov/sites/detroitmi.localhost/files/2022-07/Operation%20Compliance.pdf",
     "checked": "2026-12-19",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Operation Compliance"
   },
   {
@@ -33,7 +33,7 @@
     "exemption": "Native gardens and lawns must be deliberately planted, clearly bounded, actively maintained and native to southern Lower Michigan. No sign or permit required. Noxious weeds are still prohibited.",
     "url": "https://cityofeastlansing.com/2634/Supporting-Native-Landscapes-in-East-Lan",
     "checked": "2026-12-19",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "additional": "https://cityofeastlansing.com/DocumentCenter/View/17275/Property-Owner-Guidance-PDF",
     "sourceTitle": "Supporting Native Landscapes in East Lansing"
   },
@@ -43,17 +43,17 @@
     "exemption": "The Planning Office takes exclusion applications with a sketch, photos and maintenance details.",
     "url": "https://fhgov.com/government-business/news-information/public-notices-and-special-meetings/public-notices-and-special-meetings-2026/notice-to-cut-grass-and-weeds",
     "checked": "2026-12-19",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "additional": "https://fhgov.com/media/hcul2rh2/exclusion-noxious-vegetation-ordinance.pdf",
     "sourceTitle": "Notice to Cut Grass and Weeds"
   },
   {
     "city": "Ferndale",
-    "height": "Keep sight lines clear at driveways, street corners and in the easement.",
-    "exemption": "The city offers registration for planned natural landscapes. Check with your city about height limits.",
+    "height": "You can register a planned natural landscape.",
+    "exemption": "Keep sight lines clear at driveways, street corners and in the easement. Check with your city about height limits.",
     "url": "https://ferndalemi.gov/planned-natural-landscaping",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Planned Natural Landscaping"
   },
   {
@@ -62,7 +62,7 @@
     "exemption": "Check with your city about native plantings.",
     "url": "https://grandrapidsmi.gov/departments/code-compliance/report-a-complaint-about-tall-grass-or-trash-in-a-yard",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Tall grass complaints"
   },
   {
@@ -71,7 +71,7 @@
     "exemption": "Buzz in the Zoo covers May only. Other exemptions not checked.",
     "url": "https://kalamazoocity.org/Residents/Solve-a-Problem/Report-Tall-Grass-or-Weeds",
     "checked": "2026-12-19",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "additional": "https://kalamazoocity.org/Community/Sustainability-Our-Environment/The-Natural-World/Buzz-In-The-Zoo",
     "sourceTitle": "Report Tall Grass or Weeds"
   },
@@ -81,7 +81,7 @@
     "exemption": "In the parkway, other plants can reach 24 in and blossoms 36 in. Keep sidewalks and intersection sight lines clear.",
     "url": "https://neighborhoods.lansingmi.gov/nuisance-inspections-abatements",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Nuisance Inspections and Abatements"
   },
   {
@@ -100,7 +100,7 @@
     "exemption": "Ask about height limits, setbacks and registration for natural landscapes before planting along the street.",
     "url": "https://library.municode.com/mi/marquette/codes/code_of_ordinances",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "code",
     "sourceTitle": "Marquette City Code"
   },
   {
@@ -109,7 +109,7 @@
     "exemption": "Cultivated flowers and garden areas are excluded. Noxious weeds are still prohibited.",
     "url": "https://cityofnovi.org/Government/City-Services/Community-Development/Ordinance-Enforcement-Resources/Common-Household-Ordinances.aspx",
     "checked": "2026-12-19",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Common Household Ordinances"
   },
   {
@@ -118,7 +118,7 @@
     "exemption": "Excludes cultivated gardens and planned natural landscaping. The latter requires southern Lower Michigan natives, no invasive or non-native plants, at least annual cutback and rat prevention.",
     "url": "https://ecode360.com/8261826",
     "checked": "2026-12-19",
-    "sourceType": "city",
+    "sourceType": "code",
     "sourceTitle": "Property Maintenance §302.4"
   },
   {
@@ -127,7 +127,7 @@
     "exemption": "You can plant in the tree lawn, but the city may remove plants for sidewalk or utility work.",
     "url": "https://www.traversecitymi.gov/community/pollination-gardens.html",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Pollination Gardens"
   },
   {
@@ -136,7 +136,7 @@
     "exemption": "Ornamental plants and grasses are exempt. You also maintain the grass between your property and the road.",
     "url": "https://troymi.gov/departments/code_enforcement/common_codes_enforced.php",
     "checked": "2026-12-21",
-    "sourceType": "city",
+    "sourceType": "guidance",
     "sourceTitle": "Common Codes Enforced"
   }
 ]

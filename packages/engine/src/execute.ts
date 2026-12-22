@@ -146,11 +146,22 @@ function fail(p: Project, ctx: EngineContext, error: string): CommandResult {
 
 /** Apply one command. Returns a new project, a validation report and the inverse commands. */
 export function execute(project: Project, cmd: Command, packCtx: EngineContext): CommandResult {
+  return applyOne(project, cmd, packCtx);
+}
+
+// A placement batch owns its copy. Only the final layout needs a report;
+// every command still passes the same schema, ID and species checks.
+function applyOne(
+  project: Project,
+  cmd: Command,
+  packCtx: EngineContext,
+  batch?: Project,
+): CommandResult {
   const ctx = withUserPlants(packCtx, project);
   const errs = check(CommandSchema, cmd);
   if (errs.length)
     return fail(project, ctx, `invalid command: ${errs[0]!.path} ${errs[0]!.message}`);
-  const p: Project = structuredClone(project);
+  const p = batch ?? structuredClone(project);
   const exists = (id: string) => findItem(p, id) !== null;
   const needSpecies = (id: string) => (ctx.species[id] ? null : `unknown species id "${id}"`);
   const push = (c: Collection, item: AnyItem): Command[] => {
@@ -600,6 +611,15 @@ export function execute(project: Project, cmd: Command, packCtx: EngineContext):
       return { ok: true, project, report, inverse: [], result };
     }
   }
+  if (batch)
+    return {
+      ok: true,
+      project: p,
+      inverse,
+      get report() {
+        return validate(p, ctx);
+      },
+    };
   return {
     ok: true,
     project: p,
@@ -614,8 +634,12 @@ export function executeAll(project: Project, cmds: Command[], ctx: EngineContext
   let cur = project;
   let inverse: Command[] = [];
   let last: CommandResult | null = null;
+  const batch =
+    cmds.length > 1 && cmds.every((c) => c.type === 'placePlant')
+      ? structuredClone(project)
+      : undefined;
   for (const c of cmds) {
-    last = execute(cur, c, ctx);
+    last = applyOne(cur, c, ctx, batch);
     if (!last.ok) return { ...last, project, inverse: [] };
     cur = last.project;
     inverse = [...last.inverse, ...inverse];

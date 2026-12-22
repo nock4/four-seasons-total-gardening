@@ -360,7 +360,12 @@ const SPECIES_FIELDS = ['speciesId', 'to', 'from'] as const;
  * Turn a pasted reply into validated commands. Nothing is applied here. Errors are written
  * for the gardener ("Unknown plant 'blue thing'") and can be pasted back to the AI.
  */
-export function parseReply(text: string, p: Project, data: AiData): ParsedReply {
+export function parseReply(
+  text: string,
+  p: Project,
+  data: AiData,
+  mode: 'preview' | 'advance' = 'preview',
+): ParsedReply {
   const out: ParsedReply = {
     ok: false,
     commands: [],
@@ -534,6 +539,16 @@ export function parseReply(text: string, p: Project, data: AiData): ParsedReply 
     out.commands.push(c as Command);
   });
   if (out.errors.length) return out;
+  // Placements cannot edit site facts. On failure retry individually for the change number.
+  if (
+    out.commands.length > 1 &&
+    out.commands.every((c) => c.type === 'placePlant') &&
+    // advance immediately dry-runs the same placements and checks the constraints.
+    (mode === 'advance' || executeAll(p, out.commands, data.ctx).ok)
+  ) {
+    out.ok = true;
+    return out;
+  }
   // dry run in the engine, one command at a time, so a failure names the change
   let cur = p;
   for (let i = 0; i < out.commands.length; i++) {

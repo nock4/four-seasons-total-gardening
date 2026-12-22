@@ -8,17 +8,21 @@ const ctx = contextFromPack(species, rules, styles, objects);
 it('only lists dated municipal sources', () => {
   expect(rulesFor('Unknown')).toBeUndefined();
   expect(rulesFor('East Lansing')?.height).toMatch(/6 in/);
+  expect(new Set(cities.map((c) => c.city)).size).toBe(cities.length);
   for (const r of cities) {
+    expect(r.height.startsWith('City guidance says')).toBe(r.sourceType === 'guidance');
     expect(new URL(r.url).protocol).toBe('https:');
     if (r.additional) expect(new URL(r.additional).protocol).toBe('https:');
     expect(r.checked).toMatch(/^2026-12-(19|21)$/);
-    expect(['city', 'city + minutes', 'city + news', 'minutes']).toContain(r.sourceType);
+    expect(['guidance', 'code', 'city + minutes', 'city + news', 'minutes']).toContain(
+      r.sourceType,
+    );
     expect(r.exemption).toBeTruthy();
   }
 });
 it.each([
   ['Dearborn', '6 in'],
-  ['Ferndale', 'sight lines'],
+  ['Ferndale', 'register a planned natural landscape'],
   ['Grand Rapids', '12 in'],
   ['Lansing', '8 in'],
   ['Marquette', 'Check with your city'],
@@ -33,7 +37,7 @@ it.each([
   });
   expect(localRules).toMatchObject({
     city: name,
-    sourceType: 'city',
+    sourceType: name === 'Marquette' ? 'code' : 'guidance',
     checked: '2026-12-21',
     height: expect.stringContaining(phrase),
     advice: expect.stringMatching(/not legal advice/i),

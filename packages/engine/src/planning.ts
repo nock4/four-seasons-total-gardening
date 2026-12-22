@@ -153,39 +153,51 @@ export function advance(s: PlanSession, step: Step, ctx: EngineContext): PlanSes
   const c = s.constraints ?? {};
   let { project, report } = s;
   const commands: Command[] = [];
-  for (const raw of step.commands) {
-    const cmd =
-      c.upkeep && (raw.type === 'applyStarter' || raw.type === 'applyStyle')
-        ? { ...raw, upkeep: c.upkeep }
-        : raw;
-    const r = executeAll(project, [cmd], ctx);
-    if (!r.ok) throw Error(r.error ?? 'Check this command.');
-    if (JSON.stringify(r.project.site) !== JSON.stringify(project.site))
-      throw Error('Leave site facts unchanged.');
-    for (const id of c.keepZones ?? [])
-      if (contents(project, id, ctx) !== contents(r.project, id, ctx))
-        throw Error(`Leave ${id} unchanged. Work outside this bed or lawn.`);
-    if (c.kidPetSafe) {
-      const changed = (p: Project) => [
-        ...p.planting.plants,
-        ...p.planting.woody,
-        ...p.planting.scatter,
-        ...p.planting.drifts,
-        ...p.planting.matrix,
-      ];
-      const old = new Set(changed(project).map((x) => JSON.stringify(x)));
-      const blocked = new Set<string>();
-      for (const v of changed(r.project)) {
-        const toxic = ctx.species[v.speciesId]?.toxic;
-        if (!old.has(JSON.stringify(v)) && toxic !== false)
-          blocked.add(`${v.speciesId}: toxicity ${toxic ? 'flagged' : '? not checked'}`);
-      }
-      if (blocked.size) throw Error(`Pick another plant.\n${[...blocked].join('\n')}\n`);
-    }
-    commands.push(cmd);
+  // Keep per-command comparisons for protected zones and pet constraints.
+  if (
+    !c.keepZones?.length &&
+    !c.kidPetSafe &&
+    step.commands.every((cmd) => cmd.type === 'placePlant')
+  ) {
+    const r = executeAll(project, step.commands, ctx);
+    if (!r.ok) throw Error(r.error ?? 'Check these plants.');
     project = r.project;
     report = r.report;
-  }
+    commands.push(...step.commands);
+  } else
+    for (const raw of step.commands) {
+      const cmd =
+        c.upkeep && (raw.type === 'applyStarter' || raw.type === 'applyStyle')
+          ? { ...raw, upkeep: c.upkeep }
+          : raw;
+      const r = executeAll(project, [cmd], ctx);
+      if (!r.ok) throw Error(r.error ?? 'Check this command.');
+      if (JSON.stringify(r.project.site) !== JSON.stringify(project.site))
+        throw Error('Leave site facts unchanged.');
+      for (const id of c.keepZones ?? [])
+        if (contents(project, id, ctx) !== contents(r.project, id, ctx))
+          throw Error(`Leave ${id} unchanged. Work outside this bed or lawn.`);
+      if (c.kidPetSafe) {
+        const changed = (p: Project) => [
+          ...p.planting.plants,
+          ...p.planting.woody,
+          ...p.planting.scatter,
+          ...p.planting.drifts,
+          ...p.planting.matrix,
+        ];
+        const old = new Set(changed(project).map((x) => JSON.stringify(x)));
+        const blocked = new Set<string>();
+        for (const v of changed(r.project)) {
+          const toxic = ctx.species[v.speciesId]?.toxic;
+          if (!old.has(JSON.stringify(v)) && toxic !== false)
+            blocked.add(`${v.speciesId}: toxicity ${toxic ? 'flagged' : '? not checked'}`);
+        }
+        if (blocked.size) throw Error(`Pick another plant.\n${[...blocked].join('\n')}\n`);
+      }
+      commands.push(cmd);
+      project = r.project;
+      report = r.report;
+    }
   // Displaced plants do not pay for new ones. Count positive changes per species.
   const addedHigh =
     Object.entries(report.totals!.quantities).reduce((sum, [id, n]) => {

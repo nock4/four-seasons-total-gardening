@@ -146,6 +146,7 @@ test('real workerd HTTP brings the official client from initialize to a replayab
     const made = await call('make_plan', request);
     expect((await decodeLink(made.link)).plan).toBe(true);
     const proposed = await call('propose_changes', { garden: made.link, ...change });
+    expect(proposed).toMatchObject({ svg: expect.stringContaining('#826045') });
     const { payload } = await decodeLink(proposed.link);
     const parsed = parseReply(JSON.stringify(payload), made.garden, data);
     expect(parsed.ok).toBe(true);
