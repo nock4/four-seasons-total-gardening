@@ -1,4 +1,6 @@
 import { usePhaseFilter } from './Phases';
+import { calendarStart } from '../core/phases';
+import { GardenName } from './GardenName';
 import { carePlan, plantsInPlan } from '../core/care';
 import { prepBeds, type PrepBed } from '../core/prep';
 
@@ -134,7 +136,7 @@ export function CareSheet() {
   const prefix = `fstg.record.${p.id}.`;
   const [customDate, setDate] = useState(() => localStorage.getItem(prefix + 'date') || '');
   const date = phase ? phase.date + '-05-15' : customDate;
-  const start = date || `${new Date().getFullYear()}-05-01`;
+  const start = calendarStart(p, date);
   const prep = prepBeds(p, date)
     .filter((b) => b.info && (!phase || phase.beds.some((a) => a.id === b.id)))
     .sort((a, b) => a.start.localeCompare(b.start));
@@ -210,7 +212,12 @@ export function CareSheet() {
           </label>
         )}
         <p class="small">
-          {p.name} {date && ` · Planting date: ${date}`}
+          {p.name.trim() !== tabs[tab] && (
+            <span class="garden-heading" title={p.name}>
+              <GardenName name={p.name} />
+            </span>
+          )}
+          {date && `Planting date: ${date}`}
         </p>
       </header>
       {!tab && !year && prep.length > 0 && (
@@ -312,7 +319,10 @@ export function CareSheet() {
             <h2>First flowers</h2>
             {plan.flowers.map((f) => (
               <p>
-                <strong>{f.name}</strong> · {f.usualStart || 'Month unknown'} · {f.first}
+                <strong>
+                  <GardenName name={f.name} />
+                </strong>{' '}
+                · {f.usualStart || 'Month unknown'} · {f.first}
               </p>
             ))}
           </section>

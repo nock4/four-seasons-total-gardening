@@ -83,7 +83,7 @@ export const TOOL_INFO: Record<ToolId, { label: string; hint: string }> = {
     hint: 'Outline a patch of the chosen plant. Turn on Freehand to draw it in one stroke.',
   },
   matrix: {
-    label: 'Ground cover planting',
+    label: 'Ground cover',
     hint: 'Outline an area to fill evenly with the chosen plant.',
   },
   scatter: { label: 'Sprinkle', hint: 'Outline an area to sprinkle the chosen plant through.' },

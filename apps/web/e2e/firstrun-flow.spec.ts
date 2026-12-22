@@ -182,7 +182,8 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   const camera = await page.getByTestId('fr-map').getAttribute('viewBox');
   await placeOnMap(tap, page);
   await expect(page.getByTestId('fr-size')).toHaveText('10 × 15 ft · 150 sq ft');
-  await expect(page.getByTestId('address-pin')).toBeVisible();
+  await expect(page.getByTestId('fr-map').getByTestId('address-pin')).toBeVisible();
+  await expect(page.locator('.fr-whole image')).toBeVisible();
   const frame = page.getByTestId('fr-map');
   await expect
     .poll(
@@ -190,7 +191,7 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
         (await page.locator('.fr-bed').boundingBox())!.width / (await frame.boundingBox())!.width,
     )
     .toBeCloseTo(0.23, 1);
-  await expect(page.getByTestId('address-pin')).toBeInViewport();
+  await expect(frame.getByTestId('address-pin')).toBeInViewport();
   expect(
     (await page.locator('.fr-handle .hit').first().boundingBox())!.width,
   ).toBeGreaterThanOrEqual(44);
@@ -280,6 +281,36 @@ test('photo fails -> lot drawing path also reaches the summary in <= 10 taps', a
   expect(c.n).toBeLessThanOrEqual(10);
   expect(secs).toBeLessThan(120);
   expect(net.outside).toEqual([]);
+});
+
+test('first tap at the house leaves space; a small bed moves from its edge', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockNet(page, 'ok');
+  await page.goto('/');
+  await page.getByRole('button', { name: /Design my yard/ }).click();
+  await page.getByLabel('Your address').fill('Lansing');
+  await page.getByRole('button', { name: 'Show my yard' }).click();
+  const frame = page.getByTestId('fr-map');
+  await expect(frame.locator('image')).toBeVisible();
+  await frame.click();
+  const bed = frame.locator('.fr-bed');
+  await expect(bed).toBeVisible();
+  const bounds = () => bed.evaluate((el) => el.getBoundingClientRect().toJSON() as DOMRect);
+  const rect = await bounds(),
+    pin = await frame
+      .getByTestId('address-pin')
+      .evaluate((el) => el.getBoundingClientRect().toJSON() as DOMRect);
+  expect(rect.y + rect.height < pin.y || rect.y > pin.y + pin.height).toBe(true);
+  expect(Math.min(rect.width, rect.height)).toBeLessThan(80);
+  await expect(frame.locator('circle[r="13"]')).toHaveCount(0);
+  await expect(page.locator('.fr-whole image')).toBeVisible();
+  await page.mouse.move(rect.x + 3, rect.y + 3);
+  await page.mouse.down();
+  await page.mouse.move(rect.x + 23, rect.y + 3, { steps: 4 });
+  await page.mouse.up();
+  expect((await bounds()).x).toBeCloseTo(rect.x + 20, 0);
+  await expect(page.getByTestId('fr-size')).toHaveText('10 × 15 ft · 150 sq ft');
 });
 
 test('bed corners drag to resize; Back returns through the steps', async ({ page }) => {
