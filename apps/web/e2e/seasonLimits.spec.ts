@@ -12,6 +12,7 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
       speciesId: 'christmas-fern',
       at: [3 + (i % 20) * 2, 4 + Math.floor(i / 20) * 3],
     });
+  await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
   await page.goto('/');
   await page.getByTestId('start-import-input').setInputFiles({
     name: 'yard.fstg.json',
@@ -27,6 +28,11 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
   } else {
     await expect(page.getByRole('button', { name: 'Grid (Ground cover)' })).toBeVisible();
   }
+  const toggle = page.locator('.sheet-handle');
+  if (await toggle.isVisible()) {
+    const last = (await page.locator('.side .tabs [role=tab]').last().boundingBox())!;
+    expect(last.x + last.width).toBeLessThanOrEqual((await toggle.boundingBox())!.x);
+  }
   const menu = async (name: RegExp) => {
     await page.getByRole('button', { name: 'Project menu' }).click();
     await page.getByRole('menuitem', { name }).click();
@@ -39,7 +45,11 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
     '$1,700 over your $1,000 limit (high estimate)',
   );
   await expect(sheet).not.toContainText('exceeds the yearly limit');
-  await expect(sheet).toContainText('Draw smaller beds');
+  await expect(sheet.locator('.phase-over')).toContainText('Beds stay together. Draw smaller beds');
+  await expect(sheet).toContainText('Prep this spring before planting');
+  await expect(sheet).not.toContainText('Oct 15, 2026');
+  await expect(sheet).not.toContainText('resets');
+  await expect(sheet).toContainText('high end of the range');
   // Schibsted's tabular punctuation takes a full digit even with no extra spaces.
   const widths = await sheet.evaluate(async (el) => {
     await document.fonts.ready;
@@ -96,6 +106,13 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
       await page.emulateMedia({ media: 'print' });
       const grid = page.locator('.pgrid');
       await expect(grid.locator('line')).toHaveCount(102);
+      await expect(grid.getByText('200 ft', { exact: true })).toHaveCount(1);
+      await expect(grid.getByText('300 ft', { exact: true })).toHaveCount(1);
+      await expect(page.locator('.plan-print .bedname')).toHaveText(bedName);
+      const plan = (await page.locator('.plan-print').boundingBox())!;
+      const arrow = (await page.locator('.plan-print .north-arrow').boundingBox())!;
+      expect(arrow.y).toBeGreaterThan(plan.y);
+      expect(arrow.x + arrow.width).toBeLessThan(plan.x + plan.width);
       const points = await grid.locator('text').evaluateAll((labels) =>
         labels.map((el) => {
           const text = el as SVGTextElement;
@@ -107,6 +124,8 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
       expect(Math.min(...points)).toBeGreaterThanOrEqual(8);
       await page.emulateMedia({ media: 'screen' });
     } else {
+      await expect(page.locator('.care-season h1')).toHaveCount(0);
+      await expect(page.locator('.care-month h2').first()).toContainText('May 2027');
       await expect(bar.getByRole('button', { name: 'Observations' })).toBeVisible();
     }
     const heading = page.locator('.garden-heading').first();

@@ -1,8 +1,27 @@
 import type { Command, Project, Species } from '@fstg/schemas';
 import { bbox, withUserPlants, type EngineContext } from '@fstg/engine';
 import { plantingRecord } from './record';
-import { prepBeds, timeline } from './prep';
+import { prepBeds, timeline, type Method } from './prep';
 import type { KeyEntry } from './key';
+import { localDate } from './observations';
+
+const prepDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function prepLabel(start: string, method: Method | '', now = new Date()) {
+  const today = localDate(now);
+  if (start >= today) return `Start prep ${prepDate.format(new Date(start))}`;
+  if (!method) return 'Prep this spring before planting';
+  // A missed summer or fall treatment cannot be squeezed into spring.
+  let year = now.getFullYear();
+  while (timeline(method, `${year}-05-15`).start < today) year++;
+  const next = timeline(method, `${year}-05-15`).start;
+  return `Next prep: ${prepDate.format(new Date(next))}. Plan to plant in May ${year}.`;
+}
 
 export interface Limits {
   startYear: number;
@@ -94,7 +113,7 @@ export function phaseBeds(p: Project, ctx: EngineContext, species: Map<string, S
       return {
         id: b.id,
         name: material?.name ?? b.name,
-        method: material?.s.method || '',
+        method: material?.s.method ?? ('' as const),
         distance,
         ft,
         count,
@@ -120,7 +139,7 @@ export function split(beds: Bed[], s: Schedule) {
     count: 0,
     ft: 0,
     over: false,
-    beds: [] as (Bed & { start: string })[],
+    beds: [] as (Bed & { start: string; over: boolean })[],
   });
   const years = new Map<number, ReturnType<typeof make>>();
   let current = make(1);
@@ -131,15 +150,12 @@ export function split(beds: Bed[], s: Schedule) {
       current = make(current.year + 1);
     current.high += b.high;
     current.hours += b.hours;
-    current.beds.push({ ...b, start: '' });
+    current.beds.push({ ...b, start: '', over: exceeds(b.high, b.hours) });
     const y = moves.get(b.id) ?? current.year,
       row = years.get(y) ?? make(y);
     const spring = `${row.date}-05-15`;
-    const start =
-      b.method === 'solar' || b.method === 'winter' || b.method === 'sheet'
-        ? timeline(b.method, spring).start
-        : `${row.date - 1}-10-15`;
-    row.beds.push({ ...b, start });
+    const start = b.method ? timeline(b.method, spring).start : `${row.date - 1}-10-15`;
+    row.beds.push({ ...b, start, over: exceeds(b.high, b.hours) });
     for (const k of ['low', 'high', 'count', 'ft', 'hours'] as const) row[k] += b[k];
     row.over = exceeds(row.high, row.hours);
     years.set(y, row);
