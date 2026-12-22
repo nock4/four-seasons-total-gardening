@@ -156,10 +156,11 @@ export function profile(
   return { length, items, gaps, month: cut.month, band: cut.band };
 }
 export type Profile = NonNullable<ReturnType<typeof profile>>;
+export const personHeight = 1.7;
 export function fitProfile(p: Profile, width: number, height: number) {
   let start = 0,
     end = p.length,
-    top = 1.7;
+    top = personHeight;
   for (const i of p.items) {
     start = Math.min(start, i.left);
     end = Math.max(end, i.right);

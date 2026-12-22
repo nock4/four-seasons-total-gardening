@@ -1,8 +1,8 @@
 import { months } from '@fstg/engine';
-import { fitProfile, type Profile, type Silhouette } from '../core/profile';
+import { fitProfile, personHeight, type Profile, type Silhouette } from '../core/profile';
 import { fmtLen, type UnitSystem } from '../core/units';
 import { grain, herb } from './sidePaper';
-import { labelRail, stalks } from './sideRail';
+import { labelRail, leader, stalks } from './sideRail';
 
 type Brush = CanvasRenderingContext2D;
 const ink = '#3a3530',
@@ -91,6 +91,10 @@ function sprig(c: Brush, item: Silhouette, w: number, h: number, seed: number) {
   } else herb(c, item, w, h, seed);
   c.restore();
 }
+// The silhouette path runs from the soles at 0 to the crown at -170.
+export function personReference(scale: number, u: UnitSystem) {
+  return { figure: (personHeight * scale) / 170, caption: `Person ${fmtLen(personHeight, u)}` };
+}
 export function drawSide(
   canvas: HTMLCanvasElement,
   p: Profile,
@@ -132,9 +136,7 @@ export function drawSide(
   }
   c.save();
   c.translate(person, 0);
-  // Use a taller adult at small scales, keeping the caption and metres in sync.
-  const adult = scale < 22 ? 1.85 : 1.7;
-  const figure = (adult * scale) / 170;
+  const { figure, caption } = personReference(scale, u);
   c.scale(figure, figure);
   shape(
     c,
@@ -187,10 +189,10 @@ export function drawSide(
   for (const t of [0, bar * scale]) c.fillRect(t, 36, 1, 9);
   c.fillText(fmtLen(bar, u), bar * scale + 8, 46);
   c.textAlign = 'right';
-  if (person >= 0 && person <= w - 36) c.fillText(`Person ${fmtLen(adult, u)}`, w - 36, 46);
+  if (person >= 0 && person <= w - 36) c.fillText(caption, w - 36, 46);
   c.textAlign = 'center';
   c.font = '600 12px "Schibsted Grotesk", sans-serif';
-  if (zoom > 1 && (person < 0 || person > w - 36 || scale * 1.7 > ground)) {
+  if (zoom > 1 && (person < 0 || person > w - 36 || scale * personHeight > ground)) {
     const reference = u === 'ft' ? 3 * unit : 1;
     const rise = Math.min(ground - 45, scale * reference);
     c.fillRect(-12, -rise, 1.5, rise);
@@ -203,16 +205,10 @@ export function drawSide(
   const placed = labelRail(p, x, scale, w - 36, ground);
   c.save();
   c.strokeStyle = '#574635bb';
-  const staggered = placed.some((label) => label.y !== placed[0]!.y);
-  for (const { at, ends, y } of placed) {
-    for (const { anchor, tip } of ends) {
+  for (const label of placed) {
+    for (const target of label.ends) {
       c.beginPath();
-      c.moveTo(at, y);
-      // Clear the lower row before turning. On one row, turn above the plants.
-      if (staggered && tip > y + 36) c.lineTo(at, y + 24);
-      if (!staggered && tip > y + 26)
-        c.lineTo(anchor + Math.sign(at - anchor) * Math.min(3, Math.abs(at - anchor)), y + 22);
-      c.lineTo(anchor, tip);
+      for (const [px, py] of leader(label, target)) c.lineTo(px, py);
       c.stroke();
     }
   }

@@ -35,8 +35,8 @@ export function labelRail(
   }
   // Stagger only when one row is full. Beyond two rows, keep consecutive
   // list numbers together and retain a separate leader for every crossing.
-  const grouped = targets.length > 1 + Math.floor((width - 28) / 13);
-  const inset = grouped ? 25 : 14;
+  const grouped = targets.length > 1 + Math.floor((width - 32) / 16);
+  const inset = grouped ? 25 : 16;
   const available = width - 2 * inset;
   const groupPitch = 50;
   const capacity = Math.max(1, 1 + Math.floor(available / groupPitch));
@@ -53,8 +53,40 @@ export function labelRail(
     !grouped &&
     ((placed.length - 1) * 34 > available ||
       placed.some((l, i, row) => i > 1 && l.at - row[i - 2]!.at < 38));
-  const pitch = grouped ? groupPitch : stagger ? 13 : 26;
-  y = Math.max(16 - ground, y - (stagger ? 22 : 0));
+  const top = 23 - ground;
+  // Where the canopy has two distinct levels, pack them independently. The
+  // upper leaders must finish before the lower badges begin, even at max zoom.
+  if (stagger && y - 22 < top) {
+    const tips = targets.map((t) => t.tip).sort((a, b) => a - b);
+    const split = tips.find(
+      (tip, i) =>
+        i > 0 &&
+        tip - 26 >= Math.max(top + 16, tips[i - 1]!) + 16 &&
+        Math.max(i, tips.length - i) * 26 - 26 <= available,
+    );
+    if (split !== undefined) {
+      const upper = placed.filter((l) => l.ends[0]!.tip < split);
+      const lower = placed.filter((l) => l.ends[0]!.tip >= split);
+      pack(upper, width, inset, 26, Math.max(top, y));
+      pack(lower, width, inset, 26, split - 26);
+      return placed;
+    }
+  }
+  const pitch = grouped ? groupPitch : stagger ? 16 : 26;
+  y = Math.max(top, y - (stagger ? 22 : 0));
+  pack(placed, width, inset, pitch, y, stagger);
+  return placed;
+}
+
+type Badge = { at: number; y: number; ends: Target[]; stagger?: boolean };
+function pack(
+  placed: Badge[],
+  width: number,
+  inset: number,
+  pitch: number,
+  y: number,
+  stagger = false,
+) {
   // Centre each colliding run, reserving room for all later badges at B.
   let start = 0;
   while (start < placed.length) {
@@ -76,8 +108,30 @@ export function labelRail(
     for (let j = start; j <= end; j++) {
       placed[j]!.at = at + (j - start) * pitch;
       placed[j]!.y = y + (stagger && j % 2 ? 22 : 0);
+      if (stagger && j % 2 === 0) placed[j]!.stagger = true;
     }
     start = end + 1;
   }
-  return placed;
+}
+
+// Keep a 16px channel (10px radius, both strokes and a clear 4px gap).
+// When zoom clips the crown, point into the visible stalk below the rail.
+export function leader(
+  { at, y, stagger, ends }: Badge,
+  { anchor, tip }: Target,
+): [number, number][] {
+  const clear = y + (stagger ? 22 : 0) + 16;
+  const end = Math.max(clear, tip);
+  const points: [number, number][] = [[at, y]];
+  const dx = anchor - at;
+  if (stagger || ends.length > 1) points.push([at, clear]);
+  else if (end > y + 26 && Math.abs(dx) <= 29) {
+    // Bring the leader over its own stem before descending through the canopy.
+    points.push([anchor - Math.sign(dx) * Math.min(3, Math.abs(dx)), y + 22]);
+  } else if (Math.abs(dx) > end - y) {
+    // Limit the slope on departure to clear the next badge in this row.
+    points.push([at + Math.sign(dx) * 16, clear]);
+  }
+  points.push([anchor, end]);
+  return points;
 }

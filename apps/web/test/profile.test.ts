@@ -3,7 +3,9 @@ import { contextFromPack } from '@fstg/engine';
 import { objects, rules, species, styles } from '@fstg/region-us-mi-se';
 import type { Project } from '@fstg/schemas';
 import demo from '../src/demo-yard.json';
-import { labelRail } from '../src/app/sideRail';
+import { labelRail, leader } from '../src/app/sideRail';
+import { personReference } from '../src/app/sideArt';
+import { fmtLen } from '../src/core/units';
 import { seasonalHeight, profile, profileState, fitProfile, type Cut } from '../src/core/profile';
 const ctx = contextFromPack(species, rules, styles, objects);
 const plants = new Map(species.map((s) => [s.id, s]));
@@ -63,6 +65,20 @@ it('uses one scale and keeps mature dimensions, opening a gap for collapsed stem
   expect(result.gaps).toHaveLength(2);
   expect(profile(p, ctx, plants, { ...cut, month: 1 })!.gaps).toEqual([{ left: 0, right: 10 }]);
 });
+it('draws the same 1.7 m person the caption describes from Fit to maximum zoom', () => {
+  for (const base of [5, 21, 50]) {
+    for (const zoom of [1, 1.5, 2.25, 3.375, 5.0625, 6]) {
+      const scale = base * zoom;
+      for (const unit of ['ft', 'm'] as const) {
+        const { figure, caption } = personReference(scale, unit);
+        const metres = (170 * figure) / scale;
+        expect(metres).toBeCloseTo(1.7);
+        expect(caption).toBe(`Person ${fmtLen(metres, unit)}`);
+        expect(caption).toBe(unit === 'ft' ? 'Person 5.6 ft' : 'Person 1.7 m');
+      }
+    }
+  }
+});
 it('never labels a missing or collapsed winter plant with a current height', () => {
   const describe = (id: string) =>
     seasonalHeight(
@@ -82,6 +98,50 @@ it('never labels a missing or collapsed winter plant with a current height', () 
   expect(describe('swamp-milkweed')).toBe('standing, ~1 m');
   expect(describe('red-maple')).toBe('bare, ~1 m');
 });
+function checkClearance(labels: ReturnType<typeof labelRail>, width: number, ground: number) {
+  for (const label of labels) {
+    expect(ground + label.y - 10.5).toBeGreaterThanOrEqual(12);
+    // The drawing origin is 18px inside the canvas on each side.
+    expect(18 + Math.min(label.at, width - label.at) - 10.5).toBeGreaterThanOrEqual(16);
+    for (const end of label.ends) {
+      const path = leader(label, end);
+      for (const [i, [x, y]] of path.slice(1).entries()) {
+        const [a, b] = path[i]!;
+        const dx = x - a,
+          dy = y - b;
+        for (const other of labels) {
+          if (other === label) continue;
+          const t = Math.max(
+            0,
+            Math.min(1, ((other.at - a) * dx + (other.y - b) * dy) / (dx * dx + dy * dy || 1)),
+          );
+          const distance = Math.hypot(a + t * dx - other.at, b + t * dy - other.y);
+          expect(distance - 10 - 1).toBeGreaterThanOrEqual(4);
+        }
+      }
+    }
+  }
+}
+it('separates the clipped right edge of a zoomed cut by plant height', () => {
+  const items = [136, 171, 220, 221, 263, 277, 323, 330, 330, 330].map((x, i) => ({
+    left: x - 1,
+    right: x + 1,
+    height: [60, 72, 12, 169, 97, 12, 72, 72, 169, 169][i]!,
+    kind: 'plant' as const,
+    state: 'green' as const,
+    spread: 2,
+  }));
+  const view = { length: 400, month: 7, band: 1, items, gaps: [] };
+  for (const scale of [1, 1.5, 3, 6]) {
+    const labels = labelRail(view, (m) => m, scale, 330, 211);
+    expect(labels).toHaveLength(10);
+    checkClearance(labels, 330, 211);
+    if (scale === 1) {
+      expect(labels[7]!.y).toBeGreaterThan(labels[8]!.y);
+      expect(labels[7]!.at).toBe(labels[9]!.at);
+    }
+  }
+});
 it('keeps coincident numbers distinct and groups overflow without losing crossings', () => {
   const items = Array.from({ length: 100 }, (_, i) => ({
     left: i * 0.1,
@@ -98,6 +158,7 @@ it('keeps coincident numbers distinct and groups overflow without losing crossin
   for (let n = 1; n <= 15; n++) {
     const crossings = items.slice(0, n).map(() => items[0]!);
     const placed = labelRail({ ...view, items: crossings }, (m) => m * 30, 30, 260, 180);
+    checkClearance(placed, 260, 180);
     expect(placed.map((l) => l.text)).toEqual(crossings.map((_, i) => String(i + 1)));
     expect(new Set(placed.map((l) => l.y)).size).toBeLessThanOrEqual(2);
     for (const [i, l] of placed.entries()) {
