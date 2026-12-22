@@ -1,0 +1,58 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "rough-blazing-star",
+  "scientificName": "Liatris aspera",
+  "conceptId": "wcvp:3131007",
+  "claims": [
+    {
+      "claimId": "fc4d123f9a669ce4",
+      "taxon": "Liatris aspera",
+      "conceptId": "wcvp:3131007",
+      "field": "conservation.miStateRank",
+      "source": "natureserve-explorer",
+      "sourceTitle": "NatureServe Explorer (open CC BY slice)",
+      "release": "Explorer API",
+      "url": "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.149282/Liatris_aspera",
+      "recordId": "elementGlobalId=149282;nation=US;subnation=MI",
+      "accessed": "2026-12-22",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
+      "contentSha256": "208a0fea84edb9bb454dcb6c83e16ca1943701ac83660eddbfd3501b22c1b830",
+      "quotedValue": { "miRank": "SNR", "globalRank": "G4" },
+      "normalizedValue": "SNR",
+      "unit": null,
+      "scope": "Michigan subnation rank; check assessment date before use",
+      "method": "deterministic read of the MI subnation rank",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "natureserve-json@1",
+        "extractorB": "natureserve-regex@1",
+        "agree": true,
+        "valueA": "SNR",
+        "valueB": "SNR"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": null,
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2026-12-22T07:03:58.196Z",
+        "decision": "approved",
+        "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "runId": "2026-12-22-us-mi-se",
+      "at": "2026-12-22",
+      "added": ["fc4d123f9a669ce4"],
+      "changed": []
+    }
+  ]
+}

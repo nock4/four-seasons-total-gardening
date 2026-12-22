@@ -1,0 +1,116 @@
+{
+  "runId": "2026-12-22-us-mi-se",
+  "date": "2026-12-22",
+  "taxa": [
+    "american-smoketree",
+    "showy-goldenrod",
+    "rough-blazing-star",
+    "fragrant-sumac",
+    "serviceberry",
+    "sweet-black-eyed-susan",
+    "switchgrass",
+    "blue-vervain",
+    "southern-blue-flag",
+    "winterberry"
+  ],
+  "picks": [
+    { "id": "american-smoketree", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "showy-goldenrod", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "rough-blazing-star", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "fragrant-sumac", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "serviceberry", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "sweet-black-eyed-susan", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "switchgrass", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "blue-vervain", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "southern-blue-flag", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "winterberry", "tier": "default", "reason": "0 evidence claims" }
+  ],
+  "joinCounts": { "exact": 10, "synonym": 0, "ambiguous": 0, "missing": 0 },
+  "joins": {
+    "american-smoketree": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Cotinus obovatus",
+      "usdaSymbol": "COOB2"
+    },
+    "showy-goldenrod": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Solidago speciosa",
+      "usdaSymbol": "SOSP2"
+    },
+    "rough-blazing-star": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Liatris aspera",
+      "usdaSymbol": "LIAS"
+    },
+    "fragrant-sumac": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Rhus aromatica",
+      "usdaSymbol": "RHAR4"
+    },
+    "serviceberry": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Amelanchier laevis",
+      "usdaSymbol": "AMLA"
+    },
+    "sweet-black-eyed-susan": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Rudbeckia subtomentosa",
+      "usdaSymbol": "RUSU"
+    },
+    "switchgrass": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Panicum virgatum",
+      "usdaSymbol": "PAVI2"
+    },
+    "blue-vervain": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Verbena hastata",
+      "usdaSymbol": "VEHA2"
+    },
+    "southern-blue-flag": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Iris virginica",
+      "usdaSymbol": "IRVI"
+    },
+    "winterberry": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Ilex verticillata",
+      "usdaSymbol": "ILVE"
+    }
+  },
+  "claimsAdded": 28,
+  "claimsChanged": 0,
+  "sourceFailures": [],
+  "requests": { "plantsservices.sc.egov.usda.gov": 13, "explorer.natureserve.org": 9 },
+  "note": "Counts only. No locations are logged."
+}

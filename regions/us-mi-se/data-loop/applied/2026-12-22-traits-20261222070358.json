@@ -1,0 +1,275 @@
+{
+  "schema": "fstg.data-loop.apply-log",
+  "version": 1,
+  "file": "regions/us-mi-se/data-loop/proposals/2026-12-22.json",
+  "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+  "auto": true,
+  "at": "2026-12-22T07:03:58.196Z",
+  "counts": { "applied": 24, "alreadyApplied": 0, "skipped": 4 },
+  "outcomes": [
+    {
+      "kind": "trait",
+      "speciesId": "showy-goldenrod",
+      "field": "conservation.miStateRank",
+      "claimId": "93fddf54b4011c25",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "rough-blazing-star",
+      "field": "conservation.miStateRank",
+      "claimId": "fc4d123f9a669ce4",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "fragrant-sumac",
+      "field": "water.wetlandIndicator",
+      "claimId": "46c0f6efcf6558af",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "UPL",
+      "after": "UPL"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "fragrant-sumac",
+      "field": "conservation.miStateRank",
+      "claimId": "54b0da0e3011a560",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "serviceberry",
+      "field": "soil.ph",
+      "claimId": "8398a4ad318fb430",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [4.8, 7]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "serviceberry",
+      "field": "water.drought",
+      "claimId": "cca4f541c654526e",
+      "result": "applied",
+      "reason": "water.drought",
+      "before": "medium",
+      "after": "medium"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "serviceberry",
+      "field": "soil.salt",
+      "claimId": "a2fe8dea6e79dfea",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "serviceberry",
+      "field": "soil.textureClasses",
+      "claimId": "f61280c632dc6efe",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["coarse", "medium"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "serviceberry",
+      "field": "light.shadeTolerance",
+      "claimId": "1c5c2493688c62bb",
+      "result": "skipped",
+      "reason": "held: USDA shade \"Low\" (Low/High wording) disagrees with Silvics shade classes for checked trees; needs a second source"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "sweet-black-eyed-susan",
+      "field": "water.wetlandIndicator",
+      "claimId": "dd502766f3b6b9f7",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACU",
+      "after": "FACU"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "sweet-black-eyed-susan",
+      "field": "conservation.miStateRank",
+      "claimId": "8e52afe829a835c6",
+      "result": "skipped",
+      "reason": "held: human-gate: conservation.miStateRank always needs a named reviewer"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "switchgrass",
+      "field": "soil.ph",
+      "claimId": "e84bc7612f13cc0c",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [4.5, 8]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "switchgrass",
+      "field": "water.drought",
+      "claimId": "73b27db2e36d5b5d",
+      "result": "applied",
+      "reason": "water.drought",
+      "before": "medium",
+      "after": "medium"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "switchgrass",
+      "field": "soil.salt",
+      "claimId": "32d8a8b034d43483",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "medium"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "switchgrass",
+      "field": "soil.textureClasses",
+      "claimId": "1d8f42189c1b3ff2",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["coarse", "medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "switchgrass",
+      "field": "water.wetlandIndicator",
+      "claimId": "1ba1f94884962fb8",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FAC",
+      "after": "FAC"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "blue-vervain",
+      "field": "water.wetlandIndicator",
+      "claimId": "e8c322b4a706e82d",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACW",
+      "after": "FACW"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "blue-vervain",
+      "field": "conservation.miStateRank",
+      "claimId": "c23e56a863305203",
+      "result": "applied",
+      "reason": "conservation.miStateRank",
+      "after": "SNR"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "southern-blue-flag",
+      "field": "soil.ph",
+      "claimId": "3fbf384b3095542f",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [4.8, 7.3]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "southern-blue-flag",
+      "field": "water.drought",
+      "claimId": "f1536d02dfba2b35",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance low vs None"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "southern-blue-flag",
+      "field": "soil.salt",
+      "claimId": "2da0f0ed58f9b87b",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "southern-blue-flag",
+      "field": "soil.textureClasses",
+      "claimId": "08a1b3fe46be7f3e",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "southern-blue-flag",
+      "field": "water.wetlandIndicator",
+      "claimId": "5c5d76e46168de72",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "OBL",
+      "after": "OBL"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "winterberry",
+      "field": "soil.ph",
+      "claimId": "b13ee5f0a1f7693b",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [4.5, 7.5]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "winterberry",
+      "field": "water.drought",
+      "claimId": "de6bd0946806055e",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance medium vs Low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "winterberry",
+      "field": "soil.salt",
+      "claimId": "50420847a5c89adc",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "winterberry",
+      "field": "soil.textureClasses",
+      "claimId": "4975b2498161ebcf",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "winterberry",
+      "field": "water.wetlandIndicator",
+      "claimId": "51e44423a63714bf",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACW",
+      "after": "FACW"
+    }
+  ]
+}
