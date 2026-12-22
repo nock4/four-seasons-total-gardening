@@ -54,3 +54,15 @@ it('builds solid border specimens through the seasons', () => {
       expect(g.boundingBox!.max.y).toBeCloseTo(1);
     }
 });
+
+it('keeps transmission off flower spikes and pins the clump base', () => {
+  const g = specimen(by('culvers-root'), 7, 1.5, 0.8)!.geometry;
+  const mask = g.getAttribute('thin'),
+    pos = g.getAttribute('position');
+  let leaves = 0;
+  for (let i = 0; i < mask.count; i++) {
+    if (pos.getY(i) > 1.35) expect(mask.getX(i)).toBe(0);
+    if (mask.getX(i) > 0) leaves++;
+  }
+  expect(leaves).toBeGreaterThan(0);
+});

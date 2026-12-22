@@ -69,6 +69,7 @@ export function View3D() {
   const viewer = useRef<Viewer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'nogl' | 'error'>('loading');
   const [mode, setMode] = useState<CamMode>('orbit');
+  const [scenery, setScenery] = useState(true);
   const [golden, setGolden] = useState(false);
   const [busy, setBusy] = useState(true);
   const [hint, setHint] = useState(true);
@@ -78,7 +79,7 @@ export function View3D() {
   const touch = narrow || matchMedia('(pointer: coarse)').matches;
   const project = st.session!.project;
   const quality: QualityName = st.quality === 'auto' ? deviceQuality() : st.quality;
-  const look = { season: st.season, age: st.age, quality, weeds: st.weeds3d };
+  const look = { scenery, season: st.season, age: st.age, quality, weeds: st.weeds3d };
 
   useEffect(() => {
     let dead = false;
@@ -124,7 +125,7 @@ export function View3D() {
   useEffect(() => {
     viewer.current?.setLook(look);
     setBusy(true);
-  }, [look.season, look.age, look.quality, look.weeds]);
+  }, [look.season, look.age, look.quality, look.weeds, scenery]);
   useEffect(() => {
     viewer.current?.setMode(mode);
     setPadOpen(mode !== 'walk');
@@ -282,6 +283,15 @@ export function View3D() {
         )}
         <details class="v3-more">
           <summary>Details</summary>
+          <label class="v3-check">
+            <input
+              type="checkbox"
+              checked={scenery}
+              onChange={(e) => setScenery(e.currentTarget.checked)}
+            />{' '}
+            Estimated house details and nearby roofs
+          </label>
+          <p>Plant shapes and movement are estimates. Scenery stays out of design checks.</p>
           <p>
             Illustrative shadows. North is up on the plan.{' '}
             {studySun

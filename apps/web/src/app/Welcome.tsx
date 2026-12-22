@@ -309,6 +309,10 @@ export function AboutSheet() {
           </li>
         ))}
       </ul>
+      <p class="small">
+        3D surface textures from <a href="https://polyhaven.com/">Poly Haven</a> (CC0): gravel by
+        Dario Barresi, wood by Dimitrios Savva and Rico Cilliers, concrete by Rob Tuytel.
+      </p>
       <PhotoCreditsList />
       <p class="muted small">
         Full list with versions and licence texts: THIRD_PARTY.md in the source code.

@@ -1,0 +1,4 @@
+{
+  "grass": { "estimate": true, "flex": 0.041 },
+  "forb": { "estimate": true, "flex": 0.016 }
+}

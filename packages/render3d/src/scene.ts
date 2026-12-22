@@ -93,6 +93,7 @@ export interface BuildOptions {
   maxPerItem?: number;
   maxPerMatrix?: number;
   triangleBudget?: number;
+  scenery?: boolean;
   houseHeight?: number;
   extras?: ExtraModels;
 }
@@ -139,6 +140,7 @@ const mat = (color: string, roughness = 0.95) =>
 
 function gravel() {
   const surface = mat('#c8bca9');
+  surface.name = 'gravel';
   const rng = createRng(31);
   const pixels = new Uint8Array(128 * 128 * 4);
   for (let i = 0; i < pixels.length; i += 4) {
@@ -304,7 +306,11 @@ export function nearestEdge(
 }
 
 /** Simple massing: walls, hip roof (pyramid when not a rectangle), doors and windows. */
-export function buildHouse(house: NonNullable<Project['site']['house']>, total = 6): THREE.Group {
+export function buildHouse(
+  house: NonNullable<Project['site']['house']>,
+  total = 6,
+  scenery = true,
+): THREE.Group {
   const g = new THREE.Group();
   g.name = 'house';
   const H = house.height ?? total;
@@ -316,6 +322,32 @@ export function buildHouse(house: NonNullable<Project['site']['house']>, total =
   walls.name = 'house-walls';
   g.add(walls);
   const fp = house.footprint;
+  // Batch the decorative profiles, keeping openings and the plan unchanged.
+  const profiles: { matrix: THREE.Matrix4; color: string }[] = [];
+  const profile = (
+    at: Vec2,
+    w: number,
+    h: number,
+    d: number,
+    y: number,
+    color: string,
+    out = 0,
+  ) => {
+    if (!scenery) return;
+    const { dir, normal } = nearestEdge(fp, at);
+    const matrix = new THREE.Matrix4()
+      .makeRotationY(-Math.atan2(dir[1], dir[0]))
+      .scale(new THREE.Vector3(w, h, d))
+      .setPosition(at[0] + out * normal[0], y, at[1] + out * normal[1]);
+    profiles.push({ matrix, color });
+  };
+  fp.forEach(([x, z], i) => {
+    const [u, v] = fp[(i + 1) % fp.length]!;
+    const mid: Vec2 = [(x + u) / 2, (z + v) / 2];
+    const length = Math.hypot(x - u, z - v);
+    profile(mid, length + 0.04, 0.32, 0.06, 0.16, '#90887d');
+    profile(mid, length + 0.08, 0.115, 0.19, wallH - 0.06, '#f1e5cf', 0.045);
+  });
   if (H > wallH + 0.2) {
     const roofMat = mat('#6d625b', 0.9);
     const [x0, z0, x1, z1] = bbox(fp);
@@ -328,7 +360,7 @@ export function buildHouse(house: NonNullable<Project['site']['house']>, total =
           (Math.abs(x - x0) < 1e-6 || Math.abs(x - x1) < 1e-6) &&
           (Math.abs(z - z0) < 1e-6 || Math.abs(z - z1) < 1e-6),
       );
-    const o = 0.35; // eave overhang
+    const o = scenery ? 0.35 : 0; // eave overhang
     if (isRect) {
       const ex0 = x0 - o;
       const ex1 = x1 + o;
@@ -375,6 +407,22 @@ export function buildHouse(house: NonNullable<Project['site']['house']>, total =
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.computeVertexNormals();
+    if (scenery) {
+      const uv: number[] = [];
+      for (let i = 0; i < pos.length; i += 3)
+        uv.push((pos[i]! + pos[i + 2]!) * 0.53, pos[i + 1]! * 1.2);
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      roofMat.name = 'paving';
+      roofMat.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <roughnessmap_fragment>',
+          `#include <roughnessmap_fragment>
+        #ifdef USE_ROUGHNESSMAP
+        diffuseColor.rgb *= .86+.14*roughnessFactor+.035*sin(31.416*vRoughnessMapUv.y);
+        #endif`,
+        );
+      };
+    }
     const roof = new THREE.Mesh(geo, roofMat);
     roof.name = 'house-roof';
     roof.castShadow = true;
@@ -382,6 +430,7 @@ export function buildHouse(house: NonNullable<Project['site']['house']>, total =
     g.add(roof);
   }
   const doorMat = mat('#5b3b2a', 0.7);
+  doorMat.name = 'wood';
   const glassMat = new THREE.MeshStandardMaterial({
     color: '#3d5566',
     roughness: 0.2,
@@ -394,12 +443,36 @@ export function buildHouse(house: NonNullable<Project['site']['house']>, total =
     box.position.set(q[0] + e.normal[0] * 0.03, y0 + h / 2, q[1] + e.normal[1] * 0.03);
     box.rotation.y = -Math.atan2(e.dir[1], e.dir[0]);
     box.name = name;
+    if (m === doorMat) profile(q, w + 0.38, 0.14, 0.78, 0.07, '#bdb2a0', 0.39);
+    else profile(q, w + 0.23, 0.09, 0.21, y0, '#e7dfce', 0.085);
+    profile(q, w + 0.16, 0.085, 0.13, y0 + h + 0.04, '#f6edda', 0.045);
+    for (const side of [-1, 1])
+      profile(
+        [q[0] + (side * e.dir[0] * (w + 0.08)) / 2, q[1] + (side * e.dir[1] * (w + 0.08)) / 2],
+        0.08,
+        h,
+        0.125,
+        y0 + h / 2,
+        '#eee4d1',
+        0.045,
+      );
     g.add(box);
   };
   for (const d of house.doors) opening(d.at, d.width ?? 0.9, 2.05, 0, doorMat, `door:${d.id}`);
-  const windows = house.windows.length ? house.windows : autoWindows(house);
+  const windows = house.windows.length || !scenery ? house.windows : autoWindows(house);
   for (const w of windows)
     opening(w.at, w.width ?? 1, 1.2, w.sill ?? 0.9, glassMat, `window:${w.id}`);
+  if (profiles.length) {
+    const trim = new THREE.InstancedMesh(new THREE.BoxGeometry(), mat('#ffffff'), profiles.length);
+    profiles.forEach(({ matrix, color }, i) => {
+      trim.setMatrixAt(i, matrix);
+      trim.setColorAt(i, new THREE.Color(color));
+    });
+    trim.name = 'estimated-trim';
+    trim.userData.picks = profiles.map(() => ({ kind: 'house', itemId: 'house' }));
+    trim.receiveShadow = true;
+    g.add(trim);
+  }
   g.traverse((m) => (m.userData.pick = { kind: 'house', itemId: 'house' } satisfies PickInfo));
   return g;
 }
@@ -524,7 +597,10 @@ export function buildYard(
           : flatShape(
               h.polygon,
               0.02,
-              mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
+              Object.assign(
+                mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
+                { name: 'paving' },
+              ),
             ),
         {
           kind: 'hardscape',
@@ -561,7 +637,7 @@ export function buildYard(
     group.add(pick(flatShape(r.polygon, 0.016, mat('#4f5f6b')), { kind: 'rain', itemId: r.id }));
   for (const p of project.planting.paths)
     group.add(pick(strip(p.line, p.width, 0.025, mat('#b7ad98')), { kind: 'path', itemId: p.id }));
-  if (site.house) group.add(buildHouse(site.house, opts.houseHeight ?? 6));
+  if (site.house) group.add(buildHouse(site.house, opts.houseHeight ?? 6, opts.scenery));
 
   // ---- plants ----
   const protos = new Map<string, Proto>();
@@ -1079,7 +1155,7 @@ export function buildYard(
           b.mats,
           b.picks,
           Math.max(p.height, p.spread, 0.85),
-          q.name === 'low' ? 13000 : 60000,
+          q.name === 'low' ? 13000 : 33000,
         );
         if (isCarpetSpecies(byId.get(b.picks[0]!.speciesId!)!))
           im.name = im.name.replace('plant:', 'carpet:');

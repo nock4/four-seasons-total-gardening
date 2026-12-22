@@ -44,10 +44,13 @@ export function specimen(
     flower = state.flower;
   const pos: number[] = [],
     colors: number[] = [];
+  const thin: number[] = [];
+  let bladeMask = 0;
   function tri(a: T.Vector3, b: T.Vector3, c: T.Vector3, color: string) {
     const rgb = new T.Color(color);
     for (const p of [a, b, c]) {
       pos.push(p.x, p.y, p.z);
+      thin.push(bladeMask);
       colors.push(rgb.r, rgb.g, rgb.b);
     }
   }
@@ -138,6 +141,7 @@ export function specimen(
       const c = shade(leaf, rand(state.standing ? 1 : 0.62, 1.42));
       const point = (t: number) =>
         radial(origin, a, r * (0.25 + 0.75 * t * t), y * (t + card.arch * f * t * (2 - 3 * t)));
+      bladeMask = fern ? 0 : 1;
       const steps = fern ? 27 : 5;
       for (let j = 1; j <= steps; j++) {
         const t = j / steps,
@@ -156,6 +160,7 @@ export function specimen(
             blade(p, a + sign * 1.24, w * 0.088 * (1 - t ** 3), 0.009, width, c);
       }
     }
+    bladeMask = 0;
     if (!fern && (state.heads || state.inBloom)) {
       for (let i = 0; i < countFor(fan ? 3 : 12); i++) {
         const a = i * 2.4,
@@ -208,7 +213,9 @@ export function specimen(
             const b = a + j * (count === 2 ? Math.PI / 2 : 2.4) + (k * tau) / count,
               c = shade(leaf, rand(0.64, 1.35)),
               length = leafLength * (1.12 - 0.48 * t);
+            bladeMask = 0.57;
             const end = blade(p, b, length, rand(-0.025, 0.043), leafWidth, c);
+            bladeMask = 0;
             if (habit === 'umbel')
               for (const sign of [-1, 1])
                 blade(
@@ -462,5 +469,12 @@ export function specimen(
   geo.scale(w / size.x, height / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
-  return new T.Mesh(geo, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
+  const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  if (!card || !('branches' in card)) {
+    if (!state.litter && (form || (card && ('blades' in card || 'stems' in card)))) {
+      geo.setAttribute('thin', new T.Float32BufferAttribute(thin, 1));
+      mat.name = card && 'blades' in card ? 'grass' : 'forb';
+    }
+  }
+  return new T.Mesh(geo, mat);
 }
