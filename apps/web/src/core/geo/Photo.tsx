@@ -22,10 +22,6 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
     current.current = { x: clip(x), y: clip(y), w, h: w };
     set(current.current);
   }
-  function focus(p: Vec2) {
-    const w = Math.min(current.current.w, side / 2);
-    show(p[0] - w / 2, p[1] - w / 2, w);
-  }
   function point(e: MouseEvent): Vec2 {
     const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
     return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
@@ -75,7 +71,7 @@ export function usePhoto(side: number, tap: (p: Vec2) => void) {
       start.current = null;
     },
   };
-  return { view, events, focus, reset: () => show(0, 0, side) };
+  return { view, events, reset: () => show(0, 0, side) };
 }
 export function Pin({ at, r }: { at: Vec2; r: number }) {
   return (

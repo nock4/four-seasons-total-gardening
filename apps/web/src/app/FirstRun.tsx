@@ -671,10 +671,9 @@ function PlaceMap(props: {
   // drawings show the street below the lot
   const street = photo || props.plotUrl ? 0 : 3;
   const vbH = lot.d + street;
-  // on the photo, once a bed is down, look closer: half the photo around where it went
+  // Only explicit pan, pinch, wheel and reset gestures change the camera.
   const map = usePhoto(lot.w, (at) => {
     const b = placeBed(at, lot, lot.house);
-    if (!zoomed || !inView(b)) map.focus([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]);
     if (bed) props.onReplace(b);
     else props.onBed(b);
   });
@@ -691,8 +690,6 @@ function PlaceMap(props: {
       v.y + ((e.clientY - r.top) / r.height) * v.h,
     ];
   };
-  const inView = (b: Box) =>
-    b.x0 >= view.x && b.x1 <= view.x + view.w && b.y0 >= view.y && b.y1 <= view.y + view.h;
   const down = (e: PointerEvent, kind: 'move' | Corner | 'tap') => {
     e.stopPropagation();
     e.preventDefault();
@@ -723,9 +720,12 @@ function PlaceMap(props: {
       return;
     }
     drag.current = null;
-    if (zoomed && bed && !inView(bed)) map.focus([(bed.x0 + bed.x1) / 2, (bed.y0 + bed.y1) / 2]);
   };
-  const r = HANDLE_PX / scale;
+  // At whole-photo scale a 46px corner target can cover the entire bed.
+  // Leave the centre draggable and let the dots shrink with the bed.
+  const shortSide = bed && photo ? Math.min(bed.x1 - bed.x0, bed.y1 - bed.y0) : Infinity;
+  const r = Math.min(HANDLE_PX / scale, shortSide * 0.45);
+  const dot = Math.min(DOT_PX / scale, shortSide * 0.2);
   const corners: [Corner, number, number][] = bed
     ? [
         ['nw', bed.x0, bed.y0],
@@ -810,7 +810,7 @@ function PlaceMap(props: {
             </text>
           </>
         )}
-        {photo && !bed && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
+        {photo && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
         {bed && (
           <g data-testid="fr-bed">
             <path d={bedPath} class="fr-bed-halo" style={{ strokeWidth: 6 / scale }} />
@@ -838,13 +838,7 @@ function PlaceMap(props: {
                 onPointerDown={(e) => down(e, c)}
               >
                 <circle cx={x} cy={y} r={r} class="hit" />
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={DOT_PX / scale}
-                  class="dot"
-                  style={{ strokeWidth: 2 / scale }}
-                />
+                <circle cx={x} cy={y} r={dot} class="dot" style={{ strokeWidth: 2 / scale }} />
               </g>
             ))}
           </g>
