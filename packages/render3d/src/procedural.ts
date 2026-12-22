@@ -77,15 +77,6 @@ export function carpetColour(s: Species, season: Season): string {
   return seasonLook(s, season).tint;
 }
 
-/** Colour of the ground under a matrix: a green-brown so gaps read as low growth, not soil. */
-export function carpetGround(season: Season): string {
-  return season === 'winter' ? '#8c7c5c' : season === 'fall' ? '#7c7344' : '#87914b';
-}
-
-/**
- * A closed carpet of tufts filling `polygon` (minus `exclude` shapes such as drifts).
- * `height` is the species height for the chosen age; tufts vary +-15%.
- */
 export function buildCarpet(a: {
   bladeDetail?: boolean;
   polygon: Vec2[];

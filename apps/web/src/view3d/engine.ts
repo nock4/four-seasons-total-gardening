@@ -8,6 +8,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
 import {
+  GROUND_COLOURS,
   QUALITY,
   buildYard,
   pickInfoOf,
@@ -138,7 +139,7 @@ export class Viewer {
     this.sun.shadow.normalBias = 0.06;
     this.ground = new THREE.Mesh(
       new THREE.CircleGeometry(160, 48).rotateX(-Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: '#86a866', roughness: 1 }),
+      new THREE.MeshStandardMaterial({ color: GROUND_COLOURS[look.season].lot, roughness: 1 }),
     );
     this.ground.position.y = -0.03;
     this.ground.receiveShadow = true;
@@ -666,11 +667,7 @@ export class Viewer {
     this.scene.background = new THREE.Color(c);
     this.scene.fog = new THREE.Fog(c, 70, 170);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
-      this.look.season === 'winter'
-        ? '#a9a690'
-        : this.look.season === 'fall'
-          ? '#8f9a5c'
-          : '#86a866',
+      GROUND_COLOURS[this.look.season].lot,
     );
     this.sun.intensity = this.look.season === 'winter' ? 1.6 : 2.4;
   }

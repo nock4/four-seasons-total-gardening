@@ -72,11 +72,11 @@ export function seasonLook(s: Species, season: Season) {
 }
 
 export const GROUND_COLOURS: Record<Season, { lawn: string; lot: string; bed: string }> = {
-  // beds: shredded-bark mulch, lighter and warmer than bare soil
-  spring: { lawn: '#79b257', lot: '#86b062', bed: '#7a6046' },
-  summer: { lawn: '#6f9e4c', lot: '#7da85a', bed: '#806449' },
-  fall: { lawn: '#86984f', lot: '#8c9a58', bed: '#806449' },
-  winter: { lawn: '#a39f84', lot: '#aaa68c', bed: '#7d6a56' },
+  // Neutral planting surface; only explicit lawn polygons get turf.
+  spring: { lawn: '#79b257', lot: '#c6bba6', bed: '#7a6046' },
+  summer: { lawn: '#6f9e4c', lot: '#c6bba6', bed: '#806449' },
+  fall: { lawn: '#86984f', lot: '#c6bba6', bed: '#806449' },
+  winter: { lawn: '#a39f84', lot: '#c6bba6', bed: '#7d6a56' },
 };
 
 export interface Quality {

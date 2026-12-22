@@ -17,7 +17,6 @@ import {
   buildCarpet,
   buildVine,
   buildVineSprawl,
-  carpetGround,
   isCarpetSpecies,
   type VineFrame,
 } from './procedural';
@@ -483,7 +482,7 @@ export function buildYard(
   };
 
   group.add(pick(flatShape(site.lot, 0, mat(colours.lot)), { kind: 'lot', itemId: 'lot' }));
-  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, mat(colours.lawn)));
+  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, mat(colours.lot)));
   for (const h of site.hardscape)
     group.add(
       pick(
@@ -560,9 +559,15 @@ export function buildYard(
   let carpets = 0;
   let vines = 0;
 
-  const proto = (s: Species, height: number): Proto => {
+  const proto = (s: Species, height: number, diameter?: number): Proto => {
     const woody = isWoody(s);
-    const key = `${s.id}@${height.toFixed(2)}`;
+    const spread =
+      diameter ??
+      (age === 'mature'
+        ? s.size.spread
+        : (s.size.spreadYr3 || s.size.spread) *
+          (age === 'year1' ? height / Math.max(height, s.size.heightYr3) : 1));
+    const key = `${s.id}@${height}:${spread}`;
     const hit = protos.get(key);
     if (hit) return hit;
     const choice = presetFor(s);
@@ -628,6 +633,7 @@ export function buildYard(
     }
     const wrap = new THREE.Group();
     wrap.add(raw);
+    if (woody) fitCrown(wrap, target, spread);
     wrap.name = `plant:${s.id}`;
     wrap.updateMatrixWorld(true);
     const parts: Proto['parts'] = [];
@@ -640,10 +646,6 @@ export function buildYard(
           rel: mesh.matrixWorld.clone(),
         });
     });
-    const spread = Math.max(
-      0.3,
-      Math.min(target * 0.9, (isWoody(s) ? s.size.spreadYr3 : s.size.spread) || target * 0.6),
-    );
     let far: THREE.Object3D | undefined;
     if (woody) far = farCrown(s, target, spread, season);
     const p: Proto = {
@@ -673,8 +675,15 @@ export function buildYard(
   const tmpM = new THREE.Matrix4();
   const tmpQ = new THREE.Quaternion();
   const up = new THREE.Vector3(0, 1, 0);
-  const plantAt = (s: Species, at: Vec2, height: number, seed: number, info: PickInfo) => {
-    const p = proto(s, height);
+  const plantAt = (
+    s: Species,
+    at: Vec2,
+    height: number,
+    seed: number,
+    info: PickInfo,
+    diameter?: number,
+  ) => {
+    const p = proto(s, height, diameter);
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc = 0.85 + rng.next() * 0.3;
@@ -699,8 +708,7 @@ export function buildYard(
     lod.addLevel(near, 0);
     if (p.far) lod.addLevel(p.far.clone(), Math.max(q.woodyLod, p.height * 2.2));
     lod.position.set(at[0], 0, at[1]);
-    lod.rotation.y = rot;
-    lod.scale.setScalar(sc);
+
     lod.name = `plant:${s.id}`;
     pick(lod, info);
     for (const l of lod.levels) pick(l.object, info);
@@ -754,7 +762,7 @@ export function buildYard(
       continue;
     }
     // green-brown ground under the matrix so gaps read as low growth, not bare soil
-    group.add(pick(flatShape(m.polygon, 0.018, mat(carpetGround(season))), info));
+    group.add(pick(flatShape(m.polygon, 0.018, mat(colours.bed)), info));
     if (isCarpetSpecies(s)) {
       const carpet = buildCarpet({
         bladeDetail: project.id === 'demo-prairie',
@@ -918,6 +926,7 @@ export function buildYard(
           itemId: t.id,
           speciesId: s.id,
         },
+        t.crownDiameter,
       );
   }
 
@@ -1023,45 +1032,71 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   return obj;
 }
 
-const farCache = new Map<string, THREE.BufferGeometry>();
-/** A cheap trunk + crown used past the LOD distance. */
-function farCrown(s: Species, height: number, spread: number, season: Season): THREE.Object3D {
-  const g = new THREE.Group();
-  const { bare, tint: crownCol } = seasonLook(s, season);
+/** Fit both levels in plan axes around the planted origin. Never scale shared geometry. */
+function fitCrown(g: THREE.Group, height: number, spread: number) {
+  const size = new THREE.Box3().setFromObject(g, true).getSize(new THREE.Vector3());
+  if (size.x && size.y && size.z && spread > 0)
+    g.scale.set(spread / size.x, height / size.y, spread / size.z);
+}
+
+/** One draw per distant plant. Branch tips describe an oval even after leaf drop. */
+function farCrown(s: Species, height: number, spread: number, season: Season) {
+  const { bare, tint } = seasonLook(s, season);
   const tree = s.form.kind === 'tree';
-  const trunkH = tree ? height * 0.35 : 0;
-  if (tree) {
-    const key = 'trunk';
-    let tg = farCache.get(key);
-    if (!tg) {
-      farCache.set(key, (tg = new THREE.CylinderGeometry(0.5, 0.7, 1, 6)));
-      tg.userData.shared = true;
+  const vertices: number[] = [],
+    colours: number[] = [];
+  const wood = new THREE.Color('#604737');
+  const up = new THREE.Vector3(0, 1, 0);
+  const append = (part: THREE.BufferGeometry, c: THREE.Color) => {
+    const pos = part.getAttribute('position');
+    for (let i = 0; i < (part.index?.count ?? pos.count); i++) {
+      const j = part.index?.getX(i) ?? i;
+      vertices.push(pos.getX(j), pos.getY(j), pos.getZ(j));
+      colours.push(c.r, c.g, c.b);
     }
-    const trunk = new THREE.Mesh(tg, mat('#5b4636'));
-    trunk.scale.set(Math.max(0.12, height * 0.025), trunkH, Math.max(0.12, height * 0.025));
-    trunk.position.y = trunkH / 2;
-    g.add(trunk);
+    part.dispose();
+  };
+  const limb = (a: THREE.Vector3, b: THREE.Vector3, r: number) => {
+    const dir = b.clone().sub(a),
+      mid = a.clone().lerp(b, 0.5);
+    append(
+      new THREE.CylinderGeometry(r * 0.38, r, dir.length(), 5, 1, true)
+        .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir.normalize()))
+        .translate(mid.x, mid.y, mid.z),
+      wood,
+    );
+  };
+  if (tree) limb(new THREE.Vector3(), new THREE.Vector3(0, 0.91, 0), 0.023);
+  for (let i = 0; i < 20; i++) {
+    const angle = i * 2.4,
+      u = i / 19;
+    const y = (tree ? 0.36 : 0.2) + (tree ? 0.61 : 0.77) * u;
+    const radius = 0.38 * Math.sqrt(1 - (u * 1.7 - 0.7) ** 2);
+    const end = new THREE.Vector3(radius * Math.cos(angle), y, radius * Math.sin(angle));
+    const start = new THREE.Vector3(0, tree ? y * 0.59 : 0, 0);
+    const elbow = end.clone().lerp(start, 0.47);
+    elbow.y += tree ? -0.04 : 0.08;
+    limb(start, elbow, 0.012);
+    limb(elbow, end, 0.007);
+    if (!bare) {
+      const leaf = new THREE.Color(tint).multiplyScalar(0.72 + 0.36 * u);
+      append(
+        new THREE.IcosahedronGeometry(1, 1)
+          .scale(0.17, 0.125, 0.145)
+          .rotateY(-angle)
+          .translate(end.x, end.y, end.z),
+        leaf,
+      );
+    }
   }
-  let cg = farCache.get('crown');
-  if (!cg) {
-    farCache.set('crown', (cg = new THREE.IcosahedronGeometry(1, 1)));
-    cg.userData.shared = true;
-  }
-  const crown = new THREE.Mesh(
-    cg,
-    new THREE.MeshStandardMaterial({
-      color: bare ? '#6b5a4a' : crownCol,
-      roughness: 1,
-      transparent: bare,
-      opacity: bare ? 0.2 : 1,
-      flatShading: true,
-    }),
-  );
-  const ch = height - trunkH;
-  crown.scale.set(spread / 2, ch / 2, spread / 2);
-  crown.position.y = trunkH + ch / 2;
-  g.add(crown);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
+  geo.computeVertexNormals();
+  const g = new THREE.Group();
   g.name = 'far';
+  g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })));
+  fitCrown(g, height, spread);
   return g;
 }
 
