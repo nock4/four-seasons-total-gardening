@@ -36,7 +36,7 @@ function commands() {
 }
 
 export function agentDocs(): Plugin {
-  const remote = process.env.REMOTE_MCP_URL?.trim() ?? '';
+  const remote = process.env.REMOTE_MCP_URL?.trim() ?? 'https://fstg-mcp.powahgen.workers.dev/mcp';
   if (remote && !/^https:\/\/[a-z0-9.-]+\/mcp$/.test(remote))
     throw Error('Expected an HTTPS /mcp endpoint.');
   return {
@@ -84,7 +84,7 @@ export function agentDocs(): Plugin {
       files['llms.txt'] =
         read('llms.txt').split('## Docs')[0] +
         (remote
-          ? `## Remote MCP\n\nStreamable HTTP: ${remote}. Never send addresses or photos. Preview only.\n\n`
+          ? `## Use it inside Claude or ChatGPT\n\n${remote}\n\nClaude: Settings → Connectors → Add custom connector.\nChatGPT (paid plans): turn on developer mode in Settings → Apps, then create an app.\nOther MCP agents: add a Streamable HTTP server.\nNever send addresses or photos. Preview only.\n\n`
           : '') +
         `## Reply format\n\nReturn one JSON object: {"revision":"<from request>","note":"One sentence.","commands":[]}. Only use commands in the guide. The gardener previews and approves edits.\n\n## Docs\n\n` +
         Object.keys(files)

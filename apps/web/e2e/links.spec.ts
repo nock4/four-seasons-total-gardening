@@ -138,6 +138,8 @@ test('starter preview resolves plant names and saves separately', async ({ page 
   await expect(save).toBeVisible();
   await shot(page, info, 'plan');
   await save.click();
+  // The editor mounts before the IndexedDB save finishes. The dialog closes after flushSave.
+  await expect(save).toHaveCount(0);
   await expect(page.locator('.topbar')).toBeVisible();
   await page.reload();
   await expect(page.locator('.topbar')).toBeVisible();

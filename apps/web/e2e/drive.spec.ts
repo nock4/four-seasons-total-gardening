@@ -6,6 +6,16 @@ test('Drive uses private storage and checks revisions before replacing', async (
 }, info) => {
   const url = new URL(baseURL!);
   url.hostname = 'localhost';
+  // Keep the registered test origin even when the preview runs on a parallel port.
+  if (url.port !== '4318') {
+    url.port = '4318';
+    await page.route('http://localhost:4318/**', async (route) => {
+      const response = await route.fetch({
+        url: route.request().url().replace(url.origin, new URL(baseURL!).origin),
+      });
+      await route.fulfill({ response });
+    });
+  }
   const shot = async (name: string) => {
     if (process.env.DRIVE_SHOTS)
       await page.screenshot({
@@ -23,7 +33,7 @@ test('Drive uses private storage and checks revisions before replacing', async (
     id: 'demo',
     name: 'Demo yard (invented).fstg.json',
     version: '1',
-    modifiedTime: '2026-12-20T15:00:00Z',
+    modifiedTime: new Date(Date.now() - 86400000).toISOString(),
     appProperties: { garden: 'demo-yard' },
   };
   await page.route('https://accounts.google.com/**', (route) => {
@@ -116,8 +126,15 @@ test('Drive uses private storage and checks revisions before replacing', async (
   );
   await expect(sheet).not.toContainText(/\d+:\d+:\d+/);
   await expect(sheet).toContainText('Your garden on this device stays as it is');
-  await expect(sheet).toContainText('changes saved from other devices');
+  await expect(sheet).toContainText(/Replaces the Drive copy from .+ with this device’s version\./);
+  await expect(sheet).toContainText(/today .+ · Newer/);
   await shot('conflict');
+  await click('Cancel');
+  await expect(sheet).toHaveCount(0);
+  file.modifiedTime = new Date(Date.now() + 86400000).toISOString();
+  await item(save).click();
+  await click('Save');
+  await expect(sheet).toContainText(/On Drive: [^·]+ · Newer/);
   expect(uploads).toBe(2);
   await click('Open Drive copy');
   await menu.click();
@@ -128,7 +145,8 @@ test('Drive uses private storage and checks revisions before replacing', async (
     .filter({ hasText: 'Opened' })
     .first()
     .waitFor({ state: 'hidden' });
-  await expect(sheet).toContainText('Currently open');
+  await expect(sheet).toContainText(/On Drive: .+ · open here/);
+  await expect(sheet.locator('.drive-entry-actions button.ghost')).toHaveCount(2);
   await expect(sheet).toContainText('Disconnect Google Drive');
   await shot('list');
   page.once('dialog', (d) => d.accept('Front border'));
@@ -137,13 +155,14 @@ test('Drive uses private storage and checks revisions before replacing', async (
   page.once('dialog', async (d) => {
     expect(d.type()).toBe('confirm');
     expect(d.message()).toContain('Front border');
+    expect(d.message()).toContain('The copy on this device is kept.');
     await d.dismiss();
   });
-  await click('Delete');
+  await click('Delete from Drive');
   await expect(sheet).toContainText('Front border');
   expect(exists).toBe(true);
   page.once('dialog', (d) => d.accept());
-  await click('Delete');
+  await click('Delete from Drive');
   await expect(page.locator('dialog')).toContainText('No gardens');
   expect(await page.evaluate('window.consents')).toBe(1);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('mock-only');

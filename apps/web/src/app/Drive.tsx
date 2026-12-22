@@ -197,7 +197,7 @@ function DriveSheet({
   async function remove(file: DriveFile) {
     if (
       !confirm(
-        `Permanently delete “${gardenName(file)}” from Drive? Gardens on this device won’t be deleted.`,
+        `Permanently delete “${gardenName(file)}” from Drive? The copy on this device is kept.`,
       )
     )
       return;
@@ -237,16 +237,28 @@ function DriveSheet({
             <strong>{gardenName(conflict)}</strong>
             <p>
               On Drive: {saveTime(conflict.modifiedTime)}
+              {localTime !== undefined && Date.parse(conflict.modifiedTime) > localTime && (
+                <strong> · Newer</strong>
+              )}
               <br />
               On this {isDesktop() ? 'computer' : 'phone'}: {saveTime(localTime)}
+              {localTime !== undefined && Date.parse(conflict.modifiedTime) < localTime && (
+                <strong> · Newer</strong>
+              )}
             </p>
             <p>Your garden on this device stays as it is if you open the Drive copy.</p>
             <button class="primary" onClick={() => void run(() => open(conflict))}>
               Open Drive copy
             </button>
-            <p>Replacing the Drive copy erases changes saved from other devices.</p>
+            <p>
+              Replaces the Drive copy from {saveTime(conflict.modifiedTime)} with this device’s
+              version.
+            </p>
             <button class="danger" onClick={() => void run(() => finish(p, conflict))}>
               Replace Drive copy
+            </button>
+            <button class="ghost" onClick={close}>
+              Cancel
             </button>
           </>
         ) : files && connected() ? (
@@ -258,15 +270,15 @@ function DriveSheet({
                   {gardenName(file)}
                 </button>
                 <div class="small muted">
-                  {file.id === openId && <strong>Currently open · </strong>}
-                  {saveTime(file.modifiedTime)}
+                  On Drive: {saveTime(file.modifiedTime)}
+                  {file.id === openId && <strong> · open here</strong>}
                 </div>
                 <div class="drive-entry-actions">
                   <button class="ghost" onClick={() => void run(() => rename(file))}>
                     Rename
                   </button>
-                  <button class="danger" onClick={() => void run(() => remove(file))}>
-                    Delete
+                  <button class="ghost" onClick={() => void run(() => remove(file))}>
+                    Delete from Drive
                   </button>
                 </div>
               </div>
