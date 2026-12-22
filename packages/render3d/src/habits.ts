@@ -15,7 +15,7 @@ const radial = (p: T.Vector3, a: number, r: number, y = 0) =>
 const shade = (c: string, k: number) => new T.Color(c).multiplyScalar(k).getStyle();
 
 /** One vertex-coloured mesh per habit. Coordinates and card lengths in metres. */
-export function specimen(s: Species, month: number, h: number, w: number) {
+export function specimen(s: Species, month: number, h: number, w: number, distant = false) {
   const card = habitFor(s.id);
   if (!card) return null;
   const state = monthLook(s, month),
@@ -197,68 +197,155 @@ export function specimen(s: Species, month: number, h: number, w: number) {
   } else {
     const maple = card.habit === 'oval',
       shrub = card.habit === 'canes',
-      bark = '#695544';
-    function limb(p: T.Vector3, q: T.Vector3, r: number, end: number) {
+      bark = card.bark;
+    // Keep the skeleton independent of leaf, flower and LOD sampling.
+    const surface = createRng(hashString(s.id + ':surface'));
+    const noise = (lo: number, hi: number) => surface.range(lo, hi);
+    function limb(p: T.Vector3, q: T.Vector3, r: number, end: number, trunk = false) {
       const axis = q.clone().sub(p).normalize(),
-        u = new V(1, 0, 0).cross(axis).normalize(),
-        v = u.clone().cross(axis);
-      const ring = (x: T.Vector3, j: number, d: number) =>
-        x
+        u = new V(Math.abs(axis.x) < 0.9 ? 1 : 0, 0, Math.abs(axis.x) < 0.9 ? 0 : 1)
+          .cross(axis)
+          .normalize(),
+        v = axis.clone().cross(u);
+      const n = distant ? 3 : trunk ? 32 : 5;
+      const ring = (x: T.Vector3, j: number, d: number) => {
+        const a = (j * tau) / n,
+          radius = d * (1 + 0.065 * Math.cos(7 * a));
+        return x
           .clone()
-          .addScaledVector(u, d * Math.cos((j * tau) / 6))
-          .addScaledVector(v, d * Math.sin((j * tau) / 6));
-      for (let j = 0; j < 6; j++) {
-        tri(ring(p, j, r), ring(p, j + 1, r), ring(q, j, end), bark);
-        tri(ring(q, j, end), ring(p, j + 1, r), ring(q, j + 1, end), bark);
+          .addScaledVector(u, radius * Math.cos(a))
+          .addScaledVector(v, radius * Math.sin(a));
+      };
+      for (let j = 0; j < n; j++) {
+        const l = ring(p, j, r),
+          right = ring(p, j + 1, r),
+          top = ring(q, j, end),
+          next = ring(q, j + 1, end);
+        const tone = shade(bark, noise(0.61, 1.28));
+        tri(l, right, top, tone);
+        tri(top, right, next, tone);
+        if (trunk && !distant) {
+          // Tapered ridges; the shrub's outer strips curl away from the cane.
+          const ridge = l
+            .clone()
+            .lerp(right, 0.55)
+            .lerp(top, noise(0.22, 0.7))
+            .addScaledVector(l.clone().sub(p), shrub ? 0.37 : 0.055);
+          tri(l, ridge, top, shade(bark, shrub ? 1.85 : 0.46));
+        }
       }
     }
-    const base = w * card.flare;
+    const base = w * card.flare,
+      first = Math.min(card.firstLimb, h * 0.22);
     if (!shrub) {
-      const foot = new V(0, h * 0.065, 0);
-      limb(origin, foot, base * 1.6, base);
-      limb(foot, new V(0, h * 0.9, 0), base, base * 0.09);
+      const foot = new V(0, first * 0.32, 0);
+      limb(origin, foot, base * 1.88, base, true);
+      limb(foot, new V(0, first, 0), base, base * 0.87, true);
+      limb(new V(0, first, 0), new V(0, h * 0.94, 0), base * 0.87, base * 0.03, true);
     }
+    const leafy = state.leaf || (flower && month >= 5 && !state.bare);
+    const green = state.leaf ?? '#587740';
     for (let i = 0; i < card.tiers; i++) {
-      const t = i / card.tiers;
-      for (let j = 0; j < (maple || shrub ? 1 : 4); j++) {
-        const a = i * 2.4 + (j * tau) / 4 + rand(-0.34, 0.34),
-          r = w * 0.46 * (shrub ? Math.sqrt(t) : maple ? Math.sin(0.7 + 2 * t) : rand(0.69, 1));
-        const root = new V(0, shrub ? 0 : h * (0.24 + (maple ? 0.44 : 0.73) * t), 0);
+      const t = i / (card.tiers - 1),
+        count = maple || shrub ? 1 : 5;
+      for (let j = 0; j < count; j++) {
+        const a = i * 2.4 + (j * tau) / count + rand(-0.21, 0.21);
+        const root = radial(
+          origin,
+          a,
+          shrub ? w * 0.055 : 0,
+          shrub ? 0 : first + (h - first) * t * (maple ? 0.79 : 0.86),
+        );
+        const profile = shrub
+          ? Math.sqrt(t)
+          : maple
+            ? Math.sqrt(1 - (1.65 * t - 0.69) ** 2)
+            : 1 - 0.28 * t * t;
+        const radius = w * 0.425 * profile * rand(0.83, 1.05);
+        const rise = shrub
+          ? h * (1 - card.arch * t)
+          : maple
+            ? (h - root.y) * card.arch
+            : h * card.arch;
+        const end = radial(root, a, radius, rise);
         const bend = radial(
           root,
-          a,
-          r * (shrub ? 0.33 : 0.52),
-          h * card.arch * (shrub ? 2.05 - t : 0.57),
+          a + rand(-0.21, 0.21),
+          radius * (shrub ? 0.44 : 0.53),
+          shrub ? h * (0.79 - 0.34 * t) : rise * (maple ? 0.45 : 0.95),
         );
-        const end = radial(
+        const knee = radial(
           root,
           a,
-          r,
-          shrub ? h * (1 - card.arch * t) : h * card.arch * (1 - 0.23 * t),
+          radius * (shrub ? 0.24 : 0.15),
+          shrub ? h * (0.31 - 0.17 * t) : rise * 0.31,
         );
-        limb(root, bend, base * 0.52, base * 0.29);
-        limb(bend, end, base * 0.29, base * 0.11);
-        for (let k = 0; k < 9; k++) {
-          const u = k / 9,
-            b = a + (k % 2 ? 1 : -1) * rand(0.7, 1.55),
-            p =
-              shrub && k < 4 ? root.clone().lerp(bend, 0.28 + 0.18 * k) : bend.clone().lerp(end, u),
-            q = radial(p, b, w * rand(0.044, 0.15), h * rand(0.008, maple ? 0.18 : 0.052));
-          limb(p, q, base * 0.14, base * 0.025);
-          if (state.leaf || (state.inBloom && !state.bare && month >= 5))
-            for (let l = 0; l < 28; l++) {
-              const start = p.clone().lerp(q, rand(0.15, 1)),
-                angle = l * 2.4 + a;
-              blade(
-                start,
-                angle,
-                w * rand(0.041, 0.123),
-                h * (card.habit === 'shelf' ? rand(-0.016, 0.016) : rand(-0.04, 0.054)),
-                w * rand(0.028, 0.078),
-                shade(leaf, rand(0.52, 1.46)),
-              );
+        limb(root, knee, base * (shrub ? 0.94 : 0.48), base * 0.38, shrub);
+        limb(knee, bend, base * 0.38, base * 0.24);
+        const arch = radial(bend.clone().lerp(end, 0.5), a, 0, shrub ? h * 0.092 : 0);
+        limb(bend, arch, base * 0.24, base * 0.14);
+        limb(arch, end, base * 0.14, base * 0.06);
+        for (let k = 0; k < card.forks; k++) {
+          const f = k / (card.forks - 1),
+            b = a + (k % 2 ? 1 : -1) * rand(0.76, 1.68);
+          const p =
+            f < 0.33
+              ? knee.clone().lerp(bend, f * 3)
+              : f < 0.66
+                ? bend.clone().lerp(arch, (f - 0.33) * 3)
+                : arch.clone().lerp(end, (f - 0.66) / 0.34);
+          const q = radial(
+            p,
+            b,
+            w * rand(0.046, 0.144),
+            h * rand(0.008, maple ? 0.139 : shrub ? 0.09 : 0.027),
+          );
+          limb(p, q, base * 0.117, base * 0.022);
+          const sprays = maple ? 5 : 3;
+          for (let m = 0; m < sprays; m++) {
+            const angle = b + m * 2.4,
+              start = p.clone().lerp(q, (m + 1) / sprays);
+            const bud = radial(
+              start,
+              angle,
+              w * rand(0.017, 0.073),
+              h * rand(-0.009, maple ? 0.061 : 0.017),
+            );
+            if (!distant) limb(start, bud, base * 0.038, base * 0.009);
+            const center = distant ? start : bud;
+            if (leafy) {
+              const scale = w * card.spray * (distant ? 1.48 : 1),
+                tint = noise(0.66, 1.24);
+              // Folded, outward-facing leaf sprays, not a pair of crown-sized cards.
+              for (let l = 0; l < (distant ? 3 : 8); l++) {
+                const dir = angle + l * 2.4,
+                  len = scale * noise(0.47, 1.14);
+                const tip = radial(center, dir, len, len * noise(-0.53, maple ? 0.93 : 0.42));
+                const mid = center.clone().lerp(tip, 0.55);
+                mid.y += len * 0.15;
+                const side = len * noise(0.23, 0.48),
+                  c = shade(green, tint * noise(0.75, 1.29));
+                tri(center, radial(mid, dir + Math.PI / 2, side), tip, c);
+                if (!distant)
+                  tri(center, tip, radial(mid, dir - Math.PI / 2, side), shade(c, 0.91));
+              }
             }
-          if (flower) dome(q, card.headDiameter / 2, 0.024, flower);
+            if (flower && (maple || m !== 1)) {
+              const r = card.headDiameter / 2,
+                head = radial(center, a, maple ? 0 : r * 1.6, r * (maple ? 1 : 2.4));
+              stem(center, head, 0.003, bark);
+              dome(head, r, r * (maple || shrub ? 0.78 : 0.22), flower, 6);
+              if (!distant)
+                for (let l = 0; l < 6; l++)
+                  dome(
+                    radial(head, (l * tau) / 6, r * 0.76, r * 0.12),
+                    r * 0.34,
+                    r * (shrub ? 0.56 : 0.33),
+                    flower,
+                    4,
+                  );
+            }
+          }
         }
       }
     }
@@ -270,6 +357,7 @@ export function specimen(s: Species, month: number, h: number, w: number) {
   const box = geo.boundingBox!,
     size = box.getSize(new V());
   const height = 'blades' in card && !state.inBloom && !state.heads ? h * card.foliageHeight : h;
+  geo.translate(0, -box.min.y, 0);
   geo.scale(w / size.x, height / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();

@@ -90,10 +90,14 @@
   "red-maple": {
     "estimate": true,
     "habit": "oval",
-    "tiers": 14,
+    "tiers": 26,
     "arch": 0.4,
     "flare": 0.034,
-    "headDiameter": 0.04
+    "headDiameter": 0.04,
+    "firstLimb": 2.5,
+    "forks": 12,
+    "spray": 0.054,
+    "bark": "#71635a"
   },
   "pagoda-dogwood": {
     "estimate": true,
@@ -101,14 +105,22 @@
     "tiers": 5,
     "arch": 0.07,
     "flare": 0.026,
-    "headDiameter": 0.07
+    "headDiameter": 0.108,
+    "firstLimb": 1.45,
+    "forks": 10,
+    "spray": 0.067,
+    "bark": "#655348"
   },
   "ninebark": {
     "estimate": true,
     "habit": "canes",
-    "tiers": 18,
-    "arch": 0.38,
+    "tiers": 22,
+    "arch": 0.65,
     "flare": 0.008,
-    "headDiameter": 0.054
+    "headDiameter": 0.075,
+    "firstLimb": 0,
+    "forks": 9,
+    "spray": 0.064,
+    "bark": "#905239"
   }
 }

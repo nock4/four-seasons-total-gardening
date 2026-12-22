@@ -590,7 +590,7 @@ export function buildYard(
     if (hit) return hit;
     const plant = specimen(s, MONTH[season], height * seasonLook(s, season).height, spread);
     if (plant) {
-      const distant = cutout(plant);
+      const distant = woody ? specimen(s, MONTH[season], height, spread, true)! : cutout(plant);
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
       object.add(plant);
@@ -602,7 +602,7 @@ export function buildYard(
         detail: plant,
         height,
         spread,
-        tris: 6,
+        tris: woody ? countTriangles(distant) : 6,
         parts: [
           { geometry: distant.geometry, material: distant.material, rel: new THREE.Matrix4() },
         ],
