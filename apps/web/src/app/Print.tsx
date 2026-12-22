@@ -1,3 +1,4 @@
+import { GardenName } from './GardenName';
 import { usePhaseFilter } from './Phases';
 import { purchases } from '../core/phases';
 import { PrepPages, PrepShopping } from './Prep';
@@ -133,9 +134,15 @@ export function PrintSheet() {
       </div>
       <section class="sheet plan-page">
         <header class="sheet-head">
-          <h1>{sheetTitle(p.name, style?.name)}</h1>
+          <h1 class={`garden-heading${p.name.length > 40 ? ' long' : ''}`} title={p.name}>
+            <GardenName name={sheetTitle(p.name, style?.name)} />
+          </h1>
           <p>
-            {style ? `${style.name} · ` : ''}
+            {style &&
+            sheetTitle(p.name, style.name) === p.name.trim() &&
+            style.name !== p.name.trim()
+              ? `${style.name} · `
+              : ''}
             Lot {fmtFtIn(lot.w, u)} × {fmtFtIn(lot.h, u)}
             {t ? ` · ${fmtArea(t.areas.beds, u)} planted` : ''}
             {t && t.areas.lawn > 0 ? ` · ${fmtArea(t.areas.lawn, u)} lawn` : ''} · Michigan native
@@ -156,7 +163,7 @@ export function PrintSheet() {
           {key.map((e) => (
             <li key={e.id}>
               <KeyChip e={e} />
-              {e.name}
+              <GardenName name={e.name} />
               {e.layer === 'matrix'
                 ? ' (ground layer)'
                 : e.layer === 'scatter'

@@ -1,5 +1,6 @@
 import { usePhaseFilter } from './Phases';
 import { calendarStart } from '../core/phases';
+import { GardenName } from './GardenName';
 import { carePlan, plantsInPlan } from '../core/care';
 import { prepBeds, type PrepBed } from '../core/prep';
 
@@ -211,7 +212,12 @@ export function CareSheet() {
           </label>
         )}
         <p class="small">
-          {p.name} {date && ` · Planting date: ${date}`}
+          {p.name.trim() !== tabs[tab] && (
+            <span class="garden-heading" title={p.name}>
+              <GardenName name={p.name} />
+            </span>
+          )}
+          {date && `Planting date: ${date}`}
         </p>
       </header>
       {!tab && !year && prep.length > 0 && (
@@ -313,7 +319,10 @@ export function CareSheet() {
             <h2>First flowers</h2>
             {plan.flowers.map((f) => (
               <p>
-                <strong>{f.name}</strong> · {f.usualStart || 'Month unknown'} · {f.first}
+                <strong>
+                  <GardenName name={f.name} />
+                </strong>{' '}
+                · {f.usualStart || 'Month unknown'} · {f.first}
               </p>
             ))}
           </section>

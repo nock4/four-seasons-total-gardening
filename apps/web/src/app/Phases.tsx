@@ -13,6 +13,7 @@ import {
 import { costRange } from '../core/units';
 import { ctx, speciesById, useStore, run, setState, getState } from './store';
 import './phases.css';
+import { GardenName } from './GardenName';
 const prepDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
@@ -131,15 +132,15 @@ export function Phases() {
             </label>
           </div>
           <p>
-            Each year covers fall prep and the following spring planting. Estimates use the higher
-            plant price to fit whole beds, plus materials set in Site prep.
+            Each year includes fall prep and spring planting. We use the high plant price and add
+            material costs only when you choose a prep method.
           </p>
           <details>
             <summary>How we estimate hours</summary>Allow 2 hours per 100 sq ft for prep, then 5
             minutes per small plant, 20 per shrub and 60 per tree. Round up per bed. No paid labor
             or upkeep included.
           </details>
-          {valid && beds.length > 0 && (
+          {valid && years.length > 1 && (
             <svg
               class="phase-map"
               viewBox={`${x - 1} ${y - 1} ${r - x + 2} ${t - y + 2}`}
@@ -195,7 +196,8 @@ export function Phases() {
                       : 'Plants only. Excludes labour and prep materials.'}
                   </small>
                   <p>
-                    {a.count} plants · {Math.round(a.ft)} sq ft · Plant May–June
+                    {a.count.toLocaleString('en-US')} plants in the plan ·{' '}
+                    {Math.round(a.ft).toLocaleString('en-US')} sq ft · Plant May–June
                   </p>
                   {s.budget > 0 && a.high > s.budget && (
                     <strong>
@@ -215,7 +217,7 @@ export function Phases() {
                       onDragStart={(e) => e.dataTransfer?.setData('application/x-bed', b.id)}
                     >
                       <span>
-                        {b.name}
+                        <GardenName name={b.name} />
                         <br />
                         <small>Start prep {prepDate.format(new Date(b.start))}</small>
                       </span>

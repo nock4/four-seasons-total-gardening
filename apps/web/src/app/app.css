@@ -1547,6 +1547,18 @@ fieldset.where {
 .sheet + .sheet {
   border-top: 1px dashed var(--line);
 }
+.print-sheet .garden-heading {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  max-height: 2.4em;
+}
+.print-sheet .sheet-head h1.garden-heading.long {
+  font-size: 1.125rem;
+}
 .sheet-head h1 {
   font-size: 1.6rem;
   margin: 0;
@@ -3021,6 +3033,15 @@ html:has(.editor.desk) {
   border-bottom: 1px solid var(--divider);
   gap: 6px;
   padding: 0 8px;
+}
+.desk .topbar .title {
+  /* Reserve room for the centered view switch and keep actions right-aligned. */
+  max-width: max(0px, calc(50% - 220px));
+  margin-right: auto;
+}
+.topbar .title h1 {
+  min-width: 0;
+  max-width: 100%;
 }
 .desk .topbar h1 {
   font-size: 1.02rem;
