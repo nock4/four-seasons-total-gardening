@@ -633,7 +633,7 @@ const DOT_PX = 8; // radius of the visible dot: 16 px across
 
 /** A 20 ft bar so the photo has a sense of size. */
 function ScaleBar({ pxPerM }: { pxPerM: number }) {
-  const ft = 20;
+  const ft = pxPerM * FT * 20 > 120 ? 5 : 20;
   return (
     <div class="fr-scale" aria-hidden="true">
       <span class="bar" style={{ width: `${Math.round(ft * FT * pxPerM)}px` }} />
@@ -671,7 +671,7 @@ function PlaceMap(props: {
   // Keep the house in the crop when possible. At distant spots the
   // whole-photo control doubles as a locator, never moving the pin.
   function focusBed(b: Box) {
-    const w = Math.min(lot.w, Math.max(2 * (b.x1 - b.x0), 1.4 * (b.y1 - b.y0), lot.w / 16));
+    const w = Math.min(lot.w, Math.max(3 * (b.x1 - b.x0), 2 * (b.y1 - b.y0), lot.w / 16));
     const axis = (a: number, z: number) => {
       const center = (a + z - w) / 2,
         pin = lot.w / 2;
@@ -749,6 +749,14 @@ function PlaceMap(props: {
   const pinInFrame = [view.x, view.y].every(
     (p) => Math.abs(p + view.w / 2 - lot.w / 2) < 0.46 * view.w,
   );
+  const houseX = lot.w / 2 - view.x - view.w / 2;
+  const houseY = lot.d / 2 - view.y - view.h / 2;
+  // Follow the ray from the centre to the pin, inset by half the label size.
+  const edge =
+    Math.max(
+      Math.abs(houseX) / Math.max(1, pxW / 2 - 55),
+      Math.abs(houseY) / Math.max(1, pxW / 2 - 20),
+    ) || 1;
   const corners: [Corner, number, number][] = bed
     ? [
         ['nw', bed.x0, bed.y0],
@@ -867,6 +875,21 @@ function PlaceMap(props: {
                   } else down(e, 'move');
                 }}
               />
+              {photo && !overview && (
+                <g
+                  aria-hidden="true"
+                  pointer-events="none"
+                  transform={`translate(${(bed.x0 + bed.x1) / 2} ${(bed.y0 + bed.y1) / 2}) scale(${1 / scale})`}
+                >
+                  <circle r="13" fill="var(--panel)" opacity="0.85" />
+                  <path
+                    d="M-5 -3h.1 M0 -3h.1 M5 -3h.1 M-5 3h.1 M0 3h.1 M5 3h.1"
+                    stroke="var(--ink)"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </g>
+              )}
               {!photo && (bed.x1 - bed.x0) * scale > 96 && (bed.y1 - bed.y0) * scale > 40 && (
                 <text
                   x={(bed.x0 + bed.x1) / 2}
@@ -904,31 +927,55 @@ function PlaceMap(props: {
           )}
           {photo && pinInFrame && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
         </svg>
-        <ScaleBar pxPerM={scale} />
-        {photo && (zoomed || bed) && (
-          <button
-            type="button"
-            class="fr-whole"
-            onClick={() => (overview ? focusBed(bed) : map.reset())}
+        {photo && !pinInFrame && (
+          <span
+            class="fr-direction"
+            style={{
+              left: `calc(50% + ${houseX / edge}px)`,
+              top: `calc(50% + ${houseY / edge}px)`,
+            }}
           >
-            {!pinInFrame && bed && (
-              <svg aria-hidden="true" width="54" height="54" viewBox={`0 0 ${lot.w} ${lot.d}`}>
-                <image href={photo.url} width={lot.w} height={lot.d} />
-                <rect
-                  x={bed.x0}
-                  y={bed.y0}
-                  width={bed.x1 - bed.x0}
-                  height={bed.y1 - bed.y0}
-                  stroke="white"
-                  fill="black"
-                />
-                <Pin at={[lot.w / 2, lot.d / 2]} r={lot.w / 13} />
-              </svg>
-            )}
-            {overview ? 'Zoom to bed' : bed ? 'Whole photo' : 'Show whole photo'}
-          </button>
+            <svg
+              width="16"
+              height="16"
+              aria-hidden="true"
+              style={{ transform: `rotate(${Math.atan2(houseY, houseX)}rad)` }}
+            >
+              <path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            Your house
+          </span>
         )}
+        {!photo && <ScaleBar pxPerM={scale} />}
       </div>
+      {photo && (
+        <div class="fr-map-tools">
+          <ScaleBar pxPerM={scale} />
+          {photo && (zoomed || bed) && (
+            <button
+              type="button"
+              class="fr-whole"
+              onClick={() => (overview ? focusBed(bed) : map.reset())}
+            >
+              {!pinInFrame && bed && (
+                <svg aria-hidden="true" width="54" height="54" viewBox={`0 0 ${lot.w} ${lot.d}`}>
+                  <image href={photo.url} width={lot.w} height={lot.d} />
+                  <rect
+                    x={bed.x0}
+                    y={bed.y0}
+                    width={bed.x1 - bed.x0}
+                    height={bed.y1 - bed.y0}
+                    stroke="white"
+                    fill="black"
+                  />
+                  <Pin at={[lot.w / 2, lot.d / 2]} r={lot.w / 13} />
+                </svg>
+              )}
+              {overview ? 'Zoom to bed' : bed ? 'Whole photo' : 'Show whole photo'}
+            </button>
+          )}
+        </div>
+      )}
     </>
   );
 }

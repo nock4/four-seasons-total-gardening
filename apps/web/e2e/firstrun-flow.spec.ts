@@ -189,12 +189,16 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
       async () =>
         (await page.locator('.fr-bed').boundingBox())!.width / (await frame.boundingBox())!.width,
     )
-    .toBeCloseTo(0.5, 1);
+    .toBeCloseTo(0.35, 1);
   await expect(page.getByTestId('address-pin')).toBeInViewport();
   expect(
     (await page.locator('.fr-handle .hit').first().boundingBox())!.width,
   ).toBeGreaterThanOrEqual(44);
-  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.32');
+  await expect(page.locator('.fr-bed')).toHaveCSS('fill-opacity', '0.45');
+  await expect(page.getByText('Your house', { exact: true })).toBeVisible();
+  const whole = await page.getByRole('button', { name: 'Whole photo' }).boundingBox();
+  const mapBox = (await frame.boundingBox())!;
+  expect(whole!.y).toBeGreaterThanOrEqual(mapBox.y + mapBox.height);
   expect(
     await page.locator('.fr-bed').evaluate((el) => {
       const box = el.getBoundingClientRect();
