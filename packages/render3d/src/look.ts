@@ -90,7 +90,7 @@ export const GROUND_COLOURS: Record<Season, { lawn: string; lot: string; bed: st
   spring: { lawn: '#79b257', lot: '#acb7aa', bed: '#7a6046' },
   summer: { lawn: '#6f9e4c', lot: '#acb7aa', bed: '#806449' },
   fall: { lawn: '#86984f', lot: '#acb7aa', bed: '#806449' },
-  winter: { lawn: '#a39f84', lot: '#acb7aa', bed: '#7d6a56' },
+  winter: { lawn: '#b09b76', lot: '#acb7aa', bed: '#7d6a56' },
 };
 
 export interface Quality {

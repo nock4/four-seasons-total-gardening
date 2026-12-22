@@ -50,6 +50,7 @@ export function daylightSky(direction: T.Vector3, horizon: T.Color, warmth: { va
         float air=exp(-max(0.,viewRay.y)*mix(3.4,4.6,warmth));
         vec3 blue=mix(vec3(.16,.40,.72),vec3(.24,.36,.55),warmth);
         vec3 light=mix(blue,horizon,air);
+        light+=warmth*vec3(.16,.043,.012)*exp(-abs(viewRay.y)*8.)*(.4+.6*mu);
         light+=vec3(1.,.79,.52)*(.23*pow(mu,9.)+.44*pow(mu,180.)+smoothstep(.99997,.99999,mu));
         gl_FragColor=vec4(light,1.);
         #include <colorspace_fragment>
@@ -67,21 +68,28 @@ export function distantHedge() {
   const n = 1536;
   for (let i = 0; i <= n; i++) {
     const a = ((i % n) * 2 * Math.PI) / n;
-    const ridge = 9 + 2.6 * Math.sin(5 * a) + 1.8 * Math.cos(13 * a);
+    // Warped, overlapping crown groups, with softer gaps between stands.
+    const phase = a + 0.027 * Math.sin(19 * a) + 0.012 * Math.cos(31 * a);
     const crown =
-      1.6 * Math.abs(Math.sin(93 * a + 2 * Math.sin(17 * a))) + 0.46 * Math.cos(391 * a);
-    const top = ridge + crown;
+      0.5 +
+      0.35 * Math.sin(47 * phase) +
+      0.2 * Math.cos(73 * phase) +
+      0.07 * Math.sin(213 * a) +
+      0.04 * Math.cos(347 * a);
+    const top = 0.105 + 0.026 * Math.sin(5 * a) + 0.018 * Math.cos(11 * a) + 0.042 * crown;
+    const v = 0.17 + 0.024 * crown + 0.02 * Math.cos(31 * a);
     for (const [y, alpha] of [
-      [-2, 1],
-      [top - 1, 1],
-      [top + 0.35, 0],
+      [0, 0],
+      [top * 0.48, 0.56],
+      [top - 0.012, 0.64],
+      [top, 0],
     ] as const) {
-      positions.push(145 * Math.cos(a), y, 145 * Math.sin(a));
-      const v = 0.09 + 0.016 * crown + 0.012 * Math.cos(71 * a);
-      colours.push(v * 0.83, v * 1.23, v, alpha);
+      positions.push(Math.cos(a), y, Math.sin(a));
+      colours.push(v * 0.94, v * 1.1, v, alpha);
     }
     if (i < n)
-      for (const j of [3 * i, 3 * i + 1]) indices.push(j, j + 1, j + 3, j + 1, j + 4, j + 3);
+      for (const j of [4 * i, 4 * i + 1, 4 * i + 2])
+        indices.push(j, j + 1, j + 4, j + 1, j + 5, j + 4);
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
@@ -131,7 +139,10 @@ export function fitLight(
     far: 4 * half + 35 + reach,
   });
   shadow.camera.updateProjectionMatrix();
-  shadow.normalBias = texel * 0.38;
-  shadow.bias = (-texel * 0.22) / shadow.camera.far;
+  // Widen the offset at grazing incidence; normal displacement has a
+  // larger projected footprint on the surfaces nearly parallel to the rays.
+  const grazing = 1 - Math.abs(dir.y);
+  shadow.normalBias = texel * (0.65 + 0.55 * grazing);
+  shadow.bias = (-texel * (0.28 + 0.12 * grazing)) / shadow.camera.far;
   shadow.radius = 1.3;
 }

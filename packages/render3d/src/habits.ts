@@ -17,7 +17,7 @@ const shade = (c: string, k: number) => new T.Color(c).multiplyScalar(k).getStyl
 /** Quiet the dense copper cutouts, not every straw blade or dark stem. */
 export function bladeColour(s: Species, state: ReturnType<typeof monthLook>) {
   return state.standing && s.id === 'little-bluestem'
-    ? new T.Color(state.tint).offsetHSL(0, -0.25, 0).getStyle()
+    ? new T.Color(state.tint).offsetHSL(0, -0.34, 0.015).getStyle()
     : state.tint;
 }
 
@@ -29,7 +29,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
   const leaf = bladeColour(s, state),
-    stalk = shade(leaf, state.standing ? 1.24 : 0.74),
+    stalk = shade(leaf, state.standing ? 1.48 : 0.74),
     flower = state.flower;
   const pos: number[] = [],
     colors: number[] = [];

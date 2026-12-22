@@ -308,7 +308,10 @@ export function buildHouse(house: NonNullable<Project['site']['house']>, total =
   g.name = 'house';
   const H = house.height ?? total;
   const wallH = H > 4.5 ? Math.max(2.6, H * 0.58) : H;
-  const walls = prism(house.footprint, wallH, mat('#d9d4cb', 0.8));
+  const siding = mat('#d9d4cb', 0.8);
+  const walls = prism(house.footprint, wallH, siding);
+  // Closed volume: casting from its back faces avoids self-shadow stripes.
+  siding.shadowSide = THREE.BackSide;
   walls.name = 'house-walls';
   g.add(walls);
   const fp = house.footprint;
