@@ -17,6 +17,11 @@ it('keeps July orange and separates prairie stems from documented January heads'
   ])
     expect(monthLook(by(id), 1).heads).toBe(false);
   expect(monthLook(by('prairie-dropseed'), 1).heads).toBe(true);
+  expect(monthLook(by('little-bluestem'), 1).heads).toBe(true);
+  expect(monthLook(by('pennsylvania-sedge'), 1).heads).toBe(false);
+  const iris = by('blue-flag-iris');
+  expect(monthLook(iris, 7).flower).toBe(iris.bloom.months.includes(7) ? iris.bloom.colour : null);
+  expect(monthLook({ ...iris, bloom: { ...iris.bloom, months: [5, 6] } }, 7).flower).toBeNull();
 });
 it('validates the foliage schema and regional keys', () => {
   for (const [id, row] of Object.entries(foliage)) {

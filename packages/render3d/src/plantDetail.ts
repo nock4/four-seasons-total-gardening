@@ -34,7 +34,7 @@ export function cutout(model: T.Mesh) {
     ctx.beginPath();
     ctx.rect(0, 0, 256, 256);
     ctx.clip();
-    ctx.lineWidth = 0.65;
+    ctx.lineWidth = 1.05;
     for (const k of order) {
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
       ctx.beginPath();
@@ -73,7 +73,7 @@ export function cutout(model: T.Mesh) {
       emissiveMap: map,
       emissive: 0x777777,
       side: T.DoubleSide,
-      alphaTest: 0.19,
+      alphaTest: 0.13,
     }),
   );
 }
@@ -100,20 +100,18 @@ export function detailBatch(
   const list = updates.get(yard) ?? [];
   updates.set(yard, list);
   list.push((eye, focal) => {
-    let changed = false;
-    for (let i = 0; i < positions.length; i++) {
-      const projected = (height * focal) / positions[i]!.distanceTo(eye);
-      if (active.has(i)) {
-        if (projected < 0.115) {
-          active.delete(i);
-          changed = true;
-        }
-      } else if (projected > 0.145 && active.size < cap) {
-        active.add(i);
-        changed = true;
-      }
+    // A full batch must not lock detail to the first drift in document order.
+    const candidates: { index: number; score: number }[] = [];
+    for (let index = 0; index < positions.length; index++) {
+      const projected = (height * focal) / positions[index]!.distanceTo(eye);
+      const score = projected / (active.has(index) ? 0.115 : 0.145);
+      if (score > 1) candidates.push({ index, score });
     }
-    if (!changed) return;
+    if (candidates.length > cap) candidates.sort((a, b) => b.score - a.score);
+    const next = candidates.slice(0, cap);
+    if (next.length === active.size && next.every((x) => active.has(x.index))) return;
+    active.clear();
+    for (const x of next) active.add(x.index);
     for (const mesh of [near, far]) {
       mesh.count = 0;
       mesh.userData.picks = [];

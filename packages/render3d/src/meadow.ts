@@ -39,7 +39,12 @@ export function meadowPlant(s: Species, season: Season, height: number, seed: nu
     const x = rand(-0.41, 0.41) * width;
     const y = h * rand(0.58, 0.94) * (bloom || winter ? 1 : 0.76);
     const base = x * 0.46;
-    const stem = look.tint;
+    if (look.bare) {
+      // The short winter envelope contains fallen material, not upright stalks.
+      oval(x, h * rand(0.12, 0.44), width * 0.085, h * 0.052, rand(-0.18, 0.18), colour(look.tint));
+      continue;
+    }
+    const stem = look.standing ? colour(look.tint) : look.tint;
     c.strokeStyle = stem;
     c.lineWidth = 0.006;
     c.beginPath();

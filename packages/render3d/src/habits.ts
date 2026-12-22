@@ -22,7 +22,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
   const leaf = state.tint,
-    stalk = shade(leaf, 0.74),
+    stalk = shade(leaf, state.standing ? 1.62 : 0.74),
     flower = state.flower;
   const pos: number[] = [],
     colors: number[] = [];
@@ -71,7 +71,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
       const r = w * 0.49 * Math.sqrt(f),
         y = h * card.foliageHeight * rand(0.78, 1.02),
         width = card.bladeWidth;
-      const c = shade(leaf, rand(0.62, 1.42));
+      const c = shade(leaf, rand(state.standing ? 1 : 0.62, 1.42));
       const point = (t: number) =>
         radial(origin, a, r * (0.25 + 0.75 * t * t), y * (t + card.arch * f * t * (2 - 3 * t)));
       const steps = fern ? 27 : 5;
@@ -85,7 +85,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
           a,
           (fern ? 0.004 : width) * (1 - (t - 1 / steps) ** 4),
           (fern ? 0.004 : width) * (1 - t ** 4),
-          shade(c, 0.57 + 0.67 * t),
+          shade(c, (state.standing ? 0.84 : 0.57) + 0.67 * t),
         );
         if (fern && j > 3)
           for (const sign of [-1, 1])
@@ -145,21 +145,27 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
         }
       if (!flower) continue;
       const r = card.headDiameter / 2;
-      if (habit === 'whorl') {
-        for (let j = 0; j < 7; j++) {
+      if ('sideSpikes' in card) {
+        const fork = root.clone().lerp(tip, 0.92);
+        for (let j = 0; j <= card.sideSpikes; j++) {
           const b = a + j * 2.4,
-            q = radial(tip, b, j ? rand(0.06, 0.13) : 0, j ? -rand(0.014, 0.08) : 0);
-          if (j) stem(radial(tip, 0, 0, -0.12), q, 0.004);
-          const length = spike * (j ? rand(0.45, 0.76) : 1);
-          for (let k = 0; k < 10; k++) {
-            const u = k / 10;
-            dome(
-              radial(q, b, 0.017 * u, length * u),
-              r * (1 - u * u),
-              length * 0.22,
-              card.habit === 'whorl' && 'petal' in card ? card.petal : flower,
-              5,
-            );
+            q = j ? radial(tip, b, rand(0.074, 0.118), -rand(0.014, 0.09)) : tip;
+          if (j) stem(fork, q, 0.004);
+          const length = spike * (j ? rand(0.56, 0.84) : 1);
+          // A continuous taper, not a chain of round flower heads.
+          const at = (u: number) => radial(q, b, (j ? 0.041 : 0.009) * u, length * u);
+          for (let k = 0; k < 7; k++) {
+            const u = k / 7,
+              v = (k + 1) / 7;
+            for (const angle of [b, b + Math.PI / 2])
+              strip(
+                at(u),
+                at(v),
+                angle,
+                2 * r * (1 - u * u),
+                2 * r * (1 - v * v),
+                shade(card.petal, rand(0.87, 1.09)),
+              );
           }
         }
       } else if (habit === 'rays') {
@@ -167,6 +173,7 @@ export function specimen(s: Species, month: number, h: number, w: number, distan
         for (let j = 0; j < 15; j++)
           blade(tip, (j * tau) / 15, r, rand(-0.017, 0), r * 0.36, flower);
       } else if (habit === 'tubes') {
+        dome(tip, r * 0.86, r * 0.72, flower, 12);
         for (let j = 0; j < 52; j++) {
           const u = j / 52,
             b = j * 2.4;

@@ -4,7 +4,7 @@
     "habit": "bunch",
     "bladeWidth": 0.007,
     "arch": 0.17,
-    "blades": 96,
+    "blades": 126,
     "foliageHeight": 0.74
   },
   "prairie-dropseed": {
@@ -12,16 +12,16 @@
     "habit": "bunch",
     "bladeWidth": 0.003,
     "arch": 0.82,
-    "blades": 166,
-    "foliageHeight": 0.62
+    "blades": 206,
+    "foliageHeight": 0.67
   },
   "pennsylvania-sedge": {
     "estimate": true,
     "habit": "bunch",
     "bladeWidth": 0.004,
-    "arch": 0.62,
-    "blades": 92,
-    "foliageHeight": 0.88
+    "arch": 0.78,
+    "blades": 128,
+    "foliageHeight": 0.57
   },
   "christmas-fern": {
     "estimate": true,
@@ -45,11 +45,12 @@
     "habit": "whorl",
     "stems": 5,
     "nodeSpacing": 0.145,
-    "headDiameter": 0.031,
+    "headDiameter": 0.021,
     "leafLength": 0.16,
     "leafWidth": 0.036,
-    "spikeLength": 0.26,
-    "petal": "#f8f6ed"
+    "spikeLength": 0.32,
+    "petal": "#f8f6ed",
+    "sideSpikes": 4
   },
   "butterfly-milkweed": {
     "estimate": true,
