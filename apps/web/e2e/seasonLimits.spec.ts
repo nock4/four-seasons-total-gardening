@@ -5,7 +5,12 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
   const name = 'PrairieGarden_SchoolyardHabitat_'.repeat(6);
   const p = newProject({ id: 'schoolyard', width: 60.96, depth: 91.44, name });
   p.planting.beds.push({ id: 'front', polygon: p.site.lot, label: 'SchoolyardHabitat_WestGarden' });
-  p.planting.woody.push({ id: 'bush', speciesId: 'american-elderberry', at: [5, 5] });
+  for (let i = 0; i < 300; i++)
+    p.planting.plants.push({
+      id: `fern-${i}`,
+      speciesId: 'christmas-fern',
+      at: [3 + (i % 20) * 2, 4 + Math.floor(i / 20) * 3],
+    });
   await page.goto('/');
   await page.getByTestId('start-import-input').setInputFiles({
     name: 'yard.fstg.json',
@@ -28,6 +33,32 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
   await menu(/Phase it/);
   const sheet = page.locator('.phase-sheet');
   await expect(sheet).toContainText('60,000 sq ft');
+  await expect(sheet.locator('article b')).toHaveText('$1,200–$2,700 · 1,225 h estimated');
+  await expect(sheet.locator('article strong')).toHaveText(
+    '$1,700 over your $1,000 limit (high estimate)',
+  );
+  await expect(sheet).not.toContainText('exceeds the yearly limit');
+  await expect(sheet).toContainText('Draw smaller beds');
+  // Schibsted's tabular punctuation takes a full digit even with no extra spaces.
+  const widths = await sheet.evaluate(async (el) => {
+    await document.fonts.ready;
+    await Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished));
+    const walker = document.createTreeWalker(el.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    const result: number[] = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const match of node.textContent!.matchAll(/\d,|t\./g)) {
+        const range = document.createRange();
+        range.setStart(node, match.index! + 1);
+        range.setEnd(node, match.index! + 2);
+        const width = range.getBoundingClientRect().width;
+        if (width) result.push(width / parseFloat(getComputedStyle(node.parentElement!).fontSize));
+      }
+    }
+    return result;
+  });
+  expect(widths.length).toBeGreaterThanOrEqual(6);
+  expect(Math.max(...widths)).toBeLessThan(0.4);
   await expect(sheet).toContainText('only when you choose a prep method');
   await expect(sheet).toContainText('Plants only');
   await expect(sheet).not.toContainText(/\s[.,]/);

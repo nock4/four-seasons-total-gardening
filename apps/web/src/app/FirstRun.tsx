@@ -94,22 +94,23 @@ export function FirstRun() {
         })()
       : { w: AERIAL_SIDE_M, d: AERIAL_SIDE_M, house: null };
 
-  const loadPhoto = async (at: { lat: number; lon: number }) => {
+  const [retryAt, setRetryAt] = useState<Photo['geo'] | null>(null);
+  const photoFailed = (at: Photo['geo']) => {
+    setPhoto(null);
+    setRetryAt(at);
+    setStep('drawings');
+  };
+  const loadPhoto = async (at: Photo['geo']) => {
+    setRetryAt(null);
     const me = ++loadRun.current;
     setStep('loading');
     setErr('');
-    setBusy('Loading the aerial photo…');
     const got = await import('./Backdrop')
-      .then(({ fetchAerial }) => fetchAerial(at, AERIAL_SIDE_M, setBusy))
+      .then(({ fetchAerial }) => fetchAerial(at, AERIAL_SIDE_M))
       .catch(() => null);
     if (me !== loadRun.current) return; // they moved on (picked a drawing)
     setBusy('');
-    if (!got) {
-      setErr('The aerial photo didn’t load. Pick a lot size or use your drawing.');
-      setStep('drawings');
-      return;
-    }
-    if (photo) URL.revokeObjectURL(photo.url);
+    if (!got) return photoFailed(at);
     setPlot(null);
     setPhoto({ ...got, url: URL.createObjectURL(got.blob), geo: { lat: at.lat, lon: at.lon } });
     setDrawing(null);
@@ -303,9 +304,8 @@ export function FirstRun() {
 
         {step === 'loading' && (
           <section class="fr-loading" aria-busy="true">
-            <h1 class="fr-title">Finding your yard…</h1>
-            <div class="fr-spinner" aria-hidden="true" />
-            <p role="status">{busy || 'Loading the aerial photo…'}</p>
+            <p role="status">Loading the aerial photo…</p>
+            <PlotPicker apply={usePlot} alternative />
             <button onClick={toDrawings}>Pick a lot size instead</button>
           </section>
         )}
@@ -313,10 +313,13 @@ export function FirstRun() {
         {step === 'drawings' && (
           <section class="fr-drawings">
             <h1 class="fr-title">Which lot is closest to yours?</h1>
-            {err && (
-              <p class="small fr-note" role="status">
-                {err}
-              </p>
+            {retryAt && (
+              <div class="fr-note">
+                <span role="status">Aerial photo didn't load</span>{' '}
+                <button class="link" onClick={() => void loadPhoto(retryAt)}>
+                  Retry
+                </button>
+              </div>
             )}
             <PlotPicker apply={usePlot} alternative />
             <div class="fr-lots">
@@ -367,6 +370,7 @@ export function FirstRun() {
               key={plot?.url ?? photo?.url ?? 'drawing'}
               lot={lot}
               photo={photo}
+              onPhotoError={photoFailed}
               plotUrl={plot?.url}
               drawing={drawing}
               bed={bed}
@@ -647,6 +651,7 @@ function ScaleBar({ pxPerM }: { pxPerM: number }) {
 function PlaceMap(props: {
   lot: { w: number; d: number; house: Box | null };
   photo: Photo | null;
+  onPhotoError: (at: Photo['geo']) => void;
   plotUrl?: string;
   drawing: LotSize | null;
   bed: Box | null;
@@ -655,6 +660,7 @@ function PlaceMap(props: {
   onReplace: (b: Box) => void;
 }) {
   const { lot, photo, bed } = props;
+  const [ready, setReady] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<null | { kind: 'move' | Corner; from: Vec2; start: Box; id: number }>(null);
   const [pxW, setPxW] = useState(0); // the map's width on screen
@@ -864,6 +870,8 @@ function PlaceMap(props: {
         >
           {photo || props.plotUrl ? (
             <image
+              onLoad={() => setReady(true)}
+              onError={() => photo && props.onPhotoError(photo.geo)}
               href={photo?.url ?? props.plotUrl}
               x={0}
               y={0}
@@ -965,6 +973,11 @@ function PlaceMap(props: {
           )}
           {photo && pinInFrame && <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />}
         </svg>
+        {photo && !ready && (
+          <div role="status" class="fr-map-loading">
+            Loading the aerial photo…
+          </div>
+        )}
         {photo && !pinInFrame && (
           <span
             class="fr-direction"

@@ -242,6 +242,14 @@ export function Editor() {
   }, []);
 
   const desk = useDesktop();
+  const saveLabel =
+    st.saved === 'saved'
+      ? st.driveSnapshot === s.project
+        ? `Saved: ${deviceWord()} + Drive`
+        : `Saved on this ${deviceWord()}`
+      : st.saved === 'saving'
+        ? 'Saving…'
+        : "Couldn't save";
 
   // on opening: forget pictures this garden no longer uses, and move an older "trace over a
   // picture" image (kept outside the project) onto the picture-under-the-plan layer
@@ -312,14 +320,15 @@ export function Editor() {
         )}
         <div class="title">
           <GardenTitle name={s.project.name.trim() || 'My garden'} />
-          <span class={`saved ${st.saved}`} aria-live="polite" data-testid="save-status">
-            {st.saved === 'saved'
-              ? st.driveSnapshot === s.project
-                ? `Saved: ${deviceWord()} + Drive`
-                : `Saved on this ${deviceWord()}`
-              : st.saved === 'saving'
-                ? 'Saving…'
-                : "Couldn't save"}
+          <span
+            class={`saved ${st.saved}`}
+            role="status"
+            aria-label={saveLabel}
+            title={saveLabel}
+            data-symbol={st.saved === 'saved' ? '✓' : st.saved === 'saving' ? '…' : '!'}
+            data-testid="save-status"
+          >
+            {saveLabel}
           </span>
         </div>
         <div class="tb-actions">

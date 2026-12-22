@@ -261,7 +261,9 @@ test('photo fails -> lot drawing path also reaches the summary in <= 10 taps', a
   await expect(page.getByRole('heading', { name: 'Which lot is closest to yours?' })).toBeVisible({
     timeout: 30_000,
   });
-  await expect(page.getByText(/aerial photo didn’t load/)).toBeVisible();
+  await expect(page.getByText("Aerial photo didn't load", { exact: true })).toBeVisible();
+  await expect(page.getByText('Use a plot plan instead')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
   await shot(page, '06-lot-drawings');
   await tap(page.getByTestId('fr-lot-medium'), 'medium lot');
   // a tap on the house moves the bed off it
@@ -281,6 +283,34 @@ test('photo fails -> lot drawing path also reaches the summary in <= 10 taps', a
   expect(c.n).toBeLessThanOrEqual(10);
   expect(secs).toBeLessThan(120);
   expect(net.outside).toEqual([]);
+});
+
+test('aerial map image failure offers a retry without another address lookup', async ({ page }) => {
+  const net = await mockNet(page, 'ok');
+  let resume!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route('**/*.nationalmap.gov/**', async (route) => {
+    await gate;
+    await route.fallback();
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: /Design my yard/ }).click();
+  await page.getByLabel('Your address').fill('Fictional park');
+  await page.getByRole('button', { name: 'Show my yard' }).click();
+  await expect(page.getByText('Loading the aerial photo…')).toBeVisible();
+  resume();
+  const image = page.getByTestId('fr-map').locator('image');
+  await expect(image).toBeVisible();
+  await expect(page.locator('.fr-map-loading')).toHaveCount(0);
+  await image.evaluate((el) => el.setAttribute('href', 'data:image/png,invalid'));
+  await expect(page.getByText("Aerial photo didn't load")).toBeVisible();
+  await expect(image).toHaveCount(0);
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(image).toBeVisible();
+  await expect(page.locator('.fr-map-loading')).toHaveCount(0);
+  expect(net.lookups).toBe(1);
 });
 
 test('first tap at the house leaves space; a small bed moves from its edge', async ({ page }) => {
@@ -435,6 +465,12 @@ test('Edit the plan: the calmer editor, no demo tour, and Show all tools', async
   await expect(page.getByTestId('save-status')).toHaveText(
     phone ? 'Saved on this phone' : 'Saved on this computer',
   );
+  if (phone) {
+    const status = page.getByTestId('save-status');
+    await expect(status).toHaveAccessibleName('Saved on this phone');
+    expect(await status.evaluate((el) => getComputedStyle(el, '::before').content)).toContain('✓');
+    expect((await status.boundingBox())!.width).toBeLessThan(24);
+  }
   const tour = page.getByTestId('tour');
   await settlePlan(page);
   await shot(page, '09-editor');
