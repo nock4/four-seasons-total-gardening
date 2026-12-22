@@ -1,0 +1,114 @@
+{
+  "little-bluestem": {
+    "estimate": true,
+    "habit": "bunch",
+    "bladeWidth": 0.007,
+    "arch": 0.17,
+    "blades": 96,
+    "foliageHeight": 0.74
+  },
+  "prairie-dropseed": {
+    "estimate": true,
+    "habit": "bunch",
+    "bladeWidth": 0.003,
+    "arch": 0.82,
+    "blades": 166,
+    "foliageHeight": 0.62
+  },
+  "pennsylvania-sedge": {
+    "estimate": true,
+    "habit": "bunch",
+    "bladeWidth": 0.004,
+    "arch": 0.62,
+    "blades": 92,
+    "foliageHeight": 0.88
+  },
+  "christmas-fern": {
+    "estimate": true,
+    "habit": "fern",
+    "bladeWidth": 0.024,
+    "arch": 0.58,
+    "blades": 13,
+    "foliageHeight": 1
+  },
+  "blue-flag-iris": {
+    "estimate": true,
+    "habit": "fan",
+    "bladeWidth": 0.021,
+    "arch": 0.12,
+    "blades": 11,
+    "foliageHeight": 0.94,
+    "headDiameter": 0.09
+  },
+  "culvers-root": {
+    "estimate": true,
+    "habit": "whorl",
+    "stems": 5,
+    "nodeSpacing": 0.145,
+    "headDiameter": 0.031,
+    "leafLength": 0.16,
+    "leafWidth": 0.036,
+    "spikeLength": 0.26,
+    "petal": "#f8f6ed"
+  },
+  "butterfly-milkweed": {
+    "estimate": true,
+    "habit": "cluster",
+    "stems": 8,
+    "nodeSpacing": 0.029,
+    "headDiameter": 0.067,
+    "leafLength": 0.097,
+    "leafWidth": 0.022
+  },
+  "orange-coneflower": {
+    "estimate": true,
+    "habit": "rays",
+    "stems": 8,
+    "nodeSpacing": 0.085,
+    "headDiameter": 0.087,
+    "leafLength": 0.105,
+    "leafWidth": 0.043
+  },
+  "golden-alexanders": {
+    "estimate": true,
+    "habit": "umbel",
+    "stems": 6,
+    "nodeSpacing": 0.095,
+    "headDiameter": 0.093,
+    "leafLength": 0.093,
+    "leafWidth": 0.033
+  },
+  "wild-bergamot": {
+    "estimate": true,
+    "habit": "tubes",
+    "stems": 12,
+    "nodeSpacing": 0.115,
+    "headDiameter": 0.069,
+    "leafLength": 0.115,
+    "leafWidth": 0.052
+  },
+  "red-maple": {
+    "estimate": true,
+    "habit": "oval",
+    "tiers": 14,
+    "arch": 0.4,
+    "flare": 0.034,
+    "headDiameter": 0.04
+  },
+  "pagoda-dogwood": {
+    "estimate": true,
+    "habit": "shelf",
+    "tiers": 5,
+    "arch": 0.07,
+    "flare": 0.026,
+    "headDiameter": 0.07
+  },
+  "ninebark": {
+    "estimate": true,
+    "habit": "canes",
+    "tiers": 18,
+    "arch": 0.38,
+    "flare": 0.008,
+    "headDiameter": 0.054
+  }
+}

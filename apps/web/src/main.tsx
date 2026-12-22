@@ -112,7 +112,9 @@ async function boot() {
   };
 }
 
-if (privacy) {
+if (import.meta.env.DEV && new URLSearchParams(location.search).get('viewer') === 'species') {
+  void import('./view3d/speciesViewer');
+} else if (privacy) {
   document.title = 'Privacy | Four Seasons Total Gardening';
   render(<Privacy />, document.getElementById('app')!);
 } else void boot();

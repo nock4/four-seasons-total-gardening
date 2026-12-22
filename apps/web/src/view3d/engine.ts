@@ -9,6 +9,7 @@ import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, shapeOf } from '@fstg/engine';
 import {
   GROUND_COLOURS,
+  updatePlants,
   QUALITY,
   buildYard,
   pickInfoOf,
@@ -614,6 +615,7 @@ export class Viewer {
     // From above the distant hedge reads as a planting outside the property.
     // Keep the plan overview clear of the eye-level scenery.
     if (this.horizon) this.horizon.visible = this.gain.value > 0 && this.camera.position.y < 10;
+    if (this.yard) updatePlants(this.yard, this.camera);
     this.renderer.render(this.scene, this.camera);
     const now = performance.now();
     this.frameTimes.push(now);
