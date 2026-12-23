@@ -1984,7 +1984,7 @@ export function PlanCanvas({ month }: { month: number }) {
                       <path
                         d={inkTrace(d.polygon)}
                         stroke="#34281d"
-                        stroke-width={px(0.55)}
+                        stroke-width={px(0.45 + (d.polygon.length % 5) * 0.09)}
                         stroke-linecap="round"
                         fill="none"
                       />
@@ -2041,7 +2041,12 @@ export function PlanCanvas({ month }: { month: number }) {
                     data-bed-number={i + 1}
                     transform={`translate(${x + w / 2} ${y + 0.14}) scale(${px(1)})`}
                   >
-                    <circle r="9" fill="#ffe144" stroke="#332b11" />
+                    <path
+                      d="M-8 0 Q-8 -8 1 -8 Q9 -7 8 1 Q7 9 -1 8 Q-9 7 -8 0Z"
+                      fill="#f7d950"
+                      stroke="#655224"
+                      stroke-width=".7"
+                    />
                     <text text-anchor="middle" y="4" font-size="12">
                       {i + 1}
                     </text>
@@ -2089,7 +2094,7 @@ export function PlanCanvas({ month }: { month: number }) {
                           key={i}
                           x={q[0]}
                           y={q[1]}
-                          font-size={px(Math.min(17, Math.max(4, k * 0.38)))}
+                          font-size={px(Math.min(17, Math.max(7, k * 0.42)))}
                           stroke="#fffef7"
                           stroke-width={px(1.3)}
                           paint-order="stroke"
@@ -2522,7 +2527,7 @@ export function PlanCanvas({ month }: { month: number }) {
             <br />
             SCALE 1:100 · reference
           </div>
-          {['Grasses', 'Perennials', 'Random distributed'].map((group) => (
+          {['Random distributed', 'Grasses', 'Perennials'].map((group) => (
             <section key={group}>
               <b>{group}</b>
               {key
@@ -2538,7 +2543,12 @@ export function PlanCanvas({ month }: { month: number }) {
                   <div key={e.id}>
                     {!randomIds.has(e.id) && (
                       <span style={{ color: e.colour }}>
-                        {symbols[e.id] ?? (e.layer === 'scatter' ? glyph(e.id) : '')}{' '}
+                        {pl.scatter.some(
+                          (s) =>
+                            s.speciesId === e.id &&
+                            !s.id.endsWith('.mix') &&
+                            !s.id.includes('.random.'),
+                        ) && <span class="ink-glyph">{glyph(e.id)}</span>}{' '}
                         {code(e.id)}{' '}
                       </span>
                     )}{' '}
@@ -2616,7 +2626,9 @@ export function PlanCanvas({ month }: { month: number }) {
         </div>
       )}
       {desk && !st.aiPreview && <PlanTip />}
-      {showPins && <CheckPins phone={!desk} walks={walks} pins={pins} view={view} size={size} />}
+      {!hand && showPins && (
+        <CheckPins phone={!desk} walks={walks} pins={pins} view={view} size={size} />
+      )}
       {desk && !st.aiPreview && st.tool === 'select' && <ActionBar />}
       {desk && (
         <NavControls

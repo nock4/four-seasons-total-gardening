@@ -4079,6 +4079,22 @@ table,
 .plan.plate {
   width: calc(100% - 244px);
 }
+.meadow-key .ink-glyph {
+  font-size: 16px;
+  line-height: 1;
+}
+.meadow-key,
+.plan.plate {
+  background-image:
+    radial-gradient(#876e4114 0.5px, transparent 0.9px),
+    radial-gradient(#6846230c 0.6px, transparent 1px);
+  background-size:
+    5px 7px,
+    9px 4px;
+}
+.plan.plate :is(.paper, .lot, .lawn) {
+  fill-opacity: 0.48;
+}
 .meadow-key {
   position: absolute;
   inset: 0 0 0 auto;
@@ -4159,14 +4175,5 @@ table,
   }
   .stage .plate-toggle[aria-pressed='true'] {
     margin-left: -122px;
-  }
-}
-.stage:has(.plate) .check-pin.cluster {
-  border-radius: 3px;
-  transform: translate(-50%, -50%) scale(0.8);
-}
-@media (max-width: 960px) {
-  .stage:has(.plate) .check-pins {
-    margin-top: 114px;
   }
 }
