@@ -17,7 +17,7 @@ import { showcase } from '../src/core/showcase';
 import { previewCommands } from '../src/core/ai';
 import { openStarter, plantedStarter } from '../src/core/starters';
 const ctx = contextFromPack(species, rules, styles, objects, starters);
-// Both distribution checks inspect the same four-bank plan. Build it just once;
+// Both distribution checks inspect the same eight-island plan. Build it just once;
 // the larger editable planting can exceed five seconds on a shared CI runner.
 let garden: ReturnType<typeof showcase>;
 beforeAll(() => {
@@ -38,8 +38,8 @@ it('repeats distinct blocks and emergents on both banks', () => {
   );
   expect(ids.size).toBeGreaterThanOrEqual(20);
   for (const id of ids) expect(species.find((s) => s.id === id)?.nativity.regionNative).toBe(true);
-  expect(p.planting.matrix).toHaveLength(2);
-  expect(p.planting.beds).toHaveLength(4);
+  expect(p.planting.matrix).toHaveLength(4);
+  expect(p.planting.beds).toHaveLength(8);
   for (const m of c.matrix) {
     expect(m.density).toBeCloseTo(1 / ctx.species['prairie-dropseed']!.spacing ** 2);
     expect(m.count).toBe(roundHalfEven(area(m.shape) * m.density) - m.scatter);
@@ -50,13 +50,13 @@ it('repeats distinct blocks and emergents on both banks', () => {
   );
   expect(compute(copy, ctx).matrix.map((m) => m.count)).toEqual(c.matrix.map((m) => m.count));
   for (const s of p.planting.scatter) {
-    expect(s.points.length).toBeGreaterThanOrEqual(3);
+    if (!s.id.endsWith('.mix')) expect(s.points.length).toBeGreaterThanOrEqual(3);
     expect(s.points.length).toBeLessThanOrEqual(12);
   }
   const share =
     c.matrix.reduce((n, m) => n + area(m.shape), 0) /
     p.planting.beds.reduce((n, b) => n + area(shapeOf(b.polygon)), 0);
-  expect(share).toBeGreaterThan(0.25);
+  expect(share).toBeGreaterThan(0.22);
   expect(share).toBeLessThan(0.65);
   expect(p.planting.scatter.flatMap((s) => s.points).some((q) => contains(c.driftUnion, q))).toBe(
     true,
@@ -71,12 +71,26 @@ it('repeats distinct blocks and emergents on both banks', () => {
       });
     else {
       expect(area(union(shapes))).toBeCloseTo(area(shapeOf(bed.polygon)), 2);
-      for (const d of patches)
+      const mix = p.planting.scatter.find(
+        (s) => s.id.startsWith(bed.id + '.') && s.id.endsWith('.mix'),
+      )!;
+      expect(mix).toBeDefined();
+      for (const d of patches) {
+        const mixed = mix.id === d.id + '.mix';
+        const shape = shapeOf(d.polygon);
         expect(d.count).toBe(
-          roundHalfEven(area(shapeOf(d.polygon)) / ctx.species[d.speciesId]!.spacing ** 2),
+          roundHalfEven((area(shape) * (mixed ? 0.8 : 1)) / ctx.species[d.speciesId]!.spacing ** 2),
         );
+        if (mixed) {
+          expect(mix.speciesId).not.toBe(d.speciesId);
+          expect(mix.points.every((q) => contains(shape, q))).toBe(true);
+          expect(mix.points.length).toBe(
+            roundHalfEven((area(shape) * 0.2) / ctx.species[mix.speciesId]!.spacing ** 2),
+          );
+        }
+      }
     }
-    expect(patches.length).toBeGreaterThan(8);
+    expect(patches.length).toBeGreaterThan(4);
     expect(
       patches.some((d) => {
         const [l, w] = minRotatedRect(shapeOf(d.polygon));
@@ -88,15 +102,24 @@ it('repeats distinct blocks and emergents on both banks', () => {
     contains(shapeOf(p.site.hardscape.find((h) => h.id === 'landing')!.polygon), [10, 1.4]),
   ).toBe(true);
 });
-it('keeps the summer and fall flowers in the smaller ready-made preview', () => {
-  const p = plantedStarter(
-    starters.find((st) => st.id === 'prairie-matrix')!,
-    ctx,
-  );
-  expect(p.planting.drifts.map((d) => d.speciesId)).toEqual(
-    expect.arrayContaining(['wild-bergamot', 'new-england-aster', 'showy-goldenrod']),
-  );
-});
+it.each([1, 19, 66])(
+  'shuffles the three prairie islands without losing the seasonal palette (%i)',
+  (seed) => {
+    const p = plantedStarter(
+      starters.find((st) => st.id === 'prairie-matrix')!,
+      ctx,
+      {},
+      { seed },
+    );
+    expect(validate(p, ctx).issues.filter((i) => i.severity === 'error')).toEqual([]);
+    expect(p.planting.beds).toHaveLength(3);
+    expect(p.planting.matrix).toHaveLength(2);
+    expect(p.planting.scatter.some((s) => s.id.endsWith('.mix'))).toBe(true);
+    expect(p.planting.drifts.map((d) => d.speciesId)).toEqual(
+      expect.arrayContaining(['wild-bergamot', 'new-england-aster', 'showy-goldenrod']),
+    );
+  },
+);
 it('previews the prairie on another empty bed without importing any site facts', () => {
   const { site, bedIds } = openStarter(starters[0]!, ctx);
   const before = structuredClone(site.site);

@@ -34,6 +34,8 @@ import { siteRegion } from './compute';
 import { K } from './constants';
 import { objectFootprint } from './objects';
 import { createRng, hashString, type Rng } from './rng';
+import { plantIsland } from './islands';
+export { prairieIslands } from './islands';
 import { weave } from './naturalistic';
 import type { EngineContext, SpeciesTraits } from './traits';
 
@@ -870,6 +872,26 @@ export function planStyle(
       return;
     }
     const cond = conditionsAt(p, pointOnSurface(usable));
+    if (
+      (style.id === 'naturalistic-matrix' || style.id === 'starter.prairie-matrix') &&
+      bedId.startsWith('island-') &&
+      Math.abs(usableArea - area(shapeOf(bed.polygon))) < 0.001
+    ) {
+      const island = plantIsland(ctx, bed.polygon, pre, bedId.endsWith('-grass'), rng, (id) => {
+        const s = ctx.species[id];
+        return (
+          !!s?.regionNative &&
+          allowedBy(o, s) &&
+          fitsHere(s, cond) &&
+          soilOk(s, cond) &&
+          sightOk(p, s, usable)
+        );
+      });
+      if (island.length) {
+        cmds.push(...island);
+        return;
+      }
+    }
     if (style.id === 'naturalistic-matrix' || style.id === 'starter.prairie-border') {
       const plan = weave(ctx, style, bed.polygon, usable, pre, rng, (id, at) => {
         const s = ctx.species[id];
