@@ -107,7 +107,9 @@ export class Viewer {
     this.lastInput = performance.now();
   };
   private golden = false;
-  private readonly field = new URLSearchParams(location.search).get('meadow') === 'field';
+  private readonly field = !['off', 'fine'].includes(
+    new URLSearchParams(location.search).get('meadow') ?? '',
+  );
   private refreshes = 0;
   private shadowTris = 0;
   private gain = { value: 0 };

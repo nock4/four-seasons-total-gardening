@@ -900,7 +900,9 @@ export function buildYard(
     const rng = createRng(seed);
     const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
     const rot = rng.next() * Math.PI * 2;
-    const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : 0.5));
+    // A bare stalk no longer shades the footprint of its summer leaves.
+    const dormant = opts.field && season === 'winter' && !seasonLook(s, season).leaf;
+    const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : dormant ? 0.15 : 0.5));
     contacts.push(
       new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(at[0], 0.023, at[1]),
     );
@@ -986,6 +988,22 @@ export function buildYard(
   const sp = (id: string) => byId.get(id);
   const H = (s: Species) => plantHeight(s, age);
   const patches: Patch[] = [];
+  // Fallen straw carries through openings in established stands. Keep the
+  // ground pickable, without planting new roots inside the forb drifts.
+  const straw = new Map<string, ReturnType<typeof mulch>>();
+  const fieldGround = (s: Species) => {
+    if (!opts.field || season !== 'winter' || opts.snow || age === 'year1' || age === 'year2')
+      return soil;
+    const look = seasonLook(s, season);
+    if (!look.standing) return soil;
+    if (!straw.has(look.tint)) {
+      const litter = mulch(look.tint);
+      // Approximate light scattered back through dry stems under the canopy.
+      litter.emissive.copy(litter.color).multiplyScalar(0.24);
+      straw.set(look.tint, litter);
+    }
+    return straw.get(look.tint)!;
+  };
 
   for (const d of project.planting.drifts) {
     const s = sp(d.speciesId);
@@ -1046,7 +1064,7 @@ export function buildYard(
     }
     if (opts.field && island && isCarpetSpecies(s) && !seasonLook(s, season).litter && pts.length) {
       patches.push({ id: d.id, polygon: d.polygon, species: s, points: pts, exclude: [] });
-      group.add(pick(flatShape(d.polygon, 0.019, soil), info));
+      group.add(pick(flatShape(d.polygon, 0.019, fieldGround(s)), info));
       continue;
     }
     pts.forEach((p, i) => {
@@ -1076,7 +1094,7 @@ export function buildYard(
       continue;
     }
     // Tint the existing ground mesh without another layer or draw.
-    let ground = soil;
+    let ground = isCarpetSpecies(s) ? fieldGround(s) : soil;
     if (isCarpetSpecies(s) && age !== 'year1' && (season === 'summer' || season === 'september')) {
       const cover = age === 'year2' ? stock.year2.areaShare : 1;
       undergrowth ??= mulch(colours.bed, cover);

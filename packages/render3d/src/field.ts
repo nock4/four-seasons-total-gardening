@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { area, bbox, contains, createRng, hashString, shapeOf } from '@fstg/engine';
+import { area, bbox, contains, createRng, distanceToLine, hashString, shapeOf } from '@fstg/engine';
 import type { Species, Vec2 } from '@fstg/schemas';
 import { bladeColour, habitFor } from './habits';
 import { growth, seasonLook, type Age, type QualityName, type Season } from './look';
@@ -80,6 +80,9 @@ export function fields(
       Math.sqrt(((X - x) * (Z - z)) / Math.max(1, limit * 5)),
     );
     const seed = hashString(id);
+    const rim = [...polygon, polygon[0]!];
+    // Neighbours share a lean and colour cast, with smaller eddies inside a crown.
+    const phase = createRng(seed).range(0, 2 * Math.PI);
     const samples: number[][] = [];
     for (let i = 0; i * step < X - x; i++)
       for (let j = 0; j * step < Z - z; j++) {
@@ -91,16 +94,27 @@ export function fields(
         const dx = p[0] - centre[0],
           dz = p[1] - centre[1];
         const edge = Math.hypot(dx, dz) / radius;
-        const angle = Math.atan2(dz, dx) + rng.range(-1.55, 1.55);
         const rank = rng.next();
-        const plume = flower && rng.next() < 0.085;
-        const wave = Math.sin(p[0] * 3.4 + p[1]) * Math.cos(p[1] * 2.7 - p[0]);
-        const bend = size.width * (plume ? 0.08 : (form?.arch ?? 0.5) * rng.range(0.12, 0.44));
+        const sweep = Math.sin(3.4 * p[0] + p[1] + phase) * Math.cos(2.7 * p[1] - p[0]);
+        const tuft =
+          0.5 * sweep + 0.5 * Math.sin(12 * p[0] - 5 * p[1]) * Math.cos(9 * p[1] + phase);
+        const fringe = 1 - T.MathUtils.smoothstep(distanceToLine(p, rim), 0, radius * 0.6);
+        if (rng.next() < fringe * (0.22 - 0.16 * tuft)) continue;
+        const angle = Math.atan2(dz, dx) + rng.range(-1.9, 1.9) + sweep;
+        const plume = rng.next() < 0.064 + tuft * 0.06 && flower;
+        const bend =
+          size.width *
+          (plume ? rng.range(0.04, 0.32) : (form?.arch ?? 0.5) * rng.range(0.08, 0.56)) *
+          (1 + 0.24 * fringe);
+        const vigour = 1 - 0.18 * edge + 0.33 * tuft - fringe * rng.range(0, 0.32);
         const h =
           height *
-          (plume
-            ? rng.range(0.8, 1)
-            : (form?.foliageHeight ?? 0.76) * rng.range(0.72, 1) * (1 - 0.19 * edge + 0.16 * wave));
+          Math.min(
+            1,
+            plume
+              ? rng.range(0.63, 1) * (1 + 0.12 * tuft)
+              : (form?.foliageHeight ?? 0.76) * rng.range(0.62, 1.14) * vigour,
+          );
         samples.push([
           rank,
           ...p,
@@ -108,7 +122,8 @@ export function fields(
           plume ? 1 : 0,
           Math.cos(angle) * bend,
           Math.sin(angle) * bend,
-          rng.range(0.65, 1.35) + 0.15 * wave,
+          rng.range(0.68, 1.24) + 0.18 * sweep,
+          rng.range(-0.52, 0.52) + 0.48 * tuft,
         ]);
       }
     samples.sort((a, b) => a[0]! - b[0]!);
@@ -122,10 +137,10 @@ export function fields(
     geo.setIndex([0, 1, 2, 2, 1, 3, 2, 3, 4]);
     const data = new T.InstancedInterleavedBuffer(
       new Float32Array(samples.slice(0, count).flat()),
-      8,
+      9,
     );
     geo.setAttribute('root', new T.InterleavedBufferAttribute(data, 4, 1));
-    geo.setAttribute('curve', new T.InterleavedBufferAttribute(data, 3, 5));
+    geo.setAttribute('curve', new T.InterleavedBufferAttribute(data, 4, 5));
     geo.instanceCount = count;
     geo.boundingBox = new T.Box3(
       new T.Vector3(x, 0, z),
@@ -138,7 +153,7 @@ export function fields(
       uniforms: {
         ...light,
         width: { value: width },
-        leaf: { value: new T.Color(bladeColour(s, look)) },
+        leaf: { value: new T.Color(bladeColour(s, look)).multiplyScalar(look.standing ? 0.62 : 1) },
         bloom: { value: new T.Color(flower || look.tint) },
         lod: { value: 1 },
       },
@@ -161,29 +176,42 @@ export function fields(
 
 const vertexShader = `
 attribute vec4 root;
-attribute vec3 curve;
+attribute vec4 curve;
 uniform float width, seconds, warmth, lod;
 uniform vec3 bearing, leaf, bloom;
 varying vec3 tint;
+varying vec3 sprayCoord;
 void main(){
- float t=position.y;
+ float shoulder=root.w*step(.5,position.y)*(1.-step(.9,position.y));
+ float t=position.y+shoulder*.15;
  vec3 base=vec3(root.x,.021,root.y);
  vec3 ray=normalize(base-cameraPosition);
  float gust=.55+.45*sin(dot(root.xy,vec2(-.82,-.34))+seconds*1.64);
  float wind=.065*root.z*gust*sin(seconds*2.53+dot(root.xy,vec2(13.27,45.81)));
- vec2 drift=(curve.xy+vec2(wind,0.))*t*t;
+ vec2 drift=(curve.xy+vec2(wind,0.))*mix(t*t,t,root.w);
  vec3 p=base+vec3(drift.x,root.z*t,drift.y);
  // Distant blades stand in for several neighbours, facing the eye.
- float spray=root.w*smoothstep(.5,.62,t);
- p+=vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x)*position.x*width*.5*pow(lod,.83)*mix(1.,.26+spray*1.5,root.w);
+ float spray=root.w*step(.7,t);
+ float span=mix(1.+.26*curve.w,.16+spray*(3.2+curve.w),root.w);
+ sprayCoord=vec3(position.x*span,t,root.w);
+ p+=vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x)*position.x*width*.5*pow(lod,.83)*span;
  float back=smoothstep(.12,.92,dot(ray,bearing))*warmth;
- vec3 light=mix(vec3(1.),vec3(1.68,1.35,.88),warmth)+vec3(1.,.78,.34)*back*t;
- tint=mix(leaf,bloom,spray)*light*curve.z*(.32+1.48*t);
+ vec3 light=mix(vec3(1.),vec3(1.38,1.1,.94),warmth)+vec3(.7,.52,.3)*back*t;
+ vec3 pigment=mix(leaf,bloom,spray)*(1.+curve.w*vec3(.32,-.08,-.24));
+ pigment=mix(pigment,vec3(dot(pigment,vec3(.21,.72,.07))),warmth*.24);
+ tint=pigment*light*curve.z*(.36+1.32*t);
  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const fragmentShader = `
 varying vec3 tint;
+varying vec3 sprayCoord;
 void main(){
+ // Keep a fine central stalk. Open gaps between oblique spikelets in the
+ // same three triangles, without alpha sorting or another draw per patch.
+ if(sprayCoord.z>.5){
+   float x=abs(sprayCoord.x), y=sprayCoord.y;
+   if(x>.13 && (y<.72 || fract(y*27.-x*.9)<.51)) discard;
+ }
  gl_FragColor=vec4(tint,1.);
  #include <colorspace_fragment>
 }`;

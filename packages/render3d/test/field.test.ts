@@ -45,6 +45,18 @@ it('clips seeded blades to the planting, not the drift, and gates panicles by bl
   }
   expect(plumes).toBeGreaterThan(0);
 });
+it('varies spray height, lean and tint without reseeding the stand', () => {
+  const stand = () => fields([patch], 'year3', 'september', 'low', light)[0]!.geometry;
+  const geometry = stand();
+  const root = geometry.getAttribute('root');
+  const curve = geometry.getAttribute('curve');
+  expect(curve.array).toEqual(stand().getAttribute('curve').array);
+  const stems = Array.from({ length: root.count }, (_, i) => i).filter((i) => root.getW(i));
+  const spread = (values: number[]) => Math.max(...values) - Math.min(...values);
+  expect(spread(stems.map((i) => root.getZ(i)))).toBeGreaterThan(0.2);
+  expect(spread(stems.map((i) => Math.hypot(curve.getX(i), curve.getY(i))))).toBeGreaterThan(0.08);
+  expect(spread(stems.map((i) => curve.getW(i)))).toBeGreaterThan(0.5);
+});
 it('leaves space around plugs and shares one cap across beds', () => {
   const counts = (['year1', 'year2', 'year3'] as const).map((age) => roots(age, 'summer').count);
   expect(counts[0]!).toBeGreaterThan(0);
