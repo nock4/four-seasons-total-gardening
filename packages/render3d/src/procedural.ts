@@ -20,9 +20,13 @@ const tufts = new Map<string, THREE.BufferGeometry>();
  * Vertex colours run dark at the base to light at the tip; normals lean up so the carpet
  * reads light and soft rather than as dark cards.
  */
-export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeometry {
+export function grassTuftGeometry(
+  shoots = 1,
+  heads = false,
+  fountain = false,
+): THREE.BufferGeometry {
   const blades = Math.max(3, Math.round(BLADES * shoots));
-  const key = `${blades}:${heads}`;
+  const key = `${blades}:${heads}:${fountain}`;
   const cached = tufts.get(key);
   if (cached) return cached;
   const pos: number[] = [];
@@ -33,8 +37,9 @@ export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeomet
   for (let b = 0; b < blades; b++) {
     const a = (b / blades) * Math.PI * 2 + rng.range(-0.3, 0.3);
     const head = heads && b % 5 === 0;
-    const lean = head ? 0.14 : 0.35 + rng.next() * 0.34;
-    const h = head ? 1 : 0.5 + rng.next() * 0.28;
+    const upright = fountain && !head && b % 4 === 0;
+    const lean = upright ? 0.18 + rng.next() * 0.12 : head ? 0.14 : 0.35 + rng.next() * 0.34;
+    const h = upright ? 0.89 + rng.next() * 0.1 : head ? 1 : 0.5 + rng.next() * 0.28;
     const w = 0.004 + rng.next() * 0.006;
     const dx = Math.cos(a);
     const dz = Math.sin(a);
@@ -111,7 +116,9 @@ export function buildCarpet(a: {
       if (!contains(shape, p) || a.exclude.some((e) => contains(e, p))) continue;
       const hh = h * (0.7 + rng.next() * 0.5) * (a.species.id === 'prairie-dropseed' ? 0.96 : 1);
       const wide =
-        (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) * (0.8 + rng.next() * 0.4);
+        (a.species.id === 'prairie-dropseed' && a.season === 'summer' ? 1.18 : 1) *
+        (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) *
+        (0.8 + rng.next() * 0.4);
       tints.push(0.88 + rng.next() * 0.24);
       q.setFromAxisAngle(up, rng.next() * Math.PI * 2);
       mats.push(
@@ -131,7 +138,11 @@ export function buildCarpet(a: {
     side: THREE.DoubleSide,
   });
   const im = new THREE.InstancedMesh(
-    grassTuftGeometry(a.growth?.shoots, look.heads || look.inBloom),
+    grassTuftGeometry(
+      a.growth?.shoots,
+      look.heads || look.inBloom,
+      a.species.id === 'prairie-dropseed',
+    ),
     material,
     mats.length,
   );
@@ -156,7 +167,7 @@ export function buildCarpet(a: {
       const straw = a.season === 'winter';
       for (let i = 0; i < (straw ? 23 : 150); i++) {
         const x = rng.range(6, 250),
-          y = rng.range(95, 205);
+          y = rng.range(!straw && a.species.id === 'prairie-dropseed' ? 38 : 95, 205);
         ctx.beginPath();
         ctx.moveTo(128 + rng.range(-30, 30), 256);
         ctx.quadraticCurveTo(128, rng.range(65, 160), x, y);

@@ -1023,7 +1023,13 @@ export function buildYard(
     }
     // green-brown ground under the matrix so gaps read as low growth, not bare soil
     group.add(pick(flatShape(m.polygon, 0.018, soil), info));
-    if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season).litter) {
+    // Individual dropseed specimens use the habit card. A matrix needs the
+    // overlapping fine blades and spray of the continuous carpet instead.
+    if (
+      isCarpetSpecies(s) &&
+      (!habitFor(s.id) || s.id === 'prairie-dropseed') &&
+      !seasonLook(s, season).litter
+    ) {
       const carpet = buildCarpet({
         growth: growth(s, age),
         bladeDetail: project.id === 'demo-prairie',

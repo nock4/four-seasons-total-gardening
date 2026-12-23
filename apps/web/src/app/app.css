@@ -4057,6 +4057,18 @@ table,
 }
 
 /* A separate paper margin: the key never covers a plant or catches a plan tap. */
+/* Kalam, Indian Type Foundry, SIL OFL 1.1 (fonts/Kalam-OFL.txt). */
+@font-face {
+  font-family: Kalam;
+  src: url('../fonts/Kalam-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+.plan.plate .patch-note,
+.plan.plate .island-number text,
+.meadow-key strong,
+.meadow-key b {
+  font-family: Kalam, cursive;
+}
 .plan.plate :is(.paper, .lot, .lawn, .bed) {
   fill: #fffdf5;
 }
@@ -4093,6 +4105,7 @@ table,
   font-size: 12px;
 }
 .meadow-key span {
+  display: inline-block;
   padding: 1px 3px;
   font-weight: bold;
 }

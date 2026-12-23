@@ -285,7 +285,7 @@ export function PlanCanvas({ month }: { month: number }) {
   const key = useMemo(
     () =>
       plantKey(project, report.totals, speciesById).map((e) =>
-        hand ? { ...e, colour: `hsl(${(e.n * 137) % 360} 61% 78%)` } : seasonalKey(e, month),
+        hand ? { ...e, colour: `hsl(${(e.n * 137) % 360} 55% 33%)` } : seasonalKey(e, month),
       ),
     [project, report, month, hand],
   );
@@ -357,11 +357,13 @@ export function PlanCanvas({ month }: { month: number }) {
     // and the bottom toolbar, plant chip and zoom controls.
     // Phone: room for the tool hint (top), zoom buttons (right; touch taps snap to nearby
     // buttons) and scale bar (bottom), so the lot corners stay tappable while drawing.
-    const pad = deskRef.current
-      ? { l: 32, r: 84, t: 120, b: 116 }
-      : snug && phone
-        ? { l: 16, r: 16, t: 64, b: 150 }
-        : { l: phone ? 16 : 28, r: 70, t: phone ? 144 : 116, b: phone ? 76 : 48 };
+    const pad = el.classList.contains('plate')
+      ? { l: 14, r: 14, t: 53, b: 32 }
+      : deskRef.current
+        ? { l: 32, r: 84, t: 120, b: 116 }
+        : snug && phone
+          ? { l: 16, r: 16, t: 64, b: 150 }
+          : { l: phone ? 16 : 28, r: 70, t: phone ? 144 : 116, b: phone ? 76 : 48 };
     // The phase key wraps on narrow stages. Keep the northern beds below its last row.
     if (g.phaseMode)
       pad.t = Math.max(
@@ -448,7 +450,7 @@ export function PlanCanvas({ month }: { month: number }) {
       cancelAnimationFrame(t);
       clearTimeout(t2);
     };
-  }, [st.fitRev, project.id]);
+  }, [st.fitRev, project.id, hand]);
 
   // AI preview: pan/zoom so every changed item sits in the clear area above the preview
   // card (phone) or the whole stage (desktop), instead of under the card.
@@ -1628,29 +1630,34 @@ export function PlanCanvas({ month }: { month: number }) {
         <defs>
           {hand && (
             <>
-              <pattern id="matrixInk" width=".24" height=".21" patternUnits="userSpaceOnUse">
-                <rect width=".24" height=".21" fill="#fffbea" />
+              <pattern id="matrixInk" width=".19" height=".17" patternUnits="userSpaceOnUse">
+                <rect width=".19" height=".17" fill="#fffbea" />
                 <circle cx=".06" cy=".04" r=".031" fill="#332c1b" />
-                <circle cx=".17" cy=".16" r=".025" fill="#332c1b" />
+                <circle cx=".14" cy=".125" r=".031" fill="#332c1b" />
               </pattern>
-              {['M0 .18L.18 0', 'M0 .1Q.14 -.04 .08 .11T.18 .1', 'M.09 .09h.035'].map((d, i) => (
-                <pattern
-                  key={i}
-                  id={`ink${i}`}
-                  width=".18"
-                  height=".18"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d={d}
-                    stroke="#49351f"
-                    stroke-opacity=".58"
-                    stroke-width=".022"
-                    stroke-linecap="round"
-                    fill="none"
-                  />
-                </pattern>
-              ))}
+              {key.map((e) => {
+                const d = ['M0 .18L.18 0', 'M0 .1Q.14 -.04 .08 .11T.18 .1', 'M.09 .09h.035'][
+                  e.n % 3
+                ];
+                return (
+                  <pattern
+                    key={e.id}
+                    id={`ink${e.n}`}
+                    width=".18"
+                    height=".18"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d={d}
+                      stroke={e.colour}
+                      stroke-opacity=".34"
+                      stroke-width=".022"
+                      stroke-linecap="round"
+                      fill="none"
+                    />
+                  </pattern>
+                );
+              })}
             </>
           )}
 
@@ -1943,8 +1950,7 @@ export function PlanCanvas({ month }: { month: number }) {
               const paint = hand
                 ? polyPath(d.polygon)
                 : driftPath(d.polygon, Math.min(0.85, px(16)));
-              const mix = mixes.get(d.id);
-              const mark = hand ? patchMark(d.polygon, k) : null;
+
               return (
                 <g
                   key={d.id}
@@ -1961,41 +1967,27 @@ export function PlanCanvas({ month }: { month: number }) {
                   <path
                     class="drift"
                     d={paint}
-                    fill={kc(d.speciesId)}
+                    fill={hand ? '#fffdf5' : kc(d.speciesId)}
                     stroke={hand ? 'none' : ke(d.speciesId)}
                     stroke-width={px(1.5)}
                   />
                   {hand ? (
                     <g pointer-events="none">
                       <path
-                        d={
-                          grass(d.speciesId)
-                            ? toothed(d.polygon)
-                            : sketchPath(d.polygon, d.id, px(1.1))
+                        d={grass(d.speciesId) ? toothed(d.polygon) : polyPath(d.polygon)}
+                        fill={
+                          d.id.includes('.float') ? 'none' : `url(#ink${keyOf.get(d.speciesId)?.n})`
                         }
-                        fill={`url(#ink${(keyOf.get(d.speciesId)?.n ?? 0) % 3})`}
-                        stroke="#211e18"
-                        stroke-width={px(0.9)}
+                        stroke={kc(d.speciesId)}
+                        stroke-width={px(0.85)}
                       />
-                      {mark && (
-                        <text
-                          transform={mark}
-                          text-anchor="middle"
-                          dominant-baseline="central"
-                          font-size={px(11)}
-                          fill="#181710"
-                          stroke="#fff9ea"
-                          stroke-width={px(2.5)}
-                          paint-order="stroke"
-                        >
-                          {code(d.speciesId)} {d.count}
-                          {mix && (
-                            <tspan x="0" dy={px(12)}>
-                              + {code(mix.speciesId)} {mix.points.length}
-                            </tspan>
-                          )}
-                        </text>
-                      )}
+                      <path
+                        d={inkTrace(d.polygon)}
+                        stroke="#34281d"
+                        stroke-width={px(0.55)}
+                        stroke-linecap="round"
+                        fill="none"
+                      />
                     </g>
                   ) : (
                     <path
@@ -2097,7 +2089,7 @@ export function PlanCanvas({ month }: { month: number }) {
                           key={i}
                           x={q[0]}
                           y={q[1]}
-                          font-size={px(Math.min(17, Math.max(9, k * 0.34)))}
+                          font-size={px(Math.min(17, Math.max(4, k * 0.38)))}
                           stroke="#fffef7"
                           stroke-width={px(1.3)}
                           paint-order="stroke"
@@ -2154,6 +2146,35 @@ export function PlanCanvas({ month }: { month: number }) {
                 </g>
               );
             })}
+            {hand &&
+              pl.drifts.map((d) => {
+                const mix = mixes.get(d.id);
+                const mark = patchMark(d.polygon, !!mix);
+                const font = Math.min(mark.em, px(19));
+                return (
+                  <g key={d.id} transform={off(d.id)} pointer-events="none">
+                    <text
+                      class="patch-note"
+                      transform={mark.transform}
+                      text-anchor="middle"
+                      dominant-baseline="central"
+                      font-size={font}
+                      fill="#221d15"
+                      stroke="#fffdf5"
+                      stroke-width={font * 0.19}
+                      paint-order="stroke"
+                      y={mix ? -font * 0.52 : 0}
+                    >
+                      {code(d.speciesId)} {d.count}
+                      {mix && (
+                        <tspan x="0" dy={font * 1.06}>
+                          +{code(mix.speciesId)} {mix.points.length}
+                        </tspan>
+                      )}
+                    </text>
+                  </g>
+                );
+              })}
             {pl.plants.map((x) => (
               <g
                 key={x.id}
@@ -2516,7 +2537,7 @@ export function PlanCanvas({ month }: { month: number }) {
                 .map((e) => (
                   <div key={e.id}>
                     {!randomIds.has(e.id) && (
-                      <span style={{ background: e.colour }}>
+                      <span style={{ color: e.colour }}>
                         {symbols[e.id] ?? (e.layer === 'scatter' ? glyph(e.id) : '')}{' '}
                         {code(e.id)}{' '}
                       </span>
@@ -3204,22 +3225,46 @@ function PlanKey({
 
 import { ObservationLayer } from './Observations';
 
-// Follow the longest chord, but leave small patches to the zoomed view.
-function patchMark(ring: Vec2[], scale: number) {
-  const [x, y] = pointOnSurface(shapeOf(ring));
-  let length = 0,
+// Fit a writing rectangle in world units, so a small cell stays labelled
+// even at overview scale. Cache by immutable ring, not camera position.
+const notes = new WeakMap<Vec2[], { mixed: boolean; transform: string; em: number }>();
+function patchMark(ring: Vec2[], mixed: boolean) {
+  const prev = notes.get(ring);
+  if (prev?.mixed === mixed) return prev;
+  const shape = shapeOf(ring),
+    [x, y] = pointOnSurface(shape);
+  let em = 0.015,
     angle = 0;
-  for (const [a, b] of ring) {
-    const radius = Math.hypot(a - x, b - y);
-    if (radius > length) {
-      length = radius;
-      angle = (Math.atan2(b - y, a - x) * 180) / Math.PI;
+  for (let i = -5; i <= 6; i++) {
+    const a = (i * Math.PI) / 12,
+      c = Math.cos(a),
+      s = Math.sin(a);
+    const fits = (size: number) =>
+      [-1, 0, 1].every((u) =>
+        [-1, 0, 1].every((v) => {
+          const dx = u * size * (mixed ? 2.38 : 2.05),
+            dy = v * size * (mixed ? 1.1 : 0.58);
+          return contains(shape, [x + dx * c - dy * s, y + dy * c + dx * s]);
+        }),
+      );
+    for (let size = em * 1.08; size < 1 && fits(size); size *= 1.08) {
+      em = size;
+      angle = i * 15;
     }
   }
-  if (length * scale < 21) return null;
-  if (angle > 90) angle -= 180;
-  if (angle < -90) angle += 180;
-  return `translate(${x} ${y}) rotate(${angle})`;
+  const note = { mixed, em, transform: `translate(${x} ${y}) rotate(${angle})` };
+  notes.set(ring, note);
+  return note;
+}
+// Broken second pass: vary pressure without moving the measured seam.
+function inkTrace(ring: Vec2[]) {
+  return ring
+    .map(([x, y], i) => {
+      const [a, b] = ring[(i + 1) % ring.length]!;
+      const j = 0.042 * Math.sin(9 * i + x * 3 + y);
+      return `M${x} ${y}Q${(a + x) / 2 + j} ${(b + y) / 2 - j} ${a} ${b}`;
+    })
+    .join('');
 }
 
 function toothed(p: Vec2[]) {
