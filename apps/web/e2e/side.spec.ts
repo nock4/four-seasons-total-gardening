@@ -26,7 +26,7 @@ for (const garden of ['demo', 'showcase'])
     await tap(demo ? 15 : 19.3, demo ? 25.6 : 8);
     await expect(page.locator('.side-art')).toBeVisible();
     const count = await page.locator('.side-list div').count();
-    expect(count).toBe(demo ? 9 : 26);
+    expect(count).toBe(demo ? 9 : 31);
     await expect(page.getByTestId('side-count')).toHaveText(`${count} plants along the line`);
     await page.getByLabel('Illustrated backdrop').selectOption(demo ? '1' : '2');
     for (const [month, name] of [
