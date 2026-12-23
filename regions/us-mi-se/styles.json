@@ -3,16 +3,8 @@
     "id": "oudolf-meadow",
     "name": "Naturalistic meadow (Oudolf style)",
     "promise": "Long, tapering drifts of flowers floating in a fine grass or sedge matrix, from spring Alexanders to fall asters, with seed heads left standing all winter.",
-    "eligible": {
-      "light": ["full", "part"],
-      "moisture": ["dry", "medium"]
-    },
-    "fractions": {
-      "matrix": 0.45,
-      "drifts": 0.5,
-      "woody": 0.05,
-      "basis": "bed-area"
-    },
+    "eligible": { "light": ["full", "part"], "moisture": ["dry", "medium"] },
+    "fractions": { "matrix": 0.45, "drifts": 0.5, "woody": 0.05, "basis": "bed-area" },
     "matrixSpecies": [
       "prairie-dropseed",
       "little-bluestem",
@@ -77,14 +69,8 @@
         "id": "prairie-dropseed",
         "reason": "fine, fragrant matrix that holds everything together"
       },
-      {
-        "id": "culvers-root",
-        "reason": "white candelabra spires in July"
-      },
-      {
-        "id": "showy-goldenrod",
-        "reason": "September gold"
-      }
+      { "id": "culvers-root", "reason": "white candelabra spires in July" },
+      { "id": "showy-goldenrod", "reason": "September gold" }
     ],
     "watchOut": "Cut back once in late winter, not in fall; the winter seed heads are the point.",
     "exclusions": [],
@@ -95,16 +81,8 @@
     "id": "woodland-edge",
     "name": "Woodland edge",
     "promise": "Layered native shrubs and small trees stepping down to shade-loving flowers, sedges and ferns.",
-    "eligible": {
-      "light": ["part", "shade"],
-      "moisture": ["medium", "dry", "wet"]
-    },
-    "fractions": {
-      "matrix": 0.4,
-      "drifts": 0.4,
-      "woody": 0.2,
-      "basis": "bed-area"
-    },
+    "eligible": { "light": ["part", "shade"], "moisture": ["medium", "dry", "wet"] },
+    "fractions": { "matrix": 0.4, "drifts": 0.4, "woody": 0.2, "basis": "bed-area" },
     "matrixSpecies": [
       "pennsylvania-sedge",
       "bristleleaf-sedge",
@@ -172,18 +150,9 @@
     "pathWidth": 0.9144,
     "maintenance": "low",
     "keyPlants": [
-      {
-        "id": "pagoda-dogwood",
-        "reason": "layered branches, good under big trees"
-      },
-      {
-        "id": "wild-geranium",
-        "reason": "May flowers in dappled shade"
-      },
-      {
-        "id": "christmas-fern",
-        "reason": "green all winter"
-      }
+      { "id": "pagoda-dogwood", "reason": "layered branches, good under big trees" },
+      { "id": "wild-geranium", "reason": "May flowers in dappled shade" },
+      { "id": "christmas-fern", "reason": "green all winter" }
     ],
     "exclusions": [],
     "schema": "fstg.style",
@@ -193,16 +162,8 @@
     "id": "rain-wet-prairie",
     "name": "Rain garden and wet prairie",
     "promise": "Basins that catch roof water, planted with wet-ground natives and ringed by moist-prairie flowers.",
-    "eligible": {
-      "light": ["full", "part"],
-      "moisture": ["wet", "medium"]
-    },
-    "fractions": {
-      "matrix": 0.4,
-      "drifts": 0.5,
-      "woody": 0.1,
-      "basis": "bed-area"
-    },
+    "eligible": { "light": ["full", "part"], "moisture": ["wet", "medium"] },
+    "fractions": { "matrix": 0.4, "drifts": 0.5, "woody": 0.1, "basis": "bed-area" },
     "matrixSpecies": ["fox-sedge", "switchgrass"],
     "pools": [
       {
@@ -254,18 +215,9 @@
     "pathWidth": 0.9144,
     "maintenance": "medium",
     "keyPlants": [
-      {
-        "id": "blue-flag-iris",
-        "reason": "June flowers in the wettest spot"
-      },
-      {
-        "id": "spotted-joe-pye",
-        "reason": "tall late-summer pink for butterflies"
-      },
-      {
-        "id": "winterberry",
-        "reason": "red berries in winter"
-      }
+      { "id": "blue-flag-iris", "reason": "June flowers in the wettest spot" },
+      { "id": "spotted-joe-pye", "reason": "tall late-summer pink for butterflies" },
+      { "id": "winterberry", "reason": "red berries in winter" }
     ],
     "watchOut": "Keep dry-ground plants (UPL/FACU) out of the basin; call 811 before digging.",
     "exclusions": ["dry-ground plants inside basins"],
@@ -276,16 +228,8 @@
     "id": "tidy-neighbour",
     "name": "Tidy neighbour-friendly",
     "promise": "Low, clean-edged native beds with clear paths and lawn, easy to read from the street.",
-    "eligible": {
-      "light": ["full", "part"],
-      "moisture": ["dry", "medium"]
-    },
-    "fractions": {
-      "matrix": 0.5,
-      "drifts": 0.4,
-      "woody": 0.1,
-      "basis": "bed-area"
-    },
+    "eligible": { "light": ["full", "part"], "moisture": ["dry", "medium"] },
+    "fractions": { "matrix": 0.5, "drifts": 0.4, "woody": 0.1, "basis": "bed-area" },
     "matrixSpecies": ["prairie-dropseed", "pennsylvania-sedge", "fox-sedge"],
     "pools": [
       {
@@ -325,18 +269,9 @@
     "pathWidth": 1.0668,
     "maintenance": "low",
     "keyPlants": [
-      {
-        "id": "prairie-dropseed",
-        "reason": "neat fountain shape"
-      },
-      {
-        "id": "lance-leaved-coreopsis",
-        "reason": "long June colour"
-      },
-      {
-        "id": "new-jersey-tea",
-        "reason": "compact white-flowered shrub"
-      }
+      { "id": "prairie-dropseed", "reason": "neat fountain shape" },
+      { "id": "lance-leaved-coreopsis", "reason": "long June colour" },
+      { "id": "new-jersey-tea", "reason": "compact white-flowered shrub" }
     ],
     "watchOut": "Steel edging and a mown strip keep it looking intentional.",
     "exclusions": ["plants over 3 ft along the street edge"],
@@ -347,16 +282,8 @@
     "id": "edible-bird",
     "name": "Edible and bird garden",
     "promise": "Native fruit, nuts and tea herbs for people, with berries and cover for birds.",
-    "eligible": {
-      "light": ["full", "part"],
-      "moisture": ["medium", "dry", "wet"]
-    },
-    "fractions": {
-      "matrix": 0.35,
-      "drifts": 0.4,
-      "woody": 0.25,
-      "basis": "bed-area"
-    },
+    "eligible": { "light": ["full", "part"], "moisture": ["medium", "dry", "wet"] },
+    "fractions": { "matrix": 0.35, "drifts": 0.4, "woody": 0.25, "basis": "bed-area" },
     "matrixSpecies": ["wild-strawberry", "prairie-dropseed", "fox-sedge"],
     "pools": [
       {
@@ -397,20 +324,121 @@
     "pathWidth": 0.9144,
     "maintenance": "medium",
     "keyPlants": [
-      {
-        "id": "serviceberry",
-        "reason": "June berries for people and birds"
-      },
-      {
-        "id": "american-hazelnut",
-        "reason": "native nuts"
-      },
-      {
-        "id": "american-elderberry",
-        "reason": "flowers and cooked berries"
-      }
+      { "id": "serviceberry", "reason": "June berries for people and birds" },
+      { "id": "american-hazelnut", "reason": "native nuts" },
+      { "id": "american-elderberry", "reason": "flowers and cooked berries" }
     ],
     "watchOut": "Some fruit is only edible cooked or ripe; check each plant card.",
+    "exclusions": [],
+    "schema": "fstg.style",
+    "version": 1
+  },
+  {
+    "id": "naturalistic-matrix",
+    "name": "Naturalistic (matrix)",
+    "promise": "Repeated groups of flowers rise through a mix of grasses and sedges.",
+    "eligible": { "light": ["full", "part", "shade"], "moisture": ["dry", "medium", "wet"] },
+    "fractions": { "matrix": 0.55, "drifts": 0.45, "woody": 0, "basis": "bed-area" },
+    "matrixSpecies": [
+      "prairie-dropseed",
+      "bottlebrush-grass",
+      "little-bluestem",
+      "fox-sedge",
+      "switchgrass",
+      "pennsylvania-sedge",
+      "june-grass",
+      "bristleleaf-sedge",
+      "tussock-sedge",
+      "canada-wildrye",
+      "soft-rush",
+      "grays-sedge",
+      "bluejoint",
+      "sensitive-fern"
+    ],
+    "pools": [
+      {
+        "role": "primary spire",
+        "weight": 3,
+        "species": [
+          "culvers-root",
+          "marsh-blazing-star",
+          "rough-blazing-star",
+          "cardinal-flower",
+          "hairy-beardtongue"
+        ]
+      },
+      { "role": "primary button", "weight": 3, "species": ["wild-bergamot", "oswego-tea"] },
+      {
+        "role": "primary daisy",
+        "weight": 3,
+        "species": [
+          "orange-coneflower",
+          "new-england-aster",
+          "sky-blue-aster",
+          "heart-leaved-aster"
+        ]
+      },
+      {
+        "role": "primary mound",
+        "weight": 3,
+        "species": ["christmas-fern", "wild-geranium", "cinnamon-fern", "twoleaf-miterwort"]
+      },
+      {
+        "role": "primary umbel",
+        "weight": 3,
+        "species": ["swamp-milkweed", "butterfly-milkweed", "spotted-joe-pye"]
+      },
+      { "role": "companion umbel", "weight": 1, "species": ["golden-alexanders", "boneset"] },
+      {
+        "role": "companion spire",
+        "weight": 1,
+        "species": ["foxglove-beardtongue", "great-blue-lobelia", "blue-vervain"]
+      },
+      {
+        "role": "companion plume",
+        "weight": 1,
+        "species": ["showy-goldenrod", "zigzag-goldenrod"]
+      },
+      { "role": "companion screen", "weight": 1, "species": ["virginia-mountain-mint"] },
+      {
+        "role": "companion daisy",
+        "weight": 1,
+        "species": ["smooth-aster", "blackeyed-susan", "lance-leaved-coreopsis", "big-leaved-aster"]
+      },
+      {
+        "role": "filler mound",
+        "weight": 1,
+        "species": [
+          "woodland-phlox",
+          "wild-ginger",
+          "prairie-smoke",
+          "wild-strawberry",
+          "blue-flag-iris"
+        ]
+      }
+    ],
+    "scatterSpecies": [
+      "rattlesnake-master",
+      "nodding-onion",
+      "michigan-lily",
+      "wild-columbine",
+      "solomons-seal",
+      "prairie-alumroot"
+    ],
+    "drifts": {
+      "minPlants": 6,
+      "maxPlants": 9,
+      "rowSpacing": 2.1336,
+      "rowWidth": 1.2802,
+      "shape": "ribbons"
+    },
+    "pathWidth": 0.9144,
+    "maintenance": "medium",
+    "keyPlants": [
+      { "id": "prairie-dropseed", "reason": "A fine ground for taller flowers." },
+      { "id": "culvers-root", "reason": "Pale spires repeat along the walk." }
+    ],
+    "watchOut": "Leave standing stems until spring. Thin out plants that crowd their neighbours.",
     "exclusions": [],
     "schema": "fstg.style",
     "version": 1

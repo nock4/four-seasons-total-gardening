@@ -105,7 +105,7 @@ describe('region pack us-mi-se', () => {
 
   it('styles, rules and objects are schema-valid and reference real species', () => {
     const ids = new Set(species.map((s) => s.id));
-    expect(styles).toHaveLength(5);
+    expect(styles).toHaveLength(6);
     for (const st of styles) {
       expect(check(Style, st), st.id).toEqual([]);
       const refs = [

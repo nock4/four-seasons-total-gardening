@@ -225,6 +225,10 @@ export function AboutSheet() {
         </a>
         .
       </p>
+      <p>
+        The naturalistic matrix takes inspiration from Piet Oudolf’s planting. He didn’t design or
+        endorse these plans.
+      </p>
       <h3>Your privacy</h3>
       <p class="small">
         No accounts, no ads, no analytics, no tracking. Gardens stay in this browser unless you

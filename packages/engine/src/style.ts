@@ -34,6 +34,7 @@ import { siteRegion } from './compute';
 import { K } from './constants';
 import { objectFootprint } from './objects';
 import { createRng, hashString, type Rng } from './rng';
+import { weave } from './naturalistic';
 import type { EngineContext, SpeciesTraits } from './traits';
 
 export type Level = 'low' | 'medium' | 'high';
@@ -869,6 +870,22 @@ export function planStyle(
       return;
     }
     const cond = conditionsAt(p, pointOnSurface(usable));
+    if (style.id === 'naturalistic-matrix' || style.id === 'starter.prairie-border') {
+      const plan = weave(ctx, style, bed.polygon, usable, pre, rng, (id, at) => {
+        const s = ctx.species[id];
+        const c = at ? conditionsAt(p, at) : cond;
+        return (
+          !!s?.regionNative &&
+          allowedBy(o, s) &&
+          fitsHere(s, c) &&
+          soilOk(s, c) &&
+          (at !== undefined || sightOk(p, s, usable))
+        );
+      });
+      if (!plan.length) notes.push(`${bed.label ?? bedId}: no matching matrix grass or sedge`);
+      cmds.push(...plan);
+      return;
+    }
     // option filters; with strictSoil the soil must fit as well as light and water
     const ok = (s: SpeciesTraits) => allowedBy(o, s) && (!o.strictSoil || soilOk(s, cond));
     // plants made for exactly this moisture rank up (starter plans)

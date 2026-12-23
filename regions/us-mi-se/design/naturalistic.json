@@ -1,0 +1,332 @@
+{
+  "culvers-root": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "spire"
+  },
+  "marsh-blazing-star": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "spire"
+  },
+  "rough-blazing-star": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "spire"
+  },
+  "cardinal-flower": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "spire"
+  },
+  "hairy-beardtongue": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "spire"
+  },
+  "wild-bergamot": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "button"
+  },
+  "oswego-tea": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "button"
+  },
+  "orange-coneflower": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "daisy"
+  },
+  "new-england-aster": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "daisy"
+  },
+  "sky-blue-aster": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "daisy"
+  },
+  "heart-leaved-aster": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "daisy"
+  },
+  "christmas-fern": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "mound"
+  },
+  "wild-geranium": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "mound"
+  },
+  "swamp-milkweed": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "umbel"
+  },
+  "butterfly-milkweed": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "umbel"
+  },
+  "spotted-joe-pye": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "umbel"
+  },
+  "golden-alexanders": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "umbel"
+  },
+  "boneset": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "umbel"
+  },
+  "foxglove-beardtongue": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "spire"
+  },
+  "great-blue-lobelia": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "spire"
+  },
+  "blue-vervain": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "spire"
+  },
+  "showy-goldenrod": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "plume"
+  },
+  "zigzag-goldenrod": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "plume"
+  },
+  "virginia-mountain-mint": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "screen"
+  },
+  "smooth-aster": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "daisy"
+  },
+  "blackeyed-susan": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "daisy"
+  },
+  "lance-leaved-coreopsis": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "daisy"
+  },
+  "big-leaved-aster": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "companion",
+    "form": "daisy"
+  },
+  "woodland-phlox": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "filler",
+    "form": "mound"
+  },
+  "wild-ginger": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "filler",
+    "form": "mound"
+  },
+  "prairie-smoke": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "filler",
+    "form": "mound"
+  },
+  "wild-strawberry": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "filler",
+    "form": "mound"
+  },
+  "blue-flag-iris": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "filler",
+    "form": "mound"
+  },
+  "prairie-dropseed": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "bottlebrush-grass": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "little-bluestem": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "fox-sedge": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "switchgrass": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "pennsylvania-sedge": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "june-grass": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "bristleleaf-sedge": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "tussock-sedge": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "canada-wildrye": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "soft-rush": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "grays-sedge": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "bluejoint": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "screen"
+  },
+  "rattlesnake-master": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "scatter",
+    "form": "button"
+  },
+  "nodding-onion": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "scatter",
+    "form": "button"
+  },
+  "michigan-lily": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "scatter",
+    "form": "screen"
+  },
+  "wild-columbine": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "scatter",
+    "form": "screen"
+  },
+  "solomons-seal": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "scatter",
+    "form": "screen"
+  },
+  "prairie-alumroot": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "scatter",
+    "form": "screen"
+  },
+  "sensitive-fern": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "matrix",
+    "form": "mound"
+  },
+  "cinnamon-fern": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "mound"
+  },
+  "twoleaf-miterwort": {
+    "estimate": true,
+    "reason": "Compositional reading of pack form and seasonal appearance, not a botanical classification.",
+    "role": "primary",
+    "form": "mound"
+  }
+}

@@ -90,13 +90,14 @@ describe('style generator (applyStyle with beds)', () => {
         const errors = r.report.issues.filter((i) => i.severity === 'error');
         expect(errors.map((e) => e.message)).toEqual([]);
         const pl = r.project.planting;
-        expect(pl.drifts.length).toBeGreaterThanOrEqual(6);
+        const groups = st.id === 'naturalistic-matrix' ? pl.scatter : pl.drifts;
+        expect(groups.length).toBeGreaterThanOrEqual(6);
         // every bed gets a ground layer, even deep wet shade (where few plants fit)
         expect(pl.matrix.length).toBe(3);
         expect(r.project.styleId).toBe(st.id);
         // drift species vary within a bed (interwoven, not one block)
         const frontKinds = new Set(
-          pl.drifts.filter((d) => d.id.startsWith('front.')).map((d) => d.speciesId),
+          groups.filter((d) => d.id.startsWith('front.')).map((d) => d.speciesId),
         );
         // ...unless the list has almost nothing for the spot (deep shade on wet ground): then
         // the matrix plus what is left, and Checks says why
