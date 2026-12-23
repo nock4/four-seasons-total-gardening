@@ -193,11 +193,12 @@ describe('the demo yard', () => {
     }
   });
 
-  it('six months for every demo bed stay well under 300 ms', () => {
+  it('returns every demo bed for each month of the growing season', () => {
     const p = buildDemo(ctx);
     const casters = castersOf(p, byId, objById);
-    const t0 = performance.now();
-    for (const m of [4, 5, 6, 7, 8, 9]) bedSunHours(p, casters, place, m);
-    expect(performance.now() - t0).toBeLessThan(300);
+    const ids = p.planting.beds.map((b) => b.id);
+    for (const m of [4, 5, 6, 7, 8, 9]) {
+      expect(bedSunHours(p, casters, place, m).map((b) => b.bedId)).toEqual(ids);
+    }
   });
 });

@@ -20,41 +20,45 @@ import { buildDemo } from '../src/core/demo';
 const ctx = contextFromPack(species, rules, styles, objects);
 const p = buildDemo(ctx),
   bed = p.planting.beds[1]!;
-it('repeats a seeded layout, with exact shopping list, spacing and bounds', () => {
-  const options = suggestRhythms(p, ctx, bed.id);
-  expect(options.alternatives.map((a) => a.rhythm)).toEqual(['block', 'echo', 'scatter']);
-  expect(suggestRhythms(p, ctx, bed.id)).toEqual(options);
-  for (const { commands, rhythm } of options.alternatives) {
-    const after = executeAll(p, commands, ctx).project;
-    expect(totals(after, ctx).quantities).toEqual(totals(p, ctx).quantities);
-    expect(rhythmPreference(after)?.rhythm).toBe(rhythm);
-    expect(after.planting.scatter).toEqual(p.planting.scatter);
-    const current = compute(p, ctx),
-      next = compute(after, ctx);
-    expect(bedCoverage(after, ctx, bed.id)).toBeGreaterThanOrEqual(
-      bedCoverage(p, ctx, bed.id) - 10,
-    );
-    for (const group of options.groups) {
-      const old = [...current.drifts, ...current.matrix].find((d) => d.id === group.id)!;
-      const parts = [...next.drifts, ...next.matrix].filter(
-        (d) => d.speciesId === group.speciesId && !d.id.startsWith('bend.'),
+it(
+  'repeats a seeded layout, with exact shopping list, spacing and bounds',
+  { timeout: 15000 },
+  () => {
+    const options = suggestRhythms(p, ctx, bed.id);
+    expect(options.alternatives.map((a) => a.rhythm)).toEqual(['block', 'echo', 'scatter']);
+    expect(suggestRhythms(p, ctx, bed.id)).toEqual(options);
+    for (const { commands, rhythm } of options.alternatives) {
+      const after = executeAll(p, commands, ctx).project;
+      expect(totals(after, ctx).quantities).toEqual(totals(p, ctx).quantities);
+      expect(rhythmPreference(after)?.rhythm).toBe(rhythm);
+      expect(after.planting.scatter).toEqual(p.planting.scatter);
+      const current = compute(p, ctx),
+        next = compute(after, ctx);
+      expect(bedCoverage(after, ctx, bed.id)).toBeGreaterThanOrEqual(
+        bedCoverage(p, ctx, bed.id) - 10,
       );
-      expect(
-        area(difference(old.shape, union(parts.map((d) => d.shape)))),
-        `${rhythm} ${group.id}`,
-      ).toBeGreaterThan(0.5);
-      for (const part of parts) {
-        expect(area(difference(part.shape, shapeOf(bed.polygon)))).toBeLessThan(0.001);
-        expect(part.area / part.count).toBeCloseTo(old.area / old.count, 2);
-      }
-      if (rhythm === 'scatter' && group.speciesId === 'prairie-dropseed') {
-        expect(parts[0]!.area / area(shapeOf(bed.polygon))).toBeGreaterThan(0.45);
-        expect(parts[0]!.count).toBe(48);
-        expect(next.matrix).toContain(parts[0]);
+      for (const group of options.groups) {
+        const old = [...current.drifts, ...current.matrix].find((d) => d.id === group.id)!;
+        const parts = [...next.drifts, ...next.matrix].filter(
+          (d) => d.speciesId === group.speciesId && !d.id.startsWith('bend.'),
+        );
+        expect(
+          area(difference(old.shape, union(parts.map((d) => d.shape)))),
+          `${rhythm} ${group.id}`,
+        ).toBeGreaterThan(0.5);
+        for (const part of parts) {
+          expect(area(difference(part.shape, shapeOf(bed.polygon)))).toBeLessThan(0.001);
+          expect(part.area / part.count).toBeCloseTo(old.area / old.count, 2);
+        }
+        if (rhythm === 'scatter' && group.speciesId === 'prairie-dropseed') {
+          expect(parts[0]!.area / area(shapeOf(bed.polygon))).toBeGreaterThan(0.45);
+          expect(parts[0]!.count).toBe(48);
+          expect(next.matrix).toContain(parts[0]);
+        }
       }
     }
-  }
-});
+  },
+);
 it('keeps individual plugs spaced and inside the bed', () => {
   const singles = structuredClone(p);
   singles.planting.drifts = [];

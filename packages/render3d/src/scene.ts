@@ -998,8 +998,8 @@ export function buildYard(
     if (!look.standing) return soil;
     if (!straw.has(look.tint)) {
       const litter = mulch(look.tint);
-      // Approximate light scattered back through dry stems under the canopy.
-      litter.emissive.copy(litter.color).multiplyScalar(0.24);
+      // Wet litter picks up the darker soil beneath it rather than emitting light.
+      litter.color.lerp(soil.color, 0.68);
       straw.set(look.tint, litter);
     }
     return straw.get(look.tint)!;
