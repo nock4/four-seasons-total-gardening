@@ -53,7 +53,7 @@ it('fills winter gaps with wider straw without adding blades', () => {
     summer.material.uniforms.width!.value,
   );
   expect(winter.material.uniforms.leaf!.value.getStyle()).toBe(
-    new Color(patch.species.appearance.winterColour).getStyle(),
+    new Color(patch.species.appearance.winterColour).multiplyScalar(0.68).getStyle(),
   );
 });
 it('varies spray height, lean and tint without reseeding the stand', () => {

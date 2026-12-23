@@ -156,7 +156,7 @@ export function fields(
         width: { value: season === 'winter' && look.standing ? width * 1.38 : width },
         leaf: {
           value: new T.Color(bladeColour(s, look)).multiplyScalar(
-            look.standing && season !== 'winter' ? 0.62 : 1,
+            look.standing ? (season === 'winter' ? 0.68 : 0.62) : 1,
           ),
         },
         bloom: { value: new T.Color(flower || look.tint) },
