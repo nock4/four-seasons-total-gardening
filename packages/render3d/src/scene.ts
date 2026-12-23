@@ -968,6 +968,21 @@ export function buildYard(
           pts.push(q);
       }
     }
+    // Scatter only the visible crowns across internal seams. Keep roots in
+    // the plan and never move a crown out onto the path.
+    const island = project.planting.beds.find((b) => d.id.startsWith(b.id + '.tile'));
+    if (island) {
+      const inside = shapeOf(island.polygon),
+        patch = shapeOf(d.polygon),
+        rng = createRng(seed + 37);
+      pts.forEach(([x, y], i) => {
+        if (rng.next() > 0.52) return;
+        const a = rng.range(0, 2 * Math.PI),
+          r = rng.range(0.5, 1);
+        const p: Vec2 = [x + r * Math.cos(a), y + r * Math.sin(a)];
+        if (!contains(patch, p) && contains(inside, p)) pts[i] = p;
+      });
+    }
     const info: PickInfo = { kind: 'plant', itemId: d.id, speciesId: s.id };
     const extra = opts.extras?.drift?.({
       id: d.id,

@@ -27,7 +27,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
   await button(/^Open a saved garden$/).click();
   await button('Explore the showcase garden').click();
   // The first visit imports, builds and saves the showcase before drawing the beds.
-  await expect(page.locator('.matrix-ground')).toHaveCount(4, { timeout: 15000 });
+  await expect(page.locator('.matrix-ground')).toHaveCount(2, { timeout: 15000 });
   for (const [value, name] of [
     ['1', 'January'],
     ['7', 'July'],

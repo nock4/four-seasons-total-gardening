@@ -284,10 +284,25 @@ export function PlanCanvas({ month }: { month: number }) {
   const [hand, setHand] = useState(false);
   const key = useMemo(
     () =>
-      plantKey(project, report.totals, speciesById).map((e) => (hand ? e : seasonalKey(e, month))),
+      plantKey(project, report.totals, speciesById).map((e) =>
+        hand ? { ...e, colour: `hsl(${(e.n * 137) % 360} 61% 78%)` } : seasonalKey(e, month),
+      ),
     [project, report, month, hand],
   );
   const season = (id: string) => (month ? monthState(speciesById.get(id), month) : undefined);
+  const randomIds = new Set(
+    project.planting.scatter.filter((s) => s.id.includes('.random.')).map((s) => s.speciesId),
+  );
+  const code = (id: string) => {
+    const name = speciesById.get(id)?.scientificName?.split(' ') ?? id.split('-');
+    return name
+      .map((n) => n.slice(0, 2))
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+  };
+  const grass = (id: string) => speciesById.get(id)?.form.shape?.tags.includes('tuft');
+  const glyph = (n: number) => ['⊙', '×', '●'][n % 3];
   const keyOf = useMemo(() => new Map(key.map((e) => [e.id, e])), [key]);
   const kc = (sid: string) => keyOf.get(sid)?.colour ?? driftColour(sid);
   const ke = (sid: string) => keyOf.get(sid)?.edge ?? '#555';
@@ -298,7 +313,8 @@ export function PlanCanvas({ month }: { month: number }) {
     ? project.planting.beds.filter((b) => !years.some((y) => y.beds.some((q) => q.id === b.id)))
         .length
     : 0;
-  const keyShown = key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
+  const keyShown =
+    !hand && key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
   const keyOpen = keyShown && (keyPref ?? size.w >= 700);
 
   // size tracking
@@ -1297,6 +1313,7 @@ export function PlanCanvas({ month }: { month: number }) {
     ];
   });
   const placed = useMemo(() => {
+    if (hand) return [];
     const L: LabelSpec[] = [];
     const W = (x: number, y: number): Vec2 => [(x - view.tx) / k, (y - view.ty) / k];
     const inShape = (sh: Shape) => (x: number, y: number) => contains(sh, W(x, y));
@@ -1555,6 +1572,7 @@ export function PlanCanvas({ month }: { month: number }) {
     st.units,
     key,
     keyOpen,
+    hand,
     keyShown,
     desk,
     st.shell.minimap,
@@ -1596,6 +1614,33 @@ export function PlanCanvas({ month }: { month: number }) {
         }}
       >
         <defs>
+          {hand && (
+            <>
+              <pattern id="matrixInk" width=".24" height=".21" patternUnits="userSpaceOnUse">
+                <rect width=".24" height=".21" fill="#fffbea" />
+                <circle cx=".06" cy=".04" r=".031" fill="#332c1b" />
+                <circle cx=".17" cy=".16" r=".025" fill="#332c1b" />
+              </pattern>
+              {['M0 .18L.18 0', 'M0 .1Q.14 -.04 .08 .11T.18 .1', 'M.09 .09h.035'].map((d, i) => (
+                <pattern
+                  key={i}
+                  id={`ink${i}`}
+                  width=".18"
+                  height=".18"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d={d}
+                    stroke="#3c372f"
+                    stroke-width=".018"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                </pattern>
+              ))}
+            </>
+          )}
+
           <pattern id="grid" width={grid} height={grid} patternUnits="userSpaceOnUse">
             <path d={`M${grid} 0H0V${grid}`} fill="none" stroke="#cdd1be" stroke-width={px(0.6)} />
           </pattern>
@@ -1854,11 +1899,11 @@ export function PlanCanvas({ month }: { month: number }) {
                 >
                   <path
                     d={polyPath(it.polygon)}
-                    fill={kc(m.speciesId)}
+                    fill={hand ? 'url(#matrixInk)' : kc(m.speciesId)}
                     class="matrix-ground"
                     data-matrix={m.speciesId}
                   />
-                  {(!plugTufts.has(m.id) || k < 24) && (
+                  {!hand && (!plugTufts.has(m.id) || k < 24) && (
                     <path
                       d={polyPath(it.polygon)}
                       fill="url(#tufts)"
@@ -1866,7 +1911,7 @@ export function PlanCanvas({ month }: { month: number }) {
                       pointer-events="none"
                     />
                   )}
-                  {k >= 24 && plugTufts.get(m.id) && (
+                  {!hand && k >= 24 && plugTufts.get(m.id) && (
                     <path
                       d={plugTufts.get(m.id)}
                       fill="none"
@@ -1909,8 +1954,12 @@ export function PlanCanvas({ month }: { month: number }) {
                   {hand ? (
                     <g pointer-events="none">
                       <path
-                        d={sketchPath(d.polygon, d.id, px(0.65))}
-                        fill="none"
+                        d={
+                          grass(d.speciesId)
+                            ? toothed(d.polygon)
+                            : sketchPath(d.polygon, d.id, px(0.65))
+                        }
+                        fill={`url(#ink${(keyOf.get(d.speciesId)?.n ?? 0) % 3})`}
                         stroke="#211e18"
                         stroke-width={px(0.9)}
                       />
@@ -1925,7 +1974,7 @@ export function PlanCanvas({ month }: { month: number }) {
                           stroke-width={px(2.5)}
                           paint-order="stroke"
                         >
-                          {keyOf.get(d.speciesId)?.n} × {d.count}
+                          {code(d.speciesId)} {d.count}
                         </text>
                       )}
                     </g>
@@ -1969,6 +2018,38 @@ export function PlanCanvas({ month }: { month: number }) {
                 </g>
               );
             })}
+            {hand &&
+              pl.beds.map((bed, i) => {
+                const { x, y, w } = bounds(bed.polygon),
+                  m = computed.matrix.find((m) => m.id === bed.id + '.m');
+                return (
+                  <g
+                    key={bed.id}
+                    pointer-events="none"
+                    transform={`translate(${x + w / 2} ${y - 0.23}) scale(${px(1)})`}
+                  >
+                    <circle r="10" fill="#ffdc59" stroke="#332b11" />
+                    <text text-anchor="middle" y="4" font-size="12">
+                      {i + 1}
+                    </text>
+                    {m && (
+                      <g fill="#a52519">
+                        <path d="M10 0H31L38 19" stroke="#a52519" fill="none" />
+                        <text
+                          x="14"
+                          y="-3"
+                          font-size="12"
+                          stroke="#fffbea"
+                          stroke-width="3"
+                          paint-order="stroke"
+                        >
+                          {m.count} {speciesById.get(m.speciesId)?.scientificName.split(' ')[0]}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
             {pl.scatter.map((s) => {
               const bulb = speciesById.get(s.speciesId)?.form.unit === 'bulb';
               const r = Math.max(0.07, px(2.3));
@@ -1985,15 +2066,20 @@ export function PlanCanvas({ month }: { month: number }) {
                 >
                   {s.points.map((q, i) =>
                     hand ? (
-                      <circle
-                        key={i}
-                        cx={q[0]}
-                        cy={q[1]}
-                        r={px(3.5)}
-                        fill={kc(s.speciesId)}
-                        stroke="#211e18"
-                        stroke-width={px(1)}
-                      />
+                      !s.id.includes('.random.') && (
+                        <text
+                          key={i}
+                          x={q[0]}
+                          y={q[1]}
+                          font-size={px(14)}
+                          font-weight="bold"
+                          text-anchor="middle"
+                          dominant-baseline="central"
+                          fill={`hsl(${((keyOf.get(s.speciesId)?.n ?? 0) * 137) % 360} 78% 26%)`}
+                        >
+                          {glyph(keyOf.get(s.speciesId)?.n ?? 0)}
+                        </text>
+                      )
                     ) : s.speciesId === 'rattlesnake-master' && season(s.speciesId) === 'bloom' ? (
                       <g
                         key={i}
@@ -2373,6 +2459,56 @@ export function PlanCanvas({ month }: { month: number }) {
         >
           Oudolf hand-plan
         </button>
+      )}
+      {hand && (
+        <details
+          open={size.w > 760}
+          style={{
+            position: 'absolute',
+            left: 8,
+            top: desk ? 88 : 54,
+            maxHeight: '60%',
+            overflow: 'auto',
+            background: 'var(--field)',
+            padding: '8px',
+            fontSize: 12,
+            lineHeight: 1.5,
+            maxWidth: '70%',
+          }}
+        >
+          <summary style={{ cursor: 'pointer' }}>Planting key</summary>
+          <strong>
+            PLANTING DESIGN FOR
+            <br />
+            {project.name.toUpperCase()}
+          </strong>
+          <br />
+          SCALE 1:100 · reference
+          {['Grasses', 'Perennials', 'Random distributed'].map((group) => (
+            <section key={group}>
+              <b>{group}</b>
+              {key
+                .filter(
+                  (e) =>
+                    (randomIds.has(e.id)
+                      ? 'Random distributed'
+                      : grass(e.id)
+                        ? 'Grasses'
+                        : 'Perennials') === group,
+                )
+                .map((e) => (
+                  <div key={e.id}>
+                    {!randomIds.has(e.id) && (
+                      <span style={{ background: e.colour }}>
+                        {e.layer === 'scatter' ? glyph(e.n) : ''} {code(e.id)}{' '}
+                      </span>
+                    )}{' '}
+                    {e.name} · {e.buy}
+                  </div>
+                ))}
+            </section>
+          ))}
+        </details>
       )}
       {years.length > 0 && (
         <div class="phase-key">
@@ -3065,4 +3201,20 @@ function patchMark(ring: Vec2[], scale: number) {
   if (angle > 90) angle -= 180;
   if (angle < -90) angle += 180;
   return `translate(${x} ${y}) rotate(${angle})`;
+}
+
+function toothed(p: Vec2[]) {
+  const ring: Vec2[] = [];
+  p.forEach(([x, y], i) => {
+    const [a, b] = p[(i + 1) % p.length]!,
+      dx = a - x,
+      dy = b - y,
+      n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.19));
+    for (let j = 0; j < n; j++)
+      ring.push(
+        [x + (j * dx) / n, y + (j * dy) / n],
+        [x + ((j + 0.5) * dx - dy * 0.45) / n, y + ((j + 0.5) * dy + dx * 0.45) / n],
+      );
+  });
+  return polyPath(ring);
 }

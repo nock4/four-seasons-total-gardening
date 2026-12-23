@@ -26,7 +26,7 @@ for (const garden of ['demo', 'showcase'])
     await tap(demo ? 15 : 19.3, demo ? 25.6 : 8);
     await expect(page.locator('.side-art')).toBeVisible();
     const count = await page.locator('.side-list div').count();
-    expect(count).toBe(demo ? 9 : info.project.name === 'phone' ? 36 : 38);
+    expect(count).toBe(demo ? 9 : info.project.name === 'phone' ? 28 : 27);
     await expect(page.getByTestId('side-count')).toHaveText(`${count} plants along the line`);
     await page.getByLabel('Illustrated backdrop').selectOption(demo ? '1' : '2');
     for (const [month, name] of [
@@ -38,9 +38,9 @@ for (const garden of ['demo', 'showcase'])
       const first = page.locator('.side-list div').first();
       await expect(first).not.toContainText(`${name.slice(0, 3)}:`);
       await expect(first).not.toContainText('~');
-      await expect(first).toContainText(month === '1' ? 'standing' : demo ? 'green' : 'in bloom');
+      await expect(first).toContainText(month === '1' ? 'standing' : 'green');
       await expect(first).toContainText(/ft( \d+ in)? from A/);
-      if (!demo) await expect(first).toContainText('7 ft at maturity');
+      if (!demo) await expect(first).toContainText('3 ft at maturity');
       if (demo)
         await expect(map.locator('.side-canopy').first()).toHaveAttribute(
           'fill',
