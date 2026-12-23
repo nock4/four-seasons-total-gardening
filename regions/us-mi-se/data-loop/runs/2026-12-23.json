@@ -1,0 +1,115 @@
+{
+  "runId": "2026-12-23-us-mi-se",
+  "date": "2026-12-23",
+  "taxa": [
+    "american-smoketree",
+    "american-witch-hazel",
+    "arrowwood-viburnum",
+    "sky-blue-aster",
+    "hairy-beardtongue",
+    "red-osier-dogwood",
+    "showy-goldenrod",
+    "rough-blazing-star",
+    "trout-lily",
+    "wild-mint"
+  ],
+  "picks": [
+    { "id": "american-smoketree", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "american-witch-hazel", "tier": "default", "reason": "0 evidence claims" },
+    { "id": "arrowwood-viburnum", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "sky-blue-aster", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "hairy-beardtongue", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "red-osier-dogwood", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "showy-goldenrod", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "rough-blazing-star", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "trout-lily", "tier": "default", "reason": "1 evidence claims" },
+    { "id": "wild-mint", "tier": "default", "reason": "1 evidence claims" }
+  ],
+  "joinCounts": { "exact": 10, "synonym": 0, "ambiguous": 0, "missing": 0 },
+  "joins": {
+    "american-smoketree": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Cotinus obovatus",
+      "usdaSymbol": "COOB2"
+    },
+    "american-witch-hazel": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Hamamelis virginiana",
+      "usdaSymbol": "HAVI4"
+    },
+    "arrowwood-viburnum": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Viburnum dentatum",
+      "usdaSymbol": "VIDE"
+    },
+    "sky-blue-aster": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Symphyotrichum oolentangiense",
+      "usdaSymbol": "SYOO"
+    },
+    "hairy-beardtongue": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Penstemon hirsutus",
+      "usdaSymbol": "PEHI"
+    },
+    "red-osier-dogwood": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Cornus sericea",
+      "usdaSymbol": "COSE16"
+    },
+    "showy-goldenrod": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Solidago speciosa",
+      "usdaSymbol": "SOSP2"
+    },
+    "rough-blazing-star": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Liatris aspera",
+      "usdaSymbol": "LIAS"
+    },
+    "trout-lily": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "exact",
+      "quarantine": [],
+      "acceptedName": "Erythronium americanum",
+      "usdaSymbol": "ERAM5"
+    },
+    "wild-mint": {
+      "status": "exact",
+      "wcvp": "exact",
+      "usda": "missing",
+      "quarantine": [],
+      "acceptedName": "Mentha canadensis"
+    }
+  },
+  "claimsAdded": 5,
+  "claimsChanged": 0,
+  "sourceFailures": [],
+  "requests": { "plantsservices.sc.egov.usda.gov": 2, "explorer.natureserve.org": 1 },
+  "note": "Counts only. No locations are logged."
+}
