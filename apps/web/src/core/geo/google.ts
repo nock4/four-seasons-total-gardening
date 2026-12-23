@@ -4,7 +4,9 @@ import { matchesNumber, michigan, imageKeyFor, makeBackdrop } from '../aerial';
 declare const __GOOGLE_MAPS_KEY__: string;
 export const mapsKey = typeof __GOOGLE_MAPS_KEY__ === 'string' ? __GOOGLE_MAPS_KEY__ : '';
 export type Position = { lat: number; lng: number };
+type Bounds = { north: number; south: number; east: number; west: number };
 interface Details {
+  viewport?: { toJSON(): Bounds } | null;
   location?: { toJSON(): Position };
   fetchFields(options: { fields: string[] }): Promise<unknown>;
 }
@@ -26,6 +28,9 @@ interface Listener {
   remove(): void;
 }
 interface LiveMap {
+  fitBounds(bounds: Bounds, padding: number): void;
+  getZoom(): number | undefined;
+  setZoom(zoom: number): void;
   addListener(event: string, handler: (e: { latLng?: { toJSON(): Position } }) => void): Listener;
 }
 interface Marker {
@@ -82,11 +87,12 @@ export interface Choice {
 export interface GoogleSpot {
   placeId: string;
   origin: Position;
+  viewport?: Bounds;
 }
 async function locate(placeId: string, place: Details): Promise<GoogleSpot> {
   await place.fetchFields({ fields: ['location', 'viewport'] });
   if (!place.location) throw Error('No location');
-  return { placeId, origin: place.location.toJSON() };
+  return { placeId, origin: place.location.toJSON(), viewport: place.viewport?.toJSON() };
 }
 export async function reopen(placeId: string) {
   const { Place } = await (await loadMaps()).importLibrary('places');

@@ -511,10 +511,16 @@ test('Google build: mocked loader, pick, live satellite and reopen by ID', async
         contentType: 'text/javascript',
         body: `
  window.calls=[];
- class Place {constructor(o){this.id=o.id} async fetchFields(o){calls.push([this.id,...o.fields]);this.location={toJSON:()=>({lat:42.7336057,lng:-84.5554583})}}}
- const places={Place,AutocompleteSessionToken:class{},AutocompleteSuggestion:{fetchAutocompleteSuggestions:async()=>({suggestions:[{placePrediction:{placeId:'capitol-id',text:'100 N Capitol Ave, Lansing, MI',toPlace:()=>new Place({id:'capitol-id'})}}]})}};
+ class Place {constructor(o){this.id=o.id} async fetchFields(o){calls.push([this.id,...o.fields]);this.location={toJSON:()=>({lat:42.7336057,lng:-84.5554583})};this.viewport={toJSON:()=>({north:42.734,south:42.733,east:-84.555,west:-84.556})}}}
+ const places={Place,AutocompleteSessionToken:class{},AutocompleteSuggestion:{fetchAutocompleteSuggestions:async()=>({suggestions:['N','S','E','W','NE'].map(dir=>({placePrediction:{placeId:'capitol-id',text:'100 '+dir+' Capitol Ave, Lansing, MI',toPlace:()=>new Place({id:'capitol-id'})}}))})}};
  class Listener{addListener(name,fn){if(name==='tilesloaded')setTimeout(fn,10);return {remove(){}}}}
- class MapView extends Listener{constructor(el,o){super();calls.push(o.mapTypeId);el.textContent='Mock satellite'}}
+ class MapView extends Listener{
+   constructor(el,o){super();calls.push([o.mapTypeId,o.zoom,o.gestureHandling]);el.textContent='Mock satellite'}
+   addListener(name,fn){if(name!=='idle')return super.addListener(name,fn);this.idle=fn;return {remove:()=>this.idle=null}}
+   fitBounds(bounds){calls.push(bounds);this.idle();this.idle?.()}
+   getZoom(){return 21}
+   setZoom(z){calls.push(z)}
+ }
  window.google={maps:{importLibrary:async name=>({places,maps:{Map:MapView},marker:{AdvancedMarkerElement:Listener}}[name])}};
  window.fstgMapsReady();`,
       });
@@ -523,8 +529,34 @@ test('Google build: mocked loader, pick, live satellite and reopen by ID', async
   await page.goto('/');
   await newFromAddress(page);
   expect(loads).toBe(0);
-  await page.getByTestId('aerial-address').fill('100 N Capitll Ave');
-  await page.getByRole('option').click();
+  const field = page.getByTestId('aerial-address');
+  await field.fill('100 N Capitll Ave Lansing');
+  const options = page.getByRole('option');
+  await expect(options).toHaveCount(5);
+  await expect(options.first()).toBeInViewport({ ratio: 1 });
+  if (test.info().project.name === 'phone') {
+    expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
+    // Simulate a keyboard that shrinks only the visual viewport.
+    await page.evaluate(() => {
+      const viewport = window.visualViewport!;
+      Object.defineProperty(viewport, 'height', { configurable: true, value: 450 });
+      viewport.dispatchEvent(new Event('resize'));
+    });
+    await expect.poll(async () => (await options.first().boundingBox())!.y).toBeLessThan(350);
+    await shot(page, 'suggestions-phone.png');
+    for (const option of await options.all()) {
+      await option.scrollIntoViewIfNeeded();
+      // Scrolling rounds fractional row heights to device pixels.
+      await expect(option).toBeInViewport({ ratio: 0.99 });
+      await option.click({ trial: true });
+      const box = (await option.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(450);
+    }
+    await options.first().scrollIntoViewIfNeeded();
+  }
+  await options.nth(0).click();
+  await expect(page.getByTestId('satellite')).toHaveText('Mock satellite');
+  await expect(field).toHaveValue('100 N Capitol Ave, Lansing, MI');
   await page.getByRole('button', { name: 'Use this spot' }).click();
   const b = await backdrop(page);
   expect(b.google.placeId).toBe('capitol-id');
@@ -534,9 +566,11 @@ test('Google build: mocked loader, pick, live satellite and reopen by ID', async
   await expect(page.getByTestId('satellite')).toHaveText('Mock satellite');
   expect(await page.evaluate('window.calls')).toEqual([
     ['capitol-id', 'location', 'viewport'],
-    'satellite',
+    ['satellite', 18, 'greedy'],
+    { north: 42.734, south: 42.733, east: -84.555, west: -84.556 },
+    19,
     ['capitol-id', 'location', 'viewport'],
-    'satellite',
+    ['satellite', 20, 'greedy'],
   ]);
   expect(loads).toBe(1);
 });

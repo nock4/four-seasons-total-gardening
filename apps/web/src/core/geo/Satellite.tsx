@@ -48,16 +48,15 @@ export function Satellite({
     }, 20000);
     async function start() {
       const sdk = await loadMaps();
-      const [{ Map, Polygon }, { AdvancedMarkerElement }, { origin }] = await Promise.all([
-        sdk.importLibrary('maps'),
-        sdk.importLibrary('marker'),
-        spot ?? reopen(placeId),
-      ]);
+      const [{ Map, Polygon }, { AdvancedMarkerElement }, { origin, viewport }] = await Promise.all(
+        [sdk.importLibrary('maps'), sdk.importLibrary('marker'), spot ?? reopen(placeId)],
+      );
       if (dead || !host.current) return;
       const center = position(origin, initial ?? [0, 0]);
       const map = new Map(host.current, {
         center,
-        zoom: 20,
+        zoom: spot ? 18 : 20,
+        gestureHandling: 'greedy',
         mapId: 'DEMO_MAP_ID',
         mapTypeId: 'satellite',
         tilt: 0,
@@ -67,6 +66,15 @@ export function Satellite({
         fullscreenControl: false,
         rotateControl: false,
       });
+      if (spot && viewport) {
+        // Limit only the opening fit. The gardener can still zoom in to move the pin.
+        const fit = map.addListener('idle', () => {
+          fit.remove();
+          if ((map.getZoom() ?? 0) > 19) map.setZoom(19);
+        });
+        cleanup.push(() => fit.remove());
+        map.fitBounds(viewport, 24);
+      }
       const marker = new AdvancedMarkerElement({
         map,
         position: center,

@@ -114,7 +114,6 @@ function Address({
   };
   const choose = (p: Place | Choice) => {
     close();
-    change(p.label);
     input.current?.blur();
     pick(p);
   };
@@ -125,10 +124,20 @@ function Address({
   useEffect(() => {
     if (!open) return;
     const viewport = window.visualViewport;
+    const sheet = input.current?.closest<HTMLElement>('.aerial-dialog');
     const fit = () => {
       const field = input.current,
         popup = menu.current;
       if (!field || !popup) return;
+      if (sheet) {
+        const height = viewport?.height ?? window.innerHeight;
+        const bottom = (viewport?.offsetTop ?? 0) + height;
+        sheet.style.marginBottom = `${Math.max(0, window.innerHeight - bottom)}px`;
+        sheet.style.maxHeight = `${height - 24}px`;
+        popup.style.maxHeight = `${Math.min(400, height * 0.5)}px`;
+        field.parentElement?.scrollIntoView({ block: 'nearest' });
+        return;
+      }
       const rect = field.getBoundingClientRect();
       const top = viewport?.offsetTop ?? 0;
       const below = top + (viewport?.height ?? window.innerHeight) - rect.bottom;
@@ -142,6 +151,8 @@ function Address({
     viewport?.addEventListener('resize', fit);
     viewport?.addEventListener('scroll', fit);
     return () => {
+      sheet?.style.removeProperty('margin-bottom');
+      sheet?.style.removeProperty('max-height');
       viewport?.removeEventListener('resize', fit);
       viewport?.removeEventListener('scroll', fit);
     };
@@ -270,6 +281,7 @@ export function AddressSearch({
     [],
   );
   const choose = async (p: Place | Choice) => {
+    setQ(p.label);
     setResults([]);
     setError('');
     if (!('pick' in p)) return pick(p);
@@ -326,7 +338,16 @@ export function AddressSearch({
           }}
           pick={choose}
         />
-        <button class={first ? 'primary big' : 'primary'} type="submit" disabled={disabled}>
+        <button
+          class={first ? 'primary big' : 'primary'}
+          type="submit"
+          disabled={disabled}
+          onMouseDown={(e) => {
+            // Don't collapse the sheet under a pointer before the click lands.
+            if (!first && e.currentTarget.form?.querySelector('[aria-expanded="true"]'))
+              e.preventDefault();
+          }}
+        >
           {first ? 'Show my yard' : 'Search'}
         </button>
       </form>

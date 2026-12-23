@@ -760,6 +760,7 @@ export function AerialDialog() {
         data-testid="aerial-dialog"
       >
         <h2 id="aerial-h">Aerial photo</h2>
+        {!preview && <AddressSearch busy={!!busy || !!spot} google={setSpot} pick={previewAt} />}
         {preview ? (
           <>
             <CheckHouse
@@ -794,9 +795,7 @@ export function AerialDialog() {
                 close();
             }}
           />
-        ) : (
-          <AddressSearch busy={!!busy} google={setSpot} pick={previewAt} />
-        )}
+        ) : null}
         <PlotPicker
           lotWidth={bounds(st.session!.project.site.lot).w}
           disabled={!!busy}
