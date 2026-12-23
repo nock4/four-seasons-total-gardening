@@ -2,8 +2,25 @@ import { it, expect } from 'vitest';
 import { species } from '@fstg/region-us-mi-se';
 import { growth, seasonLook } from '../src/look';
 import { specimen } from '../src/habits';
+import { fineTuftGeometry } from '../src/procedural';
 import stock from '../../../regions/us-mi-se/render/growth.json';
 const by = (id: string) => species.find((s) => s.id === id)!;
+it('keeps a fine July fountain below the late summer seed heads and budgets Low separately', () => {
+  const crown = fineTuftGeometry(1, false, true, 'high');
+  const blades = crown.getAttribute('position');
+  expect(blades.count / 14).toBeGreaterThanOrEqual(150);
+  expect(crown.getAttribute('thin').count).toBe(blades.count);
+  expect(fineTuftGeometry(1, false, true, 'low').index!.count / 3).toBeLessThanOrEqual(78);
+  const width =
+    Math.hypot(blades.getX(1) - blades.getX(0), blades.getZ(1) - blades.getZ(0)) *
+    by('prairie-dropseed').size.spread;
+  expect(width).toBeGreaterThanOrEqual(0.001);
+  expect(width).toBeLessThanOrEqual(0.002);
+  for (const month of [7, 8, 9]) {
+    const model = specimen(by('prairie-dropseed'), month, 1, 0.762, false, 1, true)!;
+    expect(model.geometry.boundingBox!.max.y).toBeCloseTo(month === 7 ? 0.67 : 1);
+  }
+});
 it('uses explicit estimates before the pack dimensions, with separate shoot, height and width curves', () => {
   for (const row of Object.values(stock)) expect(row.estimate).toBe(true);
   for (const id of ['red-maple', 'little-bluestem', 'ninebark']) {
@@ -47,9 +64,15 @@ it('varies nursery stock and covers roughly half the year-three crown area in ye
   expect(new Set(sizes).size).toBeGreaterThan(2);
 });
 it('builds solid border specimens through the seasons', () => {
-  for (const id of ['rattlesnake-master', 'showy-goldenrod', 'sky-blue-aster', 'culvers-root'])
+  for (const id of [
+    'marsh-blazing-star',
+    'rattlesnake-master',
+    'showy-goldenrod',
+    'sky-blue-aster',
+    'culvers-root',
+  ])
     for (const month of [1, 3, 5, 7, 9, 11]) {
-      const g = specimen(by(id), month, 1, 0.5)!.geometry;
+      const g = specimen(by(id), month, 1, 0.5, false, 1, true)!.geometry;
       expect(g.getAttribute('position').count).toBeGreaterThan(36);
       expect(g.boundingBox!.max.y).toBeCloseTo(1);
     }

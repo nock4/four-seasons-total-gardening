@@ -1,3 +1,4 @@
+import { meadowPreview } from './preview';
 /**
  * Build a three.js scene graph from an FSTG project. Plan x -> X, plan y -> Z, Y up.
  *
@@ -902,14 +903,23 @@ export function buildYard(
       tmpQ.setFromAxisAngle(up, rot);
       const cone = s.id === 'orange-coneflower';
       const bergamot = s.id === 'wild-bergamot';
-      const width = cone ? rng.range(0.72, 0.88) : bergamot ? sc * rng.range(0.81, 1.13) : sc;
+      const emergent =
+        meadowPreview &&
+        (s.id === 'culvers-root' || s.id === 'rattlesnake-master' || s.id === 'marsh-blazing-star');
+      const width = emergent
+        ? rng.range(0.68, 1)
+        : cone
+          ? rng.range(0.72, 0.88)
+          : bergamot
+            ? sc * rng.range(0.81, 1.13)
+            : sc;
       if (p.detail && !isCarpetSpecies(s))
         tmpQ.multiply(
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(1, 0, 0),
             rim !== undefined
               ? rng.range(-1, 1) * (0.09 + 0.16 * rim)
-              : bergamot
+              : bergamot || emergent
                 ? rng.range(-0.115, 0.115)
                 : rng.range(-0.035, 0.035),
           ),
@@ -922,13 +932,15 @@ export function buildYard(
             width,
             rim !== undefined
               ? rng.range(0.75, 1) * (1 - 0.22 * rim)
-              : cone
-                ? rng.range(0.81, 0.99)
-                : p.detail
-                  ? rng.range(0.82, 1)
-                  : isCarpetSpecies(s)
-                    ? 0.5 + 0.5 * sc
-                    : sc,
+              : emergent
+                ? rng.range(0.64, 1)
+                : cone
+                  ? rng.range(0.81, 0.99)
+                  : p.detail
+                    ? rng.range(0.82, 1)
+                    : isCarpetSpecies(s)
+                      ? 0.5 + 0.5 * sc
+                      : sc,
             width,
           ),
         ),

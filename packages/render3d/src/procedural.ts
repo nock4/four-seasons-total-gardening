@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, shapeOf } from '@fstg/engine';
 import { seasonLook, type Quality, type Season } from './look';
+import { meadowPreview } from './preview';
 import { bladeColour } from './habits';
 
 const BLADES = 13;
@@ -79,6 +80,70 @@ export function grassTuftGeometry(
   return g;
 }
 
+export function fineTuftGeometry(
+  shoots = 1,
+  heads = false,
+  fountain = false,
+  quality: Quality['name'] = 'low',
+): THREE.BufferGeometry {
+  const density = quality === 'high' ? 184 : quality === 'medium' ? 56 : BLADES;
+  const steps = quality === 'high' ? 6 : SEGS;
+  const blades = Math.max(3, Math.round(density * shoots));
+  const key = `fine:${blades}:${heads}:${fountain}:${steps}`;
+  const cached = tufts.get(key);
+  if (cached) return cached;
+  const pos: number[] = [];
+  const col: number[] = [];
+  const nor: number[] = [];
+  const idx: number[] = [];
+  const rng = createRng(7);
+  for (let b = 0; b < blades; b++) {
+    const a = (b / blades) * Math.PI * 2 + rng.range(-0.3, 0.3);
+    const head = heads && b % Math.max(5, Math.ceil(blades / 14)) === 0;
+    const reach = Math.sqrt(rng.next());
+    const lean = head ? 0.14 : 0.92 * reach;
+    const h = head ? 1 : rng.range(0.83, 1) * (fountain ? 0.66 : 1);
+    // Half-width in crown units. A mature 76 cm fountain has 1–2 mm blades.
+    const w = rng.range(0.00075, 0.0013);
+    const dx = Math.cos(a);
+    const dz = Math.sin(a);
+    const px = -dz; // blade width direction
+    const pz = dx;
+    const base = pos.length / 3;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const out = lean * (0.14 * t + 0.86 * t * t);
+      const y = head ? t : h * (1 - (1 - t * (1 + lean)) ** 2);
+      const ww = head ? 0.001 : w * (1 - t ** 2);
+      const r0 = 0.03 + (b % 3) * 0.03;
+      const cx = dx * (r0 + out);
+      const cz = dz * (r0 + out);
+      pos.push(cx - px * ww, y, cz - pz * ww, cx + px * ww, y, cz + pz * ww);
+      const shade = head && i >= steps - 1 ? 2.3 : 0.28 + 1.55 * t;
+      const sunlit = shade * (1 + 0.32 * t);
+      col.push(sunlit, shade, shade, sunlit, shade, shade);
+      const ny = 0.85;
+      nor.push(dx * 0.4, ny, dz * 0.4, dx * 0.4, ny, dz * 0.4);
+      if (i < steps) {
+        const r = base + i * 2;
+        idx.push(r, r + 1, r + 2, r + 1, r + 3, r + 2);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute(
+    'thin',
+    new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3).fill(1), 1),
+  );
+  g.setIndex(idx);
+  g.userData.shared = true;
+  tufts.set(key, g);
+  return g;
+}
+
 /** Fine-textured matrix species (grasses and sedges) get the carpet. */
 export const isCarpetSpecies = (s: Species): boolean =>
   s.form.kind === 'grass' || s.form.kind === 'sedge';
@@ -141,16 +206,18 @@ export function buildCarpet(a: {
     }
   if (!mats.length) return null;
   const material = new THREE.MeshStandardMaterial({
-    color: green ? '#a2b960' : carpetColour(a.species, a.season),
+    name: 'grass',
+    color: green && !meadowPreview ? '#a2b960' : carpetColour(a.species, a.season),
     vertexColors: true,
     roughness: 0.92,
     side: THREE.DoubleSide,
   });
   const im = new THREE.InstancedMesh(
-    grassTuftGeometry(
+    (meadowPreview ? fineTuftGeometry : grassTuftGeometry)(
       a.growth?.shoots,
       fine ? look.inBloom || look.standing : look.heads || look.inBloom,
       fine,
+      a.quality.name,
     ),
     material,
     mats.length,
@@ -181,9 +248,15 @@ export function buildCarpet(a: {
         ctx.moveTo(128 + rng.range(-30, 30), 256);
         ctx.quadraticCurveTo(128, green ? rng.range(55, 104) : rng.range(65, 160), x, y);
         ctx.lineWidth = rng.range(0.65, green ? 1.1 : straw ? 1.3 : 2);
-        ctx.strokeStyle = green
-          ? ['#84944b', '#b5bf7a', '#708443', '#d0ce87'][i % 4]!
-          : material.color.getStyle();
+        ctx.strokeStyle =
+          green && !meadowPreview
+            ? ['#84944b', '#b5bf7a', '#708443', '#d0ce87'][i % 4]!
+            : green
+              ? material.color
+                  .clone()
+                  .multiplyScalar(0.74 + (i % 4) * 0.29)
+                  .getStyle()
+              : material.color.getStyle();
         ctx.stroke();
       }
       if (fine && (look.standing || look.inBloom))
@@ -265,7 +338,12 @@ export function buildCarpet(a: {
             blades.moveTo(root, 512);
             blades.quadraticCurveTo(768 + dx * 0.42, bend, 768 + dx, tip);
             blades.quadraticCurveTo(768 + dx * 0.42 + detail.range(1, 3), bend + 2, root + 3, 512);
-            blades.fillStyle = ['#adc263', '#819743', '#c2cf74', '#657a31'][i % 4]!;
+            blades.fillStyle = !meadowPreview
+              ? ['#adc263', '#819743', '#c2cf74', '#657a31'][i % 4]!
+              : material.color
+                  .clone()
+                  .multiplyScalar(0.63 + (i % 4) * 0.32)
+                  .getStyle();
             blades.fill();
           }
         }
