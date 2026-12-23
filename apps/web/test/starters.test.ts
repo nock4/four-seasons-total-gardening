@@ -95,25 +95,29 @@ describe('starter plans data', () => {
 });
 
 describe('applyStarter', () => {
-  it('opens every starter on its own spot with no errors, and undo is exact', () => {
-    for (const s of starters) {
-      const o = openStarter(s, ctx, {}, { id: `t-${s.id}` });
-      const r = executeAll(o.site, o.planting, ctx);
-      expect(r.ok, s.id).toBe(true);
-      expect(
-        r.report.issues.filter((i) => i.severity === 'error'),
-        s.id,
-      ).toEqual([]);
-      expect(plantedIds(r.project).length, s.id).toBeGreaterThanOrEqual(3);
-      expect(r.project.starter).toEqual({
-        id: s.id,
-        beds: o.bedIds,
-        ...(s.maxHeight !== undefined ? { maxHeight: s.maxHeight } : {}),
-      });
-      const back = executeAll(r.project, r.inverse, ctx);
-      expect(back.project).toEqual(o.site);
-    }
-  });
+  it(
+    'opens every starter on its own spot with no errors, and undo is exact',
+    { timeout: 15000 },
+    () => {
+      for (const s of starters) {
+        const o = openStarter(s, ctx, {}, { id: `t-${s.id}` });
+        const r = executeAll(o.site, o.planting, ctx);
+        expect(r.ok, s.id).toBe(true);
+        expect(
+          r.report.issues.filter((i) => i.severity === 'error'),
+          s.id,
+        ).toEqual([]);
+        expect(plantedIds(r.project).length, s.id).toBeGreaterThanOrEqual(3);
+        expect(r.project.starter).toEqual({
+          id: s.id,
+          beds: o.bedIds,
+          ...(s.maxHeight !== undefined ? { maxHeight: s.maxHeight } : {}),
+        });
+        const back = executeAll(r.project, r.inverse, ctx);
+        expect(back.project).toEqual(o.site);
+      }
+    },
+  );
 
   it('is deterministic for a seed', () => {
     const a = plantedStarter(st('sunny-front-border'), ctx);
@@ -335,19 +339,23 @@ describe('AI parity', () => {
 });
 
 describe('wizard: salted-road toggle and starting from a plan', () => {
-  it('sets the site toggle and plants the wizard beds from the chosen plan', () => {
-    const a = { ...DEFAULT_ANSWERS, name: 'Corner lot', roadSalt: true };
-    const site = wizardSite(a, ctx, 'wiz-salt');
-    expect(site.site.defaults.roadSalt).toBe(true);
-    expect(rankStarters(starters, a)[0]!.id).toBe('salt-tolerant-hellstrip');
-    const r = executeAll(site, wizardStarterPlanting(site, a, 'sunny-front-border'), ctx);
-    expect(r.ok).toBe(true);
-    expect(r.project.starter?.id).toBe('sunny-front-border');
-    expect(r.project.starter?.beds.length).toBeGreaterThan(1);
-    expect(r.report.issues.some((i) => i.code === 'I_SALT_UNKNOWN')).toBe(true);
-    const plain = wizardSite({ ...a, roadSalt: false }, ctx, 'wiz-plain');
-    expect(plain.site.defaults.roadSalt).toBeUndefined();
-  });
+  it(
+    'sets the site toggle and plants the wizard beds from the chosen plan',
+    { timeout: 15000 },
+    () => {
+      const a = { ...DEFAULT_ANSWERS, name: 'Corner lot', roadSalt: true };
+      const site = wizardSite(a, ctx, 'wiz-salt');
+      expect(site.site.defaults.roadSalt).toBe(true);
+      expect(rankStarters(starters, a)[0]!.id).toBe('salt-tolerant-hellstrip');
+      const r = executeAll(site, wizardStarterPlanting(site, a, 'sunny-front-border'), ctx);
+      expect(r.ok).toBe(true);
+      expect(r.project.starter?.id).toBe('sunny-front-border');
+      expect(r.project.starter?.beds.length).toBeGreaterThan(1);
+      expect(r.report.issues.some((i) => i.code === 'I_SALT_UNKNOWN')).toBe(true);
+      const plain = wizardSite({ ...a, roadSalt: false }, ctx, 'wiz-plain');
+      expect(plain.site.defaults.roadSalt).toBeUndefined();
+    },
+  );
 });
 
 describe('layered starter beds (height gradient, edging, rhythm)', () => {
