@@ -33,16 +33,18 @@ export function prairieIslands(
     const shift = (edge: number, t: number) =>
       edge === 0 || edge === n
         ? 0
-        : 0.26 * Math.sin(phase + edge + 3.9 * t) + 0.23 * Math.cos(phase + edge);
+        : 0.26 * Math.sin(phase + edge + 3.9 * t) +
+          0.23 * Math.cos(phase + edge) +
+          (n === 2 ? (reach % 2 ? -1 : 1) * (t - 0.5) * 1.45 : 0);
     const beat = reach * 2 + i;
     const head =
       n === 3
         ? [0, 0.085, 0.033][i]!
-        : ([0, 0.174, 0.092, 0.012, 0.146, 0.034, 0.004, 0.2][beat] ?? 0.04);
+        : ([0, 0.22, 0.13, 0.055, 0.165, 0.03, 0.006, 0.25][beat] ?? 0.04);
     const tail =
       n === 3
         ? [0.09, 0, 0.06][i]!
-        : ([0.095, 0.01, 0.022, 0.198, 0.004, 0.14, 0.042, 0.018][beat] ?? 0.07);
+        : ([0.045, 0.01, 0.085, 0.19, 0.004, 0.24, 0.03, 0.018][beat] ?? 0.07);
     const bank = (side: number) =>
       Array.from({ length: stations + 1 }, (_, j): Vec2 => {
         const t = j / stations,
@@ -143,17 +145,20 @@ export function plantIsland(
           const angle = (j * Math.PI) / 12,
             r = 1 + 0.08 * Math.sin(3 * angle + phase);
           return at(
-            u + (!small && i === 2 ? 0.18 : small ? 0.27 : 0.218) * r * Math.cos(angle),
+            u + (!small && i === 2 ? 0.18 : small || i === 3 ? 0.27 : 0.218) * r * Math.cos(angle),
             (24 * (i + 0.5 + (small ? 0.425 : 0.36) * r * Math.sin(angle))) / rows,
           );
         }),
       );
     }
   } else {
-    // Full-width tips and an undulating centre seam. Adjacent rows meet it at
-    // different stations, so junctions are three-way, never four-way crossings.
+    // Two branching seams terminate against opposite sides of a broad sweep.
+    // Sample each shared edge identically, including the three-way junctions.
     const phase = rng.range(0, 6.28);
-    const seam = (v: number) => 0.5 + 0.091 * Math.sin(v * 0.87 + phase);
+    const sweep = paired && !small;
+    const seam = (v: number) =>
+      (sweep && v >= 18 ? 0.425 : 0.5) +
+      (sweep ? 0.105 : 0.091) * Math.sin(v * (sweep ? 0.66 : 0.87) + phase);
     const across = (v: number, side: number) =>
       Array.from({ length: 7 }, (_, i) =>
         at(
@@ -167,14 +172,30 @@ export function plantIsland(
       ...across(v, 1).reverse().slice(1),
       ...right.slice(from, v).reverse(),
     ];
-    const a = small ? 6 : 4,
+    const a = small ? 6 : sweep ? 3 : 4,
       b = 24 - a;
     cells.push(tip(a, 0));
+    if (sweep)
+      cells.push([
+        ...left.slice(10, 15),
+        ...across(14, 0).slice(1),
+        ...across(14, 1).reverse().slice(1),
+        ...right.slice(10, 14).reverse(),
+        ...across(10, 1).slice(1),
+        ...across(10, 0).reverse().slice(1, -1),
+      ]);
     for (const side of [0, 1]) {
-      const cuts = small ? [a, 11 + side * 2, b] : [a, 8 + side, 12 + side, 16 + side, b];
+      const cuts = small
+        ? [a, 11 + side * 2, b]
+        : !sweep
+          ? [a, 8 + side, 12 + side, 16 + side, b]
+          : side
+            ? [a, 10, 14, 18, b]
+            : [a, 6, 10, 14, 17, b];
       for (let j = 1; j < cuts.length; j++) {
         const lo = cuts[j - 1]!,
           hi = cuts[j]!;
+        if (lo === 10 && sweep) continue;
         const mid = Array.from({ length: hi - lo - 1 }, (_, i) => at(seam(lo + i + 1), lo + i + 1));
         cells.push([
           ...across(lo, side),

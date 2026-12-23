@@ -26,7 +26,7 @@ for (const garden of ['demo', 'showcase'])
     await tap(demo ? 15 : 19.3, demo ? 25.6 : 8);
     await expect(page.locator('.side-art')).toBeVisible();
     const count = await page.locator('.side-list div').count();
-    expect(count).toBe(demo ? 9 : info.project.name === 'phone' ? 31 : 32);
+    expect(count).toBe(demo ? 9 : 26);
     await expect(page.getByTestId('side-count')).toHaveText(`${count} plants along the line`);
     await page.getByLabel('Illustrated backdrop').selectOption(demo ? '1' : '2');
     for (const [month, name] of [
@@ -35,7 +35,9 @@ for (const garden of ['demo', 'showcase'])
     ] as const) {
       await page.getByLabel('Side month').selectOption(month);
       await expect(page.getByLabel(`Side view in ${name}`)).toBeVisible();
-      const first = page.locator('.side-list div').first();
+      const rows = page.locator('.side-list div');
+      if (!demo) await expect(rows.first()).toContainText('Marsh blazing star');
+      const first = demo ? rows.first() : rows.filter({ hasText: 'Prairie dropseed' }).first();
       await expect(first).not.toContainText(`${name.slice(0, 3)}:`);
       await expect(first).not.toContainText('~');
       if (!demo) await expect(first).toContainText('Prairie dropseed');

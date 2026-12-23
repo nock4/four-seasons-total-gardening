@@ -143,6 +143,25 @@ it('previews the prairie on another empty bed without importing any site facts',
 it('breaks reflection and congruence while holding a clear path between adjacent islands', () => {
   const beds = garden.planting.beds.map((b) => shapeOf(b.polygon));
   expect(new Set(beds.map((b) => area(b).toFixed(2))).size).toBe(beds.length);
+  const areas = beds.map((b) => area(b));
+  expect(Math.max(...areas) / Math.min(...areas)).toBeGreaterThan(1.2);
+  const ratios = garden.planting.beds
+    .filter((b) => b.id.endsWith('-tile'))
+    .map((b) => {
+      const tiles = garden.planting.drifts.filter((d) => d.id.startsWith(b.id + '.'));
+      const sizes = tiles.map((d) => area(shapeOf(d.polygon)));
+      const banks = b.polygon.map((p) => p.join(','));
+      expect(
+        tiles.some(
+          (d) =>
+            d.polygon.some((p) => banks.slice(8, 16).includes(p.join(','))) &&
+            d.polygon.some((p) => banks.slice(34, 42).includes(p.join(','))),
+        ),
+      ).toBe(true);
+      return Math.max(...sizes) / Math.min(...sizes);
+    });
+  expect(Math.min(...ratios)).toBeGreaterThan(3);
+  expect(Math.max(...ratios)).toBeLessThan(10);
   beds.forEach((b, i) => {
     const larger = buffer(b, 0.82);
     for (const other of beds.slice(i + 1)) expect(area(intersection(larger, other))).toBe(0);
