@@ -95,7 +95,7 @@ export class Viewer {
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
   private haze = new THREE.FogExp2('#deebf5', 0.004);
-  private hedge = distantHedge();
+  private hedge = distantHedge(this.haze.color);
   private direction = new THREE.Vector3();
   private finishes = surfaces();
 
@@ -160,7 +160,7 @@ export class Viewer {
     const fade = [];
     for (let i = 0; i < positions.count; i++) {
       const r = Math.hypot(positions.getX(i), positions.getZ(i));
-      fade.push(1, 1, 1, 1 - THREE.MathUtils.smoothstep(r, 0.5, 1));
+      fade.push(1, 1, 1, 1 - THREE.MathUtils.smoothstep(r, 0.72, 1));
     }
     apron.setAttribute('color', new THREE.Float32BufferAttribute(fade, 4));
     this.ground = new THREE.Mesh(
@@ -240,7 +240,7 @@ export class Viewer {
     const radius = Math.max(34, r * 1.1);
     const edge = Math.max(145, radius * 1.5);
     this.hedge.scale.setScalar(edge);
-    this.hedge.tint(MONTH[this.look.season]);
+    this.hedge.tint(MONTH[this.look.season], warm);
     this.ground.scale.setScalar(edge * 1.6);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
       GROUND_COLOURS[this.look.season].lawn,
