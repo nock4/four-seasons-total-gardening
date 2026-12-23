@@ -62,6 +62,7 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
   const chooser = page.waitForEvent('filechooser');
   await page.getByText('Take photo').click();
   await (await chooser).setFiles({ name: 'garden.jpg', mimeType: 'image/jpeg', buffer: input });
+  await expect(page.getByAltText('Selected photo')).toBeVisible();
   await page.getByText('Save observation').click();
   await expect(page.locator('.visit')).toContainText('What changed?');
   await expect(page.locator('.field-book img')).toBeVisible();

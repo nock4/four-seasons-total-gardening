@@ -274,7 +274,11 @@ export function bedSunHours(
   month: number,
   stepMin = 15,
 ): BedSun[] {
-  const beds = p.planting.beds.map((b) => ({ id: b.id, ...samplePoints(b.polygon) }));
+  const beds = p.planting.beds.map((b) => ({
+    id: b.id,
+    box: boxOf(b.polygon),
+    ...samplePoints(b.polygon),
+  }));
   const acc = beds.map((b) => new Array<number>(b.pts.length).fill(0));
   const rs = sunriseSunset(place, month);
   if (rs) {
@@ -286,7 +290,11 @@ export function bedSunHours(
       for (let i = 0; i < beds.length; i++) {
         const b = beds[i]!;
         const a = acc[i]!;
-        for (let j = 0; j < b.pts.length; j++) a[j]! += (dt / 60) * sunShareAt(b.pts[j]!, pieces);
+        const near = pieces.filter(
+          ({ box }) =>
+            box.x0 <= b.box.x1 && box.x1 >= b.box.x0 && box.y0 <= b.box.y1 && box.y1 >= b.box.y0,
+        );
+        for (let j = 0; j < b.pts.length; j++) a[j]! += (dt / 60) * sunShareAt(b.pts[j]!, near);
       }
     }
   }
