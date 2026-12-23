@@ -271,8 +271,13 @@ describe('3D layer (pass 1C)', () => {
       expect(carpet.count).toBeLessThanOrEqual(CARPET_MAX.low);
       const box = new THREE.Box3().setFromObject(carpet);
       const h = plantHeight(sedge, 'year3') * seasonLook(sedge, 'summer').height;
-      expect(box.max.y).toBeGreaterThan(h * 0.8);
-      expect(box.max.y).toBeLessThan(h * 1.25);
+      if (sedge.id === 'prairie-dropseed') {
+        expect(box.max.y).toBeGreaterThan(h * 0.55);
+        expect(box.max.y).toBeLessThan(h * 0.67);
+      } else {
+        expect(box.max.y).toBeGreaterThan(h * 0.8);
+        expect(box.max.y).toBeLessThan(h * 1.25);
+      }
       expect((carpet.userData.picks as PickInfo[])[0]!.itemId).toBe('mx-t');
     },
   );

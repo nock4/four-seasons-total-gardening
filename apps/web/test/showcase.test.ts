@@ -64,12 +64,19 @@ it('repeats distinct blocks and emergents on both banks', () => {
   for (const bed of p.planting.beds) {
     const patches = p.planting.drifts.filter((d) => d.id.startsWith(bed.id + '.'));
     const shapes = patches.map((d) => shapeOf(d.polygon));
-    if (p.planting.matrix.some((m) => m.id === bed.id + '.m'))
+    if (p.planting.matrix.some((m) => m.id === bed.id + '.m')) {
+      const ys = bed.polygon.map((q) => q[1]);
+      const depth = p.planting.scatter
+        .filter((s) => s.id.startsWith(bed.id + '.accent'))
+        .flatMap((s) =>
+          s.points.map((q) => (q[1] - Math.min(...ys)) / (Math.max(...ys) - Math.min(...ys))),
+        );
+      expect(new Set(depth.map((y) => Math.floor(y * 5))).size).toBe(5);
       shapes.forEach((a, i) => {
         const grown = buffer(a, 0.01);
         for (const b of shapes.slice(i + 1)) expect(area(intersection(grown, b))).toBe(0);
       });
-    else {
+    } else {
       expect(area(union(shapes))).toBeCloseTo(area(shapeOf(bed.polygon)), 2);
       const mix = p.planting.scatter.find(
         (s) => s.id.startsWith(bed.id + '.') && s.id.endsWith('.mix'),

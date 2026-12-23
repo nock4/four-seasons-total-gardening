@@ -264,13 +264,14 @@ export function plantIsland(
     ].filter(fits),
   ).slice(0, small ? 2 : matrix ? 5 : 3);
   accents.forEach((speciesId, i) => {
-    const u = rng.range(0.3, 0.7),
+    // Carry emergents to both path edges as well as through the centre.
+    const u = matrix ? (i % 2 ? 0.74 : 0.26) + rng.range(-0.035, 0.035) : rng.range(0.3, 0.7),
       v = (24 * (i + 0.5)) / accents.length;
     const n = rng.int(3, small ? 4 : matrix ? 9 : 5);
     const points = Array.from({ length: n }, (_, j) =>
       at(
-        u + 0.265 * Math.cos(j * 2.4) * Math.sqrt(j / n),
-        v + 2.35 * Math.sin(j * 2.4) * Math.sqrt(j / n),
+        u + (matrix ? 0.215 : 0.265) * Math.cos(j * 2.4 + i) * Math.sqrt(j / n),
+        v + 2.35 * Math.sin(j * 2.4 + i) * Math.sqrt(j / n),
       ),
     );
     out.push({ type: 'scatter', id: pre + 'accent' + i, speciesId, points });
