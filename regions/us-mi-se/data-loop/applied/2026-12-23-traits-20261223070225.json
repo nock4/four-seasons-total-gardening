@@ -1,0 +1,58 @@
+{
+  "schema": "fstg.data-loop.apply-log",
+  "version": 1,
+  "file": "regions/us-mi-se/data-loop/proposals/2026-12-23.json",
+  "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+  "auto": true,
+  "at": "2026-12-23T07:02:25.435Z",
+  "counts": { "applied": 4, "alreadyApplied": 0, "skipped": 1 },
+  "outcomes": [
+    {
+      "kind": "trait",
+      "speciesId": "american-witch-hazel",
+      "field": "soil.ph",
+      "claimId": "8f8ca57b0b180e97",
+      "result": "applied",
+      "reason": "soil.ph",
+      "before": null,
+      "after": [4.5, 6.2]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-witch-hazel",
+      "field": "water.drought",
+      "claimId": "cd5988b55d370720",
+      "result": "skipped",
+      "reason": "held: different-category: drought tolerance medium vs Low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-witch-hazel",
+      "field": "soil.salt",
+      "claimId": "61f6fb365c0d92f6",
+      "result": "applied",
+      "reason": "soil.salt",
+      "before": null,
+      "after": "low"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-witch-hazel",
+      "field": "soil.textureClasses",
+      "claimId": "0dd65cc18b89c63e",
+      "result": "applied",
+      "reason": "soil.textureClasses",
+      "after": ["medium", "fine"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "american-witch-hazel",
+      "field": "water.wetlandIndicator",
+      "claimId": "fc09415de42a220c",
+      "result": "applied",
+      "reason": "water.wetlandIndicator",
+      "before": "FACU",
+      "after": "FACU"
+    }
+  ]
+}
