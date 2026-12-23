@@ -961,7 +961,7 @@ function EmptyHint() {
   // only on a fresh lot, or in Plant mode before the first bed: not while drawing the site
   const fresh = !p.site.house && !p.site.hardscape.length && !beds;
   // a photo under a fresh lot: the next step is tracing over it
-  const tracing = fresh && !!p.site.backdrop && !p.site.backdrop.hidden;
+  const tracing = fresh && !!p.site.backdrop && !p.site.backdrop.google && !p.site.backdrop.hidden;
   const relevant = fresh || ((desk || st.mode === 'plant') && !pl.drifts.length);
   if (!empty || !relevant || st.tool !== 'select' || st.aiPreview || st.draft.length) return null;
   if (st.backdropMode) return null; // the photo tools have their own instruction bar

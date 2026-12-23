@@ -126,17 +126,17 @@
   display: grid;
   gap: 6px;
 }
-.aerial-results li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid rgba(58, 53, 48, 0.12);
-  border-radius: 10px;
-  font-size: 13px;
+.aerial-results button {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  white-space: normal;
 }
-.aerial-results li span {
-  flex: 1;
+.aerial-search:has(.address-anchor) {
+  align-items: flex-start;
+}
+.aerial-search:has(.address-anchor) button[type='submit'] {
+  margin-top: 24px;
 }
 .aerial-more {
   margin-top: 12px;

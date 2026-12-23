@@ -90,6 +90,10 @@ export const MoistureZone = Obj({ id: Id, polygon: Polygon, moisture: Moisture }
 export const Backdrop = Obj({
   id: Id,
   kind: Type.Union([Type.Literal('aerial'), Type.Literal('photo')]),
+  /** Live Google reference only. Never persist the search text, location or pixels. */
+  google: Type.Optional(
+    Obj({ placeId: Type.String({ minLength: 1, maxLength: 512 }), correction: Vec2 }),
+  ),
   /** Key of the picture in this device's storage. */
   imageKey: Type.String({ maxLength: 120 }),
   /** Picture size in pixels. */

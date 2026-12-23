@@ -84,7 +84,17 @@ async function mockNet(page: Page, aerial: 'ok' | 'fail') {
           contentType: 'application/json',
           headers: { 'access-control-allow-origin': '*' },
           body: JSON.stringify([
-            { ...CAPITOL, display_name: 'Michigan State Capitol, Lansing, Michigan, USA' },
+            {
+              ...CAPITOL,
+              address: {
+                house_number: '100',
+                road: 'N Capitol Ave',
+                city: 'Lansing',
+                state: 'MI',
+                postcode: '48933',
+              },
+              display_name: 'Michigan State Capitol, Lansing, Michigan, USA',
+            },
           ]),
         });
       }
@@ -152,7 +162,7 @@ async function placeOnMap(tap: ReturnType<typeof counter>['tap'], page: Page) {
   await expect(page.getByTestId('fr-bed')).toBeVisible();
 }
 
-test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <= 10 taps', async ({
+test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <= 12 taps', async ({
   page,
 }) => {
   const net = await mockNet(page, 'ok');
@@ -176,6 +186,8 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   await type(page.getByLabel('Your address'), '100 N Capitol Ave, Lansing, MI');
   await shot(page, '02-address');
   await tap(page.getByRole('button', { name: 'Show my yard' }), 'show my yard');
+  await tap(page.getByTestId('aerial-use'), 'choose address');
+  await tap(page.getByText('Use this spot'), 'confirm house');
   await expect(page.getByRole('heading', { name: /Tap where/ })).toBeVisible();
   await expect(page.locator('[data-testid="fr-map"] image')).toHaveCount(1);
   await shot(page, '03-photo');
@@ -243,14 +255,14 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   metric(
     `aerial taps=${c.n} secs=${secs.toFixed(1)} plants=${count} cost=$${Math.round(t.cost.low)}-${Math.round(t.cost.high)} log=${c.log.join('|')}`,
   );
-  expect(c.n).toBeLessThanOrEqual(10);
+  expect(c.n).toBeLessThanOrEqual(12);
   expect(secs).toBeLessThan(120);
   expect(net.outside).toEqual([]);
   // one undoable step made all of it
   expect(st.session.past).toHaveLength(1);
 });
 
-test('photo fails -> lot drawing path also reaches the summary in <= 10 taps', async ({ page }) => {
+test('photo fails -> lot drawing path also reaches the summary in <= 12 taps', async ({ page }) => {
   const net = await mockNet(page, 'fail');
   const t0 = Date.now();
   const { c, tap, type } = counter();
@@ -258,6 +270,7 @@ test('photo fails -> lot drawing path also reaches the summary in <= 10 taps', a
   await tap(page.getByRole('button', { name: /Design my yard/ }), 'design my yard');
   await type(page.getByLabel('Your address'), '100 N Capitol Ave, Lansing, MI');
   await tap(page.getByRole('button', { name: 'Show my yard' }), 'show my yard');
+  await tap(page.getByTestId('aerial-use'), 'choose address');
   await expect(page.getByRole('heading', { name: 'Which lot is closest to yours?' })).toBeVisible({
     timeout: 30_000,
   });
@@ -280,7 +293,7 @@ test('photo fails -> lot drawing path also reaches the summary in <= 10 taps', a
   expect(p.site.house).toBeTruthy();
   expect(p.site.backdrop).toBeUndefined();
   metric(`drawing taps=${c.n} secs=${secs.toFixed(1)} log=${c.log.join('|')}`);
-  expect(c.n).toBeLessThanOrEqual(10);
+  expect(c.n).toBeLessThanOrEqual(12);
   expect(secs).toBeLessThan(120);
   expect(net.outside).toEqual([]);
 });
@@ -299,11 +312,13 @@ test('aerial map image failure offers a retry without another address lookup', a
   await page.getByRole('button', { name: /Design my yard/ }).click();
   await page.getByLabel('Your address').fill('Fictional park');
   await page.getByRole('button', { name: 'Show my yard' }).click();
+  await page.getByTestId('aerial-use').click();
   await expect(page.getByText('Loading the aerial photo…')).toBeVisible();
   await expect(page.getByRole('progressbar', { name: 'Aerial photo' })).toBeVisible();
   await expect(page.locator('.fr-loading').getByText('Use a plot plan instead')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Choose a lot size' })).toBeVisible();
   resume();
+  await page.getByRole('button', { name: 'Use this spot' }).click();
   const image = page.getByTestId('fr-map').locator('image');
   await expect(image).toBeVisible();
   await expect(page.locator('.fr-map-loading')).toHaveCount(0);
@@ -313,6 +328,7 @@ test('aerial map image failure offers a retry without another address lookup', a
   const retry = page.getByRole('button', { name: 'Retry' });
   await expect(retry).toHaveCSS('border-top-style', 'solid');
   await retry.click();
+  await page.getByRole('button', { name: 'Use this spot' }).click();
   await expect(image).toBeVisible();
   await expect(page.locator('.fr-map-loading')).toHaveCount(0);
   expect(net.lookups).toBe(1);
@@ -326,6 +342,8 @@ test('first tap at the house leaves space; a small bed moves from its edge', asy
   await page.getByRole('button', { name: /Design my yard/ }).click();
   await page.getByLabel('Your address').fill('Lansing');
   await page.getByRole('button', { name: 'Show my yard' }).click();
+  await page.getByTestId('aerial-use').click();
+  await page.getByRole('button', { name: 'Use this spot' }).click();
   const frame = page.getByTestId('fr-map');
   await expect(frame.locator('image')).toBeVisible();
   await frame.click();

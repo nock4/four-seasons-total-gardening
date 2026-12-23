@@ -1613,7 +1613,7 @@ export function PlanCanvas({ month }: { month: number }) {
     <>
       <svg
         ref={svgRef}
-        class={`plan ${hand ? 'plate' : ''} tool-${st.tool}${st.beginner ? ' calm' : ''}${panTool ? ' pan-mode' : ''}${deskSelect ? ' desk-select' : ''}${site.backdrop && !site.backdrop.hidden ? ' has-backdrop' : ''}`}
+        class={`plan ${hand ? 'plate' : ''} tool-${st.tool}${st.beginner ? ' calm' : ''}${panTool ? ' pan-mode' : ''}${deskSelect ? ' desk-select' : ''}${site.backdrop && !site.backdrop.google && !site.backdrop.hidden ? ' has-backdrop' : ''}`}
         role="application"
         aria-label="Garden plan. Use the tools to draw; arrow keys move the selected item."
         onPointerDown={onPointerDown}

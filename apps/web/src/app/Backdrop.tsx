@@ -50,7 +50,9 @@ import { getState, run, setState, toast, useStore } from './store';
 import { PlotPicker, storePlot } from './Plot';
 import './backdrop.css';
 import { keepAerial, sessionView } from '../core/geo/session';
-import { Address } from '../core/geo/Address';
+import { AddressSearch } from '../core/geo/Address';
+import { mapsKey, googleBackdrop, type GoogleSpot } from '../core/geo/google';
+import { Satellite } from '../core/geo/Satellite';
 import { Pin, CheckHouse, shifted } from '../core/geo/Photo';
 
 // ---------- loading pictures ----------
@@ -65,7 +67,7 @@ export async function lookUp(query: string): Promise<Place[]> {
   // the browser sends this app's address as the Referer, which identifies it to Nominatim
   const res = await fetch(geocodeUrl(query), { headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`lookup failed (${res.status})`);
-  return parseGeocode(await res.json());
+  return parseGeocode(await res.json(), query);
 }
 
 /** NAIP renders new areas slowly and sometimes times out: give up and fall back after this. */
@@ -241,11 +243,12 @@ export async function fetchAerial(
 export async function loadAerialAt(
   at: { lat: number; lon: number },
   progress: (text: string) => void = () => undefined,
+  prepared?: AerialPicture,
 ): Promise<string | null> {
   const s = getState().session;
   if (!s) return 'Open a garden first.';
   const p = s.project;
-  const got = await fetchAerial(at, sideForLot(p.site.lot), progress);
+  const got = prepared ?? (await fetchAerial(at, sideForLot(p.site.lot), progress));
   if (!got)
     return "Couldn't get an aerial photo for that spot. Check your connection, or use your own photo.";
   const key = imageKeyFor(p.id);
@@ -354,7 +357,7 @@ export function BackdropLayer() {
   const st = useStore();
   const lv = useLive();
   const b0 = st.session?.project.site.backdrop;
-  if (!b0 || b0.hidden) return null;
+  if (!b0 || b0.google || b0.hidden) return null;
   const url =
     sessionView(b0.imageKey)?.url ??
     (st.backdropUrl?.key === b0.imageKey ? st.backdropUrl.url : null);
@@ -684,10 +687,19 @@ export function AerialDialog() {
   const view = b && sessionView(b.imageKey);
   const photoUrl =
     view?.url ?? (b && st.backdropUrl?.key === b.imageKey ? st.backdropUrl.url : null);
-  const [q, setQ] = useState('');
+  const [spot, setSpot] = useState<GoogleSpot | null>(null);
+  const [preview, setPreview] = useState<{ at: Place; photo: AerialPicture; url: string } | null>(
+    null,
+  );
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview.url);
+    },
+    [preview],
+  );
   const [coords, setCoords] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
-  const [results, setResults] = useState<Place[] | null>(null);
+
   const [err, setErr] = useState('');
 
   const close = () => setState({ dialog: null });
@@ -698,9 +710,7 @@ export function AerialDialog() {
       const e = await f();
       if (e) setErr(e);
       else {
-        // keep the address only as long as the dialog is open
-        setQ('');
-        setResults(null);
+        setPreview(null);
         // a fresh lot's hint already says to trace; otherwise say where the photo went
         const p = getState().session?.project;
         if (p && (p.site.house || p.site.hardscape.length || p.planting.beds.length))
@@ -712,16 +722,15 @@ export function AerialDialog() {
       setBusy(null);
     }
   };
-  const search = async () => {
-    if (q.trim().length < 4) return setErr('Type a street address with the town.');
-    setBusy('Searching…');
+  const previewAt = async (at: Place) => {
+    setBusy('Loading the photo…');
     setErr('');
     try {
-      const r = await lookUp(q);
-      setResults(r);
-      if (!r.length) setErr('No match. Try adding the town and state, or type coordinates.');
+      const photo = await fetchAerial(at, sideForLot(st.session!.project.site.lot), setBusy);
+      if (!photo) throw Error();
+      setPreview({ at, photo, url: URL.createObjectURL(photo.blob) });
     } catch {
-      setErr("Couldn't search right now. Check your connection, or type coordinates.");
+      setErr('Couldn’t load the photo. Try another address or use a drawing.');
     } finally {
       setBusy(null);
     }
@@ -751,48 +760,42 @@ export function AerialDialog() {
         data-testid="aerial-dialog"
       >
         <h2 id="aerial-h">Aerial photo</h2>
-        <p class="muted small">Your address is only used to find the photo. It isn't saved.</p>
-        <form
-          class="aerial-search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void search();
-          }}
-        >
-          <Address
-            id="aerial-address"
-            value={q}
-            change={(text) => {
-              setQ(text);
-              setResults(null);
+        {preview ? (
+          <>
+            <CheckHouse
+              url={preview.url}
+              side={preview.photo.req.sideM}
+              onCancel={() => setPreview(null)}
+              onPick={(point) => {
+                if (busy) return;
+                const side = preview.photo.req.sideM;
+                void work('Loading the photo…', () =>
+                  point.every((n) => n === side / 2)
+                    ? loadAerialAt(preview.at, setBusy, preview.photo)
+                    : loadAerialAt(shifted(preview.at, side, point), setBusy),
+                );
+              }}
+            />
+            <p class="small muted">{preview.photo.credit}</p>
+          </>
+        ) : spot ? (
+          <Satellite
+            spot={spot}
+            placeId={spot.placeId}
+            cancel={() => setSpot(null)}
+            confirm={(by) => {
+              const backdrop = googleBackdrop(
+                st.session!.project.id,
+                lotCentre(),
+                spot.placeId,
+                by,
+              );
+              if (run([{ type: 'setBackdrop', backdrop }], 'Save the Google Maps reference'))
+                close();
             }}
-            busy={!!busy}
-            pick={(p) => void work('Loading the photo…', () => loadAerialAt(p, setBusy))}
           />
-          <button class="primary" type="submit" disabled={!!busy}>
-            Search
-          </button>
-        </form>
-        {results && results.length > 0 && (
-          <ul class="aerial-results" aria-label="Matches">
-            {results.map((r, i) => (
-              <li key={i}>
-                <span>{r.label}</span>
-                <button
-                  disabled={!!busy}
-                  data-testid="aerial-use"
-                  onClick={() =>
-                    void work(
-                      'Loading the photo… the free imagery service can take up to a minute.',
-                      () => loadAerialAt(r, setBusy),
-                    )
-                  }
-                >
-                  Use this
-                </button>
-              </li>
-            ))}
-          </ul>
+        ) : (
+          <AddressSearch busy={!!busy} google={setSpot} pick={previewAt} />
         )}
         <PlotPicker
           lotWidth={bounds(st.session!.project.site.lot).w}
@@ -808,39 +811,41 @@ export function AerialDialog() {
             setState({ dialog: null, view: 'plan', backdropMode: null });
           }}
         />
-        <details class="aerial-more">
-          <summary>Other ways: coordinates, my location</summary>
-          <form
-            class="aerial-search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const c = parseCoords(coords);
-              if (!c) return setErr('Type coordinates like 42.7336, -84.5555.');
-              void work(
-                'Loading the photo… the free imagery service can take up to a minute.',
-                () => loadAerialAt(c, setBusy),
-              );
-            }}
-          >
-            <label class="field">
-              Coordinates
-              <input
-                value={coords}
-                placeholder="42.7336, -84.5555"
-                data-testid="aerial-coords"
-                onInput={(e) => setCoords((e.target as HTMLInputElement).value)}
-              />
-            </label>
-            <button type="submit" disabled={!!busy}>
-              Load
-            </button>
-          </form>
-          <div class="row">
-            <button disabled={!!busy} onClick={useLocation}>
-              Use my location
-            </button>
-          </div>
-        </details>
+        {!mapsKey && (
+          <details class="aerial-more">
+            <summary>Other ways: coordinates, my location</summary>
+            <form
+              class="aerial-search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const c = parseCoords(coords);
+                if (!c) return setErr('Type coordinates like 42.7336, -84.5555.');
+                void work(
+                  'Loading the photo… the free imagery service can take up to a minute.',
+                  () => loadAerialAt(c, setBusy),
+                );
+              }}
+            >
+              <label class="field">
+                Coordinates
+                <input
+                  value={coords}
+                  placeholder="42.7336, -84.5555"
+                  data-testid="aerial-coords"
+                  onInput={(e) => setCoords((e.target as HTMLInputElement).value)}
+                />
+              </label>
+              <button type="submit" disabled={!!busy}>
+                Load
+              </button>
+            </form>
+            <div class="row">
+              <button disabled={!!busy} onClick={useLocation}>
+                Use my location
+              </button>
+            </div>
+          </details>
+        )}
         {busy && (
           <p class="small" role="status">
             {busy}
@@ -851,7 +856,43 @@ export function AerialDialog() {
             {err}
           </p>
         )}
-        {b && (
+        {b?.google && !spot && !preview && (
+          <>
+            {mapsKey ? (
+              <Satellite
+                placeId={b.google.placeId}
+                initial={b.google.correction}
+                beds={st.session!.project.planting.beds.map((bed) =>
+                  bed.polygon.map(([x, y]) => [x - b.offset[0], y - b.offset[1]]),
+                )}
+                cancel={close}
+                confirm={(by) => {
+                  if (b.google) {
+                    run(
+                      [
+                        {
+                          type: 'setBackdrop',
+                          backdrop: { ...b, google: { ...b.google, correction: by } },
+                        },
+                      ],
+                      'Move the house pin',
+                    );
+                    close();
+                  }
+                }}
+              />
+            ) : (
+              <p>Google Maps isn’t enabled here.</p>
+            )}
+            <button
+              class="danger"
+              onClick={() => run([{ type: 'removeBackdrop' }], 'Remove map reference')}
+            >
+              Remove map
+            </button>
+          </>
+        )}
+        {b && !b.google && !preview && !spot && (
           <section class="aerial-controls" aria-label="The photo under your plan">
             {b.kind === 'aerial' && photoUrl && (
               <CheckHouse

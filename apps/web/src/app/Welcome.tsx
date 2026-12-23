@@ -214,6 +214,7 @@ function PhotoCreditsList() {
 }
 
 /** Credits, data sources, licences and the privacy promise. */
+import { MapPrivacy } from './Privacy';
 export function AboutSheet() {
   const close = () => setState({ dialog: null });
   return (
@@ -238,10 +239,7 @@ export function AboutSheet() {
         </a>
       </p>
       <p class="small" data-testid="aerial-privacy">
-        Your address never leaves your device except to look it up. It isn't saved anywhere. The
-        aerial photo and where it was taken are kept only in this browser, and they stay out of
-        project files, pictures and Ask AI unless you tick “include aerial photo and location” when
-        you export.
+        <MapPrivacy />
       </p>
       <h3>Aerial photos and address search</h3>
       <p class="small">

@@ -4,13 +4,15 @@
  *
  * Photon suggests addresses and Nominatim handles explicit searches. Labels stay in memory.
  */
-import { Address } from '../core/geo/Address';
+import { AddressSearch } from '../core/geo/Address';
+import { mapsKey, googleBackdrop, type GoogleSpot } from '../core/geo/google';
+import { Satellite } from '../core/geo/Satellite';
 import { usePhoto, Pin, CheckHouse, shifted } from '../core/geo/Photo';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Command, Vec2 } from '@fstg/schemas';
 import type { Level } from '@fstg/engine';
 import { photoCredits } from '@fstg/region-us-mi-se';
-import { USGS_IMAGERY_CREDIT, imageKeyFor, makeBackdrop, type Place } from '../core/aerial';
+import { USGS_IMAGERY_CREDIT, imageKeyFor, makeBackdrop } from '../core/aerial';
 import { photoCreditText, photoUrl } from '../core/card';
 import {
   FT,
@@ -42,7 +44,17 @@ import { rememberWork } from './Summary';
 import { PlotPicker, storePlot, type Plot } from './Plot';
 import './firstrun.css';
 
-type Step = 'where' | 'loading' | 'drawings' | 'place' | 'sun' | 'soil' | 'style' | 'work';
+type Step =
+  | 'confirm'
+  | 'satellite'
+  | 'where'
+  | 'loading'
+  | 'drawings'
+  | 'place'
+  | 'sun'
+  | 'soil'
+  | 'style'
+  | 'work';
 const QUIZ: Step[] = ['sun', 'soil', 'style', 'work'];
 
 const AERIAL_SIDE_M = 60;
@@ -54,8 +66,8 @@ interface Photo extends AerialPicture {
 
 export function FirstRun() {
   const [step, setStep] = useState<Step>('where');
-  const [q, setQ] = useState('');
-  const [places, setPlaces] = useState<Place[]>([]);
+  const [spot, setSpot] = useState<GoogleSpot | null>(null);
+  const [correction, setCorrection] = useState<Vec2>([0, 0]);
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
   const [photo, setPhoto] = useState<Photo | null>(null);
@@ -100,7 +112,7 @@ export function FirstRun() {
     setRetryAt(at);
     setStep('drawings');
   };
-  const loadPhoto = async (at: Photo['geo']) => {
+  const loadPhoto = async (at: Photo['geo'], confirmed = false) => {
     setRetryAt(null);
     const me = ++loadRun.current;
     setStep('loading');
@@ -116,24 +128,7 @@ export function FirstRun() {
     setDrawing(null);
     setBed(null);
     setPrevBed(null);
-    setStep('place');
-  };
-
-  const search = async () => {
-    if (q.trim().length < 4) return setErr('Type your street address and town.');
-    setErr('');
-    setBusy('Finding your address…');
-    try {
-      const { lookUp } = await import('./Backdrop');
-      const r = await lookUp(q);
-      setBusy('');
-      if (!r.length) return setErr('No match. Add the town and state, or pick a lot drawing.');
-      setPlaces(r);
-      await loadPhoto(r[0]!);
-    } catch {
-      setBusy('');
-      setErr('Couldn’t search right now (are you offline?). Pick a lot drawing instead.');
-    }
+    setStep(confirmed ? 'place' : 'confirm');
   };
 
   const useLocation = () => {
@@ -172,6 +167,11 @@ export function FirstRun() {
       }
     }
     if (drawing) cmds.push(drawingHouseCommand(drawing));
+    if (spot)
+      cmds.push({
+        type: 'setBackdrop',
+        backdrop: googleBackdrop(id, [lot.w / 2, lot.d / 2], spot.placeId, correction),
+      });
     if (photo) {
       const key = imageKeyFor(id);
       await keepAerial({
@@ -217,14 +217,17 @@ export function FirstRun() {
 
   const back = () => {
     if (step === 'where') return setState({ screen: 'start' });
-    if (step === 'loading' || step === 'drawings') return toWhere();
-    if (step === 'place') return photo || plot ? toWhere() : setStep('drawings');
+    if (step === 'confirm' || step === 'satellite' || step === 'loading' || step === 'drawings')
+      return toWhere();
+    if (step === 'place') return spot || photo || plot ? toWhere() : setStep('drawings');
     const i = QUIZ.indexOf(step);
     setStep(i === 0 ? 'place' : QUIZ[i - 1]!);
   };
   const toWhere = () => {
     loadRun.current++;
     setBusy('');
+    setSpot(null);
+    setPhoto(null);
     setStep('where');
   };
 
@@ -255,31 +258,26 @@ export function FirstRun() {
           <section class="fr-where">
             <h1 class="fr-title">Where’s your yard?</h1>
 
-            <form
-              class="fr-search"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void search();
+            <AddressSearch
+              first
+              busy={!!busy}
+              pick={(p) => void loadPhoto(p)}
+              google={(p) => {
+                setSpot(p);
+                setPlot(null);
+                setDrawing(null);
+                setPhoto(null);
+                setBed(null);
+                setPrevBed(null);
+                setStep('satellite');
               }}
-            >
-              <Address
-                id="fr-address"
-                value={q}
-                change={setQ}
-                busy={!!busy}
-                pick={(p) => {
-                  setPlaces([]);
-                  void loadPhoto(p);
-                }}
-              />
-              <button class="primary big" type="submit" disabled={!!busy}>
-                Show my yard
-              </button>
-            </form>
+            />
             <div class="fr-alt">
-              <button class="link" disabled={!!busy} onClick={useLocation}>
-                Use my location
-              </button>
+              {!mapsKey && (
+                <button class="link" disabled={!!busy} onClick={useLocation}>
+                  Use my location
+                </button>
+              )}
               <PlotPicker apply={usePlot} disabled={!!busy} />
               <button class="link" onClick={toDrawings} data-testid="fr-to-drawings">
                 Pick a lot size instead
@@ -296,12 +294,39 @@ export function FirstRun() {
               </p>
             )}
             <p class="muted small fr-privacy">
-              Your address is only used to find the photo. It isn't saved. Drawings stay on this
-              device.
+              {mapsKey
+                ? 'This garden saves a Google place ID on this device.'
+                : 'Your address is only used to find the photo. It isn’t saved.'}
             </p>
           </section>
         )}
 
+        {step === 'satellite' && spot && (
+          <Satellite
+            spot={spot}
+            placeId={spot.placeId}
+            cancel={toWhere}
+            confirm={setCorrection}
+            plant={(at) => {
+              setBed(placeBed(at, lot, null));
+              setStep('place');
+            }}
+          />
+        )}
+        {step === 'confirm' && photo && (
+          <section>
+            <CheckHouse
+              side={lot.w}
+              url={photo.url}
+              onCancel={toWhere}
+              onPick={(p) => {
+                if (p[0] === lot.w / 2 && p[1] === lot.d / 2) setStep('place');
+                else void loadPhoto(shifted(photo.geo, lot.w, p), true);
+              }}
+            />
+            <p class="small muted">{photo.credit}</p>
+          </section>
+        )}
         {step === 'loading' && (
           <section class="fr-loading" aria-busy="true">
             <p role="status">Loading the aerial photo…</p>
@@ -368,6 +393,7 @@ export function FirstRun() {
             <PlaceMap
               key={plot?.url ?? photo?.url ?? 'drawing'}
               lot={lot}
+              google={!!spot}
               photo={photo}
               onPhotoError={photoFailed}
               plotUrl={plot?.url}
@@ -386,7 +412,7 @@ export function FirstRun() {
               <CheckHouse
                 side={lot.w}
                 url={photo.url}
-                onPick={(point) => void loadPhoto(shifted(photo.geo, lot.w, point))}
+                onPick={(point) => void loadPhoto(shifted(photo.geo, lot.w, point), true)}
               />
             )}{' '}
             {photo && <PlotPicker apply={usePlot} alternative />}
@@ -413,7 +439,6 @@ export function FirstRun() {
                 {photo.credit}. Address search © OpenStreetMap contributors.
               </p>
             )}
-            {photo && places.length > 1 && <OtherMatches places={places} onPick={loadPhoto} />}
             <div class="fr-next">
               <button
                 class="primary big"
@@ -485,27 +510,6 @@ export function FirstRun() {
         )}
       </div>
     </div>
-  );
-}
-
-function OtherMatches(props: { places: Place[]; onPick: (p: Place) => void }) {
-  const [open, setOpen] = useState(false);
-  if (!open)
-    return (
-      <button class="link small" onClick={() => setOpen(true)}>
-        Not your house? See other matches
-      </button>
-    );
-  return (
-    <ul class="fr-matches">
-      {props.places.slice(1).map((p, i) => (
-        <li key={i}>
-          <button class="link" onClick={() => props.onPick(p)}>
-            {p.label}
-          </button>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -649,6 +653,7 @@ function ScaleBar({ pxPerM }: { pxPerM: number }) {
 
 function PlaceMap(props: {
   lot: { w: number; d: number; house: Box | null };
+  google: boolean;
   photo: Photo | null;
   onPhotoError: (at: Photo['geo']) => void;
   plotUrl?: string;
@@ -674,7 +679,7 @@ function PlaceMap(props: {
   }, []);
   // drawings show the street below the lot
   const image = !!(photo || props.plotUrl);
-  const street = image ? 0 : 3;
+  const street = image || props.google ? 0 : 3;
   const vbH = lot.d + street;
   // Keep the house in the crop when possible. At distant spots the
   // whole-photo control doubles as a locator, never moving the pin.
@@ -895,10 +900,16 @@ function PlaceMap(props: {
                   </text>
                 </>
               )}
-              <rect x={0} y={lot.d} width={lot.w} height={street} class="fr-street" />
-              <text x={lot.w / 2} y={lot.d + street / 2} class="fr-label">
-                Street
-              </text>
+              {props.google ? (
+                <Pin at={[lot.w / 2, lot.d / 2]} r={6 / scale} />
+              ) : (
+                <>
+                  <rect x={0} y={lot.d} width={lot.w} height={street} class="fr-street" />
+                  <text x={lot.w / 2} y={lot.d + street / 2} class="fr-label">
+                    Street
+                  </text>
+                </>
+              )}
             </>
           )}
 

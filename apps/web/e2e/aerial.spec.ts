@@ -83,7 +83,17 @@ async function mockNet(
           contentType: 'application/json',
           headers: { 'access-control-allow-origin': '*' },
           body: JSON.stringify([
-            { ...CAPITOL, display_name: 'Michigan State Capitol, Lansing, Michigan, USA' },
+            {
+              ...CAPITOL,
+              address: {
+                house_number: '100',
+                road: 'N Capitol Ave',
+                city: 'Lansing',
+                state: 'MI',
+                postcode: '48933',
+              },
+              display_name: 'Michigan State Capitol, Lansing, Michigan, USA',
+            },
           ]),
         });
       }
@@ -128,6 +138,7 @@ async function searchAndLoad(page: Page) {
   await page.getByTestId('aerial-address').fill('100 N Capitol Ave, Lansing, MI');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByTestId('aerial-use').first().click();
+  await page.getByRole('button', { name: 'Use this spot' }).click();
   await expect(page.locator('[data-testid="backdrop"] image')).toHaveCount(1);
 }
 
@@ -174,6 +185,7 @@ test.describe('aerial photo', () => {
     expect(net.lookups).toEqual(['100 N Capitol Ave, Lansing, MI']);
     expect(net.naip).toBe(0); // no imagery until "Use this"
     await page.getByTestId('aerial-use').click();
+    await page.getByRole('button', { name: 'Use this spot' }).click();
     await expect(page.locator('[data-testid="backdrop"] image')).toHaveCount(1);
     expect(net.naip).toBe(1);
     expect(net.fallback).toBe(0);
@@ -437,4 +449,94 @@ test.describe('aerial photo registration (N3)', () => {
     const k = await page.evaluate(() => (window as Any).__fstgPlan.view().k);
     expect(r.width / k).toBeCloseTo(side, 1);
   });
+});
+
+test('typo: choose between numbered matches, drag the house pin before tracing', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const net = await mockNet(page, await mockPicture(page));
+  await page.route('https://nominatim.openstreetmap.org/**', (route) =>
+    route.fulfill({
+      json: [
+        { ...CAPITOL, display_name: 'Capitol Ave, OH' },
+        ...['Lansing', 'East Lansing', 'West Lansing'].map((city) => ({
+          ...CAPITOL,
+          address: {
+            house_number: '100',
+            road: 'N Capitol Ave',
+            city,
+            state: 'MI',
+            postcode: '48933',
+          },
+        })),
+      ],
+    }),
+  );
+  await newFromAddress(page);
+  await page.getByTestId('aerial-address').fill('100 N Capitll Ave, Lansing, MI');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByTestId('aerial-use')).toHaveCount(3);
+  expect(net.naip).toBe(0);
+  await shot(page, `picker-${test.info().project.name}.png`);
+  await page
+    .getByRole('button', { name: '100 N Capitol Ave, Lansing, MI, 48933', exact: true })
+    .click();
+  const pin = page.getByTestId('drag-house');
+  await expect(pin).toBeVisible();
+  await expect(page.getByTestId('backdrop')).toHaveCount(0);
+  const box = (await pin.boundingBox())!;
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 36, y - 15, { steps: 5 });
+  await page.mouse.up();
+  expect((await pin.boundingBox())!.x).toBeGreaterThan(box.x + 30);
+  await shot(page, `pin-${test.info().project.name}.png`);
+  await page.getByRole('button', { name: 'Use this spot' }).click();
+  await expect(page.getByTestId('backdrop')).toHaveCount(1);
+  expect(net.naip).toBe(2);
+});
+
+test('Google build: mocked loader, pick, live satellite and reopen by ID', async ({ page }) => {
+  test.skip(process.env.GOOGLE_MAPS_KEY !== 'mock-only', 'Run against the isolated mock-key build');
+  let loads = 0;
+  await page.route(
+    (u) => u.hostname !== '127.0.0.1',
+    (route) => {
+      if (new URL(route.request().url()).hostname !== 'maps.googleapis.com') return route.abort();
+      loads++;
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: `
+ window.calls=[];
+ class Place {constructor(o){this.id=o.id} async fetchFields(o){calls.push([this.id,...o.fields]);this.location={toJSON:()=>({lat:42.7336057,lng:-84.5554583})}}}
+ const places={Place,AutocompleteSessionToken:class{},AutocompleteSuggestion:{fetchAutocompleteSuggestions:async()=>({suggestions:[{placePrediction:{placeId:'capitol-id',text:'100 N Capitol Ave, Lansing, MI',toPlace:()=>new Place({id:'capitol-id'})}}]})}};
+ class Listener{addListener(name,fn){if(name==='tilesloaded')setTimeout(fn,10);return {remove(){}}}}
+ class MapView extends Listener{constructor(el,o){super();calls.push(o.mapTypeId);el.textContent='Mock satellite'}}
+ window.google={maps:{importLibrary:async name=>({places,maps:{Map:MapView},marker:{AdvancedMarkerElement:Listener}}[name])}};
+ window.fstgMapsReady();`,
+      });
+    },
+  );
+  await page.goto('/');
+  await newFromAddress(page);
+  expect(loads).toBe(0);
+  await page.getByTestId('aerial-address').fill('100 N Capitll Ave');
+  await page.getByRole('option').click();
+  await page.getByRole('button', { name: 'Use this spot' }).click();
+  const b = await backdrop(page);
+  expect(b.google.placeId).toBe('capitol-id');
+  expect(JSON.stringify(b)).not.toMatch(/42\.733|84\.555|Capitol/);
+  await page.getByRole('button', { name: 'Project menu' }).click();
+  await page.getByRole('menuitem', { name: /Aerial photo/ }).click();
+  await expect(page.getByTestId('satellite')).toHaveText('Mock satellite');
+  expect(await page.evaluate('window.calls')).toEqual([
+    ['capitol-id', 'location', 'viewport'],
+    'satellite',
+    ['capitol-id', 'location', 'viewport'],
+    'satellite',
+  ]);
+  expect(loads).toBe(1);
 });

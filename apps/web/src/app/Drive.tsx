@@ -306,7 +306,7 @@ function DriveSheet({
                   “{p.name}” goes in a hidden app folder, not your Drive file list; remove all app
                   data in Drive settings → Manage apps.
                 </p>
-                {bd && (
+                {bd && !bd.google && (
                   <>
                     <label>
                       <input
