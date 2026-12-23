@@ -1,3 +1,4 @@
+import { meadowPreview } from './preview';
 /**
  * Build a three.js scene graph from an FSTG project. Plan x -> X, plan y -> Z, Y up.
  *
@@ -16,6 +17,7 @@ import * as THREE from 'three';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, hashString, shapeOf } from '@fstg/engine';
 import { presetFor } from './presets';
+import stock from '../../../regions/us-mi-se/render/growth.json';
 import {
   buildCarpet,
   CARPET_MAX,
@@ -140,13 +142,29 @@ export function countTriangles(o: THREE.Object3D): number {
 const mat = (color: string, roughness = 0.95) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, side: THREE.DoubleSide });
 
-function mulch(color: string) {
+function mulch(color: string, cover = 0) {
   const surface = mat(color);
   const rng = createRng(83);
   const pixels = new Uint8Array(128 * 128 * 4);
   for (let i = 0; i < pixels.length; i += 4) {
     const v = rng.range(151, 255);
     pixels.set([v, v, v, 255], i);
+  }
+  if (cover) {
+    // Low shoots in patches, with the original mulch between them.
+    const green = new THREE.Color('#879949');
+    const blocks = Array.from({ length: 16 * 16 }, () => rng.next() < cover);
+    for (let i = 0; i < pixels.length; i += 4) {
+      const x = (i / 4) % 128,
+        y = Math.floor(i / 512);
+      const index =
+        Math.floor(((y + rng.range(0, 2)) % 128) / 8) * 16 +
+        Math.floor(((x + rng.range(0, 2)) % 128) / 8);
+      const tint = blocks[index] ? green : surface.color;
+      const value = pixels[i]!;
+      pixels.set([value * tint.r, value * tint.g, value * tint.b], i);
+    }
+    surface.color.set('white');
   }
   const map = new THREE.DataTexture(pixels, 128, 128);
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
@@ -867,6 +885,7 @@ export function buildYard(
     seed: number,
     info: PickInfo,
     diameter?: number,
+    rim?: number,
   ) => {
     const p = proto(s, height, diameter);
     if (!budgetOk(s, p.tris)) return;
@@ -884,12 +903,25 @@ export function buildYard(
       tmpQ.setFromAxisAngle(up, rot);
       const cone = s.id === 'orange-coneflower';
       const bergamot = s.id === 'wild-bergamot';
-      const width = cone ? rng.range(0.72, 0.88) : bergamot ? sc * rng.range(0.81, 1.13) : sc;
+      const emergent =
+        meadowPreview &&
+        (s.id === 'culvers-root' || s.id === 'rattlesnake-master' || s.id === 'marsh-blazing-star');
+      const width = emergent
+        ? rng.range(0.68, 1)
+        : cone
+          ? rng.range(0.72, 0.88)
+          : bergamot
+            ? sc * rng.range(0.81, 1.13)
+            : sc;
       if (p.detail && !isCarpetSpecies(s))
         tmpQ.multiply(
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(1, 0, 0),
-            bergamot ? rng.range(-0.115, 0.115) : rng.range(-0.035, 0.035),
+            rim !== undefined
+              ? rng.range(-1, 1) * (0.09 + 0.16 * rim)
+              : bergamot || emergent
+                ? rng.range(-0.115, 0.115)
+                : rng.range(-0.035, 0.035),
           ),
         );
       b.mats.push(
@@ -898,13 +930,17 @@ export function buildYard(
           tmpQ,
           new THREE.Vector3(
             width,
-            cone
-              ? rng.range(0.81, 0.99)
-              : p.detail
-                ? rng.range(0.82, 1)
-                : isCarpetSpecies(s)
-                  ? 0.5 + 0.5 * sc
-                  : sc,
+            rim !== undefined
+              ? rng.range(0.75, 1) * (1 - 0.22 * rim)
+              : emergent
+                ? rng.range(0.64, 1)
+                : cone
+                  ? rng.range(0.81, 0.99)
+                  : p.detail
+                    ? rng.range(0.82, 1)
+                    : isCarpetSpecies(s)
+                      ? 0.5 + 0.5 * sc
+                      : sc,
             width,
           ),
         ),
@@ -968,6 +1004,21 @@ export function buildYard(
           pts.push(q);
       }
     }
+    // Scatter only the visible crowns across internal seams. Keep roots in
+    // the plan and never move a crown out onto the path.
+    const island = project.planting.beds.find((b) => d.id.startsWith(b.id + '.tile'));
+    if (island) {
+      const inside = shapeOf(island.polygon),
+        patch = shapeOf(d.polygon),
+        rng = createRng(seed + 37);
+      pts.forEach(([x, y], i) => {
+        if (rng.next() > 0.52) return;
+        const a = rng.range(0, 2 * Math.PI),
+          r = rng.range(0.5, 1);
+        const p: Vec2 = [x + r * Math.cos(a), y + r * Math.sin(a)];
+        if (!contains(patch, p) && contains(inside, p)) pts[i] = p;
+      });
+    }
     const info: PickInfo = { kind: 'plant', itemId: d.id, speciesId: s.id };
     const extra = opts.extras?.drift?.({
       id: d.id,
@@ -984,9 +1035,13 @@ export function buildYard(
       drawn += pts.length;
       continue;
     }
-    pts.forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
+    pts.forEach((p, i) => {
+      const rim = island ? Math.max(0, 1 - nearestEdge(d.polygon, p).dist / 0.55) : undefined;
+      plantAt(s, p, H(s), seed + i, info, undefined, rim);
+    });
   }
   const driftShapes = project.planting.drifts.map((d) => shapeOf(d.polygon));
+  let undergrowth: ReturnType<typeof mulch> | undefined;
   for (const m of project.planting.matrix) {
     const s = sp(m.speciesId);
     if (!s) continue;
@@ -1006,9 +1061,21 @@ export function buildYard(
       extrasUsed.push(`matrix:${m.id}`);
       continue;
     }
-    // green-brown ground under the matrix so gaps read as low growth, not bare soil
-    group.add(pick(flatShape(m.polygon, 0.018, soil), info));
-    if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season).litter) {
+    // Tint the existing ground mesh without another layer or draw.
+    let ground = soil;
+    if (isCarpetSpecies(s) && age !== 'year1' && (season === 'summer' || season === 'september')) {
+      const cover = age === 'year2' ? stock.year2.areaShare : 1;
+      undergrowth ??= mulch(colours.bed, cover);
+      ground = undergrowth;
+    }
+    group.add(pick(flatShape(m.polygon, 0.018, ground), info));
+    // Individual dropseed specimens use the habit card. A matrix needs the
+    // overlapping fine blades and spray of the continuous carpet instead.
+    if (
+      isCarpetSpecies(s) &&
+      (!habitFor(s.id) || s.id === 'prairie-dropseed') &&
+      !seasonLook(s, season).litter
+    ) {
       const carpet = buildCarpet({
         growth: growth(s, age),
         bladeDetail: project.id === 'demo-prairie',

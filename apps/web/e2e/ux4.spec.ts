@@ -1,3 +1,4 @@
+import { clearBend } from './plan';
 /**
  * UX-4 polish and power, desktop at 1440x900 and 1280x800 (phones keep their layout):
  * the action bar (opaque, centred, never truncated), the Inspector photo actually loaded,
@@ -110,6 +111,7 @@ async function openDemo(page: Page) {
   await run(
     page,
     [
+      ...clearBend((await project(page)).planting),
       {
         type: 'addBed',
         bed: {

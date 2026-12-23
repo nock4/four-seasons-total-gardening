@@ -7,6 +7,7 @@ import type { Command, Project, Species, Starter, Totals, Vec2 } from '@fstg/sch
 import {
   executeAll,
   findItem,
+  prairieIslands,
   starterOptions,
   starterFits,
   allowedBy,
@@ -236,7 +237,18 @@ export function starterSiteCommands(
         fact: 'hardscape',
         value: [{ id: 'walk', kind: 'walk', polygon: rectPoly(r3(m + w + 0.6), 6, 1.2, D - 6) }],
       });
-      bed('border', kidney(m, 7.5, w, d), st.bed.label);
+      if (st.id === 'prairie-matrix' && w >= 11 && d >= 7 && w <= 13 && d <= 8) {
+        prairieIslands(
+          m,
+          7.5,
+          w,
+          d,
+          3,
+          (z) => 0.34 * Math.sin(((z - 7.5) * Math.PI * 2) / d),
+        ).forEach((poly, i) =>
+          bed(`island-${i + 1}-${i === 1 ? 'tile' : 'grass'}`, poly, st.bed.label),
+        );
+      } else bed('border', kidney(m, 7.5, w, d), st.bed.label);
       break;
     }
     default: {

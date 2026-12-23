@@ -5,60 +5,102 @@
     "id": "sunny-front-border",
     "name": "Sunny front-yard border",
     "summary": "A big, sunny border for the front of the house, about 40 by 30 feet. A low prairie grass holds the ground all year while long drifts of flowers take turns: golden Alexanders and columbine in spring, bergamot and coneflowers in high summer, goldenrod and asters to finish in fall. Seed heads and grass stay up through winter for birds and for something to look at from the window.",
-    "suits": {
-      "light": ["full"],
-      "moisture": ["medium", "dry"],
-      "textures": ["loam", "sand"]
-    },
-    "site": {
-      "sunHours": 8,
-      "moisture": "medium",
-      "texture": "loam",
-      "drainage": "moderate"
-    },
-    "bed": {
-      "width": 12.192,
-      "depth": 9.144,
-      "shape": "kidney",
-      "label": "Front border"
-    },
+    "suits": { "light": ["full"], "moisture": ["medium", "dry"], "textures": ["loam", "sand"] },
+    "site": { "sunHours": 8, "moisture": "medium", "texture": "loam", "drainage": "moderate" },
+    "bed": { "width": 12.192, "depth": 9.144, "shape": "kidney", "label": "Front border" },
     "layout": {
-      "fractions": {
-        "matrix": 0.45,
-        "drifts": 0.55,
-        "woody": 0
-      },
-      "matrixSpecies": ["prairie-dropseed", "fox-sedge"],
+      "fractions": { "matrix": 0.45, "drifts": 0.55, "woody": 0 },
+      "matrixSpecies": [
+        "prairie-dropseed",
+        "bottlebrush-grass",
+        "little-bluestem",
+        "fox-sedge",
+        "switchgrass",
+        "pennsylvania-sedge",
+        "june-grass",
+        "bristleleaf-sedge",
+        "tussock-sedge",
+        "canada-wildrye",
+        "soft-rush",
+        "grays-sedge",
+        "bluejoint",
+        "sensitive-fern"
+      ],
       "pools": [
         {
-          "role": "tall structure",
+          "role": "primary spire",
           "weight": 3,
-          "species": ["rattlesnake-master", "culvers-root", "new-england-aster"]
-        },
-        {
-          "role": "summer colour",
-          "weight": 4,
           "species": [
-            "wild-bergamot",
+            "culvers-root",
+            "marsh-blazing-star",
+            "rough-blazing-star",
+            "cardinal-flower",
+            "hairy-beardtongue"
+          ]
+        },
+        { "role": "primary button", "weight": 3, "species": ["wild-bergamot", "oswego-tea"] },
+        {
+          "role": "primary daisy",
+          "weight": 3,
+          "species": [
             "orange-coneflower",
-            "virginia-mountain-mint",
-            "showy-goldenrod",
-            "smooth-aster",
-            "sky-blue-aster"
+            "new-england-aster",
+            "sky-blue-aster",
+            "heart-leaved-aster"
           ]
         },
         {
-          "role": "spring and early summer",
+          "role": "primary mound",
           "weight": 3,
+          "species": ["christmas-fern", "wild-geranium", "cinnamon-fern", "twoleaf-miterwort"]
+        },
+        {
+          "role": "primary umbel",
+          "weight": 3,
+          "species": ["swamp-milkweed", "butterfly-milkweed", "spotted-joe-pye"]
+        },
+        { "role": "companion umbel", "weight": 1, "species": ["golden-alexanders", "boneset"] },
+        {
+          "role": "companion spire",
+          "weight": 1,
+          "species": ["foxglove-beardtongue", "great-blue-lobelia", "blue-vervain"]
+        },
+        {
+          "role": "companion plume",
+          "weight": 1,
+          "species": ["showy-goldenrod", "zigzag-goldenrod"]
+        },
+        { "role": "companion screen", "weight": 1, "species": ["virginia-mountain-mint"] },
+        {
+          "role": "companion daisy",
+          "weight": 1,
           "species": [
-            "golden-alexanders",
-            "wild-columbine",
-            "foxglove-beardtongue",
-            "prairie-alumroot"
+            "smooth-aster",
+            "blackeyed-susan",
+            "lance-leaved-coreopsis",
+            "big-leaved-aster"
+          ]
+        },
+        {
+          "role": "filler mound",
+          "weight": 1,
+          "species": [
+            "woodland-phlox",
+            "wild-ginger",
+            "prairie-smoke",
+            "wild-strawberry",
+            "blue-flag-iris"
           ]
         }
       ],
-      "scatterSpecies": ["nodding-onion"],
+      "scatterSpecies": [
+        "rattlesnake-master",
+        "nodding-onion",
+        "michigan-lily",
+        "wild-columbine",
+        "solomons-seal",
+        "prairie-alumroot"
+      ],
       "shape": "ribbons"
     },
     "reasons": {
@@ -90,30 +132,12 @@
     "id": "part-sun-foundation",
     "name": "Part-sun foundation bed",
     "summary": "A bed along an east- or west-facing house wall that gets about half a day of sun. A low sedge carpets the ground, a few compact native shrubs give it shape all year, and woodland-edge flowers bloom from April to October. Everything stays below most window sills, so it frames the house instead of hiding it.",
-    "suits": {
-      "light": ["part"],
-      "moisture": ["medium"],
-      "textures": ["loam", "clay"]
-    },
-    "site": {
-      "sunHours": 4.5,
-      "moisture": "medium",
-      "texture": "loam",
-      "drainage": "moderate"
-    },
-    "bed": {
-      "width": 9.144,
-      "depth": 2.4384,
-      "shape": "strip",
-      "label": "Foundation bed"
-    },
+    "suits": { "light": ["part"], "moisture": ["medium"], "textures": ["loam", "clay"] },
+    "site": { "sunHours": 4.5, "moisture": "medium", "texture": "loam", "drainage": "moderate" },
+    "bed": { "width": 9.144, "depth": 2.4384, "shape": "strip", "label": "Foundation bed" },
     "maxHeight": 1.524,
     "layout": {
-      "fractions": {
-        "matrix": 0.45,
-        "drifts": 0.43,
-        "woody": 0.12
-      },
+      "fractions": { "matrix": 0.45, "drifts": 0.43, "woody": 0.12 },
       "matrixSpecies": ["pennsylvania-sedge", "fox-sedge"],
       "pools": [
         {
@@ -173,29 +197,11 @@
     "id": "dry-shade-side-yard",
     "name": "Shady side yard under trees",
     "summary": "For the dim, dry ground under big trees or along a shaded side of the house, where grass gives up. Woodland sedges make a soft green floor, and the few natives that cope with dry shade add spring and fall flowers. It asks for almost no care once it settles in, and it leaves room for tree roots.",
-    "suits": {
-      "light": ["shade"],
-      "moisture": ["dry", "medium"],
-      "textures": ["loam", "sand"]
-    },
-    "site": {
-      "sunHours": 2,
-      "moisture": "dry",
-      "texture": "loam",
-      "drainage": "well"
-    },
-    "bed": {
-      "width": 9.144,
-      "depth": 3.048,
-      "shape": "strip",
-      "label": "Shade bed"
-    },
+    "suits": { "light": ["shade"], "moisture": ["dry", "medium"], "textures": ["loam", "sand"] },
+    "site": { "sunHours": 2, "moisture": "dry", "texture": "loam", "drainage": "well" },
+    "bed": { "width": 9.144, "depth": 3.048, "shape": "strip", "label": "Shade bed" },
     "layout": {
-      "fractions": {
-        "matrix": 0.55,
-        "drifts": 0.45,
-        "woody": 0
-      },
+      "fractions": { "matrix": 0.55, "drifts": 0.45, "woody": 0 },
       "matrixSpecies": ["pennsylvania-sedge", "bristleleaf-sedge"],
       "pools": [
         {
@@ -239,24 +245,10 @@
       "moisture": ["wet", "medium"],
       "textures": ["clay", "loam"]
     },
-    "site": {
-      "sunHours": 7,
-      "moisture": "medium",
-      "texture": "clay",
-      "drainage": "poor"
-    },
-    "bed": {
-      "width": 7.3152,
-      "depth": 4.2672,
-      "shape": "basin",
-      "label": "Rain garden"
-    },
+    "site": { "sunHours": 7, "moisture": "medium", "texture": "clay", "drainage": "poor" },
+    "bed": { "width": 7.3152, "depth": 4.2672, "shape": "basin", "label": "Rain garden" },
     "layout": {
-      "fractions": {
-        "matrix": 0.45,
-        "drifts": 0.5,
-        "woody": 0.05
-      },
+      "fractions": { "matrix": 0.45, "drifts": 0.5, "woody": 0.05 },
       "matrixSpecies": ["fox-sedge", "grays-sedge", "tussock-sedge"],
       "pools": [
         {
@@ -284,11 +276,7 @@
             "golden-alexanders"
           ]
         },
-        {
-          "role": "shrub",
-          "weight": 1,
-          "species": ["winterberry"]
-        }
+        { "role": "shrub", "weight": 1, "species": ["winterberry"] }
       ],
       "scatterSpecies": ["michigan-lily"],
       "shape": "bands"
@@ -324,11 +312,7 @@
     "id": "salt-tolerant-hellstrip",
     "name": "Sidewalk and curb strip (hellstrip)",
     "summary": "For the hot, dry strip between the sidewalk and the street. Everything stays low, about 30 inches or less, so drivers and people backing out can see over it. The plan picks drought-tolerant natives and leaves out any the data says dislike road salt or are flagged toxic, since dogs and kids pass by. It is the toughest spot in a yard, and the plant list for it is still small.",
-    "suits": {
-      "light": ["full"],
-      "moisture": ["dry"],
-      "textures": ["loam", "sand"]
-    },
+    "suits": { "light": ["full"], "moisture": ["dry"], "textures": ["loam", "sand"] },
     "site": {
       "sunHours": 8,
       "moisture": "dry",
@@ -336,22 +320,13 @@
       "drainage": "well",
       "roadSalt": true
     },
-    "bed": {
-      "width": 9.144,
-      "depth": 1.8288,
-      "shape": "strip",
-      "label": "Curb strip"
-    },
+    "bed": { "width": 9.144, "depth": 1.8288, "shape": "strip", "label": "Curb strip" },
     "maxHeight": 0.762,
     "salt": true,
     "drought": true,
     "avoidToxic": true,
     "layout": {
-      "fractions": {
-        "matrix": 0.5,
-        "drifts": 0.5,
-        "woody": 0
-      },
+      "fractions": { "matrix": 0.5, "drifts": 0.5, "woody": 0 },
       "matrixSpecies": ["june-grass", "prairie-dropseed"],
       "pools": [
         {
@@ -392,29 +367,11 @@
     "id": "small-pollinator-patch",
     "name": "Small pollinator patch",
     "summary": "A 10 by 6 foot patch for renters, small yards or a corner of lawn. It holds a few kinds of easy, long-blooming natives in small groups so something is flowering from May to October. It costs little, fits in a weekend, and can be dug up and moved if you do.",
-    "suits": {
-      "light": ["full", "part"],
-      "moisture": ["medium"],
-      "textures": ["loam", "clay"]
-    },
-    "site": {
-      "sunHours": 7,
-      "moisture": "medium",
-      "texture": "loam",
-      "drainage": "moderate"
-    },
-    "bed": {
-      "width": 3.048,
-      "depth": 1.8288,
-      "shape": "rect",
-      "label": "Pollinator patch"
-    },
+    "suits": { "light": ["full", "part"], "moisture": ["medium"], "textures": ["loam", "clay"] },
+    "site": { "sunHours": 7, "moisture": "medium", "texture": "loam", "drainage": "moderate" },
+    "bed": { "width": 3.048, "depth": 1.8288, "shape": "rect", "label": "Pollinator patch" },
     "layout": {
-      "fractions": {
-        "matrix": 0.35,
-        "drifts": 0.65,
-        "woody": 0
-      },
+      "fractions": { "matrix": 0.35, "drifts": 0.65, "woody": 0 },
       "matrixSpecies": ["prairie-dropseed"],
       "pools": [
         {
@@ -479,6 +436,133 @@
     "notes": [
       "Leave the stems standing until spring.",
       "Not designed or endorsed by Piet Oudolf; Michigan natives only."
+    ]
+  },
+  {
+    "schema": "fstg.starter",
+    "version": 1,
+    "id": "prairie-border",
+    "name": "Prairie border (after Oudolf)",
+    "summary": "A winding seam of meadow grass meets blocks of flowers. Look for spires returning among the daisies and single stems stepping across the seam.",
+    "suits": { "light": ["full"], "moisture": ["medium"], "textures": ["loam"] },
+    "site": { "sunHours": 8, "moisture": "medium", "texture": "loam", "drainage": "moderate" },
+    "bed": { "width": 12.192, "depth": 9.144, "shape": "kidney", "label": "Front border" },
+    "layout": {
+      "fractions": { "matrix": 0.45, "drifts": 0.55, "woody": 0 },
+      "matrixSpecies": [
+        "prairie-dropseed",
+        "bottlebrush-grass",
+        "little-bluestem",
+        "fox-sedge",
+        "switchgrass",
+        "pennsylvania-sedge",
+        "june-grass",
+        "bristleleaf-sedge",
+        "tussock-sedge",
+        "canada-wildrye",
+        "soft-rush",
+        "grays-sedge",
+        "bluejoint",
+        "sensitive-fern"
+      ],
+      "pools": [
+        {
+          "role": "primary spire",
+          "weight": 3,
+          "species": [
+            "culvers-root",
+            "marsh-blazing-star",
+            "rough-blazing-star",
+            "cardinal-flower",
+            "hairy-beardtongue"
+          ]
+        },
+        { "role": "primary button", "weight": 3, "species": ["wild-bergamot", "oswego-tea"] },
+        {
+          "role": "primary daisy",
+          "weight": 3,
+          "species": [
+            "orange-coneflower",
+            "new-england-aster",
+            "sky-blue-aster",
+            "heart-leaved-aster"
+          ]
+        },
+        {
+          "role": "primary mound",
+          "weight": 3,
+          "species": ["christmas-fern", "wild-geranium", "cinnamon-fern", "twoleaf-miterwort"]
+        },
+        {
+          "role": "primary umbel",
+          "weight": 3,
+          "species": ["swamp-milkweed", "butterfly-milkweed", "spotted-joe-pye"]
+        },
+        { "role": "companion umbel", "weight": 1, "species": ["golden-alexanders", "boneset"] },
+        {
+          "role": "companion spire",
+          "weight": 1,
+          "species": ["foxglove-beardtongue", "great-blue-lobelia", "blue-vervain"]
+        },
+        {
+          "role": "companion plume",
+          "weight": 1,
+          "species": ["showy-goldenrod", "zigzag-goldenrod"]
+        },
+        { "role": "companion screen", "weight": 1, "species": ["virginia-mountain-mint"] },
+        {
+          "role": "companion daisy",
+          "weight": 1,
+          "species": [
+            "smooth-aster",
+            "blackeyed-susan",
+            "lance-leaved-coreopsis",
+            "big-leaved-aster"
+          ]
+        },
+        {
+          "role": "filler mound",
+          "weight": 1,
+          "species": [
+            "woodland-phlox",
+            "wild-ginger",
+            "prairie-smoke",
+            "wild-strawberry",
+            "blue-flag-iris"
+          ]
+        }
+      ],
+      "scatterSpecies": [
+        "rattlesnake-master",
+        "nodding-onion",
+        "michigan-lily",
+        "wild-columbine",
+        "solomons-seal",
+        "prairie-alumroot"
+      ],
+      "shape": "ribbons"
+    },
+    "reasons": {
+      "prairie-dropseed": "The fine, fountain-shaped grass that every drift floats in; it smells faintly of popcorn in late summer and stands up through snow.",
+      "fox-sedge": "A tough sedge for the matrix if the ground stays damp after rain.",
+      "rattlesnake-master": "Spiky blue-grey leaves and round white flower balls give the border a sculptural backbone.",
+      "culvers-root": "Tall white candles in July that bees cover; good for the back of the border.",
+      "new-england-aster": "Purple daisies in September and October, the last big feed for migrating monarchs.",
+      "wild-bergamot": "Lavender pom-poms in midsummer, loved by bumblebees, with a minty scent.",
+      "orange-coneflower": "Long-lasting gold daisies that bridge summer into fall.",
+      "virginia-mountain-mint": "Silvery bracts that read from the street and pull in more pollinators than almost anything.",
+      "showy-goldenrod": "Upright gold plumes in fall; it stays in a clump rather than running.",
+      "smooth-aster": "Clean blue-green leaves and sky-blue fall flowers at the front of the border.",
+      "sky-blue-aster": "Clear blue asters for late color on drier spots.",
+      "golden-alexanders": "Yellow umbels in May, the first color of the year and a swallowtail host.",
+      "wild-columbine": "Red and yellow bells for early hummingbirds.",
+      "foxglove-beardtongue": "White spires in early June that fill the gap before summer flowers.",
+      "prairie-alumroot": "A neat, low edging plant with wiry flower stalks.",
+      "nodding-onion": "Dotted through the grass for pink nodding heads in July."
+    },
+    "notes": [
+      "Plant in spring or early fall. Water weekly for the first summer, then only in long droughts.",
+      "Leave stems standing over winter and cut back in April."
     ]
   }
 ]

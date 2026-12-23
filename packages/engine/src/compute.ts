@@ -187,7 +187,9 @@ export function compute(p: Project, packCtx: EngineContext): Computed {
     const density = m.density ?? 1 / (s.spacing * s.spacing);
     const a = area(shape);
     const grown = buffer(shape, K.SCATTER_TOL);
-    const nScatter = points.filter((q) => contains(grown, q.at)).length;
+    const nScatter = points.filter(
+      (q) => ctx.species[q.speciesId]?.unit !== 'bulb' && contains(grown, q.at),
+    ).length;
     const count = Math.max(0, roundHalfEven(a * density) - nScatter);
     matrix.push({
       index,

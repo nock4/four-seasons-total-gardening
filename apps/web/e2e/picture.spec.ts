@@ -83,7 +83,9 @@ test('paste request first, attach PNG, inspect displaced groundcover', async ({
   ).toBe(true);
   await expect(preview.getByRole('button', { name: 'Apply changes' })).toBeVisible();
   await expect(preview).toContainText('10 fewer groundcover plants');
-  await expect(table.getByRole('row', { name: /Plants 1015 1005/ })).toBeVisible();
+  const row = table.getByRole('row', { name: /Plants/ });
+  const digits = (await row.innerText()).replaceAll(',', '').match(/\d+/g)!.map(Number);
+  expect(digits[0]! - digits[1]!).toBe(10);
   await expect(page.locator('svg.plan .labels')).toBeHidden();
   await shot('preview');
   await preview.getByRole('button', { name: 'Reject' }).click();

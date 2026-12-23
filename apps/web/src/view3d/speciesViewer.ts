@@ -15,7 +15,8 @@ scene.add(sun, new T.AmbientLight(0xffffff, 2.25));
 const select = document.createElement('select');
 select.setAttribute('aria-label', 'Species');
 root.append(select);
-for (const id of Object.keys(habits)) select.add(new Option(id, id));
+for (const id of new Set([...Object.keys(habits), 'rattlesnake-master', 'marsh-blazing-star']))
+  select.add(new Option(id, id));
 function draw() {
   const s = species.find((x) => x.id === select.value)!;
   const sheet = document.createElement('section');
@@ -30,7 +31,7 @@ function draw() {
   sheet.append(title);
   const bloom = s.bloom.months.includes(7) ? 7 : (s.bloom.months[0] ?? 7);
   for (const month of new Set([bloom, 7, 1])) {
-    const model = specimen(s, month, h, w)!;
+    const model = specimen(s, month, h, w, false, 1, true)!;
     scene.add(model);
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;gap:4px';

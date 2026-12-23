@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Species, Vec2 } from '@fstg/schemas';
 import { bbox, contains, createRng, shapeOf } from '@fstg/engine';
 import { seasonLook, type Quality, type Season } from './look';
+import { meadowPreview } from './preview';
 import { bladeColour } from './habits';
 
 const BLADES = 13;
@@ -20,9 +21,13 @@ const tufts = new Map<string, THREE.BufferGeometry>();
  * Vertex colours run dark at the base to light at the tip; normals lean up so the carpet
  * reads light and soft rather than as dark cards.
  */
-export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeometry {
+export function grassTuftGeometry(
+  shoots = 1,
+  heads = false,
+  fountain = false,
+): THREE.BufferGeometry {
   const blades = Math.max(3, Math.round(BLADES * shoots));
-  const key = `${blades}:${heads}`;
+  const key = `${blades}:${heads}:${fountain}`;
   const cached = tufts.get(key);
   if (cached) return cached;
   const pos: number[] = [];
@@ -33,9 +38,10 @@ export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeomet
   for (let b = 0; b < blades; b++) {
     const a = (b / blades) * Math.PI * 2 + rng.range(-0.3, 0.3);
     const head = heads && b % 5 === 0;
-    const lean = head ? 0.14 : 0.35 + rng.next() * 0.34;
-    const h = head ? 1 : 0.5 + rng.next() * 0.28;
-    const w = 0.006 + rng.next() * 0.008;
+    const upright = fountain && !head && b % 4 === 0;
+    const lean = upright ? 0.18 + rng.next() * 0.12 : head ? 0.14 : 0.35 + rng.next() * 0.34;
+    const h = upright ? 0.89 + rng.next() * 0.1 : head ? 1 : 0.5 + rng.next() * 0.28;
+    const w = (0.004 + rng.next() * 0.006) * (fountain ? 0.42 : 1);
     const dx = Math.cos(a);
     const dz = Math.sin(a);
     const px = -dz; // blade width direction
@@ -44,7 +50,11 @@ export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeomet
     for (let i = 0; i <= SEGS; i++) {
       const t = i / SEGS;
       const out = lean * t * t; // arching curve
-      const y = h * (t - (head ? 0.04 : 0.84 * lean) * t ** 3);
+      // Estimate the leaf crown separately from the pack's flowering height.
+      const y =
+        fountain && !head
+          ? (upright ? 0.66 : 0.54 + h * 0.12) * (1 - (1 - t * (1 + lean)) ** 2)
+          : h * (t - (head ? 0.04 : 0.84 * lean) * t ** 3);
       const ww = head ? (i === SEGS - 1 ? 0.004 : 0.0016) : w * (1 - t * 0.94);
       const r0 = 0.03 + (b % 3) * 0.03;
       const cx = dx * (r0 + out);
@@ -64,6 +74,70 @@ export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeomet
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx);
+  g.userData.shared = true;
+  tufts.set(key, g);
+  return g;
+}
+
+export function fineTuftGeometry(
+  shoots = 1,
+  heads = false,
+  fountain = false,
+  quality: Quality['name'] = 'low',
+): THREE.BufferGeometry {
+  const density = quality === 'high' ? 184 : quality === 'medium' ? 56 : BLADES;
+  const steps = quality === 'high' ? 6 : SEGS;
+  const blades = Math.max(3, Math.round(density * shoots));
+  const key = `fine:${blades}:${heads}:${fountain}:${steps}`;
+  const cached = tufts.get(key);
+  if (cached) return cached;
+  const pos: number[] = [];
+  const col: number[] = [];
+  const nor: number[] = [];
+  const idx: number[] = [];
+  const rng = createRng(7);
+  for (let b = 0; b < blades; b++) {
+    const a = (b / blades) * Math.PI * 2 + rng.range(-0.3, 0.3);
+    const head = heads && b % Math.max(5, Math.ceil(blades / 14)) === 0;
+    const reach = Math.sqrt(rng.next());
+    const lean = head ? 0.14 : 0.92 * reach;
+    const h = head ? 1 : rng.range(0.83, 1) * (fountain ? 0.66 : 1);
+    // Half-width in crown units. A mature 76 cm fountain has 1–2 mm blades.
+    const w = rng.range(0.00075, 0.0013);
+    const dx = Math.cos(a);
+    const dz = Math.sin(a);
+    const px = -dz; // blade width direction
+    const pz = dx;
+    const base = pos.length / 3;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const out = lean * (0.14 * t + 0.86 * t * t);
+      const y = head ? t : h * (1 - (1 - t * (1 + lean)) ** 2);
+      const ww = head ? 0.001 : w * (1 - t ** 2);
+      const r0 = 0.03 + (b % 3) * 0.03;
+      const cx = dx * (r0 + out);
+      const cz = dz * (r0 + out);
+      pos.push(cx - px * ww, y, cz - pz * ww, cx + px * ww, y, cz + pz * ww);
+      const shade = head && i >= steps - 1 ? 2.3 : 0.28 + 1.55 * t;
+      const sunlit = shade * (1 + 0.32 * t);
+      col.push(sunlit, shade, shade, sunlit, shade, shade);
+      const ny = 0.85;
+      nor.push(dx * 0.4, ny, dz * 0.4, dx * 0.4, ny, dz * 0.4);
+      if (i < steps) {
+        const r = base + i * 2;
+        idx.push(r, r + 1, r + 2, r + 1, r + 3, r + 2);
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute(
+    'thin',
+    new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3).fill(1), 1),
+  );
   g.setIndex(idx);
   g.userData.shared = true;
   tufts.set(key, g);
@@ -104,14 +178,21 @@ export function buildCarpet(a: {
   const up = new THREE.Vector3(0, 1, 0);
   const tints: number[] = [];
   const look = seasonLook(a.species, a.season);
+  const fine = a.species.id === 'prairie-dropseed';
+  const green = fine && (a.season === 'summer' || look.inBloom);
   const h = a.height * look.height;
   for (let y = y0 + spacing / 2; y < y1; y += spacing)
     for (let x = x0 + spacing / 2; x < x1; x += spacing) {
-      const p: Vec2 = [x + rng.range(-0.45, 0.45) * spacing, y + rng.range(-0.45, 0.45) * spacing];
+      const jitter = fine ? 0.61 : 0.45;
+      const p: Vec2 = [
+        x + rng.range(-jitter, jitter) * spacing,
+        y + rng.range(-jitter, jitter) * spacing,
+      ];
       if (!contains(shape, p) || a.exclude.some((e) => contains(e, p))) continue;
-      const hh = h * (0.7 + rng.next() * 0.5) * (a.species.id === 'prairie-dropseed' ? 0.74 : 1);
+      const hh = h * (fine ? rng.range(0.85, 1) : rng.range(0.7, 1.2));
       const wide =
-        (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) * (0.8 + rng.next() * 0.4);
+        (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) *
+        (fine ? rng.range(0.92, 1.08) : rng.range(0.8, 1.2));
       tints.push(0.88 + rng.next() * 0.24);
       q.setFromAxisAngle(up, rng.next() * Math.PI * 2);
       mats.push(
@@ -125,13 +206,19 @@ export function buildCarpet(a: {
     }
   if (!mats.length) return null;
   const material = new THREE.MeshStandardMaterial({
-    color: carpetColour(a.species, a.season),
+    name: 'grass',
+    color: green && !meadowPreview ? '#a2b960' : carpetColour(a.species, a.season),
     vertexColors: true,
     roughness: 0.92,
     side: THREE.DoubleSide,
   });
   const im = new THREE.InstancedMesh(
-    grassTuftGeometry(a.growth?.shoots, look.heads || look.inBloom),
+    (meadowPreview ? fineTuftGeometry : grassTuftGeometry)(
+      a.growth?.shoots,
+      fine ? look.inBloom || look.standing : look.heads || look.inBloom,
+      fine,
+      a.quality.name,
+    ),
     material,
     mats.length,
   );
@@ -153,30 +240,39 @@ export function buildCarpet(a: {
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      for (let i = 0; i < 90; i++) {
+      const straw = a.season === 'winter';
+      for (let i = 0; i < (straw ? 23 : 150); i++) {
         const x = rng.range(6, 250),
-          y = rng.range(95, 205);
+          y = rng.range(green ? 108 : 95, 205);
         ctx.beginPath();
         ctx.moveTo(128 + rng.range(-30, 30), 256);
-        ctx.quadraticCurveTo(128, rng.range(65, 160), x, y);
-        ctx.lineWidth = rng.range(1, 3);
-        ctx.strokeStyle = material.color.getStyle();
+        ctx.quadraticCurveTo(128, green ? rng.range(55, 104) : rng.range(65, 160), x, y);
+        ctx.lineWidth = rng.range(0.65, green ? 1.1 : straw ? 1.3 : 2);
+        ctx.strokeStyle =
+          green && !meadowPreview
+            ? ['#84944b', '#b5bf7a', '#708443', '#d0ce87'][i % 4]!
+            : green
+              ? material.color
+                  .clone()
+                  .multiplyScalar(0.74 + (i % 4) * 0.29)
+                  .getStyle()
+              : material.color.getStyle();
         ctx.stroke();
       }
-      if (a.species.id === 'prairie-dropseed' && (look.heads || look.inBloom))
-        for (let j = 0; j < 9; j++) {
+      if (fine && (look.standing || look.inBloom))
+        for (let j = 0; j < (straw ? 6 : 12); j++) {
           const x = rng.range(44, 212),
             y = rng.range(10, 83);
           ctx.beginPath();
           ctx.moveTo(128, 240);
           ctx.lineTo(x, y);
-          ctx.lineWidth = 0.65;
+          ctx.lineWidth = 0.8;
           ctx.strokeStyle = look.tint;
           ctx.stroke();
-          for (let k = 0; k < 34; k++) {
+          for (let k = 0; k < 42; k++) {
             const t = rng.next();
             ctx.fillStyle = look.flower ?? look.tint;
-            ctx.fillRect(x + (128 - x) * 0.23 * t + rng.range(-14, 14) * t, y + 44 * t, 1.5, 2.6);
+            ctx.fillRect(x + (128 - x) * 0.23 * t + rng.range(-14, 14) * t, y + 44 * t, 1, 1.8);
           }
         }
       const sprayCanvas = canvas.cloneNode() as HTMLCanvasElement;
@@ -185,7 +281,7 @@ export function buildCarpet(a: {
       map.colorSpace = THREE.SRGBColorSpace;
       map.userData.meadow = true;
       const veil = new THREE.InstancedMesh(
-        new THREE.PlaneGeometry(1.25, 1).translate(0, 0.5, 0),
+        new THREE.PlaneGeometry(1.46, 1.12).translate(0, 0.56, 0),
         new THREE.MeshBasicMaterial({
           name: 'seed-spray',
           map,
@@ -201,11 +297,11 @@ export function buildCarpet(a: {
       // already handle grass selection and yield to flowers just behind them.
       veil.raycast = () => undefined;
       im.add(veil);
-      if (a.season === 'summer' && a.species.id === 'prairie-dropseed') {
+      if (green) {
         // Low, drooping skirt, opaque at the crown and cut through at the tips.
         // A pitched cross catches the overhead view as well as the eye-level walk.
         ctx.clearRect(0, 0, 256, 256);
-        for (let i = 0; i < 390; i++) {
+        for (let i = 0; i < 210; i++) {
           const dx = rng.range(-125, 125);
           ctx.beginPath();
           ctx.moveTo(128 + rng.range(-42, 42), 256);
@@ -216,8 +312,12 @@ export function buildCarpet(a: {
             Math.abs(dx) * 1.05 + rng.range(14, 94),
           );
           ctx.strokeStyle =
-            '#' + new THREE.Color(look.tint).multiplyScalar(0.65 + (i % 4) * 0.24).getHexString();
-          ctx.lineWidth = rng.range(1, 5);
+            '#' +
+            material.color
+              .clone()
+              .multiplyScalar(0.65 + (i % 4) * 0.24)
+              .getHexString();
+          ctx.lineWidth = rng.range(0.6, 1.3);
           ctx.stroke();
         }
         // The left tile is also the static shadow caster. Keep the camera LOD
@@ -237,8 +337,13 @@ export function buildCarpet(a: {
             blades.beginPath();
             blades.moveTo(root, 512);
             blades.quadraticCurveTo(768 + dx * 0.42, bend, 768 + dx, tip);
-            blades.quadraticCurveTo(768 + dx * 0.42 + detail.range(2, 6), bend + 5, root + 5, 512);
-            blades.fillStyle = ['#899b47', '#627632', '#a1ac55', '#535f30'][i % 4]!;
+            blades.quadraticCurveTo(768 + dx * 0.42 + detail.range(1, 3), bend + 2, root + 3, 512);
+            blades.fillStyle = !meadowPreview
+              ? ['#adc263', '#819743', '#c2cf74', '#657a31'][i % 4]!
+              : material.color
+                  .clone()
+                  .multiplyScalar(0.63 + (i % 4) * 0.32)
+                  .getStyle();
             blades.fill();
           }
         }
@@ -251,7 +356,8 @@ export function buildCarpet(a: {
           new THREE.MeshLambertMaterial({
             name: 'basal-grass',
             map: basal,
-            alphaTest: 0.36,
+            alphaToCoverage: a.quality.antialias,
+            alphaTest: 0.22,
             side: THREE.DoubleSide,
           }),
           mats.length * 3,

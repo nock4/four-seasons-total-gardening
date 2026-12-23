@@ -47,7 +47,7 @@ it('sends identical drawing operations and caption with a visible aerial, addres
 });
 it('cites records, bins real plants and counts only recorded bloom', () => {
   const r = designReview(s, ctx);
-  expect(r.layers).toHaveLength(3);
+  expect(r.layers).toHaveLength(4);
   expect(r.open.unassignedM2).toBeGreaterThan(0);
   expect(r.layers[0]?.fields).toContain('height');
   expect(r.issues.length).toBe(s.report.issues.length);

@@ -244,35 +244,60 @@ describe('3D layer (pass 1C)', () => {
     expect(lods.filter((n) => n === `plant:${vine.id}`)).toEqual([]);
   });
 
-  it('grass and sedge matrix fills draw as a closed carpet at species height', () => {
-    const sedge = species.find((x) => x.form.kind === 'sedge')!;
-    const p = structuredClone(project);
-    p.planting.matrix = [
-      {
-        id: 'mx-t',
-        speciesId: sedge.id,
-        polygon: [
-          [0, 0],
-          [6, 0],
-          [6, 4],
-          [0, 4],
-        ],
-      },
-    ];
-    const { group, stats } = buildYard(p, species, objects, {
-      createPlant: stub,
-      quality: QUALITY.low,
-    });
-    expect(stats.carpets).toBe(1);
-    const carpet = group.getObjectByName(`carpet:${sedge.id}`) as THREE.InstancedMesh;
-    expect(carpet.count).toBeGreaterThan(24 / (sedge.size.spacing * sedge.size.spacing) / 2);
-    expect(carpet.count).toBeLessThanOrEqual(CARPET_MAX.low);
-    const box = new THREE.Box3().setFromObject(carpet);
-    const h = plantHeight(sedge, 'year3');
-    expect(box.max.y).toBeGreaterThan(h * 0.8);
-    expect(box.max.y).toBeLessThan(h * 1.25);
-    expect((carpet.userData.picks as PickInfo[])[0]!.itemId).toBe('mx-t');
-  });
+  it.each(['sedge', 'prairie-dropseed'])(
+    '%s matrix fills draw as a closed carpet at species height',
+    (id) => {
+      const sedge = species.find((x) => (id === 'sedge' ? x.form.kind === 'sedge' : x.id === id))!;
+      const p = structuredClone(project);
+      p.planting.matrix = [
+        {
+          id: 'mx-t',
+          speciesId: sedge.id,
+          polygon: [
+            [0, 0],
+            [6, 0],
+            [6, 4],
+            [0, 4],
+          ],
+        },
+      ];
+      const { group, stats } = buildYard(p, species, objects, {
+        createPlant: stub,
+        quality: QUALITY.low,
+      });
+      expect(stats.carpets).toBe(1);
+      function greenShare(scene: THREE.Group) {
+        const base = scene.children.find((o) => o.userData.pick?.itemId === 'mx-t') as THREE.Mesh<
+          THREE.BufferGeometry,
+          THREE.MeshStandardMaterial
+        >;
+        const pixels = (base.material.map as THREE.DataTexture).image.data as Uint8Array;
+        let green = 0;
+        for (let i = 0; i < pixels.length; i += 4) if (pixels[i + 1]! > pixels[i]!) green++;
+        return (4 * green) / pixels.length;
+      }
+      expect(greenShare(group)).toBe(1);
+      const share = (age: 'year1' | 'year2') =>
+        greenShare(
+          buildYard(p, species, objects, { createPlant: stub, quality: QUALITY.low, age }).group,
+        );
+      expect(share('year1')).toBe(0);
+      expect(share('year2')).toBeCloseTo(0.45, 1);
+      const carpet = group.getObjectByName(`carpet:${sedge.id}`) as THREE.InstancedMesh;
+      expect(carpet.count).toBeGreaterThan(24 / (sedge.size.spacing * sedge.size.spacing) / 2);
+      expect(carpet.count).toBeLessThanOrEqual(CARPET_MAX.low);
+      const box = new THREE.Box3().setFromObject(carpet);
+      const h = plantHeight(sedge, 'year3') * seasonLook(sedge, 'summer').height;
+      if (sedge.id === 'prairie-dropseed') {
+        expect(box.max.y).toBeGreaterThan(h * 0.55);
+        expect(box.max.y).toBeLessThan(h * 0.67);
+      } else {
+        expect(box.max.y).toBeGreaterThan(h * 0.8);
+        expect(box.max.y).toBeLessThan(h * 1.25);
+      }
+      expect((carpet.userData.picks as PickInfo[])[0]!.itemId).toBe('mx-t');
+    },
+  );
 
   it('nearestEdge gives an outward normal', () => {
     const sq: [number, number][] = [

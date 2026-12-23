@@ -1,3 +1,4 @@
+import { clearBend } from './plan';
 /**
  * UX-2 desktop direct manipulation at 1440x900 and 1280x800: hover outlines, click
  * priority, Cmd-click deep select and click cycling, Shift-click, marquee, drag-moving every
@@ -111,6 +112,7 @@ async function openDemo(page: Page) {
   await run(
     page,
     [
+      ...clearBend((await project(page)).planting),
       {
         type: 'placeObject',
         object: { id: 'bench-t', typeId: 'bench', at: [16, 11], rotation: 0 },

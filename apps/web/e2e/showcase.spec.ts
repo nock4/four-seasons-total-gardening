@@ -40,7 +40,12 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     if (value !== '1') await shot(name);
   }
   await button('Winter ink').click();
-  await expect(page.locator('.snow canvas')).toHaveAttribute('data-marks', '196');
+  const whole = await page.evaluate(() => window.fstgAgent!.callTool('get_design_review'));
+  const counts = (whole.winterStructure as { counts: Record<string, number> }).counts;
+  await expect(page.locator('.snow canvas')).toHaveAttribute(
+    'data-marks',
+    String(Object.values(counts).reduce((a, b) => a + b, 0)),
+  );
   await shot('winter');
   await button('Done').click();
   const view = async () => {

@@ -92,3 +92,15 @@ export async function pickTool(page: Page, t: string, phone: boolean): Promise<v
   }
   await page.locator(`[data-tool="${t}"]`).first().click();
 }
+
+// Direct editing fixtures use the patio bend as empty ground for their bench and test bed.
+export function clearBend(pl: {
+  beds: { id: string }[];
+  scatter: { id: string }[];
+  drifts: { id: string }[];
+  matrix: { id: string }[];
+}) {
+  return [...pl.scatter, ...pl.drifts, ...pl.matrix, ...pl.beds]
+    .filter((d) => d.id === 'bend' || d.id.startsWith('bend.'))
+    .map(({ id }) => ({ type: 'removeItem', id }));
+}

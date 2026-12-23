@@ -6,7 +6,7 @@ test('every plan has a loaded picture and its preview uses rounded dimensions', 
   await page.goto('/');
   await page.getByText('Pick a ready-made plan').click();
   const cards = page.locator('.starter-card');
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(8);
   for (const card of await cards.all()) {
     const img = card.locator('img');
     await expect(img).toHaveAttribute('alt', /\S/);

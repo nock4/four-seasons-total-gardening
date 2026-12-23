@@ -34,6 +34,9 @@ import { siteRegion } from './compute';
 import { K } from './constants';
 import { objectFootprint } from './objects';
 import { createRng, hashString, type Rng } from './rng';
+import { plantIsland } from './islands';
+export { prairieIslands } from './islands';
+import { weave } from './naturalistic';
 import type { EngineContext, SpeciesTraits } from './traits';
 
 export type Level = 'low' | 'medium' | 'high';
@@ -869,6 +872,50 @@ export function planStyle(
       return;
     }
     const cond = conditionsAt(p, pointOnSurface(usable));
+    if (
+      (style.id === 'naturalistic-matrix' || style.id === 'starter.prairie-matrix') &&
+      Math.abs(usableArea - area(shapeOf(bed.polygon))) < 0.001
+    ) {
+      const island = plantIsland(
+        ctx,
+        bed.polygon,
+        pre,
+        bedId.startsWith('island-')
+          ? bedId.endsWith('-grass')
+          : p.planting.beds.indexOf(bed) % 2 === 0,
+        rng,
+        (id) => {
+          const s = ctx.species[id];
+          return (
+            !!s?.regionNative &&
+            allowedBy(o, s) &&
+            fitsHere(s, cond) &&
+            soilOk(s, cond) &&
+            sightOk(p, s, usable)
+          );
+        },
+      );
+      if (island.length) {
+        cmds.push(...island);
+        return;
+      }
+    }
+    if (style.id === 'naturalistic-matrix' || style.id === 'starter.prairie-border') {
+      const plan = weave(ctx, style, bed.polygon, usable, pre, rng, (id, at) => {
+        const s = ctx.species[id];
+        const c = at ? conditionsAt(p, at) : cond;
+        return (
+          !!s?.regionNative &&
+          allowedBy(o, s) &&
+          fitsHere(s, c) &&
+          soilOk(s, c) &&
+          (at !== undefined || sightOk(p, s, usable))
+        );
+      });
+      if (!plan.length) notes.push(`${bed.label ?? bedId}: no matching matrix grass or sedge`);
+      cmds.push(...plan);
+      return;
+    }
     // option filters; with strictSoil the soil must fit as well as light and water
     const ok = (s: SpeciesTraits) => allowedBy(o, s) && (!o.strictSoil || soilOk(s, cond));
     // plants made for exactly this moisture rank up (starter plans)

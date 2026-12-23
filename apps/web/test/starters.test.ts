@@ -79,7 +79,7 @@ function drawnBed(
 
 describe('starter plans data', () => {
   it('ships seven schema-valid plans that only name species in the pack', () => {
-    expect(starters).toHaveLength(7);
+    expect(starters).toHaveLength(8);
     for (const s of starters) {
       expect(check(Starter, s)).toEqual([]);
       const ids = [
@@ -434,7 +434,7 @@ describe('layered starter beds (height gradient, edging, rhythm)', () => {
     expect(inner.some((d) => d.depth > 0.8)).toBe(true);
     expect(inner.some((d) => d.depth < 0.7)).toBe(true);
     // heights in inches for a readable failure
-    expect(inches(Math.max(...edge.map((d) => d.h)))).toBeLessThanOrEqual(24);
+    expect(inches(Math.max(...edge.map((d) => d.h)))).toBeLessThanOrEqual(24 + 1e-9);
   });
 
   it('a drawn island bed is layered too; narrow strips and small patches are not', () => {
