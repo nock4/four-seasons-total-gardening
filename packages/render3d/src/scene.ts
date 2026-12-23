@@ -1,4 +1,5 @@
 import { meadowPreview } from './preview';
+import { fields, type FieldLight, type Patch } from './field';
 /**
  * Build a three.js scene graph from an FSTG project. Plan x -> X, plan y -> Z, Y up.
  *
@@ -87,6 +88,7 @@ export interface ExtraModels {
 }
 
 export interface BuildOptions {
+  field?: FieldLight;
   createPlant: PlantFactory;
   season?: Season;
   age?: Age;
@@ -131,7 +133,13 @@ export function countTriangles(o: THREE.Object3D): number {
     if (g && (m as THREE.Mesh).visible !== false) {
       const tri = (g.index ? g.index.count : (g.attributes.position?.count ?? 0)) / 3;
       const im = m as THREE.InstancedMesh;
-      n += im.isInstancedMesh ? tri * im.count : tri;
+      n +=
+        tri *
+        (im.isInstancedMesh
+          ? im.count
+          : g instanceof THREE.InstancedBufferGeometry
+            ? g.instanceCount
+            : 1);
     }
     for (const c of m.children) visit(c);
   };
@@ -892,7 +900,9 @@ export function buildYard(
     const rng = createRng(seed);
     const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
     const rot = rng.next() * Math.PI * 2;
-    const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : 0.5));
+    // A bare stalk no longer shades the footprint of its summer leaves.
+    const dormant = opts.field && season === 'winter' && !seasonLook(s, season).leaf;
+    const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : dormant ? 0.15 : 0.5));
     contacts.push(
       new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(at[0], 0.023, at[1]),
     );
@@ -977,6 +987,23 @@ export function buildYard(
   };
   const sp = (id: string) => byId.get(id);
   const H = (s: Species) => plantHeight(s, age);
+  const patches: Patch[] = [];
+  // Fallen straw carries through openings in established stands. Keep the
+  // ground pickable, without planting new roots inside the forb drifts.
+  const straw = new Map<string, ReturnType<typeof mulch>>();
+  const fieldGround = (s: Species) => {
+    if (!opts.field || season !== 'winter' || opts.snow || age === 'year1' || age === 'year2')
+      return soil;
+    const look = seasonLook(s, season);
+    if (!look.standing) return soil;
+    if (!straw.has(look.tint)) {
+      const litter = mulch(look.tint);
+      // Approximate light scattered back through dry stems under the canopy.
+      litter.emissive.copy(litter.color).multiplyScalar(0.24);
+      straw.set(look.tint, litter);
+    }
+    return straw.get(look.tint)!;
+  };
 
   for (const d of project.planting.drifts) {
     const s = sp(d.speciesId);
@@ -1007,7 +1034,7 @@ export function buildYard(
     // Scatter only the visible crowns across internal seams. Keep roots in
     // the plan and never move a crown out onto the path.
     const island = project.planting.beds.find((b) => d.id.startsWith(b.id + '.tile'));
-    if (island) {
+    if (island && !opts.field) {
       const inside = shapeOf(island.polygon),
         patch = shapeOf(d.polygon),
         rng = createRng(seed + 37);
@@ -1033,6 +1060,11 @@ export function buildYard(
       group.add(pick(extra, info));
       extrasUsed.push(`drift:${d.id}`);
       drawn += pts.length;
+      continue;
+    }
+    if (opts.field && island && isCarpetSpecies(s) && !seasonLook(s, season).litter && pts.length) {
+      patches.push({ id: d.id, polygon: d.polygon, species: s, points: pts, exclude: [] });
+      group.add(pick(flatShape(d.polygon, 0.019, fieldGround(s)), info));
       continue;
     }
     pts.forEach((p, i) => {
@@ -1062,13 +1094,23 @@ export function buildYard(
       continue;
     }
     // Tint the existing ground mesh without another layer or draw.
-    let ground = soil;
+    let ground = isCarpetSpecies(s) ? fieldGround(s) : soil;
     if (isCarpetSpecies(s) && age !== 'year1' && (season === 'summer' || season === 'september')) {
       const cover = age === 'year2' ? stock.year2.areaShare : 1;
       undergrowth ??= mulch(colours.bed, cover);
       ground = undergrowth;
     }
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
+    if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season).litter) {
+      const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
+      const points = samplePositions(m.polygon, spacing, CARPET_MAX[q.name], seed).filter(
+        (p) => !driftShapes.some((t) => contains(t, p)),
+      );
+      if (points.length) {
+        patches.push({ id: m.id, polygon: m.polygon, species: s, points, exclude: driftShapes });
+        continue;
+      }
+    }
     // Individual dropseed specimens use the habit card. A matrix needs the
     // overlapping fine blades and spray of the continuous carpet instead.
     if (
@@ -1103,6 +1145,14 @@ export function buildYard(
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
   }
+  if (opts.field)
+    fields(patches, age, season, q.name, opts.field).forEach((mesh, i) => {
+      const patch = patches[i]!;
+      group.add(pick(mesh, { kind: 'plant', itemId: patch.id, speciesId: patch.species.id }));
+      drawn += patch.points.length;
+      triangles += countTriangles(mesh);
+      carpets++;
+    });
   for (const sc of project.planting.scatter) {
     const s = sp(sc.speciesId);
     if (!s) continue;

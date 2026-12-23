@@ -107,6 +107,9 @@ export class Viewer {
     this.lastInput = performance.now();
   };
   private golden = false;
+  private readonly field = !['off', 'fine'].includes(
+    new URLSearchParams(location.search).get('meadow') ?? '',
+  );
   private refreshes = 0;
   private shadowTris = 0;
   private gain = { value: 0 };
@@ -223,6 +226,10 @@ export class Viewer {
     this.sunDir = dir;
     this.placeSun();
   }
+  private updateFill() {
+    this.hemi.intensity =
+      2.12 - this.gain.value * (this.field && this.mode === 'walk' ? 0.32 : 1.42);
+  }
   private placeSun() {
     const { cx, cz, r } = this.sunFrame;
     const d = this.sunDir ?? previewSun(MONTH[this.look.season], this.golden);
@@ -235,7 +242,7 @@ export class Viewer {
     this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 4.1;
     this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#e9edff'), warm);
     this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d3c6b6'), warm);
-    this.hemi.intensity = 2.12 - warm * 1.42;
+    this.updateFill();
     this.haze.color.set('#deebf5').lerp(new THREE.Color('#ffce98'), warm);
     this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
@@ -284,6 +291,8 @@ export class Viewer {
     if (m === this.mode) return;
     this.wake();
     this.mode = m;
+    // A camera change affects fill, not the cached sun shadow map.
+    this.updateFill();
     this.orbit.enabled = m === 'orbit';
     if (m === 'showcase') {
       const edge = this.project?.site.hardscape.find((p) => p.id === 'meadow')?.polygon;
@@ -384,6 +393,9 @@ export class Viewer {
     const t0 = performance.now();
     const built = buildYard(p, this.opts.species, this.opts.objectTypes, {
       createPlant: cachedPlant,
+      field: this.field
+        ? { seconds: this.breeze, warmth: this.gain, bearing: { value: this.direction } }
+        : undefined,
       season: this.look.season,
       age: this.look.age,
       quality: QUALITY[this.look.quality],
