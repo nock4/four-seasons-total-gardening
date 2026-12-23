@@ -4,6 +4,7 @@ import { createRng, hashString } from '@fstg/engine';
 import type { Species } from '@fstg/schemas';
 import border from '../../../regions/us-mi-se/render/border.json';
 import habits from '../../../regions/us-mi-se/render/habits.json';
+import foliage from '../../../regions/us-mi-se/render/foliage.json';
 import { monthLook } from './look';
 
 type Card = (typeof habits)[keyof typeof habits];
@@ -312,15 +313,17 @@ export function specimen(
     const stems = countFor(preview && card.habit === 'whorl' ? 3 : card.stems);
     const { habit, nodeSpacing, leafLength, leafWidth } = card;
     if (state.standing || state.bare) {
+      // Fallen blades are pale litter, not a second crown of dark upright stems.
+      const straw = month === 1;
       for (let i = 0; i < 14; i++) {
         const a = i * 2.4;
         blade(
           origin,
           a,
           w * rand(0.18, 0.48),
-          h * rand(0.015, 0.09),
-          w * 0.047,
-          shade(leaf, rand(0.72, 1.24)),
+          h * rand(0.015, straw ? 0.05 : 0.09),
+          w * (straw ? 0.024 : 0.047),
+          shade(straw ? foliage.colours.tan : leaf, rand(0.72, 1.24)),
         );
       }
     }

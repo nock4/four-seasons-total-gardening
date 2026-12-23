@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { Vector3 } from 'three';
+import { Color, Vector3 } from 'three';
 import { species } from '@fstg/region-us-mi-se';
 import { shapeOf } from '@fstg/engine';
 import { fields, bladeCap, type Patch } from '../src/field';
@@ -44,6 +44,17 @@ it('clips seeded blades to the planting, not the drift, and gates panicles by bl
     plumes += sept.getW(i);
   }
   expect(plumes).toBeGreaterThan(0);
+});
+it('fills winter gaps with wider straw without adding blades', () => {
+  const summer = fields([patch], 'year3', 'summer', 'low', light)[0]!;
+  const winter = fields([patch], 'year3', 'winter', 'low', light)[0]!;
+  expect(winter.geometry.instanceCount).toBe(summer.geometry.instanceCount);
+  expect(winter.material.uniforms.width!.value).toBeGreaterThan(
+    summer.material.uniforms.width!.value,
+  );
+  expect(winter.material.uniforms.leaf!.value.getStyle()).toBe(
+    new Color(patch.species.appearance.winterColour).getStyle(),
+  );
 });
 it('varies spray height, lean and tint without reseeding the stand', () => {
   const stand = () => fields([patch], 'year3', 'september', 'low', light)[0]!.geometry;

@@ -152,8 +152,13 @@ export function fields(
       side: T.DoubleSide,
       uniforms: {
         ...light,
-        width: { value: width },
-        leaf: { value: new T.Color(bladeColour(s, look)).multiplyScalar(look.standing ? 0.62 : 1) },
+        // Dry blades fan out over the soil. Increase coverage without extra roots or triangles.
+        width: { value: season === 'winter' && look.standing ? width * 1.38 : width },
+        leaf: {
+          value: new T.Color(bladeColour(s, look)).multiplyScalar(
+            look.standing && season !== 'winter' ? 0.62 : 1,
+          ),
+        },
         bloom: { value: new T.Color(flower || look.tint) },
         lod: { value: 1 },
       },
