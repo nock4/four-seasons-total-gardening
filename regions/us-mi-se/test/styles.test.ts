@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Command, Project, Vec2 } from '@fstg/schemas';
 import {
   area,
+  buffer,
+  intersection,
   conditionsAt,
   contextFromPack,
   execute,
@@ -188,4 +190,26 @@ describe('style generator (applyStyle with beds)', () => {
     expect(t.quantities['little-bluestem']).toBe(Math.round(25 / (blue * blue)));
     expect(area(shapeOf(rect(0, 0, 1, 1)))).toBe(1);
   });
+});
+
+it('cuts touching, distinct blocks and undoes the whole weave', () => {
+  const p = yard('sunny-clay'),
+    cmd: Command = { type: 'applyStyle', styleId: 'naturalistic-matrix', beds: BEDS };
+  const r = execute(p, cmd, ctx),
+    ds = r.project.planting.drifts;
+  expect(ds.length).toBeGreaterThan(10);
+  expect(executeAll(r.project, r.inverse, ctx).project.planting).toEqual(p.planting);
+  expect(execute(r.project, cmd, ctx).project.planting).toEqual(r.project.planting);
+  let seams = 0;
+  for (const [i, d] of ds.entries())
+    for (const e of ds.slice(i + 1)) {
+      const a = shapeOf(d.polygon),
+        b = shapeOf(e.polygon);
+      expect(area(intersection(a, b))).toBeLessThan(0.01);
+      if (area(intersection(buffer(a, 0.01), b)) > 0.001) {
+        seams++;
+        expect(e.speciesId).not.toBe(d.speciesId);
+      }
+    }
+  expect(seams).toBeGreaterThan(5);
 });
