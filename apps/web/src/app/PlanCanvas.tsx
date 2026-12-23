@@ -281,9 +281,11 @@ export function PlanCanvas({ month }: { month: number }) {
     return out;
   }, [computed]);
   const report = st.aiPreview?.report ?? st.session!.report;
+  const [hand, setHand] = useState(false);
   const key = useMemo(
-    () => plantKey(project, report.totals, speciesById).map((e) => seasonalKey(e, month)),
-    [project, report, month],
+    () =>
+      plantKey(project, report.totals, speciesById).map((e) => (hand ? e : seasonalKey(e, month))),
+    [project, report, month, hand],
   );
   const season = (id: string) => (month ? monthState(speciesById.get(id), month) : undefined);
   const keyOf = useMemo(() => new Map(key.map((e) => [e.id, e])), [key]);
@@ -1219,7 +1221,11 @@ export function PlanCanvas({ month }: { month: number }) {
         : []),
     ]),
   ];
-  const showNums = desk ? st.shell.numbers : project.id !== 'demo-prairie' || !month || k >= 45;
+  const showNums = hand
+    ? false
+    : desk
+      ? st.shell.numbers
+      : project.id !== 'demo-prairie' || !month || k >= 45;
   // Anchor warnings to the bed, but keep the affected items for click selection.
   const walks = desk
     ? []
@@ -1876,7 +1882,10 @@ export function PlanCanvas({ month }: { month: number }) {
               );
             })}
             {pl.drifts.map((d) => {
-              const paint = driftPath(d.polygon, Math.min(0.85, px(16)));
+              const paint = hand
+                ? polyPath(d.polygon)
+                : driftPath(d.polygon, Math.min(0.85, px(16)));
+              const mark = hand ? patchMark(d.polygon, k) : null;
               return (
                 <g
                   key={d.id}
@@ -1894,19 +1903,44 @@ export function PlanCanvas({ month }: { month: number }) {
                     class="drift"
                     d={paint}
                     fill={kc(d.speciesId)}
-                    stroke={ke(d.speciesId)}
+                    stroke={hand ? '#241f19' : ke(d.speciesId)}
                     stroke-width={px(1.5)}
                   />
-                  <path
-                    d={paint}
-                    fill={
-                      season(d.speciesId) === 'green'
-                        ? 'url(#leaf-hatch)'
-                        : `url(#floret-${keyOf.get(d.speciesId)?.n})`
-                    }
-                    pointer-events="none"
-                  />
-                  {season(d.speciesId) === 'bloom' && !showNums && (
+                  {hand ? (
+                    <g pointer-events="none">
+                      <path
+                        d={sketchPath(d.polygon, d.id, px(0.65))}
+                        fill="none"
+                        stroke="#211e18"
+                        stroke-width={px(0.9)}
+                      />
+                      {mark && (
+                        <text
+                          transform={mark}
+                          text-anchor="middle"
+                          dominant-baseline="central"
+                          font-size={px(11)}
+                          fill="#181710"
+                          stroke="#fff9ea"
+                          stroke-width={px(2.5)}
+                          paint-order="stroke"
+                        >
+                          {keyOf.get(d.speciesId)?.n} × {d.count}
+                        </text>
+                      )}
+                    </g>
+                  ) : (
+                    <path
+                      d={paint}
+                      fill={
+                        season(d.speciesId) === 'green'
+                          ? 'url(#leaf-hatch)'
+                          : `url(#floret-${keyOf.get(d.speciesId)?.n})`
+                      }
+                      pointer-events="none"
+                    />
+                  )}
+                  {!hand && season(d.speciesId) === 'bloom' && !showNums && (
                     <g
                       transform={`translate(${pointOnSurface(shapeOf(d.polygon)).join(' ')})`}
                       pointer-events="none"
@@ -1950,7 +1984,17 @@ export function PlanCanvas({ month }: { month: number }) {
                   )}
                 >
                   {s.points.map((q, i) =>
-                    s.speciesId === 'rattlesnake-master' && season(s.speciesId) === 'bloom' ? (
+                    hand ? (
+                      <circle
+                        key={i}
+                        cx={q[0]}
+                        cy={q[1]}
+                        r={px(3.5)}
+                        fill={kc(s.speciesId)}
+                        stroke="#211e18"
+                        stroke-width={px(1)}
+                      />
+                    ) : s.speciesId === 'rattlesnake-master' && season(s.speciesId) === 'bloom' ? (
                       <g
                         key={i}
                         class="flower-head"
@@ -2313,6 +2357,23 @@ export function PlanCanvas({ month }: { month: number }) {
         )}
         <NorthArrow w={size.w} />
       </svg>
+      {pl.drifts.length > 0 && st.tool === 'select' && (
+        <button
+          style={{
+            position: 'absolute',
+            top: desk ? 46 : 8,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: 'var(--field)',
+            padding: '7px 10px',
+            borderRadius: 6,
+          }}
+          aria-pressed={hand}
+          onClick={() => setHand(!hand)}
+        >
+          Oudolf hand-plan
+        </button>
+      )}
       {years.length > 0 && (
         <div class="phase-key">
           <button
@@ -2987,3 +3048,21 @@ function PlanKey({
 }
 
 import { ObservationLayer } from './Observations';
+
+// Follow the longest chord, but leave small patches to the zoomed view.
+function patchMark(ring: Vec2[], scale: number) {
+  const [x, y] = pointOnSurface(shapeOf(ring));
+  let length = 0,
+    angle = 0;
+  for (const [a, b] of ring) {
+    const radius = Math.hypot(a - x, b - y);
+    if (radius > length) {
+      length = radius;
+      angle = (Math.atan2(b - y, a - x) * 180) / Math.PI;
+    }
+  }
+  if (length * scale < 29) return null;
+  if (angle > 90) angle -= 180;
+  if (angle < -90) angle += 180;
+  return `translate(${x} ${y}) rotate(${angle})`;
+}
