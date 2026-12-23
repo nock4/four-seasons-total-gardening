@@ -92,7 +92,11 @@ export function demoCommands(ctx: EngineContext): Command[] {
     [1, 24.5],
     [7.4, 24.5],
     [7.4, 33.5],
+    [6, 35.1],
+    [3, 35.5],
     [1, 34.2],
+    [0.45, 31],
+    [0.6, 27],
   ] as [number, number][];
   const side = [
     [9.6, 25],
@@ -166,6 +170,32 @@ export function demoCommands(ctx: EngineContext): Command[] {
     { type: 'placePlant', id: 'phlox-3', speciesId: 'woodland-phlox', at: [3.6, 6.2] },
     { type: 'placePlant', id: 'pagoda-1', speciesId: 'pagoda-dogwood', at: [7.6, 6.2] },
   ];
+  if (ctx.styles?.['naturalistic-matrix'])
+    plant.push(
+      {
+        type: 'addBed',
+        bed: {
+          id: 'bend',
+          label: 'Patio bend',
+          polygon: [
+            [10.4, 2],
+            [12, 1],
+            [15, 1.4],
+            [17.4, 4],
+            [17.7, 9],
+            [17.4, 15],
+            [16.6, 17.5],
+            [15.2, 18],
+            [14.5, 16],
+            [14.4, 13],
+            [13.8, 10],
+            [12, 8],
+            [10.4, 6],
+          ],
+        },
+      },
+      { type: 'applyStyle', styleId: 'naturalistic-matrix', beds: ['bend'] },
+    );
   return [...site, ...plant];
 }
 

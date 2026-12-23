@@ -10,8 +10,8 @@ const p = buildDemo(ctx);
 const totals = validate(p, ctx).totals!;
 it('draws numbered beds and counts each plant as in the summary', () => {
   const model = posterModel(p, totals, pack);
-  expect(model.beds).toHaveLength(3);
-  expect(model.plants).toHaveLength(19);
+  expect(model.beds).toHaveLength(4);
+  expect(model.plants).toHaveLength(33);
   expect(model.plants.find((s) => s.id === 'rattlesnake-master')?.months).toContain(7);
   expect(Object.fromEntries(model.plants.map((s) => [s.id, s.count]))).toEqual(totals.quantities);
   expect(posterSvg(model, 'Low')).toContain('>03</text>');

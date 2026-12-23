@@ -1,15 +1,5 @@
 import type { Command, Vec2, Hardscape } from '@fstg/schemas';
-import {
-  area,
-  bufferLine,
-  difference,
-  executeAll,
-  intersection,
-  outerRings,
-  shapeOf,
-  union,
-  type EngineContext,
-} from '@fstg/engine';
+import { executeAll, type EngineContext } from '@fstg/engine';
 import { newProject, rectPoly } from './projectFile';
 import { lawnCommands } from './wizard';
 
@@ -86,6 +76,8 @@ export function showcase(ctx: EngineContext, seed = 66) {
           params: { length: 1.8 },
         },
       },
+      { type: 'placePlant', id: 'west-canes', speciesId: 'ninebark', at: [3, 6] },
+      { type: 'placePlant', id: 'east-canes', speciesId: 'ninebark', at: [17, 30] },
       ...beds,
     ],
     ctx,
@@ -98,74 +90,10 @@ export function showcase(ctx: EngineContext, seed = 66) {
         site.project,
         site.project.planting.beds.map((b) => b.polygon),
       ),
-      { type: 'applyStarter', starterId: 'prairie-matrix', beds: ids },
+      { type: 'applyStyle', styleId: 'naturalistic-matrix', beds: ids },
     ],
     ctx,
   );
   if (!planted.ok) throw new Error(planted.error);
-  // These two sweeps belong to this walk, not the generic starter. Cut each
-  // with the actual banks and stop at the existing colonies.
-  const finish: Command[] = [];
-  const { drifts, scatter } = planted.project.planting;
-  const occupied = union(drifts.map((d) => shapeOf(d.polygon)));
-  const sweeps: Vec2[][] = [
-    [
-      [7.2, 3],
-      [10, 3.22],
-      [13, 3.72],
-      [16, 4.95],
-    ],
-    [
-      [4.15, 10.98],
-      [6, 12.2],
-      [9, 12.9],
-      [13.1, 13.67],
-    ],
-  ];
-  for (const bed of planted.project.planting.beds.filter((b) => b.id.startsWith('meadow-'))) {
-    const open = difference(shapeOf(bed.polygon), occupied);
-    for (const [i, sweep] of sweeps.entries()) {
-      const [polygon] = outerRings(intersection(open, bufferLine(sweep, 0.51))).sort(
-        (a, b) => area(shapeOf(b)) - area(shapeOf(a)),
-      );
-      if (polygon && area(shapeOf(polygon)) > 1)
-        finish.push({
-          type: 'drawDrift',
-          id: `${bed.id}.sweep${i}`,
-          speciesId: 'orange-coneflower',
-          polygon,
-        });
-    }
-  }
-  // Keep separated points from the starter's colonies first, then
-  // trade a few of the remaining globes for solitary spires.
-  for (const group of scatter) {
-    const globes: Vec2[] = [],
-      spires: Vec2[] = [];
-    for (const q of group.points) {
-      if (
-        globes.length < Math.round(group.points.length / 2) &&
-        globes.every(([x, y]) => Math.hypot(x - q[0], y - q[1]) >= 1)
-      )
-        globes.push(q);
-    }
-    for (const q of group.points) {
-      if ([...globes, ...spires].every(([x, y]) => Math.hypot(x - q[0], y - q[1]) >= 0.78))
-        spires.push(q);
-    }
-    finish.push(
-      { type: 'removeItem', id: group.id },
-      { type: 'scatter', id: group.id, speciesId: group.speciesId, points: globes },
-    );
-    if (spires.length)
-      finish.push({
-        type: 'scatter',
-        id: `${group.id}-spires`,
-        speciesId: 'culvers-root',
-        points: spires,
-      });
-  }
-  const result = executeAll(planted.project, finish, ctx);
-  if (!result.ok) throw new Error(result.error);
-  return result.project;
+  return planted.project;
 }

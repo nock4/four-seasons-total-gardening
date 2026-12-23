@@ -72,6 +72,7 @@ const descriptions: Record<string, string> = {
   'rain-garden': 'Irises and rushes catch runoff in a shallow basin.',
   'salt-tolerant-hellstrip': 'Low plants for the strip beside a salted road.',
   'small-pollinator-patch': 'Flowers from May to October in a corner of lawn.',
+  'prairie-border': 'Grass and flower patches along a curved seam.',
   'prairie-matrix': 'Pink blooms and pale spires among prairie dropseed.',
 };
 function StarterImage({ st }: { st: Starter }) {

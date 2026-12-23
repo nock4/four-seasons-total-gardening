@@ -19,6 +19,7 @@ const STARTERS = [
   'salt-tolerant-hellstrip',
   'small-pollinator-patch',
   'prairie-matrix',
+  'prairie-border',
 ];
 
 const SHOTS = process.env.SHOTS_DIR;

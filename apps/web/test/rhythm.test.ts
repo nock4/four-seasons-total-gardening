@@ -36,7 +36,9 @@ it('repeats a seeded layout, with exact shopping list, spacing and bounds', () =
     );
     for (const group of options.groups) {
       const old = [...current.drifts, ...current.matrix].find((d) => d.id === group.id)!;
-      const parts = [...next.drifts, ...next.matrix].filter((d) => d.speciesId === group.speciesId);
+      const parts = [...next.drifts, ...next.matrix].filter(
+        (d) => d.speciesId === group.speciesId && !d.id.startsWith('bend.'),
+      );
       expect(
         area(difference(old.shape, union(parts.map((d) => d.shape)))),
         `${rhythm} ${group.id}`,
