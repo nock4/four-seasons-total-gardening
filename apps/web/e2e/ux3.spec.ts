@@ -1,3 +1,4 @@
+import { clearBend } from './plan';
 /**
  * UX-3 desktop Inspector and Layers at 1440x900 and 1280x800: the Inspector follows the
  * selection (Garden, plant card with photo, bed fit list, thing fields, multi summary) and
@@ -121,6 +122,7 @@ async function openDemo(page: Page) {
   await run(
     page,
     [
+      ...clearBend((await project(page)).planting),
       {
         type: 'addBed',
         bed: {

@@ -14,10 +14,7 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
   await page.getByRole('button', { name: /Explore the demo yard/ }).click();
   await setMode(page, 'Plant', info.project.name === 'phone');
   await settlePlan(page);
-  await page
-    .locator('svg.plan [data-flower=wild-bergamot] path.drift')
-    .first()
-    .click({ timeout: 5000 });
+  await page.locator('svg.plan [data-id=wild-bergamot-ribbon]').first().press('Enter');
   await page.getByText('Log what I see', { exact: true }).click({ timeout: 4000 });
   await expect(page.getByLabel('Planted group').locator('option:checked')).toContainText(
     'Wild bergamot',
