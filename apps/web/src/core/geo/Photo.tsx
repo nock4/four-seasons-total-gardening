@@ -134,19 +134,21 @@ export function CheckHouse({
   side,
   url,
   onPick,
+  onCancel,
 }: {
   side: number;
   url: string;
+  onCancel?: () => void;
   onPick: (p: Vec2) => void;
 }) {
-  const [moving, move] = useState(false);
+  const [moving, move] = useState(!!onCancel);
   const [pin, setPin] = useState<Vec2>([side / 2, side / 2]);
   const map = usePhoto(side, setPin);
   const drag = useRef<number | null>(null);
   const v = map.view;
   return moving ? (
     <div>
-      <p>Tap your house.</p>
+      <p>Drag the pin to your house or tap the roof.</p>
       <svg
         viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`}
         style={{
@@ -155,7 +157,7 @@ export function CheckHouse({
           aspectRatio: '1',
           touchAction: 'none',
           display: 'block',
-          margin: 'auto',
+          margin: '0 auto 12px',
           maxWidth: '50svh',
         }}
         {...map.events}
@@ -163,6 +165,8 @@ export function CheckHouse({
         <image width={side} height={side} href={url} />
         <Pin at={pin} r={v.w / 55} />
         <circle
+          data-testid="drag-house"
+          style={{ cursor: 'grab' }}
           cx={pin[0]}
           cy={pin[1]}
           r={v.w / 14}
@@ -186,13 +190,13 @@ export function CheckHouse({
       <button
         class="primary"
         onClick={() => {
-          move(false);
+          if (!onCancel) move(false);
           onPick(pin);
         }}
       >
         Use this spot
       </button>{' '}
-      <button onClick={() => move(false)}>Cancel</button>
+      <button onClick={onCancel ?? (() => move(false))}>Cancel</button>
     </div>
   ) : (
     <button

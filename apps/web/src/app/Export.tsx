@@ -86,7 +86,7 @@ export function ExportDialog() {
       <div class="dialog export-dialog" role="dialog" aria-modal="true" aria-label="Export">
         <h2>Export</h2>
         <p class="muted small">Everything is made on this device and saved to your downloads.</p>
-        {bd && (
+        {bd && !bd.google && (
           <div class="export-aerial">
             <label class="check">
               <input

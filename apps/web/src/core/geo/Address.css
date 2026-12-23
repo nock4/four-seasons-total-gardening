@@ -17,6 +17,12 @@
   background: var(--paper);
   box-shadow: 0 8px 18px #31291826;
 }
+/* Grow the scrollable sheet instead of painting outside its clip. */
+.aerial-search .address-options {
+  position: static;
+  margin-top: 4px;
+  max-height: min(400px, 50svh);
+}
 .address-options[data-up='true'] {
   top: auto;
   bottom: calc(100% + 4px);

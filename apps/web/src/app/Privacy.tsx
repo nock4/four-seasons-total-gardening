@@ -1,3 +1,20 @@
+import { mapsKey } from '../core/geo/google';
+export function MapPrivacy() {
+  return mapsKey ? (
+    <>
+      Google Maps receives addresses as you type and sees the map areas you view. This browser saves
+      a place ID that identifies the location, not Google’s coordinates or imagery. Opening the
+      aerial requests it again.{' '}
+      <a href="https://policies.google.com/privacy">Google Privacy Policy</a> ·{' '}
+      <a href="https://maps.google.com/help/terms_maps/">Google Maps terms</a>
+    </>
+  ) : (
+    <>
+      Photon suggests addresses as you type. Nominatim gets the address when you submit it.
+      Government imagery services receive the map area. This app doesn’t save your search text.
+    </>
+  );
+}
 export function Privacy() {
   return (
     <main class="privacy-page">
@@ -29,9 +46,7 @@ export function Privacy() {
       </p>
       <h2>Maps and AI</h2>
       <p>
-        The Photon search service uses OpenStreetMap to suggest addresses as you type. Nominatim
-        gets the address when you submit it. Public government servers receive the map area to send
-        aerial images.
+        <MapPrivacy />
       </p>
       <p>AI is optional. Only your own AI gets what you share with it.</p>
       <p>

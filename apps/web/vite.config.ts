@@ -134,6 +134,7 @@ export default defineConfig(async () => {
   return {
     base: './',
     oxc: { jsx: { runtime: 'automatic' as const, importSource: 'preact' } },
+    define: { __GOOGLE_MAPS_KEY__: JSON.stringify(process.env.GOOGLE_MAPS_KEY?.trim() || '') },
     plugins: [packPhotos(), offline(), agentDocs()],
     build: {
       target: 'es2022',

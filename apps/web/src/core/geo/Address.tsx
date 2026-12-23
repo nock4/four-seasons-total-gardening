@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { throttleWait, type Place } from '../aerial';
+import { googleSession, mapsKey, type Choice, type GoogleSpot } from './google';
+import { matchesNumber, michigan, throttleWait, type Place } from '../aerial';
 
 import './Address.css';
 
-type Suggestion = Place & { title: string; detail: string };
+type Suggestion = (Place | Choice) & { title: string; detail: string };
 let last: number | null = null;
 let unavailable = false;
 async function suggest(q: string, signal: AbortSignal) {
-  const query = new URLSearchParams({ q, limit: '5', lat: '42.73', lon: '-84.55', lang: 'en' });
+  const query = new URLSearchParams({
+    q,
+    limit: '5',
+    lat: '42.73',
+    lon: '-84.55',
+    lang: 'en',
+    bbox: [michigan.west, michigan.south, michigan.east, michigan.north].join(','),
+  });
   const response = await fetch(`https://photon.komoot.io/api/?${query}`, {
     signal,
     cache: 'no-store',
@@ -22,7 +30,13 @@ async function suggest(q: string, signal: AbortSignal) {
   for (const feature of data.features) {
     const p = feature.properties;
     const [lon, lat] = feature.geometry.coordinates;
-    if (p.countrycode !== 'US' || !Number.isFinite(lat) || !Number.isFinite(lon) || !p.street)
+    if (
+      p.countrycode !== 'US' ||
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      !p.street ||
+      !matchesNumber(q, p.housenumber ?? '')
+    )
       continue;
     const street = [p.housenumber, p.street].filter(Boolean).join(' ');
     const label = [
@@ -44,17 +58,19 @@ async function suggest(q: string, signal: AbortSignal) {
   return places;
 }
 
-export function Address({
+function Address({
+  predictions,
   id,
   value,
   change,
   pick,
   busy,
 }: {
+  predictions: ReturnType<typeof googleSession>;
   id: string;
   value: string;
   change: (text: string) => void;
-  pick: (place: Place) => void;
+  pick: (place: Place | Choice) => void;
   busy: boolean;
 }) {
   const [items, setItems] = useState<Suggestion[]>([]);
@@ -80,19 +96,24 @@ export function Address({
       async () => {
         last = Date.now();
         try {
-          const results = await suggest(q, ctl.signal);
+          const results = mapsKey
+            ? (await predictions(q)).map((p) => ({
+                ...p,
+                title: p.label.split(',')[0]!,
+                detail: p.label.split(',').slice(1).join(','),
+              }))
+            : await suggest(q, ctl.signal);
           if (!ctl.signal.aborted) setItems(results);
         } catch {
-          if (!ctl.signal.aborted) unavailable = true;
+          if (!mapsKey && !ctl.signal.aborted) unavailable = true;
         }
       },
       Math.max(400, throttleWait(last, Date.now())),
     );
     ctl.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
   };
-  const choose = (p: Place) => {
+  const choose = (p: Place | Choice) => {
     close();
-    change(p.label);
     input.current?.blur();
     pick(p);
   };
@@ -103,10 +124,20 @@ export function Address({
   useEffect(() => {
     if (!open) return;
     const viewport = window.visualViewport;
+    const sheet = input.current?.closest<HTMLElement>('.aerial-dialog');
     const fit = () => {
       const field = input.current,
         popup = menu.current;
       if (!field || !popup) return;
+      if (sheet) {
+        const height = viewport?.height ?? window.innerHeight;
+        const bottom = (viewport?.offsetTop ?? 0) + height;
+        sheet.style.marginBottom = `${Math.max(0, window.innerHeight - bottom)}px`;
+        sheet.style.maxHeight = `${height - 24}px`;
+        popup.style.maxHeight = `${Math.min(400, height * 0.5)}px`;
+        field.parentElement?.scrollIntoView({ block: 'nearest' });
+        return;
+      }
       const rect = field.getBoundingClientRect();
       const top = viewport?.offsetTop ?? 0;
       const below = top + (viewport?.height ?? window.innerHeight) - rect.bottom;
@@ -120,6 +151,8 @@ export function Address({
     viewport?.addEventListener('resize', fit);
     viewport?.addEventListener('scroll', fit);
     return () => {
+      sheet?.style.removeProperty('margin-bottom');
+      sheet?.style.removeProperty('max-height');
       viewport?.removeEventListener('resize', fit);
       viewport?.removeEventListener('scroll', fit);
     };
@@ -138,6 +171,7 @@ export function Address({
           aria-expanded={open}
           aria-controls={list}
           aria-activedescendant={active < 0 ? undefined : `${id}-${active}`}
+          disabled={busy}
           value={value}
           autoComplete="off"
           enterKeyHint="search"
@@ -177,6 +211,7 @@ export function Address({
           ref={menu}
           class="address-options"
         >
+          {mapsKey && open && <small role="presentation">Google Maps</small>}
           {items.map((p, i) => (
             <div
               key={p.label}
@@ -207,11 +242,129 @@ export function Address({
         </div>
       </div>
       <small class="muted">
-        Suggestions by Photon ·{' '}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-          © OpenStreetMap contributors
-        </a>
+        {mapsKey ? (
+          'Google Maps receives your address as you type and the map views you open.'
+        ) : (
+          <>
+            Suggestions by Photon ·{' '}
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+              © OpenStreetMap contributors
+            </a>
+          </>
+        )}
       </small>
     </div>
+  );
+}
+
+export function AddressSearch({
+  first = false,
+  busy,
+  pick,
+  google,
+}: {
+  first?: boolean;
+  busy: boolean;
+  pick: (p: Place) => void;
+  google: (spot: GoogleSpot) => void;
+}) {
+  const [q, setQ] = useState('');
+  const [predictions] = useState(() => googleSession());
+  const [results, setResults] = useState<(Place | Choice)[]>([]);
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+  const current = useRef(0);
+  useEffect(
+    () => () => {
+      current.current++;
+    },
+    [],
+  );
+  const choose = async (p: Place | Choice) => {
+    setQ(p.label);
+    setResults([]);
+    setError('');
+    if (!('pick' in p)) return pick(p);
+    const id = ++current.current;
+    setStatus('Finding your house…');
+    try {
+      const spot = await p.pick();
+      if (id === current.current) google(spot);
+    } catch {
+      setError('Couldn’t open that address. Search again.');
+    } finally {
+      setStatus('');
+    }
+  };
+  const search = async () => {
+    const input = q.trim();
+    setResults([]);
+    setError('');
+    if (input.length < 4) return setError('Type a street address with the town.');
+    const id = ++current.current;
+    setStatus('Searching…');
+    try {
+      const list = mapsKey
+        ? await predictions(input)
+        : await (await import('../../app/Backdrop')).lookUp(input);
+      if (id !== current.current) return;
+      setResults(list.slice(0, 5));
+      if (!list.length) setError('No matching address. Check the house number, town and ZIP code.');
+    } catch {
+      setError('Couldn’t search right now. Check your connection.');
+    } finally {
+      setStatus('');
+    }
+  };
+  const disabled = busy || !!status;
+  return (
+    <>
+      <form
+        class={first ? 'fr-search' : 'aerial-search'}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!disabled) void search();
+        }}
+      >
+        <Address
+          predictions={predictions}
+          id={first ? 'fr-address' : 'aerial-address'}
+          value={q}
+          busy={disabled}
+          change={(text) => {
+            setQ(text);
+            setResults([]);
+            setError('');
+          }}
+          pick={choose}
+        />
+        <button
+          class={first ? 'primary big' : 'primary'}
+          type="submit"
+          disabled={disabled}
+          onMouseDown={(e) => {
+            // Don't collapse the sheet under a pointer before the click lands.
+            if (!first && e.currentTarget.form?.querySelector('[aria-expanded="true"]'))
+              e.preventDefault();
+          }}
+        >
+          {first ? 'Show my yard' : 'Search'}
+        </button>
+      </form>
+      {status && <p role="status">{status}</p>}
+      {error && <p role="alert">{error}</p>}
+      {!!results.length && (
+        <ul class="aerial-results" aria-label="Matches">
+          {results.map((r, i) => (
+            <li key={i}>
+              <button disabled={disabled} data-testid="aerial-use" onClick={() => void choose(r)}>
+                {r.label}
+              </button>
+            </li>
+          ))}
+          {mapsKey && <li>Google Maps</li>}
+        </ul>
+      )}
+    </>
   );
 }

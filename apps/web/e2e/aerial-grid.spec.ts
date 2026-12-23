@@ -51,6 +51,7 @@ test('Photon keyboard choice, county photo, zoom without planting and correction
   await input.press('ArrowDown');
   await expect(input).toHaveAttribute('aria-activedescendant', 'fr-address-0');
   await input.press('Enter');
+  await page.getByRole('button', { name: 'Use this spot' }).click();
   const map = page.getByTestId('fr-map');
   await expect(map).toBeVisible();
   await expect(map).toHaveAttribute('viewBox', '0 0 60 60');

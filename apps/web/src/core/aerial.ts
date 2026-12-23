@@ -136,6 +136,16 @@ export function usgsImageryUrl(r: ImageRequest): string {
   return `${USGS_IMAGERY_URL}?${q}`;
 }
 
+export const michigan = { west: -90.42, south: 41.69, east: -82.12, north: 48.31 };
+export function matchesNumber(input: string, address: string) {
+  const number = (s: string) =>
+    s
+      .trim()
+      .match(/^(\d+[a-z]?(?:-\d+)?)(?=[\s,]|$)/i)?.[1]
+      ?.toLowerCase();
+  const wanted = number(input);
+  return !wanted || wanted === number(address);
+}
 export interface Place {
   lat: number;
   lon: number;
@@ -148,14 +158,16 @@ export function geocodeUrl(query: string): string {
   const q = new URLSearchParams({
     q: query.trim(),
     format: 'jsonv2',
-    limit: '3',
+    limit: '5',
+    addressdetails: '1',
+    viewbox: [michigan.west, michigan.north, michigan.east, michigan.south].join(','),
     countrycodes: 'us',
   });
   return `${NOMINATIM_URL}?${q}`;
 }
 
 /** Read a Nominatim reply; anything malformed is dropped. */
-export function parseGeocode(data: unknown): Place[] {
+export function parseGeocode(data: unknown, input = ''): Place[] {
   if (!Array.isArray(data)) return [];
   const out: Place[] = [];
   for (const r of data as Record<string, unknown>[]) {
@@ -163,7 +175,15 @@ export function parseGeocode(data: unknown): Place[] {
     const lon = Number(r?.lon);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90) continue;
     if (Math.abs(lon) > 180) continue;
-    out.push({ lat, lon, label: String(r.display_name ?? `${lat}, ${lon}`).slice(0, 200) });
+    const a = r.address as Record<string, string> | undefined;
+    if (!matchesNumber(input, a?.house_number ?? '')) continue;
+    const street = [a?.house_number, a?.road].filter(Boolean).join(' ');
+    const label = a?.road
+      ? [street, a.city || a.town || a.village || a.county, a.state, a.postcode]
+          .filter(Boolean)
+          .join(', ')
+      : String(r.display_name ?? `${lat}, ${lon}`);
+    out.push({ lat, lon, label: label.slice(0, 200) });
   }
   return out;
 }
@@ -282,7 +302,7 @@ export function projectForExport(
   include?: { image: string; geo?: { lat: number; lon: number } | undefined } | null,
 ): Project {
   const { backdrop, ...site } = p.site;
-  if (!backdrop || !include) return { ...p, site };
+  if (!backdrop || backdrop.google || !include) return { ...p, site };
   const { geo: _g, image: _i, ...rest } = backdrop;
   return {
     ...p,
