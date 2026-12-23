@@ -35,7 +35,7 @@ export function grassTuftGeometry(shoots = 1, heads = false): THREE.BufferGeomet
     const head = heads && b % 5 === 0;
     const lean = head ? 0.14 : 0.35 + rng.next() * 0.34;
     const h = head ? 1 : 0.5 + rng.next() * 0.28;
-    const w = 0.006 + rng.next() * 0.008;
+    const w = 0.004 + rng.next() * 0.006;
     const dx = Math.cos(a);
     const dz = Math.sin(a);
     const px = -dz; // blade width direction
@@ -109,7 +109,7 @@ export function buildCarpet(a: {
     for (let x = x0 + spacing / 2; x < x1; x += spacing) {
       const p: Vec2 = [x + rng.range(-0.45, 0.45) * spacing, y + rng.range(-0.45, 0.45) * spacing];
       if (!contains(shape, p) || a.exclude.some((e) => contains(e, p))) continue;
-      const hh = h * (0.7 + rng.next() * 0.5) * (a.species.id === 'prairie-dropseed' ? 0.74 : 1);
+      const hh = h * (0.7 + rng.next() * 0.5) * (a.species.id === 'prairie-dropseed' ? 0.96 : 1);
       const wide =
         (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) * (0.8 + rng.next() * 0.4);
       tints.push(0.88 + rng.next() * 0.24);
@@ -153,27 +153,28 @@ export function buildCarpet(a: {
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      for (let i = 0; i < 90; i++) {
+      const straw = a.season === 'winter';
+      for (let i = 0; i < (straw ? 23 : 150); i++) {
         const x = rng.range(6, 250),
           y = rng.range(95, 205);
         ctx.beginPath();
         ctx.moveTo(128 + rng.range(-30, 30), 256);
         ctx.quadraticCurveTo(128, rng.range(65, 160), x, y);
-        ctx.lineWidth = rng.range(1, 3);
+        ctx.lineWidth = rng.range(0.65, straw ? 1.3 : 2);
         ctx.strokeStyle = material.color.getStyle();
         ctx.stroke();
       }
       if (a.species.id === 'prairie-dropseed' && (look.heads || look.inBloom))
-        for (let j = 0; j < 9; j++) {
+        for (let j = 0; j < (straw ? 6 : 22); j++) {
           const x = rng.range(44, 212),
             y = rng.range(10, 83);
           ctx.beginPath();
           ctx.moveTo(128, 240);
           ctx.lineTo(x, y);
-          ctx.lineWidth = 0.65;
+          ctx.lineWidth = 0.8;
           ctx.strokeStyle = look.tint;
           ctx.stroke();
-          for (let k = 0; k < 34; k++) {
+          for (let k = 0; k < 42; k++) {
             const t = rng.next();
             ctx.fillStyle = look.flower ?? look.tint;
             ctx.fillRect(x + (128 - x) * 0.23 * t + rng.range(-14, 14) * t, y + 44 * t, 1.5, 2.6);
@@ -185,7 +186,7 @@ export function buildCarpet(a: {
       map.colorSpace = THREE.SRGBColorSpace;
       map.userData.meadow = true;
       const veil = new THREE.InstancedMesh(
-        new THREE.PlaneGeometry(1.25, 1).translate(0, 0.5, 0),
+        new THREE.PlaneGeometry(1.46, 1.12).translate(0, 0.56, 0),
         new THREE.MeshBasicMaterial({
           name: 'seed-spray',
           map,
@@ -217,7 +218,7 @@ export function buildCarpet(a: {
           );
           ctx.strokeStyle =
             '#' + new THREE.Color(look.tint).multiplyScalar(0.65 + (i % 4) * 0.24).getHexString();
-          ctx.lineWidth = rng.range(1, 5);
+          ctx.lineWidth = rng.range(0.8, 2.7);
           ctx.stroke();
         }
         // The left tile is also the static shadow caster. Keep the camera LOD

@@ -301,8 +301,20 @@ export function PlanCanvas({ month }: { month: number }) {
       .join('')
       .toUpperCase();
   };
-  const grass = (id: string) => speciesById.get(id)?.form.shape?.tags.includes('tuft');
-  const glyph = (n: number) => ['⊙', '×', '●'][n % 3];
+  const grass = (id: string) => ['grass', 'sedge'].includes(speciesById.get(id)?.form.kind ?? '');
+  const symbols: Record<string, string> = {
+    switchgrass: '×',
+    'rattlesnake-master': '⊙',
+    'culvers-root': '✳',
+    'swamp-milkweed': '○',
+    'marsh-blazing-star': '●',
+  };
+  const glyph = (id: string) => symbols[id] ?? '+';
+  const mixes = new Map(
+    project.planting.scatter
+      .filter((s) => s.id.endsWith('.mix'))
+      .map((s) => [s.id.slice(0, -4), s]),
+  );
   const keyOf = useMemo(() => new Map(key.map((e) => [e.id, e])), [key]);
   const kc = (sid: string) => keyOf.get(sid)?.colour ?? driftColour(sid);
   const ke = (sid: string) => keyOf.get(sid)?.edge ?? '#555';
@@ -1599,7 +1611,7 @@ export function PlanCanvas({ month }: { month: number }) {
     <>
       <svg
         ref={svgRef}
-        class={`plan tool-${st.tool}${st.beginner ? ' calm' : ''}${panTool ? ' pan-mode' : ''}${deskSelect ? ' desk-select' : ''}${site.backdrop && !site.backdrop.hidden ? ' has-backdrop' : ''}`}
+        class={`plan ${hand ? 'plate' : ''} tool-${st.tool}${st.beginner ? ' calm' : ''}${panTool ? ' pan-mode' : ''}${deskSelect ? ' desk-select' : ''}${site.backdrop && !site.backdrop.hidden ? ' has-backdrop' : ''}`}
         role="application"
         aria-label="Garden plan. Use the tools to draw; arrow keys move the selected item."
         onPointerDown={onPointerDown}
@@ -1631,8 +1643,9 @@ export function PlanCanvas({ month }: { month: number }) {
                 >
                   <path
                     d={d}
-                    stroke="#3c372f"
-                    stroke-width=".018"
+                    stroke="#49351f"
+                    stroke-opacity=".58"
+                    stroke-width=".022"
                     stroke-linecap="round"
                     fill="none"
                   />
@@ -1737,7 +1750,7 @@ export function PlanCanvas({ month }: { month: number }) {
             y={-500}
             width={1000}
             height={1000}
-            fill="url(#grid)"
+            fill={hand ? 'none' : 'url(#grid)'}
             pointer-events="none"
           />
           <BackdropLayer />
@@ -1930,6 +1943,7 @@ export function PlanCanvas({ month }: { month: number }) {
               const paint = hand
                 ? polyPath(d.polygon)
                 : driftPath(d.polygon, Math.min(0.85, px(16)));
+              const mix = mixes.get(d.id);
               const mark = hand ? patchMark(d.polygon, k) : null;
               return (
                 <g
@@ -1948,7 +1962,7 @@ export function PlanCanvas({ month }: { month: number }) {
                     class="drift"
                     d={paint}
                     fill={kc(d.speciesId)}
-                    stroke={hand ? '#241f19' : ke(d.speciesId)}
+                    stroke={hand ? 'none' : ke(d.speciesId)}
                     stroke-width={px(1.5)}
                   />
                   {hand ? (
@@ -1957,7 +1971,7 @@ export function PlanCanvas({ month }: { month: number }) {
                         d={
                           grass(d.speciesId)
                             ? toothed(d.polygon)
-                            : sketchPath(d.polygon, d.id, px(0.65))
+                            : sketchPath(d.polygon, d.id, px(1.1))
                         }
                         fill={`url(#ink${(keyOf.get(d.speciesId)?.n ?? 0) % 3})`}
                         stroke="#211e18"
@@ -1975,6 +1989,11 @@ export function PlanCanvas({ month }: { month: number }) {
                           paint-order="stroke"
                         >
                           {code(d.speciesId)} {d.count}
+                          {mix && (
+                            <tspan x="0" dy={px(12)}>
+                              + {code(mix.speciesId)} {mix.points.length}
+                            </tspan>
+                          )}
                         </text>
                       )}
                     </g>
@@ -2026,24 +2045,30 @@ export function PlanCanvas({ month }: { month: number }) {
                   <g
                     key={bed.id}
                     pointer-events="none"
-                    transform={`translate(${x + w / 2} ${y - 0.23}) scale(${px(1)})`}
+                    class="island-number"
+                    data-bed-number={i + 1}
+                    transform={`translate(${x + w / 2} ${y + 0.14}) scale(${px(1)})`}
                   >
-                    <circle r="10" fill="#ffdc59" stroke="#332b11" />
+                    <circle r="9" fill="#ffe144" stroke="#332b11" />
                     <text text-anchor="middle" y="4" font-size="12">
                       {i + 1}
                     </text>
                     {m && (
                       <g fill="#a52519">
-                        <path d="M10 0H31L38 19" stroke="#a52519" fill="none" />
+                        <path d="M0 -9V-17H12" stroke="#a52519" fill="none" />
                         <text
-                          x="14"
-                          y="-3"
-                          font-size="12"
+                          x="0"
+                          text-anchor="middle"
+                          y="-20"
+                          font-size="11"
                           stroke="#fffbea"
                           stroke-width="3"
                           paint-order="stroke"
                         >
-                          {m.count} {speciesById.get(m.speciesId)?.scientificName.split(' ')[0]}
+                          {m.count}{' '}
+                          {k < 28
+                            ? code(m.speciesId)
+                            : speciesById.get(m.speciesId)?.scientificName.split(' ')[0]}
                         </text>
                       </g>
                     )}
@@ -2066,18 +2091,22 @@ export function PlanCanvas({ month }: { month: number }) {
                 >
                   {s.points.map((q, i) =>
                     hand ? (
-                      !s.id.includes('.random.') && (
+                      !s.id.includes('.random.') &&
+                      !s.id.endsWith('.mix') && (
                         <text
                           key={i}
                           x={q[0]}
                           y={q[1]}
-                          font-size={px(14)}
+                          font-size={px(Math.min(17, Math.max(9, k * 0.34)))}
+                          stroke="#fffef7"
+                          stroke-width={px(1.3)}
+                          paint-order="stroke"
                           font-weight="bold"
                           text-anchor="middle"
                           dominant-baseline="central"
                           fill={`hsl(${((keyOf.get(s.speciesId)?.n ?? 0) * 137) % 360} 78% 26%)`}
                         >
-                          {glyph(keyOf.get(s.speciesId)?.n ?? 0)}
+                          {glyph(s.speciesId)}
                         </text>
                       )
                     ) : s.speciesId === 'rattlesnake-master' && season(s.speciesId) === 'bloom' ? (
@@ -2454,6 +2483,7 @@ export function PlanCanvas({ month }: { month: number }) {
             padding: '7px 10px',
             borderRadius: 6,
           }}
+          class="plate-toggle"
           aria-pressed={hand}
           onClick={() => setHand(!hand)}
         >
@@ -2461,29 +2491,16 @@ export function PlanCanvas({ month }: { month: number }) {
         </button>
       )}
       {hand && (
-        <details
-          open={size.w > 760}
-          style={{
-            position: 'absolute',
-            left: 8,
-            top: desk ? 88 : 54,
-            maxHeight: '60%',
-            overflow: 'auto',
-            background: 'var(--field)',
-            padding: '8px',
-            fontSize: 12,
-            lineHeight: 1.5,
-            maxWidth: '70%',
-          }}
-        >
-          <summary style={{ cursor: 'pointer' }}>Planting key</summary>
-          <strong>
-            PLANTING DESIGN FOR
+        <aside class="meadow-key" aria-label="Planting key">
+          <div>
+            <strong>
+              PLANTING DESIGN FOR
+              <br />
+              {project.name.toUpperCase()}
+            </strong>
             <br />
-            {project.name.toUpperCase()}
-          </strong>
-          <br />
-          SCALE 1:100 · reference
+            SCALE 1:100 · reference
+          </div>
           {['Grasses', 'Perennials', 'Random distributed'].map((group) => (
             <section key={group}>
               <b>{group}</b>
@@ -2500,15 +2517,17 @@ export function PlanCanvas({ month }: { month: number }) {
                   <div key={e.id}>
                     {!randomIds.has(e.id) && (
                       <span style={{ background: e.colour }}>
-                        {e.layer === 'scatter' ? glyph(e.n) : ''} {code(e.id)}{' '}
+                        {symbols[e.id] ?? (e.layer === 'scatter' ? glyph(e.id) : '')}{' '}
+                        {code(e.id)}{' '}
                       </span>
                     )}{' '}
-                    {e.name} · {e.buy}
+                    <i>{speciesById.get(e.id)?.scientificName}</i> · {e.buy}
+                    <small>{e.name}</small>
                   </div>
                 ))}
             </section>
           ))}
-        </details>
+        </aside>
       )}
       {years.length > 0 && (
         <div class="phase-key">
@@ -3197,7 +3216,7 @@ function patchMark(ring: Vec2[], scale: number) {
       angle = (Math.atan2(b - y, a - x) * 180) / Math.PI;
     }
   }
-  if (length * scale < 29) return null;
+  if (length * scale < 21) return null;
   if (angle > 90) angle -= 180;
   if (angle < -90) angle += 180;
   return `translate(${x} ${y}) rotate(${angle})`;
@@ -3209,7 +3228,7 @@ function toothed(p: Vec2[]) {
     const [a, b] = p[(i + 1) % p.length]!,
       dx = a - x,
       dy = b - y,
-      n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.19));
+      n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.23));
     for (let j = 0; j < n; j++)
       ring.push(
         [x + (j * dx) / n, y + (j * dy) / n],
