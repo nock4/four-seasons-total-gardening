@@ -17,7 +17,7 @@ import { showcase } from '../src/core/showcase';
 import { previewCommands } from '../src/core/ai';
 import { openStarter, plantedStarter } from '../src/core/starters';
 const ctx = contextFromPack(species, rules, styles, objects, starters);
-// Both distribution checks inspect the same eight-island plan. Build it just once;
+// Both distribution checks inspect the same seven-island plan. Build it just once;
 // the larger editable planting can exceed five seconds on a shared CI runner.
 let garden: ReturnType<typeof showcase>;
 beforeAll(() => {
@@ -39,7 +39,12 @@ it('repeats distinct blocks and emergents on both banks', () => {
   expect(ids.size).toBeGreaterThanOrEqual(20);
   for (const id of ids) expect(species.find((s) => s.id === id)?.nativity.regionNative).toBe(true);
   expect(p.planting.matrix).toHaveLength(4);
-  expect(p.planting.beds).toHaveLength(8);
+  expect(p.planting.beds).toHaveLength(7);
+  const front = p.planting.beds.filter((b) => b.polygon[0]![1] > 24);
+  expect(front).toHaveLength(3);
+  expect(
+    front.some((b) => b.polygon.some(([x]) => x < 10) && b.polygon.some(([x]) => x > 10)),
+  ).toBe(true);
   for (const m of c.matrix) {
     expect(m.density).toBeCloseTo(1 / ctx.species['prairie-dropseed']!.spacing ** 2);
     expect(m.count).toBe(roundHalfEven(area(m.shape) * m.density) - m.scatter);

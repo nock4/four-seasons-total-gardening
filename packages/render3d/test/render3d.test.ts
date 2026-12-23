@@ -266,6 +266,23 @@ describe('3D layer (pass 1C)', () => {
         quality: QUALITY.low,
       });
       expect(stats.carpets).toBe(1);
+      function greenShare(scene: THREE.Group) {
+        const base = scene.children.find((o) => o.userData.pick?.itemId === 'mx-t') as THREE.Mesh<
+          THREE.BufferGeometry,
+          THREE.MeshStandardMaterial
+        >;
+        const pixels = (base.material.map as THREE.DataTexture).image.data as Uint8Array;
+        let green = 0;
+        for (let i = 0; i < pixels.length; i += 4) if (pixels[i + 1]! > pixels[i]!) green++;
+        return (4 * green) / pixels.length;
+      }
+      expect(greenShare(group)).toBe(1);
+      const share = (age: 'year1' | 'year2') =>
+        greenShare(
+          buildYard(p, species, objects, { createPlant: stub, quality: QUALITY.low, age }).group,
+        );
+      expect(share('year1')).toBe(0);
+      expect(share('year2')).toBeCloseTo(0.45, 1);
       const carpet = group.getObjectByName(`carpet:${sedge.id}`) as THREE.InstancedMesh;
       expect(carpet.count).toBeGreaterThan(24 / (sedge.size.spacing * sedge.size.spacing) / 2);
       expect(carpet.count).toBeLessThanOrEqual(CARPET_MAX.low);

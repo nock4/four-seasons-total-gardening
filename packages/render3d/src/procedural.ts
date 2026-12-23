@@ -118,13 +118,16 @@ export function buildCarpet(a: {
   const h = a.height * look.height;
   for (let y = y0 + spacing / 2; y < y1; y += spacing)
     for (let x = x0 + spacing / 2; x < x1; x += spacing) {
-      const p: Vec2 = [x + rng.range(-0.45, 0.45) * spacing, y + rng.range(-0.45, 0.45) * spacing];
+      const jitter = fine ? 0.61 : 0.45;
+      const p: Vec2 = [
+        x + rng.range(-jitter, jitter) * spacing,
+        y + rng.range(-jitter, jitter) * spacing,
+      ];
       if (!contains(shape, p) || a.exclude.some((e) => contains(e, p))) continue;
       const hh = h * (fine ? rng.range(0.85, 1) : rng.range(0.7, 1.2));
       const wide =
-        (green ? 0.97 : 1) *
         (a.growth?.width ?? Math.max(spacing * 2.2, hh * 1.04)) *
-        (0.8 + rng.next() * 0.4);
+        (fine ? rng.range(0.92, 1.08) : rng.range(0.8, 1.2));
       tints.push(0.88 + rng.next() * 0.24);
       q.setFromAxisAngle(up, rng.next() * Math.PI * 2);
       mats.push(
@@ -275,11 +278,8 @@ export function buildCarpet(a: {
           new THREE.MeshLambertMaterial({
             name: 'basal-grass',
             map: basal,
-            transparent: true,
-            opacity: 0.67,
-            depthWrite: false,
-            forceSinglePass: true,
-            alphaTest: 0.06,
+            alphaToCoverage: a.quality.antialias,
+            alphaTest: 0.22,
             side: THREE.DoubleSide,
           }),
           mats.length * 3,

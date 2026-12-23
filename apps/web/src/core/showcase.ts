@@ -17,36 +17,43 @@ export function showcase(ctx: EngineContext, seed = 66) {
 
   const paths: Hardscape[] = [];
   function meadow(id: string, start: number, end: number, bend: number) {
+    // Sweep across the centre line in front. Compress the outside bank as
+    // the walk bends so the lot boundary stays fixed.
+    const curve = (t: number) =>
+      bend *
+      Math.sin(t * Math.PI * 2) *
+      Math.sin(t * Math.PI) *
+      (id === 'front' && t > 0.5 ? 0.25 : 1);
     const bank = (offset: number): Vec2[] =>
       Array.from({ length: 25 }, (_, i) => {
         const t = i / 24;
-        return [
-          +(10 + bend * Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI) + offset).toFixed(3),
-          start + (end - start) * t,
-        ];
+        return [+(10 + curve(t) + offset).toFixed(3), start + (end - start) * t];
       });
     paths.push({ id, kind: 'walk', polygon: [...bank(-0.9), ...bank(0.9).reverse()] });
-    const curve = (z: number) => {
-      const t = (z - start) / (end - start);
-      return bend * Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI);
-    };
     for (const side of [-1, 1]) {
-      const left = side === 1 ? 11.06 : 0.86;
+      const single = id === 'front' && side === -1;
+      const left = side === 1 ? 11.06 : single ? 3.84 : 0.86;
       prairieIslands(
         left,
         start + 0.2,
-        8.08,
+        single ? 5.1 : 8.08,
         end - start - 0.4,
-        2,
-        curve,
+        single ? 1 : 2,
+        (z) => (id === 'front' ? 0 : curve((z - start) / (end - start))),
         1.06,
         (id === 'front' ? 2 : 0) + (side === 1 ? 1 : 0),
       ).forEach((polygon, i) => {
+        if (id === 'front')
+          for (const point of polygon) {
+            const weight = Math.min(1, (9.14 - Math.abs(point[0] - 10)) / 8.08);
+            point[0] += weight * curve((point[1] - start) / (end - start));
+          }
         const matrix = (i === 0) === (id === 'front');
         beds.push({
           type: 'addBed',
           bed: {
-            id: `island-${beds.length + 1}-${matrix ? 'grass' : 'tile'}`,
+            // Keep each bank's planting seed independent of the opposite bank.
+            id: `island-${(id === 'front' ? 5 : 1) + (side === 1 ? 2 : 0) + i}-${matrix ? 'grass' : 'tile'}`,
             label: matrix ? 'Dropseed' : 'Mosaic',
             polygon,
           },
@@ -55,7 +62,7 @@ export function showcase(ctx: EngineContext, seed = 66) {
     }
   }
   meadow('meadow', 1.8, 15, 0.78);
-  meadow('front', 24, 38.1, -0.78);
+  meadow('front', 24, 38.1, -2.15);
   paths.push({ id: 'landing', kind: 'walk', polygon: rectPoly(8.65, 0.65, 2.7, 1.15) });
   const site = executeAll(
     base,

@@ -288,13 +288,24 @@ export function plantIsland(
     // Carry emergents to both path edges as well as through the centre.
     const u = matrix ? (i % 2 ? 0.74 : 0.26) + rng.range(-0.035, 0.035) : rng.range(0.3, 0.7),
       v = (24 * (i + 0.5)) / accents.length;
-    const n = rng.int(3, small ? 4 : matrix ? 9 : 5);
-    const points = Array.from({ length: n }, (_, j) =>
-      at(
-        u + (matrix ? 0.215 : 0.265) * Math.cos(j * 2.4 + i) * Math.sqrt(j / n),
-        v + 2.35 * Math.sin(j * 2.4 + i) * Math.sqrt(j / n),
-      ),
-    );
+    const n = rng.int(matrix && !small ? 5 : 3, small ? 4 : matrix ? 9 : 5);
+    const points = Array.from({ length: n }, (_, j) => {
+      // Keep a loose trio in this reach. Repeat the other stems singly,
+      // crossing the channel and skipping ahead by two reaches each time.
+      if (matrix && !small && j >= 3) {
+        const reach = (i + 2 * (j - 3)) % accents.length;
+        const across = j % 2 ? 1 - u : u;
+        return at(
+          across + 0.15 * Math.sin(j * 2.4 + i),
+          (24 * (reach + 0.5)) / accents.length + 1.7 * Math.cos(j * 2.4 + i),
+        );
+      }
+      const radius = Math.sqrt(j / (matrix && !small ? 3 : n));
+      return at(
+        u + (matrix ? 0.215 : 0.265) * Math.cos(j * 2.4 + i) * radius,
+        v + 2.35 * Math.sin(j * 2.4 + i) * radius,
+      );
+    });
     out.push({ type: 'scatter', id: pre + 'accent' + i, speciesId, points });
   });
   for (const speciesId of ['nodding-onion', 'sweet-black-eyed-susan'].filter(fits))
