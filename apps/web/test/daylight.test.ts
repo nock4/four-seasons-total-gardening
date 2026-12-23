@@ -30,6 +30,7 @@ it.each([1, 3, 5, 7, 10])(
       expect(top.z).toBeLessThan(uv.z);
       const length = Math.hypot(tip.x - 13, tip.z - 22);
       if (golden) {
+        expect(light.shadow.camera.top).toBeLessThan(light.shadow.camera.right);
         expect(x).toBeGreaterThan(0);
         expect(sun.elevation).toBeCloseTo(9, 0);
         expect(length / noon).toBeGreaterThan(2);

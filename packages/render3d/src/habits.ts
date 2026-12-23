@@ -295,11 +295,11 @@ export function specimen(
         const fork = root.clone().lerp(tip, 0.92);
         for (let j = 0; j <= card.sideSpikes; j++) {
           const b = a + j * 2.4,
-            q = j ? radial(tip, b, rand(0.074, 0.118), -rand(0.014, 0.09)) : tip;
+            q = j ? radial(tip, b, rand(0.046, 0.078), -rand(0.014, 0.09)) : tip;
           if (j) stem(fork, q, 0.004);
           const length = spike * (j ? rand(0.56, 0.84) : 1);
           // Overlapping whorls around a tapered rachis, not two flat ribbons.
-          const at = (u: number) => radial(q, b, (j ? 0.041 : 0.009) * u, length * u);
+          const at = (u: number) => radial(q, b, (j ? 0.013 : 0.005) * u, length * u);
           const { tiers, sides } = border.spike;
           // Join adjacent rings so the MSAA silhouette is continuous even
           // when individual florets project to less than one sample.
@@ -310,14 +310,14 @@ export function specimen(
               b + (n * tau) / sides + u * 1.4,
               r *
                 border.spike.core *
-                1.65 *
+                1.22 *
                 Math.sqrt(1 - u) *
                 (1 + 0.17 * Math.sin(k * 5 + (n % sides))),
             );
           };
           for (let k = 0; k < tiers; k++) {
             for (let n = 0; n < sides; n++) {
-              const cream = shade(card.petal, rand(0.52, 0.74));
+              const cream = shade(card.petal, rand(0.41, 0.6));
               tri(rim(k, n), rim(k, n + 1), rim(k + 1, n), cream);
               if (k + 1 < tiers) tri(rim(k + 1, n), rim(k, n + 1), rim(k + 1, n + 1), cream);
             }

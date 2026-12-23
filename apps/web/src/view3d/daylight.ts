@@ -104,7 +104,8 @@ export function distantHedge(horizon: T.Color) {
       const a = (i * 2 * Math.PI) / n;
       const top = profile[(i + far * 977) % n]!.top * (far ? 1 : 0.79);
       const j = positions.length / 3;
-      for (const y of [0, top]) {
+      // Overlap the apron below grade so the fade never reveals sky.
+      for (const y of [-0.024, top]) {
         positions.push(radius * Math.cos(a), radius * y, radius * Math.sin(a));
         coords.push(i / n, y, top, far);
       }
@@ -172,7 +173,7 @@ export function distantHedge(horizon: T.Color) {
         float rim=canopy.z-y;
         float opacity=smoothstep(0.,bare ? .021 : .011,rim)*(.66+.34*leaf);
         opacity=mix(opacity,1.,smoothstep(.006,.028,rim));
-        gl_FragColor=vec4(colour,opacity*smoothstep(0.,.011,y+.002*(clump-.5)));
+        gl_FragColor=vec4(colour,opacity*smoothstep(-.024,.001,y+.004*(clump-.5)));
         #include <colorspace_fragment>
       }`,
     }),
@@ -207,11 +208,14 @@ export function fitLight(
   // Allow a 12 m crown's projection beyond the lot without losing texel density.
   const reach = Math.max(35, 12 / Math.max(0.1, dir.y));
   light.position.copy(target).addScaledVector(dir, 2 * half + 35);
+  // At low sun a square map wastes most rows on empty sky. Bound the
+  // projected lot and leave room above it for the same 12 m crown.
+  const rise = Math.min(half, half * Math.abs(dir.y) + 12);
   Object.assign(shadow.camera, {
     left: -half,
     right: half,
-    top: half,
-    bottom: -half,
+    top: rise,
+    bottom: -rise,
     near: 0.1,
     far: 4 * half + 35 + reach,
   });
@@ -221,5 +225,5 @@ export function fitLight(
   const grazing = 1 - Math.abs(dir.y);
   shadow.normalBias = texel * (0.65 + 0.55 * grazing);
   shadow.bias = (-texel * (0.28 + 0.12 * grazing)) / shadow.camera.far;
-  shadow.radius = 1.3;
+  shadow.radius = 1.3 - 0.7 * grazing;
 }
