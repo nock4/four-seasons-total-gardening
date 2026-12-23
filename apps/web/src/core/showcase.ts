@@ -32,19 +32,26 @@ export function showcase(ctx: EngineContext, seed = 66) {
     };
     for (const side of [-1, 1]) {
       const left = side === 1 ? 11.06 : 0.86;
-      prairieIslands(left, start + 0.2, 8.08, end - start - 0.4, 2, curve, 1.06).forEach(
-        (polygon, i) => {
-          const matrix = (i === 0) === (id === 'front');
-          beds.push({
-            type: 'addBed',
-            bed: {
-              id: `island-${beds.length + 1}-${matrix ? 'grass' : 'tile'}`,
-              label: matrix ? 'Dropseed' : 'Mosaic',
-              polygon,
-            },
-          });
-        },
-      );
+      prairieIslands(
+        left,
+        start + 0.2,
+        8.08,
+        end - start - 0.4,
+        2,
+        curve,
+        1.06,
+        (id === 'front' ? 2 : 0) + (side === 1 ? 1 : 0),
+      ).forEach((polygon, i) => {
+        const matrix = (i === 0) === (id === 'front');
+        beds.push({
+          type: 'addBed',
+          bed: {
+            id: `island-${beds.length + 1}-${matrix ? 'grass' : 'tile'}`,
+            label: matrix ? 'Dropseed' : 'Mosaic',
+            polygon,
+          },
+        });
+      });
     }
   }
   meadow('meadow', 1.8, 15, 0.78);

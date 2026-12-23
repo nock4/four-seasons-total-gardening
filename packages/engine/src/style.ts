@@ -874,19 +874,27 @@ export function planStyle(
     const cond = conditionsAt(p, pointOnSurface(usable));
     if (
       (style.id === 'naturalistic-matrix' || style.id === 'starter.prairie-matrix') &&
-      bedId.startsWith('island-') &&
       Math.abs(usableArea - area(shapeOf(bed.polygon))) < 0.001
     ) {
-      const island = plantIsland(ctx, bed.polygon, pre, bedId.endsWith('-grass'), rng, (id) => {
-        const s = ctx.species[id];
-        return (
-          !!s?.regionNative &&
-          allowedBy(o, s) &&
-          fitsHere(s, cond) &&
-          soilOk(s, cond) &&
-          sightOk(p, s, usable)
-        );
-      });
+      const island = plantIsland(
+        ctx,
+        bed.polygon,
+        pre,
+        bedId.startsWith('island-')
+          ? bedId.endsWith('-grass')
+          : p.planting.beds.indexOf(bed) % 2 === 0,
+        rng,
+        (id) => {
+          const s = ctx.species[id];
+          return (
+            !!s?.regionNative &&
+            allowedBy(o, s) &&
+            fitsHere(s, cond) &&
+            soilOk(s, cond) &&
+            sightOk(p, s, usable)
+          );
+        },
+      );
       if (island.length) {
         cmds.push(...island);
         return;

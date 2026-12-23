@@ -90,7 +90,7 @@ it('repeats distinct blocks and emergents on both banks', () => {
         }
       }
     }
-    expect(patches.length).toBeGreaterThan(4);
+    expect(patches.length).toBe(bed.id.endsWith('-grass') ? 4 : 10);
     expect(
       patches.some((d) => {
         const [l, w] = minRotatedRect(shapeOf(d.polygon));
@@ -131,4 +131,62 @@ it('previews the prairie on another empty bed without importing any site facts',
   expect(preview?.project.site).toEqual(before);
   expect(site.planting.matrix).toHaveLength(0);
   expect(preview?.project.planting.matrix[0]?.speciesId).toBe('prairie-dropseed');
+});
+
+it('breaks reflection and congruence while holding a clear path between adjacent islands', () => {
+  const beds = garden.planting.beds.map((b) => shapeOf(b.polygon));
+  expect(new Set(beds.map((b) => area(b).toFixed(2))).size).toBe(beds.length);
+  beds.forEach((b, i) => {
+    const larger = buffer(b, 0.82);
+    for (const other of beds.slice(i + 1)) expect(area(intersection(larger, other))).toBe(0);
+  });
+  const starts = garden.planting.beds.map((b) => Math.min(...b.polygon.map((p) => p[1])));
+  expect(
+    new Set(starts.map((y) => (y - (y > 20 ? 24 : 1.8)).toFixed(1))).size,
+  ).toBeGreaterThanOrEqual(6);
+});
+it.each([1, 19, 66])('trims a fresh pair to a gardener’s edited outlines (%i)', (seed) => {
+  const site = structuredClone(garden);
+  site.seed = seed;
+  site.planting = {
+    ...site.planting,
+    matrix: [],
+    drifts: [],
+    scatter: [],
+    beds: [
+      {
+        id: 'west',
+        polygon: [
+          [1, 3],
+          [4, 3],
+          [4, 11],
+          [1, 11],
+          [1.22, 8],
+        ],
+      },
+      {
+        id: 'east',
+        polygon: [
+          [12, 3],
+          [15.5, 3],
+          [15.5, 12],
+          [12.3, 12],
+          [12, 7],
+        ],
+      },
+    ],
+  };
+  const preview = previewCommands(
+    site,
+    [{ type: 'applyStyle', styleId: 'naturalistic-matrix', beds: ['west', 'east'] }],
+    ctx,
+  )!.project;
+  expect(preview.planting.matrix.map((m) => m.id)).toEqual(['west.m']);
+  expect(preview.planting.drifts.some((d) => d.id.startsWith('west.float'))).toBe(true);
+  const tiles = preview.planting.drifts.filter((d) => d.id.startsWith('east.tile'));
+  expect(area(union(tiles.map((d) => shapeOf(d.polygon))))).toBeCloseTo(
+    area(shapeOf(site.planting.beds[1]!.polygon)),
+    2,
+  );
+  expect(validate(preview, ctx).issues.filter((i) => i.severity === 'error')).toEqual([]);
 });
