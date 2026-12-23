@@ -113,9 +113,10 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
-      "claims": 77,
+      "claims": 78,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -132,7 +133,8 @@
         "PLANTS API 2026-12-19",
         "PLANTS API 2026-12-20",
         "PLANTS API 2026-12-21",
-        "PLANTS API 2026-12-22"
+        "PLANTS API 2026-12-22",
+        "PLANTS API 2026-12-23"
       ],
       "accessed": [
         "2026-12-16",
@@ -141,9 +143,10 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
-      "claims": 261,
+      "claims": 265,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {

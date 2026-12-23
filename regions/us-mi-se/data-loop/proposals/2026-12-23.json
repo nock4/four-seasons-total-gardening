@@ -1,0 +1,109 @@
+{
+  "schema": "fstg.data-loop.proposals",
+  "version": 1,
+  "runId": "2026-12-23-us-mi-se",
+  "date": "2026-12-23",
+  "pack": "us-mi-se",
+  "note": "Proposed provenance changes only. species.json is not modified by the nightly run; accepted items reach it only through data:apply after the review pack check (docs/data/RUNBOOK.md).",
+  "counts": {
+    "taxa": 10,
+    "claims": 5,
+    "estimateToSourced": 0,
+    "unknownToSourced": 3,
+    "kitToSourced": 1,
+    "held": 1,
+    "conflicts": 1,
+    "rightsHolds": 0,
+    "verifierDisagreements": 0
+  },
+  "byTrait": {
+    "soil.ph": { "proposed": 1, "held": 0 },
+    "water.drought": { "proposed": 0, "held": 1 },
+    "soil.salt": { "proposed": 1, "held": 0 },
+    "soil.textureClasses": { "proposed": 1, "held": 0 },
+    "water.wetlandIndicator": { "proposed": 1, "held": 0 }
+  },
+  "items": [
+    {
+      "speciesId": "american-witch-hazel",
+      "taxon": "Hamamelis virginiana",
+      "field": "soil.ph",
+      "change": "unknown->sourced",
+      "from": { "value": null, "provenance": "unknown" },
+      "checkedAgainst": null,
+      "to": { "value": [4.5, 6.2], "provenance": "sourced" },
+      "found": [4.5, 6.2],
+      "claimId": "8f8ca57b0b180e97",
+      "source": "usda-plants-characteristics",
+      "recordId": "plantId=70550;characteristic=pH, Minimum+pH, Maximum",
+      "url": "https://plants.usda.gov/plant-profile/HAVI4/characteristics",
+      "holdReasons": []
+    },
+    {
+      "speciesId": "american-witch-hazel",
+      "taxon": "Hamamelis virginiana",
+      "field": "water.drought",
+      "change": "held",
+      "from": { "value": "medium", "provenance": "estimate" },
+      "checkedAgainst": null,
+      "to": null,
+      "found": "low",
+      "claimId": "cd5988b55d370720",
+      "source": "usda-plants-characteristics",
+      "recordId": "plantId=70550;characteristic=Drought Tolerance",
+      "url": "https://plants.usda.gov/plant-profile/HAVI4/characteristics",
+      "holdReasons": ["different-category: drought tolerance medium vs Low"]
+    },
+    {
+      "speciesId": "american-witch-hazel",
+      "taxon": "Hamamelis virginiana",
+      "field": "soil.salt",
+      "change": "unknown->sourced",
+      "from": { "value": null, "provenance": "unknown" },
+      "checkedAgainst": null,
+      "to": { "value": "none", "provenance": "sourced" },
+      "found": "none",
+      "claimId": "61f6fb365c0d92f6",
+      "source": "usda-plants-characteristics",
+      "recordId": "plantId=70550;characteristic=Salinity Tolerance",
+      "url": "https://plants.usda.gov/plant-profile/HAVI4/characteristics",
+      "holdReasons": []
+    },
+    {
+      "speciesId": "american-witch-hazel",
+      "taxon": "Hamamelis virginiana",
+      "field": "soil.textureClasses",
+      "change": "unknown->sourced",
+      "from": { "value": null, "provenance": "unknown" },
+      "checkedAgainst": { "field": "soil.textures", "value": ["loam"], "provenance": "estimate" },
+      "to": { "value": ["medium", "fine"], "provenance": "sourced" },
+      "found": ["medium", "fine"],
+      "claimId": "0dd65cc18b89c63e",
+      "source": "usda-plants-characteristics",
+      "recordId": "plantId=70550;characteristic=Adapted to Coarse/Medium/Fine Textured Soils",
+      "url": "https://plants.usda.gov/plant-profile/HAVI4/characteristics",
+      "holdReasons": []
+    },
+    {
+      "speciesId": "american-witch-hazel",
+      "taxon": "Hamamelis virginiana",
+      "field": "water.wetlandIndicator",
+      "change": "kit->sourced",
+      "from": { "value": "FACU", "provenance": "fstg-kit" },
+      "checkedAgainst": null,
+      "to": { "value": "FACU", "provenance": "sourced" },
+      "found": "FACU",
+      "claimId": "fc09415de42a220c",
+      "source": "usace-nwpl-2022",
+      "recordId": "sheet1:row=3203;Scientific Name=Hamamelis virginiana;columns=MW,NCNE",
+      "url": "https://wetland-plants.sec.usace.army.mil/static/reports/2022_NWPL_National.xlsx",
+      "holdReasons": []
+    }
+  ],
+  "rightsHolds": [],
+  "sourceFailures": [],
+  "rollback": {
+    "sidecarsWritten": ["regions/us-mi-se/evidence/american-witch-hazel.json"],
+    "manifest": "~/.cache/fstg-data/runs/2026-12-23-us-mi-se/manifest.json"
+  }
+}
