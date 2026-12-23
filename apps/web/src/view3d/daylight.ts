@@ -50,7 +50,7 @@ export function daylightSky(direction: T.Vector3, horizon: T.Color, warmth: { va
         float air=exp(-max(0.,viewRay.y)*mix(3.4,4.6,warmth));
         vec3 blue=mix(vec3(.16,.40,.72),vec3(.24,.36,.55),warmth);
         vec3 light=mix(blue,horizon,air);
-        light+=warmth*vec3(.16,.043,.012)*exp(-abs(viewRay.y)*8.)*(.4+.6*mu);
+        light+=warmth*vec3(.38,.104,.016)*exp(-abs(viewRay.y)*5.)*(.65+.35*mu);
         light+=vec3(1.,.79,.52)*(.23*pow(mu,9.)+.44*pow(mu,180.)+smoothstep(.99997,.99999,mu));
         gl_FragColor=vec4(light,1.);
         #include <colorspace_fragment>
@@ -84,82 +84,105 @@ export function woodlotProfile(n = 3072) {
     }
     const a = (i * 2 * Math.PI) / n;
     return {
-      top: top + 0.002 * Math.sin(239 * a) + 0.0015 * Math.cos(403 * a) + 0.001 * Math.sin(889 * a),
+      top: top + 0.0016 * Math.sin(239 * a) + 0.001 * Math.cos(403 * a),
       tree,
     };
   });
 }
 
-export function distantHedge() {
+// Two concentric ribbons, drawn back to front in one call. Use angular
+// coordinates independent of crown height so detail never stretches down a tree.
+export function distantHedge(horizon: T.Color) {
   const positions: number[] = [],
+    coords: number[] = [],
     indices: number[] = [];
   const profile = woodlotProfile(),
     n = profile.length;
-  for (let i = 0; i < n; i++) {
-    const a = (i * 2 * Math.PI) / n,
-      { top } = profile[i]!;
-    // Foot below grade, mown verge, understorey, crown and fine outer twigs.
-    for (const y of [-0.025, 0.006, 0.009, top * 0.52, top - 0.009, top]) {
+  for (const far of [1, 0]) {
+    const radius = 1 + far * 0.25;
+    for (let i = 0; i <= n; i++) {
+      const a = (i * 2 * Math.PI) / n;
+      const top = profile[(i + far * 977) % n]!.top * (far ? 1 : 0.79);
       const j = positions.length / 3;
-      positions.push(Math.cos(a), y, Math.sin(a));
-      if (j % 6 !== 5) {
-        const next = (j + 6) % (n * 6);
-        indices.push(j, j + 1, next, j + 1, next + 1, next);
+      // Overlap the apron below grade so the fade never reveals sky.
+      for (const y of [-0.024, top]) {
+        positions.push(radius * Math.cos(a), radius * y, radius * Math.sin(a));
+        coords.push(i / n, y, top, far);
       }
+      if (i < n) indices.push(j, j + 1, j + 2, j + 1, j + 3, j + 2);
     }
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-  const colors = new T.BufferAttribute(new Float32Array(n * 6 * 4), 4);
-  geometry.setAttribute('color', colors);
+  geometry.setAttribute('wood', new T.Float32BufferAttribute(coords, 4));
   geometry.setIndex(indices);
+  const season = { value: 0 },
+    warmth = { value: 0 };
   const hedge = new T.Mesh(
     geometry,
-    new T.MeshBasicMaterial({
-      vertexColors: true,
+    new T.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       side: T.DoubleSide,
-      fog: false,
+      uniforms: { season, warmth, horizon: { value: horizon } },
+      vertexShader: `attribute vec4 wood;
+      varying vec4 canopy;
+      varying float rangeM;
+      void main(){
+        canopy=wood;
+        vec4 eye=modelViewMatrix*vec4(position,1.);
+        rangeM=length(eye.xyz);
+        gl_Position=projectionMatrix*eye;
+      }`,
+      fragmentShader: `varying vec4 canopy;
+      varying float rangeM;
+      uniform float season,warmth;
+      uniform vec3 horizon;
+      float hash(vec2 p){
+        vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+        q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }
+      // Periodic value noise. Each octave wraps at the same azimuth.
+      float patches(vec2 uv,float cells){
+        vec2 p=uv*cells;
+        vec2 f=smoothstep(vec2(0.),vec2(1.),fract(p));
+        vec2 a=floor(p), b=a+1.;
+        a.x=mod(a.x,cells); b.x=mod(b.x,cells);
+        return mix(mix(hash(a),hash(vec2(b.x,a.y)),f.x),
+                   mix(hash(vec2(a.x,b.y)),hash(b),f.x),f.y);
+      }
+      void main(){
+        float y=canopy.y, layer=canopy.w;
+        vec2 uv=vec2(canopy.x,y*.16+layer*.37);
+        float leaf=patches(uv,860.);
+        float clump=patches(uv,310.);
+        float crown=patches(uv+.002*(clump-.5),118.);
+        float mixKey=smoothstep(.19,.83,crown+.22*(clump-.5));
+        vec3 green=mix(vec3(.052,.094,.065),vec3(.16,.215,.077),mixKey);
+        vec3 fall=mix(vec3(.24,.084,.042),vec3(.42,.24,.076),mixKey);
+        vec3 trees=mix(green,fall,step(9.,season)*smoothstep(.08,season == 9. ? .93 : .32,crown));
+        bool bare=season<=3.||season==12.;
+        if(bare)trees=mix(green,vec3(.21,.175,.15),smoothstep(.04,.24,crown));
+        trees*= (.52+.41*clump+.24*leaf)*(.62+.55*smoothstep(.01,.095,y));
+        vec3 verge=bare?vec3(.37,.29,.18):vec3(.18,.21,.095);
+        vec3 colour=mix(verge*(.85+.25*clump),trees,smoothstep(.004,.018,y+.005*(clump-.5)));
+        colour*=mix(vec3(1.),vec3(1.17,.89,.68),warmth);
+        float haze=1.-exp(-rangeM*(.0012+.00045*warmth+.001*layer));
+        colour=mix(colour,horizon,haze*smoothstep(0.,.023,y));
+        float rim=canopy.z-y;
+        float opacity=smoothstep(0.,bare ? .021 : .011,rim)*(.66+.34*leaf);
+        opacity=mix(opacity,1.,smoothstep(.006,.028,rim));
+        gl_FragColor=vec4(colour,opacity*smoothstep(-.024,.001,y+.004*(clump-.5)));
+        #include <colorspace_fragment>
+      }`,
     }),
   );
   hedge.material.forceSinglePass = true;
   hedge.renderOrder = -1;
-  let painted = 0;
-  function tint(month: number) {
-    if (painted === month) return;
-    painted = month;
-    const bare = month <= 3 || month === 12;
-    const color = new T.Color();
-    profile.forEach(({ tree }, i) => {
-      const pine = tree % 17 === 5;
-      // Illustrative mix: retain green into September, then red, gold and
-      // late oak browns, following the regional foliage calendar.
-      const autumn = month === 10 || month === 11 || (month === 9 && tree % 4 === 0);
-      const crown = pine
-        ? '#405d50'
-        : bare
-          ? '#82766d'
-          : autumn
-            ? tree % 2
-              ? '#a65d39'
-              : '#ba873f'
-            : '#61794b';
-      const twig = bare && !pine;
-      const v =
-        0.96 + 0.16 * Math.cos(tree * 34) + 0.09 * Math.sin(i * 37) + 0.07 * Math.sin(i * 0.67);
-      function set(row: number, hex: string, value: number, alpha = 1) {
-        color.set(hex).multiplyScalar(value);
-        colors.setXYZW(i * 6 + row, color.r, color.g, color.b, alpha);
-      }
-      set(0, bare ? '#ad9877' : '#939655', 1);
-      set(1, bare ? '#ad9877' : '#939655', 1.12);
-      set(2, bare ? '#65594b' : '#414e32', v);
-      set(3, crown, v * 0.65, twig ? 0.68 + 0.27 * Math.sin(i * 19) : 1);
-      set(4, crown, v * 1.18, twig ? 0.32 + 0.27 * Math.cos(i * 29) : 0.96);
-      set(5, crown, v, 0);
-    });
-    colors.needsUpdate = true;
+  function tint(month: number, warm: number) {
+    season.value = month;
+    warmth.value = warm;
   }
   return Object.assign(hedge, { tint });
 }
@@ -185,11 +208,14 @@ export function fitLight(
   // Allow a 12 m crown's projection beyond the lot without losing texel density.
   const reach = Math.max(35, 12 / Math.max(0.1, dir.y));
   light.position.copy(target).addScaledVector(dir, 2 * half + 35);
+  // At low sun a square map wastes most rows on empty sky. Bound the
+  // projected lot and leave room above it for the same 12 m crown.
+  const rise = Math.min(half, half * Math.abs(dir.y) + 12);
   Object.assign(shadow.camera, {
     left: -half,
     right: half,
-    top: half,
-    bottom: -half,
+    top: rise,
+    bottom: -rise,
     near: 0.1,
     far: 4 * half + 35 + reach,
   });
@@ -199,5 +225,5 @@ export function fitLight(
   const grazing = 1 - Math.abs(dir.y);
   shadow.normalBias = texel * (0.65 + 0.55 * grazing);
   shadow.bias = (-texel * (0.28 + 0.12 * grazing)) / shadow.camera.far;
-  shadow.radius = 1.3;
+  shadow.radius = 1.3 - 0.7 * grazing;
 }

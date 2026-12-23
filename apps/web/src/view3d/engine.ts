@@ -95,7 +95,7 @@ export class Viewer {
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
   private haze = new THREE.FogExp2('#deebf5', 0.004);
-  private hedge = distantHedge();
+  private hedge = distantHedge(this.haze.color);
   private direction = new THREE.Vector3();
   private finishes = surfaces();
 
@@ -160,7 +160,7 @@ export class Viewer {
     const fade = [];
     for (let i = 0; i < positions.count; i++) {
       const r = Math.hypot(positions.getX(i), positions.getZ(i));
-      fade.push(1, 1, 1, 1 - THREE.MathUtils.smoothstep(r, 0.5, 1));
+      fade.push(1, 1, 1, 1 - THREE.MathUtils.smoothstep(r, 0.72, 1));
     }
     apron.setAttribute('color', new THREE.Float32BufferAttribute(fade, 4));
     this.ground = new THREE.Mesh(
@@ -230,17 +230,19 @@ export class Viewer {
     const warm = THREE.MathUtils.smoothstep(22 - d.elevation, 0, 17);
     this.gain.value = warm;
     this.sun.color.set('#fffdf8').lerp(new THREE.Color('#ffd2a1'), warm);
-    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 2.45;
+    // At nine degrees only 16% of the key reaches level ground. Trade
+    // diffuse fill for direct light without lifting the whole path.
+    this.sun.intensity = d.elevation <= 0 ? 0 : 2.05 + warm * 4.1;
     this.hemi.color.set('#f4f8ff').lerp(new THREE.Color('#e9edff'), warm);
     this.hemi.groundColor.set('#d7cebf').lerp(new THREE.Color('#d3c6b6'), warm);
-    this.hemi.intensity = 2.12 - warm * 0.93;
+    this.hemi.intensity = 2.12 - warm * 1.42;
     this.haze.color.set('#deebf5').lerp(new THREE.Color('#ffce98'), warm);
     this.haze.density = 0.004 - warm * 0.0021;
     this.hedge.position.set(cx, 0, cz);
     const radius = Math.max(34, r * 1.1);
     const edge = Math.max(145, radius * 1.5);
     this.hedge.scale.setScalar(edge);
-    this.hedge.tint(MONTH[this.look.season]);
+    this.hedge.tint(MONTH[this.look.season], warm);
     this.ground.scale.setScalar(edge * 1.6);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
       GROUND_COLOURS[this.look.season].lawn,
