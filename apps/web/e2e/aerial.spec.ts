@@ -163,6 +163,34 @@ async function exportProject(page: Page, withAerial: boolean): Promise<Any> {
   return JSON.parse(text);
 }
 
+import sketch from './yard-summer.json' with { type: 'json' };
+test('yard sketch fits the aerial locally', async ({ page }) => {
+  await page.goto('/');
+  const net = await mockNet(page, await mockPicture(page));
+  await newFromAddress(page);
+  await searchAndLoad(page);
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  const before = (await state(page)).session.project.site.lot;
+  await page
+    .getByRole('button', { name: isPhone() ? /Project menu/ : /^Site(:| tools)/ })
+    .click({ timeout: 5000 });
+  await page.getByText('Start from photos of my yard').click();
+  await page.getByText('Line up with my satellite photo').click();
+  await expect(page.getByText('Copy message for your AI')).toBeEnabled();
+  await page.getByLabel(/Paste the whole reply/).fill(JSON.stringify(sketch));
+  await page.getByText('Show on my plan').click();
+  await page.getByText('Apply sketch').click({ timeout: 5000 });
+  await expect(page.locator('.yard-estimate')).toContainText('site plan');
+  const area = (points: number[][]) =>
+    Math.abs(
+      points.reduce((sum, [x, y], i) => {
+        const next = points[(i + 1) % points.length]!;
+        return sum + x! * next[1]! - y! * next[0]!;
+      }, 0) / 2,
+    );
+  expect(area((await state(page)).session.project.site.lot)).toBeCloseTo(area(before));
+  expect(net.outside).toEqual([]);
+});
 test.describe('aerial photo', () => {
   test('address → photo at true scale; fade, hide, lock, calibrate; export privacy; reload and offline', async ({
     page,

@@ -1,5 +1,34 @@
 import { expect, it } from 'vitest';
 import { fitYard, prepareYard } from '../src/core/yardFit';
+import { yardSize, sizeHint } from '../src/core/yardSize';
+it('requires a valid distance, available backdrop or explicit skip', () => {
+  for (const raw of ['', ' ', '0', '-3', '9', '201', 'abc', '1e2'])
+    expect(yardSize('exact', raw, 'm', 'width', false)).toBeUndefined();
+  expect(yardSize('aerial', '', 'm', 'width', false)).toBeUndefined();
+  expect(yardSize('aerial', '', 'm', 'width', true)).toEqual({ kind: 'aerial' });
+  expect(yardSize('skip', '', 'm', 'width', false)).toEqual({ kind: 'skip' });
+});
+it('scales the whole sketch from the chosen dimension and keeps uncertainty', () => {
+  const text = JSON.stringify(yard);
+  const pace = yardSize('paces', '26,4', 'ft', 'width', false)!;
+  expect(sizeHint(pace)).toContain('19.8 m (paces, ±15%)');
+  expect(yardSize('cars', '4', 'ft', 'width', false)).toMatchObject({
+    metres: 18,
+    uncertainty: 25,
+  });
+  expect(yardSize('exact', '60', 'ft', 'width', false)).toMatchObject({
+    metres: 18.288,
+    uncertainty: 5,
+  });
+  expect(prepareYard(text, yardSize('about', '30', 'm', 'depth', false)).lot.polygon[2]).toEqual([
+    15, 30,
+  ]);
+  const houses = yardSize('houses', '1.8', 'm', 'width', false);
+  expect(prepareYard(text, houses).lot.polygon[2]).toEqual([18, 36]);
+  expect(() => prepareYard(JSON.stringify({ ...yard, house: undefined }), houses)).toThrow(
+    /house/i,
+  );
+});
 const confidence = 'low';
 const yard = {
   scale: { reference: 'door', metres: 2, confidence },

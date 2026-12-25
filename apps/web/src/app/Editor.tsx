@@ -1,3 +1,4 @@
+import { sizeBanner } from '../core/yardSize';
 import { Phases } from './Phases';
 import { Prep } from './Prep';
 /** Editor screen: top bar, tools, plan, side panel / bottom sheet, dialogs. */
@@ -657,6 +658,17 @@ export function Editor() {
                     Keyboard shortcuts <kbd>?</kbd>
                   </button>
                 )}
+                {!desk && (
+                  <button
+                    role="menuitem"
+                    onClick={() => {
+                      setMenu(false);
+                      setState({ dialog: 'yardPhotos' });
+                    }}
+                  >
+                    Start from photos of my yard
+                  </button>
+                )}
                 <button
                   role="menuitem"
                   onClick={() => {
@@ -764,7 +776,7 @@ export function Editor() {
         )}
         {st.view === 'plan' && s.project.site.photoSurvey?.estimated && (
           <div class="yard-estimate">
-            <span>Sizes estimated from photos</span>
+            <span>{sizeBanner(s.project.site.photoSurvey.size)}</span>
             <button
               onClick={() =>
                 run(

@@ -670,7 +670,15 @@ export function Checks() {
       <button onClick={() => setState({ dialog: 'neighbour' })}>Good-neighbour kit</button>
       {p.site.photoSurvey?.estimated && (
         <div class="issue-group warning">
-          <strong>Estimated from photos</strong>{' '}
+          <strong>Estimated from photos</strong>
+          {p.site.photoSurvey.size?.uncertainty && (
+            <span>
+              {' '}
+              {p.site.photoSurvey.size.axis} ±{p.site.photoSurvey.size.uncertainty}%
+            </span>
+          )}
+          {p.site.photoSurvey.size?.kind === 'skip' && ' Sizes may be off by half or more.'}
+          {p.site.photoSurvey.size?.kind === 'aerial' && ' Fitted to your site plan.'}{' '}
           <button
             onClick={() =>
               run(

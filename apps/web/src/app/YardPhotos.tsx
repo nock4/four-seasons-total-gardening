@@ -1,3 +1,4 @@
+import { yardSize, sizeHint, type Method } from '../core/yardSize';
 import { useState, useRef, useLayoutEffect } from 'preact/hooks';
 import { bbox, executeAll } from '@fstg/engine';
 import type { YardReply, Vec2 } from '@fstg/schemas';
@@ -27,12 +28,21 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
   const [confirmed, confirm] = useState(false);
   const [units, setUnits] = useState(getState().units);
   const [revision, refit] = useState(0);
-  const width = measurement.trim()
-    ? Number(measurement.replace(',', '.')) * (units === 'ft' ? 0.3048 : 1)
-    : undefined;
-  const valid = width === undefined || (width >= 10 && width <= 200);
-  const brief = yardBrief(width && valid ? `Lot width ${Number(width.toFixed(4))} m` : '');
   const site = base.site;
+  const [method, setMethod] = useState<Method>('exact');
+  const [axis, setAxis] = useState<'width' | 'depth'>('width');
+  const [fitted, setFitted] = useState(false);
+  const size = yardSize(method, measurement, units, axis, !!site.backdrop && !fresh);
+  const valid = !!size;
+  const brief = size ? yardBrief(sizeHint(size)) : '';
+  const estimating = !['exact', 'skip', 'aerial'].includes(method);
+  const numbered = method !== 'skip' && method !== 'aerial';
+  function choose(m: Method) {
+    setMethod(m);
+    measure('');
+    copy(false);
+    fail('');
+  }
   function align(by: 'lot' | 'house' | 'turn') {
     if (!draft) return;
     try {
@@ -43,6 +53,7 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
             ? site.house.footprint
             : site.lot;
       show(fitYard(draft, target, by === 'house', by === 'turn'));
+      if (by !== 'turn') setFitted(true);
       refit(revision + 1);
       fail('');
     } catch (e) {
@@ -51,9 +62,13 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
   }
   function check(reply: string, apply = false) {
     try {
-      if (!valid) throw Error('Enter a lot width between 10 and 200 metres.');
-      const y = apply ? parseYard(reply) : prepareYard(reply, width);
-      const cmds = yardCommands(y, confirmed);
+      if (!size) throw Error('Choose a yard size.');
+      let y = apply ? parseYard(reply) : prepareYard(reply, size);
+      if (!apply) {
+        setFitted(false);
+        if (size.kind === 'aerial') y = fitYard(y, site.lot);
+      }
+      const cmds = yardCommands(y, confirmed, apply && fitted ? { kind: 'aerial' } : size);
       const result = executeAll(base, cmds, ctx);
       if (!result.ok) throw Error(result.error);
       if (!apply) {
@@ -93,41 +108,128 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
             <div>
               <strong>1. Take the photos</strong>
               <br />
-              One from each yard corner, one from the back door and one showing a door, garage door
-              or tape measure for scale.
+              Take one from each corner, one from the back door and a close-up of a door or tape
+              measure for scale.
             </div>
-            <div>
-              <label for="yard-width">Lot width (optional)</label>
-              <div class="yard-width">
-                <input
-                  id="yard-width"
-                  value={measurement}
-                  inputMode="decimal"
-                  maxLength={12}
-                  placeholder={units === 'ft' ? 'e.g. 60' : 'e.g. 18'}
-                  onInput={(e) => {
-                    measure(e.currentTarget.value);
-                    copy(false);
-                  }}
-                />
+            <div class="yard-options">
+              <strong>Choose one distance</strong>
+              <select
+                aria-label="Yard dimension"
+                value={axis}
+                onChange={(e) => {
+                  setAxis(e.currentTarget.value === 'width' ? 'width' : 'depth');
+                  choose(method);
+                }}
+              >
+                <option value="width">Yard width</option>
+                <option value="depth">Yard depth</option>
+              </select>
+            </div>
+            <div class="yard-options">
+              <strong>Do you know it?</strong>
+              <button aria-pressed={method === 'exact'} onClick={() => choose('exact')}>
+                Yes
+              </button>
+              <button aria-pressed={estimating} onClick={() => choose('paces')}>
+                Estimate it
+              </button>
+              {!fresh && site.backdrop && (
+                <button aria-pressed={method === 'aerial'} onClick={() => choose('aerial')}>
+                  Line up with my{' '}
+                  {site.backdrop.kind === 'aerial' ? 'satellite photo' : 'plot plan'}
+                </button>
+              )}
+            </div>
+            {estimating && (
+              <div class="yard-options">
                 <select
-                  aria-label="Lot width units"
-                  value={units}
-                  onChange={(e) => {
-                    setUnits(e.currentTarget.value === 'ft' ? 'ft' : 'm');
-                    copy(false);
-                  }}
+                  aria-label="Estimate with"
+                  value={method}
+                  onChange={(e) => choose(e.currentTarget.value as Method)}
                 >
-                  <option value="ft">ft</option>
-                  <option value="m">m</option>
+                  <option value="paces">Paces</option>
+                  <option value="cars">Car lengths</option>
+                  <option value="houses">House widths</option>
+                  <option value="about">Rough distance</option>
                 </select>
-              </div>
-            </div>
-            {!valid && (
-              <div role="alert">
-                {units === 'ft' ? 'Use 33 to 656 feet.' : 'Use 10 to 200 metres.'}
+                {method === 'paces'
+                  ? 'Count normal steps (about 0.75 m each).'
+                  : method === 'cars'
+                    ? 'About 15 ft per car.'
+                    : method === 'houses'
+                      ? 'How many house widths fit along that distance?'
+                      : ''}
               </div>
             )}
+            {numbered && (
+              <div>
+                <div class="yard-width">
+                  {method === 'about' && 'About'}
+                  <input
+                    aria-label={
+                      method === 'paces'
+                        ? 'Paces'
+                        : method === 'cars'
+                          ? 'Car lengths'
+                          : method === 'houses'
+                            ? 'House widths'
+                            : `Yard ${axis}`
+                    }
+                    value={measurement}
+                    inputMode="decimal"
+                    maxLength={12}
+                    onInput={(e) => {
+                      measure(e.currentTarget.value);
+                      copy(false);
+                      fail('');
+                    }}
+                  />
+                  {method === 'paces'
+                    ? 'paces'
+                    : method === 'cars'
+                      ? 'car lengths'
+                      : method === 'houses'
+                        ? 'house widths'
+                        : null}
+                  {(method === 'exact' || method === 'about') && (
+                    <select
+                      aria-label="Lot width units"
+                      value={units}
+                      onChange={(e) => {
+                        setUnits(e.currentTarget.value === 'ft' ? 'ft' : 'm');
+                        copy(false);
+                      }}
+                    >
+                      <option value="ft">ft</option>
+                      <option value="m">m</option>
+                    </select>
+                  )}
+                </div>
+                <output aria-live="polite">
+                  {size?.metres
+                    ? `≈ ${Math.round(size.metres / 0.3048)} ft (${Number(size.metres.toFixed(2))} m)`
+                    : size?.houseWidths
+                      ? `≈ ${size.houseWidths} × the house width in the sketch`
+                      : measurement
+                        ? method === 'houses'
+                          ? 'Use 1 to 100 house widths.'
+                          : 'Use a distance of 33 to 656 ft (10 to 200 m).'
+                        : ''}
+                </output>
+              </div>
+            )}
+            {method === 'skip' ? (
+              <span>Sizes may be off by half or more.</span>
+            ) : (
+              <button class="yard-skip" onClick={() => choose('skip')}>
+                I can’t measure — use rough sizes
+              </button>
+            )}
+            <div>
+              <strong>2. Send the message</strong>
+              <br />
+              Paste it into ChatGPT, Claude or Gemini and attach the photos.
+            </div>
             <button
               class="primary"
               disabled={!valid}
@@ -135,15 +237,12 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
             >
               {copied ? 'Copied ✓' : 'Copy message for your AI'}
             </button>
-            <details>
-              <summary>What gets copied</summary>
-              <textarea readOnly value={brief} />
-            </details>
-            <div>
-              <strong>2. Send the message</strong>
-              <br />
-              Paste it into ChatGPT, Claude or Gemini and attach the photos.
-            </div>
+            {valid && (
+              <details>
+                <summary>What gets copied</summary>
+                <textarea readOnly value={brief} />
+              </details>
+            )}
             <label>
               <strong>3. Paste the whole reply</strong>
               <textarea
@@ -157,7 +256,7 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
               />
             </label>
             <button class="primary" disabled={!text.trim() || !valid} onClick={() => check(text)}>
-              Preview on plan
+              Show on my plan
             </button>
             {valid && (
               <KeyPhotos
@@ -173,6 +272,17 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
         ) : (
           <>
             <div>
+              {size?.houseWidths && (
+                <div>
+                  Yard {axis}: ≈{' '}
+                  {Math.round(
+                    (axis === 'width'
+                      ? bbox(draft.lot.polygon)[2] - bbox(draft.lot.polygon)[0]
+                      : bbox(draft.lot.polygon)[3] - bbox(draft.lot.polygon)[1]) / 0.3048,
+                  )}{' '}
+                  ft
+                </div>
+              )}
               Scale:{' '}
               {draft.scale.reference === 'door' && draft.house?.doors.length ? (
                 <span class="yard-door">Door</span>

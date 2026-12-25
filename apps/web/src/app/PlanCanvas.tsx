@@ -1413,7 +1413,19 @@ export function PlanCanvas({ month }: { month: number }) {
         leader: true,
         leaderFallback: true,
       });
-    for (const t of site.existingTrees)
+    for (const t of site.existingTrees) {
+      // A crown already marks the tree. Let nearby observations take the label space.
+      if (
+        t.id.startsWith('photo-tree-') &&
+        !t.speciesId &&
+        !t.remove &&
+        L.some(
+          (l) =>
+            l.key.startsWith('survey-') &&
+            Math.hypot(l.at[0] - S(t.at)[0], l.at[1] - S(t.at)[1]) < 46,
+        )
+      )
+        continue;
       L.push({
         key: t.id,
         text:
@@ -1426,6 +1438,7 @@ export function PlanCanvas({ month }: { month: number }) {
         priority: 2,
         leader: true,
       });
+    }
     const drifts = computed.drifts
       .map((d) => ({ d, it: pl.drifts.find((x) => x.id === d.id)! }))
       .sort((a, b) => b.d.area - a.d.area);
