@@ -98,7 +98,7 @@ export const AI_DATA: AiData = {
 };
 
 const BYO_KEY = 'fstg.byo';
-function loadByo(): { baseUrl: string; model: string; key: string; remember: boolean } {
+export function loadByo(): { baseUrl: string; model: string; key: string; remember: boolean } {
   try {
     const v = JSON.parse(globalThis.localStorage?.getItem(BYO_KEY) ?? 'null') as {
       baseUrl: string;

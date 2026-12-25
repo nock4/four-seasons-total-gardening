@@ -48,7 +48,10 @@ export function Privacy() {
       <p>
         <MapPrivacy />
       </p>
-      <p>AI is optional. Only your own AI gets what you share with it.</p>
+      <p>
+        AI is optional. Yard photos go only to your own chat or, if you choose, to OpenAI with your
+        key. The planner saves the sketch, not those photos.
+      </p>
       <p>
         Questions?{' '}
         <a href="https://github.com/nock4/four-seasons-total-gardening/issues">

@@ -246,6 +246,15 @@ export function DeskToolbar() {
             </span>
             Sun and shade study
           </button>
+          <button
+            role="menuitem"
+            onClick={() => {
+              setSiteOpen(false);
+              setState({ dialog: 'yardPhotos' });
+            }}
+          >
+            Start from photos of my yard
+          </button>
           <p class="site-head">Trace over</p>
           <button
             role="menuitem"

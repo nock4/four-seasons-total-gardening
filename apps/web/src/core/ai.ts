@@ -263,6 +263,13 @@ Use the attached plants.json for species ids and traits. If it is missing and yo
 }
 
 /** The whole text a gardener pastes into ChatGPT, Claude or Gemini. */
+const requestLine = (ask: string) => `MY REQUEST: ${ask.trim() || '(say what you want here)'}`;
+
+export function yardBrief(measurement = '') {
+  return `${requestLine('Sketch my yard from these photos.')} ${measurement.trim() ? 'Measured: ' + measurement.trim().slice(0, 80) : ''}
+Estimate only visible features. No species, address, image data or extra keys. Mark each item low, medium or high confidence. Measure the scale object in pixels. Scale the house facade using a reference in the same plane, then prefer house-relative proportions for the lot. Correct for perspective: compare side gaps to house width and front and rear setbacks to house depth across views. Count each tree once. Report the scale reference used. In scale.evidence give pixel measurements and calculations for lot width and depth (under 400 characters); flag unseen boundaries and assumptions. Metres, [x,y] from top left, right and down, back yard at top unless north is known. Simple polygons (3–24 vertices, no repeated end), lot bounds 10–200 m each way. Keep everything inside. Doors exactly on house edges. Use separate narrow rectangles for each leg of a walk, never a wraparound polygon. Check each surface against the house: edges may touch, interiors must not overlap. If a lot width is supplied use it for x extent, not as a substitute for measuring depth. Estimate depth independently: use the four corner viewpoints as approximate lot corners. From door height in pixels and image height estimate camera distance to each facade (state assumed vertical field of view), correct for lateral offset, then add rear setback + house depth + front setback. Put the patio/back door at the top of the house. Observations are points, not zones. Omit house if unseen. Return one JSON object only; use [] for empty lists. Replace alternatives and placeholder values:
+{"scale":{"evidence":"...","reference":"door|garage door|tape|other","metres":2,"confidence":"low"},"lot":{"polygon":[[0,0],[20,0],[20,30],[0,30]],"confidence":"low"},"house":{"polygon":[[5,10],[15,10],[15,20],[5,20]],"confidence":"low","doors":[{"at":[10,10],"confidence":"low"}]},"hardscape":[{"kind":"drive|walk|patio|deck","polygon":[[8,8],[12,8],[12,10],[8,10]],"confidence":"low"}],"trees":[{"at":[4,5],"crownDiameter":4,"confidence":"low"}],"fences":[{"line":[[0,0],[20,0]],"confidence":"low"}],"marks":[{"kind":"existing plant|bed|lawn|sun|shade|wet","at":[3,4],"diameter":1,"confidence":"low"}]}`;
+}
 export function buildBrief(
   ask: string,
   p: Project,
@@ -271,7 +278,7 @@ export function buildBrief(
   short = false,
 ): string {
   const rev = revisionOf(p);
-  const request = `MY REQUEST: ${ask.trim() || '(say what you want here)'}
+  const request = `${requestLine(ask)}
 
 PROJECT (revision ${rev})
 ${projectSummary(p, report, data)}`;
@@ -690,16 +697,31 @@ export const BYO_DEFAULT: Omit<ByoSettings, 'key'> = {
  * Send the brief to an OpenAI-compatible chat endpoint the gardener chose, with their own
  * key. Only called when they press "Ask with my key"; the key goes to that endpoint only.
  */
+export function visionEnabled(s: ByoSettings) {
+  return (
+    s.baseUrl === BYO_DEFAULT.baseUrl &&
+    ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1', 'gpt-4.1-mini'].includes(s.model)
+  );
+}
 export async function askWithKey(
   s: ByoSettings,
   brief: string,
   fetchImpl: typeof fetch = fetch,
+  images: readonly string[] = [],
 ): Promise<string> {
+  if (images.length && !visionEnabled(s))
+    throw Error('Use your own chat for photos with this model.');
+  const content = images.length
+    ? [
+        { type: 'text', text: brief },
+        ...images.map((url) => ({ type: 'image_url', image_url: { url } })),
+      ]
+    : brief;
   const url = `${s.baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const res = await fetchImpl(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${s.key}` },
-    body: JSON.stringify({ model: s.model, messages: [{ role: 'user', content: brief }] }),
+    body: JSON.stringify({ model: s.model, messages: [{ role: 'user', content }] }),
   });
   if (!res.ok) throw new Error(`The AI service said ${res.status} ${res.statusText}`.trim());
   const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };

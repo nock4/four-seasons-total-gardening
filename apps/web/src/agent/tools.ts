@@ -69,7 +69,12 @@ const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Ma
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const strings = { type: 'array', items: { type: 'string' } };
 import { lessons, steps, type Step } from '../core/lesson';
+import { yardBrief } from '../core/ai';
 const definitions = {
+  get_yard_photo_brief: [
+    'Return the yard photo request. Attach photos only in your chat. Return JSON for the gardener to paste and preview. Never apply. Example: {}',
+    object(),
+  ],
   get_lessons: ['Read the demo guide and Learn cards. Example: {}'],
   start_lesson: [
     'Show one coach mark in the open demo only. Example: {"id":"plant"}',
@@ -280,6 +285,7 @@ export function createAgent(host: Host) {
       Object.keys(input).some((k) => !Object.hasOwn(def.inputSchema.properties, k))
     )
       return invalid;
+    if (name === 'get_yard_photo_brief') return { brief: yardBrief() };
     if (name === 'get_lessons') return { steps: [...steps], cards: structuredClone(lessons) };
     if (name === 'start_lesson') {
       const id = (input as { id: Step }).id;

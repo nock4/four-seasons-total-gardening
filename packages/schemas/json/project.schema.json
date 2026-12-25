@@ -125,6 +125,158 @@
         "defaults"
       ],
       "properties": {
+        "photoSurvey": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "marks",
+            "fences",
+            "estimated",
+            "observationsConfirmed"
+          ],
+          "properties": {
+            "marks": {
+              "maxItems": 80,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "kind",
+                  "at",
+                  "diameter",
+                  "confidence"
+                ],
+                "properties": {
+                  "kind": {
+                    "anyOf": [
+                      {
+                        "const": "bed",
+                        "type": "string"
+                      },
+                      {
+                        "const": "existing plant",
+                        "type": "string"
+                      },
+                      {
+                        "const": "lawn",
+                        "type": "string"
+                      },
+                      {
+                        "const": "sun",
+                        "type": "string"
+                      },
+                      {
+                        "const": "shade",
+                        "type": "string"
+                      },
+                      {
+                        "const": "wet",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "at": {
+                    "description": "[x, y] in metres; x east, y south",
+                    "type": "array",
+                    "items": [
+                      {
+                        "description": "Length in metres",
+                        "type": "number"
+                      },
+                      {
+                        "description": "Length in metres",
+                        "type": "number"
+                      }
+                    ],
+                    "additionalItems": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "diameter": {
+                    "minimum": 0.1,
+                    "maximum": 200,
+                    "type": "number"
+                  },
+                  "confidence": {
+                    "anyOf": [
+                      {
+                        "const": "low",
+                        "type": "string"
+                      },
+                      {
+                        "const": "medium",
+                        "type": "string"
+                      },
+                      {
+                        "const": "high",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "fences": {
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "line",
+                  "confidence"
+                ],
+                "properties": {
+                  "line": {
+                    "minItems": 2,
+                    "maxItems": 24,
+                    "type": "array",
+                    "items": {
+                      "description": "[x, y] in metres; x east, y south",
+                      "type": "array",
+                      "items": [
+                        {
+                          "description": "Length in metres",
+                          "type": "number"
+                        },
+                        {
+                          "description": "Length in metres",
+                          "type": "number"
+                        }
+                      ],
+                      "additionalItems": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "confidence": {
+                    "anyOf": [
+                      {
+                        "const": "low",
+                        "type": "string"
+                      },
+                      {
+                        "const": "medium",
+                        "type": "string"
+                      },
+                      {
+                        "const": "high",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "estimated": {
+              "type": "boolean"
+            },
+            "observationsConfirmed": {
+              "type": "boolean"
+            }
+          }
+        },
         "lot": {
           "minItems": 3,
           "description": "Closed ring (first point not repeated), metres",

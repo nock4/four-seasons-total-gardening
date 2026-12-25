@@ -64,12 +64,13 @@ export function agentDocs(): Plugin {
         'agents/LOCAL-MCP.md': read('docs/agents/LOCAL-MCP.md'),
         'agents/commands.md':
           commands() +
+          '\n## Yard photos\nSee /schemas/yard-reply.schema.json. Ask get_yard_photo_brief for the request. Only the gardener can apply the sketch.\n' +
           '\n\n## Open this plan\n' +
           read('docs/ai.md').split('## Open this plan')[1]!.split('## Step by step')[0],
         'data/us-mi-se/plants.json': plantFile(),
         'data/us-mi-se/objects.json': objectFile(),
       };
-      for (const key of ['command', 'species', 'project'])
+      for (const key of ['command', 'species', 'project', 'yard-reply'])
         files[`schemas/${key}.schema.json`] = read(`packages/schemas/json/${key}.schema.json`);
       files['llms-full.txt'] = [
         read('docs/ai.md'),

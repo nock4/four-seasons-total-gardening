@@ -6,6 +6,10 @@ suggest changes. The app makes no network calls for it: you copy a request, past
 your chat, and paste the reply back. Nothing changes until you press **Apply**, and one
 Undo takes it all back.
 
+## Start from photos of my yard
+
+Choose this in the Site menu or next to address search. Attach the photos in your own chat, not to a tool. Copy the request or call `get_yard_photo_brief` without arguments. Return only a sketch matching `/schemas/yard-reply.schema.json`. The optional lot width goes in the message and sets the scale of the entire sketch. Put pixel measurements and assumptions in `scale.evidence`. Tap a shape to adjust its corners. If you traced a lot or house over an aerial or plot plan, you can fit the sketch to that outline instead. This fit stays on your device. Check the orientation and distances before confirming measurements. The sketch replaces the lot, house, doors, windows, hardscape, trees and earlier photo marks. Existing beds and site conditions stay in place. Sun, shade and wet spots are observations only. No yard photos go into project files or Drive. With an OpenAI key and a supported vision model, you can instead send up to six photos directly to OpenAI. The planner strips image metadata and sends only the selected pictures and request, not your project.
+
 ## Plan a bigger change
 
 In Ask AI, enter a goal, a plant budget and the beds or lawns to keep. Copy the request. Paste one reply like `{"goal":"A place to sit","steps":[{"note":"Add a seat","commands":[{"type":"placeObject","object":{"id":"seat","typeId":"bench","at":[2,3],"rotation":0}}]}]}`. If a step fails, copy the fix-it message and ask for the entire list again. Check the pictures, costs and warnings. Apply all or just the first steps in one undoable edit, or reject everything.

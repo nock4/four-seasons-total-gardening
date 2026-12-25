@@ -1,0 +1,99 @@
+.yard-flow {
+  display: grid;
+  gap: 12px;
+  line-height: 1.45;
+  overflow: auto;
+  min-height: 0;
+  padding: 4px;
+}
+.yard-flow textarea,
+.yard-flow input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.yard-flow textarea {
+  min-height: 84px;
+}
+.yard-flow button {
+  min-height: 44px;
+}
+.yard-flow summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.yard-flow [role='alert'] {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: #8c321d;
+}
+
+.yard-width,
+.yard-check,
+.yard-estimate {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.yard-width input {
+  min-width: 0;
+  flex: 1;
+}
+.yard-flow .yard-width select {
+  width: 5rem;
+  flex: 0 0 5rem;
+  height: 44px;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.yard-flow .yard-check {
+  display: flex;
+  align-items: baseline;
+}
+.yard-flow button:disabled {
+  opacity: 1;
+  color: #4b493f;
+  background: #e0ddcf;
+  border-color: #aaa699;
+}
+.yard-door {
+  margin-left: 5px;
+}
+.yard-door:before {
+  content: '';
+  display: inline-block;
+  background: #523222;
+  border: 1px solid white;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+}
+.yard-estimate {
+  background: var(--paper-2);
+  color: var(--ink);
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  padding: 2px 10px;
+  line-height: 1.25;
+}
+.yard-estimate button {
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  min-height: 44px;
+}
+.yard-flow .yard-preview {
+  display: block;
+  width: 100%;
+  height: min(40vh, 360px);
+  touch-action: none;
+  background: #efe9d6;
+}
+.yard-flow details p {
+  overflow-wrap: anywhere;
+}

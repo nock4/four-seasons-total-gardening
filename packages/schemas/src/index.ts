@@ -6,6 +6,8 @@ import { Project } from './project';
 import { Species } from './species';
 import { PhotoCredits } from './photos';
 
+import { YardReply } from './yard';
+export * from './yard';
 export * from './common';
 export * from './project';
 export * from './species';
@@ -41,6 +43,7 @@ export const SCHEMA_VERSION = 1 as const;
 /** Every published schema, keyed by its file stem in `packages/schemas/json/`. */
 export const SCHEMAS: Record<string, TSchema> = {
   project: Project,
+  'yard-reply': YardReply,
   command: Command,
   'validation-report': ValidationReport,
   species: Species,

@@ -668,7 +668,28 @@ export function Checks() {
   return (
     <section class="totals" aria-label="Things to check">
       <button onClick={() => setState({ dialog: 'neighbour' })}>Good-neighbour kit</button>
-      {!r.issues.length && <p class="ok">No problems found.</p>}
+      {p.site.photoSurvey?.estimated && (
+        <div class="issue-group warning">
+          <strong>Estimated from photos</strong>{' '}
+          <button
+            onClick={() =>
+              run(
+                [
+                  {
+                    type: 'setSiteFact',
+                    fact: 'photoSurvey',
+                    value: { ...p.site.photoSurvey, estimated: false },
+                  },
+                ],
+                'Confirm measurements',
+              )
+            }
+          >
+            Confirm measurements
+          </button>
+        </div>
+      )}
+      {!r.issues.length && !p.site.photoSurvey?.estimated && <p class="ok">No problems found.</p>}
       {(
         [
           ['error', 'Problems to fix', errors],

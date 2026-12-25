@@ -1,3 +1,4 @@
+import { yardBrief } from '../../web/src/core/ai';
 import { Validator, type Schema } from '@cfworker/json-schema';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import { advance, contextFromPack, startPlan, type Intent, type Step } from '@fstg/engine';
@@ -80,6 +81,10 @@ export const definitions = [
     object({ ...rest, sun, water, soil, ...ratings, keystone: { type: 'boolean' } }, []),
   ),
   tool('get_plant', 'Read a public plant by ID, including hazards.', object({ id: string })),
+  tool(
+    'get_yard_photo_brief',
+    'Return the photo sketch prompt. Never send images to this tool or apply the reply.',
+  ),
   tool('get_allowed_commands', 'Read command schemas before suggesting edits.'),
   tool(
     'make_plan',
@@ -445,6 +450,8 @@ export async function invoke(
       if (!plant) throw Error('Unknown plant ID.');
       return { plant };
     }
+    case 'get_yard_photo_brief':
+      return { brief: yardBrief() };
     case 'get_allowed_commands':
       return {
         limit: MAX_AI_COMMANDS,

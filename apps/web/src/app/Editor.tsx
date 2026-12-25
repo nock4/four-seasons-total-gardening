@@ -39,6 +39,7 @@ import {
   getState,
   objectTypes,
   redo,
+  run,
   setState,
   speciesById,
   undo,
@@ -49,6 +50,7 @@ import {
 import { DriveActions } from './Drive';
 import { importFile } from './files';
 import { RestyleDialog } from './Wizard';
+import { YardPhotos } from './YardPhotos';
 import { PrintSheet } from './Print';
 import { Poster } from './Poster';
 import { Neighbour } from './Neighbour';
@@ -760,6 +762,27 @@ export function Editor() {
             }}
           />
         )}
+        {st.view === 'plan' && s.project.site.photoSurvey?.estimated && (
+          <div class="yard-estimate">
+            <span>Sizes estimated from photos</span>
+            <button
+              onClick={() =>
+                run(
+                  [
+                    {
+                      type: 'setSiteFact',
+                      fact: 'photoSurvey',
+                      value: { ...s.project.site.photoSurvey, estimated: false },
+                    },
+                  ],
+                  'Confirm measurements',
+                )
+              }
+            >
+              Confirm measurements
+            </button>
+          </div>
+        )}
         <main class="stage">
           {st.view === '3d' ? <View3D /> : <PlanCanvas month={st.sunStudy ? 0 : month} />}
           {/* inside the stage, so on a phone it sits at the foot of the plan, above the panel;
@@ -822,7 +845,7 @@ export function Editor() {
                 Show changes
               </button>
             )}
-          {st.view === 'plan' && <EmptyHint />}
+          {st.view === 'plan' && !s.project.site.photoSurvey?.estimated && <EmptyHint />}
 
           {plant && !desk && st.mode === 'plant' && st.view === 'plan' && (
             <button
@@ -907,6 +930,7 @@ export function Editor() {
       {(st.dialog === 'log' || st.dialog === 'observations') && <ObservationSheet />}
       {st.dialog === 'dims' && <DimsDialog />}
       {st.dialog === 'aerial' && <AerialDialog />}
+      {st.dialog === 'yardPhotos' && <YardPhotos onClose={() => setState({ dialog: null })} />}
       {st.dialog === 'restyle' && <RestyleDialog />}
       {st.dialog === 'export' && <ExportDialog />}
       {st.dialog === 'learn' && <Learn />}
