@@ -20,6 +20,10 @@
         "confidence"
       ],
       "properties": {
+        "evidence": {
+          "maxLength": 400,
+          "type": "string"
+        },
         "reference": {
           "anyOf": [
             {
