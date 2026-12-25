@@ -8,7 +8,7 @@ Undo takes it all back.
 
 ## Start from photos of my yard
 
-Choose this in the Site menu or next to address search. Attach the photos in your own chat, not to a tool. Copy the request or call `get_yard_photo_brief` without arguments. Return only a sketch matching `/schemas/yard-reply.schema.json`. Paste it in the planner, drag corners and check measurements before applying. The sketch replaces the lot, house, doors, windows, hardscape, trees and earlier photo marks. Existing beds and site conditions stay in place. Sun, shade and wet spots are observations only. No yard photos go into project files or Drive. The API key form accepts text only.
+Choose this in the Site menu or next to address search. Attach the photos in your own chat, not to a tool. Copy the request or call `get_yard_photo_brief` without arguments. Return only a sketch matching `/schemas/yard-reply.schema.json`. Paste it in the planner, drag corners and check measurements before applying. The sketch replaces the lot, house, doors, windows, hardscape, trees and earlier photo marks. Existing beds and site conditions stay in place. Sun, shade and wet spots are observations only. No yard photos go into project files or Drive. With an OpenAI key and a supported vision model, you can instead send up to six photos directly to OpenAI. The planner strips image metadata and sends only the selected pictures and request, not your project.
 
 ## Plan a bigger change
 

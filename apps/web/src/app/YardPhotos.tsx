@@ -1,7 +1,8 @@
 import { useState, useRef } from 'preact/hooks';
 import { bbox, executeAll } from '@fstg/engine';
 import type { YardReply, Vec2 } from '@fstg/schemas';
-import { yardBrief } from '../core/ai';
+import { loadByo } from './AskAI';
+import { askWithKey, visionEnabled, yardBrief } from '../core/ai';
 import { parseYard, yardCommands } from '../core/yard';
 import { newProject } from '../core/projectFile';
 import { Sheet } from './Welcome';
@@ -64,8 +65,8 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
         {!draft ? (
           <>
             <div>
-              Take one photo from each corner and one from the back door. Include a door, garage
-              door or tape measure for scale.
+              Take one photo from each yard corner and one from the back door. Include a door,
+              garage door or tape measure for scale.
             </div>
             <label>
               One measurement (optional)
@@ -87,11 +88,10 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
               <textarea readOnly value={brief} />
             </details>
             <div>
-              2. Paste into ChatGPT, Claude or Gemini and attach your photos there. The API key form
-              takes text only.
+              2. Open ChatGPT, Claude or Gemini. Paste the request and send it with your photos.
             </div>
             <label>
-              3. Paste the reply
+              3. Paste the reply here, including the braces
               <textarea
                 value={text}
                 maxLength={65537}
@@ -105,12 +105,20 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
             <button class="primary" disabled={!text.trim()} onClick={() => check(text)}>
               Preview on plan
             </button>
+            <KeyPhotos
+              brief={brief}
+              receive={(reply) => {
+                paste(reply);
+                confirm(false);
+                check(reply);
+              }}
+            />
           </>
         ) : (
           <>
             <div>
-              Estimated from photos using {draft.scale.reference} ({draft.scale.metres} m). Drag
-              corners to adjust.
+              Estimated from photos. Scale: {draft.scale.reference} ({draft.scale.metres} m). Drag
+              the green dots to adjust corners.
             </div>
             <Sketch
               initial={draft}
@@ -155,7 +163,7 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
                   checked={confirmed}
                   onChange={(e) => confirm(e.currentTarget.checked)}
                 />{' '}
-                I checked the sun, shade or wet spots
+                The sun, shade or wet spots match what I’ve seen here
               </label>
             )}
             {!fresh && (
@@ -268,5 +276,80 @@ function Sketch({
         )),
       )}
     </svg>
+  );
+}
+
+// Re-encode pixels only. No filename, geotag, project data or stored attachment.
+async function photoPixels(file: File) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15000000)
+    throw Error('Choose JPEG, PNG or WebP photos under 15 MB each.');
+  const image = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 1280 / Math.max(image.width, image.height));
+    canvas.width = image.width * scale;
+    canvas.height = image.height * scale;
+    canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.85);
+  } finally {
+    image.close();
+  }
+}
+function KeyPhotos({ brief, receive }: { brief: string; receive: (text: string) => void }) {
+  const [settings] = useState(loadByo);
+  const [key, change] = useState(settings.key);
+  const [files, choose] = useState<File[]>([]);
+  const [error, fail] = useState('');
+  const [busy, setBusy] = useState(false);
+  async function send() {
+    setBusy(true);
+    fail('');
+    try {
+      const images: string[] = [];
+      for (const f of files) images.push(await photoPixels(f));
+      receive(await askWithKey({ ...settings, key }, brief, fetch, images));
+    } catch (e) {
+      fail((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <details>
+      <summary>Use my own API key instead</summary>
+      {visionEnabled(settings) && typeof createImageBitmap === 'function' ? (
+        <>
+          <label>
+            OpenAI key
+            <input
+              type="password"
+              autoComplete="off"
+              value={key}
+              onInput={(e) => change(e.currentTarget.value)}
+            />
+          </label>
+          <label>
+            Choose up to six photos
+            <input
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => choose(Array.from(e.currentTarget.files ?? []))}
+            />
+          </label>
+          <button
+            disabled={!key.trim() || !files.length || files.length > 6 || busy}
+            onClick={() => void send()}
+          >
+            {busy
+              ? 'Sending…'
+              : `Send photos and request to OpenAI (${settings.model}, charges may apply)`}
+          </button>
+          {error && <p role="alert">{error}</p>}
+        </>
+      ) : (
+        <p>Photo input isn’t available with these settings. Use the copy and paste steps above.</p>
+      )}
+    </details>
   );
 }

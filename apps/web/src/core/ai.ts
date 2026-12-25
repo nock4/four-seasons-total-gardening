@@ -697,16 +697,31 @@ export const BYO_DEFAULT: Omit<ByoSettings, 'key'> = {
  * Send the brief to an OpenAI-compatible chat endpoint the gardener chose, with their own
  * key. Only called when they press "Ask with my key"; the key goes to that endpoint only.
  */
+export function visionEnabled(s: ByoSettings) {
+  return (
+    s.baseUrl === BYO_DEFAULT.baseUrl &&
+    ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1', 'gpt-4.1-mini'].includes(s.model)
+  );
+}
 export async function askWithKey(
   s: ByoSettings,
   brief: string,
   fetchImpl: typeof fetch = fetch,
+  images: readonly string[] = [],
 ): Promise<string> {
+  if (images.length && !visionEnabled(s))
+    throw Error('Use your own chat for photos with this model.');
+  const content = images.length
+    ? [
+        { type: 'text', text: brief },
+        ...images.map((url) => ({ type: 'image_url', image_url: { url } })),
+      ]
+    : brief;
   const url = `${s.baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const res = await fetchImpl(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${s.key}` },
-    body: JSON.stringify({ model: s.model, messages: [{ role: 'user', content: brief }] }),
+    body: JSON.stringify({ model: s.model, messages: [{ role: 'user', content }] }),
   });
   if (!res.ok) throw new Error(`The AI service said ${res.status} ${res.statusText}`.trim());
   const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };

@@ -49,8 +49,8 @@ export function Privacy() {
         <MapPrivacy />
       </p>
       <p>
-        AI is optional. For a yard sketch, attach photos in your own chat. The planner saves the
-        sketch, not those photos.
+        AI is optional. Yard photos go only to your own chat or, if you choose, to OpenAI with your
+        key. The planner saves the sketch, not those photos.
       </p>
       <p>
         Questions?{' '}

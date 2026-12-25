@@ -220,8 +220,8 @@ export function AboutSheet() {
   return (
     <Sheet id="about" title="About" onClose={close} wide>
       <p>
-        For a yard sketch, only your chat receives the photos. The planner keeps the outline and
-        marks you accept.
+        For a yard sketch, only your chosen AI receives the photos. The planner keeps the outline
+        and marks you accept.
       </p>
       <p>
         Four Seasons Total Gardening is free and open source (MIT).{' '}
