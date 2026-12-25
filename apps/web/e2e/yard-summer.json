@@ -1,0 +1,102 @@
+{
+  "scale": { "reference": "door", "metres": 0.9, "confidence": "medium" },
+  "lot": {
+    "polygon": [
+      [0, 0],
+      [24, 0],
+      [24, 36],
+      [0, 36]
+    ],
+    "confidence": "low"
+  },
+  "house": {
+    "polygon": [
+      [7.5, 18],
+      [16.5, 18],
+      [16.5, 25],
+      [7.5, 25]
+    ],
+    "confidence": "medium",
+    "doors": [
+      { "at": [12, 18], "confidence": "high" },
+      { "at": [12, 25], "confidence": "medium" }
+    ]
+  },
+  "hardscape": [
+    {
+      "kind": "patio",
+      "polygon": [
+        [9.5, 15],
+        [14.5, 15],
+        [14.5, 18],
+        [9.5, 18]
+      ],
+      "confidence": "medium"
+    },
+    {
+      "kind": "walk",
+      "polygon": [
+        [11.2, 1],
+        [12.8, 1],
+        [12.8, 15],
+        [11.2, 15]
+      ],
+      "confidence": "low"
+    },
+    {
+      "kind": "walk",
+      "polygon": [
+        [9.5, 15],
+        [10.5, 15],
+        [2, 7],
+        [1, 8]
+      ],
+      "confidence": "low"
+    },
+    {
+      "kind": "walk",
+      "polygon": [
+        [13.5, 15],
+        [14.5, 15],
+        [23, 8],
+        [22, 7]
+      ],
+      "confidence": "low"
+    },
+    {
+      "kind": "walk",
+      "polygon": [
+        [11.4, 25],
+        [12.6, 25],
+        [12.6, 35],
+        [11.4, 35]
+      ],
+      "confidence": "low"
+    },
+    {
+      "kind": "drive",
+      "polygon": [
+        [17, 20],
+        [21.5, 20],
+        [21.5, 35],
+        [17, 35]
+      ],
+      "confidence": "low"
+    }
+  ],
+  "trees": [
+    { "at": [6, 9], "crownDiameter": 8, "confidence": "medium" },
+    { "at": [9.5, 6], "crownDiameter": 2, "confidence": "medium" }
+  ],
+  "fences": [],
+  "marks": [
+    { "kind": "bed", "at": [5, 11], "diameter": 7, "confidence": "medium" },
+    { "kind": "bed", "at": [18, 10], "diameter": 7, "confidence": "medium" },
+    { "kind": "bed", "at": [7, 30], "diameter": 6, "confidence": "low" },
+    { "kind": "bed", "at": [15, 29], "diameter": 3, "confidence": "low" },
+    { "kind": "lawn", "at": [3, 32], "diameter": 3, "confidence": "low" },
+    { "kind": "lawn", "at": [22, 3], "diameter": 3, "confidence": "low" },
+    { "kind": "shade", "at": [6, 9], "diameter": 6, "confidence": "low" },
+    { "kind": "sun", "at": [18, 10], "diameter": 4, "confidence": "low" }
+  ]
+}
