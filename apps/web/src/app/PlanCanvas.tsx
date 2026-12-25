@@ -70,7 +70,7 @@ import { expandLayerIds, pickable, withoutIds } from '../core/layers';
 import { planApi, publishPlanHover } from './planBus';
 import { PlanTip } from './PlanTip';
 import { ActionBar } from './ActionBar';
-import { SurveyMarks } from './SurveyMarks';
+import { SurveyMarks, markLabels } from './SurveyMarks';
 import { BackdropLayer, BackdropTools } from './Backdrop';
 import { MeasureTools } from './Measure';
 import { SunLayer, SunStudyPanel } from './SunStudy';
@@ -1308,7 +1308,8 @@ export function PlanCanvas({ month }: { month: number }) {
   }, [showPins, report, project, st.hidden, hiddenSet, st.multi, view]);
   const pavingLabels = site.hardscape.flatMap((h) => {
     // The bench already labels the little extension of the showcase walk.
-    if (project.id === 'demo-prairie' && h.id === 'landing') return [];
+    if (h.id.startsWith('photo-') || (project.id === 'demo-prairie' && h.id === 'landing'))
+      return [];
     if (h.kind !== 'drive' && h.kind !== 'walk') return [];
     const [x, y] = shift(h.id, S(pointOnSurface(shapeOf(h.polygon))));
     const [l, t, r, b] = sbox(h.polygon);
@@ -1329,7 +1330,23 @@ export function PlanCanvas({ month }: { month: number }) {
   });
   const placed = useMemo(() => {
     if (hand) return [];
-    const L: LabelSpec[] = [];
+    const L: LabelSpec[] = site.photoSurvey ? markLabels(site.photoSurvey, S) : [];
+    if (site.photoSurvey) {
+      const seen = new Set<string>();
+      for (const h of site.hardscape) {
+        if (!h.id.startsWith('photo-') || seen.has(h.kind)) continue;
+        seen.add(h.kind);
+        L.push({
+          key: h.id,
+          text: h.kind === 'drive' ? 'Driveway' : h.kind,
+          cls: 'lbl-site',
+          priority: 4,
+          fs: 12,
+          at: shift(h.id, S(pointOnSurface(shapeOf(h.polygon)))),
+          leader: true,
+        });
+      }
+    }
     const W = (x: number, y: number): Vec2 => [(x - view.tx) / k, (y - view.ty) / k];
     const inShape = (sh: Shape) => (x: number, y: number) => contains(sh, W(x, y));
 
@@ -1399,7 +1416,10 @@ export function PlanCanvas({ month }: { month: number }) {
     for (const t of site.existingTrees)
       L.push({
         key: t.id,
-        text: `existing ${t.speciesId ? labelFor(t.speciesId).toLowerCase() : 'tree'}${t.remove ? ' (remove)' : ''}`,
+        text:
+          t.id.startsWith('photo-tree-') && !t.speciesId && !t.remove
+            ? 'Tree'
+            : `existing ${t.speciesId ? labelFor(t.speciesId).toLowerCase() : 'tree'}${t.remove ? ' (remove)' : ''}`,
         cls: 'lbl-woody',
         fs: 12,
         at: shift(t.id, S(t.at)),
@@ -1826,6 +1846,9 @@ export function PlanCanvas({ month }: { month: number }) {
             </g>
           )}
 
+          {site.photoSurvey && (
+            <SurveyMarks survey={site.photoSurvey} unit={px(1)} lot={site.lot} />
+          )}
           {/* hardscape + house */}
           <g class="site" style={hit(siteSel)}>
             {site.hardscape.map((h) => (
@@ -2202,7 +2225,6 @@ export function PlanCanvas({ month }: { month: number }) {
 
           {/* trees and shrubs (mature crowns) */}
           <g class="woody">
-            {site.photoSurvey && <SurveyMarks survey={site.photoSurvey} />}
             {site.existingTrees.map((t) => (
               <g
                 key={t.id}

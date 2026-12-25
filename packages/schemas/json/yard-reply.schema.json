@@ -21,7 +21,7 @@
       ],
       "properties": {
         "evidence": {
-          "maxLength": 400,
+          "maxLength": 512,
           "type": "string"
         },
         "reference": {

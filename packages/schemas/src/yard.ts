@@ -18,7 +18,7 @@ const fences = Type.Array(
   { maxItems: 20 },
 );
 const scale = Obj({
-  evidence: Type.Optional(Type.String({ maxLength: 400 })),
+  evidence: Type.Optional(Type.String({ maxLength: 512 })),
   reference: kinds('door', 'garage door', 'tape', 'other'),
   metres: Type.Number({ minimum: 0.05, maximum: 200 }),
   confidence,

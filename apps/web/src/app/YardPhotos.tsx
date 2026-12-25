@@ -1,4 +1,4 @@
-import { useState, useRef } from 'preact/hooks';
+import { useState, useRef, useLayoutEffect } from 'preact/hooks';
 import { bbox, executeAll } from '@fstg/engine';
 import type { YardReply, Vec2 } from '@fstg/schemas';
 import { loadByo } from './AskAI';
@@ -6,7 +6,9 @@ import { askWithKey, visionEnabled, yardBrief } from '../core/ai';
 import { parseYard, yardCommands } from '../core/yard';
 import { newProject } from '../core/projectFile';
 import { Sheet } from './Welcome';
-import { SurveyMarks } from './SurveyMarks';
+import { fitYard, prepareYard, nearestEdge } from '../core/yardFit';
+import { layoutLabels } from '../core/labels';
+import { SurveyMarks, markLabels } from './SurveyMarks';
 import { BackdropLayer } from './Backdrop';
 import { copyText } from './download';
 import { ctx, getState, openProject, run, setState } from './store';
@@ -23,10 +25,34 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
   const [error, fail] = useState('');
   const [draft, show] = useState<YardReply | null>(null);
   const [confirmed, confirm] = useState(false);
-  const brief = yardBrief(measurement);
+  const [units, setUnits] = useState(getState().units);
+  const [revision, refit] = useState(0);
+  const width = measurement.trim()
+    ? Number(measurement.replace(',', '.')) * (units === 'ft' ? 0.3048 : 1)
+    : undefined;
+  const valid = width === undefined || (width >= 10 && width <= 200);
+  const brief = yardBrief(width && valid ? `Lot width ${Number(width.toFixed(4))} m` : '');
+  const site = base.site;
+  function align(by: 'lot' | 'house' | 'turn') {
+    if (!draft) return;
+    try {
+      const target =
+        by === 'turn'
+          ? draft.lot.polygon
+          : by === 'house' && site.house
+            ? site.house.footprint
+            : site.lot;
+      show(fitYard(draft, target, by === 'house', by === 'turn'));
+      refit(revision + 1);
+      fail('');
+    } catch (e) {
+      fail((e as Error).message);
+    }
+  }
   function check(reply: string, apply = false) {
     try {
-      const y = parseYard(reply);
+      if (!valid) throw Error('Enter a lot width between 10 and 200 metres.');
+      const y = apply ? parseYard(reply) : prepareYard(reply, width);
       const cmds = yardCommands(y, confirmed);
       const result = executeAll(base, cmds, ctx);
       if (!result.ok) throw Error(result.error);
@@ -65,33 +91,61 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
         {!draft ? (
           <>
             <div>
-              Take one photo from each yard corner and one from the back door. Include a door,
-              garage door or tape measure for scale.
+              <strong>1. Take the photos</strong>
+              <br />
+              One from each yard corner, one from the back door and one showing a door, garage door
+              or tape measure for scale.
             </div>
-            <label>
-              One measurement (optional)
-              <input
-                value={measurement}
-                maxLength={80}
-                placeholder="Back door is 36 inches wide"
-                onInput={(e) => {
-                  measure(e.currentTarget.value);
-                  copy(false);
-                }}
-              />
-            </label>
-            <button class="primary" onClick={() => void copyText(brief).then(copy)}>
-              {copied ? '✓ Copied' : '1. Copy the request'}
+            <div>
+              <label for="yard-width">Lot width (optional)</label>
+              <div class="yard-width">
+                <input
+                  id="yard-width"
+                  value={measurement}
+                  inputMode="decimal"
+                  maxLength={12}
+                  placeholder={units === 'ft' ? 'e.g. 60' : 'e.g. 18'}
+                  onInput={(e) => {
+                    measure(e.currentTarget.value);
+                    copy(false);
+                  }}
+                />
+                <select
+                  aria-label="Lot width units"
+                  value={units}
+                  onChange={(e) => {
+                    setUnits(e.currentTarget.value === 'ft' ? 'ft' : 'm');
+                    copy(false);
+                  }}
+                >
+                  <option value="ft">ft</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
+            {!valid && (
+              <div role="alert">
+                {units === 'ft' ? 'Use 33 to 656 feet.' : 'Use 10 to 200 metres.'}
+              </div>
+            )}
+            <button
+              class="primary"
+              disabled={!valid}
+              onClick={() => void copyText(brief).then(copy)}
+            >
+              {copied ? 'Copied ✓' : 'Copy message for your AI'}
             </button>
             <details>
               <summary>What gets copied</summary>
               <textarea readOnly value={brief} />
             </details>
             <div>
-              2. Open ChatGPT, Claude or Gemini. Paste the request and send it with your photos.
+              <strong>2. Send the message</strong>
+              <br />
+              Paste it into ChatGPT, Claude or Gemini and attach the photos.
             </div>
             <label>
-              3. Paste the reply here, including the braces
+              <strong>3. Paste the whole reply</strong>
               <textarea
                 value={text}
                 maxLength={65537}
@@ -102,25 +156,49 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
                 }}
               />
             </label>
-            <button class="primary" disabled={!text.trim()} onClick={() => check(text)}>
+            <button class="primary" disabled={!text.trim() || !valid} onClick={() => check(text)}>
               Preview on plan
             </button>
-            <KeyPhotos
-              brief={brief}
-              receive={(reply) => {
-                paste(reply);
-                confirm(false);
-                check(reply);
-              }}
-            />
+            {valid && (
+              <KeyPhotos
+                brief={brief}
+                receive={(reply) => {
+                  paste(reply);
+                  confirm(false);
+                  check(reply);
+                }}
+              />
+            )}
           </>
         ) : (
           <>
             <div>
-              Estimated from photos. Scale: {draft.scale.reference} ({draft.scale.metres} m). Drag
-              the green dots to adjust corners.
+              Scale:{' '}
+              {draft.scale.reference === 'door' && draft.house?.doors.length ? (
+                <span class="yard-door">Door</span>
+              ) : (
+                draft.scale.reference
+              )}{' '}
+              ({draft.scale.metres} m)
+              {draft.scale.reference !== 'door' && draft.house?.doors.length ? (
+                <span class="yard-door">Door</span>
+              ) : null}
+              <br />
+              Tap a shape, then drag its green dots.
             </div>
+            {!fresh && site.backdrop && (
+              <div class="row">
+                <button onClick={() => align('lot')}>
+                  Fit to {site.backdrop.kind === 'aerial' ? 'aerial' : 'plot plan'}
+                </button>
+                {site.house && draft.house && (
+                  <button onClick={() => align('house')}>Fit to house</button>
+                )}
+                <button onClick={() => align('turn')}>Turn 180°</button>
+              </div>
+            )}
             <Sketch
+              key={revision}
               initial={draft}
               update={(y) => {
                 show(y);
@@ -129,7 +207,8 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
               fresh={fresh}
             />
             <details>
-              <summary>Estimate confidence</summary>
+              <summary>How the sizes were estimated</summary>
+              {draft.scale.evidence && <p>{draft.scale.evidence}</p>}
               {[
                 draft.scale,
                 draft.lot,
@@ -157,13 +236,13 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
               )}
             </details>
             {draft.marks.some((m) => ['sun', 'shade', 'wet'].includes(m.kind)) && (
-              <label>
+              <label class="yard-check">
                 <input
                   type="checkbox"
                   checked={confirmed}
                   onChange={(e) => confirm(e.currentTarget.checked)}
                 />{' '}
-                The sun, shade or wet spots match what I’ve seen here
+                Sun, shade and wet spots look right to me
               </label>
             )}
             {!fresh && (
@@ -197,7 +276,7 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
                 ).then(fix)
               }
             >
-              {fixed ? '✓ Copied' : 'Copy fix message'}
+              {fixed ? 'Copied ✓' : 'Copy fix message'}
             </button>
           </>
         )}
@@ -215,66 +294,139 @@ function Sketch({
   fresh: boolean;
 }) {
   const [[x, z, r, b]] = useState(() => bbox(y.lot.polygon));
-  const unit = Math.max(r - x, b - z) / 300;
-  const drag = useRef<Vec2 | null>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const [size, resize] = useState([320, 320] as Vec2);
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) resize([entry.contentRect.width, entry.contentRect.height]);
+    });
+    observer.observe(svg.current!);
+    return () => observer.disconnect();
+  }, []);
+  const unit = Math.max((r - x) / Math.max(1, size[0] - 56), (b - z) / Math.max(1, size[1] - 56));
+  const [selected, select] = useState(-1);
+  const drag = useRef<((q: Vec2) => void) | null>(null);
   const polygons = [y.lot, ...(y.house ? [y.house] : []), ...y.hardscape];
+  const handles = polygons[selected]?.polygon ?? [];
+  const left = (x + r - size[0] * unit) / 2,
+    top = (z + b - size[1] * unit) / 2;
+  const screen = ([u, v]: Vec2): Vec2 => [(u - left) / unit, (v - top) / unit];
+  const survey = { ...y, estimated: true, observationsConfirmed: false };
+  const labels = layoutLabels(markLabels(survey, screen), {
+    viewport: [3, 3, size[0] - 3, size[1] - 3],
+    obstacles: handles.map((p) => {
+      const [u, v] = screen(p);
+      return [u - 7, v - 7, u + 7, v + 7];
+    }),
+  });
+  function start(p: Vec2) {
+    const shared = [
+      ...polygons.flatMap((o) => o.polygon),
+      ...y.fences.flatMap((f) => f.line),
+    ].filter((q) => q[0] === p[0] && q[1] === p[1]);
+    const house = y.house;
+    const doors = house?.doors.map((d) => nearestEdge(d.at, house.polygon));
+    drag.current = (q) => {
+      for (const v of shared) {
+        v[0] = q[0];
+        v[1] = q[1];
+      }
+      if (house && shared.some((v) => house.polygon.includes(v)))
+        doors?.forEach(({ i, t }, j) => {
+          const a = house.polygon[i]!,
+            c = house.polygon[(i + 1) % house.polygon.length]!;
+          house.doors[j]!.at = [a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])];
+        });
+      update({ ...y });
+    };
+  }
   return (
     <svg
+      ref={svg}
+      class="yard-preview"
       aria-label="Yard preview"
-      viewBox={`${x - unit * 22} ${z - unit * 22} ${r - x + unit * 44} ${b - z + unit * 44}`}
-      style={{
-        width: '100%',
-        height: 'min(39vh,360px)',
-        touchAction: 'none',
-        background: '#efe9d6',
-      }}
+      viewBox={`${left} ${top} ${size[0] * unit} ${size[1] * unit}`}
       onPointerMove={(e) => {
-        const p = drag.current;
-        if (!p) return;
-        const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+        if (!drag.current) return;
+        const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
           e.currentTarget.getScreenCTM()!.inverse(),
         );
-        p[0] = Math.round(q.x * 10) / 10;
-        p[1] = Math.round(q.y * 10) / 10;
-        update({ ...y });
+        drag.current([Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]);
       }}
       onPointerUp={() => (drag.current = null)}
       onPointerCancel={() => (drag.current = null)}
     >
       {!fresh && <BackdropLayer />}
-      {polygons.map((o) => (
-        <polygon
-          points={o.polygon.join(' ')}
-          stroke="#504733"
-          stroke-width={unit * 1.5}
-          fill={o === y.lot ? '#95af7240' : o === y.house ? '#ab7355cc' : '#cec5b7'}
+      {polygons.map((o, i) => (
+        <g>
+          <polygon
+            data-testid={i === 0 ? 'yard-lot' : o === y.house ? 'yard-house' : 'yard-surface'}
+            points={o.polygon.join(' ')}
+            stroke={selected === i ? '#23593b' : '#504733'}
+            stroke-width={unit * (selected === i ? 2.5 : 1.2)}
+            fill={i === 0 ? '#95af7240' : o === y.house ? '#ab7355cc' : '#cec5b7'}
+            onClick={() => select(i)}
+            style={{ cursor: 'pointer' }}
+          />
+          {i === 0 && <SurveyMarks survey={survey} unit={unit} lot={y.lot.polygon} />}
+        </g>
+      ))}
+      <g pointer-events="none">
+        {y.trees.map((t) => (
+          <circle cx={t.at[0]} cy={t.at[1]} r={t.crownDiameter / 2} fill="#507d53aa" />
+        ))}
+        {y.house?.doors.map((d) => (
+          <circle
+            cx={d.at[0]}
+            cy={d.at[1]}
+            r={unit * 4.5}
+            fill="#523222"
+            stroke="white"
+            stroke-width={unit}
+          />
+        ))}
+        <g transform={`translate(${left} ${top}) scale(${unit})`}>
+          {labels.map((l) => (
+            <g>
+              {l.leaderFrom && (
+                <line x1={l.at[0]} y1={l.at[1]} x2={l.x} y2={l.y} stroke="#504733" />
+              )}
+              <text
+                x={l.x}
+                y={l.y + 4}
+                fill="#392e21"
+                stroke="#fff9ea"
+                stroke-width="3"
+                paint-order="stroke"
+                text-anchor="middle"
+                style={{ fontSize: '13px' }}
+              >
+                {l.text}
+              </text>
+            </g>
+          ))}
+        </g>
+      </g>
+      {handles.map((p) => (
+        <circle
+          data-testid="yard-corner"
+          cx={p[0]}
+          cy={p[1]}
+          r={unit * 5}
+          fill="#23593b"
+          stroke="transparent"
+          stroke-width={unit * 34}
+          style={{ cursor: 'grab' }}
+          onPointerDown={(e) => {
+            const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+              e.currentTarget.getScreenCTM()!.inverse(),
+            );
+            const dist = ([a, b]: Vec2) => Math.hypot(a - q.x, b - q.y);
+            start(handles.reduce((best, v) => (dist(v) < dist(best) ? v : best)));
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
         />
       ))}
-      {y.trees.map((t) => (
-        <circle cx={t.at[0]} cy={t.at[1]} r={t.crownDiameter / 2} fill="#507d53aa" />
-      ))}
-      <SurveyMarks survey={{ ...y, estimated: true, observationsConfirmed: false }} />
-      {y.house?.doors.map((d) => (
-        <circle cx={d.at[0]} cy={d.at[1]} r={unit * 5} fill="#523222" />
-      ))}
-      {polygons.flatMap((o) =>
-        o.polygon.map((p) => (
-          <circle
-            data-testid="yard-corner"
-            cx={p[0]}
-            cy={p[1]}
-            r={unit * 5}
-            fill="#23593b"
-            stroke="transparent"
-            stroke-width={unit * 15}
-            style={{ cursor: 'grab' }}
-            onPointerDown={(e) => {
-              drag.current = p;
-              e.currentTarget.setPointerCapture(e.pointerId);
-            }}
-          />
-        )),
-      )}
     </svg>
   );
 }
