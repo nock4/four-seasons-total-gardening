@@ -122,7 +122,9 @@ export const Backdrop = Obj({
 });
 export type Backdrop = Static<typeof Backdrop>;
 
+import { PhotoSurvey } from './yard';
 export const Site = Obj({
+  photoSurvey: Type.Optional(PhotoSurvey),
   lot: Polygon,
   /** A picture under the plan to trace over (see Backdrop). */
   backdrop: Type.Optional(Backdrop),

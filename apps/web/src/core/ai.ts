@@ -263,6 +263,13 @@ Use the attached plants.json for species ids and traits. If it is missing and yo
 }
 
 /** The whole text a gardener pastes into ChatGPT, Claude or Gemini. */
+const requestLine = (ask: string) => `MY REQUEST: ${ask.trim() || '(say what you want here)'}`;
+
+export function yardBrief(measurement = '') {
+  return `${requestLine('Sketch my yard from these photos.')} ${measurement.trim() ? 'Measured: ' + measurement.trim().slice(0, 80) : ''}
+Estimate only visible features. No species, address, image data or extra keys. Mark each item low, medium or high confidence. Report the scale reference used. Metres, [x,y] from top left, right and down, back yard at top unless north is known. Simple polygons (3–24 vertices, no repeated end), lot bounds 10–200 m each way. Keep everything inside. Doors exactly on house edges. Hardscape may touch but never overlap the house. Observations are points, not zones. Omit house if unseen. Return one JSON object only; use [] for empty lists. Replace alternatives and placeholder values:
+{"scale":{"reference":"door|garage door|tape|other","metres":2,"confidence":"low"},"lot":{"polygon":[[0,0],[20,0],[20,30],[0,30]],"confidence":"low"},"house":{"polygon":[[5,10],[15,10],[15,20],[5,20]],"confidence":"low","doors":[{"at":[10,10],"confidence":"low"}]},"hardscape":[{"kind":"drive|walk|patio|deck","polygon":[[8,8],[12,8],[12,10],[8,10]],"confidence":"low"}],"trees":[{"at":[4,5],"crownDiameter":4,"confidence":"low"}],"fences":[{"line":[[0,0],[20,0]],"confidence":"low"}],"marks":[{"kind":"existing plant|bed|lawn|sun|shade|wet","at":[3,4],"diameter":1,"confidence":"low"}]}`;
+}
 export function buildBrief(
   ask: string,
   p: Project,
@@ -271,7 +278,7 @@ export function buildBrief(
   short = false,
 ): string {
   const rev = revisionOf(p);
-  const request = `MY REQUEST: ${ask.trim() || '(say what you want here)'}
+  const request = `${requestLine(ask)}
 
 PROJECT (revision ${rev})
 ${projectSummary(p, report, data)}`;

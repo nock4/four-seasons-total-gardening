@@ -11,6 +11,7 @@ const Cmd = <T extends string, P extends Parameters<typeof Obj>[0]>(
 ) => Obj({ type: Type.Literal(type), ...props }, { description });
 
 export const SITE_FACTS = [
+  'photoSurvey',
   'lot',
   'rightOfWay',
   'roadEdge',

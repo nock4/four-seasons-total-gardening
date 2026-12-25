@@ -468,7 +468,7 @@ function applyOne(
       const sub = (Site.properties as Record<string, TSchema>)[cmd.fact]!;
       const old = (p.site as Record<string, unknown>)[cmd.fact];
       if (cmd.value === null || cmd.value === undefined) {
-        if (!['rightOfWay', 'roadEdge', 'house'].includes(cmd.fact))
+        if (!['rightOfWay', 'roadEdge', 'house', 'photoSurvey'].includes(cmd.fact))
           return fail(project, ctx, `${cmd.fact} cannot be removed`);
         delete (p.site as Record<string, unknown>)[cmd.fact];
       } else {
