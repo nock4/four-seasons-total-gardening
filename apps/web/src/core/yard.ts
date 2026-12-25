@@ -1,4 +1,4 @@
-import { YardReply, assertValid, type Vec2, type Command } from '@fstg/schemas';
+import { YardReply, assertValid, type YardSize, type Vec2, type Command } from '@fstg/schemas';
 import {
   area,
   bbox,
@@ -59,7 +59,11 @@ export function parseYard(text: string): YardReply {
   }
   return y;
 }
-export function yardCommands(y: YardReply, observationsConfirmed = false): Command[] {
+export function yardCommands(
+  y: YardReply,
+  observationsConfirmed = false,
+  size?: YardSize,
+): Command[] {
   return [
     { type: 'setSiteFact', fact: 'lot', value: y.lot.polygon },
     {
@@ -94,7 +98,13 @@ export function yardCommands(y: YardReply, observationsConfirmed = false): Comma
     {
       type: 'setSiteFact',
       fact: 'photoSurvey',
-      value: { estimated: true, marks: y.marks, fences: y.fences, observationsConfirmed },
+      value: {
+        estimated: true,
+        ...(size && { size }),
+        marks: y.marks,
+        fences: y.fences,
+        observationsConfirmed,
+      },
     },
   ];
 }

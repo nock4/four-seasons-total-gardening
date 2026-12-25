@@ -1,6 +1,41 @@
 import { test, expect } from '@playwright/test';
 import summer from './yard-summer.json' with { type: 'json' };
 import fall from './yard-fall.json' with { type: 'json' };
+import { readFileSync } from 'node:fs';
+for (const paced of [true, false])
+  test(`yard sketch ${paced ? 'paces' : 'skip'}`, async ({ page }, info) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /Design my yard/ }).click();
+    await page.getByText('Start from photos of my yard').click();
+    const capture = async (name: string) => {
+      if (paced && process.env.YARD_SHOTS)
+        await page.screenshot({
+          path: `${process.env.YARD_SHOTS}/${info.project.name}-${name}.png`,
+          scale: 'css',
+          animations: 'disabled',
+        });
+    };
+    if (paced) {
+      await page.getByText('Estimate it').click();
+      await page.getByLabel('Paces', { exact: true }).fill('26.4');
+      await expect(page.locator('.yard-flow output')).toContainText('≈ 65 ft');
+      await capture('size');
+    } else await page.getByText(/use rough sizes/).click();
+    await expect(page.getByText('Copy message for your AI')).toBeEnabled();
+    await page
+      .getByLabel(/Paste the whole reply/)
+      .fill(
+        paced && process.env.YARD_TRIAL
+          ? readFileSync(process.env.YARD_TRIAL, 'utf8')
+          : JSON.stringify(summer),
+      );
+    await page.getByText('Show on my plan').click();
+    await page.getByText('Apply sketch').click({ timeout: 5000 });
+    await expect(page.locator('.yard-estimate')).toContainText(
+      paced ? 'paced width' : 'half or more',
+    );
+    await capture('banner');
+  });
 for (const [season, reply] of Object.entries({ summer, fall }))
   test(`yard sketch ${season}`, async ({ page, context }, info) => {
     const phone = info.project.name === 'phone';
@@ -20,6 +55,7 @@ for (const [season, reply] of Object.entries({ summer, fall }))
     const width = page.locator('.yard-width input');
     await expect(width).toHaveValue('');
     expect((await width.boundingBox())!.width).toBeGreaterThan(100);
+    await expect(page.getByText('Copy message for your AI')).toBeDisabled();
     await shot('photos');
     await page.getByLabel('Lot width units').selectOption('m');
     await width.fill('18');
@@ -29,7 +65,7 @@ for (const [season, reply] of Object.entries({ summer, fall }))
     await page.getByLabel(/Paste the whole reply/).fill(JSON.stringify(reply));
     await page.getByLabel(/Paste the whole reply/).evaluate((el) => (el.scrollTop = 0));
     await shot('paste');
-    await page.getByText('Preview on plan').click();
+    await page.getByText('Show on my plan').click();
     const corner = page.getByTestId('yard-corner').first();
     await expect(page.getByTestId('yard-lot')).toBeVisible();
     await expect(corner).toHaveCount(0);

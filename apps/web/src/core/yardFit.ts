@@ -1,5 +1,5 @@
 import { area, bbox, difference, intersection, isSimple, shapeOf } from '@fstg/engine';
-import type { Vec2, YardReply } from '@fstg/schemas';
+import type { Vec2, YardReply, YardSize } from '@fstg/schemas';
 import { parseYard } from './yard';
 
 const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -147,10 +147,18 @@ function snap(y: YardReply) {
 
 // Run once before editing. Apply validates the preview as-is, without moving
 // an edited corner or interpreting a supplied measurement a second time.
-export function prepareYard(text: string, width?: number) {
+export function prepareYard(text: string, input?: number | YardSize) {
   const raw = parseYard(text);
-  const [x, z, r] = bbox(raw.lot.polygon);
-  const y = width === undefined ? raw : transform(raw, width / (r - x), [x, z], [x, z], 0);
+  const [x, z, r, b] = bbox(raw.lot.polygon);
+  const size = typeof input === 'number' ? ({ kind: 'exact', metres: input } as YardSize) : input;
+  let length = size?.metres;
+  if (size?.houseWidths) {
+    if (!raw.house) throw Error('Choose another estimate. The sketch has no house.');
+    const [left, , right] = bbox(raw.house.polygon);
+    length = (right - left) * size.houseWidths;
+  }
+  const span = size?.axis === 'depth' ? b - z : r - x;
+  const y = length === undefined ? raw : transform(raw, length / span, [x, z], [x, z], 0);
   y.trees = merge(
     y.trees,
     (t) => t.crownDiameter,

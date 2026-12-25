@@ -46,7 +46,17 @@ export const YardReply = Obj({
 });
 export type YardReply = Static<typeof YardReply>;
 // Observations are not plant IDs, editable beds or growing conditions.
+export const YardSize = Obj({
+  kind: kinds('exact', 'estimate', 'aerial', 'skip'),
+  method: Type.Optional(kinds('exact', 'paces', 'cars', 'houses', 'about')),
+  axis: Type.Optional(kinds('width', 'depth')),
+  metres: Type.Optional(Type.Number({ minimum: 10, maximum: 200 })),
+  houseWidths: Type.Optional(Type.Number({ minimum: 1, maximum: 100 })),
+  uncertainty: Type.Optional(Type.Union([Type.Literal(5), Type.Literal(15), Type.Literal(25)])),
+});
+export type YardSize = Static<typeof YardSize>;
 export const PhotoSurvey = Obj({
+  size: Type.Optional(YardSize),
   marks,
   fences,
   estimated: Type.Boolean(),
