@@ -21,6 +21,7 @@ import { revisionOf } from '../../../apps/web/src/core/ai';
 const ctx = contextFromPack(species, rules, styles, objects, starters);
 const data = { ctx, species, objectTypes: objects, styles, starters };
 const shared: ToolName[] = [
+  'get_yard_photo_brief',
   'start_plan_session',
   'add_step',
   'get_session_state',
@@ -150,7 +151,11 @@ export function gardenServer(folder: string) {
           beds: current.session.project.planting.beds.map((b) => b.id),
         });
       }
-      if (name === 'list_plants' || name === 'get_allowed_commands')
+      if (
+        name === 'get_yard_photo_brief' ||
+        name === 'list_plants' ||
+        name === 'get_allowed_commands'
+      )
         return response(await invoke(name, args));
       if (!current) return response({ error: 'Open a garden first.' });
       const { session, path } = current;

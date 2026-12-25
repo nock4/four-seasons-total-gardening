@@ -1,0 +1,30 @@
+.yard-flow {
+  display: grid;
+  gap: 12px;
+  line-height: 1.45;
+  overflow: auto;
+  min-height: 0;
+  padding: 4px;
+}
+.yard-flow textarea,
+.yard-flow input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.yard-flow textarea {
+  min-height: 84px;
+}
+.yard-flow button {
+  min-height: 44px;
+}
+.yard-flow summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.yard-flow [role='alert'] {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: #8c321d;
+}

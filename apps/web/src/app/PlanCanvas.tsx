@@ -70,6 +70,7 @@ import { expandLayerIds, pickable, withoutIds } from '../core/layers';
 import { planApi, publishPlanHover } from './planBus';
 import { PlanTip } from './PlanTip';
 import { ActionBar } from './ActionBar';
+import { SurveyMarks } from './SurveyMarks';
 import { BackdropLayer, BackdropTools } from './Backdrop';
 import { MeasureTools } from './Measure';
 import { SunLayer, SunStudyPanel } from './SunStudy';
@@ -2201,6 +2202,7 @@ export function PlanCanvas({ month }: { month: number }) {
 
           {/* trees and shrubs (mature crowns) */}
           <g class="woody">
+            {site.photoSurvey && <SurveyMarks survey={site.photoSurvey} />}
             {site.existingTrees.map((t) => (
               <g
                 key={t.id}

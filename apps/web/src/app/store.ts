@@ -176,6 +176,7 @@ export interface State {
     | 'dims'
     | 'underlay'
     | 'aerial'
+    | 'yardPhotos'
     | 'newProject'
     | 'restyle'
     | 'print'

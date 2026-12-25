@@ -49,6 +49,7 @@ import {
 import { DriveActions } from './Drive';
 import { importFile } from './files';
 import { RestyleDialog } from './Wizard';
+import { YardPhotos } from './YardPhotos';
 import { PrintSheet } from './Print';
 import { Poster } from './Poster';
 import { Neighbour } from './Neighbour';
@@ -907,6 +908,7 @@ export function Editor() {
       {(st.dialog === 'log' || st.dialog === 'observations') && <ObservationSheet />}
       {st.dialog === 'dims' && <DimsDialog />}
       {st.dialog === 'aerial' && <AerialDialog />}
+      {st.dialog === 'yardPhotos' && <YardPhotos onClose={() => setState({ dialog: null })} />}
       {st.dialog === 'restyle' && <RestyleDialog />}
       {st.dialog === 'export' && <ExportDialog />}
       {st.dialog === 'learn' && <Learn />}

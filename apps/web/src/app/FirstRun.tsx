@@ -64,7 +64,9 @@ interface Photo extends AerialPicture {
   geo: { lat: number; lon: number };
 }
 
+import { YardPhotos } from './YardPhotos';
 export function FirstRun() {
+  const [yardOpen, setYardOpen] = useState(false);
   const [step, setStep] = useState<Step>('where');
   const [spot, setSpot] = useState<GoogleSpot | null>(null);
   const [correction, setCorrection] = useState<Vec2>([0, 0]);
@@ -232,6 +234,7 @@ export function FirstRun() {
   };
 
   const qi = QUIZ.indexOf(step);
+  if (yardOpen) return <YardPhotos fresh onClose={() => setYardOpen(false)} />;
   return (
     <div class="start firstrun" data-testid="firstrun">
       <div class="start-inner fr-inner packet">
@@ -279,6 +282,9 @@ export function FirstRun() {
                 </button>
               )}
               <PlotPicker apply={usePlot} disabled={!!busy} />
+              <button class="link" disabled={!!busy} onClick={() => setYardOpen(true)}>
+                Start from photos of my yard
+              </button>
               <button class="link" onClick={toDrawings} data-testid="fr-to-drawings">
                 Pick a lot size instead
               </button>

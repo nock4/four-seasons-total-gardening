@@ -14,7 +14,7 @@ export const WELCOME_KEY = 'fstg.welcomed';
 export const REPO_URL = 'https://github.com/nock4/four-seasons-total-gardening';
 
 /** A bottom sheet on phones, a centred card on desktop. Escape or the ✕ closes it. */
-function Sheet(props: {
+export function Sheet(props: {
   id: string;
   title: string;
   onClose: () => void;
@@ -219,6 +219,10 @@ export function AboutSheet() {
   const close = () => setState({ dialog: null });
   return (
     <Sheet id="about" title="About" onClose={close} wide>
+      <p>
+        For a yard sketch, only your chat receives the photos. The planner keeps the outline and
+        marks you accept.
+      </p>
       <p>
         Four Seasons Total Gardening is free and open source (MIT).{' '}
         <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
