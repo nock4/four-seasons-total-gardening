@@ -62,7 +62,11 @@ for (const width of [390, 1440])
     const card = page.locator('.crop-card');
     await expect(card).toContainText('July');
     await card.getByText('Not native', { exact: true }).click();
-    await expect(card.locator('details[open]')).toContainText('Checked 2026-12-26');
+    await expect(card.locator('.origin[open]')).toContainText('Checked 2026-12-26');
+    const pets = card.locator('details').filter({ hasText: 'Risk to cats' });
+    await expect(pets.locator('a')).toBeVisible();
+    await expect(pets.locator('time')).toHaveText('Checked 2026-12-26');
+    await expect(card).toContainText('about 65–75 days');
     await expect(card).toContainText('Edible: ripe fruit');
     await expect(card).toContainText('Leaves and stems are toxic');
     await expect(card).toContainText('from Peru');
