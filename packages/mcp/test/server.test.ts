@@ -55,7 +55,11 @@ async function call(name: string, args: Record<string, unknown> = {}, error = fa
   return { data: JSON.parse(first!.text), image };
 }
 it('reads the browser reports and catalog with safety fields', async () => {
-  expect((await client.listTools()).tools).toHaveLength(21);
+  expect((await client.listTools()).tools).toHaveLength(22);
+  expect(
+    (await call('list_programs', { location: { county: 'Washtenaw' }, features: ['rain'] })).data
+      .programs[0].id,
+  ).toBe('mi-45');
   expect((await call('get_yard_photo_brief')).data.brief).toContain('crownDiameter');
   await call('get_checks', {}, true);
   expect((await call('list_gardens', { dir: '.' })).data.gardens).toEqual([path]);

@@ -1,0 +1,1137 @@
+{
+  "schema": "fstg.programs",
+  "version": 1,
+  "programs": [
+    {
+      "id": "mi-72",
+      "name": "Biodiversity Map",
+      "operator": "Homegrown National Park",
+      "type": "registry",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["native", "pollinator"],
+      "amount": "Habitat mapping, not certification; cost Not confirmed",
+      "eligibility": "Includes apartments and containers",
+      "tenure": "Renters and homeowners",
+      "requirements": "Grow native plants; containers count",
+      "apply": "Add garden via Map or update existing entry",
+      "timing": "Standing; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Invites current map additions",
+      "checked": "2026-12-26",
+      "url": "https://homegrownnationalpark.org/container-gardening",
+      "sources": [
+        {
+          "id": 72,
+          "url": "https://homegrownnationalpark.org/container-gardening"
+        }
+      ],
+      "anchor": "Every container counts",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-13",
+      "name": "Certified Wildlife Habitat at home",
+      "operator": "National Wildlife Federation",
+      "type": "certification",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["native", "pollinator", "lawn"],
+      "amount": "Certification; $25 application fee",
+      "eligibility": "Home landscapes including containers",
+      "tenure": "Not confirmed",
+      "requirements": "Use essentials checklist; 70% native goal, multi-season bloom, neonicotinoid-free plants",
+      "apply": "Quiz or checklist then online application",
+      "timing": "Standing application; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Application link and fee published",
+      "checked": "2026-12-26",
+      "url": "https://nwf.org/Native-Plant-Habitats/Create-and-Certify/At-Home",
+      "sources": [
+        {
+          "id": 13,
+          "url": "https://nwf.org/Native-Plant-Habitats/Create-and-Certify/At-Home"
+        }
+      ],
+      "anchor": "70% native",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-63",
+      "name": "Environmental Quality Incentives Program",
+      "operator": "USDA NRCS Michigan",
+      "type": "assistance",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["native", "tree", "storm"],
+      "amount": "Technical help and potential financial assistance; amount Not confirmed",
+      "eligibility": "Agricultural producers and forest landowners, not ordinary yard projects",
+      "tenure": "Not confirmed",
+      "requirements": "NRCS conservation plan for resource concerns; verify eligible practice",
+      "apply": "Local NRCS application and supporting forms",
+      "timing": "Continuous with ranking dates; current cutoff Not confirmed",
+      "status": "active",
+      "evidence": "Michigan page states continuous intake",
+      "checked": "2026-12-26",
+      "url": "https://nrcs.usda.gov/programs-initiatives/eqip-environmental-quality-incentives/michigan/environmental-quality",
+      "sources": [
+        {
+          "id": 63,
+          "url": "https://nrcs.usda.gov/programs-initiatives/eqip-environmental-quality-incentives/michigan/environmental-quality"
+        }
+      ],
+      "anchor": "continuous basis",
+      "audience": "producer",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-48",
+      "name": "Free Milkweeds for Schools & Non-Profits",
+      "operator": "Monarch Watch",
+      "type": "plants",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["milkweed", "pollinator"],
+      "amount": "32 regionally native plugs shipped free",
+      "eligibility": "Schools and educational nonprofits; breeding range and supply dependent, exact Michigan coverage Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Priority: educational plan, maintenance, 100 sq ft, six hours sun, seasonal nectar, support letter and fall survey",
+      "apply": "Form with photos, diagram and letter",
+      "timing": "Seasonal early Oct to early/mid Feb while available",
+      "status": "active",
+      "evidence": "2027 sample and apply link; stock Not confirmed",
+      "checked": "2026-12-26",
+      "url": "https://monarchwatch.org/bring-back-the-monarchs/milkweed/free-milkweeds-schools-nonprofits",
+      "sources": [
+        {
+          "id": 48,
+          "url": "https://monarchwatch.org/bring-back-the-monarchs/milkweed/free-milkweeds-schools-nonprofits"
+        }
+      ],
+      "anchor": "32 milkweed plugs",
+      "audience": "organization",
+      "window": "listed",
+      "boundary": "Milkweed supply range"
+    },
+    {
+      "id": "mi-12",
+      "name": "Monarch Waystation",
+      "operator": "Monarch Watch",
+      "type": "certification",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["milkweed", "pollinator"],
+      "amount": "Certificate and registry; $20 nonrefundable per habitat; sign extra",
+      "eligibility": "Monarch habitat",
+      "tenure": "Not confirmed",
+      "requirements": "Milkweed, sequential nectar and shelter; 100 sq ft, six sun hours and 10 milkweeds across 2+ species are guidance, not size cutoffs",
+      "apply": "Registration PDF or online",
+      "timing": "Standing registration; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Form lists processing and fee",
+      "checked": "2026-12-26",
+      "url": "https://monarchwatch.org/waystations/waystation_application.pdf",
+      "sources": [
+        {
+          "id": 12,
+          "url": "https://monarchwatch.org/waystations/waystation_application.pdf"
+        }
+      ],
+      "anchor": "no mimimum area",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-64",
+      "name": "Pollinator Champions and Smart Gardening resources",
+      "operator": "MSU Extension",
+      "type": "training",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["native", "pollinator", "lawn"],
+      "amount": "Free self-paced course and lawn alternative resources",
+      "eligibility": "Online learners; restrictions Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Online study",
+      "apply": "Follow course link or read tip sheets",
+      "timing": "Self-paced; deadline Not confirmed",
+      "status": "active",
+      "evidence": "MSU lists course and materials",
+      "checked": "2026-12-26",
+      "url": "https://canr.msu.edu/master_gardener_volunteer_program/resources/pollinator-protection",
+      "sources": [
+        {
+          "id": 64,
+          "url": "https://canr.msu.edu/master_gardener_volunteer_program/resources/pollinator-protection"
+        }
+      ],
+      "anchor": "free, self-paced",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-15",
+      "name": "Pollinator Protection Pledge",
+      "operator": "Xerces Society",
+      "type": "pledge",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["native", "pollinator"],
+      "amount": "Commitment, not certification; amount Not confirmed",
+      "eligibility": "Individual gardeners, farms and parks",
+      "tenure": "Not confirmed",
+      "requirements": "Protect pollinator habitat, avoid pesticides and spread the word",
+      "apply": "Pledge form on page",
+      "timing": "Standing; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Form invitation",
+      "checked": "2026-12-26",
+      "url": "https://xerces.org/pollinator-conservation/pollinator-protection-pledge",
+      "sources": [
+        {
+          "id": 15,
+          "url": "https://xerces.org/pollinator-conservation/pollinator-protection-pledge"
+        }
+      ],
+      "anchor": "avoid pesticides",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-61",
+      "name": "Community Street & Boulevard Tree Planting",
+      "operator": "Consumers Energy via Michigan Forestry and Park Association",
+      "type": "grant",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["tree"],
+      "amount": "2026 reimbursement $200 per approved tree, maximum $3,000",
+      "eligibility": "Electric service area municipalities only",
+      "tenure": "Not confirmed",
+      "requirements": "Public street or boulevard; approved species and calendar-year completion",
+      "apply": "Association application package",
+      "timing": "May 8 to Jul 17 2026; next cycle Not confirmed",
+      "status": "closed",
+      "evidence": "Published window passed",
+      "checked": "2026-12-26",
+      "url": "https://www.michiganforestryandparkassociation.com/consumers-energy-tree-planting-grant",
+      "sources": [
+        {
+          "id": 61,
+          "url": "https://www.michiganforestryandparkassociation.com/consumers-energy-tree-planting-grant"
+        }
+      ],
+      "anchor": "$200.00",
+      "audience": "municipality",
+      "window": "hold",
+      "boundary": "Consumers Energy electric service area"
+    },
+    {
+      "id": "mi-60",
+      "name": "DTE Energy Foundation Tree Planting Grant",
+      "operator": "Michigan DNR and ReLeaf Michigan",
+      "type": "grant",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["tree"],
+      "amount": "Up to $4,000 reimbursement for tree purchases, 1:1 match",
+      "eligibility": "DTE service area municipalities, tribal governments, public education institutions, libraries and 501(c)(3)s",
+      "tenure": "Not confirmed",
+      "requirements": "Public or publicly accessible property; finish by Sep 1 2027",
+      "apply": "DNR MiGrants",
+      "timing": "Annual; Sep 14 2026 cutoff",
+      "status": "closed",
+      "evidence": "Handbook deadline passed; revalidate PDF destination",
+      "checked": "2026-12-26",
+      "url": "https://michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/Grants/forestry/IC4167-1-(002).pdf",
+      "sources": [
+        {
+          "id": 60,
+          "url": "https://michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/Grants/forestry/IC4167-1-(002).pdf"
+        }
+      ],
+      "anchor": "SEPTEMBER 14, 2026",
+      "audience": "organization",
+      "window": "hold",
+      "boundary": "DTE service area"
+    },
+    {
+      "id": "mi-11",
+      "name": "Lorrie Otto Seeds for Education",
+      "operator": "Wild Ones",
+      "type": "grant",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["native", "rain", "tree"],
+      "amount": "Native plant award; up to $500 cash if plant grant infeasible",
+      "eligibility": "Schools, youth and community organizations, nature centers",
+      "tenure": "Not confirmed",
+      "requirements": "US native-only youth project with direct youth participation and long-term care plan; no vegetable gardens; cash only for native plants or seed; report",
+      "apply": "Apply online",
+      "timing": "Planting cycles; Jul 15 to Nov 18 2026 for 2027",
+      "status": "closed",
+      "evidence": "Deadline passed",
+      "checked": "2026-12-26",
+      "url": "https://wildones.org/seeds-for-education",
+      "sources": [
+        {
+          "id": 11,
+          "url": "https://wildones.org/seeds-for-education"
+        }
+      ],
+      "anchor": "up to $500",
+      "audience": "organization",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-62",
+      "name": "Nonpoint Source Watershed Council RFP",
+      "operator": "Michigan EGLE",
+      "type": "grant",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["storm", "native"],
+      "amount": "Up to $40,000, no local match",
+      "eligibility": "Watershed councils, alliances, local and tribal governments, higher education and eligible watershed 501(c)(3)s",
+      "tenure": "Not confirmed",
+      "requirements": "Watershed conservation, education or administration; not individual yards",
+      "apply": "RFP cover and budget forms",
+      "timing": "FY27 due Oct 7 2026; next Not confirmed",
+      "status": "closed",
+      "evidence": "Page explicitly closed",
+      "checked": "2026-12-26",
+      "url": "https://michigan.gov/egle/about/organization/water-resources/nonpoint-source/watershed-council-rfp",
+      "sources": [
+        {
+          "id": 62,
+          "url": "https://michigan.gov/egle/about/organization/water-resources/nonpoint-source/watershed-council-rfp"
+        }
+      ],
+      "anchor": "opportunity has closed",
+      "audience": "organization",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-70",
+      "name": "Rain Catchers Collective assessment",
+      "operator": "Huron River Watershed Council",
+      "type": "service",
+      "area": "Southeast",
+      "municipalities": ["Van Buren Township", "Belleville", "Ypsilanti"],
+      "features": ["rain", "storm"],
+      "amount": "Free assessment in pilot; elsewhere in watershed $100 virtual or $200 in person; no design or installation",
+      "eligibility": "Huron watershed pilot residents; confirm Ypsilanti boundary",
+      "tenure": "Owners and renters; landlord approval before installation",
+      "requirements": "Check home watershed and pilot availability",
+      "apply": "Creekshed map then assessment form",
+      "timing": "Limited pilot; end Not confirmed",
+      "status": "active",
+      "evidence": "Sign-up steps and no-cost communities listed",
+      "checked": "2026-12-26",
+      "url": "https://hrwc.org/what-we-do/programs/green-infrastructure/raincatchers",
+      "sources": [
+        {
+          "id": 70,
+          "url": "https://hrwc.org/what-we-do/programs/green-infrastructure/raincatchers"
+        }
+      ],
+      "anchor": "no-cost rain garden assessment",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Huron River watershed",
+      "counties": ["Wayne", "Washtenaw"]
+    },
+    {
+      "id": "mi-69",
+      "name": "Community Green Infrastructure Grant",
+      "operator": "SEMCOG",
+      "type": "grant",
+      "area": "Southeast",
+      "municipalities": [],
+      "features": ["rain", "tree", "storm"],
+      "amount": "$50,000 to $300,000",
+      "eligibility": "Regional local governments, ISDs, community colleges and nonprofits",
+      "tenure": "Not confirmed",
+      "requirements": "Nonprofits need local government partner; implement flood, water or habitat work",
+      "apply": "Call for projects on operator page",
+      "timing": "May 4 to Sep 18 2026; renewal Not confirmed",
+      "status": "closed",
+      "evidence": "Explicitly closed",
+      "checked": "2026-12-26",
+      "url": "https://semcog.org/grant-opportunities/semcog-green-infrastructure-grant-program",
+      "sources": [
+        {
+          "id": 69,
+          "url": "https://semcog.org/grant-opportunities/semcog-green-infrastructure-grant-program"
+        }
+      ],
+      "anchor": "now CLOSED",
+      "audience": "organization",
+      "window": "hold",
+      "boundary": "SEMCOG region"
+    },
+    {
+      "id": "mi-73",
+      "name": "Community Tree Planting",
+      "operator": "The Greening of Detroit",
+      "type": "trees",
+      "area": "Wayne",
+      "municipalities": ["Detroit", "Highland Park", "Hamtramck"],
+      "features": ["tree"],
+      "amount": "Planting partnership; amount Not confirmed",
+      "eligibility": "Groups and sites in listed cities including block clubs, schools and faith groups; private residences considered",
+      "tenure": "Not confirmed",
+      "requirements": "Confirm five neighbors, ownership and water; leader, workshop, volunteers, cost sharing offer and three years of care",
+      "apply": "Review checklist then community application",
+      "timing": "12 to 18 month process; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Application invitation and evaluation standards",
+      "checked": "2026-12-26",
+      "url": "https://greeningofdetroit.com/community-tree-planting",
+      "sources": [
+        {
+          "id": 73,
+          "url": "https://greeningofdetroit.com/community-tree-planting"
+        }
+      ],
+      "anchor": "minimum of 5 neighbors",
+      "audience": "organization",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-43",
+      "name": "Order a Free Tree",
+      "operator": "Dearborn DPW",
+      "type": "trees",
+      "area": "Wayne",
+      "municipalities": ["Dearborn"],
+      "features": ["tree"],
+      "amount": "Free tree planting",
+      "eligibility": "Residents with residential easement",
+      "tenure": "Not confirmed",
+      "requirements": "Resident provides upkeep, watering and weeding",
+      "apply": "Order via city link",
+      "timing": "Standing request; deadline Not confirmed",
+      "status": "active",
+      "evidence": "City accepts requests",
+      "checked": "2026-12-26",
+      "url": "https://dearborn.gov/residents/home-property/order-free-tree",
+      "sources": [
+        {
+          "id": 43,
+          "url": "https://dearborn.gov/residents/home-property/order-free-tree"
+        }
+      ],
+      "anchor": "residential easement",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-2",
+      "name": "Residential Green Credit",
+      "operator": "Detroit DWSD",
+      "type": "credit",
+      "area": "Wayne",
+      "municipalities": ["Detroit"],
+      "features": ["storm", "rain", "lawn"],
+      "amount": "Automatic 25% drainage credit, not additional savings",
+      "eligibility": "Residential properties subject to drainage fee",
+      "tenure": "Not confirmed",
+      "requirements": "Assumes downspouts redirected to lawn rather than sewer",
+      "apply": "Already applied; check bill and parcel viewer",
+      "timing": "Standing billing rule",
+      "status": "active",
+      "evidence": "Residential explanation and FY26-27 rate link",
+      "checked": "2026-12-26",
+      "url": "https://detroitmi.gov/departments/detroit-water-and-sewerage-department/dwsd-customer-service/drainage-charge",
+      "sources": [
+        {
+          "id": 2,
+          "url": "https://detroitmi.gov/departments/detroit-water-and-sewerage-department/dwsd-customer-service/drainage-charge"
+        }
+      ],
+      "anchor": "automatic 25%",
+      "audience": "general",
+      "window": "automatic",
+      "boundary": "DWSD drainage account"
+    },
+    {
+      "id": "mi-8",
+      "name": "Rain Gardens to the Rescue",
+      "operator": "Friends of the Rouge and Sierra Club MI",
+      "type": "service",
+      "area": "Wayne",
+      "municipalities": ["Dearborn"],
+      "features": ["rain", "storm"],
+      "amount": "Free workshops; selected gardens, supplies and install support, value Not confirmed",
+      "eligibility": "Dearborn residents and institutions including faith sites; workshops open to all",
+      "tenure": "Not confirmed",
+      "requirements": "Limited selection; see series",
+      "apply": "Apply through program when announced",
+      "timing": "Aug 1 to 29 2026; future location Not confirmed",
+      "status": "closed",
+      "evidence": "Workshop dates past",
+      "checked": "2026-12-26",
+      "url": "https://therouge.org/rain-gardens-to-the-rescue",
+      "sources": [
+        {
+          "id": 8,
+          "url": "https://therouge.org/rain-gardens-to-the-rescue"
+        }
+      ],
+      "anchor": "Dearborn applicants",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-9",
+      "name": "10,000 UP",
+      "operator": "Detroit General Services",
+      "type": "trees",
+      "area": "Wayne",
+      "municipalities": ["Detroit"],
+      "features": ["tree"],
+      "amount": "Free contractor planting",
+      "eligibility": "Residents with berm between sidewalk and street",
+      "tenure": "Not confirmed",
+      "requirements": "Agreement verification",
+      "apply": "Tree planting form",
+      "timing": "Spring or fall; current cycle Not confirmed",
+      "status": "unclear",
+      "evidence": "Operator text retrieved via extractor but direct URL returned 404",
+      "checked": "2026-12-26",
+      "url": "https://detroitmi.gov/departments/general-services-department/tree-services",
+      "sources": [
+        {
+          "id": 9,
+          "url": "https://detroitmi.gov/departments/general-services-department/tree-services"
+        }
+      ],
+      "anchor": "free tree planting",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-42",
+      "name": "Backyard Habitat Certification",
+      "operator": "Oakland Conservation District",
+      "type": "certification",
+      "area": "Oakland",
+      "municipalities": [],
+      "features": ["native", "lawn"],
+      "amount": "Yard certification; $75 online or $100 in person",
+      "eligibility": "County yard gardeners; broader eligibility Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Complete four classes and apply lessons in yard",
+      "apply": "Register online or for Clarkston or Berkley",
+      "timing": "Self-paced or evening sessions; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Registration and prices listed",
+      "checked": "2026-12-26",
+      "url": "https://www.oaklandconservationdistrict.org/pages/backyard-habitat-certification",
+      "sources": [
+        {
+          "id": 42,
+          "url": "https://www.oaklandconservationdistrict.org/pages/backyard-habitat-certification"
+        }
+      ],
+      "anchor": "Finish all four",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-5",
+      "name": "RainSmart Rebates",
+      "operator": "Oakland County WRC and CRWC",
+      "type": "rebate",
+      "area": "Oakland",
+      "municipalities": [],
+      "features": ["rain", "tree", "storm"],
+      "amount": "Up to $2,000 per property; $25 nonrefundable assessment. Equity option waives fee and provides purchase/install within same cap. Select equity box for financial or physical need; funds limited.",
+      "eligibility": "George W. Kuhn Drain district only",
+      "tenure": "Homeowners",
+      "requirements": "Eligibility tool, assessment and confirmation before project; garden design and plant list approval before install; maintain. Check barrel exception",
+      "apply": "Apply via county, submit photos, receipts and owner agreement for reimbursement",
+      "timing": "One-time benefit; partner says apply March 2027",
+      "status": "closed",
+      "evidence": "County and partner closed 2026",
+      "checked": "2026-12-26",
+      "url": "https://oaklandcountymi.gov/government/water-resources-commissioner/rainsmart-rebates",
+      "sources": [
+        {
+          "id": 5,
+          "url": "https://oaklandcountymi.gov/government/water-resources-commissioner/rainsmart-rebates"
+        },
+        {
+          "id": 6,
+          "url": "https://oakgov.com/government/water-resources-commissioner/rainsmart-rebates/frequently-asked-questions"
+        },
+        {
+          "id": 52,
+          "url": "https://crwc.org/rainsmart"
+        }
+      ],
+      "anchor": "$2,000",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "George W. Kuhn Drain district"
+    },
+    {
+      "id": "mi-41",
+      "name": "Native Plug Sale",
+      "operator": "Oakland Conservation District",
+      "type": "sale",
+      "area": "Oakland",
+      "municipalities": [],
+      "features": ["native", "pollinator"],
+      "amount": "$5 per native wildflower or grass plug",
+      "eligibility": "Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Clarkston office pickup",
+      "apply": "Online preorder",
+      "timing": "Spring; exact recurrence Not confirmed",
+      "status": "unclear",
+      "evidence": "Undated preorder notice, not current availability",
+      "checked": "2026-12-26",
+      "url": "https://www.oaklandconservationdistrict.org/pages/native-plug-sale",
+      "sources": [
+        {
+          "id": 41,
+          "url": "https://www.oaklandconservationdistrict.org/pages/native-plug-sale"
+        }
+      ],
+      "anchor": "$5 a plug",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-40",
+      "name": "Spring Tree & Shrub Sale",
+      "operator": "Oakland Conservation District",
+      "type": "sale",
+      "area": "Oakland",
+      "municipalities": [],
+      "features": ["tree", "native"],
+      "amount": "Bare-root stock including natives; prices Not confirmed",
+      "eligibility": "Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Waterford Oaks pickup",
+      "apply": "Order online",
+      "timing": "Recurring January ordering and mid-April pickup",
+      "status": "unclear",
+      "evidence": "Standard schedule but no confirmed 2027 opening",
+      "checked": "2026-12-26",
+      "url": "https://www.oaklandconservationdistrict.org/pages/tree-and-shrub-sale",
+      "sources": [
+        {
+          "id": 40,
+          "url": "https://www.oaklandconservationdistrict.org/pages/tree-and-shrub-sale"
+        }
+      ],
+      "anchor": "Ordering opens in January",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-39",
+      "name": "Rain to Roots pilot",
+      "operator": "Clinton River Watershed Council",
+      "type": "service",
+      "area": "Macomb",
+      "municipalities": ["Sterling Heights", "Warren", "Center Line"],
+      "features": ["rain", "storm"],
+      "amount": "$0 consultation; design $200 instead of $400 or design and installation $750 instead of $3,000; barrel installation excluded from grant",
+      "eligibility": "Pilot residents in Clinton River watershed",
+      "tenure": "Not confirmed",
+      "requirements": "Consultation before design; confirm discount and capacity",
+      "apply": "Request consultation on page",
+      "timing": "Pilot; end and recurrence Not confirmed",
+      "status": "active",
+      "evidence": "Listed consultation and discounted design",
+      "checked": "2026-12-26",
+      "url": "https://crwc.org/raintoroots",
+      "sources": [
+        {
+          "id": 39,
+          "url": "https://crwc.org/raintoroots"
+        }
+      ],
+      "anchor": "$0.00",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Clinton River watershed"
+    },
+    {
+      "id": "mi-27",
+      "name": "Green Macomb spring sale",
+      "operator": "Macomb County",
+      "type": "sale",
+      "area": "Macomb",
+      "municipalities": [],
+      "features": ["native", "tree"],
+      "amount": "Trees, shrubs and more, $7 to $55",
+      "eligibility": "Public",
+      "tenure": "Not confirmed",
+      "requirements": "Pickup or shipping per sale terms",
+      "apply": "Online or printable order",
+      "timing": "Jan 30 to Apr 1 2026 online; next Not confirmed",
+      "status": "closed",
+      "evidence": "Published cutoff passed",
+      "checked": "2026-12-26",
+      "url": "https://macombgov.org/planning-and-economic-development/parks-and-natural-resources/green-macomb/spring-tree-sale",
+      "sources": [
+        {
+          "id": 27,
+          "url": "https://macombgov.org/planning-and-economic-development/parks-and-natural-resources/green-macomb/spring-tree-sale"
+        }
+      ],
+      "anchor": "$7 to $55",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-36",
+      "name": "10,000 Trees: FreeTree and fall coupons",
+      "operator": "City of Ann Arbor",
+      "type": "trees",
+      "area": "Washtenaw",
+      "municipalities": ["Ann Arbor"],
+      "features": ["tree", "native"],
+      "amount": "Free seedlings; separate WCCD native tree discounts, value Not confirmed",
+      "eligibility": "City residents planting on private property",
+      "tenure": "Not confirmed",
+      "requirements": "Request trees and collect at distribution; access assistance listed",
+      "apply": "Register for event or watch for fall codes",
+      "timing": "Next giveaway Apr 2027; coupons Aug or Sep 2027",
+      "status": "upcoming",
+      "evidence": "Future dates announced, not open now",
+      "checked": "2026-12-26",
+      "url": "https://a2gov.org/sustainability-innovations-home/sustainability-natural-resources/natural-features/10-000-trees-initiative",
+      "sources": [
+        {
+          "id": 36,
+          "url": "https://a2gov.org/sustainability-innovations-home/sustainability-natural-resources/natural-features/10-000-trees-initiative"
+        }
+      ],
+      "anchor": "April 2027",
+      "audience": "general",
+      "window": "future",
+      "boundary": "Not confirmed",
+      "through": "2027-09-30"
+    },
+    {
+      "id": "mi-7",
+      "name": "Master Rain Gardener",
+      "operator": "Washtenaw County WRC and partners",
+      "type": "training",
+      "area": "Washtenaw",
+      "municipalities": [],
+      "features": ["rain", "native"],
+      "amount": "Recorded free; winter $89 early, $150 after Jan 15; Chelsea $89 sliding scale",
+      "eligibility": "Garden learners; residency limits Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Design a garden; build one or adopt a public garden for certification",
+      "apply": "Registration or recorded homework links",
+      "timing": "Recurring; Feb 18 to Mar 18 and Apr 8 to May 6 2027",
+      "status": "active",
+      "evidence": "Two 2027 cohorts listed",
+      "checked": "2026-12-26",
+      "url": "https://washtenaw.org/master-rain-gardener-class",
+      "sources": [
+        {
+          "id": 7,
+          "url": "https://washtenaw.org/master-rain-gardener-class"
+        }
+      ],
+      "anchor": "2027",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed",
+      "through": "2027-05-06"
+    },
+    {
+      "id": "mi-18",
+      "name": "Native Plant Expo & Marketplace",
+      "operator": "Washtenaw County Conservation District",
+      "type": "sale",
+      "area": "Washtenaw",
+      "municipalities": [],
+      "features": ["native", "pollinator"],
+      "amount": "Marketplace; prices Not confirmed",
+      "eligibility": "County and surrounding area residents",
+      "tenure": "Not confirmed",
+      "requirements": "In-person shopping",
+      "apply": "Attend expo; early tickets announced for March",
+      "timing": "Jun 5 2027 9am to 1pm, repeat event",
+      "status": "upcoming",
+      "evidence": "Dated upcoming event",
+      "checked": "2026-12-26",
+      "url": "https://washtenawcd.org/native-plant-expo",
+      "sources": [
+        {
+          "id": 18,
+          "url": "https://washtenawcd.org/native-plant-expo"
+        }
+      ],
+      "anchor": "June 5, 2027",
+      "audience": "general",
+      "window": "future",
+      "boundary": "Not confirmed",
+      "through": "2027-06-05"
+    },
+    {
+      "id": "mi-51",
+      "name": "Pollinator-Aware Yard Care",
+      "operator": "Ann Arbor OSI",
+      "type": "pledge",
+      "area": "Washtenaw",
+      "municipalities": ["Ann Arbor"],
+      "features": ["lawn", "native", "pollinator"],
+      "amount": "Participation, sign request and discount opportunities; value Not confirmed",
+      "eligibility": "Ann Arbor yards",
+      "tenure": "Owner-focused; renter outreach template, independent sign eligibility Not confirmed",
+      "requirements": "Adopt pollinator practices such as extending beds instead of turf; no sign on lawn extension",
+      "apply": "Register or request sign via Get Involved",
+      "timing": "Standing; code availability seasonal",
+      "status": "active",
+      "evidence": "Registration link published",
+      "checked": "2026-12-26",
+      "url": "https://a2gov.org/sustainability-innovations-home/sustainability-natural-resources/natural-features/pollinator-aware-yard-care",
+      "sources": [
+        {
+          "id": 51,
+          "url": "https://a2gov.org/sustainability-innovations-home/sustainability-natural-resources/natural-features/pollinator-aware-yard-care"
+        },
+        {
+          "id": 36,
+          "url": "https://a2gov.org/sustainability-innovations-home/sustainability-natural-resources/natural-features/10-000-trees-initiative"
+        }
+      ],
+      "anchor": "Register as a Participant",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-45",
+      "name": "Rain garden design visit",
+      "operator": "Washtenaw County WRC",
+      "type": "service",
+      "area": "Washtenaw",
+      "municipalities": [],
+      "features": ["rain", "storm"],
+      "amount": "Free yard visit. Plants and labor cost extra.",
+      "eligibility": "County residential yards",
+      "tenure": "Not confirmed",
+      "requirements": "On-site planning; further criteria Not confirmed",
+      "apply": "Select appointment via county page",
+      "timing": "Appointment based; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Booking instructions available",
+      "checked": "2026-12-26",
+      "url": "https://washtenaw.org/706/Request-a-Design-Visit",
+      "sources": [
+        {
+          "id": 45,
+          "url": "https://washtenaw.org/706/Request-a-Design-Visit"
+        }
+      ],
+      "anchor": "FREE rain garden",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-3",
+      "name": "Residential stormwater credits",
+      "operator": "City of Ann Arbor",
+      "type": "credit",
+      "area": "Washtenaw",
+      "municipalities": ["Ann Arbor"],
+      "features": ["rain", "storm"],
+      "amount": "The credits page and July 2026 FAQ list $8.59 per quarter for a rain garden, dry well or cistern. The garden guide lists $8.10. Check the rate with the city.",
+      "eligibility": "Residential stormwater customers",
+      "tenure": "Not confirmed",
+      "requirements": "Pre-test 18-inch hole twice (second fill drains in under 24h); drain half roof or equivalent, minimum 130 sq ft, 3 to 6 inches deep throughout, planted, infiltrate within 24 hours; native perennials preferred. Barrel minimum 35 gallons. Dry well needs overflow; do not stack with cistern. Separate compliant development option: ask city about 28.87% discharge rate reduction for qualifying one/two-family sites.",
+      "apply": "Use city credit form after garden installation; separate RiverSafe enrollment",
+      "timing": "Quarterly savings; filing deadline Not confirmed",
+      "status": "active",
+      "evidence": "Credit application and dated FAQ; rate conflict",
+      "checked": "2026-12-26",
+      "url": "https://a2gov.org/systems-planning/water-resources/stormwater/residential-stormwater-credits",
+      "sources": [
+        {
+          "id": 3,
+          "url": "https://a2gov.org/systems-planning/water-resources/stormwater/residential-stormwater-credits"
+        },
+        {
+          "id": 4,
+          "url": "https://a2gov.org/media/3zkhqnet/stormwater_rates_faqs_7_2026.pdf"
+        },
+        {
+          "id": 23,
+          "url": "https://a2gov.org/systems-planning/water-resources/stormwater/rain-gardens"
+        }
+      ],
+      "anchor": "$8.59 per quarter",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "City stormwater account"
+    },
+    {
+      "id": "mi-37",
+      "name": "School & Community Habitat Grant",
+      "operator": "Washtenaw County Conservation District",
+      "type": "grant",
+      "area": "Washtenaw",
+      "municipalities": [],
+      "features": ["native", "rain", "tree"],
+      "amount": "Possible plants, assessment, design and install help; amount Not confirmed",
+      "eligibility": "Schools and community groups; 2024 FAQ includes worship sites and HOAs, reconfirm",
+      "tenure": "Not confirmed",
+      "requirements": "2024 FAQ required defined site and full permission at application; recheck next round",
+      "apply": "District application and instructions",
+      "timing": "Reopens spring 2027",
+      "status": "closed",
+      "evidence": "Explicit closure and return notice",
+      "checked": "2026-12-26",
+      "url": "https://washtenawcd.org/residents/schg",
+      "sources": [
+        {
+          "id": 37,
+          "url": "https://washtenawcd.org/residents/schg"
+        },
+        {
+          "id": 47,
+          "url": "https://washtenawcd.org/sites/default/files/documents/schg_faq_04.2024_1.pdf"
+        }
+      ],
+      "anchor": "Spring of 2027",
+      "audience": "organization",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-67",
+      "name": "Spring Tree Sale",
+      "operator": "Livingston Conservation District",
+      "type": "sale",
+      "area": "Livingston",
+      "municipalities": [],
+      "features": ["tree"],
+      "amount": "Not confirmed",
+      "eligibility": "Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Next terms Not confirmed",
+      "apply": "Watch sale page; ordering Not confirmed",
+      "timing": "Spring; 2027 planning only",
+      "status": "closed",
+      "evidence": "2026 thank-you page",
+      "checked": "2026-12-26",
+      "url": "https://www.livingstoncd.org/tree-sale",
+      "sources": [
+        {
+          "id": 67,
+          "url": "https://www.livingstoncd.org/tree-sale"
+        }
+      ],
+      "anchor": "2027 Spring Tree Sale",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-68",
+      "name": "Native Plant Sale",
+      "operator": "Monroe Conservation District",
+      "type": "sale",
+      "area": "Monroe",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Not confirmed",
+      "eligibility": "Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Limited stock; collect by designated date",
+      "apply": "Online preorder or shop remainders at pickup",
+      "timing": "Jan 2027 opening; cutoff and pickup pending",
+      "status": "upcoming",
+      "evidence": "New ordering schedule announced, not open now",
+      "checked": "2026-12-26",
+      "url": "https://monroecd.org/native-plant-sale",
+      "sources": [
+        {
+          "id": 68,
+          "url": "https://monroecd.org/native-plant-sale"
+        }
+      ],
+      "anchor": "Ordering Opens January 2027",
+      "audience": "general",
+      "window": "future",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-10",
+      "name": "Native Plant and Rain Barrel Sale",
+      "operator": "Friends of the St. Clair River",
+      "type": "sale",
+      "area": "St. Clair",
+      "municipalities": [],
+      "features": ["native", "rain", "pollinator"],
+      "amount": "Plants and garden kits; prices Not confirmed",
+      "eligibility": "Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Thumb Coast Watershed Center shopping",
+      "apply": "Attend sale",
+      "timing": "Annual fall; Aug 30 listing, next date Not confirmed",
+      "status": "closed",
+      "evidence": "Event marked passed",
+      "checked": "2026-12-26",
+      "url": "https://scriver.org/event/native-plant-sale",
+      "sources": [
+        {
+          "id": 10,
+          "url": "https://scriver.org/event/native-plant-sale"
+        }
+      ],
+      "anchor": "event has passed",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-31",
+      "name": "Green Your Block",
+      "operator": "Friends of Grand Rapids Parks",
+      "type": "trees",
+      "area": "Kent",
+      "municipalities": ["Grand Rapids"],
+      "features": ["tree"],
+      "amount": "Free street trees",
+      "eligibility": "Grand Rapids neighborhoods",
+      "tenure": "Not confirmed",
+      "requirements": "Public right-of-way; arborist review and neighbor outreach",
+      "apply": "Request Free Trees link",
+      "timing": "Standing request; deadline Not confirmed",
+      "status": "active",
+      "evidence": "Request and review steps published",
+      "checked": "2026-12-26",
+      "url": "https://friendsofgrparks.org/our-programs/green-your-block",
+      "sources": [
+        {
+          "id": 31,
+          "url": "https://friendsofgrparks.org/our-programs/green-your-block"
+        }
+      ],
+      "anchor": "free street trees",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-66",
+      "name": "Street Tree Planting Request",
+      "operator": "East Lansing DPW",
+      "type": "trees",
+      "area": "East Lansing",
+      "municipalities": ["East Lansing"],
+      "features": ["tree"],
+      "amount": "Potential crew planting; amount Not confirmed",
+      "eligibility": "Residents near public right-of-way",
+      "tenure": "Not confirmed",
+      "requirements": "City standards, funding and discretion; not guaranteed",
+      "apply": "Street tree request application, separate from self-planting",
+      "timing": "Annual planting; filing deadline Not confirmed",
+      "status": "unclear",
+      "evidence": "Extractor shows application but direct URL returned 404",
+      "checked": "2026-12-26",
+      "url": "https://cityofeastlansing.com/FormCenter/Public-Works-6/Street-Tree-Planting-Request-Application-119",
+      "sources": [
+        {
+          "id": 66,
+          "url": "https://cityofeastlansing.com/FormCenter/Public-Works-6/Street-Tree-Planting-Request-Application-119"
+        }
+      ],
+      "anchor": "does not guarantee",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-50",
+      "name": "Reforestation Event",
+      "operator": "Genesee Conservation District",
+      "type": "sale",
+      "area": "Genesee",
+      "municipalities": [],
+      "features": ["tree"],
+      "amount": "Seedling sale; prices Not confirmed",
+      "eligibility": "Not confirmed",
+      "tenure": "Not confirmed",
+      "requirements": "Pickup required; verify date and location",
+      "apply": "Shop Now link",
+      "timing": "Mar 31 2027 order cutoff; repeat offering",
+      "status": "unclear",
+      "evidence": "Pickup placeholders and older guide despite new cutoff",
+      "checked": "2026-12-26",
+      "url": "https://geneseecd.org/reforestationevent",
+      "sources": [
+        {
+          "id": 50,
+          "url": "https://geneseecd.org/reforestationevent"
+        }
+      ],
+      "anchor": "March 31, 2027",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Not confirmed"
+    },
+    {
+      "id": "mi-65",
+      "name": "Annual Tree & Shrub Sale",
+      "operator": "Lenawee Conservation District",
+      "type": "sale",
+      "area": "Lenawee",
+      "municipalities": [],
+      "features": ["tree", "native"],
+      "amount": "Conservation stock including natives; prices Not confirmed",
+      "eligibility": "Landowners and communities",
+      "tenure": "Homeowners included; renters Not confirmed",
+      "requirements": "Fairgrounds pickup; verify individual species",
+      "apply": "Use linked shop",
+      "timing": "Annual spring; Apr 9 to 10 2027 pickup, cutoff Not confirmed",
+      "status": "active",
+      "evidence": "Page explicitly offers ordering",
+      "checked": "2026-12-26",
+      "url": "https://lenaweeconservationdistrict.org/tree-sale",
+      "sources": [
+        {
+          "id": 65,
+          "url": "https://lenaweeconservationdistrict.org/tree-sale"
+        }
+      ],
+      "anchor": "Ordering now available",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Not confirmed",
+      "through": "2027-04-10"
+    }
+  ]
+}

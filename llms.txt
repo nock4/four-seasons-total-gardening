@@ -35,6 +35,8 @@ Use make_proposal_link({note,commands}) or encode the reply p (revision, note, c
 
 For a new garden replace /propose with /plan, omit revision, optionally add lot:[width,depth] in metres and use only addBed (required), placePlant, drawDrift, fillMatrix and scatter. Never approve for the gardener.
 
+Michigan garden programs: /agents/programs.json or list_programs. Use county or city only, never an address.
+
 ## Docs
 
 - [README](README.md): what it is, how to use it, how to run it

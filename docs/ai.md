@@ -26,6 +26,7 @@ This shares local dimensions and item ids, not saved names, address, geographic 
 Only use agents you trust: a browser extension may also see what's on screen.
 
 - Read `get_checks`, `get_totals` or `get_bloom_calendar` with `{}`. Counts run January to December.
+- `list_programs` takes e.g. `{"location":{"county":"Washtenaw","municipality":"Ann Arbor"},"features":["rain"]}`. Omit location for Michigan-wide entries. Never send a street address. Optional features (rain, storm, native, pollinator, milkweed, tree, lawn) rank leads, not eligibility. Households by default; set `audience` to `organization` or `producer` for specialist offers. Cite the official links and checked date, keep unknowns and conflicts, and never subtract benefits from costs. See `/agents/programs.json`.
 - `list_plants` accepts optional light, moisture, soil, height (maximum metres), bloomMonth (1–12) and text filters. Not checked does not mean safe.
 - Read `get_allowed_commands`, then call `propose_changes` with `{note, commands}` (1–60 edits, metres, x east and y south). Wait for the gardener to choose **Apply changes** or **Reject**. Never press either for them. Closing or replacing the preview rejects it.
 - `undo_last_ai_change` asks for confirmation only when the last step was an AI edit in the focused garden.

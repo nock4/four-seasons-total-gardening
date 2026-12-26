@@ -1,3 +1,4 @@
+import { programInput, listPrograms } from '../core/programs';
 import { proposeStyle } from '../core/gardenStyle';
 import { gardenStyles } from '@fstg/region-us-mi-se';
 import { phaseSummary } from './review';
@@ -172,6 +173,10 @@ const definitions = {
     ),
   ],
   get_plan_summary: ['Read beds, plants, counts and warnings. Example: {}'],
+  list_programs: [
+    'Browse Michigan garden programs. Use confirmed county or municipality only, never an address. Features rank results, not eligibility. Example: {"location":{"county":"Washtenaw"},"features":["rain"]}',
+    programInput,
+  ],
   list_plants: [
     'Find public plants by maximum height, month (January = 1), name or growing conditions. Example: {"light":"full","height":1,"bloomMonth":8}',
     object(filters),
@@ -315,6 +320,7 @@ export function createAgent(host: Host) {
           Command.anyOf.find((c) => c.properties.type.const === type),
         ),
       };
+    if (name === 'list_programs') return listPrograms(input);
     if (name === 'list_plants') return search(input as Record<string, unknown>);
     const s = host.session();
     if (!s) return { error: 'Open a garden first.' };
