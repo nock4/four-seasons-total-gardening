@@ -31,6 +31,12 @@ type Layout = {
   surface: GardenPath['kind'];
   width: number;
   kept: [number, number];
+  cross?: number[];
+  trim?: Vec2[][];
+  water?: Vec2[][];
+  edge?: boolean;
+  gravel?: boolean;
+  focal?: number;
 };
 const panel = (x: number, y: number, r: number, b: number): Vec2[] => [
   [x, y],
@@ -43,7 +49,147 @@ const bend = (amplitude: number): Vec2[] =>
     const t = (i + 1) / 16;
     return [0.5 + amplitude * Math.sin(t * 2 * Math.PI), t * 0.99];
   });
+// Normalized panels share the same clipping, species fit and command path as
+// organic beds. Pair each panel before moving to the next planting block.
+function pairs(...left: Vec2[][]): Vec2[][] {
+  return left.flatMap((poly) => [poly, poly.map(([x, y]): Vec2 => [1 - x, y])]);
+}
+function rows(n: number, x: number, right: number, start = 0.08, end = 0.92, gap = 0.04) {
+  const pitch = (end - start + gap) / n;
+  return pairs(
+    ...Array.from({ length: n }, (_, i) =>
+      panel(x, start + i * pitch, right, start + (i + 1) * pitch - gap),
+    ),
+  );
+}
+function axial(masses: Vec2[][], options: Partial<Layout> = {}): Layout {
+  return { masses, walk: [[0.5, 0.96]], surface: 'gravel', width: 1.45, kept: [0, 65], ...options };
+}
+const quarters = rows(2, 0.08, 0.39, 0.09, 0.91, 0.12);
+const canal = [panel(0.46, 0.11, 0.54, 0.455), panel(0.46, 0.545, 0.54, 0.89)];
+const lozenge: Vec2[] = [
+  [0.08, 0.28],
+  [0.25, 0.09],
+  [0.42, 0.28],
+  [0.25, 0.45],
+];
+// Two repeated pairs of interlocking loops.
+const braid: Vec2[][] = [0.285, 0.715].flatMap((y) =>
+  pairs(
+    Array.from({ length: 33 }, (_, i): Vec2 => {
+      const t = (i * Math.PI) / 16;
+      return [0.37 + 0.23 * Math.cos(t), y + 0.175 * Math.sin(t)];
+    }),
+  ),
+);
 export const layouts: Record<string, Layout> = {
+  formal: axial(rows(2, 0.14, 0.425, 0.08, 0.82, 0.075), {
+    trim: rows(2, 0.145, 0.39, 0.085, 0.81, 0.09).map((line) => [...line, line[0]!]),
+    gravel: true,
+    walk: [[0.5, 0.84]],
+    focal: 0.89,
+    width: 2,
+  }),
+  'colonial-garden': axial(rows(3, 0.09, 0.435, 0.115, 0.91, 0.07), {
+    cross: [0.36, 0.65],
+    edge: true,
+  }),
+  'dutch-garden': axial(rows(7, 0.07, 0.37, 0.08, 0.92, 0.026), {
+    water: [panel(0.445, 0.15, 0.555, 0.85)],
+    walk: [
+      [0.5, 0.085],
+      [0.407, 0.085],
+      [0.407, 0.92],
+      [0.593, 0.92],
+      [0.593, 0.085],
+      [0.5, 0.085],
+    ],
+    width: 0.8,
+    gravel: true,
+  }),
+  'islamic-garden': axial(rows(2, 0.1, 0.35, 0.08, 0.92, 0.16), {
+    water: canal,
+    walk: [
+      [0.5, 0.065],
+      [0.39, 0.065],
+      [0.39, 0.935],
+      [0.61, 0.935],
+      [0.61, 0.065],
+      [0.5, 0.065],
+    ],
+    focal: 0.5,
+    width: 1,
+    trim: pairs(
+      [
+        [0.13, 0.1],
+        [0.13, 0.39],
+      ],
+      [
+        [0.13, 0.61],
+        [0.13, 0.9],
+      ],
+    ),
+  }),
+  'chahar-bagh': axial(quarters, {
+    water: [...canal, ...pairs(panel(0.06, 0.48, 0.38, 0.52))],
+    walk: [
+      [0.5, 0.06],
+      [0.43, 0.06],
+      [0.43, 0.94],
+      [0.57, 0.94],
+      [0.57, 0.06],
+      [0.5, 0.06],
+    ],
+    focal: 0.5,
+    width: 0.85,
+    gravel: true,
+  }),
+  'knot-garden': axial([panel(0.12, 0.08, 0.88, 0.47), panel(0.12, 0.53, 0.88, 0.92)], {
+    trim: braid,
+    walk: [[0.5, 0.05]],
+    gravel: true,
+  }),
+  parterre: axial(
+    pairs(
+      lozenge,
+      lozenge.map(([x, y]) => [x, 1 - y]),
+    ),
+    {
+      trim: pairs(
+        [...lozenge, lozenge[0]!],
+        [...lozenge, lozenge[0]!].map(([x, y]) => [x, 1 - y]),
+      ),
+      gravel: true,
+      cross: [0.5],
+    },
+  ),
+  potager: axial(
+    [
+      ...pairs(panel(0.06, 0.08, 0.44, 0.24), panel(0.06, 0.76, 0.44, 0.92)),
+      ...pairs(panel(0.06, 0.3, 0.215, 0.7), panel(0.275, 0.3, 0.41, 0.7)),
+    ],
+    { edge: true, walk: [[0.5, 0.445]], focal: 0.5, gravel: true },
+  ),
+  'kitchen-garden': axial(rows(5, 0.11, 0.44, 0.07, 0.93, 0.055), {
+    cross: [0.225, 0.408, 0.591, 0.774],
+    edge: true,
+    width: 1.1,
+  }),
+  'herb-garden': axial(pairs(panel(0.12, 0.07, 0.43, 0.365), panel(0.12, 0.44, 0.43, 0.735)), {
+    walk: [[0.5, 0.78]],
+    focal: 0.84,
+    cross: [0.4025],
+    edge: true,
+    kept: [43, 70],
+  }),
+  'cutting-garden': axial(
+    pairs(
+      panel(0.06, 0.06, 0.15, 0.94),
+      panel(0.2, 0.06, 0.29, 0.94),
+      panel(0.34, 0.06, 0.43, 0.94),
+    ),
+    { gravel: true, width: 1 },
+  ),
   'cottage-garden': {
     masses: [
       [
@@ -175,9 +321,9 @@ export const layouts: Record<string, Layout> = {
         [0.36, 0.25],
         [0.62, 0.35],
         [0.88, 0.39],
-        [0.72, 0.53],
-        [0.36, 0.59],
-        [0.08, 0.47],
+        [0.8, 0.68],
+        [0.36, 0.735],
+        [0.06, 0.56],
       ],
     ],
     walk: [
@@ -187,7 +333,7 @@ export const layouts: Record<string, Layout> = {
     ],
     surface: 'stones',
     width: 0.95,
-    kept: [50, 72],
+    kept: [38, 68],
   },
   'wildlife-garden': {
     masses: [
@@ -336,6 +482,12 @@ export function outline(
     path.line = line;
   }
   const paths = path.line.length > 1 ? [path] : [];
+  for (const v of recipe.cross ?? []) {
+    const line = [point([0.055, v]), point([0.945, v])];
+    const width = Math.min(0.95, Math.abs(depth) * 0.042);
+    if (area(difference(bufferLine(line, width / 2), free)) < 0.001)
+      paths.push({ ...path, id: prefix + 'cross-' + paths.length, line, width });
+  }
   const route = union(paths.map((q) => bufferLine(q.line, q.width / 2)));
   let remaining = difference(
     buffer(free, -0.08),
@@ -361,6 +513,7 @@ export function outline(
   }
   if (!beds.length) return null;
   const accents: Record<string, [string, number, number][]> = {
+    'colonial-garden': [['garden-arch', 0.5, 0.06]],
     'courtyard-garden': [
       ['stone-patio', 0.5, 0.47],
       ['bench', 0.5, 0.55],
@@ -382,6 +535,7 @@ export function outline(
     'cottage-garden': [['garden-arch', 0.5, 0.917]],
     'mixed-planting': [['bench', 0.11, 0.66]],
   };
+  if (recipe.focal) accents[card.id] = [['birdbath', 0.5, recipe.focal]];
   const features: Project['objects'] = [];
   let available = difference(free, union([route, ...beds.map((b) => shapeOf(b.polygon))]));
   for (const [typeId, u, v] of accents[card.id] ?? []) {
@@ -394,7 +548,7 @@ export function outline(
         typeId === 'fence'
           ? { length: Math.min(40, 0.94 * (u === 0.5 ? w : Math.abs(depth))), height: 1.85 }
           : typeId === 'birdbath'
-            ? { diameter: 1.65 }
+            ? { diameter: recipe.water ? Math.min(1.65, w * 0.08, Math.abs(depth) * 0.08) : 1.65 }
             : typeId === 'log-pile'
               ? { length: 3.6 }
               : undefined,
@@ -415,9 +569,41 @@ export function outline(
     features.push(obj);
     available = difference(available, footprint);
   }
+  for (const channel of recipe.water ?? []) {
+    const [l, t, r, b] = bbox(channel.map(point));
+    const footprint = shapeOf(rectPoly(l, t, r - l, b - t));
+    if (
+      Math.min(r - l, b - t) < 0.25 ||
+      Math.max(r - l, b - t) > 40 ||
+      area(difference(footprint, available)) > 0.001
+    )
+      continue;
+    features.push({
+      id: prefix + 'water-' + features.length,
+      typeId: 'water-channel',
+      at: [(l + r) / 2, (t + b) / 2],
+      rotation: 0,
+      params: { width: r - l, depth: b - t },
+    });
+    available = difference(available, footprint);
+  }
+  if (recipe.edge)
+    for (const { polygon } of beds)
+      polygon.forEach(([x, y], i) => {
+        const [a, b] = polygon[(i + 1) % polygon.length]!;
+        const length = Math.hypot(x - a, y - b);
+        if (length < 0.5 || length > 40) return;
+        features.push({
+          typeId: 'edging',
+          id: prefix + 'edge-' + features.length,
+          at: [(x + a) / 2, (y + b) / 2],
+          rotation: Math.atan2(y - b, a - x),
+          params: { length },
+        });
+      });
   // Split at each pocket centre: site polygons have no interior rings.
   const gravel: Project['site']['hardscape'] = [];
-  if (card.id === 'gravel-garden') {
+  if (card.id === 'gravel-garden' || recipe.gravel) {
     const field = difference(free, union(beds.map((b) => shapeOf(b.polygon))));
     const cuts = [
       left,
@@ -482,8 +668,8 @@ export function outline(
         ]
       : [
           [0.24, 0.2],
-          [0.73, 0.32],
-          [0.28, 0.445],
+          [0.74, 0.23],
+          [0.32, 0.51],
         ];
     for (const spot of spots)
       plant(
@@ -491,6 +677,8 @@ export function outline(
         shade ? ['pagoda-dogwood'] : ['pagoda-dogwood', 'serviceberry', 'pawpaw', 'chokecherry'],
       );
   }
+  if (card.id === 'potager')
+    for (const x of [0.18, 0.82]) plant(point([x, 0.155]), ['black-chokeberry']);
   if (border) {
     plant(point([0.77, 0.29]), ['serviceberry', 'pawpaw']);
     const bays: Vec2[] = [
@@ -517,16 +705,62 @@ export function outline(
       if (hedge) plant(point([t, 0.84]), shrubs);
     }
   }
+  const clips: { at: Vec2; speciesId: string; diameter: number }[] = [];
+  for (const line of recipe.trim ?? []) {
+    const points = line.map(point);
+    const diameter = Math.min(0.95, w * 0.064, Math.abs(depth) * 0.06);
+    if (diameter < 0.45) continue;
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i - 1]!,
+        [a, b] = points[i]!;
+      const steps = Math.ceil(Math.hypot(a - x, b - y) / diameter);
+      for (let j = 0; j <= steps; j++) {
+        const at: Vec2 = [x + ((a - x) * j) / steps, y + ((b - y) * j) / steps];
+        if (clips.some((c) => Math.hypot(at[0] - c.at[0], at[1] - c.at[1]) < diameter * 0.62))
+          continue;
+        const square = shapeOf(
+          rectPoly(at[0] - diameter / 2, at[1] - diameter / 2, diameter, diameter),
+        );
+        if (area(difference(square, free)) > 0.001 || area(intersection(square, route)) > 0.001)
+          continue;
+        const cond = conditionsAt(p, at);
+        const speciesId = ['creeping-juniper', 'northern-bush-honeysuckle'].find((id) => {
+          const t = ctx.species[id];
+          return (
+            t?.regionNative &&
+            fitsHere(t, cond) &&
+            soilOk(t, cond) &&
+            !s.sightZones.some(
+              (z) =>
+                t.maxHeight > z.maxHeight && area(intersection(square, shapeOf(z.polygon))) > 0,
+            )
+          );
+        });
+        if (speciesId) clips.push({ at, speciesId, diameter });
+      }
+    }
+  }
   const kept = Math.round(
     (100 *
       area(difference(free, union([ground, route, ...gravel.map((g) => shapeOf(g.polygon))])))) /
       area(free),
   );
-  return { beds, paths, selected, features, kept, gravel, crowns };
+  return { beds, paths, selected, features, kept, gravel, crowns, clips };
 }
 // Restrict the engine's fallback as well as its first choices. These are
 // candidates, never a substitute for the regional pack or its site checks.
 const palettes: Record<string, [string, string, string]> = {
+  formal: ['prairie-dropseed', 'foxglove-beardtongue', ''],
+  'colonial-garden': ['wild-strawberry', 'wild-bergamot blackeyed-susan', ''],
+  'dutch-garden': ['prairie-alumroot', 'marsh-blazing-star orange-coneflower', ''],
+  'islamic-garden': ['pennsylvania-sedge', 'woodland-phlox wild-geranium', ''],
+  'chahar-bagh': ['prairie-dropseed', 'wild-bergamot marsh-blazing-star', ''],
+  'knot-garden': ['wild-strawberry', 'common-blue-violet', ''],
+  parterre: ['prairie-alumroot', 'woodland-phlox', ''],
+  potager: ['wild-strawberry', 'black-raspberry', ''],
+  'kitchen-garden': ['wild-strawberry', 'black-raspberry', ''],
+  'herb-garden': ['wild-bergamot', 'virginia-mountain-mint wild-mint', ''],
+  'cutting-garden': ['marsh-blazing-star', 'orange-coneflower smooth-aster', ''],
   'courtyard-garden': [
     'wild-strawberry common-blue-violet',
     'woodland-phlox prairie-alumroot wild-geranium',
@@ -603,6 +837,14 @@ export function proposeStyle(
     });
   for (const [i, { at, speciesId }] of layout.crowns.entries())
     commands.push({ type: 'placePlant', speciesId, at, id: beds[0]!.id + '-crown-' + i });
+  for (const [i, { at, speciesId, diameter }] of layout.clips.entries())
+    commands.push({
+      type: 'placePlant',
+      id: beds[0]!.id + '-clip-' + i,
+      speciesId,
+      at,
+      crownDiameter: diameter,
+    });
   for (const path of paths)
     for (const [j, [x, y]] of path.line.slice(1).entries()) {
       const [a, b] = path.line[j]!;
@@ -684,12 +926,15 @@ export function proposeStyle(
       'rattlesnake-master',
     ],
   };
-  const rhythm = sweeps[id];
+  const ordered = ['axis', 'pattern', 'grid'].includes(card.family);
+  const rhythm = ordered ? [...matrixSpecies!, ...pool!] : sweeps[id];
   const generated = beds.flatMap((bed, i) => {
-    const dominant = rhythm?.[i % rhythm.length];
+    const dominant = rhythm?.[(ordered ? Math.floor(i / 2) : i) % rhythm.length];
     return planStyle(
       draft,
-      plantingContext,
+      ordered && dominant && plantingContext.species[dominant]
+        ? { ...plantingContext, species: { [dominant]: plantingContext.species[dominant]! } }
+        : plantingContext,
       dominant
         ? {
             ...style,
@@ -701,14 +946,14 @@ export function proposeStyle(
       {
         compact: true,
         layered: id === 'mixed-planting' || id === 'courtyard-garden' || id === 'cottage-garden',
-        matrixSpacingCap: id === 'cottage-garden' ? 0.31 : undefined,
+        matrixSpacingCap: id === 'cottage-garden' ? 0.31 : id === 'shade-garden' ? 0.34 : undefined,
         strictSoil: true,
         upkeep: id === 'cottage-garden' ? 'high' : 'medium',
         drought: id === 'gravel-garden',
       },
     ).cmds;
   });
-  if (!generated.length) return null;
+  if (!generated.length || (id === 'knot-garden' && !layout.clips.length)) return null;
   commands.push(...generated);
   return {
     commands,
