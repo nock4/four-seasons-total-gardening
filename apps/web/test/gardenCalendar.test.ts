@@ -1,7 +1,20 @@
 import { expect, test } from 'vitest';
 import { cultivated } from '@fstg/region-us-mi-se';
 import { cropStage } from '@fstg/schemas';
-import { gardenBloom, bulbVisible } from '../src/core/gardenForm';
+import { gardenAccent, gardenBloom, bulbVisible } from '../src/core/gardenForm';
+test('herbs have different foliage and flower ink follows the calendar', () => {
+  const herbs = [
+    'salvia-officinalis',
+    'anethum-graveolens',
+    'thymus-vulgaris',
+    'ocimum-basilicum',
+  ].map(crop);
+  expect(new Set(herbs.map((c) => gardenAccent(c, 7)?.foliage)).size).toBe(4);
+  for (const c of [...herbs.slice(0, 3), crop('salvia-nemorosa'), crop('delphinium-elatum')]) {
+    expect(gardenAccent(c, 7)?.flower).toBeDefined();
+    expect(gardenAccent(c, 1)?.flower).toBeUndefined();
+  }
+});
 const crop = (id: string) => cultivated.find((c) => c.id === id)!;
 test('bulbs use explicit windows first and show foliage either side of spring', () => {
   const daffodil = crop('narcissus-poeticus');

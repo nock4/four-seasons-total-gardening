@@ -19,7 +19,9 @@ export function GardenMark({
   r,
   k,
   stage,
+  accent,
 }: {
+  accent?: { foliage: number; flower?: number } | undefined;
   form: GardenForm;
   at: Vec2;
   r: number;
@@ -44,7 +46,7 @@ export function GardenMark({
     <g
       data-form={form}
       transform={`translate(${at.join(' ')}) scale(${size / 32}) translate(-32 -32)`}
-      fill={shade}
+      fill={accent ? `#${accent.foliage.toString(16).padStart(6, '0')}` : shade}
       stroke="#394b32"
       stroke-width={size * k < 9 ? 4 : 2}
       stroke-linejoin="round"
@@ -71,7 +73,10 @@ export function GardenMark({
           </g>
         ))
       )}
-      {!empty && (form === 'cabbage' || stage === 'harvest') && (
+      {!empty && accent?.flower && (
+        <circle cx="32" cy="32" r="15" fill={`#${accent.flower.toString(16).padStart(6, '0')}`} />
+      )}
+      {!empty && !accent?.flower && (form === 'cabbage' || stage === 'harvest') && (
         <circle
           cx="32"
           cy="32"

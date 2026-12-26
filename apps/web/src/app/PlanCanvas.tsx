@@ -61,7 +61,7 @@ import { costRange, fmtFtIn, snapStep } from '../core/units';
 import { Icon } from './icons';
 import { CheckPins } from './Pins';
 import { GardenMark } from './GardenMark';
-import { gardenForm } from '../core/gardenForm';
+import { gardenAccent, gardenForm } from '../core/gardenForm';
 import { cropLabels, seasonalKey } from './Seasons';
 import { monthState } from '../core/seasons';
 import { checkPins, clusterPins, type PxBox, yieldToSelection } from '../core/pins';
@@ -2020,6 +2020,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   />
                   {crop && form && (
                     <GardenMark
+                      accent={crop && gardenAccent(crop, month)}
                       at={pointOnSurface(shapeOf(d.polygon))}
                       r={crop.size.spacing * 0.47}
                       form={form}
@@ -2147,6 +2148,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                     </title>
                     {s.points.map((at, i) => (
                       <GardenMark
+                        accent={crop && gardenAccent(crop, month)}
                         key={i}
                         at={at}
                         form={form}
@@ -2289,6 +2291,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                 >
                   {crop && form ? (
                     <GardenMark
+                      accent={crop && gardenAccent(crop, month)}
                       at={x.at}
                       form={form}
                       k={k}
@@ -2347,6 +2350,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                 >
                   {form ? (
                     <GardenMark
+                      accent={crop && gardenAccent(crop, month)}
                       form={form}
                       at={w.at}
                       k={k}

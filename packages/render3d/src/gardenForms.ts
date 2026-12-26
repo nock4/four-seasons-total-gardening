@@ -23,6 +23,11 @@ export interface GardenRecipe {
   annual: boolean;
   evergreen: boolean;
   bloom: boolean;
+  bean?: boolean;
+  spike?: boolean;
+  foliage?: number;
+  flower?: number;
+  habit?: 'umbel' | 'silver' | 'mat' | 'basil';
 }
 type Point = [number, number, number];
 const { sin, cos, PI } = Math;
@@ -72,7 +77,7 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
     const start = new T.Vector3(...p),
       dir = new T.Vector3(...b).sub(start);
     add(
-      new T.CylinderGeometry(t, r, dir.length(), 5, 1, true),
+      new T.CylinderGeometry(t, r, dir.length(), r <= 0.012 ? 3 : 5, 1, true),
       start.addScaledVector(dir, 0.5).toArray(),
       c,
       [1, 1, 1],
@@ -90,7 +95,7 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
     bow = 0.06,
     ruffle = false,
   ) {
-    const steps = ruffle ? 9 : 4;
+    const steps = ruffle ? 9 : w < 0.02 ? 2 : 4;
     const row = (i: number) => {
       const t = i / steps,
         s = sin(t * PI),
@@ -134,7 +139,7 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
         add(new T.IcosahedronGeometry(0.46, 2), [0, 0.54, 0], base);
       } else add(new T.ConeGeometry(0.49, 0.98, 16), [0, 0.5, 0], base);
       // Pack folded leaf pairs on the trim envelope, not a cloud outside it.
-      repeat(470, (i, a) => {
+      repeat(form === 'hedge' ? 500 : 470, (i, a) => {
         const t = (i + 0.5) / 470,
           b = i * 1.753 + 2.4 * sin(i * 7.1),
           p = polar(0.46, a, 0.54);
@@ -142,16 +147,17 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
         if (form === 'hedge') {
           const face = i % 5,
             axis = face % 2 ? 2 : 0;
-          p[0] = 0.94 * sin(a) * sin(b);
-          p[1] = 0.04 + 0.92 * t;
-          p[2] = 0.46 * cos(a);
+          const cell = Math.floor(i / 5);
+          const across = ((cell % 10) + 0.5) * 0.098 - 0.49 + 0.012 * sin(a);
+          p[1] = 0.06 + Math.floor(cell / 10) * 0.101 + 0.013 * cos(b);
+          p[2] = p[1] - 0.5;
           if (face === 4) {
             p[1] = 0.98;
-            p[0] = 0.47 * sin(b);
+            p[0] = across;
             normal.y = 1;
           } else {
             p[axis] = face < 2 ? 0.49 : -0.49;
-            p[axis === 0 ? 2 : 0] = 0.47 * sin(b);
+            p[axis === 0 ? 2 : 0] = across;
             normal.setComponent(axis, Math.sign(p[axis]));
           }
         } else {
@@ -165,7 +171,7 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
         const u = new T.Vector3(sin(b), cos(b), sin(a + b))
             .cross(normal)
             .normalize()
-            .multiplyScalar(0.049),
+            .multiplyScalar(form === 'hedge' ? 0.093 : 0.049),
           v = u.clone().cross(normal).multiplyScalar(0.65),
           center = new T.Vector3(...p),
           tip = center.clone().addScaledVector(normal, 0.032);
@@ -232,53 +238,76 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
     case 'arbour':
     case 'trellis': {
       const roof = form === 'arbour';
-      for (const x of [-0.43, 0.43]) {
-        rod([x, 0, 0], [x, 1, 0], 0.018, wood);
-        if (roof) rod([x, 1, 0], [x, 1, 0.42], 0.016, wood);
+      for (const x of [-0.41, 0.41]) {
+        for (const z of roof ? [-0.32, 0.32] : [0]) rod([x, 0, z], [x, 1, z], 0.022, wood);
+        if (roof) rod([x, 1, -0.39], [x, 1, 0.39], 0.023, wood);
       }
       repeat(5, (i) => {
         const y = roof ? 1 : 0.18 + 0.2 * i,
-          z = roof ? 0.1 * i : 0;
-        rod([-0.46, y, z], [0.46, y, z], 0.009, wood);
+          z = roof ? 0.16 * i - 0.32 : 0;
+        rod([-0.48, y, z], [0.48, y, z], roof ? 0.017 : 0.009, wood);
       });
-      repeat(3, (j) => {
-        const x = (j - 1) * 0.34;
-        let p: Point = [x, 0, 0];
-        repeat(15, (i, a) => {
-          const t = ((i + 1) * g) / (roof ? 11 : 15),
-            q: Point = [
-              x + 0.05 * sin(a),
-              Math.min(t, 1),
-              0.025 + 0.045 * cos(a) + Math.max(0, t - 1),
-            ];
-          rod(p, q, 0.007, roof ? wood : green);
+      repeat(roof ? 4 : 3, (j) => {
+        const x = roof ? (j % 2 ? 0.41 : -0.41) : (j - 1) * 0.34,
+          z = roof ? (j < 2 ? -0.32 : 0.32) : 0;
+        let p: Point = [x, 0, z];
+        repeat(roof ? 13 : 15, (i, a) => {
+          const t = ((i + 1) * g) / (roof ? 8 : 15);
+          const q: Point = [
+            x * (1 - Math.max(0, t - 1) * 1.6) + 0.034 * sin(a),
+            Math.min(t, 1),
+            z + 0.036 * cos(a),
+          ];
+          rod(p, q, 0.01, roof ? wood : green);
           p = q;
-          if (!winter) {
-            leaf(q, a + j, 0.19, 0.117, -0.055, i % 3 ? green : light, 0.03);
-            if (harvest && i % 4 === 2)
-              ball([q[0], q[1] - 0.05, q[2] + 0.03], 0.02, 0xb8c852, 0.07);
-          }
+          if (winter) return;
+          const angle = a + j;
+          const base: Point = [q[0] + 0.045 * cos(angle), q[1] + 0.028, q[2] + 0.045 * sin(angle)];
+          rod(q, base, 0.008);
+          leaf(
+            base,
+            angle,
+            roof ? 0.22 : 0.17,
+            roof ? 0.153 : 0.12,
+            -0.07,
+            i % 3 ? green : light,
+            0.032,
+          );
+          if (recipe.bean && month >= 7 && month <= 9 && i % 4 === 2) {
+            const elbow: Point = [q[0] + 0.035, q[1] - 0.06, q[2] + 0.096];
+            rod(q, elbow, 0.012, 0xb6ca46, 0.029);
+            rod(elbow, [q[0] + 0.02, q[1] - 0.17, q[2] + 0.123], 0.029, 0xe1e75b, 0.003);
+          } else if (!recipe.bean && harvest && i % 4 === 2)
+            ball([q[0], q[1] - 0.045, q[2]], 0.02, 0xb8c852, 0.07);
         });
       });
       break;
     }
     case 'runner': {
       repeat(3, (j) => {
-        let p: Point = [0, 0.04, 0];
+        let p: Point = root;
         repeat(5, (i, a) => {
-          const b = polar((i + 1) * 0.072, j * 2.09 + 0.17 * sin(i), 0.05);
-          rod(p, b, 0.008);
+          const angle = j * 2.09 + 0.17 * sin(i);
+          const b = polar((i + 1) * 0.084, angle, 0.009);
+          rod(p, b, 0.017, light);
+          if (harvest && i === 3 && j < 2) {
+            const x = b[0],
+              z = b[2] + 0.075;
+            rod(b, [x, 0.16, z], 0.017, green);
+            ball([x, 0.15, z], 0.078, 0xe5ad53, 0.17);
+            ball([x, 0.22, z - 0.04], 0.051, 0xd79947, 0.1);
+          }
           p = b;
-          const q: Point = [b[0], 0.59 + 0.16 * cos(a), b[2]];
-          rod(b, q, 0.006);
-          leaf(q, a + j, 0.18, 0.124, -0.26, i % 2 ? green : light, 0.18);
+          const side = angle + (i % 2 ? 1 : -1) * 1.25;
+          const q: Point = [
+            b[0] + 0.048 * cos(side),
+            0.45 + 0.16 * cos(a),
+            b[2] + 0.048 * sin(side),
+          ];
+          rod(b, q, 0.016, light);
+          leaf(q, side, 0.17, 0.113, -0.2, i % 2 ? green : light, 0.12);
         });
       });
-      if (harvest)
-        for (const x of [-0.18, 0.22]) {
-          ball([x, 0.21, 0.22], 0.07, 0xe5ad53, 0.24);
-          ball([x, 0.43, 0.22], 0.045, 0xd79947, 0.19);
-        }
       break;
     }
     case 'corn': {
@@ -295,7 +324,19 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
         ),
       );
       repeat(6, (_, a) => rod([0, 0.89, 0], polar(0.14, a, 0.99), 0.014, 0xc6ab5d, 0.004));
-      if (harvest) ball([0.096, 0.58, 0], 0.09, 0xe3bc3b, 0.085);
+      if (month >= 7 && month <= 9)
+        for (const side of [-1, 1]) {
+          const y = 0.46 + side * 0.064;
+          rod([0, y, 0], [side * 0.105, y + 0.081, 0.044], 0.042, light, 0.087);
+          ball([side * 0.11, y + 0.095, 0.044], 0.084, 0xf1c348, 0.064);
+          rod(
+            [side * 0.11, y + 0.145, 0.044],
+            [side * 0.15, y + 0.178, 0.055],
+            0.035,
+            0xa66534,
+            0.004,
+          );
+        }
       break;
     }
     case 'lavender': {
@@ -318,24 +359,55 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
       break;
     }
     case 'herb': {
+      const { habit, flower, foliage } = recipe;
+      const bare = winter && !evergreen,
+        dill = habit === 'umbel',
+        mat = habit === 'mat';
+      const crown: Point = [0, 0, 0];
+      rod(crown, [0, 0.19, 0], 0.062, bare ? wood : green, 0.028);
       repeat(9, (i, a) => {
-        const h = (0.95 - 0.043 * i) * (winter && !evergreen ? 0.22 : 1),
-          p = polar(0.27 * Math.sqrt(i / 9), a, h);
-        rod(root, p, 0.012, winter && !evergreen ? wood : green);
-        if (!winter || evergreen)
-          repeat(4, (j, b) => {
-            const t = 0.44 + 0.18 * j;
-            for (const sign of [-1, 1])
-              leaf(
-                [p[0] * t, h * t, p[2] * t],
-                a + b + sign * 1.57,
-                0.23,
-                0.092,
-                -0.055,
-                i % 3 ? green : light,
-                0.081,
+        const h = (0.89 - 0.04 * i) * (bare ? 0.22 : 1),
+          p = polar((mat ? 0.38 : 0.25) * Math.sqrt(i / 9), a, h);
+        rod(crown, p, bare ? 0.032 : dill ? 0.01 : 0.019, bare ? 0xc6a673 : green);
+        if (bare) return;
+        repeat(3, (j, b) => {
+          const t = 0.21 + 0.32 * j,
+            node: Point = [p[0] * t, h * t, p[2] * t];
+          for (const sign of [-1, 1]) {
+            const angle = a + b + sign * 1.57;
+            if (dill) {
+              repeat(3, (k) =>
+                leaf(node, angle + k * 0.29, 0.21, 0.014, 0.08 * k, foliage ?? light, 0.025),
               );
-          });
+            } else
+              leaf(
+                node,
+                angle,
+                mat ? 0.13 : 0.24,
+                habit === 'basil' ? 0.126 : habit === 'silver' ? 0.071 : 0.089,
+                -0.046,
+                foliage ?? (i % 3 ? green : light),
+                0.083,
+              );
+          }
+        });
+        if (flower) {
+          if (dill)
+            repeat(5, (_, b) => {
+              const tip: Point = [p[0] + 0.095 * cos(b), h + 0.065, p[2] + 0.095 * sin(b)];
+              rod(p, tip, 0.006, light);
+              ball(tip, 0.048, flower, 0.021);
+            });
+          else if (recipe.spike)
+            rod(
+              [p[0] * 0.72, h * 0.72, p[2] * 0.72],
+              [p[0] * 1.1, h * 1.1, p[2] * 1.1],
+              0.091,
+              flower,
+              0.04,
+            );
+          else ball(p, mat ? 0.094 : 0.075, flower, habit === 'silver' ? 0.115 : 0.053);
+        }
       });
       break;
     }
