@@ -1035,8 +1035,28 @@
           "type": "string"
         },
         "michigan": {
-          "const": "no-name-match",
+          "anyOf": [
+            {
+              "const": "no-name-match",
+              "type": "string"
+            },
+            {
+              "const": "screened",
+              "type": "string"
+            }
+          ]
+        },
+        "warning": {
+          "minLength": 1,
           "type": "string"
+        },
+        "warningSources": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "pattern": "^https?://",
+            "type": "string"
+          }
         },
         "sources": {
           "minItems": 1,

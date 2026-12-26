@@ -53,7 +53,9 @@ export const Cultivated = Obj({
   sources,
   invasiveStatus: Obj({
     checked: Type.String({ pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }),
-    michigan: Type.Literal('no-name-match'),
+    michigan: Type.Union([Type.Literal('no-name-match'), Type.Literal('screened')]),
+    warning: Type.Optional(text),
+    warningSources: Type.Optional(sources),
     sources,
     midwestFlags: Type.Array(Obj({ name: text, law: codes, lists: codes })),
   }),

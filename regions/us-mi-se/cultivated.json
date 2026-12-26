@@ -25047,5 +25047,4821 @@
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "cercidiphyllum-japonicum",
+    "scientificName": "Cercidiphyllum japonicum",
+    "commonName": "Japanese Judas Tree",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: China and Japan",
+          "url": "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "tree",
+      "role": "small-tree-vase",
+      "unit": "tree",
+      "evergreen": false,
+      "lifespan": "woody"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 15.24,
+      "spread": 12.192,
+      "maxHeight": 18.288,
+      "heightYr3": 15.24,
+      "spreadYr3": 12.192,
+      "spacing": 12.192,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[40.0, 60.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[30.0, 50.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "small-tree-vase",
+    "hardiness": "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [12.192, 18.288],
+      "spread": [9.144, 15.24]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "salix-alba",
+    "scientificName": "Salix alba",
+    "commonName": "Huntingdon Willow",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe, North Africia, and Central Asia",
+          "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "tree",
+      "role": "canopy",
+      "unit": "tree",
+      "evergreen": false,
+      "lifespan": "woody"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 18.288,
+      "spread": 16.764,
+      "maxHeight": 21.336,
+      "heightYr3": 18.288,
+      "spreadYr3": 16.764,
+      "spacing": 16.764,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Salix alba",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[50.0, 70.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[40.0, 70.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium', 'wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "canopy",
+    "hardiness": "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [15.24, 21.336],
+      "spread": [12.192, 21.336]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium", "wet"],
+    "bloomSeason": ["Spring"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Salix alba",
+          "law": {},
+          "lists": {
+            "MN": "B",
+            "ON": "3"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/salix-alba/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/salix-alba/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "picea-abies",
+    "scientificName": "Picea abies",
+    "commonName": "Norway spruce",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe",
+          "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "tree",
+      "role": "conifer",
+      "unit": "tree",
+      "evergreen": true,
+      "lifespan": "woody"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 15.24,
+      "spread": 8.382,
+      "maxHeight": 18.288,
+      "heightYr3": 15.24,
+      "spreadYr3": 8.382,
+      "spacing": 8.382,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[40.0, 60.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[25.0, 30.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "conifer",
+    "hardiness": "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b",
+    "matureMetres": {
+      "height": [12.192, 18.288],
+      "spread": [7.62, 9.144]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/picea-abies/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/picea-abies/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "syringa-vulgaris",
+    "scientificName": "Syringa vulgaris",
+    "commonName": "Common lilac",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Balkan Peninsula",
+          "url": "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "shrub",
+      "role": "mounded-shrub",
+      "unit": "shrub",
+      "evergreen": false,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 3.6576,
+      "spread": 2.7432,
+      "maxHeight": 4.8768,
+      "heightYr3": 3.6576,
+      "spreadYr3": 2.7432,
+      "spacing": 2.7432,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Syringa vulgaris",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[8.0, 16.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[6.0, 12.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "mounded-shrub",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a",
+    "matureMetres": {
+      "height": [2.4384, 4.8768],
+      "spread": [1.8288, 3.6576]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Syringa vulgaris",
+          "law": {},
+          "lists": {
+            "ON": "3"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/syringa-vulgaris/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "spiraea-x-vanhouttei",
+    "scientificName": "Spiraea x vanhouttei",
+    "commonName": "Bridal Wreath",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Artificial hybrid",
+          "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "shrub",
+      "role": "mounded-shrub",
+      "unit": "shrub",
+      "evergreen": false,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 1.9812,
+      "spread": 2.8956,
+      "maxHeight": 2.4384,
+      "heightYr3": 1.9812,
+      "spreadYr3": 2.8956,
+      "spacing": 2.8956,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[5.0, 8.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[7.0, 12.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "mounded-shrub",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [1.524, 2.4384],
+      "spread": [2.1336, 3.6576]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "rosa-rugosa",
+    "scientificName": "Rosa rugosa",
+    "commonName": "Rugosa rose",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Eastern Russia, Korea, Japan, and Northern China",
+          "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "shrub",
+      "role": "rose",
+      "unit": "shrub",
+      "evergreen": false,
+      "lifespan": "woody"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 1.524,
+      "spread": 1.524,
+      "maxHeight": 1.8288,
+      "heightYr3": 1.524,
+      "spreadYr3": 1.524,
+      "spacing": 1.524,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Spines/Thorns; Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Spines/Thorns; Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Rosa rugosa",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[4.0, 6.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[4.0, 6.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Spines/Thorns; Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "rose",
+    "hardiness": "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b",
+    "matureMetres": {
+      "height": [1.2192, 1.8288],
+      "spread": [1.2192, 1.8288]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Rosa rugosa",
+          "law": {},
+          "lists": {
+            "MN": "B"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/rosa-rugosa/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "digitalis-purpurea",
+    "scientificName": "Digitalis purpurea",
+    "commonName": "Foxglove",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe",
+          "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "flower-mound",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "biennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 1.0668,
+      "spread": 0.5334,
+      "maxHeight": 1.524,
+      "heightYr3": 1.0668,
+      "spreadYr3": 0.5334,
+      "spacing": 0.5334,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Problem for Horses; Poison severity: High; Parts flagged: Flowers, Leaves, Roots, Stems"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Problem for Horses; Poison severity: High; Parts flagged: Flowers, Leaves, Roots, Stems",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Digitalis purpurea",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 5.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 2.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Problem for Horses; Poison severity: High; Parts flagged: Flowers, Leaves, Roots, Stems",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "flower-mound",
+    "hardiness": "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.6096, 1.524],
+      "spread": [0.3048, 0.762]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Poisonous to Humans; Problem for Children; Poison severity: High",
+      "pets": "Problem for Cats; Problem for Dogs"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Digitalis purpurea",
+          "law": {},
+          "lists": {
+            "MN": "B"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/digitalis-purpurea/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "leucanthemum-x-superbum",
+    "scientificName": "Leucanthemum x superbum",
+    "commonName": "Shasta daisy",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Non-native hybrid",
+          "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "flower-mound",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.9144,
+      "spread": 0.6096,
+      "maxHeight": 1.2192,
+      "heightYr3": 0.9144,
+      "spreadYr3": 0.6096,
+      "spacing": 0.6096,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Contact Dermatitis; Problem for Cats; Problem for Children; Problem for Dogs; Poison severity: Low; Parts flagged: Flowers, Leaves, Roots, Stems"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Contact Dermatitis; Problem for Cats; Problem for Children; Problem for Dogs; Poison severity: Low; Parts flagged: Flowers, Leaves, Roots, Stems",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 4.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Contact Dermatitis; Problem for Cats; Problem for Children; Problem for Dogs; Poison severity: Low; Parts flagged: Flowers, Leaves, Roots, Stems",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "flower-mound",
+    "hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.6096, 1.2192],
+      "spread": [0.3048, 0.9144]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Contact Dermatitis; Problem for Children; Poison severity: Low",
+      "pets": "Problem for Cats; Problem for Dogs"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "lupinus-polyphyllus",
+    "scientificName": "Lupinus polyphyllus",
+    "commonName": "Large-leaved lupine",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Western US",
+          "url": "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "spire",
+      "unit": "plug"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.9144,
+      "spread": 0.4572,
+      "maxHeight": 1.2192,
+      "heightYr3": 0.9144,
+      "spreadYr3": 0.4572,
+      "spacing": 0.4572,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Lupinus polyphyllus 11",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 4.0] feet",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[]",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": null,
+    "archetype": "spire",
+    "hardiness": null,
+    "matureMetres": {
+      "height": [0.6096, 1.2192],
+      "spread": [0.4572, 0.4572]
+    },
+    "spacingBasis": "Layout estimate only; width not checked",
+    "moisture": null,
+    "bloomSeason": [],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Lupinus polyphyllus 11",
+          "law": {},
+          "lists": {
+            "MN": "A",
+            "ON": "3"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://www.minnesotawildflowers.info/flower/large-leaved-lupine"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "lilium-lancifolium",
+    "scientificName": "Lilium lancifolium",
+    "commonName": "Tiger Lily",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Russia, China, Japan, Tibet",
+          "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "bulb",
+      "role": "bulb-spike",
+      "unit": "bulb",
+      "lifespan": "biennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 1.2192,
+      "spread": 0.4572,
+      "maxHeight": 1.8288,
+      "heightYr3": 1.2192,
+      "spreadYr3": 0.4572,
+      "spacing": 0.4572,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Problem for Cats; Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Problem for Cats; Weedy",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 6.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 2.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Problem for Cats; Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "bulb-spike",
+    "hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [0.6096, 1.8288],
+      "spread": [0.3048, 0.6096]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Problem for Cats"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/lilium-lancifolium/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "ajuga-reptans",
+    "scientificName": "Ajuga reptans",
+    "commonName": "Ajuga",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe, northern Africa, southwestern Asia",
+          "url": "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "groundcover",
+      "role": "mat",
+      "unit": "plug",
+      "evergreen": true,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.2286,
+      "spread": 0.2286,
+      "maxHeight": 0.3048,
+      "heightYr3": 0.2286,
+      "spreadYr3": 0.2286,
+      "spacing": 0.2286,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part", "shade"],
+      "minSunHours": 0
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Ajuga reptans",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.5, 1.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.5, 1.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part', 'shade']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "mat",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b",
+    "matureMetres": {
+      "height": [0.1524, 0.3048],
+      "spread": [0.1524, 0.3048]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["wet"],
+    "bloomSeason": ["Spring", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Ajuga reptans",
+          "law": {},
+          "lists": {
+            "ON": "3"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/ajuga-reptans/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "hylotelephium-telephium",
+    "scientificName": "Hylotelephium telephium",
+    "commonName": "Life-everlasting",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe, Russia, and North China",
+          "url": "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "succulent",
+      "unit": "plug",
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.6858,
+      "spread": 0.5334,
+      "maxHeight": 0.762,
+      "heightYr3": 0.6858,
+      "spreadYr3": 0.5334,
+      "spacing": 0.5334,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 2.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.5, 2.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "succulent",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.6096, 0.762],
+      "spread": [0.4572, 0.6096]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "sedum-album",
+    "scientificName": "Sedum album",
+    "commonName": "Hardy Baby Tears",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe, Western Asia, North Africa",
+          "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "succulent",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.1143,
+      "spread": 0.381,
+      "maxHeight": 0.1524,
+      "heightYr3": 0.1143,
+      "spreadYr3": 0.381,
+      "spacing": 0.381,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Weedy",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.25, 0.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 1.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['dry']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "succulent",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.0762, 0.1524],
+      "spread": [0.3048, 0.4572]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["dry"],
+    "bloomSeason": ["Spring", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/sedum-album/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/sedum-album/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "sedum-acre",
+    "scientificName": "Sedum acre",
+    "commonName": "Biting Stonecrop",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Greenland, Eastern Europe to Mediterranean, Balkans and Caucasus",
+          "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "succulent",
+      "unit": "plug",
+      "evergreen": true,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.0635,
+      "spread": 0.4572,
+      "maxHeight": 0.1016,
+      "heightYr3": 0.0635,
+      "spreadYr3": 0.4572,
+      "spacing": 0.4572,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Contact Dermatitis; Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Contact Dermatitis; Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Sedum acre",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.08333333333333333, 0.3333333333333333] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 2.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Contact Dermatitis; Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "succulent",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.0254, 0.1016],
+      "spread": [0.3048, 0.6096]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Contact Dermatitis",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Sedum acre",
+          "law": {},
+          "lists": {
+            "ON": "3"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/sedum-acre/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "molinia-caerulea",
+    "scientificName": "Molinia caerulea",
+    "commonName": "Indian Grass",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe to West Siberia and Kazakhstan, Mediterranean, Ethiopia",
+          "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "grass",
+      "role": "upright-grassy",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.762,
+      "spread": 0.381,
+      "maxHeight": 0.9144,
+      "heightYr3": 0.762,
+      "spreadYr3": 0.381,
+      "spacing": 0.381,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 1.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium', 'wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "upright-grassy",
+    "hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [0.6096, 0.9144],
+      "spread": [0.3048, 0.4572]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium", "wet"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/molinia-caerulea/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "cichorium-intybus",
+    "scientificName": "Cichorium intybus",
+    "commonName": "Chicory",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe",
+          "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "rosette-leafy",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "biennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 1.0668,
+      "spread": 0.5334,
+      "maxHeight": 1.2192,
+      "heightYr3": 1.0668,
+      "spreadYr3": 0.5334,
+      "spacing": 0.5334,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Cichorium intybus",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[3.0, 4.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.5, 2.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "vegetable",
+    "native": false,
+    "annual": true,
+    "archetype": "rosette-leafy",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [0.9144, 1.2192],
+      "spread": [0.4572, 0.6096]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Cichorium intybus",
+          "law": {},
+          "lists": {
+            "IL": "3",
+            "KY": "3",
+            "MN": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Weedy chicory. Remove seed heads",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/cichorium-intybus/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "daucus-carota-subsp-sativus",
+    "scientificName": "Daucus carota subsp. sativus",
+    "commonName": "Carrot",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Central Asia, Afghanistan, garden origin",
+          "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "rosette-leafy",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "annual"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.4953,
+      "spread": 0.0635,
+      "maxHeight": 0.9144,
+      "heightYr3": 0.4953,
+      "spreadYr3": 0.0635,
+      "spacing": 0.0635,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Daucus carota",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.25, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.16666666666666666, 0.25] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "vegetable",
+    "native": false,
+    "annual": true,
+    "archetype": "rosette-leafy",
+    "hardiness": "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b",
+    "matureMetres": {
+      "height": [0.0762, 0.9144],
+      "spread": [0.0508, 0.0762]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Daucus carota",
+          "law": {
+            "IA": "S",
+            "MI": "Rn",
+            "MN": "R"
+          },
+          "lists": {
+            "IL": "3",
+            "IN": "M",
+            "IA": "A",
+            "KY": "2",
+            "MN": "A",
+            "ON": "4",
+            "WI": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Can escape if left to go to seed",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+        "https://misin.msu.edu/facts",
+        "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "mentha-x-piperita",
+    "scientificName": "Mentha x piperita",
+    "commonName": "Peppermint",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe and Middle East",
+          "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "herb-tuft",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.6096,
+      "spread": 0.4572,
+      "maxHeight": 0.9144,
+      "heightYr3": 0.6096,
+      "spreadYr3": 0.4572,
+      "spacing": 0.4572,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Problem for Cats; Problem for Dogs; Problem for Horses; Weedy; Poison severity: Low"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Problem for Cats; Problem for Dogs; Problem for Horses; Weedy; Poison severity: Low",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Mentha x piperita",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 2.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium', 'wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Problem for Cats; Problem for Dogs; Problem for Horses; Weedy; Poison severity: Low",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "herb",
+    "native": false,
+    "annual": false,
+    "archetype": "herb-tuft",
+    "hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.3048, 0.9144],
+      "spread": [0.3048, 0.6096]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium", "wet"],
+    "bloomSeason": ["Summer"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Poison severity: Low",
+      "pets": "Problem for Cats; Problem for Dogs"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Mentha x piperita",
+          "law": {},
+          "lists": {
+            "IL": "3",
+            "KY": "2",
+            "MN": "B"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Spreads; grow in a pot",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/mentha-x-piperita/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "perilla-frutescens",
+    "scientificName": "Perilla frutescens",
+    "commonName": "Perilla",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Himalayas to Southeast Asia",
+          "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "herb-tuft",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "annual"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.6096,
+      "spread": 0.2667,
+      "maxHeight": 0.9144,
+      "heightYr3": 0.6096,
+      "spreadYr3": 0.2667,
+      "spacing": 0.2667,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Perilla frutescens",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.25, 1.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "herb",
+    "native": false,
+    "annual": true,
+    "archetype": "herb-tuft",
+    "hardiness": "10a, 10b, 11a, 11b",
+    "matureMetres": {
+      "height": [0.3048, 0.9144],
+      "spread": [0.0762, 0.4572]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["wet"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Perilla frutescens",
+          "law": {
+            "MO": "R 16"
+          },
+          "lists": {
+            "IN": "M",
+            "MO": "B"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Self-seeds. Remove flowers before seed sets",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/perilla-frutescens/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "nasturtium-officinale",
+    "scientificName": "Nasturtium officinale",
+    "commonName": "Watercress",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe",
+          "url": "https://www.minnesotawildflowers.info/flower/watercress",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "groundcover",
+      "role": "mat",
+      "unit": "plug",
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.2413,
+      "spread": 0.3048,
+      "maxHeight": 0.381,
+      "heightYr3": 0.2413,
+      "spreadYr3": 0.3048,
+      "spacing": 0.3048,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Nasturtium officinale / Rorippa nasturtium-aquaticum",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.3333333333333333, 1.25] feet",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/watercress",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/watercress",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['wet']",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/watercress",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/watercress",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "herb",
+    "native": false,
+    "annual": false,
+    "archetype": "mat",
+    "hardiness": null,
+    "matureMetres": {
+      "height": [0.1016, 0.381],
+      "spread": [0.3048, 0.3048]
+    },
+    "spacingBasis": "Layout estimate only; width not checked",
+    "moisture": ["wet"],
+    "bloomSeason": [],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Nasturtium officinale / Rorippa nasturtium-aquaticum",
+          "law": {},
+          "lists": {
+            "IL": "2",
+            "KY": "2",
+            "MN": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Keep out of streams and ponds",
+      "warningSources": [
+        "https://www.minnesotawildflowers.info/flower/watercress",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://www.minnesotawildflowers.info/flower/watercress"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "morus-alba",
+    "scientificName": "Morus alba",
+    "commonName": "White mulberry",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: China, India, Southeast Asia, Japan.",
+          "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "tree",
+      "role": "orchard",
+      "unit": "tree",
+      "evergreen": false,
+      "lifespan": "woody"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 13.716,
+      "spread": 12.192,
+      "maxHeight": 18.288,
+      "heightYr3": 13.716,
+      "spreadYr3": 12.192,
+      "spacing": 12.192,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Poisonous to Humans; Problem for Children; Weedy; Poison severity: Low; Parts flagged: Fruits, Leaves, Sap/Juice, Stems"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Poisonous to Humans; Problem for Children; Weedy; Poison severity: Low; Parts flagged: Fruits, Leaves, Sap/Juice, Stems",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Morus alba",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[30.0, 60.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[30.0, 50.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Poisonous to Humans; Problem for Children; Weedy; Poison severity: Low; Parts flagged: Fruits, Leaves, Sap/Juice, Stems",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "fruit",
+    "native": false,
+    "annual": false,
+    "archetype": "orchard",
+    "hardiness": "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [9.144, 18.288],
+      "spread": [9.144, 15.24]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Poisonous to Humans; Problem for Children; Poison severity: Low",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Morus alba",
+          "law": {
+            "IN": "Pt",
+            "OH": "R",
+            "WI": "R 13"
+          },
+          "lists": {
+            "IL": "1",
+            "IN": "H",
+            "IA": "A",
+            "KY": "2",
+            "MN": "A",
+            "MO": "B",
+            "OH": "B",
+            "ON": "1",
+            "WI": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/morus-alba/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/morus-alba/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "actinidia-arguta",
+    "scientificName": "Actinidia arguta",
+    "commonName": "Hardy kiwi",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Russia, China and temperate Asia",
+          "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "vine",
+      "role": "vining-trellised",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "woody"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 8.382,
+      "spread": 4.1148,
+      "maxHeight": 9.144,
+      "heightYr3": 8.382,
+      "spreadYr3": 4.1148,
+      "spacing": 4.1148,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "clay", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[25.0, 30.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[7.0, 20.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "fruit",
+    "native": false,
+    "annual": false,
+    "archetype": "vining-trellised",
+    "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
+    "matureMetres": {
+      "height": [7.62, 9.144],
+      "spread": [2.1336, 6.096]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Spring"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/actinidia-arguta/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "pastinaca-sativa",
+    "scientificName": "Pastinaca sativa",
+    "commonName": "Parsnip",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Europe",
+          "url": "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "row-crop",
+      "unit": "plug",
+      "lifespan": "biennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 1.0668,
+      "spread": 0.1016,
+      "maxHeight": 1.524,
+      "heightYr3": 1.0668,
+      "spreadYr3": 0.1016,
+      "spacing": 0.1016,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Weedy; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Sap/Juice, Seeds, Stems"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Weedy; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Sap/Juice, Seeds, Stems",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Pastinaca sativa",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Sap on skin can cause burns in sunlight. Wear gloves and long sleeves."
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[2.0, 5.0] feet",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium', 'wet']",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Weedy; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Sap/Juice, Seeds, Stems",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "vegetable",
+    "native": false,
+    "annual": true,
+    "archetype": "row-crop",
+    "hardiness": null,
+    "matureMetres": {
+      "height": [0.6096, 1.524],
+      "spread": [0.1016, 0.1016]
+    },
+    "spacingBasis": "Layout estimate only; width not checked",
+    "moisture": ["medium", "wet"],
+    "bloomSeason": [],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Poisonous to Humans; Problem for Children; Poison severity: Medium",
+      "pets": "Problem for Cats; Problem for Dogs"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Pastinaca sativa",
+          "law": {
+            "MN": "C 13",
+            "OH": "N",
+            "ON": "N",
+            "WI": "R"
+          },
+          "lists": {
+            "IL": "2",
+            "IN": "H",
+            "IA": "A",
+            "MI": "L",
+            "MN": "A",
+            "MO": "A,B,C",
+            "OH": "A",
+            "ON": "1",
+            "WI": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Remove flower heads before seed sets",
+      "warningSources": [
+        "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": [
+      "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+      "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/"
+    ],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "iris-pseudacorus",
+    "scientificName": "Iris pseudacorus",
+    "commonName": "Yellow flag iris",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Eurasia",
+          "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "bulb",
+      "role": "bulb-spike",
+      "unit": "bulb",
+      "lifespan": "perennial"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.9144,
+      "spread": 0.6096,
+      "maxHeight": 0.9144,
+      "heightYr3": 0.9144,
+      "spreadYr3": 0.6096,
+      "spacing": 0.6096,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full"],
+      "minSunHours": 6
+    },
+    "soil": {
+      "src": "estimate",
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Problem for Cats; Problem for Dogs; Problem for Horses; Weedy; Poison severity: Low"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Problem for Cats; Problem for Dogs; Problem for Horses; Weedy; Poison severity: Low",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Iris pseudacorus",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[3.0, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium', 'wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Problem for Cats; Problem for Dogs; Problem for Horses; Weedy; Poison severity: Low",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "ornamental",
+    "native": false,
+    "annual": false,
+    "archetype": "bulb-spike",
+    "hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 9a, 9b",
+    "matureMetres": {
+      "height": [0.9144, 0.9144],
+      "spread": [0.6096, 0.6096]
+    },
+    "spacingBasis": "Layout estimate only; width not checked",
+    "moisture": ["medium", "wet"],
+    "bloomSeason": [],
+    "harvest": null,
+    "sowing": null,
+    "hazards": {
+      "people": "Poison severity: Low",
+      "pets": "Problem for Cats; Problem for Dogs"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Iris pseudacorus",
+          "law": {
+            "IL": "Aq",
+            "IN": "PAq",
+            "MN": "RAq",
+            "OH": "R",
+            "WI": "R"
+          },
+          "lists": {
+            "IN": "H",
+            "MN": "A",
+            "ON": "2",
+            "WI": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Invasive in parts of Michigan",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+        "https://misin.msu.edu/facts"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/iris-pseudacorus/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "brassica-juncea",
+    "scientificName": "Brassica juncea",
+    "commonName": "Mustard greens",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Russia to central Asia",
+          "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "rosette-leafy",
+      "unit": "plug",
+      "evergreen": false,
+      "lifespan": "annual"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.381,
+      "spread": 0.381,
+      "maxHeight": 0.4572,
+      "heightYr3": 0.381,
+      "spreadYr3": 0.381,
+      "spacing": 0.381,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Problem for Horses; Weedy"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Problem for Horses; Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Brassica juncea",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 1.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 1.5] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Problem for Horses; Weedy",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "vegetable",
+    "native": false,
+    "annual": true,
+    "archetype": "rosette-leafy",
+    "hardiness": null,
+    "matureMetres": {
+      "height": [0.3048, 0.4572],
+      "spread": [0.3048, 0.4572]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium"],
+    "bloomSeason": ["Fall", "Summer"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Brassica juncea",
+          "law": {
+            "MI": "Rn"
+          },
+          "lists": {}
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Weedy mustard. Remove seed heads",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+        "https://mipn.org/invasive-plant-list",
+        "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/brassica-juncea/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "ipomoea-batatas",
+    "scientificName": "Ipomoea batatas",
+    "commonName": "Sweet potato",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Mexico",
+          "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "vine",
+      "role": "trailing",
+      "unit": "plug",
+      "lifespan": "annual"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 2.4384,
+      "spread": 2.7432,
+      "maxHeight": 3.048,
+      "heightYr3": 2.4384,
+      "spreadYr3": 2.7432,
+      "spacing": 2.7432,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": null,
+      "note": "Not checked yet"
+    },
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Ipomoea spp.",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[6.0, 10.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[8.0, 10.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Profile drainage or narrative moisture mapping: ['medium', 'wet']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Not checked yet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "vegetable",
+    "native": false,
+    "annual": true,
+    "archetype": "trailing",
+    "hardiness": "9a, 9b, 10a, 10b, 11a, 11b",
+    "matureMetres": {
+      "height": [1.8288, 3.048],
+      "spread": [2.4384, 3.048]
+    },
+    "spacingBasis": "spread midpoint, layout only",
+    "moisture": ["medium", "wet"],
+    "bloomSeason": ["Spring", "Summer"],
+    "harvest": {
+      "days": null,
+      "months": [],
+      "basis": null,
+      "firstYears": null
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": null,
+      "season": null,
+      "succession": null,
+      "window": null
+    },
+    "hazards": {
+      "people": "Not checked yet",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [
+        {
+          "name": "Ipomoea spp.",
+          "law": {
+            "MI": "Pn"
+          },
+          "lists": {
+            "OH": "A"
+          }
+        }
+      ],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Keep trailing stems inside the bed",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+        "https://mipn.org/invasive-plant-list"
+      ]
+    },
+    "sources": ["https://plants.ces.ncsu.edu/plants/ipomoea-batatas/"],
+    "reviewer": "vivi-auto",
+    "midwestFlag": true
+  },
+  {
+    "schema": "fstg.cultivated",
+    "version": 1,
+    "id": "raphanus-sativus",
+    "scientificName": "Raphanus raphanistrum subsp. sativus",
+    "commonName": "Radish",
+    "synonyms": [],
+    "nativity": {
+      "status": "introduced",
+      "regionNative": false,
+      "label": "Not native",
+      "evidence": [
+        {
+          "source": "estimate",
+          "claim": "Origin or selection basis: Mediterranean",
+          "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+          "accessed": "2026-12-26"
+        }
+      ]
+    },
+    "form": {
+      "src": "estimate",
+      "kind": "flower",
+      "role": "rosette-leafy",
+      "unit": "plug",
+      "lifespan": "annual"
+    },
+    "size": {
+      "src": "estimate",
+      "height": 0.5334,
+      "spread": 0.4572,
+      "maxHeight": 0.9144,
+      "heightYr3": 0.5334,
+      "spreadYr3": 0.4572,
+      "spacing": 0.0254,
+      "yr3Src": "estimate",
+      "yr3Note": "Mature proxy, not measured growth."
+    },
+    "light": {
+      "src": "estimate",
+      "levels": ["full", "part"],
+      "minSunHours": 2
+    },
+    "soil": {
+      "src": "estimate",
+      "textures": ["sand", "loam"],
+      "drainage": ["well"],
+      "ph": null,
+      "salt": null
+    },
+    "bloom": {
+      "src": "estimate",
+      "months": []
+    },
+    "edible": {
+      "src": "estimate",
+      "edible": null,
+      "note": "Not checked yet"
+    },
+    "toxic": {
+      "src": "estimate",
+      "toxic": true,
+      "note": "Contact Dermatitis; Poison severity: Low; Parts flagged: Leaves, Roots"
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Contact Dermatitis; Poison severity: Low; Parts flagged: Leaves, Roots",
+        "src": "estimate"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[0.5, 3.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+            "accessed": "2026-12-26"
+          },
+          {
+            "url": "https://extension.missouri.edu/g6201?p=2",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "[1.0, 2.0] feet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+            "accessed": "2026-12-26"
+          },
+          {
+            "url": "https://extension.missouri.edu/g6201?p=2",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['full', 'part']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+            "accessed": "2026-12-26"
+          },
+          {
+            "url": "https://extension.missouri.edu/g6201?p=2",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "['Good Drainage']",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+            "accessed": "2026-12-26"
+          },
+          {
+            "url": "https://extension.missouri.edu/g6201?p=2",
+            "accessed": "2026-12-26"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Contact Dermatitis; Poison severity: Low; Parts flagged: Leaves, Roots",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+            "accessed": "2026-12-26"
+          },
+          {
+            "url": "https://extension.missouri.edu/g6201?p=2",
+            "accessed": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "category": "vegetable",
+    "native": false,
+    "annual": true,
+    "archetype": "rosette-leafy",
+    "hardiness": "2a, 2b, 3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b, 10a, 10b, 11a, 11b",
+    "matureMetres": {
+      "height": [0.1524, 0.9144],
+      "spread": [0.3048, 0.6096]
+    },
+    "spacingBasis": "in-row or hill, MU",
+    "moisture": null,
+    "bloomSeason": ["Spring"],
+    "harvest": {
+      "days": [25, 35],
+      "months": [4, 5, 6],
+      "basis": "planting; modelled first harvest, not local observations",
+      "firstYears": null,
+      "fallDaysAfterEmergence": 30,
+      "fallMonths": [9, 10]
+    },
+    "sowing": {
+      "zone": "6a",
+      "month": 4,
+      "season": "cool",
+      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "window": "Outdoor planting"
+    },
+    "hazards": {
+      "people": "Contact Dermatitis; Poison severity: Low",
+      "pets": "Not checked yet"
+    },
+    "invasiveStatus": {
+      "checked": "2026-12-26",
+      "michigan": "screened",
+      "midwestFlags": [],
+      "sources": [
+        "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+        "https://www.michigan.gov/invasives/id-report/watchlist",
+        "https://misin.msu.edu/facts",
+        "https://mipn.org/invasive-plant-list"
+      ],
+      "warning": "Remove seed heads. Wild radish is a weed seed concern",
+      "warningSources": [
+        "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+        "https://mipn.org/invasive-plant-list",
+        "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
+      ]
+    },
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+      "https://extension.missouri.edu/g6201?p=2",
+      "https://canr.msu.edu/resources/garden_planning_calendar",
+      "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
+    ],
+    "reviewer": "vivi-auto",
+    "midwestFlag": false
   }
 ]

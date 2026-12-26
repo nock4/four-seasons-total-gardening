@@ -1,177 +1,50 @@
 [
   {
-    "name": "Cercidiphyllum japonicum",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Salix alba",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Picea abies",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Syringa vulgaris",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Spiraea x vanhouttei",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Rosa rugosa",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Digitalis purpurea",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Leucanthemum x superbum",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Lupinus polyphyllus",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Lilium lancifolium",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Ajuga reptans",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Hylotelephium telephium",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Sedum album",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Sedum acre",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Molinia caerulea",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Cichorium intybus",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Daucus carota",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Mentha x piperita",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Perilla frutescens",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Nasturtium officinale",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Morus alba",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Actinidia arguta",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
     "name": "Ligustrum vulgare",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
+    "reason": "Regional precaution, not a state ban",
+    "source": "https://misin.msu.edu/facts",
+    "checked": "2026-12-26"
   },
   {
     "name": "Rosa multiflora",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Pastinaca sativa",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
+    "reason": "Regional precaution, not a state ban",
+    "source": "https://misin.msu.edu/facts",
+    "checked": "2026-12-26"
   },
   {
     "name": "Pyrus calleryana",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
+    "reason": "Restricted from 2028-01-01",
+    "source": "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+    "checked": "2026-12-26"
   },
   {
     "name": "Berberis thunbergii",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
-  },
-  {
-    "name": "Iris pseudacorus",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
+    "reason": "Restricted from 2028-01-01",
+    "source": "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+    "checked": "2026-12-26"
   },
   {
     "name": "Rhamnus cathartica",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
+    "reason": "Restricted from 2028-01-01",
+    "source": "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+    "checked": "2026-12-26"
   },
   {
     "name": "Ficaria verna",
-    "reason": "MISIN name or parent match",
-    "source": "https://misin.msu.edu/facts"
+    "reason": "Watch list",
+    "source": "https://www.michigan.gov/invasives/id-report/watchlist",
+    "checked": "2026-12-26"
   },
   {
     "name": "Ligustrum obtusifolium",
-    "reason": "Regional listing or broader seed taxon match",
-    "source": "https://mipn.org/invasive-plant-list"
-  },
-  {
-    "name": "Brassica juncea",
-    "reason": "Regional listing or broader seed taxon match",
-    "source": "https://mipn.org/invasive-plant-list"
-  },
-  {
-    "name": "Ipomoea batatas",
-    "reason": "Regional listing or broader seed taxon match",
-    "source": "https://mipn.org/invasive-plant-list"
-  },
-  {
-    "name": "Raphanus sativus",
-    "reason": "Regional listing or broader seed taxon match",
-    "source": "https://mipn.org/invasive-plant-list"
+    "reason": "Regional precaution, not a state ban",
+    "source": "https://mipn.org/invasive-plant-list",
+    "checked": "2026-12-26"
   },
   {
     "name": "Allium tuberosum",
     "reason": "Inverted height bounds",
-    "source": "https://plants.ces.ncsu.edu/plants/allium-tuberosum/"
+    "source": "https://plants.ces.ncsu.edu/plants/allium-tuberosum/",
+    "checked": "2026-12-26"
   }
 ]

@@ -5,10 +5,13 @@ import held from '../../../regions/us-mi-se/cultivated-holds.json';
 import native from '../../../regions/us-mi-se/species.json';
 it('keeps the supplemental catalogue separate and screened', () => {
   const ids = new Set(native.map((p) => p.id));
-  expect(plants).toHaveLength(146);
-  expect(held).toHaveLength(35);
+  expect(plants).toHaveLength(173);
+  expect(held).toHaveLength(8);
+  expect(plants.filter((p) => p.invasiveStatus.warning)).toHaveLength(27);
   for (const p of plants) {
     expect(check(Cultivated, p), p.id).toEqual([]);
+    if (p.invasiveStatus.warning)
+      expect(p.invasiveStatus.warningSources?.length).toBeGreaterThan(0);
     expect(ids.has(p.id)).toBe(false);
     ids.add(p.id);
     expect(held.some((h) => h.name.toLowerCase() === p.scientificName.toLowerCase())).toBe(false);
