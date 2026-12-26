@@ -45,7 +45,20 @@ const bend = (amplitude: number): Vec2[] =>
   });
 export const layouts: Record<string, Layout> = {
   'cottage-garden': {
-    masses: [panel(0.18, 0.035, 0.78, 0.87)],
+    masses: [
+      [
+        [0.18, 0.04],
+        [0.76, 0.035],
+        [0.87, 0.2],
+        [0.75, 0.37],
+        [0.85, 0.6],
+        [0.73, 0.86],
+        [0.23, 0.88],
+        [0.11, 0.72],
+        [0.22, 0.49],
+        [0.12, 0.24],
+      ],
+    ],
     walk: [[0.5, 0.95]],
     surface: 'stones',
     width: 1.15,
@@ -53,14 +66,26 @@ export const layouts: Record<string, Layout> = {
   },
   'mixed-planting': {
     masses: [
-      panel(0.02, 0.03, 0.97, 0.31),
-      panel(0.02, 0.31, 0.26, 0.94),
-      panel(0.76, 0.31, 0.97, 0.74),
+      [
+        [0.4, 0.04],
+        [0.97, 0.03],
+        [0.97, 0.94],
+        [0.4, 0.96],
+        [0.36, 0.83],
+        [0.44, 0.72],
+        [0.42, 0.64],
+        [0.35, 0.54],
+        [0.31, 0.46],
+        [0.33, 0.35],
+        [0.39, 0.24],
+        [0.52, 0.16],
+      ],
     ],
     walk: [
-      [0.5, 0.47],
-      [0.59, 0.47],
-      [0.59, 0.94],
+      [0.24, 0.14],
+      [0.16, 0.45],
+      [0.29, 0.65],
+      [0.18, 0.95],
     ],
     surface: 'stones',
     width: 1,
@@ -85,10 +110,38 @@ export const layouts: Record<string, Layout> = {
     kept: [6, 25],
   },
   'new-perennial-planting': {
-    masses: [0, 0.32, 0.64].map((y, i) =>
-      panel(i === 1 ? 0.17 : 0.04, y + 0.04, i === 1 ? 0.96 : 0.83, y + 0.29),
-    ),
-    walk: [[0.5, 0.98]],
+    masses: [
+      [
+        [0.04, 0.08],
+        [0.69, 0.02],
+        [0.94, 0.15],
+        [0.72, 0.29],
+        [0.38, 0.22],
+        [0.08, 0.32],
+      ],
+      [
+        [0.12, 0.36],
+        [0.38, 0.26],
+        [0.78, 0.34],
+        [0.97, 0.29],
+        [0.9, 0.56],
+        [0.58, 0.64],
+        [0.19, 0.54],
+      ],
+      [
+        [0.03, 0.57],
+        [0.45, 0.67],
+        [0.76, 0.65],
+        [0.91, 0.9],
+        [0.62, 0.96],
+        [0.09, 0.88],
+      ],
+    ],
+    walk: [
+      [0.42, 0.24],
+      [0.61, 0.59],
+      [0.48, 0.98],
+    ],
     surface: 'gravel',
     width: 1.2,
     kept: [25, 52],
@@ -103,23 +156,21 @@ export const layouts: Record<string, Layout> = {
   'shade-garden': {
     masses: [
       [
-        [0.04, 0.05],
-        [0.78, 0.05],
-        [0.74, 0.24],
-        [0.46, 0.34],
-        [0.42, 0.67],
-        [0.25, 0.84],
-        [0.04, 0.72],
+        [0.03, 0.03],
+        [0.97, 0.03],
+        [0.97, 0.82],
+        [0.78, 0.95],
+        [0.28, 0.93],
+        [0.04, 0.83],
       ],
     ],
     walk: [
-      [0.59, 0.36],
-      [0.49, 0.67],
-      [0.62, 0.88],
+      [0.49, 0.13],
+      [0.36, 0.19],
     ],
-    surface: 'stones',
-    width: 0.8,
-    kept: [45, 80],
+    surface: 'mulch',
+    width: 0.85,
+    kept: [8, 25],
   },
   'wildlife-garden': {
     masses: [
@@ -269,7 +320,10 @@ export function outline(
   }
   const paths = path.line.length > 1 ? [path] : [];
   const route = union(paths.map((q) => bufferLine(q.line, q.width / 2)));
-  let remaining = difference(buffer(free, -0.08), buffer(route, 0.12));
+  let remaining = difference(
+    buffer(free, -0.08),
+    buffer(route, card.id === 'cottage-garden' ? 0.01 : 0.12),
+  );
   const beds: Bed[] = [];
   for (const contour of recipe.masses) {
     const mass = contour.map(point);
@@ -291,9 +345,12 @@ export function outline(
     'courtyard-garden': [
       ['stone-patio', 0.5, 0.47],
       ['bench', 0.5, 0.55],
+      ['fence', 0.02, 0.5],
+      ['fence', 0.98, 0.5],
+      ['fence', 0.5, 0.975],
     ],
     'wildlife-garden': [
-      ['birdbath', 0.51, 0.49],
+      ['birdbath', 0.49, 0.53],
       ['log-pile', 0.55, 0.66],
     ],
     'gravel-garden': [
@@ -302,19 +359,28 @@ export function outline(
       ['boulder', 0.2, 0.51],
       ['boulder', 0.78, 0.73],
     ],
-    'shade-garden': [['bench', 0.86, 0.49]],
+    'shade-garden': [['bench', 0.49, 0.967]],
     'cottage-garden': [['garden-arch', 0.5, 0.917]],
-    'mixed-planting': [['bench', 0.48, 0.74]],
+    'mixed-planting': [['bench', 0.11, 0.66]],
   };
   const features: Project['objects'] = [];
   let available = difference(free, union([route, ...beds.map((b) => shapeOf(b.polygon))]));
   for (const [typeId, u, v] of accents[card.id] ?? []) {
-    const obj = {
+    const obj: Project['objects'][number] = {
       id: prefix + 'feature-' + features.length,
       typeId,
       at: typeId === 'garden-arch' ? ([start[0], point([u, v])[1]] as Vec2) : point([u, v]),
-      rotation: 0,
+      rotation: typeId === 'fence' && u !== 0.5 ? Math.PI / 2 : 0,
+      params:
+        typeId === 'fence'
+          ? { length: Math.min(40, 0.94 * (u === 0.5 ? w : Math.abs(depth))), height: 1.85 }
+          : typeId === 'birdbath'
+            ? { diameter: 1.65 }
+            : typeId === 'log-pile'
+              ? { length: 3.6 }
+              : undefined,
     };
+    if (typeof obj.params?.length === 'number' && obj.params.length < 0.5) continue;
     const footprint = shapeOf(objectFootprint(obj, ctx.objects?.[typeId]));
     if (
       area(
@@ -396,25 +462,48 @@ export function outline(
           [0.84, 0.52],
         ]
       : [
-          [0.24, 0.21],
-          [0.23, 0.52],
+          [0.24, 0.12],
+          [0.76, 0.135],
+          [0.68, 0.29],
+          [0.22, 0.315],
+          [0.79, 0.45],
+          [0.34, 0.48],
+          [0.66, 0.61],
+          [0.21, 0.655],
+          [0.76, 0.78],
+          [0.38, 0.805],
+          [0.24, 0.23],
+          [0.73, 0.25],
+          [0.28, 0.73],
+          [0.74, 0.72],
         ];
-    for (const spot of spots) {
+    for (const spot of spots)
       plant(point(spot), ['pagoda-dogwood', 'serviceberry', 'pawpaw', 'chokecherry']);
-      if (shade && crowns.length === 2) break;
-    }
   }
-  if (border || hedge || grove) {
+  if (border) {
+    plant(point([0.77, 0.29]), ['serviceberry', 'pawpaw']);
+    const bays: Vec2[] = [
+      [0.81, 0.12],
+      [0.69, 0.47],
+      [0.84, 0.56],
+      [0.77, 0.8],
+      [0.58, 0.85],
+      [0.63, 0.16],
+      [0.52, 0.4],
+      [0.73, 0.68],
+      [0.84, 0.37],
+      [0.61, 0.54],
+    ];
+    for (const spot of bays) plant(point(spot), ['ninebark', 'gray-dogwood', 'black-chokeberry']);
+  }
+  if (hedge || grove) {
     const shrubs = hedge
       ? ['arrowwood-viburnum', 'winterberry', 'black-chokeberry']
-      : grove
-        ? ['american-hazelnut', 'northern-bush-honeysuckle']
-        : ['ninebark', 'gray-dogwood', 'black-chokeberry'];
+      : ['american-hazelnut', 'northern-bush-honeysuckle'];
     for (let i = 0; i < 13; i++) {
       const t = 0.1 + i * 0.065;
       plant(point([0.12, t]), shrubs);
-      if (!grove) plant(point([t, hedge ? 0.84 : 0.135]), shrubs);
-      if (border && t < 0.7) plant(point([0.865, t]), shrubs);
+      if (hedge) plant(point([t, 0.84]), shrubs);
     }
   }
   const kept = Math.round(
@@ -427,6 +516,11 @@ export function outline(
 // Restrict the engine's fallback as well as its first choices. These are
 // candidates, never a substitute for the regional pack or its site checks.
 const palettes: Record<string, [string, string, string]> = {
+  'courtyard-garden': [
+    'wild-strawberry common-blue-violet',
+    'woodland-phlox prairie-alumroot wild-geranium',
+    '',
+  ],
   meadow: [
     'prairie-dropseed june-grass canada-wildrye bluejoint',
     'wild-strawberry prairie-smoke blackeyed-susan golden-alexanders',
@@ -444,13 +538,13 @@ const palettes: Record<string, [string, string, string]> = {
   ],
   'cottage-garden': [
     'orange-coneflower wild-strawberry common-blue-violet',
-    'wild-columbine wild-geranium prairie-alumroot orange-coneflower sky-blue-aster foxglove-beardtongue wild-bergamot blackeyed-susan golden-alexanders woodland-phlox showy-goldenrod',
+    'wild-bergamot blackeyed-susan orange-coneflower marsh-blazing-star',
     'marsh-blazing-star',
   ],
   'mixed-planting': [
-    'canada-wildrye prairie-alumroot pennsylvania-sedge',
-    'wild-geranium wild-columbine sky-blue-aster orange-coneflower golden-alexanders wild-strawberry',
-    '',
+    'prairie-dropseed pennsylvania-sedge canada-wildrye',
+    'wild-bergamot marsh-blazing-star orange-coneflower golden-alexanders wild-strawberry',
+    'marsh-blazing-star',
   ],
   woodland: [
     'pennsylvania-sedge wild-ginger bristleleaf-sedge',
@@ -459,7 +553,7 @@ const palettes: Record<string, [string, string, string]> = {
   ],
   'shade-garden': [
     'cinnamon-fern wild-ginger bristleleaf-sedge pennsylvania-sedge',
-    'marginal-woodfern cinnamon-fern christmas-fern sensitive-fern common-blue-violet heart-leaved-aster twoleaf-miterwort',
+    'marginal-woodfern pennsylvania-sedge big-leaved-aster sensitive-fern wild-ginger solomons-seal',
     'trout-lily',
   ],
   'wildlife-garden': [
@@ -529,8 +623,16 @@ export function proposeStyle(
   );
   const plantingContext = { ...ctx, species: Object.fromEntries(eligible) };
   const matrix =
-    id === 'meadow' ? 0.91 : id === 'prairie-garden' ? 0.5 : card.rules.matrixPct / 100;
-  const woody = id === 'courtyard-garden' ? 0.18 : 0;
+    id === 'cottage-garden'
+      ? 0.55
+      : id === 'shade-garden'
+        ? 0.7
+        : id === 'meadow'
+          ? 0.91
+          : id === 'prairie-garden'
+            ? 0.5
+            : card.rules.matrixPct / 100;
+  const woody = 0;
   const style: typeof base = {
     ...base,
     id,

@@ -2157,6 +2157,16 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                         <circle cx="-3" cy="-5" r="1.6" />
                         <circle cx="4" cy="-7" r="1.6" />
                       </g>
+                    ) : preview && !bulb ? (
+                      <circle
+                        key={i}
+                        cx={q[0]}
+                        cy={q[1]}
+                        r={r * 1.35}
+                        fill={kc(s.speciesId)}
+                        stroke={ke(s.speciesId)}
+                        stroke-width={px(0.8)}
+                      />
                     ) : bulb ? (
                       <g key={i} class="dot" fill={kc(s.speciesId)} stroke={ke(s.speciesId)}>
                         <circle cx={q[0]} cy={q[1] - r * 1.1} r={r} stroke-width={px(0.7)} />

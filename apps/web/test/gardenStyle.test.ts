@@ -1,9 +1,30 @@
 import { expect, it } from 'vitest';
 import { area, contextFromPack, executeAll, intersection, shapeOf } from '@fstg/engine';
 import { species, objects, styles, starters, rules, gardenStyles } from '@fstg/region-us-mi-se';
-import { layouts, proposeStyle } from '../src/core/gardenStyle';
+import { layouts, outline, proposeStyle } from '../src/core/gardenStyle';
 import { newProject, rectPoly } from '../src/core/projectFile';
 const ctx = contextFromPack(species, rules, styles, objects, starters);
+it('places a single deep border, a shaded retreat and visible garden features', () => {
+  const yard = newProject({ id: 'open', name: 'Open', width: 15.24, depth: 36.576, seed: 1 });
+  const draw = (id: string) =>
+    outline(
+      yard,
+      ctx,
+      gardenStyles.find((c) => c.id === id)!,
+      'yard',
+      1,
+    )!;
+  const border = draw('mixed-planting');
+  expect(border.beds).toHaveLength(1);
+  expect(border.crowns.every((c) => c.at[0] > 7.62)).toBe(true);
+  expect(border.crowns.some((c) => ctx.species[c.speciesId]?.unit === 'tree')).toBe(true);
+  const shade = draw('shade-garden');
+  expect(shade.crowns.length).toBeGreaterThan(7);
+  expect(shade.kept).toBeLessThan(25);
+  expect(shade.paths[0]!.line.every((q) => q[1] < 8)).toBe(true);
+  expect(draw('courtyard-garden').features.filter((o) => o.typeId === 'fence')).toHaveLength(3);
+  expect(draw('wildlife-garden').features.map((o) => o.typeId)).toEqual(['birdbath', 'log-pile']);
+});
 const p = newProject({ id: 'sample', name: 'Sample', width: 18, depth: 22, seed: 4 });
 p.site.house = {
   footprint: rectPoly(4, 0, 10, 6),

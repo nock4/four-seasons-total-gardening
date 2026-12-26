@@ -1141,7 +1141,11 @@ export function buildYard(
     const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
     const crowns = isCarpetSpecies(s);
     if (crowns) carpets++;
-    samplePositions(m.polygon, spacing, crowns ? CARPET_MAX[q.name] : q.maxPerMatrix, seed)
+    // A full bed of flowers or ferns otherwise gets a handful of specimens
+    // spread across the whole yard. Keep explicit caller limits intact.
+    const limit =
+      opts.maxPerMatrix ?? (m.id.includes('try-') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
+    samplePositions(m.polygon, spacing, crowns ? CARPET_MAX[q.name] : limit, seed)
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
   }
@@ -1408,8 +1412,8 @@ export function objectSize(o: Project['objects'][number], t: ObjectType) {
   const num = (k: string) =>
     typeof o.params?.[k] === 'number' ? (o.params[k] as number) : undefined;
   return {
-    width: num('length') ?? num('width') ?? t.footprint.width,
-    depth: num('depth') ?? t.footprint.depth,
+    width: num('diameter') ?? num('length') ?? num('width') ?? t.footprint.width,
+    depth: num('diameter') ?? num('depth') ?? t.footprint.depth,
     height: num('height') ?? t.footprint.height,
   };
 }
@@ -1419,7 +1423,24 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   const material = mat(t.render.colour, 0.7);
   let obj: THREE.Object3D;
   if (t.id === 'bench') obj = slattedBench(width, depth, height);
-  else if (t.id === 'garden-arch') {
+  else if (t.id === 'birdbath') {
+    const bath = new THREE.Group();
+    const pedestal = new THREE.Mesh(
+      new THREE.CylinderGeometry(width * 0.12, width * 0.2, height * 0.78, 16),
+      material,
+    );
+    pedestal.position.y = height * 0.39;
+    const bowl = new THREE.Mesh(
+      new THREE.CylinderGeometry(width * 0.5, width * 0.28, height * 0.22, 32),
+      material,
+    );
+    bowl.position.y = height * 0.89;
+    const water = new THREE.Mesh(new THREE.CircleGeometry(width * 0.45, 32), mat('#5095ae', 0.22));
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = height + 0.003;
+    bath.add(pedestal, bowl, water);
+    obj = bath;
+  } else if (t.id === 'garden-arch') {
     const frame = new THREE.Group();
     const spring = height - width / 2;
     for (const z of [-depth / 2, depth / 2]) {
