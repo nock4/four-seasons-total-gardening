@@ -836,6 +836,29 @@
         "type": "string"
       }
     },
+    "food": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "parts",
+        "url",
+        "checked"
+      ],
+      "properties": {
+        "parts": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https://",
+          "type": "string"
+        },
+        "checked": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        }
+      }
+    },
     "edible": {
       "additionalProperties": false,
       "type": "object",

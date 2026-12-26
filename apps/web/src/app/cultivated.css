@@ -14,7 +14,7 @@
   color: #723d22;
   font-size: 0.83rem;
   line-height: 1.45;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .crop-flag summary {
   cursor: pointer;
@@ -49,7 +49,7 @@
 }
 .crop-body span {
   font-size: 0.8rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .crop-card > button {
   margin: 1rem;
@@ -69,4 +69,34 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 0.6rem;
+}
+
+.crop-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+  align-items: baseline;
+  margin: 0.2rem 0 0.5rem;
+}
+.crop-links time,
+.crop-links a {
+  white-space: nowrap;
+}
+.crop-body .crop-flag summary,
+.crop-body .crop-flag summary span {
+  font-size: 0.94rem;
+}
+.crop-flag.origin {
+  color: var(--ink);
+}
+.crop-flag:first-child:has(+ .crop-flag) {
+  margin-top: 0.1rem;
+}
+.crop-card .crop-body {
+  line-height: 1.45;
+}
+
+.crop-flag.food {
+  color: #33582e;
+  font-weight: 600;
 }

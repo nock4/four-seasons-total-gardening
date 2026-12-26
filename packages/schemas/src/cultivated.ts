@@ -45,6 +45,14 @@ export const Cultivated = Obj({
   soil: Type.Partial(s.soil),
   bloom: Type.Omit(s.bloom, ['colour']),
   bloomSeason: Type.Array(text),
+  // A named food use is not a safety verdict for the whole plant.
+  food: Type.Optional(
+    Obj({
+      parts: text,
+      url: Type.String({ pattern: '^https://' }),
+      checked: Type.String({ pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }),
+    }),
+  ),
   edible: Obj({ ...s.edible.properties, edible: Type.Null() }),
   toxic: Obj({ ...s.toxic.properties, toxic: Type.Union([Type.Literal(true), Type.Null()]) }),
   hazards: Obj({ people: text, pets: text }),

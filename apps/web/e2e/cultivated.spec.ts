@@ -63,6 +63,19 @@ for (const width of [390, 1440])
     await expect(card).toContainText('July');
     await card.getByText('Not native', { exact: true }).click();
     await expect(card.locator('details[open]')).toContainText('Checked 2026-12-26');
+    await expect(card).toContainText('Edible: ripe fruit');
+    await expect(card).toContainText('Leaves and stems are toxic');
+    await expect(card).toContainText('from Peru');
+    await expect(card).not.toContainText(
+      /Parts flagged|modelled|Price not included|Edible parts: Not checked/,
+    );
+    for (const warning of await card.locator('.crop-flag').all()) {
+      await expect(warning.locator('a').first()).toHaveAttribute('href', /^https:/);
+      await expect(warning.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+    }
+    await card.getByText('Not native', { exact: true }).click();
+    await card.getByText('Leaves and stems are toxic', { exact: true }).click();
+    await expect(card.locator('details[open] a').first()).toBeVisible();
     await shot('card');
     await card.getByLabel('Close plant info').click();
     await page.locator('.palette').getByLabel('Include non-native plants').uncheck();

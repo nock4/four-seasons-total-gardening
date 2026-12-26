@@ -12679,7 +12679,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Ripe fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -12869,7 +12874,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -13065,7 +13075,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Young fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/solanum-melongena/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -13262,7 +13277,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Tubers without sprouts or green skin",
+      "url": "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -13417,7 +13437,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/glycine-max/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Cooked beans",
+      "url": "https://plants.ces.ncsu.edu/plants/glycine-max/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -13612,7 +13637,12 @@
       "https://extension.missouri.edu/g6201?p=2"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Young pods",
+      "url": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -13807,7 +13837,12 @@
       "https://extension.missouri.edu/g6201?p=2"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Young spears",
+      "url": "https://plants.ces.ncsu.edu/plants/asparagus-officinalis/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -13972,7 +14007,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/apium-graveolens/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaf stalks",
+      "url": "https://plants.ces.ncsu.edu/plants/apium-graveolens/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -14144,7 +14184,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/physalis-philadelphica/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Ripe fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/physalis-philadelphica/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -14333,7 +14378,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/cucumis-sativus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -14523,7 +14573,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Peas",
+      "url": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -14719,7 +14774,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Cooked beans",
+      "url": "https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -14909,7 +14969,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/cucumis-melo/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -15098,7 +15163,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -15288,7 +15358,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Squash flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/cucurbita-moschata/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -15464,7 +15539,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Kernels",
+      "url": "https://plants.ces.ncsu.edu/plants/zea-mays/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -15672,7 +15752,12 @@
       "https://canr.msu.edu/resources/garden_planning_calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Bulb and tops",
+      "url": "https://plants.ces.ncsu.edu/plants/allium-cepa/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -15882,7 +15967,12 @@
       "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/crop-and-field-planning-tools-for-vegetable-farmers"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Bulb",
+      "url": "https://plants.ces.ncsu.edu/plants/allium-sativum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -16081,7 +16171,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -16279,7 +16374,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -16474,7 +16574,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/eruca-vesicaria/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -16669,7 +16774,12 @@
       "https://extension.missouri.edu/g6201?p=2"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/cichorium-endivia/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -16864,7 +16974,12 @@
       "https://extension.missouri.edu/g6201?p=2"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Cooked leaf stalks",
+      "url": "https://plants.ces.ncsu.edu/plants/rheum-rhabarbarum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -17053,7 +17168,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -17248,7 +17368,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -17438,7 +17563,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves and seeds",
+      "url": "https://plants.ces.ncsu.edu/plants/coriandrum-sativum/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -17628,7 +17758,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves and seeds",
+      "url": "https://plants.ces.ncsu.edu/plants/anethum-graveolens/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -17818,7 +17953,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/thymus-vulgaris/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -18007,7 +18147,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/salvia-officinalis/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -18197,7 +18342,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/origanum-vulgare/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -18392,7 +18542,12 @@
       "https://canr.msu.edu/news/growing_and_using_herbs"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/origanum-majorana/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -18583,7 +18738,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -18770,7 +18930,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/mentha-spicata/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/mentha-spicata/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -18956,7 +19121,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/melissa-officinalis/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/melissa-officinalis/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -19145,7 +19315,12 @@
       "https://canr.msu.edu/news/growing_and_using_herbs"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/satureja-hortensis/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -19312,7 +19487,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/satureja-montana/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/satureja-montana/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -19501,7 +19681,12 @@
       "https://canr.msu.edu/news/growing_and_using_herbs"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/anthriscus-cerefolium/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -19690,7 +19875,12 @@
       "https://canr.msu.edu/news/growing_and_using_herbs"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves and seeds",
+      "url": "https://plants.ces.ncsu.edu/plants/foeniculum-vulgare/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -19863,7 +20053,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/levisticum-officinale/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/levisticum-officinale/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -20036,7 +20231,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Flowers",
+      "url": "https://plants.ces.ncsu.edu/plants/matricaria-chamomilla/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -20209,7 +20409,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Dried flowers",
+      "url": "https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -20376,7 +20581,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -20568,7 +20778,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/malus-domestica/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -20774,7 +20989,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/pyrus-communis/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -20963,7 +21183,12 @@
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/pyrus-pyrifolia/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -21160,7 +21385,12 @@
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/prunus-persica/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -21356,7 +21586,12 @@
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/prunus-domestica/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -21553,7 +21788,12 @@
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/prunus-salicina/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -21762,7 +22002,12 @@
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/prunus-avium/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -21960,7 +22205,12 @@
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/prunus-armeniaca/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -22146,7 +22396,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/cornus-mas/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Fruit flesh",
+      "url": "https://plants.ces.ncsu.edu/plants/cornus-mas/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -22342,7 +22597,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Cooked ripe berries",
+      "url": "https://plants.ces.ncsu.edu/plants/sambucus-nigra/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -22509,7 +22769,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/actinidia-kolomikta/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Ripe berries",
+      "url": "https://plants.ces.ncsu.edu/plants/actinidia-kolomikta/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -22700,7 +22965,12 @@
       "https://plantingguides.com/zone-5-planting-calendar"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Ripe fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -22897,7 +23167,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Sprouts",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-brussels-sprouts-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -23096,7 +23371,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -23292,7 +23572,12 @@
       "https://extension.missouri.edu/g6201?p=2"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Flower buds and stems",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cauliflower-broccoli-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -23475,7 +23760,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-collards-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -23647,7 +23937,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/brassica-oleracea-kai-lan-chinese-kale-group/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kai-lan-chinese-kale-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -23845,7 +24140,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Swollen stem",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kohlrabi-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -24017,7 +24317,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/brassica-oleracea-savoy-cabbage-group/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-savoy-cabbage-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -24211,7 +24516,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -24404,7 +24714,12 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Roots and leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/beta-vulgaris-garden-beet-group/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -27773,7 +28088,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/cichorium-intybus/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -27970,7 +28290,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Roots",
+      "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -28163,7 +28488,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/mentha-x-piperita/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -28356,7 +28686,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/perilla-frutescens/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -28530,7 +28865,12 @@
     },
     "sources": ["https://www.minnesotawildflowers.info/flower/watercress"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Cultivated leaves and young stems",
+      "url": "https://extension.usu.edu/yardandgarden/research/watercress-in-the-garden.pdf",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -28733,7 +29073,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/morus-alba/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Ripe berries",
+      "url": "https://plants.ces.ncsu.edu/plants/morus-alba/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -28905,7 +29250,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/actinidia-arguta/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Ripe fruit",
+      "url": "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -29104,7 +29454,12 @@
       "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Roots",
+      "url": "https://extension.umn.edu/vegetables/growing-carrots-and-parsnips",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -29470,7 +29825,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/brassica-juncea/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Leaves",
+      "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -29657,7 +30017,12 @@
     },
     "sources": ["https://plants.ces.ncsu.edu/plants/ipomoea-batatas/"],
     "reviewer": "vivi-auto",
-    "midwestFlag": true
+    "midwestFlag": true,
+    "food": {
+      "parts": "Tuberous roots",
+      "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+      "checked": "2026-12-26"
+    }
   },
   {
     "schema": "fstg.cultivated",
@@ -29862,6 +30227,11 @@
       "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
     ],
     "reviewer": "vivi-auto",
-    "midwestFlag": false
+    "midwestFlag": false,
+    "food": {
+      "parts": "Roots",
+      "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+      "checked": "2026-12-26"
+    }
   }
 ]

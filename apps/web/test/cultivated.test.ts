@@ -81,3 +81,11 @@ it('keeps unknown months unknown and does not promise early fruit', () => {
       expect(plant.fieldCitations?.['toxic.toxic']?.citations?.[0]?.url).toMatch(/^https?:/);
   }
 });
+
+it('cites a specific edible part for every food crop', () => {
+  for (const c of cultivated.filter((c) => c.category !== 'ornamental')) {
+    expect(c.food?.parts).toBeTruthy();
+    expect(c.food?.url).toMatch(/^https:/);
+    expect(c.food?.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  }
+});
