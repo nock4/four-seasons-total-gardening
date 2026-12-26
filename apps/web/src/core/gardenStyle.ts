@@ -396,12 +396,12 @@ export function outline(
           [0.84, 0.52],
         ]
       : [
-          [0.24, 0.37],
+          [0.24, 0.21],
           [0.23, 0.52],
         ];
     for (const spot of spots) {
       plant(point(spot), ['pagoda-dogwood', 'serviceberry', 'pawpaw', 'chokecherry']);
-      if (shade && crowns.length) break;
+      if (shade && crowns.length === 2) break;
     }
   }
   if (border || hedge || grove) {

@@ -45,7 +45,10 @@
   background: #cfc3b0;
   overflow: auto;
 }
-.style-grid button {
+.try-style .style-grid button {
+  height: auto;
+  max-height: none;
+  white-space: normal;
   text-align: left;
   background: var(--paper-2);
   border: 0;
@@ -61,7 +64,10 @@
   background: #d6dcb9;
   color: var(--ink);
 }
-.style-grid svg {
+.try-style .style-grid button svg {
+  display: block;
+  flex: none;
+  min-height: 105px;
   height: 105px;
   width: 100%;
   margin: auto;

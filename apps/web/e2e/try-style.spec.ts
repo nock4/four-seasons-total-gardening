@@ -10,6 +10,7 @@ for (const width of [390, 1440])
     await click('Try a style');
     const modal = page.getByRole('dialog', { name: 'Try a style' });
     const button = (name: string) => modal.getByRole('button', { name, exact: true });
+    await expect(page.getByTestId('try-meadow').locator('svg')).toHaveCSS('height', '105px');
     await page.getByTestId('try-alpine-garden').click();
     await expect(button('Apply')).toHaveCount(0);
     await button('Styles').click();
