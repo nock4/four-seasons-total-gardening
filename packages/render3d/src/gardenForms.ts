@@ -37,7 +37,7 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
   const { form, harvest, young, evergreen, bloom } = recipe;
   const winter = month < 4 || month > 10,
     autumn = month === 10;
-  const g = young ? 0.32 : month === 4 && !evergreen ? 0.57 : 1;
+  const g = young ? 0.32 : month === 4 && !evergreen && form !== 'bulb' ? 0.57 : 1;
   const green = autumn ? 0x70833c : 0x407944,
     light = autumn ? 0xa7ae50 : 0x86ad50,
     wood = 0x906440;
@@ -346,16 +346,14 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
           a,
           0.46,
           0.11,
-          (winter ? 0.13 : 0.56) + 0.08 * sin(i),
-          i % 2 ? green : light,
+          (bloom ? 0.56 : 0.31) + 0.08 * sin(i),
+          !bloom && month === 6 ? 0xb6ae55 : i % 2 ? green : light,
           0.07,
         ),
       );
-      if (!winter) {
+      if (bloom) {
         rod(root, [0, 0.78, 0], 0.022);
-        repeat(6, (i, a) =>
-          leaf([0, 0.74, 0], a, 0.21, 0.15, 0.25, bloom ? 0xf6bf4b : 0x92aa66, -0.06),
-        );
+        repeat(6, (i, a) => leaf([0, 0.74, 0], a, 0.21, 0.15, 0.25, 0xf6bf4b, -0.06));
       }
       break;
     }
