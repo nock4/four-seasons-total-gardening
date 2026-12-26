@@ -1,4 +1,4 @@
-import { gardenForm } from '../core/gardenForm';
+import { bulbVisible, gardenAccent, gardenBloom, gardenForm } from '../core/gardenForm';
 import type { GardenRecipe } from '@fstg/render3d';
 import { cultivatedById } from '@fstg/region-us-mi-se';
 import { cropStage } from '@fstg/schemas';
@@ -407,17 +407,23 @@ export class Viewer {
     )) {
       const crop = cultivatedById.get(id);
       if (!crop) continue;
-      const stage = cropStage(crop, MONTH[this.look.season], year);
-      if (stage === 'cleared' || stage === 'absent') continue;
+      const month = MONTH[this.look.season];
+      const stage = cropStage(crop, month, year);
+      if (stage === 'cleared' || stage === 'absent' || !bulbVisible(crop, month)) continue;
+      // A dormant rhubarb crown shouldn't borrow the summer lettuce rosette.
+      if (id === 'rheum-rhabarbarum' && (month <= 3 || month >= 11)) continue;
       const shape = gardenForm(crop);
       if (shape)
         garden.set(id, {
+          ...gardenAccent(crop, month),
+          bean: id === 'phaseolus-coccineus',
+          spike: crop.archetype === 'spire',
           form: shape,
           young: stage === 'young',
           harvest: stage === 'harvest',
           annual: !!crop.annual,
           evergreen: !!crop.form.evergreen,
-          bloom: crop.bloom.months.includes(MONTH[this.look.season]),
+          bloom: shape === 'bulb' ? gardenBloom(crop, month) : crop.bloom.months.includes(month),
         });
       const form =
         crop.archetype === 'spire'

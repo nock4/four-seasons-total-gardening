@@ -15,7 +15,7 @@ const herbs = [
   'salvia-officinalis',
   'anethum-graveolens',
   'ocimum-basilicum',
-  'coriandrum-sativum',
+  'lavandula-angustifolia',
   'origanum-vulgare',
   'matricaria-chamomilla',
   'petroselinum-crispum',
