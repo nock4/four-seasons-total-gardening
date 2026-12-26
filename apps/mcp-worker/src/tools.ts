@@ -1,3 +1,4 @@
+import { listPrograms } from '../../web/src/core/programs';
 import { proposeStyle } from '../../web/src/core/gardenStyle';
 import { yardBrief } from '../../web/src/core/ai';
 import { Validator, type Schema } from '@cfworker/json-schema';
@@ -80,6 +81,11 @@ export const definitions = [
   ),
   tool('get_lessons', 'Read the garden guide and lessons.'),
   tool('how_to_use', 'Read privacy and preview instructions.'),
+  tool(
+    'list_programs',
+    'Michigan garden programs. County or municipality only, never an address.',
+    schema('list_programs'),
+  ),
   tool('list_starters', 'Browse regional starter gardens.'),
   tool(
     'search_plants',
@@ -445,6 +451,8 @@ export async function invoke(
       return { instructions };
     case 'get_lessons':
       return { steps, cards: lessons };
+    case 'list_programs':
+      return listPrograms(a);
     case 'list_starters':
       return {
         starters: starters.map(({ id, name, summary, suits }) => ({ id, name, summary, suits })),

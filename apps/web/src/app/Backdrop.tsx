@@ -241,7 +241,7 @@ export async function fetchAerial(
  * true scale, north up. Returns an error message, or null when it worked.
  */
 export async function loadAerialAt(
-  at: { lat: number; lon: number },
+  at: { lat: number; lon: number; locality?: GoogleSpot['locality'] },
   progress: (text: string) => void = () => undefined,
   prepared?: AerialPicture,
 ): Promise<string | null> {
@@ -273,9 +273,13 @@ export async function loadAerialAt(
     toast(
       "The detailed photo service didn't answer, so this photo is less sharp. Try again later for a clearer one.",
     );
-  return run([{ type: 'setBackdrop', backdrop: b }], 'Add the aerial photo')
-    ? null
-    : "Couldn't add the photo.";
+  if (
+    getState().session?.project.id !== p.id ||
+    !run([{ type: 'setBackdrop', backdrop: b }], 'Add the aerial photo')
+  )
+    return "Couldn't add the photo.";
+  setState({ programLocation: at.locality });
+  return null;
 }
 
 /**
@@ -791,8 +795,10 @@ export function AerialDialog() {
                 spot.placeId,
                 by,
               );
-              if (run([{ type: 'setBackdrop', backdrop }], 'Save the Google Maps reference'))
+              if (run([{ type: 'setBackdrop', backdrop }], 'Save the Google Maps reference')) {
+                setState({ programLocation: spot.locality });
                 close();
+              }
             }}
           />
         ) : null}

@@ -191,6 +191,53 @@ test('yard sketch fits the aerial locally', async ({ page }) => {
   expect(area((await state(page)).session.project.site.lot)).toBeCloseTo(area(before));
   expect(net.outside).toEqual([]);
 });
+test('Programs: Lansing address, county fallback and rain garden', async ({ page }) => {
+  const net = await mockNet(page, await mockPicture(page));
+  await newFromAddress(page);
+  await page.getByTestId('aerial-address').fill('100 N Captol Ave, Lansing, MI');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByTestId('aerial-use').first().click();
+  await page.getByRole('button', { name: 'Use this spot' }).click();
+  await expect(page.locator('[data-testid="backdrop"] image')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  const tab = page.getByRole('tab', { name: isPhone() ? /Totals/ : /Garden/ });
+  await tab.click();
+  const panel = page.locator('.programs:visible').first();
+  const toggle = panel.getByText('Programs', { exact: true });
+  await toggle.click();
+  await expect(panel.getByLabel('City or township')).toHaveValue('Lansing');
+  await expect(panel.getByText('Biodiversity Map')).toBeVisible();
+  await panel.getByLabel('Michigan county').selectOption({ label: 'Washtenaw' });
+  const visit = panel.locator('[data-program="mi-45"]');
+  await expect(visit).toContainText('Free yard visit');
+  await expect(visit.getByRole('link', { name: 'Official page' })).toHaveAttribute(
+    'href',
+    'https://washtenaw.org/706/Request-a-Design-Visit',
+  );
+  await expect(panel.locator('[data-program="mi-3"]')).toHaveCount(0);
+  await visit.scrollIntoViewIfNeeded();
+  await shot(page, `county-${test.info().project.name}.png`);
+  expect(net.outside).toEqual([]);
+  await page.goto('/');
+  await page.reload();
+  await page.getByRole('button', { name: /Pick a ready-made plan/ }).click();
+  await page.locator('[data-starter="rain-garden"]').click();
+  await page.getByRole('button', { name: 'Open this plan' }).click();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await tab.click();
+  await toggle.click();
+  await panel.getByLabel('Michigan county').selectOption({ label: 'Washtenaw' });
+  await toggle.click();
+  const hint = panel.locator('.program-hint');
+  await expect(hint).toHaveCount(0);
+  await page.getByRole('button', { name: 'Redo', exact: true }).click();
+  await expect(hint).toHaveText('Rain garden design visit');
+  await hint.scrollIntoViewIfNeeded();
+  await shot(page, `hint-${test.info().project.name}.png`);
+  await hint.click();
+  await expect(visit).toBeFocused();
+});
+
 test.describe('aerial photo', () => {
   test('address → photo at true scale; fade, hide, lock, calibrate; export privacy; reload and offline', async ({
     page,
@@ -593,11 +640,11 @@ test('Google build: mocked loader, pick, live satellite and reopen by ID', async
   await page.getByRole('menuitem', { name: /Aerial photo/ }).click();
   await expect(page.getByTestId('satellite')).toHaveText('Mock satellite');
   expect(await page.evaluate('window.calls')).toEqual([
-    ['capitol-id', 'location', 'viewport'],
+    ['capitol-id', 'location', 'viewport', 'addressComponents'],
     ['satellite', 18, 'greedy'],
     { north: 42.734, south: 42.733, east: -84.555, west: -84.556 },
     19,
-    ['capitol-id', 'location', 'viewport'],
+    ['capitol-id', 'location', 'viewport', 'addressComponents'],
     ['satellite', 20, 'greedy'],
   ]);
   expect(loads).toBe(1);

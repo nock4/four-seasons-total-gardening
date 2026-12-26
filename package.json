@@ -16,6 +16,7 @@
     "test:perf": "vitest run apps/web/test/sun.perf.test.ts --reporter=verbose --silent=false",
     "build": "pnpm -r --if-present build",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "data:programs": "tsx tools/data/src/cli/programs.ts",
     "data:nightly": "tsx tools/data/src/cli/nightly.ts",
     "data:digest": "tsx tools/data/src/cli/digest.ts",
     "data:soil": "tsx tools/data/src/cli/soil.ts",

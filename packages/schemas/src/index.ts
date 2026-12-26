@@ -4,6 +4,8 @@ import { Command, ValidationReport } from './command';
 import { ObjectType, RegionPack, RegionRule, Starter, Style } from './pack';
 import { Project } from './project';
 import { Species } from './species';
+import { Programs } from './programs';
+export * from './programs';
 import { PhotoCredits } from './photos';
 
 import { YardReply } from './yard';
@@ -53,6 +55,7 @@ export const SCHEMAS: Record<string, TSchema> = {
   'region-pack': RegionPack,
   'region-rule': RegionRule,
   'photo-credits': PhotoCredits,
+  programs: Programs,
 };
 
 export interface SchemaError {
