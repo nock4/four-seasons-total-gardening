@@ -27,7 +27,7 @@ export function matches({ location = {}, features = [], audience = 'general' }: 
       (p.area === 'Michigan' ? 0 : 100) +
       (p.municipalities.length ? 10 : 0) +
       p.features.filter((f) => features.includes(f)).length * 3 +
-      (p.type === 'service' || p.type === 'trees' ? 2 : 0) -
+      (p.type === 'service' || p.type === 'trees' ? 5 : 0) -
       (p.type === 'sale' || p.type === 'training' ? 1 : 0)
     );
   }

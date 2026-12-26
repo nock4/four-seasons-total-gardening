@@ -524,6 +524,7 @@ function LotSummary() {
   );
 }
 
+import { ProgramsPanel } from './Programs';
 export function Totals({ showList = true, month }: { showList?: boolean; month: number }) {
   const st = useStore();
   const r = st.session!.report;
@@ -538,6 +539,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   return (
     <section class="totals" aria-label="Totals">
       <StarterPanel />
+      <ProgramsPanel />
       <button onClick={() => setState({ dialog: 'phases' })}>Phase it</button>
 
       {(!t || t.units.plug + t.units.bulb + t.units.shrub + t.units.tree === 0) && (
@@ -668,6 +670,7 @@ export function Checks() {
   return (
     <section class="totals" aria-label="Things to check">
       <button onClick={() => setState({ dialog: 'neighbour' })}>Good-neighbour kit</button>
+      <ProgramsPanel />
       {p.site.photoSurvey?.estimated && (
         <div class="issue-group warning">
           <strong>Estimated from photos</strong>

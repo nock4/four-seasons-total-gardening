@@ -23,7 +23,14 @@ it('does not treat a street or a different house as a match', () => {
       [row, { ...row, address: { ...address, house_number: '1000' } }, { ...row, address }],
       typo,
     ),
-  ).toEqual([{ lat: 42.73, lon: -84.55, label: '100 N Capitol Ave, Lansing, MI, 48933' }]);
+  ).toEqual([
+    {
+      lat: 42.73,
+      lon: -84.55,
+      locality: { municipality: 'Lansing' },
+      label: '100 N Capitol Ave, Lansing, MI, 48933',
+    },
+  ]);
   expect(new URL(geocodeUrl(typo)).searchParams.get('viewbox')).toBe('-90.42,48.31,-82.12,41.69');
 });
 it('one token until selection, one Essentials call and no persisted Google result text or coordinates', async () => {
@@ -57,7 +64,9 @@ it('one token until selection, one Essentials call and no persisted Google resul
   expect(fetchAutocompleteSuggestions.mock.calls[1]![0].sessionToken).toBe(first.sessionToken);
   const spot = await list[0]!.pick();
   expect(spot.origin).toEqual(origin);
-  expect(fetchFields).toHaveBeenCalledExactlyOnceWith({ fields: ['location', 'viewport'] });
+  expect(fetchFields).toHaveBeenCalledExactlyOnceWith({
+    fields: ['location', 'viewport', 'addressComponents'],
+  });
   await search(typo);
   expect(fetchAutocompleteSuggestions.mock.calls[2]![0].sessionToken).not.toBe(first.sessionToken);
   const p = newProject();

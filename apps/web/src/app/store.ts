@@ -129,6 +129,8 @@ export interface State {
   rhythmBed?: string;
   agentConnected?: boolean;
   screen: 'start' | 'editor' | 'wizard' | 'starters' | 'firstrun' | 'summary';
+  programLocation?: { county?: string; municipality?: string };
+  programLawn?: number;
   session: Session | null;
   units: UnitSystem;
   mode: 'site' | 'plant';
@@ -436,6 +438,8 @@ export function openProject(p: Project): void {
     lesson: undefined,
     winterBed: undefined,
     session: openSession(p, ctx),
+    programLocation: undefined,
+    programLawn: undefined,
     profileCut: undefined,
     aiPreview: null,
     selected: null,

@@ -48,6 +48,9 @@ async function suggest(q: string, signal: AbortSignal) {
       .join(', ');
     if (!places.some((r) => r.label === label))
       places.push({
+        locality: /^(MI|Michigan)$/i.test(p.state)
+          ? { county: p.county, municipality: p.city }
+          : undefined,
         lat: lat!,
         lon: lon!,
         label,

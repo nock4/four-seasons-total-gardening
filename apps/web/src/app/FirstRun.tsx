@@ -61,7 +61,7 @@ const AERIAL_SIDE_M = 60;
 
 interface Photo extends AerialPicture {
   url: string;
-  geo: { lat: number; lon: number };
+  geo: { lat: number; lon: number; locality?: GoogleSpot['locality'] };
 }
 
 import { YardPhotos } from './YardPhotos';
@@ -126,7 +126,11 @@ export function FirstRun() {
     setBusy('');
     if (!got) return photoFailed(at);
     setPlot(null);
-    setPhoto({ ...got, url: URL.createObjectURL(got.blob), geo: { lat: at.lat, lon: at.lon } });
+    setPhoto({
+      ...got,
+      url: URL.createObjectURL(got.blob),
+      geo: { lat: at.lat, lon: at.lon, locality: at.locality },
+    });
     setDrawing(null);
     setBed(null);
     setPrevBed(null);
@@ -180,7 +184,7 @@ export function FirstRun() {
         key,
         projectId: id,
         blob: photo.blob,
-        geo: photo.geo,
+        geo: { lat: photo.geo.lat, lon: photo.geo.lon },
         credit: photo.credit,
       });
       const b = makeBackdrop({
@@ -200,6 +204,7 @@ export function FirstRun() {
     rememberWork(id, a.work);
     // frame the new bed (the open fit ran before it existed)
     setState((st) => ({
+      programLocation: photo?.geo.locality ?? spot?.locality,
       screen: 'summary',
       mode: 'plant',
       beginner: true,
