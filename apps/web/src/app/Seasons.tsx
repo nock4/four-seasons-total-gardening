@@ -35,7 +35,7 @@ export function seasonalKey(entry: KeyEntry, month: number) {
   };
 }
 
-const cropLabels: Record<ReturnType<typeof cropStage>, string> = {
+export const cropLabels: Record<ReturnType<typeof cropStage>, string> = {
   absent: 'Not planted yet',
   young: 'Just planted',
   growing: 'Growing',

@@ -29,6 +29,7 @@ for (const width of [390, 1440])
     await expect(
       modal.locator('[data-crop=solanum-lycopersicum][data-stage=harvest]').first(),
     ).toBeVisible();
+    await expect(modal.locator('[data-form=tomato]').first()).toBeVisible();
     await shot('on');
     if (process.env.CROP_SHOTS) {
       for (const id of ['herb-garden', 'potager', 'cutting-garden', 'kitchen-garden']) {

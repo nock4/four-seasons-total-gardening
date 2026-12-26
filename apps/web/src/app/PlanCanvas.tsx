@@ -60,7 +60,9 @@ import { matrixPlugs, blobPath, crownPath, driftPath, polyPath, sketchPath } fro
 import { costRange, fmtFtIn, snapStep } from '../core/units';
 import { Icon } from './icons';
 import { CheckPins } from './Pins';
-import { seasonalKey } from './Seasons';
+import { GardenMark } from './GardenMark';
+import { gardenForm } from '../core/gardenForm';
+import { cropLabels, seasonalKey } from './Seasons';
 import { monthState } from '../core/seasons';
 import { checkPins, clusterPins, type PxBox, yieldToSelection } from '../core/pins';
 import { lightLevelOf, LIGHT_LABEL, SOIL_LABEL, WATER_LABEL } from '../core/plants';
@@ -1990,6 +1992,8 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
               );
             })}
             {pl.drifts.map((d) => {
+              const crop = cultivatedById.get(d.speciesId);
+              const form = crop && gardenForm(crop);
               const paint = hand
                 ? polyPath(d.polygon)
                 : driftPath(d.polygon, Math.min(0.85, px(16)));
@@ -2014,6 +2018,15 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                     stroke={hand ? 'none' : ke(d.speciesId)}
                     stroke-width={px(1.5)}
                   />
+                  {crop && form && (
+                    <GardenMark
+                      at={pointOnSurface(shapeOf(d.polygon))}
+                      r={crop.size.spacing * 0.47}
+                      form={form}
+                      k={k}
+                      stage={month ? cropStage(crop, month) : 'unknown'}
+                    />
+                  )}
                   {hand ? (
                     <g pointer-events="none">
                       <path
@@ -2119,15 +2132,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
               const crop = cultivatedById.get(s.speciesId);
               if (crop) {
                 const stage = month ? cropStage(crop, month) : 'unknown';
-                const radius = crop.size.spacing * (stage === 'young' ? 0.26 : 0.47);
-                const shade =
-                  crop.category === 'ornamental'
-                    ? '#92648a'
-                    : crop.category === 'herb'
-                      ? '#738e48'
-                      : crop.archetype === 'rosette-leafy'
-                        ? '#639587'
-                        : '#476c3d';
+                const form = gardenForm(crop) ?? 'herb';
                 return (
                   <g
                     key={s.id}
@@ -2138,29 +2143,17 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   >
                     <title>
                       {crop.commonName}
-                      {month ? ` · ${stage}` : ''}
+                      {month ? ` · ${cropLabels[stage]}` : ''}
                     </title>
-                    {s.points.map(([x, y], i) => (
-                      <g key={i} transform={`translate(${x} ${y}) scale(${radius})`}>
-                        {stage === 'absent' || stage === 'cleared' ? (
-                          <circle r=".5" fill="none" stroke="#967354" stroke-width=".12" />
-                        ) : (
-                          <>
-                            <path
-                              d="M0 -1 Q.65 -1 .68 -.55 Q1.25 0 .65 .56 Q.3 1.28 -.42 .77 Q-1 .8 -.88 0 Q-1 -.8 0 -1"
-                              fill={shade}
-                              stroke="#354734"
-                              stroke-width=".07"
-                            />
-                            <path
-                              d="M-.55 -.48 L.38 .47 M-.42 .37 L.46 -.44"
-                              stroke="#ffffff96"
-                              stroke-width=".11"
-                            />
-                            {stage === 'harvest' && <circle r=".32" fill="#ffcf69" />}
-                          </>
-                        )}
-                      </g>
+                    {s.points.map((at, i) => (
+                      <GardenMark
+                        key={i}
+                        at={at}
+                        form={form}
+                        stage={stage}
+                        r={crop.size.spacing * 0.47}
+                        k={k}
+                      />
                     ))}
                   </g>
                 );
@@ -2284,23 +2277,37 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   </g>
                 );
               })}
-            {pl.plants.map((x) => (
-              <g
-                key={x.id}
-                data-season={season(x.speciesId)}
-                transform={off(x.id)}
-                {...a11y(x.id, labelFor(x.speciesId), plantSel)}
-              >
-                <circle
-                  cx={x.at[0]}
-                  cy={x.at[1]}
-                  r={Math.max((speciesById.get(x.speciesId)?.size.spread ?? 0.5) / 2, px(4))}
-                  fill={kc(x.speciesId)}
-                  class="single"
-                  stroke-width={px(1)}
-                />
-              </g>
-            ))}
+            {pl.plants.map((x) => {
+              const crop = cultivatedById.get(x.speciesId);
+              const form = crop && gardenForm(crop);
+              return (
+                <g
+                  key={x.id}
+                  data-season={season(x.speciesId)}
+                  transform={off(x.id)}
+                  {...a11y(x.id, labelFor(x.speciesId), plantSel)}
+                >
+                  {crop && form ? (
+                    <GardenMark
+                      at={x.at}
+                      form={form}
+                      k={k}
+                      r={Math.max(px(4), crop.size.spread / 2)}
+                      stage={month ? cropStage(crop, month) : 'unknown'}
+                    />
+                  ) : (
+                    <circle
+                      cx={x.at[0]}
+                      cy={x.at[1]}
+                      r={Math.max((speciesById.get(x.speciesId)?.size.spread ?? 0.5) / 2, px(4))}
+                      fill={kc(x.speciesId)}
+                      class="single"
+                      stroke-width={px(1)}
+                    />
+                  )}
+                </g>
+              );
+            })}
           </g>
 
           {/* trees and shrubs (mature crowns) */}
@@ -2326,7 +2333,9 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
             ))}
             {pl.woody.map((w) => {
               const sp = speciesById.get(w.speciesId);
-              const r = (w.crownDiameter ?? sp?.size.spread ?? 2) / 2;
+              const crop = cultivatedById.get(w.speciesId);
+              const form = w.id.includes('-clip-') ? 'hedge' : crop && gardenForm(crop, w.id);
+              const r = (w.crownDiameter ?? crop?.size.spread ?? sp?.size.spread ?? 2) / 2;
               return (
                 <g
                   key={w.id}
@@ -2336,13 +2345,26 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   style={hit(plantSel)}
                   opacity={pick === 'site' ? 0.6 : 1}
                 >
-                  <path
-                    class="crown"
-                    d={crownPath(w.at, r, w.id)}
-                    fill={month ? kc(w.speciesId) : leafOf(w.speciesId)}
-                    stroke-width={px(1.2)}
-                  />
-                  <circle cx={w.at[0]} cy={w.at[1]} r={px(2)} class="trunk" />
+                  {form ? (
+                    <GardenMark
+                      form={form}
+                      at={w.at}
+                      k={k}
+                      r={r}
+                      stage={crop && month ? cropStage(crop, month) : 'unknown'}
+                    />
+                  ) : (
+                    <>
+                      {' '}
+                      <path
+                        class="crown"
+                        d={crownPath(w.at, r, w.id)}
+                        fill={month ? kc(w.speciesId) : leafOf(w.speciesId)}
+                        stroke-width={px(1.2)}
+                      />
+                      <circle cx={w.at[0]} cy={w.at[1]} r={px(2)} class="trunk" />
+                    </>
+                  )}{' '}
                 </g>
               );
             })}
