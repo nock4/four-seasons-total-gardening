@@ -22,11 +22,34 @@ it('keeps existing crop IDs without allowing new placements or tool suggestions'
   if (!enabled.ok) throw Error(enabled.error);
   s = openSession(enabled.project, ctx);
   expect(await tomato()).toMatchObject({ plants: [{ common: 'Tomato' }] });
-  for (const id of ['kitchen-garden', 'potager', 'herb-garden']) {
+  for (const id of ['kitchen-garden', 'potager', 'herb-garden', 'cutting-garden']) {
     const plan = proposeStyle(s.project, ctx, id, 'yard', 1)!;
     const after = executeAll(s.project, plan.commands, ctx);
     if (!after.ok) throw Error(after.error);
-    expect(after.project.planting.drifts.some((d) => ctx.cultivated?.[d.speciesId])).toBe(true);
+    expect(after.project.planting.scatter.some((d) => ctx.cultivated?.[d.speciesId])).toBe(true);
+    for (const bed of plan.layout.beds) {
+      const xs = bed.polygon.map((q) => q[0]),
+        ys = bed.polygon.map((q) => q[1]);
+      expect(
+        Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)),
+      ).toBeCloseTo(1.2, 3);
+      const runs = after.project.planting.scatter.filter((s) => s.id.startsWith(bed.id + '-row-'));
+      expect(runs.length).toBeGreaterThan(0);
+      for (const run of runs)
+        for (const [i, [x, y]] of run.points.entries()) {
+          expect(
+            x > Math.min(...xs) &&
+              x < Math.max(...xs) &&
+              y > Math.min(...ys) &&
+              y < Math.max(...ys),
+          ).toBe(true);
+          if (i)
+            expect(Math.hypot(x - run.points[i - 1]![0], y - run.points[i - 1]![1])).toBeCloseTo(
+              ctx.cultivated![run.speciesId]!.spacing,
+              4,
+            );
+        }
+    }
     const off = executeAll(after.project, [{ type: 'setNonNative', enabled: false }], ctx);
     if (!off.ok) throw Error(off.error);
     expect(off.project.planting).toEqual(after.project.planting);
@@ -37,7 +60,7 @@ it('keeps existing crop IDs without allowing new placements or tool suggestions'
           {
             type: 'placePlant',
             id: 'more',
-            speciesId: after.project.planting.drifts[0]!.speciesId,
+            speciesId: after.project.planting.scatter[0]!.speciesId,
             at: [1, 1],
           },
         ],

@@ -26,13 +26,27 @@ for (const width of [390, 1440])
     await shot('off');
     await toggle.check();
     await expect(modal.locator('.crop-preview')).toContainText('Tomato');
+    await expect(
+      modal.locator('[data-crop=solanum-lycopersicum][data-stage=harvest]').first(),
+    ).toBeVisible();
     await shot('on');
     if (process.env.CROP_SHOTS) {
-      for (const id of ['herb-garden', 'formal', 'kitchen-garden']) {
+      for (const id of ['herb-garden', 'potager', 'cutting-garden', 'kitchen-garden']) {
         await modal.getByRole('button', { name: 'Styles', exact: true }).click();
         await page.getByTestId('try-' + id).click();
         await expect(modal.locator('.crop-preview')).toBeVisible();
+        await expect(modal.locator('[data-crop]').first()).toBeVisible();
         await shot(id);
+        await modal.getByRole('button', { name: '3D', exact: true }).click();
+        await expect(modal.locator('canvas')).toBeVisible();
+        await expect(modal.locator('.v3-busy')).toHaveCount(0, { timeout: 30000 });
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            ),
+        );
+        await shot(id + '-3d');
       }
     }
     await modal.getByRole('button', { name: 'Apply' }).click();

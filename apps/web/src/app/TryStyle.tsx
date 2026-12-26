@@ -247,9 +247,7 @@ export function TryStyle() {
               {three && ' · Mature size'}
               <small class="style-note">
                 {placedCrops(project).length
-                  ? placedCrops(project)
-                      .map((c) => c.commonName)
-                      .join(' · ')
+                  ? null
                   : looks[card.id]
                     ? 'Michigan native plants only.'
                     : card.note}

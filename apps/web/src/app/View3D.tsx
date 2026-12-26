@@ -100,6 +100,7 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
         if (dead) return;
         if (!mod.webglAvailable()) return setStatus('nogl');
         const v = new mod.Viewer(canvasRef.current!, look, {
+          fitRows: !!preview,
           species: allSpecies,
           objectTypes,
           onPick,

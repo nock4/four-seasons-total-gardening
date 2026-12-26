@@ -1,3 +1,4 @@
+import { rowPanels, rowStyles, plantRows } from './cropRows';
 import cropMap from './cultivatedStyles.json';
 const cropRoles: Record<string, string[]> = cropMap;
 import {
@@ -173,7 +174,8 @@ export const layouts: Record<string, Layout> = {
     { edge: true, walk: [[0.5, 0.445]], focal: 0.5, gravel: true },
   ),
   'kitchen-garden': axial(rows(5, 0.11, 0.44, 0.07, 0.93, 0.055), {
-    cross: [0.225, 0.408, 0.591, 0.774],
+    // Fixed-width berry beds leave more ground open on large lots.
+    kept: [50, 90],
     edge: true,
     width: 1.1,
   }),
@@ -465,7 +467,9 @@ export function outline(
       : bottom - y;
   const w = right - left;
   const flip = seed % 2 === 0;
-  const offset = ((seed % 5) - 1) * 0.012;
+  const rowsOn =
+    card.id === 'kitchen-garden' || (p.options.includeNonNative && rowStyles.has(card.id));
+  const offset = rowsOn ? 0 : ((seed % 5) - 1) * 0.012;
   const point = ([u, v]: Vec2): Vec2 => [
     left + w * (flip ? 1 - u : u),
     y + depth * (v + offset * Math.sin(Math.PI * v)),
@@ -488,7 +492,7 @@ export function outline(
     width: Math.min(recipe.width, w * 0.12),
     line: [start],
   };
-  for (const q of recipe.walk) {
+  for (const q of rowsOn ? ([[0.5, 0.96]] as Vec2[]) : recipe.walk) {
     const end = point(q);
     if (card.id === 'cottage-garden') end[0] = start[0];
     const line = [...path.line, end];
@@ -501,7 +505,7 @@ export function outline(
     path.line = line;
   }
   const paths = path.line.length > 1 ? [path] : [];
-  for (const v of recipe.cross ?? []) {
+  for (const v of rowsOn ? [] : (recipe.cross ?? [])) {
     const line = [point([0.055, v]), point([0.945, v])];
     const width = Math.min(0.95, Math.abs(depth) * 0.042);
     if (area(difference(bufferLine(line, width / 2), free)) < 0.001)
@@ -513,11 +517,12 @@ export function outline(
     buffer(route, card.id === 'cottage-garden' ? 0.01 : 0.12),
   );
   const beds: Bed[] = [];
-  for (const contour of recipe.masses) {
-    const mass = contour.map(point);
+  for (const contour of rowsOn ? rowPanels(card.id, w, Math.abs(depth)) : recipe.masses) {
+    const mass = contour.map(([u, v]) => point([u, rowsOn ? v + ((seed % 5) - 1) * 0.005 : v]));
     const pocket =
       card.id === 'shade-garden' ? shapeOf(panel(0.32, 0.235, 0.48, 0.33).map(point)) : [];
     const clipped = difference(intersection(remaining, shapeOf(mass)), pocket);
+    if (rowsOn && area(difference(shapeOf(mass), remaining)) > 0.00001) continue;
     if (hasHoles(clipped)) continue;
     for (const polygon of outerRings(clipped)) {
       if (
@@ -554,7 +559,7 @@ export function outline(
     'cottage-garden': [['garden-arch', 0.5, 0.917]],
     'mixed-planting': [['bench', 0.11, 0.66]],
   };
-  if (recipe.focal) accents[card.id] = [['birdbath', 0.5, recipe.focal]];
+  if (!rowsOn && recipe.focal) accents[card.id] = [['birdbath', 0.5, recipe.focal]];
   const features: Project['objects'] = [];
   let available = difference(free, union([route, ...beds.map((b) => shapeOf(b.polygon))]));
   for (const [typeId, u, v] of accents[card.id] ?? []) {
@@ -606,7 +611,7 @@ export function outline(
     });
     available = difference(available, footprint);
   }
-  if (recipe.edge)
+  if (rowsOn || recipe.edge)
     for (const { polygon } of beds)
       polygon.forEach(([x, y], i) => {
         const [a, b] = polygon[(i + 1) % polygon.length]!;
@@ -696,7 +701,7 @@ export function outline(
         shade ? ['pagoda-dogwood'] : ['pagoda-dogwood', 'serviceberry', 'pawpaw', 'chokecherry'],
       );
   }
-  if (card.id === 'potager')
+  if (!rowsOn && card.id === 'potager')
     for (const x of [0.18, 0.82]) plant(point([x, 0.155]), ['black-chokeberry']);
   if (border) {
     plant(point([0.77, 0.29]), ['serviceberry', 'pawpaw']);
@@ -951,6 +956,9 @@ export function proposeStyle(
   const ordered = ['axis', 'pattern', 'grid'].includes(card.family);
   const rhythm = ordered ? [...matrixSpecies!, ...pool!] : sweeps[id];
   const generated = beds.flatMap<Command>((bed, i) => {
+    if (id === 'kitchen-garden' && !p.options.includeNonNative)
+      return plantRows(ctx, id, bed, i, true);
+    if (p.options.includeNonNative && rowStyles.has(id)) return plantRows(ctx, id, bed, i);
     const crop = crops[i % crops.length];
     if (crop) {
       const t = ctx.cultivated![crop]!;
