@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { check, Command } from '@fstg/schemas';
-import { species, starters, styles } from '@fstg/region-us-mi-se';
+import { species, starters, styles, gardenStyles } from '@fstg/region-us-mi-se';
 import { AI_COMMANDS, COMMAND_SHAPES, MAX_AI_COMMANDS } from './src/core/ai';
 import { plantFile, objectFile } from './src/core/agentCatalog';
 
@@ -64,6 +64,8 @@ export function agentDocs(): Plugin {
         'agents/LOCAL-MCP.md': read('docs/agents/LOCAL-MCP.md'),
         'agents/commands.md':
           commands() +
+          '\n## Michigan garden styles (v1)\nOnly preview:true entries support proposals.\n' +
+          JSON.stringify(gardenStyles) +
           '\n## Yard photos\nSee /schemas/yard-reply.schema.json. Ask get_yard_photo_brief for the request. Only the gardener can apply the sketch.\n' +
           '\n\n## Open this plan\n' +
           read('docs/ai.md').split('## Open this plan')[1]!.split('## Step by step')[0],

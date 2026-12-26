@@ -78,3 +78,5 @@ export function assertValid<T>(schema: TSchema, value: unknown, what = 'value'):
   }
   return value as T;
 }
+
+export * from './gardenStyles';

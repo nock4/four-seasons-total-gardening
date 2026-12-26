@@ -1,0 +1,4379 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "alpine-garden",
+      "name": "Alpine Garden",
+      "family": "mineral",
+      "description": "Small plants sit between stones. Leave a little gravel around each crown.",
+      "fidelity": 2,
+      "note": "Keep the scale, not alpine provenance.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "ledge",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    },
+    {
+      "id": "american-garden",
+      "name": "American Garden",
+      "family": "woods",
+      "description": "Here the name means a collection of North American shrubs in an English park. Let the walk turn through loose banks of foliage.",
+      "fidelity": 1,
+      "note": "A shrub collection, not the historic imports.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "shrub walk",
+        "layers": ["mass", "screen", "edge"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 0
+      },
+      "roles": {
+        "mass": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "screen": [
+          "gray-dogwood",
+          "american-hazelnut",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "edge": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "annual-planting",
+      "name": "Annual Planting",
+      "family": "pattern",
+      "description": "Annuals fill a bed for one growing season. Repeat one patch of colour near the entrance.",
+      "fidelity": 1,
+      "note": "A seasonal effect cannot replace an annual cycle.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "single block",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "artists-garden",
+      "name": "Artist’s Garden",
+      "family": "border",
+      "description": "Treat the view from a window as a picture. Run loose bands of flowers across it.",
+      "fidelity": 3,
+      "note": "Colour bands work without copying a painter’s palette.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "painted bands",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "arts-and-crafts-garden",
+      "name": "Arts and Crafts Garden",
+      "family": "border",
+      "description": "A straight path leads from the house into a planted room. Flowers soften the edge of the paving.",
+      "fidelity": 3,
+      "note": "Keep the masonry and let the hedge grow loose.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "gate",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 10
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "baroque-garden",
+      "name": "Baroque Garden",
+      "family": "axis",
+      "description": "A long view ties patterned beds to water. Keep the middle clear when looking out from the house.",
+      "fidelity": 2,
+      "note": "One axis suggests the estate but loses its depth.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "long basin",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "bedding",
+      "name": "Bedding",
+      "family": "pattern",
+      "description": "Treat a flower bed as a single patch of colour. Repeat it across the walk.",
+      "fidelity": 2,
+      "note": "Blocks survive but the seasonal replacements change.",
+      "preview": false,
+      "rules": {
+        "geometry": "circular",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "oval panel",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "bog-garden",
+      "name": "Bog Garden",
+      "family": "water",
+      "description": "The soil stays damp between rains. Plant the hollow rather than filling it with open water.",
+      "fidelity": 3,
+      "note": "Use only on confirmed wet ground, not as a peat habitat guarantee.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "rim",
+        "surface": "stones",
+        "beds": "lobes",
+        "edging": "rock",
+        "focus": "saturated hollow",
+        "layers": ["margin", "clump", "accent"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 0
+      },
+      "roles": {
+        "margin": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "clump": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "carpet-bedding",
+      "name": "Carpet Bedding",
+      "family": "pattern",
+      "description": "Low plants make a picture seen from above. A break between colours keeps the pattern readable.",
+      "fidelity": 1,
+      "note": "Coarse patches lose fine detail.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "checkerboard",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "dot": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "chahar-bagh",
+      "name": "Chahar bagh",
+      "family": "axis",
+      "description": "Two crossing lines divide the garden into four. Water marks their meeting point in this version.",
+      "fidelity": 3,
+      "note": "Channels carry the pattern even without the original trees.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "cross channels",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "childrens-garden",
+      "name": "Children’s Garden",
+      "family": "court",
+      "description": "A short loop brings children back to the starting point. Put something different to notice at each bend.",
+      "fidelity": 3,
+      "note": "Keep supervision lines clear and require a separate safety review.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "discovery loop",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "common-blue-violet",
+          "wild-strawberry",
+          "twoleaf-miterwort",
+          "foxglove-beardtongue",
+          "blackeyed-susan",
+          "oswego-tea",
+          "smooth-aster"
+        ],
+        "spike": [
+          "twoleaf-miterwort",
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "blackeyed-susan",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "zigzag-goldenrod",
+          "heart-leaved-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "common-blue-violet",
+          "wild-strawberry",
+          "twoleaf-miterwort",
+          "foxglove-beardtongue",
+          "blackeyed-susan",
+          "oswego-tea",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "chinese-garden",
+      "name": "Chinese Garden",
+      "family": "reveal",
+      "description": "A wall hides part of the pond. Each opening frames another view of rocks, water and trees.",
+      "fidelity": 2,
+      "note": "Architecture matters more than swapping a single tree.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "dogleg",
+        "surface": "stones",
+        "beds": "coves",
+        "edging": "rock",
+        "focus": "rock portal",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 15
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+      }
+    },
+    {
+      "id": "coastal-garden",
+      "name": "Coastal Garden",
+      "family": "mineral",
+      "description": "Small groups of plants break up an open stretch of stones. A piece of weathered timber marks the path.",
+      "fidelity": 2,
+      "note": "This borrows a shoreline pattern, not maritime conditions.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "shingle islands",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    },
+    {
+      "id": "colonial-garden",
+      "name": "Colonial Garden",
+      "family": "axis",
+      "description": "A straight walk separates useful beds near the house. Enclose them with a plain fence.",
+      "fidelity": 2,
+      "note": "Show the layout rather than a period crop list.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "gate",
+        "layers": ["row", "specimen", "understory"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "row": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "understory": [
+          "lowbush-blueberry",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ]
+      }
+    },
+    {
+      "id": "container-garden",
+      "name": "Container Garden",
+      "family": "court",
+      "description": "Pots gather plants where there is little ground to spare. Group them by the door and leave the route open.",
+      "fidelity": 2,
+      "note": "Pot survival and winter storage need separate review.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "pot cluster",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "common-blue-violet",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "dot": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "cottage-garden",
+      "name": "Cottage Garden",
+      "family": "border",
+      "description": "Flowers and shrubs mingle beside the front walk. Leave gaps for plants to lean over the edge.",
+      "fidelity": 3,
+      "note": "Keep the close mix rather than matching named cultivars.",
+      "preview": true,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "arch",
+        "layers": ["anchor", "weave", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "anchor": [
+          "smooth-wild-rose",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "weave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-columbine",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "country-place-era-garden",
+      "name": "Country Place Era Garden",
+      "family": "axis",
+      "description": "A formal terrace opens onto a longer view. Trees frame the lawn beyond it.",
+      "fidelity": 2,
+      "note": "A short terrace suggests only part of an estate.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "terrace",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "courtyard-garden",
+      "name": "Courtyard Garden",
+      "family": "court",
+      "description": "Walls make an outdoor room. Keep its centre open and gather plants at the edges.",
+      "fidelity": 3,
+      "note": "The enclosure does most of the work.",
+      "preview": true,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "central seat",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "cutting-garden",
+      "name": "Cutting Garden",
+      "family": "grid",
+      "description": "Straight rows leave room to reach the flowers. Give each cutting group a separate patch.",
+      "fidelity": 2,
+      "note": "The rows translate, but stem quality is untested.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "harvest rows",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "dell-garden",
+      "name": "Dell Garden",
+      "family": "woods",
+      "description": "A path drops into a sheltered dip. Plant the sides around a small clearing.",
+      "fidelity": 3,
+      "note": "Use existing relief rather than inventing a slope.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "hollow",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 30
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "dutch-garden",
+      "name": "Dutch Garden",
+      "family": "axis",
+      "description": "Narrow beds flank straight lines of water. Repeat the same edge around each panel.",
+      "fidelity": 2,
+      "note": "The canal reads well without the bulb display.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "canal",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "ecological-garden",
+      "name": "Ecological Garden",
+      "family": "matrix",
+      "description": "Start with the light and soil already there. Link patches of different heights instead of clearing a blank site.",
+      "fidelity": 3,
+      "note": "Keep site matches ahead of visual similarity.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "linked patches",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 55
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "english-landscape-garden",
+      "name": "English Landscape Garden",
+      "family": "park",
+      "description": "A broad lawn runs down to water. Curved groups of trees hide the ends of the view.",
+      "fidelity": 2,
+      "note": "Borrow a distant view where a lake will not fit.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "circuit",
+        "surface": "mown",
+        "beds": "clumps",
+        "edging": "cut",
+        "focus": "lake view",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "open",
+        "lawnPct": 50,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+      }
+    },
+    {
+      "id": "espalier",
+      "name": "Espalier",
+      "family": "grid",
+      "description": "Branches are trained flat against a support. Leave an aisle along the face of the tree.",
+      "fidelity": 1,
+      "note": "The frame is credible; training suitability is not verified.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "wire fan",
+        "layers": ["row", "specimen", "understory"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "row": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "understory": [
+          "lowbush-blueberry",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ]
+      }
+    },
+    {
+      "id": "exotic-planting",
+      "name": "Exotic Planting",
+      "family": "border",
+      "description": "A few large leaves interrupt a dense border. Set finer foliage beside them to make the contrast clear.",
+      "fidelity": 1,
+      "note": "Only a visual echo of warm-climate foliage.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "leaf clusters",
+        "layers": ["canopy", "frond", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "pawpaw",
+          "red-maple",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "accent": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "ferme-ornee",
+      "name": "Ferme ornée",
+      "family": "park",
+      "description": "A walk links productive ground to ornamental views. Space the trees so their rows show from the path.",
+      "fidelity": 2,
+      "note": "The orchard rhythm fits better than a working farm.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "circuit",
+        "surface": "mown",
+        "beds": "clumps",
+        "edging": "cut",
+        "focus": "orchard walk",
+        "layers": ["row", "specimen", "understory"],
+        "density": "open",
+        "lawnPct": 50,
+        "matrixPct": 0
+      },
+      "roles": {
+        "row": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "understory": [
+          "lowbush-blueberry",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ]
+      }
+    },
+    {
+      "id": "fernery",
+      "name": "Fernery",
+      "family": "woods",
+      "description": "Ferns fill the bed at several heights. A narrow walk lets you see individual fronds.",
+      "fidelity": 3,
+      "note": "Use different fern groups where conditions permit.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "frond bank",
+        "layers": ["ground", "frond", "arch"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 0
+      },
+      "roles": {
+        "ground": [
+          "pennsylvania-sedge",
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ],
+        "frond": ["marginal-woodfern", "cinnamon-fern"],
+        "arch": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "flowery-mead",
+      "name": "Flowery Mead",
+      "family": "matrix",
+      "description": "Flowers dot a low grassy carpet. Keep taller plants at the far edge.",
+      "fidelity": 2,
+      "note": "A visual carpet, not a walkable lawn.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "low tapestry",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "dot": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "formal",
+      "name": "Formal",
+      "family": "axis",
+      "description": "A central walk gives the beds their shape. Match the outlines on both sides.",
+      "fidelity": 3,
+      "note": "Mirrored beds matter more than clipped box.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "paired specimens",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "gardenesque",
+      "name": "Gardenesque",
+      "family": "park",
+      "description": "Give each specimen enough space to see its outline. Curve a walk between the groups.",
+      "fidelity": 3,
+      "note": "Separate crowns preserve the collection effect.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "circuit",
+        "surface": "mown",
+        "beds": "clumps",
+        "edging": "cut",
+        "focus": "isolated crowns",
+        "layers": ["crown", "accent"],
+        "density": "open",
+        "lawnPct": 50,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crown": [
+          "american-hophornbeam",
+          "red-maple",
+          "pawpaw",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "accent": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "gravel-garden",
+      "name": "Gravel Garden",
+      "family": "mineral",
+      "description": "Gravel continues from the path between the plants. Leave open patches between repeated clumps.",
+      "fidelity": 3,
+      "note": "Test drainage before choosing the clumps.",
+      "preview": true,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "gravel apron",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    },
+    {
+      "id": "healing-garden",
+      "name": "Healing Garden",
+      "family": "court",
+      "description": "A level loop returns to a familiar seat. Keep the exit visible from each stopping place.",
+      "fidelity": 3,
+      "note": "The layout offers rest, not a medical result.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "rest loop",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "herb-garden",
+      "name": "Herb Garden",
+      "family": "grid",
+      "description": "Short paths separate small groups of herbs. Keep each group within reach from the edge.",
+      "fidelity": 2,
+      "note": "A display only, not advice on eating or treatment.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "labelled squares",
+        "layers": ["block", "seam", "patch"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "virginia-mountain-mint",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "herbaceous-planting",
+      "name": "Herbaceous Planting",
+      "family": "border",
+      "description": "Flowers rise in steps from the path. Repeat taller groups near the back.",
+      "fidelity": 3,
+      "note": "The tiered outline needs no imported plants.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "tiered ribbons",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "hortus-conclusus",
+      "name": "Hortus conclusus",
+      "family": "court",
+      "description": "A continuous enclosure turns the garden inward. Put a single quiet feature in the middle.",
+      "fidelity": 3,
+      "note": "Walls and a simple centre hold the composition.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "central well",
+        "layers": ["ground", "frond", "arch"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "ground": [
+          "pennsylvania-sedge",
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ],
+        "frond": ["marginal-woodfern", "cinnamon-fern"],
+        "arch": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "islamic-garden",
+      "name": "Islamic Garden",
+      "family": "axis",
+      "description": "Shade falls across a narrow stream of water. Keep the walk close enough to follow it.",
+      "fidelity": 3,
+      "note": "This is one water court, not a template for every tradition.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "shaded rill",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "italianate-garden",
+      "name": "Italianate Garden",
+      "family": "axis",
+      "description": "A terrace sets out a broad view over matching beds. Steps carry the centre line down to a fountain.",
+      "fidelity": 2,
+      "note": "Steps and stone survive the change in planting.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "terraced fountain",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "japanese-garden",
+      "name": "Japanese Garden",
+      "family": "reveal",
+      "description": "A turning walk brings a tree and a stone into view together. Leave one side of the water open.",
+      "fidelity": 2,
+      "note": "A study in spacing, not a replica of traditional pruning.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "dogleg",
+        "surface": "stones",
+        "beds": "coves",
+        "edging": "rock",
+        "focus": "stone crossing",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 15
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+      }
+    },
+    {
+      "id": "kitchen-garden",
+      "name": "Kitchen Garden",
+      "family": "grid",
+      "description": "Beds lie close to the kitchen door. Keep the route for carrying a basket short.",
+      "fidelity": 1,
+      "note": "Show working rows only, not vegetable yields.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "service rows",
+        "layers": ["row", "specimen", "understory"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "row": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "understory": [
+          "lowbush-blueberry",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ]
+      }
+    },
+    {
+      "id": "knot-garden",
+      "name": "Knot Garden",
+      "family": "pattern",
+      "description": "Low lines cross like strands of a knot. Break one line at each crossing to suggest an underpass.",
+      "fidelity": 1,
+      "note": "A soft edge blurs the crossings.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "interlaced loops",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "dot": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow",
+      "family": "matrix",
+      "description": "A low path crosses a field of grasses and flowers. Keep the tallest patches away from the entry.",
+      "fidelity": 3,
+      "note": "Grass and flower groups carry the whole view.",
+      "preview": true,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "wide swath",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 55
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "medieval-garden",
+      "name": "Medieval Garden",
+      "family": "court",
+      "description": "A sheltered walk surrounds small working beds. Keep a separate plot for each group of plants.",
+      "fidelity": 2,
+      "note": "The enclosure remains, but the historic herbs change.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "cloister plots",
+        "layers": ["block", "seam", "patch"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "wild-bergamot",
+          "common-blue-violet",
+          "wild-strawberry",
+          "twoleaf-miterwort",
+          "foxglove-beardtongue",
+          "blackeyed-susan",
+          "oswego-tea",
+          "smooth-aster"
+        ],
+        "seam": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "patch": [
+          "virginia-mountain-mint",
+          "common-blue-violet",
+          "wild-strawberry",
+          "twoleaf-miterwort",
+          "foxglove-beardtongue",
+          "blackeyed-susan",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "mediterranean-garden",
+      "name": "Mediterranean Garden",
+      "family": "mineral",
+      "description": "Pale paving separates rounded groups of plants. Keep a shaded pause beside the wall.",
+      "fidelity": 1,
+      "note": "Stone suggests the setting without the distinctive crops.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "stone court",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    },
+    {
+      "id": "minimalist-garden",
+      "name": "Minimalist Garden",
+      "family": "court",
+      "description": "One stone interrupts a clear surface. A single band of planting marks the limit of the space.",
+      "fidelity": 3,
+      "note": "The empty ground matters more than species.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "single stone",
+        "layers": ["seam", "patch", "dot"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "common-blue-violet",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "dot": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "mixed-planting",
+      "name": "Mixed Planting",
+      "family": "border",
+      "description": "Shrubs hold the shape of the bed between flushes of flowers. Repeat a smaller plant across several groups.",
+      "fidelity": 3,
+      "note": "A woody layer and flowering layer translate directly.",
+      "preview": true,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "woven groups",
+        "layers": ["anchor", "weave", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "anchor": [
+          "smooth-wild-rose",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "weave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-columbine",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "modernist-garden",
+      "name": "Modernist Garden",
+      "family": "court",
+      "description": "A broad curve cuts across the paving. Plant each side in a distinct mass.",
+      "fidelity": 3,
+      "note": "Large shapes remain readable with a different leaf palette.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "sweeping panel",
+        "layers": ["canopy", "frond", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "pawpaw",
+          "red-maple",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "frond": ["cinnamon-fern", "marginal-woodfern"],
+        "accent": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "monochrome",
+      "name": "Monochrome",
+      "family": "border",
+      "description": "One flower colour runs through the bed. Change leaf shape rather than adding another colour.",
+      "fidelity": 3,
+      "note": "Filter by recorded colour and allow gaps.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "single hue",
+        "layers": ["accent", "mass"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "accent": [
+          "foxglove-beardtongue",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "mass": [
+          "culvers-root",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "mossery",
+      "name": "Mossery",
+      "family": "woods",
+      "description": "A carpet of moss ties rocks to the ground. A path keeps feet off the surface.",
+      "fidelity": 1,
+      "note": "Sedge suggests continuity but not moss texture.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "green floor",
+        "layers": ["ground", "frond", "arch"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 0
+      },
+      "roles": {
+        "ground": [
+          "pennsylvania-sedge",
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ],
+        "frond": ["marginal-woodfern", "cinnamon-fern"],
+        "arch": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "native-planting",
+      "name": "Native Planting",
+      "family": "matrix",
+      "description": "Start with plants native to the region. Let the site decide where one group gives way to another.",
+      "fidelity": 3,
+      "note": "Check local range separately from state status.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "local mosaic",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 55
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "naturalistic-planting",
+      "name": "Naturalistic Planting",
+      "family": "matrix",
+      "description": "Groups narrow and widen as they cross the bed. A quieter layer fills the spaces between them.",
+      "fidelity": 3,
+      "note": "Interlocking groups need no imported species.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "tapered drifts",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 55
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "new-perennial-planting",
+      "name": "New Perennial Planting",
+      "family": "border",
+      "description": "Tall accents recur through a lower layer of grass. Leave the shapes of the plants visible after flowering.",
+      "fidelity": 3,
+      "note": "Use the existing meadow approach without implying endorsement.",
+      "preview": true,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "repeated spires",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 45
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "night-garden",
+      "name": "Night Garden",
+      "family": "border",
+      "description": "Pale flowers face the place where you sit at dusk. Keep the background dark.",
+      "fidelity": 2,
+      "note": "Colour is a cue, not proof of night opening.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "pale crescent",
+        "layers": ["accent", "mass"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "accent": [
+          "foxglove-beardtongue",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "mass": [
+          "culvers-root",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard",
+      "family": "grid",
+      "description": "Rows of trees frame straight views. Leave an open lane between crowns.",
+      "fidelity": 3,
+      "note": "Use the orchard silhouette, never infer a harvest.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "tree lattice",
+        "layers": ["row", "specimen", "understory"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "row": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "understory": [
+          "lowbush-blueberry",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ]
+      }
+    },
+    {
+      "id": "ornamental-grass-planting",
+      "name": "Ornamental Grass Planting",
+      "family": "matrix",
+      "description": "Grasses form most of the picture. Alternate two heights in long waves.",
+      "fidelity": 3,
+      "note": "The grass layer can stand on its own.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "grass waves",
+        "layers": ["matrix", "wave", "tuft"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 75
+      },
+      "roles": {
+        "matrix": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "tuft": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "ornamental-woodland",
+      "name": "Ornamental Woodland",
+      "family": "woods",
+      "description": "Small flowering groups brighten openings under trees. A path links the openings.",
+      "fidelity": 3,
+      "note": "Use the existing canopy as the frame.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "flowering understory",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 30
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "parterre",
+      "name": "Parterre",
+      "family": "pattern",
+      "description": "Paths outline matching panels on flat ground. View them from a step above if possible.",
+      "fidelity": 2,
+      "note": "Stone can replace a sharp clipped edge.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "mirrored panels",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "dot": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "peristyle-garden",
+      "name": "Peristyle Garden",
+      "family": "court",
+      "description": "Columns mark a covered route around an open court. Set planting just inside the row.",
+      "fidelity": 3,
+      "note": "Columns carry the view.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "colonnade",
+        "layers": ["ground", "frond", "arch"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "ground": [
+          "pennsylvania-sedge",
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ],
+        "frond": ["marginal-woodfern", "cinnamon-fern"],
+        "arch": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "plantsmans-garden",
+      "name": "Plantsman’s Garden",
+      "family": "border",
+      "description": "Each turn brings a different plant close to the path. Repeat a quiet background so the collection stays legible.",
+      "fidelity": 3,
+      "note": "Local variety can replace imported rarities.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "collection pockets",
+        "layers": ["anchor", "weave", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "anchor": [
+          "smooth-wild-rose",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "weave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-columbine",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "pleaching-and-pollarding",
+      "name": "Pleaching and Pollarding",
+      "family": "grid",
+      "description": "Branches join above bare trunks in a pleached row. Pollarding instead repeats cuts at a chosen height.",
+      "fidelity": 1,
+      "note": "Show spacing only, not pruning instructions.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "raised screen",
+        "layers": ["crown", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crown": [
+          "american-hophornbeam",
+          "red-maple",
+          "pawpaw",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "accent": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "potager",
+      "name": "Potager",
+      "family": "grid",
+      "description": "Useful beds make a pattern as well as rows. Cross the paths at a small central feature.",
+      "fidelity": 2,
+      "note": "The pattern survives without the vegetables.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "quartered rows",
+        "layers": ["block", "seam", "patch"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "virginia-mountain-mint",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "prairie-garden",
+      "name": "Prairie Garden",
+      "family": "matrix",
+      "description": "A broad band of grass passes through groups of flowers. Repeat a taller accent across the band.",
+      "fidelity": 3,
+      "note": "The native matrix is the main feature.",
+      "preview": true,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "grass seam",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 60
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "quarry-garden",
+      "name": "Quarry Garden",
+      "family": "mineral",
+      "description": "Exposed rock forms the back of a deep garden. A walk follows its base.",
+      "fidelity": 2,
+      "note": "Existing relief matters more than species.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "rock face",
+        "layers": ["ground", "frond", "arch"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "ground": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "arch": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "wild-columbine",
+          "lance-leaved-coreopsis",
+          "blackeyed-susan",
+          "butterfly-milkweed",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "renaissance-garden",
+      "name": "Renaissance Garden",
+      "family": "axis",
+      "description": "A sequence of terraces orders the slope. Water follows the same line as the stairs.",
+      "fidelity": 2,
+      "note": "A single step cannot give the full sequence.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "water stair",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "ribbon-border",
+      "name": "Ribbon Border",
+      "family": "pattern",
+      "description": "Flowers run in narrow parallel bands. Keep the colours separate around bends.",
+      "fidelity": 2,
+      "note": "Long stripes work better than fine lines.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "parallel stripes",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "rock-garden",
+      "name": "Rock Garden",
+      "family": "mineral",
+      "description": "Stones rise in a group rather than a ring. Plants settle into the gaps.",
+      "fidelity": 3,
+      "note": "Small native clumps keep rock visible.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "outcrop",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    },
+    {
+      "id": "roman-garden",
+      "name": "Roman Garden",
+      "family": "court",
+      "description": "A garden opens behind the rooms of the house. Place a basin between paired beds.",
+      "fidelity": 2,
+      "note": "The basin and walls do more than the plants.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "courtyard basin",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "line": [
+          "pennsylvania-sedge",
+          "fox-sedge",
+          "bottlebrush-grass",
+          "bristleleaf-sedge",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "roof-garden",
+      "name": "Roof Garden",
+      "family": "court",
+      "description": "Planting shares the roof with a clear route. Keep the beds in separate modules.",
+      "fidelity": 2,
+      "note": "Concept only pending load and exposure review.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "planter strips",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "common-blue-violet",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "dot": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "rosarium",
+      "name": "Rosarium",
+      "family": "border",
+      "description": "Roses fill the main beds. Leave room to walk around each group.",
+      "fidelity": 2,
+      "note": "A single native rose cannot show a cultivar collection.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "rose islands",
+        "layers": ["mass", "edge"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "mass": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "edge": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+      }
+    },
+    {
+      "id": "sculpture-garden",
+      "name": "Sculpture Garden",
+      "family": "park",
+      "description": "A bend reveals one work at a time. Leave space behind each piece for a clear outline.",
+      "fidelity": 3,
+      "note": "Artwork carries the sequence.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "circuit",
+        "surface": "mown",
+        "beds": "clumps",
+        "edging": "cut",
+        "focus": "art stations",
+        "layers": ["matrix", "wave", "tuft"],
+        "density": "open",
+        "lawnPct": 50,
+        "matrixPct": 0
+      },
+      "roles": {
+        "matrix": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "tuft": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "seasonal-planting",
+      "name": "Seasonal Planting",
+      "family": "border",
+      "description": "Different groups take turns flowering. Repeat the same outline as the colours change.",
+      "fidelity": 3,
+      "note": "Verify bloom months and show uncovered weeks as unknown.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "relay patches",
+        "layers": ["block", "spike", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "block": [
+          "orange-coneflower",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ],
+        "spike": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-bergamot",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "shade-garden",
+      "name": "Shade Garden",
+      "family": "woods",
+      "description": "The bed follows the shadow of a wall or tree. Repeat patches of foliage along the walk.",
+      "fidelity": 3,
+      "note": "Confirm light before filling each pocket.",
+      "preview": true,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "canopy pockets",
+        "layers": ["ground", "frond", "arch"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 30
+      },
+      "roles": {
+        "ground": [
+          "pennsylvania-sedge",
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ],
+        "frond": ["marginal-woodfern", "cinnamon-fern"],
+        "arch": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "shrub-border",
+      "name": "Shrub Border",
+      "family": "border",
+      "description": "Shrubs grow in a broad band beside the path. Step the front edge down at openings.",
+      "fidelity": 3,
+      "note": "Use woody groups rather than a sheared wall.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "deep bank",
+        "layers": ["mass", "screen", "edge"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "mass": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "screen": [
+          "gray-dogwood",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "edge": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+      }
+    },
+    {
+      "id": "spanish-colonial-revival-garden",
+      "name": "Spanish Colonial Revival Garden",
+      "family": "court",
+      "description": "A tiled fountain anchors an enclosed patio. Plant along the walls and leave the paving visible.",
+      "fidelity": 2,
+      "note": "Tile and masonry carry the reference.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "tile fountain",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ],
+        "line": [
+          "pennsylvania-sedge",
+          "fox-sedge",
+          "bottlebrush-grass",
+          "bristleleaf-sedge",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "succulent-planting",
+      "name": "Succulent Planting",
+      "family": "mineral",
+      "description": "Thick leaves give the plants their weight and shape. Open ground sets off each rosette.",
+      "fidelity": 0,
+      "note": "Only the spacing translates; do not offer as a succulent mix.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "rosette pockets",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    },
+    {
+      "id": "sunken-garden",
+      "name": "Sunken Garden",
+      "family": "court",
+      "description": "A change of level hides the garden floor from the approach. Steps reveal beds below the rim.",
+      "fidelity": 3,
+      "note": "Require existing levels or a separate construction review.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "lower court",
+        "layers": ["ground", "frond", "arch"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "ground": [
+          "pennsylvania-sedge",
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ],
+        "frond": ["marginal-woodfern", "cinnamon-fern"],
+        "arch": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "common-milkweed",
+          "wild-bergamot",
+          "smooth-aster"
+        ]
+      }
+    },
+    {
+      "id": "topiary",
+      "name": "Topiary",
+      "family": "pattern",
+      "description": "Clipped foliage makes solid shapes. Repeat a simple cone beside each turn.",
+      "fidelity": 1,
+      "note": "Cedar masses stand in for volumes only.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "cross",
+        "surface": "gravel",
+        "beds": "panels",
+        "edging": "steel",
+        "focus": "paired cones",
+        "layers": ["screen", "specimen", "line"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "screen": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "line": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ]
+      }
+    },
+    {
+      "id": "tropical-garden",
+      "name": "Tropical Garden",
+      "family": "border",
+      "description": "Large leaves overlap above a second layer of foliage. Keep the path narrow enough to feel surrounded.",
+      "fidelity": 1,
+      "note": "Pawpaw and fern suggest layers, not palms or year-round cover.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "edge",
+        "surface": "stones",
+        "beds": "crescents",
+        "edging": "soft",
+        "focus": "layered leaves",
+        "layers": ["canopy", "frond", "accent"],
+        "density": "closed",
+        "lawnPct": 15,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "pawpaw",
+          "red-maple",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "northern-white-cedar",
+          "tamarack",
+          "paper-birch"
+        ],
+        "accent": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "tudor-garden",
+      "name": "Tudor Garden",
+      "family": "axis",
+      "description": "A small knot sits inside a larger enclosure. Straight paths separate the quarters.",
+      "fidelity": 2,
+      "note": "Use hard lines to hold the knot together.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "quartered knot",
+        "layers": ["seam", "patch", "dot"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 0
+      },
+      "roles": {
+        "seam": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "dot": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "urban-garden",
+      "name": "Urban Garden",
+      "family": "court",
+      "description": "A planted edge separates the seat from the street. Keep the short route to the door clear.",
+      "fidelity": 3,
+      "note": "One small tree works only if its crown fits.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "pocket seat",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "valley-garden",
+      "name": "Valley Garden",
+      "family": "woods",
+      "description": "A long path follows the low ground. Trees rise in steps on either side.",
+      "fidelity": 2,
+      "note": "Without slopes this becomes a woodland strip.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "stream walk",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 0
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "vertical-garden",
+      "name": "Vertical Garden",
+      "family": "court",
+      "description": "Leaves cover a vertical surface instead of spreading across the ground. Leave a strip at the base for access.",
+      "fidelity": 1,
+      "note": "A climber is not a panel system.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "perimeter",
+        "surface": "stones",
+        "beds": "perimeter",
+        "edging": "masonry",
+        "focus": "trellis plane",
+        "layers": ["climber", "foot"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "climber": ["virginia-creeper"],
+        "foot": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "walled-garden",
+      "name": "Walled Garden",
+      "family": "grid",
+      "description": "A high wall runs around the growing space. Leave a working path inside it.",
+      "fidelity": 3,
+      "note": "The wall matters more than the crop list.",
+      "preview": false,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "aisles",
+        "surface": "gravel",
+        "beds": "strips",
+        "edging": "timber",
+        "focus": "perimeter wall",
+        "layers": ["row", "specimen", "understory"],
+        "density": "closed",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "row": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "specimen": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "understory": [
+          "lowbush-blueberry",
+          "american-hazelnut",
+          "american-plum",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ]
+      }
+    },
+    {
+      "id": "water-garden",
+      "name": "Water Garden",
+      "family": "water",
+      "description": "Open water takes the centre of the garden. Leave gaps between the plants along the bank for reflections.",
+      "fidelity": 2,
+      "note": "Use shoreline candidates only, not submerged substitutes.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "rim",
+        "surface": "stones",
+        "beds": "lobes",
+        "edging": "rock",
+        "focus": "open pond",
+        "layers": ["margin", "clump", "accent"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 0
+      },
+      "roles": {
+        "margin": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "clump": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "accent": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "wild-garden",
+      "name": "Wild Garden",
+      "family": "matrix",
+      "description": "Plants gather in uneven colonies. A clear path keeps the edges easy to read.",
+      "fidelity": 3,
+      "note": "Suggest loose groups without predicting spread.",
+      "preview": false,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "loose colonies",
+        "layers": ["matrix", "wave", "spire", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 55
+      },
+      "roles": {
+        "matrix": [
+          "prairie-dropseed",
+          "fox-sedge",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "wave": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ],
+        "spire": [
+          "wild-columbine",
+          "foxglove-beardtongue",
+          "culvers-root",
+          "blackeyed-susan",
+          "rattlesnake-master",
+          "virginia-mountain-mint",
+          "wild-bergamot",
+          "showy-goldenrod",
+          "sky-blue-aster"
+        ],
+        "patch": [
+          "showy-goldenrod",
+          "wild-strawberry",
+          "prairie-alumroot",
+          "golden-alexanders",
+          "blackeyed-susan",
+          "marsh-blazing-star",
+          "wild-bergamot",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "wildlife-garden",
+      "name": "Wildlife Garden",
+      "family": "matrix",
+      "description": "A shrub patch meets tall grass and a lower flowering edge. Keep these areas connected across the yard.",
+      "fidelity": 3,
+      "note": "The structure translates without promising wildlife visits.",
+      "preview": true,
+      "rules": {
+        "geometry": "curving-drift",
+        "path": "S",
+        "surface": "mown",
+        "beds": "lenses",
+        "edging": "cut",
+        "focus": "shelter chain",
+        "layers": ["shelter", "matrix", "patch"],
+        "density": "closed",
+        "lawnPct": 8,
+        "matrixPct": 0
+      },
+      "roles": {
+        "shelter": [
+          "american-hazelnut",
+          "american-plum",
+          "black-chokeberry",
+          "nannyberry",
+          "arrowwood-viburnum",
+          "ninebark",
+          "winterberry",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "matrix": [
+          "fox-sedge",
+          "prairie-dropseed",
+          "switchgrass",
+          "grays-sedge",
+          "bluejoint",
+          "canada-wildrye"
+        ],
+        "patch": [
+          "wild-strawberry",
+          "prairie-alumroot",
+          "wild-columbine",
+          "culvers-root",
+          "common-milkweed",
+          "virginia-mountain-mint",
+          "orange-coneflower",
+          "sky-blue-aster"
+        ]
+      }
+    },
+    {
+      "id": "woodland",
+      "name": "Woodland",
+      "family": "woods",
+      "description": "Trees form a roof over smaller plants. Leave a clearing where the path turns.",
+      "fidelity": 3,
+      "note": "Preserve mature trees rather than assuming instant shade.",
+      "preview": true,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "canopy gaps",
+        "layers": ["canopy", "understory", "floor"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 30
+      },
+      "roles": {
+        "canopy": [
+          "red-maple",
+          "pawpaw",
+          "american-hophornbeam",
+          "eastern-redbud",
+          "serviceberry",
+          "chokecherry",
+          "pagoda-dogwood",
+          "northern-white-cedar",
+          "paper-birch"
+        ],
+        "understory": [
+          "american-hazelnut",
+          "black-chokeberry",
+          "black-raspberry",
+          "american-highbush-cranberry",
+          "lowbush-blueberry",
+          "gray-dogwood",
+          "northern-bush-honeysuckle",
+          "american-witch-hazel"
+        ],
+        "floor": [
+          "common-blue-violet",
+          "wild-strawberry",
+          "woodland-phlox",
+          "pennsylvania-sedge",
+          "trout-lily",
+          "prairie-alumroot",
+          "lowbush-blueberry",
+          "bristleleaf-sedge"
+        ]
+      }
+    },
+    {
+      "id": "xeriscape-garden",
+      "name": "Xeriscape Garden",
+      "family": "mineral",
+      "description": "Group plants by how much water they need. Keep thirsty areas small and close to the house.",
+      "fidelity": 3,
+      "note": "Match dry sites first, without promising zero irrigation.",
+      "preview": false,
+      "rules": {
+        "geometry": "irregular",
+        "path": "meander",
+        "surface": "gravel",
+        "beds": "islands",
+        "edging": "rock",
+        "focus": "water zones",
+        "layers": ["crevice", "tuft", "spread"],
+        "density": "open",
+        "lawnPct": 0,
+        "matrixPct": 0
+      },
+      "roles": {
+        "crevice": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ],
+        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
+        "spread": [
+          "prairie-smoke",
+          "prairie-alumroot",
+          "hairy-beardtongue",
+          "kinnikinnick",
+          "june-grass"
+        ]
+      }
+    }
+  ]
+}
