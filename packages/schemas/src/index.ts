@@ -4,6 +4,8 @@ import { Command, ValidationReport } from './command';
 import { ObjectType, RegionPack, RegionRule, Starter, Style } from './pack';
 import { Project } from './project';
 import { Species } from './species';
+import { Cultivated } from './cultivated';
+export * from './cultivated';
 import { Programs } from './programs';
 export * from './programs';
 import { PhotoCredits } from './photos';
@@ -49,6 +51,7 @@ export const SCHEMAS: Record<string, TSchema> = {
   command: Command,
   'validation-report': ValidationReport,
   species: Species,
+  cultivated: Cultivated,
   style: Style,
   starter: Starter,
   'object-type': ObjectType,

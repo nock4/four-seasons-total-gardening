@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Ligustrum vulgare",
+    "reason": "Regional precaution, not a state ban",
+    "source": "https://misin.msu.edu/facts",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Rosa multiflora",
+    "reason": "Regional precaution, not a state ban",
+    "source": "https://misin.msu.edu/facts",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Pyrus calleryana",
+    "reason": "Restricted from 2028-01-01",
+    "source": "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Berberis thunbergii",
+    "reason": "Restricted from 2028-01-01",
+    "source": "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Rhamnus cathartica",
+    "reason": "Restricted from 2028-01-01",
+    "source": "https://www.michigan.gov/invasives/id-report/prohibitedrestricted",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Ficaria verna",
+    "reason": "Watch list",
+    "source": "https://www.michigan.gov/invasives/id-report/watchlist",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Ligustrum obtusifolium",
+    "reason": "Regional precaution, not a state ban",
+    "source": "https://mipn.org/invasive-plant-list",
+    "checked": "2026-12-26"
+  },
+  {
+    "name": "Allium tuberosum",
+    "reason": "Inverted height bounds",
+    "source": "https://plants.ces.ncsu.edu/plants/allium-tuberosum/",
+    "checked": "2026-12-26"
+  }
+]

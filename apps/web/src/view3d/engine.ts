@@ -1,3 +1,5 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
+import { cropStage } from '@fstg/schemas';
 /**
  * The 3D view: renderer, orbit + walk cameras, picking, rebuilds. Loaded lazily so the
  * plan editor never downloads three.js / TreeGen until someone opens 3D.
@@ -79,6 +81,7 @@ function grow(poly: Vec2[], d: number): Vec2[] {
 }
 
 export interface ViewerOptions {
+  fitRows?: boolean;
   species: Species[];
   objectTypes: ObjectType[];
   onPick: (p: PickInfo | null) => void;
@@ -391,7 +394,52 @@ export class Viewer {
     await new Promise((r) => setTimeout(r, 0));
     if (seq !== this.buildSeq || this.disposed) return;
     const t0 = performance.now();
-    const built = buildYard(p, this.opts.species, this.opts.objectTypes, {
+    // Borrow native mesh recipes only inside the renderer. Keep pick IDs and physical size.
+    const models = [...this.opts.species];
+    const specimenIds = new Map<string, string>();
+    const g = p.planting;
+    const year = this.look.age === 'year2' ? 2 : this.look.age === 'year3' ? 3 : 1;
+    for (const id of new Set(
+      [...g.plants, ...g.woody, ...g.scatter, ...g.drifts, ...g.matrix].map((x) => x.speciesId),
+    )) {
+      const crop = cultivatedById.get(id);
+      if (!crop) continue;
+      const stage = cropStage(crop, MONTH[this.look.season], year);
+      if (stage === 'cleared' || stage === 'absent') continue;
+      const form =
+        crop.archetype === 'spire'
+          ? 'marsh-blazing-star'
+          : crop.archetype === 'rosette-leafy'
+            ? 'wild-ginger'
+            : crop.category === 'herb'
+              ? crop.size.height < 0.5
+                ? 'pennsylvania-sedge'
+                : crop.size.height > 0.85
+                  ? 'golden-alexanders'
+                  : 'christmas-fern'
+              : crop.category === 'vegetable'
+                ? 'golden-alexanders'
+                : crop.archetype === 'flower-mound'
+                  ? 'wild-bergamot'
+                  : undefined;
+      const proxy =
+        this.opts.species.find((s) => s.id === form) ??
+        this.opts.species.find((s) => s.form.kind === crop.form.kind) ??
+        this.opts.species.find((s) => s.form.unit === crop.form.unit);
+      if (proxy && form) specimenIds.set(id, proxy.id);
+      if (proxy)
+        models.push({
+          ...proxy,
+          id,
+          size: {
+            ...crop.size,
+            heightYr3: crop.size.heightYr3 * (stage === 'young' ? 0.35 : 1),
+            height: crop.size.height * (stage === 'young' ? 0.35 : 1),
+          },
+        });
+    }
+    const built = buildYard(p, models, this.opts.objectTypes, {
+      specimenIds,
       createPlant: cachedPlant,
       field: this.field
         ? { seconds: this.breeze, warmth: this.gain, bearing: { value: this.direction } }
@@ -470,14 +518,20 @@ export class Viewer {
     this.frameTimes = [];
   }
 
-  private lotBox() {
+  private lotBox(frame = false) {
     const lot = this.project?.site.lot ?? [
       [0, 0],
       [20, 0],
       [20, 30],
       [0, 30],
     ];
-    const [x0, z0, x1, z1] = bbox(lot);
+    const rows =
+      frame && this.opts.fitRows
+        ? this.project?.planting.scatter
+            .filter((s) => cultivatedById.has(s.speciesId))
+            .flatMap((s) => s.points)
+        : null;
+    const [x0, z0, x1, z1] = bbox(rows && rows.length > 8 ? rows : lot);
     return {
       x0,
       z0,
@@ -493,7 +547,7 @@ export class Viewer {
     if (this.project?.id === 'demo-prairie') this.fitOrbit(true);
   }
   private fitOrbit(keepAngle: boolean) {
-    const b = this.lotBox();
+    const b = this.lotBox(true);
     const phone = this.canvas.clientWidth < 600;
     this.orbit.target.set(b.cx, 0.5, b.cz);
     if (!keepAngle || this.camera.position.y < 3) {

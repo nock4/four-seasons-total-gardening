@@ -1,3 +1,4 @@
+import { cultivated } from '@fstg/region-us-mi-se';
 /** App state: one small observable store. Project edits only go through `run()` (commands). */
 import type { SunStudyState } from './SunStudy';
 import { useLayoutEffect, useState } from 'preact/hooks';
@@ -32,7 +33,7 @@ import { isDesktop } from './desktop';
 import { hitKind } from '../core/selection';
 import { isBeginner, setBeginner } from '../core/firstrun';
 
-export const ctx = contextFromPack(species, rules, styles, objects, starters);
+export const ctx = contextFromPack(species, rules, styles, objects, starters, cultivated);
 export const allStarters = starters;
 export const objectTypes = objects;
 export const objectTypeById = new Map(objects.map((o) => [o.id, o]));

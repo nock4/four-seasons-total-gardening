@@ -1,3 +1,4 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
 /**
  * The plant key: one number and one colour per species in the plan, shared by the plan
  * drawing (number circles), the plant list and the printed sheet so they always agree.
@@ -190,7 +191,7 @@ export function plantKey(
     return {
       n: i + 1,
       id,
-      name: s?.commonName ?? id,
+      name: s?.commonName ?? cultivatedById.get(id)?.commonName ?? id,
       layer,
       colour,
       edge: darker(colour, layer === 'matrix' ? 0.5 : 0.35),

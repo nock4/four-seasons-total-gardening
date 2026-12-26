@@ -1,3 +1,5 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
+import { cropStage } from '@fstg/schemas';
 import { useYears, tint } from './Phases';
 import { FormMark } from './FormMark';
 import { folio } from './Catalogue';
@@ -351,20 +353,24 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
     const sb = g.fitTo === 'selection' ? selectionBounds(projRef.current, g.selected) : null;
     // the calm editor frames a new bed tightly, clear of the plant key and the tour card
     const snug = g.beginner && g.fitTo === 'auto' && !sb;
-    const b = sb ?? fitBounds(projRef.current, g.fitTo === 'selection' ? 'lot' : g.fitTo, snug);
+    const b = preview
+      ? fitBounds(preview, 'auto', true)
+      : (sb ?? fitBounds(projRef.current, g.fitTo === 'selection' ? 'lot' : g.fitTo, snug));
     const phone = r.width < 700;
     // Desktop: the side panels are grid columns, so the stage is already clear of them;
     // leave room for the scale bar and north arrow (top), the tool hint while drawing,
     // and the bottom toolbar, plant chip and zoom controls.
     // Phone: room for the tool hint (top), zoom buttons (right; touch taps snap to nearby
     // buttons) and scale bar (bottom), so the lot corners stay tappable while drawing.
-    const pad = el.classList.contains('plate')
-      ? { l: 14, r: 14, t: 53, b: 32 }
-      : deskRef.current
-        ? { l: 32, r: 84, t: 120, b: 116 }
-        : snug && phone
-          ? { l: 16, r: 16, t: 64, b: 150 }
-          : { l: phone ? 16 : 28, r: 70, t: phone ? 144 : 116, b: phone ? 76 : 48 };
+    const pad = preview
+      ? { l: 12, r: 12, t: 16, b: 16 }
+      : el.classList.contains('plate')
+        ? { l: 14, r: 14, t: 53, b: 32 }
+        : deskRef.current
+          ? { l: 32, r: 84, t: 120, b: 116 }
+          : snug && phone
+            ? { l: 16, r: 16, t: 64, b: 150 }
+            : { l: phone ? 16 : 28, r: 70, t: phone ? 144 : 116, b: phone ? 76 : 48 };
     // The phase key wraps on narrow stages. Keep the northern beds below its last row.
     if (g.phaseMode)
       pad.t = Math.max(
@@ -451,7 +457,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
       cancelAnimationFrame(t);
       clearTimeout(t2);
     };
-  }, [st.fitRev, project.id, hand]);
+  }, [st.fitRev, project.id, hand, preview]);
 
   // AI preview: pan/zoom so every changed item sits in the clear area above the preview
   // card (phone) or the whole stage (desktop), instead of under the card.
@@ -2110,8 +2116,59 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                 );
               })}
             {pl.scatter.map((s) => {
+              const crop = cultivatedById.get(s.speciesId);
+              if (crop) {
+                const stage = month ? cropStage(crop, month) : 'unknown';
+                const radius = crop.size.spacing * (stage === 'young' ? 0.26 : 0.47);
+                const shade =
+                  crop.category === 'ornamental'
+                    ? '#92648a'
+                    : crop.category === 'herb'
+                      ? '#738e48'
+                      : crop.archetype === 'rosette-leafy'
+                        ? '#639587'
+                        : '#476c3d';
+                return (
+                  <g
+                    key={s.id}
+                    data-crop={crop.id}
+                    data-stage={stage}
+                    transform={off(s.id)}
+                    {...a11y(s.id, `${crop.commonName}, ${s.points.length}`, plantSel)}
+                  >
+                    <title>
+                      {crop.commonName}
+                      {month ? ` · ${stage}` : ''}
+                    </title>
+                    {s.points.map(([x, y], i) => (
+                      <g key={i} transform={`translate(${x} ${y}) scale(${radius})`}>
+                        {stage === 'absent' || stage === 'cleared' ? (
+                          <circle r=".5" fill="none" stroke="#967354" stroke-width=".12" />
+                        ) : (
+                          <>
+                            <path
+                              d="M0 -1 Q.65 -1 .68 -.55 Q1.25 0 .65 .56 Q.3 1.28 -.42 .77 Q-1 .8 -.88 0 Q-1 -.8 0 -1"
+                              fill={shade}
+                              stroke="#354734"
+                              stroke-width=".07"
+                            />
+                            <path
+                              d="M-.55 -.48 L.38 .47 M-.42 .37 L.46 -.44"
+                              stroke="#ffffff96"
+                              stroke-width=".11"
+                            />
+                            {stage === 'harvest' && <circle r=".32" fill="#ffcf69" />}
+                          </>
+                        )}
+                      </g>
+                    ))}
+                  </g>
+                );
+              }
               const bulb = speciesById.get(s.speciesId)?.form.unit === 'bulb';
-              const r = Math.max(0.07, px(2.3));
+              const r = s.id.includes('-row-')
+                ? (speciesById.get(s.speciesId)?.size.spacing ?? 0.3) * 0.44
+                : Math.max(0.07, px(2.3));
               return (
                 <g
                   key={s.id}

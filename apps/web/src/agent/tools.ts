@@ -1,3 +1,4 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
 import { programInput, listPrograms } from '../core/programs';
 import { proposeStyle } from '../core/gardenStyle';
 import { gardenStyles } from '@fstg/region-us-mi-se';
@@ -254,7 +255,27 @@ interface Host {
 }
 const invalid = { error: 'Invalid input. Check the tool schema.' };
 export { search as searchPublicPlants, filters as plantFilters };
-function search(f: Record<string, unknown>) {
+function search(f: Record<string, unknown>, include = false) {
+  const extra = include
+    ? [...cultivatedById.values()].map((c) => ({
+        id: c.id,
+        common: c.commonName,
+        latin: c.scientificName,
+        light: c.light.levels,
+        moisture: c.moisture ?? [],
+        soil: c.soil.textures ?? [],
+        height: c.size.height,
+        bloomMonths: c.bloom.months,
+        deer: null,
+        category: c.category,
+        nativity: c.nativity,
+        cautions: c.cautions,
+        invasiveStatus: c.invasiveStatus,
+        sources: c.sources,
+        harvest: c.harvest,
+        sowing: c.sowing,
+      }))
+    : [];
   for (const key of ['light', 'moisture', 'soil'] as const) {
     if (key in f && !filters[key].enum.some((v) => v === f[key])) return invalid;
   }
@@ -274,7 +295,7 @@ function search(f: Record<string, unknown>) {
     return invalid;
   if (text !== undefined && typeof text !== 'string') return invalid;
   return {
-    plants: plants.filter(
+    plants: [...plants, ...extra].filter(
       (p) =>
         (['light', 'moisture', 'soil'] as const).every(
           (key) => !(key in f) || p[key].some((v) => v === f[key]),
@@ -320,8 +341,12 @@ export function createAgent(host: Host) {
           Command.anyOf.find((c) => c.properties.type.const === type),
         ),
       };
+    if (name === 'list_plants')
+      return search(
+        input as Record<string, unknown>,
+        host.session()?.project.options.includeNonNative,
+      );
     if (name === 'list_programs') return listPrograms(input);
-    if (name === 'list_plants') return search(input as Record<string, unknown>);
     const s = host.session();
     if (!s) return { error: 'Open a garden first.' };
     const { project, report } = s;

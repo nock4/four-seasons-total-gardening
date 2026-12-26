@@ -103,6 +103,9 @@
         "bulbTrios"
       ],
       "properties": {
+        "includeNonNative": {
+          "type": "boolean"
+        },
         "bulbTrios": {
           "description": "Each bulb point is planted as a trio of 3",
           "type": "boolean"

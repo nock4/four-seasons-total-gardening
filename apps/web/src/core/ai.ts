@@ -1,3 +1,4 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
 /**
  * Copy-paste AI round trip (no network): build a bounded brief for any chat AI, then
  * strictly parse its reply into commands, resolve plant names, validate against the
@@ -289,6 +290,7 @@ ${instructions(data, rev)}
 
 SPECIES (id | name | form | light | water | soil | height | bloom months | deer resistance)
 ${speciesLines(data)}
+${p.options.includeNonNative ? [...cultivatedById.values()].map((c) => `${c.id} | ${c.commonName} | Not native | ${c.category}`).join('\n') : ''}
 `;
 }
 
@@ -424,6 +426,12 @@ export function parseReply(
   const fixSpecies = (v: unknown, where: string): string | null => {
     if (typeof v !== 'string') return null;
     if (speciesIds.has(v)) return v;
+    if (p.options.includeNonNative) {
+      const crop = [...cultivatedById.values()].find((c) =>
+        [c.id, c.commonName, c.scientificName].some((name) => normName(name) === normName(v)),
+      );
+      if (crop) return crop.id;
+    }
     const r = resolvePlant(v, data.species);
     if (r.status === 'found') {
       out.fixes.push(`Read “${v}” as ${r.best.species.commonName} (${r.best.species.id}).`);

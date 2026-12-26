@@ -1,8 +1,9 @@
+import { Inclusion, placedCrops, Warnings } from './Cultivated';
 import { useMemo, useRef, useState, useLayoutEffect } from 'preact/hooks';
 import { gardenStyles } from '@fstg/region-us-mi-se';
 import { bbox, objectFootprint } from '@fstg/engine';
 import type { GardenStyle, Project } from '@fstg/schemas';
-import { outline, proposeStyle } from '../core/gardenStyle';
+import { outline, proposeStyle, styleAvailable } from '../core/gardenStyle';
 import { previewCommands } from '../core/ai';
 import { publicPlants } from '../core/agentCatalog';
 import { safetyLines } from '../core/safetyLines';
@@ -120,7 +121,7 @@ export function TryStyle() {
     dialog.current?.showModal();
   }, []);
   const proposal = useMemo(() => {
-    if (!card?.preview) return null;
+    if (!card || !styleAvailable(p, card)) return null;
     const plan = proposeStyle(p, ctx, card.id, scope, seed);
     if (!plan) return null;
     const after = previewCommands(p, plan.commands, ctx);
@@ -192,6 +193,7 @@ export function TryStyle() {
         )}
         <button onClick={close}>Cancel</button>
       </header>
+      <Inclusion />
       {!card ? (
         <div class="style-grid">
           {gardenStyles
@@ -204,13 +206,15 @@ export function TryStyle() {
                 data-testid={`try-${c.id}`}
                 onClick={() => pick(c)}
               >
-                {c.preview ? (
+                {styleAvailable(p, c) ? (
                   <Thumbnail p={p} card={c} scope={scope} />
                 ) : (
                   <span class="style-placeholder" aria-hidden="true" />
                 )}
                 <strong>{c.name}</strong>
-                <small>{c.preview ? (looks[c.id] ?? c.note) : 'Preview not ready'}</small>
+                <small>
+                  {styleAvailable(p, c) ? (looks[c.id] ?? c.note) : 'Preview not ready'}
+                </small>
               </button>
             ))}
         </div>
@@ -227,12 +231,26 @@ export function TryStyle() {
               </div>
             )}
           </div>
+          {placedCrops(project).length > 0 && (
+            <div class="crop-preview">
+              {placedCrops(project).map((c) => (
+                <div key={c.id}>
+                  <strong>{c.commonName}</strong>
+                  <Warnings c={c} />
+                </div>
+              ))}
+            </div>
+          )}
           <footer>
             <div aria-live="polite">
               {proposal.note}
               {three && ' · Mature size'}
               <small class="style-note">
-                {looks[card.id] ? 'Michigan native plants only.' : card.note}
+                {placedCrops(project).length
+                  ? null
+                  : looks[card.id]
+                    ? 'Michigan native plants only.'
+                    : card.note}
               </small>
             </div>
             <div class="style-actions">
@@ -269,7 +287,7 @@ export function TryStyle() {
           <h2>{card.name}</h2>
           <p>{card.description}</p>
           <p>{card.note}</p>
-          {card.preview ? 'Not enough suitable open ground here.' : 'Preview not ready'}
+          {styleAvailable(p, card) ? 'Not enough suitable open ground here.' : 'Preview not ready'}
         </article>
       )}
     </dialog>

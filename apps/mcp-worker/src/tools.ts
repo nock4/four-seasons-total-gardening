@@ -1,3 +1,4 @@
+import { cultivated } from '@fstg/region-us-mi-se';
 import { listPrograms } from '../../web/src/core/programs';
 import { proposeStyle } from '../../web/src/core/gardenStyle';
 import { yardBrief } from '../../web/src/core/ai';
@@ -26,7 +27,7 @@ import { publicPlants } from '../../web/src/core/agentCatalog';
 import { resource, picture } from './card';
 import { safetyLines } from '../../web/src/core/safetyLines';
 
-const ctx = contextFromPack(species, rules, styles, objects, starters);
+const ctx = contextFromPack(species, rules, styles, objects, starters, cultivated);
 export const data = { ctx, species, objectTypes: objects, styles, starters };
 const catalog = publicPlants();
 const plantWarnings = new Map(catalog.map((p) => [p.id, safetyLines([p])[0]!]));

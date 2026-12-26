@@ -88,6 +88,8 @@ export interface ExtraModels {
 }
 
 export interface BuildOptions {
+  /** Reuse a mesh recipe without changing selection or inventory IDs. */
+  specimenIds?: ReadonlyMap<string, string>;
   field?: FieldLight;
   createPlant: PlantFactory;
   season?: Season;
@@ -747,8 +749,9 @@ export function buildYard(
     const key = `${s.id}@${height}:${spread}`;
     const hit = protos.get(key);
     if (hit) return hit;
+    const model = opts.specimenIds?.get(s.id);
     const plant = specimen(
-      s,
+      model ? { ...s, id: model } : s,
       MONTH[season],
       height * seasonLook(s, season).height,
       spread,

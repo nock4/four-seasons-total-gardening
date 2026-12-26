@@ -1,3 +1,5 @@
+import { Inclusion } from './Cultivated';
+import { cultivated } from '@fstg/region-us-mi-se';
 /**
  * Desktop power tools: the Cmd+K quick-actions palette and the "?" keyboard shortcut sheet.
  * Every action the palette runs is an existing path (selectTool, usePlant, the selection
@@ -299,7 +301,7 @@ export function paletteActions(withLists: boolean): Action[] {
     ),
   ];
   const where = bedNames.length === 1 && bedNames[0] ? `in ${bedNames[0]}` : undefined;
-  for (const sp of allSpecies) {
+  for (const sp of p.options.includeNonNative ? [...allSpecies, ...cultivated] : allSpecies) {
     if (
       ids.length &&
       sp.id !== cur &&
@@ -318,7 +320,7 @@ export function paletteActions(withLists: boolean): Action[] {
       });
     out.push({
       id: `plant-${sp.id}`,
-      title: `Plant ${sp.commonName}`,
+      title: `Plant ${sp.commonName}${'category' in sp ? ' · Not native' : ''}`,
       group: 'Plant',
       keywords: [sp.scientificName, 'use', 'draw'],
       run: () => {
@@ -427,9 +429,10 @@ export function QuickActions({ onClose }: { onClose: () => void }) {
   // focus on open (autofocus doesn't fire for an element added after page load)
   useLayoutEffect(() => inputRef.current?.focus(), []);
   const nl = useMemo(() => naturalRows(q), [q]);
+  const include = useStore().session?.project.options.includeNonNative;
   const items = useMemo(
     () => [...nl.rows, ...matchItems(q, paletteActions(q.trim().length > 0), 40)],
-    [q, nl],
+    [q, nl, include],
   );
   useEffect(() => setI(0), [q]);
   useEffect(() => {
@@ -478,6 +481,7 @@ export function QuickActions({ onClose }: { onClose: () => void }) {
             }}
           />
         </div>
+        <Inclusion />
         <ul id="qa-list" class="qa-list" role="listbox" aria-label="Actions" ref={listRef}>
           {nl.note && (
             <li class="qa-nl-note" data-testid="nl-note" role="presentation">

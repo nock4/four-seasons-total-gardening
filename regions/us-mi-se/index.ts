@@ -1,3 +1,5 @@
+import cropJson from './cultivated.json';
+import type { Cultivated } from '@fstg/schemas';
 import type {
   ObjectType,
   PhotoCredits,
@@ -30,3 +32,6 @@ export default pack;
 import catalogue from './garden-styles.json';
 import type { GardenStyle } from '@fstg/schemas';
 export const gardenStyles = catalogue.cards as unknown as GardenStyle[];
+
+export const cultivated = cropJson as unknown as Cultivated[];
+export const cultivatedById = new Map(cultivated.map((c) => [c.id, c]));
