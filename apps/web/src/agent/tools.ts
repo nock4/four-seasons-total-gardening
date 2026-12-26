@@ -1,3 +1,5 @@
+import { proposeStyle } from '../core/gardenStyle';
+import { gardenStyles } from '@fstg/region-us-mi-se';
 import { phaseSummary } from './review';
 import { startPlan, type Intent, type PlanSession } from '@fstg/engine';
 import { progress, finish, addStep, combined } from './planning';
@@ -197,6 +199,17 @@ const definitions = {
       ['note', 'commands'],
     ),
   ],
+  preview_style: [
+    'Preview native beds and paths. Scope is a bed ID or yard. Only the gardener can apply. Example: {"styleId":"cottage-garden","scope":"yard","seed":42}',
+    object(
+      {
+        styleId: { type: 'string', enum: gardenStyles.filter((c) => c.preview).map((c) => c.id) },
+        scope: { type: 'string' },
+        seed: { type: 'integer', minimum: 0 },
+      },
+      ['styleId', 'scope', 'seed'],
+    ),
+  ],
   propose_changes: [
     'Preview up to 60 edits. Wait for the gardener; never click Apply. Example: {"note":"Add a bench","commands":[{"type":"placeObject","object":{"id":"seat","typeId":"bench","at":[2,3],"rotation":0}}]}',
     proposal,
@@ -213,6 +226,7 @@ export const tools = (Object.keys(definitions) as ToolName[]).map((name) => {
     'add_step',
     'finish_session',
     'propose_phasing',
+    'preview_style',
     'propose_changes',
     'undo_last_ai_change',
   ].includes(name);
@@ -501,6 +515,27 @@ export function createAgent(host: Host) {
           status:
             s.past.at(-1)?.label.startsWith('AI: ') && host.requestUndo() ? 'undone' : 'declined',
         };
+      case 'preview_style': {
+        const { styleId, scope, seed } = input as Record<string, unknown>;
+        if (typeof styleId !== 'string' || typeof scope !== 'string' || typeof seed !== 'number')
+          return invalid;
+        const plan = proposeStyle(project, host.data.ctx, styleId, scope, seed);
+        if (!plan) return invalid;
+        const after = previewCommands(project, plan.commands, host.data.ctx);
+        if (!after) return invalid;
+        const decision = host.review(
+          {
+            ...after,
+            note: plan.note,
+            commands: plan.commands,
+            fixes: [],
+            stale: false,
+            diff: diffPlans(s, after, host.data.species, host.data.ctx),
+          },
+          signal,
+        );
+        return { status: decision ? 'preview' : 'unavailable', note: plan.note };
+      }
       case 'make_proposal_link':
       case 'propose_changes': {
         const { note, commands } = input as Record<string, unknown>;
