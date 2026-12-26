@@ -78,7 +78,11 @@ export function Warnings({ c, card = false }: { c: Cultivated; card?: boolean })
   const i = c.invasiveStatus;
   const flag = (text: string, urls: string[] = [], date = i.checked, detail?: string) =>
     urls.length && date ? (
-      <details class={text.startsWith('Edible:') ? 'crop-flag food' : 'crop-flag'} key={text}>
+      <details
+        open={card && text.startsWith('Risk to ')}
+        class={text.startsWith('Edible:') ? 'crop-flag food' : 'crop-flag'}
+        key={text}
+      >
         <summary>{text}</summary>
         {detail && <div>{detail}</div>}
         <Links urls={urls} date={date} />
@@ -192,7 +196,7 @@ export function CropCard({ c }: { c: Cultivated }) {
               <p>
                 <strong>First harvest: </strong>
                 {h.months.length ? h.months.map(name).join(' – ') : 'Month not checked yet'} ·
-                Estimate {h.days && `(${h.days.join('–')} days)`}
+                {h.days ? `about ${h.days.join('–')} days` : 'Estimate'}
                 {h.firstYears && ` · Years ${h.firstYears.join('–')}`}
                 {h.firstMonths && ` · ${h.firstMonths} months`}
               </p>

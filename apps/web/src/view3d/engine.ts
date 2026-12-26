@@ -1,3 +1,5 @@
+import { gardenForm } from '../core/gardenForm';
+import type { GardenRecipe } from '@fstg/render3d';
 import { cultivatedById } from '@fstg/region-us-mi-se';
 import { cropStage } from '@fstg/schemas';
 /**
@@ -395,7 +397,8 @@ export class Viewer {
     if (seq !== this.buildSeq || this.disposed) return;
     const t0 = performance.now();
     // Borrow native mesh recipes only inside the renderer. Keep pick IDs and physical size.
-    const models = [...this.opts.species];
+    const models = this.opts.species.filter((s) => !cultivatedById.has(s.id));
+    const garden = new Map<string, GardenRecipe>();
     const specimenIds = new Map<string, string>();
     const g = p.planting;
     const year = this.look.age === 'year2' ? 2 : this.look.age === 'year3' ? 3 : 1;
@@ -406,6 +409,16 @@ export class Viewer {
       if (!crop) continue;
       const stage = cropStage(crop, MONTH[this.look.season], year);
       if (stage === 'cleared' || stage === 'absent') continue;
+      const shape = gardenForm(crop);
+      if (shape)
+        garden.set(id, {
+          form: shape,
+          young: stage === 'young',
+          harvest: stage === 'harvest',
+          annual: !!crop.annual,
+          evergreen: !!crop.form.evergreen,
+          bloom: crop.bloom.months.includes(MONTH[this.look.season]),
+        });
       const form =
         crop.archetype === 'spire'
           ? 'marsh-blazing-star'
@@ -426,19 +439,21 @@ export class Viewer {
         this.opts.species.find((s) => s.id === form) ??
         this.opts.species.find((s) => s.form.kind === crop.form.kind) ??
         this.opts.species.find((s) => s.form.unit === crop.form.unit);
-      if (proxy && form) specimenIds.set(id, proxy.id);
+      if (proxy && form && !shape) specimenIds.set(id, proxy.id);
       if (proxy)
         models.push({
           ...proxy,
           id,
+          form: shape ? { ...proxy.form, kind: crop.form.kind } : proxy.form,
           size: {
             ...crop.size,
-            heightYr3: crop.size.heightYr3 * (stage === 'young' ? 0.35 : 1),
-            height: crop.size.height * (stage === 'young' ? 0.35 : 1),
+            heightYr3: crop.size.heightYr3 * (!shape && stage === 'young' ? 0.35 : 1),
+            height: crop.size.height * (!shape && stage === 'young' ? 0.35 : 1),
           },
         });
     }
     const built = buildYard(p, models, this.opts.objectTypes, {
+      garden,
       specimenIds,
       createPlant: cachedPlant,
       field: this.field

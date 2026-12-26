@@ -95,7 +95,7 @@ export const Cultivated = Obj({
 export type Cultivated = Static<typeof Cultivated>;
 /** Month numbers are one-based. A missing calendar isn't evidence of dormancy. */
 export function cropStage(plant: Cultivated, m: number, year = 1) {
-  if (plant.annual && year > 1) return 'cleared';
+  if (plant.annual && (year > 1 || m === 12 || m <= 2)) return 'cleared';
   const start = plant.sowing?.month;
   const harvest = plant.harvest;
   if (harvest?.firstYears && year < harvest.firstYears[0]) return 'growing';

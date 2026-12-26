@@ -35,6 +35,15 @@ export function seasonalKey(entry: KeyEntry, month: number) {
   };
 }
 
+export const cropLabels: Record<ReturnType<typeof cropStage>, string> = {
+  absent: 'Not planted yet',
+  young: 'Just planted',
+  growing: 'Growing',
+  harvest: 'Harvest',
+  cleared: 'Cleared for winter',
+  unknown: 'No calendar yet',
+};
+
 export function SeasonBar({
   project,
   month,
@@ -94,7 +103,7 @@ export function SeasonBar({
             .filter((c) => c.harvest)
             .map((c) => (
               <span key={c.id}>
-                {c.commonName}: {cropStage(c, month, 1)}
+                {c.commonName}: {cropLabels[cropStage(c, month, 1)]}
               </span>
             ))}
           <strong>{months[month - 1]}</strong>
