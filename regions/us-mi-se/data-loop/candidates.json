@@ -1,16 +1,16 @@
 {
   "schema": "fstg.data-loop.candidates",
   "version": 1,
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "note": "Candidates only. Nothing here is added to species.json. Each needs documented Michigan status (Michigan Flora check by a human), legal and conservation clearance, site guidance and a mature footprint before it can join the pack. Supplier counts are unknown (no permitted supplier feed), so they are neutral, not zero. High C is a specialist review flag, not a bonus.",
-  "pool": { "michiganNativeAccepted": 1945, "notInPack": 1862, "enriched": 30 },
+  "pool": { "michiganNativeAccepted": 1945, "notInPack": 1856, "enriched": 30 },
   "rolesInPack": {
-    "forb": 46,
-    "shrub": 19,
-    "grass": 5,
+    "forb": 47,
+    "shrub": 20,
+    "grass": 6,
     "sedge": 6,
-    "tree": 10,
-    "fern": 3,
+    "tree": 12,
+    "fern": 4,
     "vine": 1
   },
   "selected": [
@@ -40,81 +40,29 @@
       "slot": "UP/north reserve"
     },
     {
-      "name": "Elymus canadensis",
-      "wcvpId": "410973",
-      "family": "Poaceae",
-      "role": "grass",
-      "usda": { "status": "exact", "symbol": "ELCA4" },
-      "supplierCount": null,
-      "vouchers": {
-        "total": 19,
-        "managed": 0,
-        "byBand": { "UP": 5, "north-LP": 0, "south-LP": 3 },
-        "datasets": 2
-      },
-      "score": 95.08830063421917,
-      "reasons": [
-        "pack is short on grass plants",
-        "USDA PLANTS profile",
-        "garden pick",
-        "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: host (editorial estimate)",
-        "19 cleared Michigan voucher records"
-      ],
-      "dossier": true,
-      "slot": "UP/north reserve"
-    },
-    {
-      "name": "Arctostaphylos uva-ursi",
-      "wcvpId": "2647407",
-      "family": "Ericaceae",
-      "role": "shrub",
-      "usda": { "status": "exact", "symbol": "ARUV" },
-      "supplierCount": null,
-      "vouchers": {
-        "total": 28,
-        "managed": 0,
-        "byBand": { "UP": 2, "north-LP": 0, "south-LP": 0 },
-        "datasets": 2
-      },
-      "score": 145.71596199025515,
-      "reasons": [
-        "USDA PLANTS profile",
-        "garden pick",
-        "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: nectar, bird-fruit (editorial estimate)",
-        "grows in the north (editorial)",
-        "fills a gap: salt-curb (+40; dossier+usda traits)",
-        "28 cleared Michigan voucher records"
-      ],
-      "dossier": true,
-      "gaps": ["salt-curb"],
-      "slot": "UP/north reserve"
-    },
-    {
-      "name": "Betula papyrifera",
-      "wcvpId": "21557",
-      "family": "Betulaceae",
+      "name": "Pinus strobus",
+      "wcvpId": "380022",
+      "family": "Pinaceae",
       "role": "tree",
-      "usda": { "status": "exact", "symbol": "BEPA" },
+      "usda": { "status": "exact", "symbol": "PIST" },
       "supplierCount": null,
       "vouchers": {
-        "total": 114,
+        "total": 87,
         "managed": 0,
-        "byBand": { "UP": 2, "north-LP": 3, "south-LP": 20 },
-        "datasets": 2
+        "byBand": { "UP": 3, "north-LP": 6, "south-LP": 14 },
+        "datasets": 3
       },
-      "score": 106.88888888888889,
+      "score": 151,
       "reasons": [
-        "pack is short on tree plants",
         "USDA PLANTS profile",
         "garden pick",
-        "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: host, bird-food (editorial estimate)",
+        "wildlife: shelter, host (editorial estimate)",
         "grows in the north (editorial)",
-        "114 cleared Michigan voucher records"
+        "fills a gap: keystone-woody (+60; WCVP Pinus)",
+        "87 cleared Michigan voucher records"
       ],
       "dossier": true,
+      "gaps": ["keystone-woody"],
       "slot": "UP/north reserve"
     },
     {
@@ -155,9 +103,8 @@
         "byBand": { "UP": 2, "north-LP": 3, "south-LP": 23 },
         "datasets": 2
       },
-      "score": 98.88888888888889,
+      "score": 98,
       "reasons": [
-        "pack is short on tree plants",
         "USDA PLANTS profile",
         "garden pick",
         "on a Michigan native nursery list (wildtype-2026)",
@@ -180,7 +127,7 @@
         "byBand": { "UP": 2, "north-LP": 1, "south-LP": 5 },
         "datasets": 2
       },
-      "score": 84.88888888888889,
+      "score": 84.95833333333333,
       "reasons": [
         "pack is short on vine plants",
         "USDA PLANTS profile",
@@ -192,29 +139,29 @@
       "slot": "UP/north reserve"
     },
     {
-      "name": "Dryopteris marginalis",
-      "wcvpId": "2930092",
-      "family": "Polypodiaceae",
-      "role": "fern",
-      "usda": { "status": "exact", "symbol": "DRMA4" },
+      "name": "Quercus rubra",
+      "wcvpId": "174902",
+      "family": "Fagaceae",
+      "role": "tree",
+      "usda": { "status": "exact", "symbol": "QURU" },
       "supplierCount": null,
       "vouchers": {
-        "total": 32,
+        "total": 92,
         "managed": 0,
-        "byBand": { "UP": 1, "north-LP": 1, "south-LP": 1 },
+        "byBand": { "UP": 1, "north-LP": 3, "south-LP": 27 },
         "datasets": 2
       },
-      "score": 133.66666666666669,
+      "score": 158,
       "reasons": [
-        "pack is short on fern plants",
         "USDA PLANTS profile",
         "garden pick",
         "on a Michigan native nursery list (wildtype-2026)",
-        "fills a gap: dry-shade (+40; dossier traits)",
-        "32 cleared Michigan voucher records"
+        "wildlife: host, bird-food (editorial estimate)",
+        "fills a gap: keystone-woody (+60; WCVP Quercus)",
+        "92 cleared Michigan voucher records"
       ],
       "dossier": true,
-      "gaps": ["dry-shade"],
+      "gaps": ["keystone-woody"],
       "slot": "UP/north reserve"
     },
     {
@@ -230,7 +177,7 @@
         "byBand": { "UP": 1, "north-LP": 0, "south-LP": 1 },
         "datasets": 2
       },
-      "score": 133.5750592874404,
+      "score": 132.74172595410707,
       "reasons": [
         "pack is short on fern plants",
         "USDA PLANTS profile",
@@ -268,6 +215,156 @@
       "dossier": true,
       "gaps": ["dry-shade"],
       "slot": "UP/north reserve"
+    },
+    {
+      "name": "Celastrus scandens",
+      "wcvpId": "2707703",
+      "family": "Celastraceae",
+      "role": "vine",
+      "usda": { "status": "exact", "symbol": "CESC" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 15,
+        "managed": 0,
+        "byBand": { "UP": 1, "north-LP": 1, "south-LP": 9 },
+        "datasets": 2
+      },
+      "score": 78.95833333333333,
+      "reasons": [
+        "pack is short on vine plants",
+        "USDA PLANTS profile",
+        "garden pick",
+        "wildlife: bird-fruit (editorial estimate)",
+        "15 cleared Michigan voucher records"
+      ],
+      "dossier": true,
+      "slot": "UP/north reserve"
+    },
+    {
+      "name": "Carex scirpoidea",
+      "wcvpId": "230731",
+      "family": "Cyperaceae",
+      "role": "sedge",
+      "usda": { "status": "exact", "symbol": "CASC10" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 9,
+        "managed": 0,
+        "byBand": { "UP": 1, "north-LP": 4, "south-LP": 3 },
+        "datasets": 1
+      },
+      "score": 15.393856189774723,
+      "reasons": [
+        "pack is short on sedge plants",
+        "USDA PLANTS profile",
+        "9 cleared Michigan voucher records"
+      ],
+      "dossier": false,
+      "slot": "UP/north reserve"
+    },
+    {
+      "name": "Quercus alba",
+      "wcvpId": "171499",
+      "family": "Fagaceae",
+      "role": "tree",
+      "usda": { "status": "exact", "symbol": "QUAL" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 72,
+        "managed": 0,
+        "byBand": { "UP": 0, "north-LP": 1, "south-LP": 32 },
+        "datasets": 2
+      },
+      "score": 158,
+      "reasons": [
+        "USDA PLANTS profile",
+        "garden pick",
+        "on a Michigan native nursery list (wildtype-2026)",
+        "wildlife: host, bird-food (editorial estimate)",
+        "fills a gap: keystone-woody (+60; WCVP Quercus)",
+        "72 cleared Michigan voucher records"
+      ],
+      "dossier": true,
+      "gaps": ["keystone-woody"],
+      "slot": "general"
+    },
+    {
+      "name": "Quercus macrocarpa",
+      "wcvpId": "173817",
+      "family": "Fagaceae",
+      "role": "tree",
+      "usda": { "status": "exact", "symbol": "QUMA2" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 44,
+        "managed": 0,
+        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 21 },
+        "datasets": 1
+      },
+      "score": 158,
+      "reasons": [
+        "USDA PLANTS profile",
+        "garden pick",
+        "on a Michigan native nursery list (wildtype-2026)",
+        "wildlife: host, bird-food (editorial estimate)",
+        "fills a gap: keystone-woody (+60; WCVP Quercus)",
+        "44 cleared Michigan voucher records"
+      ],
+      "dossier": true,
+      "gaps": ["keystone-woody"],
+      "slot": "general"
+    },
+    {
+      "name": "Salix discolor",
+      "wcvpId": "2917979",
+      "family": "Salicaceae",
+      "role": "shrub",
+      "usda": { "status": "exact", "symbol": "SADI" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 48,
+        "managed": 0,
+        "byBand": { "UP": 0, "north-LP": 2, "south-LP": 16 },
+        "datasets": 2
+      },
+      "score": 158,
+      "reasons": [
+        "USDA PLANTS profile",
+        "garden pick",
+        "on a Michigan native nursery list (wildtype-2026)",
+        "wildlife: host, nectar (editorial estimate)",
+        "fills a gap: keystone-woody (+60; WCVP Salix)",
+        "48 cleared Michigan voucher records"
+      ],
+      "dossier": true,
+      "gaps": ["keystone-woody"],
+      "slot": "general"
+    },
+    {
+      "name": "Quercus bicolor",
+      "wcvpId": "171779",
+      "family": "Fagaceae",
+      "role": "tree",
+      "usda": { "status": "exact", "symbol": "QUBI" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 23,
+        "managed": 0,
+        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 11 },
+        "datasets": 1
+      },
+      "score": 157.16992500144232,
+      "reasons": [
+        "USDA PLANTS profile",
+        "garden pick",
+        "on a Michigan native nursery list (wildtype-2026)",
+        "wildlife: host, bird-food (editorial estimate)",
+        "fills a gap: keystone-woody (+60; WCVP Quercus)",
+        "23 cleared Michigan voucher records"
+      ],
+      "dossier": true,
+      "gaps": ["keystone-woody"],
+      "slot": "general"
     },
     {
       "name": "Rosa carolina",
@@ -316,32 +413,6 @@
         "wildlife: bird-fruit, nectar (editorial estimate)",
         "fills a gap: dry-shade (+40; dossier+usda traits)",
         "19 cleared Michigan voucher records"
-      ],
-      "dossier": true,
-      "gaps": ["dry-shade"],
-      "slot": "general"
-    },
-    {
-      "name": "Mitella diphylla",
-      "wcvpId": "2507087",
-      "family": "Saxifragaceae",
-      "role": "forb",
-      "usda": { "status": "exact", "symbol": "MIDI3" },
-      "supplierCount": null,
-      "vouchers": {
-        "total": 31,
-        "managed": 0,
-        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 4 },
-        "datasets": 3
-      },
-      "score": 134,
-      "reasons": [
-        "USDA PLANTS profile",
-        "garden pick",
-        "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: nectar (editorial estimate)",
-        "fills a gap: dry-shade (+40; dossier traits)",
-        "31 cleared Michigan voucher records"
       ],
       "dossier": true,
       "gaps": ["dry-shade"],
@@ -450,50 +521,25 @@
       "slot": "general"
     },
     {
-      "name": "Prunus virginiana",
-      "wcvpId": "2962364",
-      "family": "Rosaceae",
+      "name": "Cornus florida",
+      "wcvpId": "47363",
+      "family": "Cornaceae",
       "role": "tree",
-      "usda": { "status": "exact", "symbol": "PRVI" },
+      "usda": { "status": "exact", "symbol": "COFL2" },
       "supplierCount": null,
       "vouchers": {
-        "total": 51,
+        "total": 19,
         "managed": 0,
-        "byBand": { "UP": 1, "north-LP": 0, "south-LP": 12 },
-        "datasets": 2
+        "byBand": { "UP": 0, "north-LP": 1, "south-LP": 11 },
+        "datasets": 3
       },
-      "score": 102.88888888888889,
-      "reasons": [
-        "pack is short on tree plants",
-        "USDA PLANTS profile",
-        "garden pick",
-        "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: host, bird-fruit, nectar (editorial estimate)",
-        "51 cleared Michigan voucher records"
-      ],
-      "dossier": true,
-      "slot": "general"
-    },
-    {
-      "name": "Solidago caesia",
-      "wcvpId": "3101353",
-      "family": "Asteraceae",
-      "role": "forb",
-      "usda": { "status": "exact", "symbol": "SOCA4" },
-      "supplierCount": null,
-      "vouchers": {
-        "total": 17,
-        "managed": 0,
-        "byBand": { "UP": 0, "north-LP": 1, "south-LP": 4 },
-        "datasets": 2
-      },
-      "score": 96.33985000288462,
+      "score": 96.64385618977472,
       "reasons": [
         "USDA PLANTS profile",
         "garden pick",
         "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: nectar, host (editorial estimate)",
-        "17 cleared Michigan voucher records"
+        "wildlife: bird-fruit, nectar (editorial estimate)",
+        "19 cleared Michigan voucher records"
       ],
       "dossier": true,
       "slot": "general"
@@ -511,7 +557,7 @@
         "byBand": { "UP": 0, "north-LP": 0, "south-LP": 8 },
         "datasets": 1
       },
-      "score": 95.08830063421917,
+      "score": 94.39385618977472,
       "reasons": [
         "pack is short on grass plants",
         "USDA PLANTS profile",
@@ -519,30 +565,6 @@
         "on a Michigan native nursery list (wildtype-2026)",
         "wildlife: host (editorial estimate)",
         "19 cleared Michigan voucher records"
-      ],
-      "dossier": true,
-      "slot": "general"
-    },
-    {
-      "name": "Solidago rigida",
-      "wcvpId": "3101732",
-      "family": "Asteraceae",
-      "role": "forb",
-      "usda": { "status": "synonym", "symbol": "OLRIR" },
-      "supplierCount": null,
-      "vouchers": {
-        "total": 6,
-        "managed": 0,
-        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 4 },
-        "datasets": 1
-      },
-      "score": 93.61470984411521,
-      "reasons": [
-        "USDA PLANTS profile",
-        "garden pick",
-        "on a Michigan native nursery list (wildtype-2026)",
-        "wildlife: nectar, host (editorial estimate)",
-        "6 cleared Michigan voucher records"
       ],
       "dossier": true,
       "slot": "general"
@@ -560,7 +582,7 @@
         "byBand": { "UP": 0, "north-LP": 0, "south-LP": 4 },
         "datasets": 2
       },
-      "score": 93.28976832517107,
+      "score": 93.35921276961551,
       "reasons": [
         "pack is short on vine plants",
         "USDA PLANTS profile",
@@ -568,6 +590,30 @@
         "on a Michigan native nursery list (wildtype-2026)",
         "wildlife: nectar (editorial estimate)",
         "12 cleared Michigan voucher records"
+      ],
+      "dossier": true,
+      "slot": "general"
+    },
+    {
+      "name": "Celtis occidentalis",
+      "wcvpId": "2708380",
+      "family": "Cannabaceae",
+      "role": "tree",
+      "usda": { "status": "exact", "symbol": "CEOC" },
+      "supplierCount": null,
+      "vouchers": {
+        "total": 3,
+        "managed": 0,
+        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 0 },
+        "datasets": 2
+      },
+      "score": 92,
+      "reasons": [
+        "USDA PLANTS profile",
+        "garden pick",
+        "on a Michigan native nursery list (wildtype-2026)",
+        "wildlife: host, bird-fruit (editorial estimate)",
+        "3 cleared Michigan voucher records"
       ],
       "dossier": true,
       "slot": "general"
@@ -585,7 +631,7 @@
         "byBand": { "UP": 0, "north-LP": 0, "south-LP": 1 },
         "datasets": 1
       },
-      "score": 88.44444444444444,
+      "score": 87.75,
       "reasons": [
         "pack is short on grass plants",
         "USDA PLANTS profile",
@@ -598,80 +644,72 @@
       "slot": "general"
     },
     {
-      "name": "Celastrus scandens",
-      "wcvpId": "2707703",
-      "family": "Celastraceae",
-      "role": "vine",
-      "usda": { "status": "exact", "symbol": "CESC" },
+      "name": "Cystopteris tenuis",
+      "wcvpId": "3147388",
+      "family": "Aspleniaceae",
+      "role": "fern",
+      "usda": { "status": "exact", "symbol": "CYTE7" },
       "supplierCount": null,
       "vouchers": {
-        "total": 15,
+        "total": 9,
         "managed": 0,
-        "byBand": { "UP": 1, "north-LP": 1, "south-LP": 9 },
-        "datasets": 2
+        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 0 },
+        "datasets": 1
       },
-      "score": 78.88888888888889,
+      "score": 14.47718952310806,
       "reasons": [
-        "pack is short on vine plants",
+        "pack is short on fern plants",
         "USDA PLANTS profile",
-        "garden pick",
-        "wildlife: bird-fruit (editorial estimate)",
-        "15 cleared Michigan voucher records"
-      ],
-      "dossier": true,
-      "slot": "general"
-    },
-    {
-      "name": "Eleocharis tricostata",
-      "wcvpId": "242936",
-      "family": "Cyperaceae",
-      "role": "sedge",
-      "usda": { "status": "exact", "symbol": "ELTR5" },
-      "supplierCount": null,
-      "vouchers": {
-        "total": 2,
-        "managed": 0,
-        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 1 },
-        "datasets": 2
-      },
-      "score": 11.503258334775646,
-      "reasons": [
-        "pack is short on sedge plants",
-        "USDA PLANTS profile",
-        "2 cleared Michigan voucher records"
+        "9 cleared Michigan voucher records"
       ],
       "dossier": false,
       "slot": "general"
     },
     {
-      "name": "Carex oligocarpa",
-      "wcvpId": "229257",
-      "family": "Cyperaceae",
-      "role": "sedge",
-      "usda": { "status": "exact", "symbol": "CAOL2" },
+      "name": "Lycopodium lagopus",
+      "wcvpId": "3137957",
+      "family": "Lycopodiaceae",
+      "role": "fern",
+      "usda": { "status": "exact", "symbol": "LYLA5" },
       "supplierCount": null,
       "vouchers": {
-        "total": 1,
+        "total": 4,
         "managed": 0,
-        "byBand": { "UP": 0, "north-LP": 0, "south-LP": 1 },
-        "datasets": 1
+        "byBand": { "UP": 1, "north-LP": 0, "south-LP": 0 },
+        "datasets": 2
       },
-      "score": 10.333333333333334,
+      "score": 12.47718952310806,
       "reasons": [
-        "pack is short on sedge plants",
+        "pack is short on fern plants",
         "USDA PLANTS profile",
-        "1 cleared Michigan voucher records"
+        "4 cleared Michigan voucher records"
       ],
       "dossier": false,
       "slot": "general"
     }
   ],
   "holds": [],
-  "gapDossiersWanted": [],
+  "gapDossiersWanted": [
+    { "name": "Acer saccharum", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Salix myricoides", "gaps": ["keystone-woody"], "role": "shrub" },
+    { "name": "Vaccinium ovalifolium", "gaps": ["keystone-woody"], "role": "shrub" },
+    { "name": "Quercus prinoides", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Betula cordifolia", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Prunus pensylvanica", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Vaccinium oxycoccos", "gaps": ["keystone-woody"], "role": "shrub" },
+    { "name": "Salix cordata", "gaps": ["keystone-woody"], "role": "shrub" },
+    { "name": "Salix nigra", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Vaccinium vitis-idaea", "gaps": ["keystone-woody"], "role": "shrub" },
+    { "name": "Vaccinium cespitosum", "gaps": ["keystone-woody"], "role": "shrub" },
+    { "name": "Pinus resinosa", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Prunus umbellata", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Salix serissima", "gaps": ["keystone-woody"], "role": "tree" },
+    { "name": "Salix sericea", "gaps": ["keystone-woody"], "role": "shrub" }
+  ],
   "steering": {
-    "boosts": ["dry-shade", "salt-curb"],
+    "boosts": ["dry-shade", "salt-curb", "keystone-woody", "sunflowers"],
     "usdaLookups": 20,
-    "boosted": 11,
+    "boosted": 91,
     "gapEnrichSlots": 10
   }
 }
