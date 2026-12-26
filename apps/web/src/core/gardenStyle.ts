@@ -45,14 +45,14 @@ export const layouts: Record<string, Layout> = {
     ],
     surface: 'stones',
     width: 0.85,
-    woody: 0.08,
+    woody: 0,
     kept: [40, 80],
   },
   'mixed-planting': {
     masses: [
-      [0.17, 0.5, -0.14, 0.46],
+      [0.17, 0.5, 0.14, 0.46],
       [0.6, 0.17, -0.29, 0.13],
-      [0.86, 0.6, -0.11, 0.29],
+      [0.86, 0.6, 0.11, 0.29],
     ],
     walk: [
       [0.52, 0.4],
@@ -136,7 +136,7 @@ export const layouts: Record<string, Layout> = {
     ],
     surface: 'stones',
     width: 0.75,
-    woody: 0.1,
+    woody: 0,
     kept: [45, 85],
   },
   'wildlife-garden': {
@@ -168,7 +168,7 @@ export const layouts: Record<string, Layout> = {
       [0.7, 0.94],
     ],
     surface: 'gravel',
-    width: 2,
+    width: 2.55,
     woody: 0,
     kept: [45, 85],
   },
@@ -273,7 +273,10 @@ export function outline(
         ? rectPoly(x + r * w, z - ry, -2 * r * w, 2 * ry)
         : Array.from({ length: 24 }, (_, j): Vec2 => {
             const a = (j * Math.PI) / 12;
-            return [x + r * w * Math.cos(a), z + ry * Math.sin(a)];
+            return [
+              x + r * w * Math.cos(a) * (card.family === 'matrix' ? 1 + 0.12 * Math.sin(a * 3) : 1),
+              z + ry * Math.sin(a),
+            ];
           });
     const clipped = intersection(remaining, shapeOf(mass));
     if (hasHoles(clipped)) continue;
@@ -289,11 +292,44 @@ export function outline(
     remaining = difference(remaining, clipped);
   }
   if (!beds.length) return null;
+  const accents: Record<string, [string, number, number][]> = {
+    'courtyard-garden': [
+      ['stone-patio', 0.5, 0.47],
+      ['bench', 0.5, 0.55],
+    ],
+    'wildlife-garden': [
+      ['birdbath', 0.51, 0.49],
+      ['boulder', 0.58, 0.51],
+    ],
+    'gravel-garden': [
+      ['boulder', 0.26, 0.49],
+      ['boulder', 0.32, 0.52],
+      ['boulder', 0.2, 0.51],
+      ['boulder', 0.78, 0.73],
+    ],
+    'shade-garden': [['bench', 0.86, 0.49]],
+    'cottage-garden': [['birdbath', 0.5, 0.86]],
+    'mixed-planting': [['bench', 0.48, 0.74]],
+  };
+  const features: Project['objects'] = [];
+  let available = difference(free, union([route, ...beds.map((b) => shapeOf(b.polygon))]));
+  for (const [typeId, u, v] of accents[card.id] ?? []) {
+    const obj = {
+      id: prefix + 'feature-' + features.length,
+      typeId,
+      at: point([u, v]),
+      rotation: 0,
+    };
+    const footprint = shapeOf(objectFootprint(obj, ctx.objects?.[typeId]));
+    if (area(difference(footprint, available)) > 0.001) continue;
+    features.push(obj);
+    available = difference(available, footprint);
+  }
   const kept = Math.round(
     (100 * area(difference(free, union([route, ...beds.map((b) => shapeOf(b.polygon))])))) /
       area(free),
   );
-  return { beds, paths, kept, selected };
+  return { beds, paths, kept, selected, features };
 }
 export function proposeStyle(
   p: Project,
@@ -308,8 +344,8 @@ export function proposeStyle(
   if (!card || !base || !recipe || !Number.isSafeInteger(seed) || seed < 0) return null;
   const layout = outline(p, ctx, card, scope, seed);
   if (!layout) return null;
-  const { beds, paths, selected, kept } = layout;
-  const commands: Command[] = [];
+  const { beds, paths, selected, kept, features } = layout;
+  const commands: Command[] = features.map((object) => ({ type: 'placeObject', object }));
   if (selected) commands.push({ type: 'removeItem', id: selected.id });
   for (const bed of beds) commands.push({ type: 'addBed', bed });
   for (const path of paths)
@@ -334,8 +370,22 @@ export function proposeStyle(
     fractions: { ...base.fractions, matrix, woody, drifts: 1 - matrix - woody },
     matrixSpecies: [...new Set([...(card.roles.matrix ?? []), ...base.matrixSpecies])],
     pools: [
-      { ...base.pools[0]!, weight: 4, species: [...new Set(Object.values(card.roles).flat())] },
-      ...base.pools,
+      {
+        ...base.pools[0]!,
+        weight: 8,
+        species: [...new Set(Object.values(card.roles).flat())].filter(
+          (sid) => id !== 'woodland' || ctx.species[sid]?.unit !== 'shrub',
+        ),
+      },
+      ...base.pools.map((pool) => ({
+        ...pool,
+        species: pool.species.filter(
+          (sid) =>
+            ctx.species[sid]?.unit === 'plug' &&
+            card.family !== 'woods' &&
+            card.family !== 'mineral',
+        ),
+      })),
     ],
   };
   const g = p.planting;
@@ -348,9 +398,17 @@ export function proposeStyle(
       paths: [...g.paths, ...paths],
     },
   };
+  // Keep the engine's site checks and native fallback within the design lens.
+  const eligible = Object.entries(ctx.species).filter(
+    ([, s]) =>
+      s.regionNative &&
+      (card.family !== 'woods' || s.lightLevels?.some((l) => l !== 'full')) &&
+      (card.family !== 'mineral' || s.waterLevels?.includes('dry')),
+  );
+  const plantingContext = { ...ctx, species: Object.fromEntries(eligible) };
   const result = planStyle(
     draft,
-    ctx,
+    plantingContext,
     style,
     beds.map((b) => b.id),
     {
@@ -365,7 +423,7 @@ export function proposeStyle(
   commands.push(...result.cmds);
   return {
     commands,
-    note: `${card.name}: ${kept}% open ground kept · ${beds.length} new beds · ${paths.length ? recipe.surface + ' path' : 'no new path'}`,
+    note: `${card.name}: ${kept}% open ground kept · ${beds.length} new beds · ${paths.length ? (recipe.surface === 'stones' ? 'stepping stones' : 'gravel path') : 'no new path'}`,
     layout,
   };
 }

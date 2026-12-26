@@ -167,3 +167,7 @@ Ask your AI to show you around. Open Learn or How it works and take the 2-minute
 6. `care`: open Year one for the calendar.
 
 For a single feature, choose Show me in Learn. Never edit a personal garden to teach a lesson.
+
+## Try a style
+
+Use `preview_style` with `styleId`, `scope` (a bed ID or `yard` for open ground) and a nonnegative integer `seed`. Start at 1. The remote tool also needs `garden`. The browser asks for approval; file and remote previews do not save changes. Use the same style and seed in the editor to compare before applying. Reference-only styles cannot generate a plan. The catalogue in `/agents/commands.md` describes design targets, not measured site conditions.

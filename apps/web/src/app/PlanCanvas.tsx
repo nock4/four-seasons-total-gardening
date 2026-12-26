@@ -221,13 +221,13 @@ export function fitBounds(
   return x1 > x0 && y1 > y0 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : lot;
 }
 
-export function PlanCanvas({ month }: { month: number }) {
+export function PlanCanvas({ month, preview }: { month: number; preview?: Project }) {
   const st = useStore();
   const desk = useDesktop();
   const deskRef = useRef(desk);
   deskRef.current = desk;
   // while an AI reply is being previewed the plan shows the proposed version (read-only)
-  const fullProject = st.aiPreview?.project ?? st.session!.project;
+  const fullProject = preview ?? st.aiPreview?.project ?? st.session!.project;
   // Layers panel: hidden things are not drawn (nor picked); locked ones are drawn only
   const hiddenSet = useMemo(
     () => (desk ? expandLayerIds(fullProject, st.hidden) : new Set<string>()),
