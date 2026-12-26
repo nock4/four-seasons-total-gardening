@@ -28,5 +28,24 @@ for (const { id } of gardenStyles.filter((c) => c.preview))
     const g = r.project.planting;
     const plants = [...g.plants, ...g.matrix, ...g.woody, ...g.drifts, ...g.scatter];
     expect(plants.length).toBeGreaterThan(0);
+    expect(proposeStyle(p, ctx, id, 'yard', 13)?.layout.beds.map((b) => b.polygon)).not.toEqual(
+      beds.map((b) => b.polygon),
+    );
+    if (id === 'woodland' || id === 'shade-garden') {
+      for (const item of plants)
+        expect(
+          ctx.species[item.speciesId]?.lightLevels?.some((l) => l === 'shade' || l === 'part'),
+        ).toBe(true);
+      expect(
+        g.woody.filter((w) => ctx.species[w.speciesId]?.unit === 'tree').length,
+      ).toBeGreaterThanOrEqual(id === 'woodland' ? 2 : 1);
+    }
+    if (id === 'gravel-garden')
+      expect(plan.layout.gravel.reduce((n, h) => n + area(shapeOf(h.polygon)), 0)).toBeGreaterThan(
+        128,
+      );
+    if (id === 'meadow') expect(paths[0]?.kind).toBe('mown');
+    if (id === 'prairie-garden') expect(g.matrix[0]?.speciesId).toBe('switchgrass');
+    if (id === 'mixed-planting') expect(g.woody.length).toBeGreaterThan(4);
     for (const item of plants) expect(ctx.species[item.speciesId]?.regionNative).toBe(true);
   });

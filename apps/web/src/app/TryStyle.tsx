@@ -25,8 +25,17 @@ function Thumbnail({ p, card, scope }: { p: Project; card: GardenStyle; scope: s
       {p.planting.beds.map((h) => (
         <polygon key={h.id} points={h.polygon.join(' ')} fill="#939b73" />
       ))}
+      {layout?.gravel.map((h) => (
+        <polygon key={h.id} points={h.polygon.join(' ')} fill="#d0bda1" />
+      ))}
       {layout?.beds.map((h) => (
-        <polygon key={h.id} points={h.polygon.join(' ')} fill="#49664a" />
+        <polygon
+          key={h.id}
+          points={h.polygon.join(' ')}
+          fill={
+            card.id === 'meadow' ? '#849458' : card.id === 'prairie-garden' ? '#ab753e' : '#49664a'
+          }
+        />
       ))}
       {layout?.paths.map((q) => (
         <polyline
@@ -35,6 +44,26 @@ function Thumbnail({ p, card, scope }: { p: Project; card: GardenStyle; scope: s
           stroke="#fcf2dd"
           stroke-width={q.width}
           fill="none"
+        />
+      ))}
+      {layout?.crowns.map(({ at, radius }, i) => (
+        <circle
+          key={i}
+          cx={at[0]}
+          cy={at[1]}
+          r={radius}
+          fill="#86a16a"
+          stroke="#243d2a"
+          stroke-width={0.18}
+        />
+      ))}
+      {layout?.features.map((o) => (
+        <circle
+          key={o.id}
+          cx={o.at[0]}
+          cy={o.at[1]}
+          r={0.65}
+          fill={o.typeId === 'birdbath' ? '#477c90' : '#6c5441'}
         />
       ))}
       {p.site.existingTrees.map((t) => (
@@ -156,7 +185,10 @@ export function TryStyle() {
             )}
           </div>
           <footer>
-            <div aria-live="polite">{proposal.note}</div>
+            <div aria-live="polite">
+              {proposal.note}
+              {three && ' · Mature size'}
+            </div>
             <div class="style-actions">
               <button
                 onClick={() => {

@@ -1419,7 +1419,37 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   const material = mat(t.render.colour, 0.7);
   let obj: THREE.Object3D;
   if (t.id === 'bench') obj = slattedBench(width, depth, height);
-  else if (t.id === 'fence') {
+  else if (t.id === 'garden-arch') {
+    const frame = new THREE.Group();
+    const spring = height - width / 2;
+    for (const z of [-depth / 2, depth / 2]) {
+      for (const x of [-width / 2, width / 2]) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, spring, 0.1), material);
+        post.position.set(x, spring / 2, z);
+        frame.add(post);
+      }
+      const bow = new THREE.Mesh(
+        new THREE.TorusGeometry(width / 2, 0.065, 6, 20, Math.PI),
+        material,
+      );
+      bow.position.set(0, spring, z);
+      frame.add(bow);
+    }
+    obj = frame;
+  } else if (t.id === 'log-pile') {
+    const pile = new THREE.Group();
+    for (let row = 0; row < 3; row++)
+      for (let i = 0; i < 4 - row; i++) {
+        const log = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.115, 0.12, width - i * 0.06, 9),
+          material,
+        );
+        log.rotation.z = Math.PI / 2;
+        log.position.set(0, 0.12 + row * 0.21, (i - (3 - row) / 2) * 0.25);
+        pile.add(log);
+      }
+    obj = pile;
+  } else if (t.id === 'fence') {
     // posts, two rails and boards: reads as a fence and gives vines something to climb
     const g = new THREE.Group();
     const posts = Math.max(2, Math.round(width / 1.8) + 1);

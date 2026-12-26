@@ -87,7 +87,7 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
     scenery,
     snow: snow && st.season === 'winter',
     season: st.season,
-    age: st.age,
+    age: preview ? ('mature' as const) : st.age,
     quality,
     weeds: st.weeds3d,
   };

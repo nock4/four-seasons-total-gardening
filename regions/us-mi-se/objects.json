@@ -310,5 +310,111 @@
       "colour": "#9b7a52"
     },
     "blocksPlanting": true
+  },
+  {
+    "schema": "fstg.object-type",
+    "version": 1,
+    "id": "mown-path",
+    "name": "Mown path",
+    "category": "path",
+    "footprint": {
+      "shape": "rect",
+      "width": 4,
+      "depth": 0.9,
+      "height": 0.03
+    },
+    "params": [
+      {
+        "name": "length",
+        "kind": "number",
+        "default": 4,
+        "min": 0.5,
+        "max": 40
+      },
+      {
+        "name": "depth",
+        "kind": "number",
+        "default": 0.9,
+        "min": 0.4,
+        "max": 2.5
+      }
+    ],
+    "render": {
+      "primitive": "slab",
+      "colour": "#a6be75"
+    },
+    "blocksPlanting": true
+  },
+  {
+    "schema": "fstg.object-type",
+    "version": 1,
+    "id": "mulch-path",
+    "name": "Woodchip path",
+    "category": "path",
+    "footprint": {
+      "shape": "rect",
+      "width": 4,
+      "depth": 0.9,
+      "height": 0.03
+    },
+    "params": [
+      {
+        "name": "length",
+        "kind": "number",
+        "default": 4,
+        "min": 0.5,
+        "max": 40
+      },
+      {
+        "name": "depth",
+        "kind": "number",
+        "default": 0.9,
+        "min": 0.4,
+        "max": 2.5
+      }
+    ],
+    "render": {
+      "primitive": "slab",
+      "colour": "#996e46"
+    },
+    "blocksPlanting": true
+  },
+  {
+    "schema": "fstg.object-type",
+    "version": 1,
+    "id": "garden-arch",
+    "name": "Garden arch",
+    "category": "trellis",
+    "footprint": {
+      "shape": "rect",
+      "width": 1.6,
+      "depth": 0.45,
+      "height": 2.5
+    },
+    "params": [],
+    "render": {
+      "primitive": "box",
+      "colour": "#785037"
+    },
+    "blocksPlanting": true
+  },
+  {
+    "schema": "fstg.object-type",
+    "version": 1,
+    "id": "log-pile",
+    "name": "Log pile",
+    "category": "other",
+    "footprint": {
+      "shape": "rect",
+      "width": 2,
+      "depth": 1,
+      "height": 0.7
+    },
+    "params": [],
+    "render": {
+      "primitive": "box",
+      "colour": "#785037"
+    },
+    "blocksPlanting": true
   }
 ]

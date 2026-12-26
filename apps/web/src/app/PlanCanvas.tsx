@@ -327,7 +327,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         .length
     : 0;
   const keyShown =
-    !hand && key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
+    !preview && !hand && key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
   const keyOpen = keyShown && (keyPref ?? size.w >= 700);
 
   // size tracking
@@ -2384,7 +2384,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         </g>
         <g
           class="labels"
-          display={st.aiPreview ? 'none' : undefined}
+          display={preview || st.aiPreview ? 'none' : undefined}
           pointer-events="none"
           aria-hidden="true"
         >
@@ -2535,7 +2535,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         )}
         <NorthArrow w={size.w} />
       </svg>
-      {pl.drifts.length > 0 && st.tool === 'select' && (
+      {!preview && pl.drifts.length > 0 && st.tool === 'select' && (
         <button
           style={{
             position: 'absolute',
