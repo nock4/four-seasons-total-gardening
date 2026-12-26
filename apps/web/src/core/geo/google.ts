@@ -6,6 +6,7 @@ export const mapsKey = typeof __GOOGLE_MAPS_KEY__ === 'string' ? __GOOGLE_MAPS_K
 export type Position = { lat: number; lng: number };
 type Bounds = { north: number; south: number; east: number; west: number };
 interface Details {
+  addressComponents?: { types: string[]; longText: string }[];
   viewport?: { toJSON(): Bounds } | null;
   location?: { toJSON(): Position };
   fetchFields(options: { fields: string[] }): Promise<unknown>;
@@ -85,14 +86,21 @@ export interface Choice {
   pick: () => Promise<GoogleSpot>;
 }
 export interface GoogleSpot {
+  locality?: { county?: string; municipality?: string };
   placeId: string;
   origin: Position;
   viewport?: Bounds;
 }
 async function locate(placeId: string, place: Details): Promise<GoogleSpot> {
-  await place.fetchFields({ fields: ['location', 'viewport'] });
+  await place.fetchFields({ fields: ['location', 'viewport', 'addressComponents'] });
   if (!place.location) throw Error('No location');
-  return { placeId, origin: place.location.toJSON(), viewport: place.viewport?.toJSON() };
+  const part = (type: string) =>
+    place.addressComponents?.find((c) => c.types.includes(type))?.longText;
+  const locality =
+    part('administrative_area_level_1') === 'Michigan'
+      ? { county: part('administrative_area_level_2'), municipality: part('locality') }
+      : undefined;
+  return { locality, placeId, origin: place.location.toJSON(), viewport: place.viewport?.toJSON() };
 }
 export async function reopen(placeId: string) {
   const { Place } = await (await loadMaps()).importLibrary('places');

@@ -34,6 +34,7 @@ const shared: ToolName[] = [
   'get_observations',
   'get_design_review',
   'get_allowed_commands',
+  'list_programs',
   'list_plants',
   'find_swaps',
   'suggest_rhythms',
@@ -156,6 +157,7 @@ export function gardenServer(folder: string) {
       }
       if (
         name === 'get_yard_photo_brief' ||
+        name === 'list_programs' ||
         name === 'list_plants' ||
         name === 'get_allowed_commands'
       )

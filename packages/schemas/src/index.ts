@@ -6,6 +6,8 @@ import { Project } from './project';
 import { Species } from './species';
 import { Cultivated } from './cultivated';
 export * from './cultivated';
+import { Programs } from './programs';
+export * from './programs';
 import { PhotoCredits } from './photos';
 
 import { YardReply } from './yard';
@@ -56,6 +58,7 @@ export const SCHEMAS: Record<string, TSchema> = {
   'region-pack': RegionPack,
   'region-rule': RegionRule,
   'photo-credits': PhotoCredits,
+  programs: Programs,
 };
 
 export interface SchemaError {

@@ -147,6 +147,7 @@ export function matchesNumber(input: string, address: string) {
   return !wanted || wanted === number(address);
 }
 export interface Place {
+  locality?: { county?: string; municipality?: string };
   lat: number;
   lon: number;
   /** What the lookup called it (shown to pick from; never saved). */
@@ -183,7 +184,14 @@ export function parseGeocode(data: unknown, input = ''): Place[] {
           .filter(Boolean)
           .join(', ')
       : String(r.display_name ?? `${lat}, ${lon}`);
-    out.push({ lat, lon, label: label.slice(0, 200) });
+    out.push({
+      lat,
+      lon,
+      ...(a && /^(MI|Michigan)$/i.test(a.state)
+        ? { locality: { county: a.county, municipality: a.city || a.town || a.village } }
+        : {}),
+      label: label.slice(0, 200),
+    });
   }
   return out;
 }

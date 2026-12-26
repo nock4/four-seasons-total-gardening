@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "$id": "https://fstg.dev/schemas/programs.v1.json",
+  "title": "Michigan garden programs v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "programs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "fstg.programs",
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "type": "number"
+    },
+    "programs": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "operator",
+          "type",
+          "area",
+          "municipalities",
+          "features",
+          "amount",
+          "eligibility",
+          "tenure",
+          "requirements",
+          "apply",
+          "timing",
+          "status",
+          "evidence",
+          "checked",
+          "url",
+          "sources",
+          "anchor",
+          "audience",
+          "window",
+          "boundary"
+        ],
+        "properties": {
+          "id": {
+            "pattern": "^(user:)?[a-z0-9][a-z0-9._-]{0,63}$",
+            "description": "Lower-case id: letters, digits, dot, dash, underscore; max 64 chars. Plants a gardener added start with user:.",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "operator": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "type": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "area": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "counties": {
+            "type": "array",
+            "items": {
+              "pattern": "\\S",
+              "type": "string"
+            }
+          },
+          "municipalities": {
+            "type": "array",
+            "items": {
+              "pattern": "\\S",
+              "type": "string"
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "const": "rain",
+                  "type": "string"
+                },
+                {
+                  "const": "storm",
+                  "type": "string"
+                },
+                {
+                  "const": "tree",
+                  "type": "string"
+                },
+                {
+                  "const": "native",
+                  "type": "string"
+                },
+                {
+                  "const": "milkweed",
+                  "type": "string"
+                },
+                {
+                  "const": "pollinator",
+                  "type": "string"
+                },
+                {
+                  "const": "lawn",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "amount": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "eligibility": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "tenure": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "requirements": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "apply": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "timing": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "const": "active",
+                "type": "string"
+              },
+              {
+                "const": "upcoming",
+                "type": "string"
+              },
+              {
+                "const": "closed",
+                "type": "string"
+              },
+              {
+                "const": "unclear",
+                "type": "string"
+              }
+            ]
+          },
+          "through": {
+            "format": "date",
+            "type": "string"
+          },
+          "evidence": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "checked": {
+            "format": "date",
+            "type": "string"
+          },
+          "url": {
+            "pattern": "^https://[a-zA-Z0-9.-]+/[^\\s]*$",
+            "type": "string"
+          },
+          "sources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "id",
+                "url"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "url": {
+                  "pattern": "^https://[a-zA-Z0-9.-]+/[^\\s]*$",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "anchor": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "audience": {
+            "anyOf": [
+              {
+                "const": "general",
+                "type": "string"
+              },
+              {
+                "const": "organization",
+                "type": "string"
+              },
+              {
+                "const": "producer",
+                "type": "string"
+              },
+              {
+                "const": "municipality",
+                "type": "string"
+              }
+            ]
+          },
+          "window": {
+            "anyOf": [
+              {
+                "const": "future",
+                "type": "string"
+              },
+              {
+                "const": "listed",
+                "type": "string"
+              },
+              {
+                "const": "automatic",
+                "type": "string"
+              },
+              {
+                "const": "hold",
+                "type": "string"
+              }
+            ]
+          },
+          "boundary": {
+            "pattern": "\\S",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
