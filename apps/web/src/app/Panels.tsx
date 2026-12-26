@@ -1,3 +1,4 @@
+import { Warnings, placedCrops } from './Cultivated';
 import { usePhaseFilter } from './Phases';
 import { purchases } from '../core/phases';
 import { PrepShopping } from './Prep';
@@ -558,6 +559,9 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
               <span class="stat-l">plants</span>
             </div>
             <div>
+              {placedCrops(p).length > 0 && (
+                <small>Excludes non-native plants without prices.</small>
+              )}
               <span class="stat stat-cost">{costRange(t.cost.low, t.cost.high)}</span>
               <span class="stat-l">plant cost</span>
             </div>
@@ -667,6 +671,14 @@ export function Checks() {
   const infos = r.issues.filter((i) => i.severity === 'info');
   return (
     <section class="totals" aria-label="Things to check">
+      {placedCrops(p).map((c) => (
+        <div key={c.id} data-check-crop={c.id}>
+          <button class="link" onClick={() => setState({ infoId: c.id })}>
+            {c.commonName}
+          </button>
+          <Warnings c={c} />
+        </div>
+      ))}
       <button onClick={() => setState({ dialog: 'neighbour' })}>Good-neighbour kit</button>
       {p.site.photoSurvey?.estimated && (
         <div class="issue-group warning">

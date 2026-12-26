@@ -163,7 +163,10 @@ function applyOne(
     return fail(project, ctx, `invalid command: ${errs[0]!.path} ${errs[0]!.message}`);
   const p = batch ?? structuredClone(project);
   const exists = (id: string) => findItem(p, id) !== null;
-  const needSpecies = (id: string) => (ctx.species[id] ? null : `unknown species id "${id}"`);
+  const needSpecies = (id: string) =>
+    ctx.species[id] && (!ctx.cultivated?.[id] || p.options.includeNonNative)
+      ? null
+      : `unknown species id "${id}"`;
   const push = (c: Collection, item: AnyItem): Command[] => {
     getList(p, c).push(item);
     return [{ type: 'removeItem', id: item.id }];
@@ -172,6 +175,12 @@ function applyOne(
   let result: unknown;
 
   switch (cmd.type) {
+    case 'setNonNative': {
+      inverse = [{ type: 'setNonNative', enabled: p.options.includeNonNative ?? null }];
+      if (cmd.enabled === null) delete p.options.includeNonNative;
+      else p.options.includeNonNative = cmd.enabled;
+      break;
+    }
     case 'addBed':
       if (exists(cmd.bed.id)) return fail(project, ctx, `id "${cmd.bed.id}" already used`);
       inverse = push('planting.beds', cmd.bed as AnyItem);

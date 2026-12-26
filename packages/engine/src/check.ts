@@ -195,6 +195,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
       );
       continue;
     }
+    if (ctx.cultivated?.[id]) continue; // The placed-plant panel shows the sourced warnings.
     if (s.nativityStatus === 'us-native' || ctx.allowNonNative?.includes(id))
       I(
         'I_NOT_REGION_NATIVE',

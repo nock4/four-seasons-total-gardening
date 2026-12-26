@@ -1,3 +1,4 @@
+import { cultivated } from '@fstg/region-us-mi-se';
 import { proposeStyle } from '../../../apps/web/src/core/gardenStyle';
 import { basename } from 'node:path';
 import Ajv from 'ajv';
@@ -19,7 +20,7 @@ import { render } from './render';
 import { encodeLink } from '../../../apps/web/src/core/links';
 import { revisionOf } from '../../../apps/web/src/core/ai';
 
-const ctx = contextFromPack(species, rules, styles, objects, starters);
+const ctx = contextFromPack(species, rules, styles, objects, starters, cultivated);
 const data = { ctx, species, objectTypes: objects, styles, starters };
 const shared: ToolName[] = [
   'get_yard_photo_brief',

@@ -872,6 +872,31 @@
     },
     {
       "additionalProperties": false,
+      "description": "Change the garden’s cultivated plant preference.",
+      "type": "object",
+      "required": [
+        "type",
+        "enabled"
+      ],
+      "properties": {
+        "type": {
+          "const": "setNonNative",
+          "type": "string"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "additionalProperties": false,
       "description": "Replace one site fact (lot, house, utilities, sun zones, ...).",
       "type": "object",
       "required": [

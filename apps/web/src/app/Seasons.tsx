@@ -1,3 +1,5 @@
+import { placedCrops } from './Cultivated';
+import { cropStage } from '@fstg/schemas';
 import type { Project, Vec2 } from '@fstg/schemas';
 import { pointOnSurface, shapeOf } from '@fstg/engine';
 import { useMemo } from 'preact/hooks';
@@ -88,6 +90,13 @@ export function SeasonBar({
       </div>
       {!!month && (
         <div class="season-key" aria-live="polite" data-testid="month-legend">
+          {placedCrops(project)
+            .filter((c) => c.harvest)
+            .map((c) => (
+              <span key={c.id}>
+                {c.commonName}: {cropStage(c, month, 1)}
+              </span>
+            ))}
           <strong>{months[month - 1]}</strong>
           {(Object.keys(stateNames) as MonthState[]).map((state) => {
             const n = group(state).length;

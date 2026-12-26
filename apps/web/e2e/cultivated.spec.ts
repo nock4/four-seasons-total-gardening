@@ -1,0 +1,64 @@
+import { test, expect } from '@playwright/test';
+for (const width of [390, 1440])
+  test(`Kitchen crops and sources at ${width}`, async ({ page }) => {
+    page.setDefaultTimeout(6000);
+    const shot = async (name: string) => {
+      if (process.env.CROP_SHOTS) {
+        await page.evaluate(() => document.fonts.ready);
+        await page.screenshot({
+          path: `${process.env.CROP_SHOTS}/${name}-${width}.png`,
+          animations: 'disabled',
+        });
+      }
+    };
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.goto('/');
+    const click = (name: string) => page.getByRole('button', { name, exact: true }).click();
+    await click('Open a saved garden');
+    await page.getByRole('button', { name: /Blank garden/ }).click();
+    await click('Create garden');
+    await click('Try a style');
+    const modal = page.getByRole('dialog', { name: 'Try a style' });
+    const toggle = modal.getByLabel('Include non-native plants');
+    await expect(toggle).not.toBeChecked();
+    await page.getByTestId('try-kitchen-garden').click();
+    await expect(modal.getByText('Tomato', { exact: true })).toHaveCount(0);
+    await shot('off');
+    await toggle.check();
+    await expect(modal.locator('.crop-preview')).toContainText('Tomato');
+    await shot('on');
+    if (process.env.CROP_SHOTS) {
+      for (const id of ['herb-garden', 'formal', 'kitchen-garden']) {
+        await modal.getByRole('button', { name: 'Styles', exact: true }).click();
+        await page.getByTestId('try-' + id).click();
+        await expect(modal.locator('.crop-preview')).toBeVisible();
+        await shot(id);
+      }
+    }
+    await modal.getByRole('button', { name: 'Apply' }).click();
+    await page.getByRole('tab', { name: /Plants/ }).click();
+    await page.getByLabel('Plant category').selectOption('vegetable');
+    await page.getByLabel('Search plants').fill('Tomato');
+    const row = page.locator('[data-sid="solanum-lycopersicum"]');
+    await expect(row).toBeVisible();
+    await shot('picker');
+    await row.getByText('Not native', { exact: true }).click();
+    await expect(row.locator('details[open] a').first()).toHaveAttribute('href', /^https:/);
+    await row.getByText('Info', { exact: true }).click();
+    const card = page.locator('.crop-card');
+    await expect(card).toContainText('July');
+    await card.getByText('Not native', { exact: true }).click();
+    await expect(card.locator('details[open]')).toContainText('Checked 2026-12-26');
+    await shot('card');
+    await card.getByLabel('Close plant info').click();
+    await page.locator('.palette').getByLabel('Include non-native plants').uncheck();
+    await expect(row).toHaveCount(0);
+    await page
+      .locator('[title="Things to check in this plan"], [role=tab][aria-label^="Things to check"]')
+      .filter({ visible: true })
+      .first()
+      .click();
+    const retained = page.locator('[data-check-crop="solanum-lycopersicum"]');
+    await retained.getByText('Not native', { exact: true }).click();
+    await expect(retained.locator('details[open] a').first()).toBeVisible();
+  });

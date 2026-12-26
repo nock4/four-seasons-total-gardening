@@ -1,3 +1,5 @@
+import cropMap from './cultivatedStyles.json';
+const cropRoles: Record<string, string[]> = cropMap;
 import {
   area,
   conditionsAt,
@@ -175,13 +177,16 @@ export const layouts: Record<string, Layout> = {
     edge: true,
     width: 1.1,
   }),
-  'herb-garden': axial(pairs(panel(0.12, 0.07, 0.43, 0.365), panel(0.12, 0.44, 0.43, 0.735)), {
-    walk: [[0.5, 0.78]],
-    focal: 0.84,
-    cross: [0.4025],
-    edge: true,
-    kept: [43, 70],
-  }),
+  'herb-garden': axial(
+    [...rows(4, 0.07, 0.235, 0.07, 0.79, 0.035), ...rows(4, 0.265, 0.43, 0.07, 0.79, 0.035)],
+    {
+      walk: [[0.5, 0.78]],
+      focal: 0.84,
+      cross: [0.4025],
+      edge: true,
+      kept: [43, 70],
+    },
+  ),
   'cutting-garden': axial(
     pairs(
       panel(0.06, 0.06, 0.15, 0.94),
@@ -423,6 +428,20 @@ function obstacles(p: Project, ctx: EngineContext, scope: string) {
     ...g.scatter.flatMap((q) => q.points.map((v) => disk(v, 0.4))),
   ]);
 }
+const adaptations: Record<string, string> = {
+  topiary: 'formal',
+  espalier: 'dutch-garden',
+  'pleaching-and-pollarding': 'colonial-garden',
+  'american-garden': 'woodland',
+  'mediterranean-garden': 'gravel-garden',
+  'succulent-planting': 'gravel-garden',
+};
+export function styleAvailable(p: Project, c: GardenStyle) {
+  return c.preview || !!(p.options.includeNonNative && adaptations[c.id]);
+}
+function recipeFor(p: Project, id: string) {
+  return layouts[id] ?? (p.options.includeNonNative ? layouts[adaptations[id] ?? ''] : undefined);
+}
 export function outline(
   p: Project,
   ctx: EngineContext,
@@ -430,8 +449,8 @@ export function outline(
   scope: string,
   seed: number,
 ) {
-  const recipe = layouts[card.id];
-  if (!recipe || !card.preview || card.fidelity < 2) return null;
+  const recipe = recipeFor(p, card.id);
+  if (!recipe || !styleAvailable(p, card)) return null;
   const g = p.planting,
     s = p.site;
   const selected = g.beds.find((b) => b.id === scope);
@@ -821,7 +840,7 @@ export function proposeStyle(
 ) {
   const card = gardenStyles.find((c) => c.id === id);
   const base = ctx.styles?.['oudolf-meadow'];
-  const recipe = layouts[id];
+  const recipe = recipeFor(p, id);
   if (!card || !base || !recipe || !Number.isSafeInteger(seed) || seed < 0) return null;
   const layout = outline(p, ctx, card, scope, seed);
   if (!layout) return null;
@@ -860,6 +879,9 @@ export function proposeStyle(
       });
     }
   const shade = id === 'shade-garden' || id === 'woodland';
+  const crops = p.options.includeNonNative
+    ? (cropRoles[id] ?? []).filter((sid) => ctx.cultivated?.[sid])
+    : [];
   const palette = palettes[id];
   const [matrixSpecies, pool, scatterSpecies] = palette
     ? palette.map((list) => list.split(' ').filter(Boolean))
@@ -928,7 +950,21 @@ export function proposeStyle(
   };
   const ordered = ['axis', 'pattern', 'grid'].includes(card.family);
   const rhythm = ordered ? [...matrixSpecies!, ...pool!] : sweeps[id];
-  const generated = beds.flatMap((bed, i) => {
+  const generated = beds.flatMap<Command>((bed, i) => {
+    const crop = crops[i % crops.length];
+    if (crop) {
+      const t = ctx.cultivated![crop]!;
+      if (t.unit === 'tree' || t.unit === 'shrub') {
+        const at = bed.polygon.reduce<Vec2>(
+          (v, q) => [v[0] + q[0] / bed.polygon.length, v[1] + q[1] / bed.polygon.length],
+          [0, 0],
+        );
+        return [{ type: 'placePlant' as const, id: bed.id + '-specimen', at, speciesId: crop }];
+      }
+      return [
+        { type: 'drawDrift' as const, id: bed.id + '-crop', polygon: bed.polygon, speciesId: crop },
+      ];
+    }
     const dominant = rhythm?.[(ordered ? Math.floor(i / 2) : i) % rhythm.length];
     return planStyle(
       draft,

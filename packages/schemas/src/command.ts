@@ -190,6 +190,11 @@ export const SwapSpecies = Cmd(
   },
   'Swap species on the given items, or everywhere `from` is used.',
 );
+export const SetNonNative = Cmd(
+  'setNonNative',
+  { enabled: Type.Union([Type.Boolean(), Type.Null()]) },
+  'Change the garden’s cultivated plant preference.',
+);
 export const SetSiteFact = Cmd(
   'setSiteFact',
   { fact: Type.Union(SITE_FACTS.map((f) => Type.Literal(f))), value: Type.Unknown() },
@@ -308,6 +313,7 @@ export const Command = Type.Union(
     UpdateItem,
     ReorderItem,
     SwapSpecies,
+    SetNonNative,
     SetSiteFact,
     ApplyStyle,
     ApplyStarter,

@@ -1,3 +1,5 @@
+import { Inclusion, Warnings, CropCard } from './Cultivated';
+import { cultivated, cultivatedById } from '@fstg/region-us-mi-se';
 import { ShapeSwap } from './ShapeSwap';
 import { FormMark } from './FormMark';
 import { BuyLink, WhereToBuy } from './Buy';
@@ -216,6 +218,25 @@ export function Palette() {
   // order by the selected spot; badges follow a bed being dropped on or hovered
   const live = desk ? bedSpot(st.session?.project, st.dropBed ?? hoverBed) : null;
   const spot = live ?? selSpot;
+  const [category, chooseCategory] = useState('');
+  const include = st.session?.project.options.includeNonNative;
+  const crops =
+    include && !f.nativeOnly && !Object.values(f.wildlife).some(Boolean)
+      ? cultivated.filter(
+          (c) =>
+            (!category || category === c.category) &&
+            `${c.commonName} ${c.scientificName} ${c.id}`
+              .toLowerCase()
+              .includes(f.query.trim().toLowerCase()) &&
+            (f.light === 'any' || c.light.levels.includes(f.light)) &&
+            (f.water === 'any' || c.moisture?.includes(f.water)) &&
+            (f.soil === 'any' || c.soil.textures?.includes(f.soil)) &&
+            (!f.bloomMonth || c.bloom.months.includes(f.bloomMonth)) &&
+            (f.height === 'any' ||
+              (c.size.height >= HEIGHT_BANDS[f.height][0] &&
+                c.size.height < HEIGHT_BANDS[f.height][1])),
+        )
+      : [];
   const list = useMemo(() => searchPlants(allSpecies, f), [f, userPlantsRev]);
   // "Name a plant": typos, plurals and other names when the plain search finds nothing
   const named = useMemo(
@@ -238,6 +259,7 @@ export function Palette() {
     const lv = new Map(list.map((s) => [s.id, rank[plantFit(s, selSpot.cond).level]]));
     return own([...list].sort((a, b) => lv.get(a.id)! - lv.get(b.id)!));
   }, [list, selSpot?.cond.sunHours, selSpot?.cond.moisture, selSpot?.cond.texture, selSpot]);
+  const count = (include && category ? 0 : ordered.length) + crops.length;
   const active =
     (f.light !== 'any' ? 1 : 0) +
     (f.water !== 'any' ? 1 : 0) +
@@ -377,11 +399,28 @@ export function Palette() {
         </div>
       )}
       <p class="muted small" aria-live="polite">
-        {ordered.length} plant{ordered.length === 1 ? '' : 's'}
+        {count} plant{count === 1 ? '' : 's'}
         {spot ? `, best fits for ${spot.name} first` : ''}.
         {!spot && ' Select a bed to rank by fit.'}
       </p>
-      {named && <NameHelp query={f.query} res={named} onPick={(name) => set({ query: name })} />}
+      <Inclusion />
+      {include && (
+        <select
+          aria-label="Plant category"
+          value={category}
+          onChange={(e) => chooseCategory(e.currentTarget.value)}
+        >
+          <option value="">All categories</option>
+          {['vegetable', 'herb', 'fruit', 'ornamental'].map((v) => (
+            <option key={v} value={v}>
+              {v[0]!.toUpperCase() + v.slice(1)}s
+            </option>
+          ))}
+        </select>
+      )}
+      {!crops.length && named && (
+        <NameHelp query={f.query} res={named} onPick={(name) => set({ query: name })} />
+      )}
       {!named && (
         <button
           class="link add-own small"
@@ -392,93 +431,113 @@ export function Palette() {
         </button>
       )}
       <ul class="plant-list">
-        {ordered.map((s, idx) => {
-          const fit = fits?.get(s.id);
-          const head = isUserSpecies(s) && !isUserSpecies(ordered[idx - 1] ?? { id: '' });
-          return (
-            <Fragment key={s.id}>
-              {head && (
-                <li class="your-plants-head" data-testid="your-plants-head">
-                  Your plants
+        {(!include || !category) &&
+          ordered.map((s, idx) => {
+            const fit = fits?.get(s.id);
+            const head = isUserSpecies(s) && !isUserSpecies(ordered[idx - 1] ?? { id: '' });
+            return (
+              <Fragment key={s.id}>
+                {head && (
+                  <li class="your-plants-head" data-testid="your-plants-head">
+                    Your plants
+                  </li>
+                )}
+                <li
+                  data-user={isUserSpecies(s) ? '1' : undefined}
+                  class={`${st.plantId === s.id ? 'active' : ''}${desk ? ' draggable' : ''}`}
+                  data-sid={s.id}
+                  onPointerDown={desk ? (e) => startLibDrag(e, s.id) : undefined}
+                  title={desk ? `Drag ${s.commonName} onto a bed or drift` : undefined}
+                >
+                  {/* phones show the photo thumbnail too (bloom colour when there is none) */}
+                  <Thumb s={s} size={desk ? 40 : 48} />
+                  <div class="pl-names">
+                    <strong>
+                      <FormMark plant={s} /> {s.commonName}
+                    </strong>
+                    <em>{s.scientificName}</em>
+                    {desk ? (
+                      <span class="pl-chips">
+                        {s.light.levels.map((l) => (
+                          <span key={l} class={`chip-s sun-${l}`}>
+                            {LIGHT_LABEL[l]}
+                          </span>
+                        ))}
+                        <span class="chip-s">{fmtFtIn(s.size.height, st.units)}</span>
+                        {!s.nativity.regionNative && (
+                          <span class="tag warn">{s.nativity.label}</span>
+                        )}
+                      </span>
+                    ) : (
+                      <span class="pl-meta">
+                        {s.light.levels.map((l) => LIGHT_LABEL[l]).join(' / ')} ·{' '}
+                        {fmtFtIn(s.size.height, st.units)} tall
+                        {!s.nativity.regionNative && (
+                          <span class="tag warn"> {s.nativity.label}</span>
+                        )}
+                      </span>
+                    )}
+                    {lookAlike(s) && (
+                      <span class="pl-lookalike small" data-testid="lookalike">
+                        <span aria-hidden="true">⚠</span> {lookAlike(s)}
+                      </span>
+                    )}
+                    {fit && (
+                      <span class="fit-row">
+                        <button
+                          class="fit-btn"
+                          aria-expanded={openWhy === s.id}
+                          onClick={() => setOpenWhy(openWhy === s.id ? null : s.id)}
+                        >
+                          <FitBadge fit={fit} /> <span class="small why-link">why?</span>
+                        </button>
+                      </span>
+                    )}
+                    {fit && openWhy === s.id && (
+                      <ul class="why small">
+                        {fit.reasons.map((r) => (
+                          <li key={r}>{r}</li>
+                        ))}
+                        {fit.unknown.length > 0 && (
+                          <li>
+                            Not marked yet: {fit.unknown.join(', ')}. Mark zones in Site mode.
+                          </li>
+                        )}
+                      </ul>
+                    )}
+                  </div>
+                  <div class="pl-actions">
+                    <button class="ghost" onClick={() => setState({ infoId: s.id })}>
+                      Info<span class="sr-only"> about {s.commonName}</span>
+                    </button>
+                    <button
+                      class={desk ? 'ghost use-quiet' : 'primary'}
+                      onClick={() => usePlant(s.id)}
+                      aria-label={`Use ${s.commonName}`}
+                      aria-pressed={st.plantId === s.id}
+                    >
+                      {st.plantId === s.id ? 'In use' : 'Use'}
+                    </button>
+                  </div>
                 </li>
-              )}
-              <li
-                data-user={isUserSpecies(s) ? '1' : undefined}
-                class={`${st.plantId === s.id ? 'active' : ''}${desk ? ' draggable' : ''}`}
-                data-sid={s.id}
-                onPointerDown={desk ? (e) => startLibDrag(e, s.id) : undefined}
-                title={desk ? `Drag ${s.commonName} onto a bed or drift` : undefined}
-              >
-                {/* phones show the photo thumbnail too (bloom colour when there is none) */}
-                <Thumb s={s} size={desk ? 40 : 48} />
-                <div class="pl-names">
-                  <strong>
-                    <FormMark plant={s} /> {s.commonName}
-                  </strong>
-                  <em>{s.scientificName}</em>
-                  {desk ? (
-                    <span class="pl-chips">
-                      {s.light.levels.map((l) => (
-                        <span key={l} class={`chip-s sun-${l}`}>
-                          {LIGHT_LABEL[l]}
-                        </span>
-                      ))}
-                      <span class="chip-s">{fmtFtIn(s.size.height, st.units)}</span>
-                      {!s.nativity.regionNative && <span class="tag warn">{s.nativity.label}</span>}
-                    </span>
-                  ) : (
-                    <span class="pl-meta">
-                      {s.light.levels.map((l) => LIGHT_LABEL[l]).join(' / ')} ·{' '}
-                      {fmtFtIn(s.size.height, st.units)} tall
-                      {!s.nativity.regionNative && (
-                        <span class="tag warn"> {s.nativity.label}</span>
-                      )}
-                    </span>
-                  )}
-                  {lookAlike(s) && (
-                    <span class="pl-lookalike small" data-testid="lookalike">
-                      <span aria-hidden="true">⚠</span> {lookAlike(s)}
-                    </span>
-                  )}
-                  {fit && (
-                    <span class="fit-row">
-                      <button
-                        class="fit-btn"
-                        aria-expanded={openWhy === s.id}
-                        onClick={() => setOpenWhy(openWhy === s.id ? null : s.id)}
-                      >
-                        <FitBadge fit={fit} /> <span class="small why-link">why?</span>
-                      </button>
-                    </span>
-                  )}
-                  {fit && openWhy === s.id && (
-                    <ul class="why small">
-                      {fit.reasons.map((r) => (
-                        <li key={r}>{r}</li>
-                      ))}
-                      {fit.unknown.length > 0 && (
-                        <li>Not marked yet: {fit.unknown.join(', ')}. Mark zones in Site mode.</li>
-                      )}
-                    </ul>
-                  )}
-                </div>
-                <div class="pl-actions">
-                  <button class="ghost" onClick={() => setState({ infoId: s.id })}>
-                    Info<span class="sr-only"> about {s.commonName}</span>
-                  </button>
-                  <button
-                    class={desk ? 'ghost use-quiet' : 'primary'}
-                    onClick={() => usePlant(s.id)}
-                    aria-label={`Use ${s.commonName}`}
-                    aria-pressed={st.plantId === s.id}
-                  >
-                    {st.plantId === s.id ? 'In use' : 'Use'}
-                  </button>
-                </div>
-              </li>
-            </Fragment>
-          );
-        })}
+              </Fragment>
+            );
+          })}
+        {crops.map((c) => (
+          <li key={c.id} data-sid={c.id}>
+            <div class="pl-names">
+              <strong>{c.commonName}</strong>
+              <em>{c.scientificName}</em>
+              <Warnings c={c} />
+            </div>
+            <div class="pl-actions">
+              <button class="ghost" onClick={() => setState({ infoId: c.id })}>
+                Info
+              </button>
+              <button onClick={() => usePlant(c.id)}>Use</button>
+            </div>
+          </li>
+        ))}
       </ul>
     </section>
   );
@@ -589,6 +648,8 @@ export function InfoCard() {
   const s = st.infoId ? speciesById.get(st.infoId) : null;
   const spot = useFitSpot();
   const [allNames, setAllNames] = useState(false);
+  const crop = st.infoId ? cultivatedById.get(st.infoId) : null;
+  if (crop) return <CropCard c={crop} />;
   if (!s) return null;
   const fit = spot ? plantFit(s, spot.cond) : null;
   const u = st.units;

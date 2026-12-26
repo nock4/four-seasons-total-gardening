@@ -1,3 +1,5 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
+import { cropStage } from '@fstg/schemas';
 /**
  * The 3D view: renderer, orbit + walk cameras, picking, rebuilds. Loaded lazily so the
  * plan editor never downloads three.js / TreeGen until someone opens 3D.
@@ -391,7 +393,28 @@ export class Viewer {
     await new Promise((r) => setTimeout(r, 0));
     if (seq !== this.buildSeq || this.disposed) return;
     const t0 = performance.now();
-    const built = buildYard(p, this.opts.species, this.opts.objectTypes, {
+    // Borrow native mesh recipes only inside the renderer. Keep pick IDs and physical size.
+    const models = [...this.opts.species];
+    const g = p.planting;
+    const year = this.look.age === 'year2' ? 2 : this.look.age === 'year3' ? 3 : 1;
+    for (const id of new Set(
+      [...g.plants, ...g.woody, ...g.scatter, ...g.drifts, ...g.matrix].map((x) => x.speciesId),
+    )) {
+      const crop = cultivatedById.get(id);
+      if (!crop) continue;
+      const stage = cropStage(crop, MONTH[this.look.season], year);
+      if (stage === 'cleared' || stage === 'absent') continue;
+      const proxy =
+        this.opts.species.find((s) => s.form.kind === crop.form.kind) ??
+        this.opts.species.find((s) => s.form.unit === crop.form.unit);
+      if (proxy)
+        models.push({
+          ...proxy,
+          id,
+          size: { ...crop.size, height: crop.size.height * (stage === 'young' ? 0.35 : 1) },
+        });
+    }
+    const built = buildYard(p, models, this.opts.objectTypes, {
       createPlant: cachedPlant,
       field: this.field
         ? { seconds: this.breeze, warmth: this.gain, bearing: { value: this.direction } }

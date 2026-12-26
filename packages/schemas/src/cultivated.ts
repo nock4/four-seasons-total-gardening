@@ -90,6 +90,7 @@ export function cropStage(plant: Cultivated, m: number, year = 1) {
   if (plant.annual && year > 1) return 'cleared';
   const start = plant.sowing?.month;
   const harvest = plant.harvest;
+  if (harvest?.firstYears && year < harvest.firstYears[0]) return 'growing';
   if (harvest?.months.includes(m) || harvest?.fallMonths?.includes(m)) return 'harvest';
   if (!plant.annual || !start) return 'unknown';
   if (m < start) return 'absent';

@@ -1,3 +1,5 @@
+import { Warnings } from './Cultivated';
+import { cultivatedById } from '@fstg/region-us-mi-se';
 import { ShapeSwap } from './ShapeSwap';
 /**
  * Desktop Inspector (right panel), driven by the selection:
@@ -205,6 +207,17 @@ function ItemActions({ extra }: { extra?: preact.ComponentChildren }) {
 function PlantInspector({ id, sid, layer }: { id: string; sid: string; layer: PlantLayer }) {
   const st = useStore();
   const p = st.session!.project;
+  const crop = cultivatedById.get(sid);
+  if (crop)
+    return (
+      <>
+        <button class="link" onClick={() => setState({ infoId: sid })}>
+          {crop.commonName}
+        </button>
+        <Warnings c={crop} />
+        <ItemActions />
+      </>
+    );
   const s = speciesById.get(sid);
   const loc = locate(p, id);
   if (!s || !loc || !('item' in loc)) return null;

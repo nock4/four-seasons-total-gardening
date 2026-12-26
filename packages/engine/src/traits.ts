@@ -32,6 +32,7 @@ export interface SpeciesTraits {
 }
 
 export interface EngineContext {
+  cultivated?: Record<string, SpeciesTraits>;
   species: Record<string, SpeciesTraits>;
   rules: RegionRule[];
   /** Species ids allowed even though not region-native (still labelled). */
@@ -115,8 +116,27 @@ export function traitsFromUserPlant(u: UserPlant): SpeciesTraits {
 /** The context plus the project's own plants (the same object when it has none). */
 export function withUserPlants(
   ctx: EngineContext,
-  p: { userPlants?: UserPlant[] | undefined },
+  p: {
+    userPlants?: UserPlant[] | undefined;
+    options?: { includeNonNative?: boolean | undefined };
+    planting?: import('@fstg/schemas').Project['planting'];
+  },
 ): EngineContext {
+  // Resolve saved IDs even after opting out. Never put these in the base suggestion pool.
+  if (ctx.cultivated && p.planting) {
+    const { woody, plants, scatter, matrix, drifts } = p.planting;
+    const used = new Set(
+      [...woody, ...plants, ...scatter, ...matrix, ...drifts].map((x) => x.speciesId),
+    );
+    const included = p.options?.includeNonNative
+      ? ctx.cultivated
+      : Object.fromEntries(
+          [...used]
+            .filter((id) => Object.hasOwn(ctx.cultivated!, id))
+            .map((id) => [id, ctx.cultivated![id]!]),
+        );
+    if (Object.keys(included).length) ctx = { ...ctx, species: { ...ctx.species, ...included } };
+  }
   const up = p.userPlants;
   if (!up?.length) return ctx;
   const species = { ...ctx.species };
@@ -130,8 +150,38 @@ export function contextFromPack(
   styles: Style[] = [],
   objects: ObjectType[] = [],
   starters: Starter[] = [],
+  crops: readonly import('@fstg/schemas').Cultivated[] = [],
 ): EngineContext {
   return {
+    ...(crops.length
+      ? {
+          cultivated: Object.fromEntries(
+            crops.map((c) => [
+              c.id,
+              {
+                id: c.id,
+                commonName: c.commonName,
+                unit: c.form.unit,
+                spacing: c.size.spacing,
+                spread: c.size.spread,
+                height: c.size.height,
+                maxHeight: c.size.maxHeight ?? c.size.height,
+                costLow: 0,
+                costHigh: 0,
+                lightLevels: c.light.levels,
+                minSunHours: c.light.minSunHours,
+                waterLevels: c.moisture ?? [],
+                textures: c.soil.textures ?? [],
+                bloomMonths: c.bloom.months,
+                regionNative: false,
+                nativityStatus: 'introduced',
+                nativityLabel: c.nativity.label,
+                toxic: c.toxic.toxic,
+              } satisfies SpeciesTraits,
+            ]),
+          ),
+        }
+      : {}),
     species: Object.fromEntries(species.map((s) => [s.id, traitsFromSpecies(s)])),
     rules,
     styles: Object.fromEntries(styles.map((s) => [s.id, s])),

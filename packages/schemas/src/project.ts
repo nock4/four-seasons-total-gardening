@@ -237,6 +237,7 @@ export const Project = Obj(
       Obj({ id: Id, beds: Type.Array(Id), maxHeight: Type.Optional(NonNegMetres) }),
     ),
     options: Obj({
+      includeNonNative: Type.Optional(Type.Boolean()),
       bulbTrios: Type.Boolean({ description: 'Each bulb point is planted as a trio of 3' }),
     }),
     site: Site,
