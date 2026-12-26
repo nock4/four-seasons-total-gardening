@@ -678,7 +678,7 @@ export function proposeStyle(
   commands.push(...result.cmds);
   return {
     commands,
-    note: `${card.name}: ${kept}% open ground kept · ${beds.length} new beds · ${paths.length ? (recipe.surface === 'mown' ? 'mown path' : recipe.surface === 'mulch' ? 'woodchip path' : recipe.surface === 'stones' ? 'stepping stones' : layout.gravel.length ? 'gravel ground' : 'gravel path') : 'no new path'}`,
+    note: `${card.name}: ${kept}% open ground kept · ${beds.length} new bed${beds.length === 1 ? '' : 's'} · ${paths.length ? (recipe.surface === 'mown' ? 'mown path' : recipe.surface === 'mulch' ? 'woodchip path' : recipe.surface === 'stones' ? 'stepping stones' : layout.gravel.length ? 'gravel ground' : 'gravel path') : 'no new path'}`,
     layout,
   };
 }

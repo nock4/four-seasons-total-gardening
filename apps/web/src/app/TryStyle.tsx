@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, useLayoutEffect } from 'preact/hooks';
 import { gardenStyles } from '@fstg/region-us-mi-se';
-import { bbox } from '@fstg/engine';
+import { bbox, objectFootprint } from '@fstg/engine';
 import type { GardenStyle, Project } from '@fstg/schemas';
 import { outline, proposeStyle } from '../core/gardenStyle';
 import { previewCommands } from '../core/ai';
@@ -11,6 +11,18 @@ import { PlanCanvas } from './PlanCanvas';
 import { lazy, Suspense } from 'preact/compat';
 import './tryStyle.css';
 const Scene = lazy(async () => ({ default: (await import('./View3D')).View3D }));
+const looks: Record<string, string> = {
+  'cottage-garden': 'Packed, informal flower beds along the walk.',
+  'courtyard-garden': 'A paved sitting area enclosed by fences and low flower beds.',
+  'gravel-garden': 'Small islands of plants and boulders in pale gravel.',
+  meadow: 'Grasses and wildflowers in one loose sweep, with a mown path.',
+  'mixed-planting': 'A deep border with shrubs at the back and flowers and grasses in front.',
+  'new-perennial-planting': 'Broad waves of flowers and grasses repeat along a gravel path.',
+  'prairie-garden': 'Tall native grasses and flowers that stand through winter.',
+  'shade-garden': 'Ferns and leafy plants under trees.',
+  'wildlife-garden': 'Berry bushes and wildflowers around a birdbath and a pile of logs.',
+  woodland: 'A walk through layered trees and shrubs.',
+};
 const families = [...new Set(gardenStyles.map((c) => c.family))].sort();
 function Thumbnail({ p, card, scope }: { p: Project; card: GardenStyle; scope: string }) {
   const layout = useMemo(() => outline(p, ctx, card, scope, 1), [p, card, scope]);
@@ -57,15 +69,24 @@ function Thumbnail({ p, card, scope }: { p: Project; card: GardenStyle; scope: s
           stroke-width={0.18}
         />
       ))}
-      {layout?.features.map((o) => (
-        <circle
-          key={o.id}
-          cx={o.at[0]}
-          cy={o.at[1]}
-          r={0.65}
-          fill={o.typeId === 'birdbath' ? '#477c90' : '#6c5441'}
-        />
-      ))}
+      {layout?.features.map((o) =>
+        o.typeId === 'fence' ? (
+          <polygon
+            key={o.id}
+            points={objectFootprint(o, ctx.objects?.[o.typeId]).join(' ')}
+            stroke="#6c5441"
+            stroke-width={0.24}
+          />
+        ) : (
+          <circle
+            key={o.id}
+            cx={o.at[0]}
+            cy={o.at[1]}
+            r={0.65}
+            fill={o.typeId === 'birdbath' ? '#477c90' : '#6c5441'}
+          />
+        ),
+      )}
       {p.site.existingTrees.map((t) => (
         <circle key={t.id} cx={t.at[0]} cy={t.at[1]} r={t.crownDiameter / 2} fill="#6b844d" />
       ))}
@@ -77,6 +98,7 @@ export function TryStyle() {
     p = st.session!.project;
   const [family, filter] = useState('');
   const [card, pick] = useState<GardenStyle>();
+  const [last, remember] = useState<string>();
   const [seed, reseed] = useState(1);
   const [current, compare] = useState(false);
   const [three, view] = useState(false);
@@ -105,6 +127,7 @@ export function TryStyle() {
         {card ? (
           <button
             onClick={() => {
+              remember(card.id);
               pick(undefined);
               compare(false);
               view(false);
@@ -118,11 +141,11 @@ export function TryStyle() {
         {!card && (
           <>
             <select
-              aria-label="Family"
+              aria-label="Style group"
               value={family}
               onChange={(e) => filter(e.currentTarget.value)}
             >
-              <option value="">All families</option>
+              <option value="">All styles</option>
               {families.map((f) => (
                 <option key={f} value={f}>
                   {f}
@@ -164,10 +187,19 @@ export function TryStyle() {
             .filter((c) => !family || c.family === family)
             .sort((a, b) => Number(b.preview) - Number(a.preview))
             .map((c) => (
-              <button key={c.id} data-testid={`try-${c.id}`} onClick={() => pick(c)}>
-                {c.preview && <Thumbnail p={p} card={c} scope={scope} />}
+              <button
+                key={c.id}
+                aria-current={last === c.id ? 'true' : undefined}
+                data-testid={`try-${c.id}`}
+                onClick={() => pick(c)}
+              >
+                {c.preview ? (
+                  <Thumbnail p={p} card={c} scope={scope} />
+                ) : (
+                  <span class="style-placeholder" aria-hidden="true" />
+                )}
                 <strong>{c.name}</strong>
-                <small>{c.preview ? c.note : 'Reference only'}</small>
+                <small>{c.preview ? looks[c.id] : 'Preview not ready'}</small>
               </button>
             ))}
         </div>
@@ -188,6 +220,7 @@ export function TryStyle() {
             <div aria-live="polite">
               {proposal.note}
               {three && ' · Mature size'}
+              <small class="style-note">Michigan native plants only.</small>
             </div>
             <div class="style-actions">
               <button
@@ -223,7 +256,7 @@ export function TryStyle() {
           <h2>{card.name}</h2>
           <p>{card.description}</p>
           <p>{card.note}</p>
-          {card.preview ? 'Not enough suitable open ground here.' : 'Reference only'}
+          {card.preview ? 'Not enough suitable open ground here.' : 'Preview not ready'}
         </article>
       )}
     </dialog>
