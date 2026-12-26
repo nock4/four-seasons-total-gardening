@@ -10,6 +10,7 @@ import { fields, type FieldLight, type Patch } from './field';
  * for instanced plants) so the app can open plant cards and nudge items.
  */
 import { meadowPlant } from './meadow';
+import { gardenMesh, type GardenRecipe } from './gardenForms';
 import { habitFor, specimen } from './habits';
 import { cutout, detailBatch } from './plantDetail';
 import { MONTH } from './look';
@@ -89,6 +90,7 @@ export interface ExtraModels {
 
 export interface BuildOptions {
   /** Reuse a mesh recipe without changing selection or inventory IDs. */
+  garden?: ReadonlyMap<string, GardenRecipe>;
   specimenIds?: ReadonlyMap<string, string>;
   field?: FieldLight;
   createPlant: PlantFactory;
@@ -741,23 +743,30 @@ export function buildYard(
   let carpets = 0;
   let vines = 0;
 
-  const proto = (s: Species, height: number, diameter?: number): Proto => {
-    const woody = isWoody(s);
-    const shape = growth(s, age);
+  const proto = (s: Species, height: number, diameter?: number, recipe?: GardenRecipe): Proto => {
+    const woody = !recipe && isWoody(s);
+    const shape = growth(s, recipe?.annual ? 'mature' : age);
+    if (recipe) {
+      height = diameter ? height : shape.height;
+      if (recipe.form === 'runner') height = Math.min(0.55, height);
+      if (recipe.form === 'espalier') height = Math.min(2.4, height);
+    }
     const spread = diameter ?? shape.width;
     const shoots = diameter === undefined ? shape.shoots : 1;
-    const key = `${s.id}@${height}:${spread}`;
+    const key = `${s.id}@${height}:${spread}:${recipe?.form}`;
     const hit = protos.get(key);
     if (hit) return hit;
     const model = opts.specimenIds?.get(s.id);
-    const plant = specimen(
-      model ? { ...s, id: model } : s,
-      MONTH[season],
-      height * seasonLook(s, season).height,
-      spread,
-      false,
-      shoots,
-    );
+    const plant = recipe
+      ? gardenMesh(recipe, MONTH[season], height, spread)
+      : specimen(
+          model ? { ...s, id: model } : s,
+          MONTH[season],
+          height * seasonLook(s, season).height,
+          spread,
+          false,
+          shoots,
+        );
     if (plant) {
       const distant = woody
         ? specimen(s, MONTH[season], height, spread, true, shoots)!
@@ -898,11 +907,27 @@ export function buildYard(
     diameter?: number,
     rim?: number,
   ) => {
-    const p = proto(s, height, diameter);
+    const garden = opts.garden?.get(s.id);
+    const recipe: GardenRecipe | undefined =
+      info.itemId.includes('-clip-') && diameter
+        ? {
+            form: 'hedge',
+            annual: false,
+            young: false,
+            harvest: false,
+            bloom: false,
+            evergreen: true,
+          }
+        : garden?.form === 'orchard' && info.itemId.endsWith('-espalier')
+          ? { ...garden, form: 'espalier' }
+          : garden;
+    const fixed =
+      recipe && ['hedge', 'cone', 'espalier', 'trellis', 'arbour', 'tomato'].includes(recipe.form);
+    const p = proto(s, height, diameter, recipe);
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
-    const rot = rng.next() * Math.PI * 2;
+    const rot = fixed ? 0 : rng.next() * Math.PI * 2;
     // A bare stalk no longer shades the footprint of its summer leaves.
     const dormant = opts.field && season === 'winter' && !seasonLook(s, season).leaf;
     const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : dormant ? 0.15 : 0.5));
@@ -910,7 +935,7 @@ export function buildYard(
       new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(at[0], 0.023, at[1]),
     );
     drawn++;
-    if (!isWoody(s)) {
+    if (recipe || !isWoody(s)) {
       let b = batches.get(p);
       if (!b) batches.set(p, (b = { mats: [], picks: [] }));
       tmpQ.setFromAxisAngle(up, rot);
@@ -926,7 +951,7 @@ export function buildYard(
           : bergamot
             ? sc * rng.range(0.81, 1.13)
             : sc;
-      if (p.detail && !isCarpetSpecies(s))
+      if (!fixed && p.detail && !isCarpetSpecies(s))
         tmpQ.multiply(
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(1, 0, 0),
@@ -943,17 +968,19 @@ export function buildYard(
           tmpQ,
           new THREE.Vector3(
             width,
-            rim !== undefined
-              ? rng.range(0.75, 1) * (1 - 0.22 * rim)
-              : emergent
-                ? rng.range(0.64, 1)
-                : cone
-                  ? rng.range(0.81, 0.99)
-                  : p.detail
-                    ? rng.range(0.82, 1)
-                    : isCarpetSpecies(s)
-                      ? 0.5 + 0.5 * sc
-                      : sc,
+            fixed
+              ? 1
+              : rim !== undefined
+                ? rng.range(0.75, 1) * (1 - 0.22 * rim)
+                : emergent
+                  ? rng.range(0.64, 1)
+                  : cone
+                    ? rng.range(0.81, 0.99)
+                    : p.detail
+                      ? rng.range(0.82, 1)
+                      : isCarpetSpecies(s)
+                        ? 0.5 + 0.5 * sc
+                        : sc,
             width,
           ),
         ),
@@ -1264,16 +1291,11 @@ export function buildYard(
     ) {
       const size = pl.crownDiameter;
       const h = Math.min(s.size.height, size * 0.78);
-      const block = new THREE.Mesh(
-        new THREE.BoxGeometry(size, h, size),
-        mat(season === 'winter' && !s.form.evergreen ? '#766452' : '#365833', 0.85),
-      );
-      block.position.set(pl.at[0], h / 2, pl.at[1]);
-      block.castShadow = block.receiveShadow = true;
-      group.add(pick(block, info));
+      const diameter = Math.min(size, growth(s, age).width);
+      plantAt(s, pl.at, Math.min(h, diameter * 0.78), hashString(pl.id), info, diameter);
       continue;
     }
-    if (s.form.kind === 'vine') {
+    if (s.form.kind === 'vine' && !opts.garden?.has(s.id)) {
       const near = supports
         .map(({ o, t }) => ({ o, t: t!, d: Math.hypot(o.at[0] - pl.at[0], o.at[1] - pl.at[1]) }))
         .filter((x) => x.d < Math.max(2.5, objectSize(x.o, x.t).width / 2 + 1))

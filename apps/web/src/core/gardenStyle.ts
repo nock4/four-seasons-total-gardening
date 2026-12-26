@@ -959,6 +959,25 @@ export function proposeStyle(
     if (id === 'kitchen-garden' && !p.options.includeNonNative)
       return plantRows(ctx, id, bed, i, true);
     if (p.options.includeNonNative && rowStyles.has(id)) return plantRows(ctx, id, bed, i);
+    if ((id === 'formal' || id === 'topiary') && crops.length >= 2) {
+      // Repeat clipped pairs across the axis instead of putting a full-sized tree in one quadrant.
+      const [x, y, r, b] = bbox(bed.polygon);
+      const patch = shapeOf(bed.polygon);
+      const marks = id === 'formal' ? [0.5] : [0.24, 0.5, 0.76];
+      return marks.flatMap<Command>((f, j) => {
+        const at: Vec2 = [(x + r) / 2, y + (b - y) * f];
+        const speciesId = crops[j % 2]!;
+        const radius = ctx.cultivated![speciesId]!.spacing / 2;
+        if (
+          area(difference(disk(at, radius), patch)) > 0.001 ||
+          layout.clips.some(
+            (c) => Math.hypot(c.at[0] - at[0], c.at[1] - at[1]) < radius + c.diameter / 2,
+          )
+        )
+          return [];
+        return [{ type: 'placePlant', at, speciesId, id: `${bed.id}-trim-${j}` }];
+      });
+    }
     const crop = crops[i % crops.length];
     if (crop) {
       const t = ctx.cultivated![crop]!;
@@ -967,7 +986,14 @@ export function proposeStyle(
           (v, q) => [v[0] + q[0] / bed.polygon.length, v[1] + q[1] / bed.polygon.length],
           [0, 0],
         );
-        return [{ type: 'placePlant' as const, id: bed.id + '-specimen', at, speciesId: crop }];
+        return [
+          {
+            type: 'placePlant' as const,
+            id: bed.id + (id === 'espalier' ? '-espalier' : '-specimen'),
+            at,
+            speciesId: crop,
+          },
+        ];
       }
       return [
         { type: 'drawDrift' as const, id: bed.id + '-crop', polygon: bed.polygon, speciesId: crop },

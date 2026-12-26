@@ -33,5 +33,6 @@ it('models a single tomato planting, not a recurring harvest', () => {
     'cleared',
   ]);
   expect(cropStage(tomato, 7, 2)).toBe('cleared');
+  expect(cropStage({ ...tomato, sowing: null, harvest: null }, 1)).toBe('cleared');
   expect(check(Cultivated, { ...tomato, cost: 0 })).not.toHaveLength(0);
 });
