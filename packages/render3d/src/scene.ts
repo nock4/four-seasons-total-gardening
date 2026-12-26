@@ -1141,7 +1141,11 @@ export function buildYard(
     const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
     const crowns = isCarpetSpecies(s);
     if (crowns) carpets++;
-    samplePositions(m.polygon, spacing, crowns ? CARPET_MAX[q.name] : q.maxPerMatrix, seed)
+    // A full bed of flowers or ferns otherwise gets a handful of specimens
+    // spread across the whole yard. Keep explicit caller limits intact.
+    const limit =
+      opts.maxPerMatrix ?? (m.id.includes('try-') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
+    samplePositions(m.polygon, spacing, crowns ? CARPET_MAX[q.name] : limit, seed)
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
   }
@@ -1408,8 +1412,8 @@ export function objectSize(o: Project['objects'][number], t: ObjectType) {
   const num = (k: string) =>
     typeof o.params?.[k] === 'number' ? (o.params[k] as number) : undefined;
   return {
-    width: num('length') ?? num('width') ?? t.footprint.width,
-    depth: num('depth') ?? t.footprint.depth,
+    width: num('diameter') ?? num('length') ?? num('width') ?? t.footprint.width,
+    depth: num('diameter') ?? num('depth') ?? t.footprint.depth,
     height: num('height') ?? t.footprint.height,
   };
 }
@@ -1419,7 +1423,54 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   const material = mat(t.render.colour, 0.7);
   let obj: THREE.Object3D;
   if (t.id === 'bench') obj = slattedBench(width, depth, height);
-  else if (t.id === 'fence') {
+  else if (t.id === 'birdbath') {
+    const bath = new THREE.Group();
+    const pedestal = new THREE.Mesh(
+      new THREE.CylinderGeometry(width * 0.12, width * 0.2, height * 0.78, 16),
+      material,
+    );
+    pedestal.position.y = height * 0.39;
+    const bowl = new THREE.Mesh(
+      new THREE.CylinderGeometry(width * 0.5, width * 0.28, height * 0.22, 32),
+      material,
+    );
+    bowl.position.y = height * 0.89;
+    const water = new THREE.Mesh(new THREE.CircleGeometry(width * 0.45, 32), mat('#5095ae', 0.22));
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = height + 0.003;
+    bath.add(pedestal, bowl, water);
+    obj = bath;
+  } else if (t.id === 'garden-arch') {
+    const frame = new THREE.Group();
+    const spring = height - width / 2;
+    for (const z of [-depth / 2, depth / 2]) {
+      for (const x of [-width / 2, width / 2]) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, spring, 0.1), material);
+        post.position.set(x, spring / 2, z);
+        frame.add(post);
+      }
+      const bow = new THREE.Mesh(
+        new THREE.TorusGeometry(width / 2, 0.065, 6, 20, Math.PI),
+        material,
+      );
+      bow.position.set(0, spring, z);
+      frame.add(bow);
+    }
+    obj = frame;
+  } else if (t.id === 'log-pile') {
+    const pile = new THREE.Group();
+    for (let row = 0; row < 3; row++)
+      for (let i = 0; i < 4 - row; i++) {
+        const log = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.115, 0.12, width - i * 0.06, 9),
+          material,
+        );
+        log.rotation.z = Math.PI / 2;
+        log.position.set(0, 0.12 + row * 0.21, (i - (3 - row) / 2) * 0.25);
+        pile.add(log);
+      }
+    obj = pile;
+  } else if (t.id === 'fence') {
     // posts, two rails and boards: reads as a fence and gives vines something to climb
     const g = new THREE.Group();
     const posts = Math.max(2, Math.round(width / 1.8) + 1);

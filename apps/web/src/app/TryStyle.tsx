@@ -1,0 +1,264 @@
+import { useMemo, useRef, useState, useLayoutEffect } from 'preact/hooks';
+import { gardenStyles } from '@fstg/region-us-mi-se';
+import { bbox, objectFootprint } from '@fstg/engine';
+import type { GardenStyle, Project } from '@fstg/schemas';
+import { outline, proposeStyle } from '../core/gardenStyle';
+import { previewCommands } from '../core/ai';
+import { publicPlants } from '../core/agentCatalog';
+import { safetyLines } from '../core/safetyLines';
+import { ctx, run, setState, useStore } from './store';
+import { PlanCanvas } from './PlanCanvas';
+import { lazy, Suspense } from 'preact/compat';
+import './tryStyle.css';
+const Scene = lazy(async () => ({ default: (await import('./View3D')).View3D }));
+const looks: Record<string, string> = {
+  'cottage-garden': 'Packed, informal flower beds along the walk.',
+  'courtyard-garden': 'A paved sitting area enclosed by fences and low flower beds.',
+  'gravel-garden': 'Small islands of plants and boulders in pale gravel.',
+  meadow: 'Grasses and wildflowers in one loose sweep, with a mown path.',
+  'mixed-planting': 'A deep border with shrubs at the back and flowers and grasses in front.',
+  'new-perennial-planting': 'Broad waves of flowers and grasses repeat along a gravel path.',
+  'prairie-garden': 'Tall native grasses and flowers that stand through winter.',
+  'shade-garden': 'Ferns and leafy plants under trees.',
+  'wildlife-garden': 'Berry bushes and wildflowers around a birdbath and a pile of logs.',
+  woodland: 'A walk through layered trees and shrubs.',
+};
+const families = [...new Set(gardenStyles.map((c) => c.family))].sort();
+function Thumbnail({ p, card, scope }: { p: Project; card: GardenStyle; scope: string }) {
+  const layout = useMemo(() => outline(p, ctx, card, scope, 1), [p, card, scope]);
+  const [x, y, r, b] = bbox(p.site.lot);
+  return (
+    <svg aria-hidden="true" viewBox={`${x} ${y} ${r - x} ${b - y}`}>
+      <polygon fill="#d6dcb9" points={p.site.lot.join(' ')} />
+      {p.site.house && <polygon fill="#75695b" points={p.site.house.footprint.join(' ')} />}
+      {p.site.hardscape.map((h) => (
+        <polygon key={h.id} points={h.polygon.join(' ')} fill="#ab9b88" />
+      ))}
+      {p.planting.beds.map((h) => (
+        <polygon key={h.id} points={h.polygon.join(' ')} fill="#939b73" />
+      ))}
+      {layout?.gravel.map((h) => (
+        <polygon key={h.id} points={h.polygon.join(' ')} fill="#d0bda1" />
+      ))}
+      {layout?.beds.map((h) => (
+        <polygon
+          key={h.id}
+          points={h.polygon.join(' ')}
+          fill={
+            card.id === 'meadow' ? '#849458' : card.id === 'prairie-garden' ? '#ab753e' : '#49664a'
+          }
+        />
+      ))}
+      {layout?.paths.map((q) => (
+        <polyline
+          key={q.id}
+          points={q.line.join(' ')}
+          stroke="#fcf2dd"
+          stroke-width={q.width}
+          fill="none"
+        />
+      ))}
+      {layout?.crowns.map(({ at, radius }, i) => (
+        <circle
+          key={i}
+          cx={at[0]}
+          cy={at[1]}
+          r={radius}
+          fill="#86a16a"
+          stroke="#243d2a"
+          stroke-width={0.18}
+        />
+      ))}
+      {layout?.features.map((o) =>
+        o.typeId === 'fence' ? (
+          <polygon
+            key={o.id}
+            points={objectFootprint(o, ctx.objects?.[o.typeId]).join(' ')}
+            stroke="#6c5441"
+            stroke-width={0.24}
+          />
+        ) : (
+          <circle
+            key={o.id}
+            cx={o.at[0]}
+            cy={o.at[1]}
+            r={0.65}
+            fill={o.typeId === 'birdbath' ? '#477c90' : '#6c5441'}
+          />
+        ),
+      )}
+      {p.site.existingTrees.map((t) => (
+        <circle key={t.id} cx={t.at[0]} cy={t.at[1]} r={t.crownDiameter / 2} fill="#6b844d" />
+      ))}
+    </svg>
+  );
+}
+export function TryStyle() {
+  const st = useStore(),
+    p = st.session!.project;
+  const [family, filter] = useState('');
+  const [card, pick] = useState<GardenStyle>();
+  const [last, remember] = useState<string>();
+  const [seed, reseed] = useState(1);
+  const [current, compare] = useState(false);
+  const [three, view] = useState(false);
+  const [scope, select] = useState(p.planting.beds.find((b) => b.id === st.selected)?.id ?? 'yard');
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = () => setState({ dialog: null });
+  useLayoutEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+  const proposal = useMemo(() => {
+    if (!card?.preview) return null;
+    const plan = proposeStyle(p, ctx, card.id, scope, seed);
+    if (!plan) return null;
+    const after = previewCommands(p, plan.commands, ctx);
+    if (!after) return null;
+    const g = after.project.planting;
+    const ids = new Set(
+      [...g.drifts, ...g.woody, ...g.matrix, ...g.plants, ...g.scatter].map((i) => i.speciesId),
+    );
+    return { ...plan, after, warnings: safetyLines(publicPlants().filter((s) => ids.has(s.id))) };
+  }, [p, scope, seed, card]);
+  const project = current ? p : (proposal?.after.project ?? p);
+  return (
+    <dialog class="try-style" ref={dialog} aria-label="Try a style" onCancel={close}>
+      <header>
+        {card ? (
+          <button
+            onClick={() => {
+              remember(card.id);
+              pick(undefined);
+              compare(false);
+              view(false);
+            }}
+          >
+            Styles
+          </button>
+        ) : (
+          <h2>Try a style</h2>
+        )}
+        {!card && (
+          <>
+            <select
+              aria-label="Style group"
+              value={family}
+              onChange={(e) => filter(e.currentTarget.value)}
+            >
+              <option value="">All styles</option>
+              {families.map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+            </select>
+            {p.planting.beds.length > 0 && (
+              <select
+                aria-label="Area"
+                value={scope}
+                onChange={(e) => select(e.currentTarget.value)}
+              >
+                <option value="yard">Open yard</option>
+                {p.planting.beds.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.label ?? b.id}
+                  </option>
+                ))}
+              </select>
+            )}
+          </>
+        )}
+        {proposal && (
+          <>
+            <button aria-pressed={current} onClick={() => compare(true)}>
+              Current
+            </button>
+            <button aria-pressed={!current} onClick={() => compare(false)}>
+              Style
+            </button>
+            <button onClick={() => view(!three)}>{three ? 'Plan' : '3D'}</button>
+          </>
+        )}
+        <button onClick={close}>Cancel</button>
+      </header>
+      {!card ? (
+        <div class="style-grid">
+          {gardenStyles
+            .filter((c) => !family || c.family === family)
+            .sort((a, b) => Number(b.preview) - Number(a.preview))
+            .map((c) => (
+              <button
+                key={c.id}
+                aria-current={last === c.id ? 'true' : undefined}
+                data-testid={`try-${c.id}`}
+                onClick={() => pick(c)}
+              >
+                {c.preview ? (
+                  <Thumbnail p={p} card={c} scope={scope} />
+                ) : (
+                  <span class="style-placeholder" aria-hidden="true" />
+                )}
+                <strong>{c.name}</strong>
+                <small>{c.preview ? looks[c.id] : 'Preview not ready'}</small>
+              </button>
+            ))}
+        </div>
+      ) : proposal ? (
+        <>
+          <div class="stage style-stage" data-seed={seed}>
+            {three ? (
+              <Suspense fallback="Loading 3D…">
+                <Scene preview={project} />
+              </Suspense>
+            ) : (
+              <div inert style={{ position: 'absolute', inset: 0 }}>
+                <PlanCanvas month={7} preview={project} />
+              </div>
+            )}
+          </div>
+          <footer>
+            <div aria-live="polite">
+              {proposal.note}
+              {three && ' · Mature size'}
+              <small class="style-note">Michigan native plants only.</small>
+            </div>
+            <div class="style-actions">
+              <button
+                onClick={() => {
+                  reseed(seed + 1);
+                  compare(false);
+                }}
+              >
+                Regenerate
+              </button>
+              <button
+                class="primary"
+                disabled={current}
+                onClick={() => {
+                  if (run(proposal.commands, card.name)) {
+                    setState({ selected: null, fitRev: st.fitRev + 1 });
+                    close();
+                  }
+                }}
+              >
+                Apply
+              </button>
+            </div>
+            <div class="style-warnings">
+              {proposal.warnings.map((w) => (
+                <div key={w}>{w}</div>
+              ))}
+            </div>
+          </footer>
+        </>
+      ) : (
+        <article>
+          <h2>{card.name}</h2>
+          <p>{card.description}</p>
+          <p>{card.note}</p>
+          {card.preview ? 'Not enough suitable open ground here.' : 'Preview not ready'}
+        </article>
+      )}
+    </dialog>
+  );
+}

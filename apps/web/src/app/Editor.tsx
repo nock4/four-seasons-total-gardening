@@ -11,6 +11,7 @@ import { loadBackdropImage, pruneBackdropImages } from '../core/storage';
 import { AerialDialog, migrateUnderlay } from './Backdrop';
 import { parseLen, toDisplay } from '../core/units';
 import { LIGHT_DEFAULT_HOURS, LIGHT_LABEL } from '../core/plants';
+import { TryStyle } from './TryStyle';
 import { PlanCanvas } from './PlanCanvas';
 import { SeasonBar } from './Seasons';
 import { RhythmCompare } from './RhythmCompare';
@@ -93,7 +94,7 @@ const PLANT_TOOLS_UI: ToolId[] = ['select', 'bed', 'drift', 'matrix', 'scatter',
 const BEGINNER_TOOLS: ToolId[] = ['select', 'plant', 'drift', 'bed'];
 
 const Side = deferred(() => import('./Side').then((m) => m.Side));
-const View3D = deferred(() => import('./View3D').then((m) => m.View3D), 'Loading 3D…');
+const View3D = deferred(() => import('./View3D').then((m) => () => <m.View3D />), 'Loading 3D…');
 
 function GardenTitle({ name }: { name: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -138,6 +139,7 @@ export function Editor() {
   // keyboard shortcuts (a layout effect, so they work from the first frame after a reload)
   useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (getState().dialog === 'try-style') return;
       if (getState().dialog === 'side') {
         if (e.key === 'Escape') setState({ dialog: null });
         return;
@@ -432,6 +434,16 @@ export function Editor() {
             </button>
             {menu && (
               <div class="menu" role="menu">
+                <button
+                  role="menuitem"
+                  disabled={!!st.aiPreview}
+                  onClick={() => {
+                    setMenu(false);
+                    setState({ dialog: 'try-style' });
+                  }}
+                >
+                  Try a style
+                </button>
                 <button
                   role="menuitem"
                   data-testid="menu-save-copy"
@@ -944,6 +956,7 @@ export function Editor() {
       {st.dialog === 'aerial' && <AerialDialog />}
       {st.dialog === 'yardPhotos' && <YardPhotos onClose={() => setState({ dialog: null })} />}
       {st.dialog === 'restyle' && <RestyleDialog />}
+      {st.dialog === 'try-style' && <TryStyle />}
       {st.dialog === 'export' && <ExportDialog />}
       {st.dialog === 'learn' && <Learn />}
       {(st.dialog === 'help' || st.dialog === 'connector') && (
@@ -1018,6 +1031,9 @@ function EmptyHint() {
           ✕
         </button>
       )}
+      <button class="link" onClick={() => setState({ dialog: 'try-style' })}>
+        Try a style
+      </button>{' '}
       <strong>{tracing ? 'Trace your yard.' : 'Nothing planted yet.'}</strong>{' '}
       {tracing
         ? desk

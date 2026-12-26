@@ -1,0 +1,72 @@
+import { expect, it } from 'vitest';
+import { area, contextFromPack, executeAll, intersection, shapeOf } from '@fstg/engine';
+import { species, objects, styles, starters, rules, gardenStyles } from '@fstg/region-us-mi-se';
+import { layouts, outline, proposeStyle } from '../src/core/gardenStyle';
+import { newProject, rectPoly } from '../src/core/projectFile';
+const ctx = contextFromPack(species, rules, styles, objects, starters);
+it('places a single deep border, a shaded retreat and visible garden features', () => {
+  const yard = newProject({ id: 'open', name: 'Open', width: 15.24, depth: 36.576, seed: 1 });
+  const draw = (id: string) =>
+    outline(
+      yard,
+      ctx,
+      gardenStyles.find((c) => c.id === id)!,
+      'yard',
+      1,
+    )!;
+  const border = draw('mixed-planting');
+  expect(border.beds).toHaveLength(1);
+  expect(border.crowns.every((c) => c.at[0] > 7.62)).toBe(true);
+  expect(border.crowns.some((c) => ctx.species[c.speciesId]?.unit === 'tree')).toBe(true);
+  const shade = draw('shade-garden');
+  expect(shade.crowns.length).toBeGreaterThan(7);
+  expect(shade.kept).toBeLessThan(25);
+  expect(shade.paths[0]!.line.every((q) => q[1] < 8)).toBe(true);
+  expect(draw('courtyard-garden').features.filter((o) => o.typeId === 'fence')).toHaveLength(3);
+  expect(draw('wildlife-garden').features.map((o) => o.typeId)).toEqual(['birdbath', 'log-pile']);
+});
+const p = newProject({ id: 'sample', name: 'Sample', width: 18, depth: 22, seed: 4 });
+p.site.house = {
+  footprint: rectPoly(4, 0, 10, 6),
+  doors: [{ id: 'door', at: [9, 6] }],
+  windows: [],
+};
+p.site.hardscape = [{ id: 'drive', kind: 'drive', polygon: rectPoly(16, 0, 2, 22) }];
+for (const { id } of gardenStyles.filter((c) => c.preview))
+  it(id, () => {
+    const plan = proposeStyle(p, ctx, id, 'yard', 12)!;
+    expect(plan).toBeTruthy();
+    expect(proposeStyle(p, ctx, id, 'yard', 12)).toEqual(plan);
+    const { beds, kept, paths } = plan.layout;
+    expect(paths[0]?.line[0]).toEqual([9, 6]);
+    expect(kept).toBeGreaterThanOrEqual(layouts[id]!.kept[0]);
+    expect(kept).toBeLessThanOrEqual(layouts[id]!.kept[1]);
+    for (const bed of beds)
+      for (const poly of [p.site.house!.footprint, p.site.hardscape[0]!.polygon])
+        expect(area(intersection(shapeOf(poly), shapeOf(bed.polygon)))).toBe(0);
+    const r = executeAll(p, plan.commands, ctx);
+    if (!r.ok) throw Error(r.error);
+    const g = r.project.planting;
+    const plants = [...g.plants, ...g.matrix, ...g.woody, ...g.drifts, ...g.scatter];
+    expect(plants.length).toBeGreaterThan(0);
+    expect(proposeStyle(p, ctx, id, 'yard', 13)?.layout.beds.map((b) => b.polygon)).not.toEqual(
+      beds.map((b) => b.polygon),
+    );
+    if (id === 'woodland' || id === 'shade-garden') {
+      for (const item of plants)
+        expect(
+          ctx.species[item.speciesId]?.lightLevels?.some((l) => l === 'shade' || l === 'part'),
+        ).toBe(true);
+      expect(
+        g.woody.filter((w) => ctx.species[w.speciesId]?.unit === 'tree').length,
+      ).toBeGreaterThanOrEqual(id === 'woodland' ? 2 : 1);
+    }
+    if (id === 'gravel-garden')
+      expect(plan.layout.gravel.reduce((n, h) => n + area(shapeOf(h.polygon)), 0)).toBeGreaterThan(
+        128,
+      );
+    if (id === 'meadow') expect(paths[0]?.kind).toBe('mown');
+    if (id === 'prairie-garden') expect(g.matrix[0]?.speciesId).toBe('switchgrass');
+    if (id === 'mixed-planting') expect(g.woody.length).toBeGreaterThan(4);
+    for (const item of plants) expect(ctx.species[item.speciesId]?.regionNative).toBe(true);
+  });

@@ -1,3 +1,4 @@
+import { proposeStyle } from '../../../apps/web/src/core/gardenStyle';
 import { basename } from 'node:path';
 import Ajv from 'ajv';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
@@ -35,6 +36,7 @@ const shared: ToolName[] = [
   'list_plants',
   'find_swaps',
   'suggest_rhythms',
+  'preview_style',
   'make_proposal_link',
   'get_plan_image',
 ];
@@ -159,6 +161,22 @@ export function gardenServer(folder: string) {
         return response(await invoke(name, args));
       if (!current) return response({ error: 'Open a garden first.' });
       const { session, path } = current;
+      if (name === 'preview_style') {
+        if (
+          typeof args.styleId !== 'string' ||
+          typeof args.scope !== 'string' ||
+          typeof args.seed !== 'number'
+        )
+          return response({ error: 'Check style, scope and seed.' });
+        const plan = proposeStyle(session.project, ctx, args.styleId, args.scope, args.seed);
+        const after = plan && previewCommands(session.project, plan.commands, ctx);
+        if (!after) return response({ error: 'Cannot preview this style. No file written.' });
+        return response({
+          note: plan.note,
+          diff: diffPlans(session, after, species, ctx),
+          image: render(after, ctx),
+        });
+      }
       if (name === 'save_as') {
         files.save(
           String(args.path),

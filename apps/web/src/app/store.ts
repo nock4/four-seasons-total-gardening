@@ -167,6 +167,7 @@ export interface State {
   sideMonth?: number;
   profileCut?: import('../core/profile').Cut | undefined;
   dialog:
+    | 'try-style'
     | 'side'
     | 'drive-save'
     | 'drive-open'

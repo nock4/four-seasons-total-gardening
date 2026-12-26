@@ -26,3 +26,7 @@ export const photoCredits = photoCreditsJson as unknown as PhotoCredits;
 
 export const pack = { manifest, species, styles, rules, objects, starters };
 export default pack;
+
+import catalogue from './garden-styles.json';
+import type { GardenStyle } from '@fstg/schemas';
+export const gardenStyles = catalogue.cards as unknown as GardenStyle[];

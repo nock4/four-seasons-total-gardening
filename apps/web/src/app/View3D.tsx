@@ -65,7 +65,7 @@ function deviceQuality(): QualityName {
   });
 }
 
-export function View3D() {
+export function View3D({ preview }: { preview?: import('@fstg/schemas').Project } = {}) {
   const st = useStore();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewer = useRef<Viewer | null>(null);
@@ -81,13 +81,13 @@ export function View3D() {
   const [padOpen, setPadOpen] = useState(true);
   const narrow = window.innerWidth < 821;
   const touch = narrow || matchMedia('(pointer: coarse)').matches;
-  const project = st.session!.project;
+  const project = preview ?? st.aiPreview?.project ?? st.session!.project;
   const quality: QualityName = st.quality === 'auto' ? deviceQuality() : st.quality;
   const look = {
     scenery,
     snow: snow && st.season === 'winter',
     season: st.season,
-    age: st.age,
+    age: preview ? ('mature' as const) : st.age,
     quality,
     weeds: st.weeds3d,
   };
@@ -163,6 +163,7 @@ export function View3D() {
   }, [st.selected, project, status]);
 
   function onPick(p: PickInfo | null) {
+    if (preview || st.aiPreview) return;
     if (!p || p.kind === 'lot') return setState({ selected: null });
     if (p.kind === 'plant' && p.speciesId) setState({ selected: p.itemId, infoId: p.speciesId });
     else setState({ selected: p.itemId });

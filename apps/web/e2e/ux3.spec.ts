@@ -38,7 +38,11 @@ const toPage = async (page: Page, w: Vec2) => {
   await settlePlan(page);
   return page.evaluate((w) => (window as Any).__fstgPlan.toPage(w), w) as Promise<Vec2>;
 };
-const undo = (page: Page) => page.keyboard.press(`${MOD}+z`);
+const undo = async (page: Page) => {
+  // Leave field editing before sending the project-level undo shortcut.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.keyboard.press(`${MOD}+z`);
+};
 
 function watch(page: Page) {
   const errors: string[] = [];
@@ -224,6 +228,8 @@ for (const vp of [
         )
         .toBe(count0 + 7);
       expect(await lastLabel(page)).toBe('Set plant count');
+      // Hover alone does not move keyboard focus out of the number input.
+      await count.blur();
       await page.locator('svg.plan').hover({ position: { x: 5, y: 5 } });
       await undo(page);
       expect(

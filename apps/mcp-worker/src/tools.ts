@@ -1,3 +1,4 @@
+import { proposeStyle } from '../../web/src/core/gardenStyle';
 import { yardBrief } from '../../web/src/core/ai';
 import { Validator, type Schema } from '@cfworker/json-schema';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
@@ -72,6 +73,11 @@ function tool(name: string, description: string, inputSchema = object({}), card 
   };
 }
 export const definitions = [
+  tool(
+    'preview_style',
+    'Preview native beds on a supplied garden. Ask the gardener to try this style and seed in the editor. Never apply.',
+    object({ garden, ...schema('preview_style').properties }),
+  ),
   tool('get_lessons', 'Read the garden guide and lessons.'),
   tool('how_to_use', 'Read privacy and preview instructions.'),
   tool('list_starters', 'Browse regional starter gardens.'),
@@ -467,6 +473,14 @@ export async function invoke(
     }
   }
   const { garden, ...input } = a;
+  if (name === 'preview_style') {
+    const base = await read(garden);
+    const plan = proposeStyle(base, ctx, String(a.styleId), String(a.scope), Number(a.seed));
+    if (!plan) throw Error('No room for this style.');
+    const after = previewCommands(base, plan.commands, ctx);
+    if (!after) throw Error('Cannot preview style.');
+    return { note: plan.note, ...summary(after), ...draw(after) };
+  }
   if (['get_checks', 'get_design_review', 'render_plan'].includes(name)) {
     const s = openSession(await read(garden), ctx);
     if (name === 'get_design_review') return { ...summary(s), review: designReview(s, ctx) };

@@ -221,13 +221,13 @@ export function fitBounds(
   return x1 > x0 && y1 > y0 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : lot;
 }
 
-export function PlanCanvas({ month }: { month: number }) {
+export function PlanCanvas({ month, preview }: { month: number; preview?: Project }) {
   const st = useStore();
   const desk = useDesktop();
   const deskRef = useRef(desk);
   deskRef.current = desk;
   // while an AI reply is being previewed the plan shows the proposed version (read-only)
-  const fullProject = st.aiPreview?.project ?? st.session!.project;
+  const fullProject = preview ?? st.aiPreview?.project ?? st.session!.project;
   // Layers panel: hidden things are not drawn (nor picked); locked ones are drawn only
   const hiddenSet = useMemo(
     () => (desk ? expandLayerIds(fullProject, st.hidden) : new Set<string>()),
@@ -327,7 +327,7 @@ export function PlanCanvas({ month }: { month: number }) {
         .length
     : 0;
   const keyShown =
-    !hand && key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
+    !preview && !hand && key.length > 0 && st.tool === 'select' && !desk && !st.aiPreview?.example;
   const keyOpen = keyShown && (keyPref ?? size.w >= 700);
 
   // size tracking
@@ -2157,6 +2157,16 @@ export function PlanCanvas({ month }: { month: number }) {
                         <circle cx="-3" cy="-5" r="1.6" />
                         <circle cx="4" cy="-7" r="1.6" />
                       </g>
+                    ) : preview && !bulb ? (
+                      <circle
+                        key={i}
+                        cx={q[0]}
+                        cy={q[1]}
+                        r={r * 1.35}
+                        fill={kc(s.speciesId)}
+                        stroke={ke(s.speciesId)}
+                        stroke-width={px(0.8)}
+                      />
                     ) : bulb ? (
                       <g key={i} class="dot" fill={kc(s.speciesId)} stroke={ke(s.speciesId)}>
                         <circle cx={q[0]} cy={q[1] - r * 1.1} r={r} stroke-width={px(0.7)} />
@@ -2384,7 +2394,7 @@ export function PlanCanvas({ month }: { month: number }) {
         </g>
         <g
           class="labels"
-          display={st.aiPreview ? 'none' : undefined}
+          display={preview || st.aiPreview ? 'none' : undefined}
           pointer-events="none"
           aria-hidden="true"
         >
@@ -2535,7 +2545,7 @@ export function PlanCanvas({ month }: { month: number }) {
         )}
         <NorthArrow w={size.w} />
       </svg>
-      {pl.drifts.length > 0 && st.tool === 'select' && (
+      {!preview && pl.drifts.length > 0 && st.tool === 'select' && (
         <button
           style={{
             position: 'absolute',
