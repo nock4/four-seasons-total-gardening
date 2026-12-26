@@ -1251,6 +1251,25 @@ export function buildYard(
     const s = sp(pl.speciesId);
     if (!s) continue;
     const info: PickInfo = { kind: 'plant', itemId: pl.id, speciesId: s.id };
+    // Generated hedge plants carry a maintained diameter. Keep the individual
+    // plant pickable, including after save and reload.
+    if (
+      'crownDiameter' in pl &&
+      typeof pl.crownDiameter === 'number' &&
+      s.form.kind === 'shrub' &&
+      pl.id.includes('-clip-')
+    ) {
+      const size = pl.crownDiameter;
+      const h = Math.min(s.size.height, size * 0.78);
+      const block = new THREE.Mesh(
+        new THREE.BoxGeometry(size, h, size),
+        mat(season === 'winter' && !s.form.evergreen ? '#766452' : '#365833', 0.85),
+      );
+      block.position.set(pl.at[0], h / 2, pl.at[1]);
+      block.castShadow = block.receiveShadow = true;
+      group.add(pick(block, info));
+      continue;
+    }
     if (s.form.kind === 'vine') {
       const near = supports
         .map(({ o, t }) => ({ o, t: t!, d: Math.hypot(o.at[0] - pl.at[0], o.at[1] - pl.at[1]) }))

@@ -19,9 +19,12 @@ it('places a single deep border, a shaded retreat and visible garden features', 
   expect(border.crowns.every((c) => c.at[0] > 7.62)).toBe(true);
   expect(border.crowns.some((c) => ctx.species[c.speciesId]?.unit === 'tree')).toBe(true);
   const shade = draw('shade-garden');
-  expect(shade.crowns.length).toBeGreaterThan(7);
-  expect(shade.kept).toBeLessThan(25);
-  expect(shade.paths[0]!.line.every((q) => q[1] < 8)).toBe(true);
+  expect(shade.crowns).toHaveLength(3);
+  expect(shade.paths[0]?.kind).toBe('stones');
+  expect(shade.features[0]?.typeId).toBe('bench');
+  expect(draw('woodland').crowns.length).toBeGreaterThan(shade.crowns.length);
+  expect(shade.kept).toBeGreaterThan(38);
+  expect(shade.paths[0]!.line.every((q) => q[1] < 10)).toBe(true);
   expect(draw('courtyard-garden').features.filter((o) => o.typeId === 'fence')).toHaveLength(3);
   expect(draw('wildlife-garden').features.map((o) => o.typeId)).toEqual(['birdbath', 'log-pile']);
 });
@@ -70,3 +73,26 @@ for (const { id } of gardenStyles.filter((c) => c.preview))
     if (id === 'mixed-planting') expect(g.woody.length).toBeGreaterThan(4);
     for (const item of plants) expect(ctx.species[item.speciesId]?.regionNative).toBe(true);
   });
+
+it('builds mirrored compartments, crossed water, clipped loops and edible-only beds', () => {
+  const yard = newProject({ id: 'blank', name: 'Blank', width: 15.24, depth: 36.576, seed: 1 });
+  const draw = (id: string) => proposeStyle(yard, ctx, id, 'yard', 1)!;
+  const water = draw('chahar-bagh').layout;
+  expect(water.features.filter((o) => o.typeId === 'water-channel')).toHaveLength(4);
+  expect(water.features.some((o) => o.typeId === 'birdbath')).toBe(true);
+  expect(water.beds).toHaveLength(4);
+  expect(draw('formal').layout.clips.length).toBeGreaterThan(20);
+  expect(draw('knot-garden').layout.clips.length).toBeGreaterThan(60);
+  for (const id of ['kitchen-garden', 'potager']) {
+    const plan = draw(id);
+    expect(plan.layout.features.some((o) => o.typeId === 'edging')).toBe(true);
+    const result = executeAll(yard, plan.commands, ctx);
+    if (!result.ok) throw Error(result.error);
+    const g = result.project.planting;
+    const ids = new Set(
+      [...g.matrix, ...g.woody, ...g.plants, ...g.drifts, ...g.scatter].map((x) => x.speciesId),
+    );
+    expect(ids.has('black-raspberry')).toBe(true);
+    for (const sid of ids) expect(species.find((s) => s.id === sid)?.edible?.edible).toBe(true);
+  }
+});

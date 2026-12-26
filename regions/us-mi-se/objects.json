@@ -416,5 +416,39 @@
       "colour": "#785037"
     },
     "blocksPlanting": true
+  },
+  {
+    "schema": "fstg.object-type",
+    "version": 1,
+    "id": "water-channel",
+    "name": "Water channel",
+    "category": "patio",
+    "footprint": {
+      "shape": "rect",
+      "width": 3,
+      "depth": 3,
+      "height": 0.05
+    },
+    "params": [
+      {
+        "name": "width",
+        "kind": "number",
+        "default": 3,
+        "min": 0.25,
+        "max": 40
+      },
+      {
+        "name": "depth",
+        "kind": "number",
+        "default": 3,
+        "min": 0.25,
+        "max": 40
+      }
+    ],
+    "render": {
+      "primitive": "slab",
+      "colour": "#478999"
+    },
+    "blocksPlanting": true
   }
 ]

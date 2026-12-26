@@ -19,7 +19,7 @@ const looks: Record<string, string> = {
   'mixed-planting': 'A deep border with shrubs at the back and flowers and grasses in front.',
   'new-perennial-planting': 'Broad waves of flowers and grasses repeat along a gravel path.',
   'prairie-garden': 'Tall native grasses and flowers that stand through winter.',
-  'shade-garden': 'Ferns and leafy plants under trees.',
+  'shade-garden': 'Stepping stones through ferns and wild ginger to a bench.',
   'wildlife-garden': 'Berry bushes and wildflowers around a birdbath and a pile of logs.',
   woodland: 'A walk through layered trees and shrubs.',
 };
@@ -69,11 +69,22 @@ function Thumbnail({ p, card, scope }: { p: Project; card: GardenStyle; scope: s
           stroke-width={0.18}
         />
       ))}
+      {layout?.clips.map(({ at, diameter }, i) => (
+        <rect
+          key={'clip' + i}
+          x={at[0] - diameter / 2}
+          y={at[1] - diameter / 2}
+          width={diameter}
+          height={diameter}
+          fill="#233c20"
+        />
+      ))}
       {layout?.features.map((o) =>
-        o.typeId === 'fence' ? (
+        ['fence', 'edging', 'water-channel'].includes(o.typeId) ? (
           <polygon
             key={o.id}
             points={objectFootprint(o, ctx.objects?.[o.typeId]).join(' ')}
+            fill={o.typeId === 'water-channel' ? '#477c90' : '#6c5441'}
             stroke="#6c5441"
             stroke-width={0.24}
           />
@@ -199,7 +210,7 @@ export function TryStyle() {
                   <span class="style-placeholder" aria-hidden="true" />
                 )}
                 <strong>{c.name}</strong>
-                <small>{c.preview ? looks[c.id] : 'Preview not ready'}</small>
+                <small>{c.preview ? (looks[c.id] ?? c.note) : 'Preview not ready'}</small>
               </button>
             ))}
         </div>
@@ -220,7 +231,9 @@ export function TryStyle() {
             <div aria-live="polite">
               {proposal.note}
               {three && ' · Mature size'}
-              <small class="style-note">Michigan native plants only.</small>
+              <small class="style-note">
+                {looks[card.id] ? 'Michigan native plants only.' : card.note}
+              </small>
             </div>
             <div class="style-actions">
               <button
