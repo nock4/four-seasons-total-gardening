@@ -156,21 +156,38 @@ export const layouts: Record<string, Layout> = {
   'shade-garden': {
     masses: [
       [
-        [0.03, 0.03],
-        [0.97, 0.03],
-        [0.97, 0.82],
-        [0.78, 0.95],
-        [0.28, 0.93],
-        [0.04, 0.83],
+        [0.08, 0.08],
+        [0.34, 0.03],
+        [0.51, 0.06],
+        [0.36, 0.25],
+        [0.12, 0.31],
+      ],
+      [
+        [0.51, 0.06],
+        [0.78, 0.03],
+        [0.94, 0.13],
+        [0.88, 0.39],
+        [0.62, 0.35],
+        [0.36, 0.25],
+      ],
+      [
+        [0.12, 0.31],
+        [0.36, 0.25],
+        [0.62, 0.35],
+        [0.88, 0.39],
+        [0.72, 0.53],
+        [0.36, 0.59],
+        [0.08, 0.47],
       ],
     ],
     walk: [
-      [0.49, 0.13],
-      [0.36, 0.19],
+      [0.52, 0.08],
+      [0.44, 0.16],
+      [0.4, 0.24],
     ],
-    surface: 'mulch',
-    width: 0.85,
-    kept: [8, 25],
+    surface: 'stones',
+    width: 0.95,
+    kept: [50, 72],
   },
   'wildlife-garden': {
     masses: [
@@ -327,7 +344,9 @@ export function outline(
   const beds: Bed[] = [];
   for (const contour of recipe.masses) {
     const mass = contour.map(point);
-    const clipped = intersection(remaining, shapeOf(mass));
+    const pocket =
+      card.id === 'shade-garden' ? shapeOf(panel(0.32, 0.235, 0.48, 0.33).map(point)) : [];
+    const clipped = difference(intersection(remaining, shapeOf(mass)), pocket);
     if (hasHoles(clipped)) continue;
     for (const polygon of outerRings(clipped)) {
       if (
@@ -359,7 +378,7 @@ export function outline(
       ['boulder', 0.2, 0.51],
       ['boulder', 0.78, 0.73],
     ],
-    'shade-garden': [['bench', 0.49, 0.967]],
+    'shade-garden': [['bench', 0.4, 0.28]],
     'cottage-garden': [['garden-arch', 0.5, 0.917]],
     'mixed-planting': [['bench', 0.11, 0.66]],
   };
@@ -462,23 +481,15 @@ export function outline(
           [0.84, 0.52],
         ]
       : [
-          [0.24, 0.12],
-          [0.76, 0.135],
-          [0.68, 0.29],
-          [0.22, 0.315],
-          [0.79, 0.45],
-          [0.34, 0.48],
-          [0.66, 0.61],
-          [0.21, 0.655],
-          [0.76, 0.78],
-          [0.38, 0.805],
-          [0.24, 0.23],
-          [0.73, 0.25],
-          [0.28, 0.73],
-          [0.74, 0.72],
+          [0.24, 0.2],
+          [0.73, 0.32],
+          [0.28, 0.445],
         ];
     for (const spot of spots)
-      plant(point(spot), ['pagoda-dogwood', 'serviceberry', 'pawpaw', 'chokecherry']);
+      plant(
+        point(spot),
+        shade ? ['pagoda-dogwood'] : ['pagoda-dogwood', 'serviceberry', 'pawpaw', 'chokecherry'],
+      );
   }
   if (border) {
     plant(point([0.77, 0.29]), ['serviceberry', 'pawpaw']);
@@ -552,7 +563,7 @@ const palettes: Record<string, [string, string, string]> = {
     'trout-lily',
   ],
   'shade-garden': [
-    'cinnamon-fern wild-ginger bristleleaf-sedge pennsylvania-sedge',
+    'christmas-fern cinnamon-fern wild-ginger bristleleaf-sedge pennsylvania-sedge',
     'marginal-woodfern pennsylvania-sedge big-leaved-aster sensitive-fern wild-ginger solomons-seal',
     'trout-lily',
   ],
@@ -630,7 +641,7 @@ export function proposeStyle(
         : id === 'meadow'
           ? 0.91
           : id === 'prairie-garden'
-            ? 0.5
+            ? 0.84
             : card.rules.matrixPct / 100;
   const woody = 0;
   const style: typeof base = {
@@ -640,9 +651,9 @@ export function proposeStyle(
       ...base.drifts,
       shape:
         id === 'new-perennial-planting'
-          ? 'ribbons'
+          ? 'bands'
           : id === 'prairie-garden'
-            ? 'bands'
+            ? 'ribbons'
             : 'clusters',
     },
     fractions: { ...base.fractions, matrix, woody, drifts: 1 - matrix - woody },
@@ -660,22 +671,45 @@ export function proposeStyle(
       paths: [...g.paths, ...paths],
     },
   };
-  const result = planStyle(
-    draft,
-    plantingContext,
-    style,
-    beds.map((b) => b.id),
-    {
-      compact: true,
-      layered: id === 'mixed-planting' || id === 'courtyard-garden' || id === 'cottage-garden',
-      matrixSpacingCap: id === 'cottage-garden' ? 0.31 : undefined,
-      strictSoil: true,
-      upkeep: id === 'cottage-garden' ? 'high' : 'medium',
-      drought: id === 'gravel-garden',
-    },
-  );
-  if (!result.cmds.length) return null;
-  commands.push(...result.cmds);
+  // Give each sweep a dominant species. Restrict the candidate list, not the
+  // engine's light, soil or sight-line checks.
+  const sweeps: Record<string, string[]> = {
+    'shade-garden': ['christmas-fern', 'wild-ginger', 'pennsylvania-sedge', 'marginal-woodfern'],
+    'new-perennial-planting': [
+      'prairie-dropseed',
+      'rattlesnake-master',
+      'culvers-root',
+      'prairie-dropseed',
+      'prairie-dropseed',
+      'rattlesnake-master',
+    ],
+  };
+  const rhythm = sweeps[id];
+  const generated = beds.flatMap((bed, i) => {
+    const dominant = rhythm?.[i % rhythm.length];
+    return planStyle(
+      draft,
+      plantingContext,
+      dominant
+        ? {
+            ...style,
+            matrixSpecies: [dominant, ...style.matrixSpecies],
+            fractions: { ...style.fractions, matrix: 0.86, drifts: 0.14 },
+          }
+        : style,
+      [bed.id],
+      {
+        compact: true,
+        layered: id === 'mixed-planting' || id === 'courtyard-garden' || id === 'cottage-garden',
+        matrixSpacingCap: id === 'cottage-garden' ? 0.31 : undefined,
+        strictSoil: true,
+        upkeep: id === 'cottage-garden' ? 'high' : 'medium',
+        drought: id === 'gravel-garden',
+      },
+    ).cmds;
+  });
+  if (!generated.length) return null;
+  commands.push(...generated);
   return {
     commands,
     note: `${card.name}: ${kept}% open ground kept · ${beds.length} new bed${beds.length === 1 ? '' : 's'} · ${paths.length ? (recipe.surface === 'mown' ? 'mown path' : recipe.surface === 'mulch' ? 'woodchip path' : recipe.surface === 'stones' ? 'stepping stones' : layout.gravel.length ? 'gravel ground' : 'gravel path') : 'no new path'}`,
