@@ -59,6 +59,12 @@
   padding: 1rem;
   gap: 0.4rem;
 }
+.try-style .style-grid button:has(svg) {
+  min-height: 260px;
+}
+.try-style .style-grid button:not(:has(svg)) {
+  min-height: 105px;
+}
 .style-grid button:hover,
 .try-style [aria-pressed='true'] {
   background: #d6dcb9;
