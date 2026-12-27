@@ -2926,13 +2926,31 @@ function Minimap(props: {
   );
 }
 
+import { featureInk } from './FeatureInk';
 export function ObjectShape({ o, k }: { o: PlacedObject; k: number }) {
   const t = objectTypeById.get(o.typeId);
   const poly = objectFootprint(o, t);
   const px = (n: number) => n / k;
   const cat = t?.category ?? 'other';
   const colour = t?.render.colour ?? '#8a8172';
-  const { w } = objectSize(o, t);
+  const { w, d } = objectSize(o, t);
+  const ink = featureInk(o.typeId, colour);
+  if (ink)
+    return (
+      <g class="obj">
+        <path d={polyPath(poly)} class="obj-hit" />
+        <g
+          transform={`translate(${o.at.join(' ')}) rotate(${(-o.rotation * 180) / Math.PI}) scale(${w / 100} ${d / 100})`}
+          fill={colour}
+          stroke="#453b30"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feature-ink"
+        >
+          {ink}
+        </g>
+      </g>
+    );
   const ax: Vec2 = [Math.cos(o.rotation), -Math.sin(o.rotation)];
   const along = (f: number): Vec2 => [o.at[0] + ax[0] * f * w, o.at[1] + ax[1] * f * w];
   if (cat === 'fence' || cat === 'edging') {

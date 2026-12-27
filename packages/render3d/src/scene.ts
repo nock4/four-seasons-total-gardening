@@ -14,6 +14,7 @@ import { gardenMesh, type GardenRecipe } from './gardenForms';
 import { habitFor, specimen } from './habits';
 import { cutout, detailBatch } from './plantDetail';
 import { MONTH } from './look';
+import { feature } from './features';
 import { slattedBench } from './bench';
 import * as THREE from 'three';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
@@ -1489,7 +1490,9 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   const { width, depth, height } = objectSize(o, t);
   const material = mat(t.render.colour, 0.7);
   let obj: THREE.Object3D;
-  if (t.id === 'bench') obj = slattedBench(width, depth, height);
+  const custom = feature(t.id, width, depth, height, t.render.colour);
+  if (custom) obj = custom;
+  else if (t.id === 'bench') obj = slattedBench(width, depth, height);
   else if (t.id === 'birdbath') {
     const bath = new THREE.Group();
     const pedestal = new THREE.Mesh(

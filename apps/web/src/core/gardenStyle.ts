@@ -762,7 +762,7 @@ export function outline(
       continue;
     features.push({
       id: prefix + 'water-' + features.length,
-      typeId: 'water-channel',
+      typeId: card.id === 'bog-garden' ? 'pond' : 'water-channel',
       at: [(l + r) / 2, (t + b) / 2],
       rotation: 0,
       params: { width: r - l, depth: b - t },

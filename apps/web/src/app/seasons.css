@@ -201,3 +201,8 @@
 .plan [data-season='resting'] .matrix-ground ~ path {
   display: none;
 }
+
+.feature-ink > * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.1px;
+}
