@@ -1172,6 +1172,17 @@ export function buildYard(
       undergrowth ??= mulch(colours.bed, cover);
       ground = undergrowth;
     }
+    // Between sparse detail cards, mature gravel islands were showing rust
+    // mulch as the dominant colour. Use their July leaf swatch for low cover.
+    if (
+      m.id.includes('try-') &&
+      ['prairie-alumroot', 'prairie-smoke', 'june-grass', 'little-bluestem'].includes(s.id) &&
+      season === 'summer' &&
+      age === 'mature'
+    ) {
+      const leaf = seasonLook(s, season).leaf;
+      if (leaf) ground = mulch(leaf);
+    }
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
     if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season).litter) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
