@@ -127,6 +127,8 @@ Browser tools return `{image: {type: 'image', mimeType: 'image/png', data, width
 
 Use get_site_prep({}) for bed conditions, estimated dates, warnings and materials. Leave herbicide to the gardener. Never suggest products or rates.
 Use get_neighbour_check({}) for street heights, visible care and any city the gardener selected. Never give legal advice or certify a garden.
+For monthly jobs, open the project menu → To do. It starts with this month and uses plants in the plan, including crops with recorded planting or harvest dates. Print the list or choose Calendar (.ics) to download all-day events locally. Months without jobs are skipped in the file. Nothing is uploaded.
+
 For care, use get_care_plan({startMonth:5}) when connected. Replace 5 with the planting month (1–12). Treat growth stages as rules of thumb.
 
 - `get_plan_image({view:'whole'})`: zoom with `{view:'bed', bed:1}` (one-based), or `{view:'rect',rect:{x:1,y:2,w:5,h:4}}` in metres from the northwest corner of the crop. Add `month:7` to either or use `{view:'month',month:7}`. Use the JSON legend, not perceived colour, to identify plants. For January use `{view:'winter-ink'}` (optional `bed`) and compare `get_design_review().winterStructure` across saved cones. Dotted outlines mean unknown, not empty.

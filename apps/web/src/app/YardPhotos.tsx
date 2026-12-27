@@ -15,9 +15,15 @@ import { copyText } from './download';
 import { ctx, getState, openProject, run, setState } from './store';
 import './yard.css';
 
-export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClose: () => void }) {
+export function YardPhotos({
+  fresh = undefined,
+  onClose,
+}: {
+  fresh?: string;
+  onClose: () => void;
+}) {
   const [base] = useState(() =>
-    fresh ? newProject({ name: 'My garden' }) : getState().session!.project,
+    fresh ? newProject({ name: fresh }) : getState().session!.project,
   );
   const [measurement, measure] = useState('');
   const [copied, copy] = useState<boolean | 'manual'>(false);
@@ -331,7 +337,7 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
                 show(y);
                 fail('');
               }}
-              fresh={fresh}
+              fresh={!!fresh}
             />
             <details>
               <summary>How the sizes were estimated</summary>

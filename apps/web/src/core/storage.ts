@@ -86,6 +86,15 @@ export async function loadProject(id: string): Promise<Project | null> {
   return (await loadSavedProject(id))?.project ?? null;
 }
 
+export async function nextGardenName() {
+  const names = new Set(
+    (await listProjects().catch(() => [])).map((p) => p.name.trim().toLowerCase() || 'my garden'),
+  );
+  let n = 1;
+  while (names.has(n === 1 ? 'my garden' : `my garden ${n}`)) n++;
+  return n === 1 ? 'My garden' : `My garden ${n}`;
+}
+
 export async function listProjects(): Promise<SavedProjectMeta[]> {
   const all = await run<SavedProject[]>('projects', 'readonly', (s) => s.getAll());
   return all

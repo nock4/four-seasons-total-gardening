@@ -49,6 +49,7 @@ import {
   setState,
   speciesById,
   toast,
+  countIssues,
   useStore,
 } from './store';
 
@@ -107,7 +108,7 @@ export function Inspector({ month }: { month: number }) {
 
 function GardenView({ month }: { month: number }) {
   const st = useStore();
-  const issues = st.session!.report.issues.filter((i) => i.severity !== 'info').length;
+  const issues = countIssues(st);
   return (
     <section class="insp insp-garden" aria-label="Garden summary" data-testid="insp-garden">
       <h2 class="sr-only">Garden</h2>

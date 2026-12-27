@@ -62,7 +62,7 @@ export function progress(s: PlanSession, previous = s) {
     totals,
     budgetUsed: Math.max(0, planDelta(s)),
     checks: checks(s.report),
-    checksDelta: checkCount(s.report) - checkCount(previous.report),
+    checksDelta: checkCount(s.report, s.project) - checkCount(previous.report, previous.project),
     audit,
     violations: audit.filter((a) => !a.ok).map((a) => a.label),
   };

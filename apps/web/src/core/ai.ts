@@ -634,8 +634,19 @@ const unitsOf = (r: ValidationReport) =>
     : 0;
 
 /** Warnings + errors: the number the Checks tab badge shows. */
-export const checkCount = (r: ValidationReport): number =>
-  r.issues.filter((i) => i.severity !== 'info').length;
+export function checkCount(r: ValidationReport, project: Project) {
+  const pl = project.planting;
+  const started =
+    pl &&
+    (pl.scatter.length ||
+      pl.beds.length ||
+      pl.drifts.length ||
+      pl.woody.length ||
+      pl.matrix.length ||
+      pl.plants.length);
+  return r.issues.filter((i) => i.severity !== 'info' && (started || i.code !== 'W_REMAINDER'))
+    .length;
+}
 
 export function diffPlans(
   before: { project: Project; report: ValidationReport },
@@ -676,7 +687,7 @@ export function diffPlans(
     cost: [cost(before.report), cost(after.report)],
     area: [before.report.totals?.areas.beds ?? 0, after.report.totals?.areas.beds ?? 0],
     lawn: [before.report.totals?.areas.lawn ?? 0, after.report.totals?.areas.lawn ?? 0],
-    checks: [checkCount(before.report), checkCount(after.report)],
+    checks: [checkCount(before.report, before.project), checkCount(after.report, after.project)],
     species: sp,
     newWarnings: [...wb.keys()].filter((k) => !wa.has(k)).map((k) => wb.get(k)!),
     clearedWarnings: [...wa.keys()].filter((k) => !wb.has(k)).map((k) => wa.get(k)!),

@@ -261,20 +261,17 @@ test('(b) prompt only: new garden -> copy question -> paste reply -> preview -> 
   await expect(preview.getByTestId('ai-legend')).toContainText(
     'green = added red = removed amber = changed',
   );
-  const badge = Number(
-    // desktop: Things to check is a badge button in the top bar; phones keep the tab
-    (await (
-      isPhone() ? page.getByRole('tab', { name: /Things to check/ }) : page.locator('.checks-badge')
-    )
-      .locator('.count')
-      .textContent()) ?? '0',
-  );
+  const checks = isPhone()
+    ? page.getByRole('tab', { name: /Things to check/ })
+    : page.locator('.checks-badge');
+  await expect(checks).toBeVisible();
+  await expect(checks.locator('.count')).toHaveCount(0);
   await expect(
     delta
       .getByRole('row', { name: /^Things to check/ })
       .locator('td')
       .first(),
-  ).toHaveText(String(badge));
+  ).toHaveText('0');
   await expect(page.locator('.toast')).toHaveCount(0);
   await expect(page.getByText('This answer was written for an earlier version')).toHaveCount(0);
   await shot(page, 'ai-2-preview-panel');

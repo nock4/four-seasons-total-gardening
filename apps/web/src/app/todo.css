@@ -1,0 +1,113 @@
+.todo {
+  background: var(--paper-2);
+  padding: 0 clamp(16px, 4vw, 48px) 40px;
+}
+.todo .print-bar {
+  background: var(--paper-2);
+  gap: 6px;
+}
+.todo .primary {
+  margin-left: auto;
+}
+.todo h1 {
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  margin: 24px 0 10px;
+}
+.todo a {
+  display: inline-block;
+  margin-right: 12px;
+}
+.todo section {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 16px;
+  align-items: start;
+}
+.todo h2 {
+  font-size: 1.38rem;
+  margin: 0;
+  color: var(--sage-ink);
+}
+.todo small {
+  display: block;
+  font: 14px var(--sans);
+  color: var(--muted);
+}
+.todo ul,
+.todo section p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.todo li {
+  break-inside: avoid;
+}
+.todo li + li {
+  margin-top: 16px;
+}
+.todo-names {
+  color: var(--sage-ink);
+}
+.todo-risk {
+  margin-top: 10px;
+}
+.todo-risk:not(:has(.crop-flag:not(.food))) {
+  display: none;
+}
+@media screen and (max-width: 650px) {
+  .todo section {
+    display: block;
+  }
+  .todo small {
+    display: inline;
+  }
+  .todo h2 {
+    margin-bottom: 10px;
+  }
+  .todo .print-bar button {
+    padding-inline: 9px;
+  }
+}
+@media print {
+  .todo {
+    background: white;
+    font-size: 10pt;
+  }
+  .todo section {
+    display: block;
+  }
+  .todo h2 {
+    break-after: avoid;
+  }
+  .todo small {
+    display: inline;
+  }
+  .todo .print-bar {
+    display: none;
+  }
+}
+
+.todo .todo-columns {
+  columns: 12rem;
+  list-style: disc;
+  padding-left: 1.1em;
+}
+.todo .todo-columns li {
+  margin: 0;
+}
+.todo-risks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  column-gap: 18px;
+}
+@media screen and (min-width: 760px) {
+  .print-sheet.todo {
+    max-width: 1080px;
+    font-size: 17px;
+  }
+  .todo .crop-flag {
+    font-size: 15px;
+  }
+}
