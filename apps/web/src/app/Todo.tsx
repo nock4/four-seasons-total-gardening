@@ -1,6 +1,6 @@
 import { todo, todoIcs } from '../core/todo';
 import { sources } from '../core/care';
-import { placedCrops, Warnings } from './Cultivated';
+import { placedCrops, cropHazards } from './Cultivated';
 import { downloadText } from './download';
 import { setState, speciesById, useStore } from './store';
 import './todo.css';
@@ -9,7 +9,27 @@ export function Todo() {
   const p = useStore().session!.project;
   const now = new Date();
   const crops = placedCrops(p);
-  const list = todo(p, speciesById, crops, now);
+  const list = todo(
+    p,
+    speciesById,
+    crops,
+    now,
+    localStorage.getItem(`fstg.record.${p.id}.date`) || '',
+  );
+  const groups = new Map<string, { name: string; urls: string[]; date: string }[]>();
+  for (const c of crops)
+    for (const h of cropHazards(c)) {
+      const key = [h.text, h.detail].filter(Boolean).join(' · ');
+      const group = groups.get(key) ?? [];
+      group.push({ name: c.commonName, urls: h.urls, date: h.date });
+      groups.set(key, group);
+    }
+  const rows: ((typeof list.months)[number] & { end?: string })[] = [];
+  for (const m of list.months) {
+    const prev = rows.at(-1);
+    if (!m.jobs.length && prev && !prev.jobs.length) prev.end = m.name.slice(0, 3);
+    else rows.push({ ...m });
+  }
   const active = list.months.some((m) => m.jobs.length);
   return (
     <main class="print-sheet todo">
@@ -31,39 +51,12 @@ export function Todo() {
       </div>
       <h1>To do · {p.name}</h1>
       {!active && !list.missing.length && <p>Add plants to your plan to see their monthly jobs.</p>}
-      {active && (
-        <details>
-          <summary>Sources</summary>
-          {Object.entries(sources).map(([label, url]) => (
-            <a href={url} target="_blank" rel="noreferrer">
-              {label}
-            </a>
-          ))}
-          {crops.map((c) => (
-            <p>
-              {c.commonName} (not native){' '}
-              {c.sources.map((url) => (
-                <a href={url} target="_blank" rel="noreferrer">
-                  {new URL(url).hostname}
-                </a>
-              ))}
-            </p>
-          ))}
-        </details>
-      )}
-      <div class="todo-risks">
-        {crops.map((c) => (
-          <div class="todo-risk">
-            <strong>{c.commonName} (not native)</strong>
-            <Warnings c={c} hazardsOnly />
-          </div>
-        ))}
-      </div>
       {active &&
-        list.months.map((m) => (
+        rows.map((m) => (
           <section data-month={m.month}>
             <h2>
-              {m.name} <small>{m.year}</small>
+              {m.end ? `${m.name.slice(0, 3)}–${m.end}` : m.name}{' '}
+              {!m.end && <small>{m.year}</small>}
             </h2>
             {m.jobs.length ? (
               <ul>
@@ -83,16 +76,67 @@ export function Todo() {
                         )}
                       </div>
                     )}
-                    {j.detail && <div>{j.detail}</div>}
+                    {j.detail && (
+                      <div>
+                        {j.detail}{' '}
+                        {j.msu && (
+                          <a href={j.msu} target="_blank" rel="noreferrer">
+                            MSU Extension
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p>No jobs listed.</p>
+              <p>Nothing to do.</p>
             )}
           </section>
         ))}
       {list.missing.length > 0 && <p>No care calendar yet: {list.missing.join(', ')}</p>}
+      {groups.size > 0 && (
+        <section>
+          <h2>Plant safety</h2>
+          <ul class="todo-risks">
+            {[...groups].map(([text, items]) => (
+              <li>
+                <strong>{text}</strong>
+                {items.map((item) => (
+                  <div>
+                    {item.urls.map((url) => (
+                      <a target="_blank" rel="noreferrer" href={url}>
+                        {item.name} (not native)
+                      </a>
+                    ))}{' '}
+                    Checked {item.date}
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {active && (
+        <details>
+          <summary>Sources</summary>
+          {Object.entries(sources).map(([label, url]) => (
+            <a href={url} target="_blank" rel="noreferrer">
+              {label.replace('MSU ', 'MSU Extension: ')}
+            </a>
+          ))}
+          {crops.map((c) => (
+            <p>
+              {c.commonName} (not native){' '}
+              {c.sources.map((url) => (
+                <a href={url} target="_blank" rel="noreferrer">
+                  {new URL(url).hostname}
+                </a>
+              ))}
+            </p>
+          ))}
+        </details>
+      )}
     </main>
   );
 }

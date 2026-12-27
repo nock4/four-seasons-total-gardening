@@ -50,12 +50,6 @@
 .todo-names {
   color: var(--sage-ink);
 }
-.todo-risk {
-  margin-top: 10px;
-}
-.todo-risk:not(:has(.crop-flag:not(.food))) {
-  display: none;
-}
 @media screen and (max-width: 650px) {
   .todo section {
     display: block;
@@ -97,10 +91,8 @@
 .todo .todo-columns li {
   margin: 0;
 }
-.todo-risks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
-  column-gap: 18px;
+.todo details {
+  margin-top: 24px;
 }
 @media screen and (min-width: 760px) {
   .print-sheet.todo {

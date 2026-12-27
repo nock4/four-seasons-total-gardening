@@ -51,3 +51,26 @@ it('uses crop months without inferring native care or filling gaps', () => {
   expect(ics).not.toContain('Unknown');
   expect(new ICAL.Component(ICAL.parse(ics)).getAllSubcomponents('vevent')).toHaveLength(3);
 });
+
+it('uses recorded bloom and the planting calendar, not a blanket June bulb job', () => {
+  const p = newProject();
+  const s = species.find((s) => s.commonName === 'Michigan lily')!;
+  p.planting.plants.push({ id: 'one', speciesId: s.id, at: [1, 1] });
+  const schedule = (date: string) =>
+    todo(p, pack, [], now, date).months.flatMap((m) =>
+      m.jobs.map((j) => ({ ...j, month: m.month })),
+    );
+  const jobs = schedule('2027-05-20');
+  expect(jobs.filter((j) => j.title.includes('bulb')).map((j) => j.month)).toEqual([9]);
+  expect(jobs.filter((j) => j.title.includes('new plants')).map((j) => j.month)).toEqual([
+    5, 6, 7, 8,
+  ]);
+  expect(jobs.filter((j) => j.detail.includes('first several weeks'))).toHaveLength(1);
+  expect(jobs.filter((j) => j.detail.includes('weedings'))).toHaveLength(1);
+  expect(
+    schedule('2027-09-01')
+      .filter((j) => j.title.includes('new plants'))
+      .map((j) => j.month),
+  ).toEqual([9]);
+  expect(schedule('2025-05-01').some((j) => j.title.includes('new plants'))).toBe(false);
+});
