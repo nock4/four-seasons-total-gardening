@@ -19,8 +19,30 @@ export function published(
   );
 }
 const norm = (value = '') => value.trim().toLowerCase();
+// Nearby listings, not a determination of municipal boundaries or eligibility.
+export const regionalCities: Record<string, string> = {
+  'Grand Rapids': 'Kent',
+  Lansing: 'Ingham',
+  Kalamazoo: 'Kalamazoo',
+  'Traverse City': 'Grand Traverse',
+  Marquette: 'Marquette',
+};
+function nearby(location: ProgramInput['location'] = {}) {
+  const city = norm(location.municipality);
+  return (
+    norm(location.county).replace(/ county$/, '') ||
+    norm(Object.entries(regionalCities).find(([name]) => norm(name) === city)?.[1])
+  );
+}
+export function nurseries(location: ProgramInput['location']) {
+  const county = nearby(location);
+  return published()
+    .filter((p) => p.type === 'nursery' && p.town && norm(p.area) === county)
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(({ name, town, url, checked }) => ({ name, town, url, checked }));
+}
 export function matches({ location = {}, features = [], audience = 'general' }: ProgramInput) {
-  const county = norm(location.county).replace(/ county$/, '');
+  const county = nearby(location);
   const city = norm(location.municipality);
   function score(p: Program) {
     return (
@@ -33,7 +55,7 @@ export function matches({ location = {}, features = [], audience = 'general' }: 
   }
   return published()
     .filter((p) => {
-      if (p.audience !== audience) return false;
+      if (p.type === 'nursery' || p.audience !== audience) return false;
       if (p.area === 'Michigan') return true;
       if (p.municipalities.length && !p.municipalities.some((m) => norm(m) === city)) return false;
       if (!county) return !!p.municipalities.length;
@@ -44,5 +66,6 @@ export function matches({ location = {}, features = [], audience = 'general' }: 
 export function listPrograms(input: unknown) {
   if (check(ProgramInput, input).length)
     return { error: 'Use a Michigan county or municipality, not an address.' };
-  return { notice, programs: matches(input as ProgramInput) };
+  const query = input as ProgramInput;
+  return { notice, programs: matches(query), nurseries: nurseries(query.location) };
 }

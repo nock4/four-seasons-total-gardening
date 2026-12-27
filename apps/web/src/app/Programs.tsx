@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { Program, ProgramInput } from '@fstg/schemas';
-import { matches, notice, published } from '../core/programs';
+import { matches, notice, published, regionalCities, nurseries } from '../core/programs';
 import { programFeatures } from '../core/programFeatures';
 import { useStore, setState, speciesById } from './store';
 import './Programs.css';
@@ -70,6 +70,9 @@ export function ProgramsPanel() {
       .filter((p) => !county || (p.counties ?? [p.area]).includes(county))
       .flatMap((p) => p.municipalities),
   );
+  for (const [city, area] of Object.entries(regionalCities))
+    if (!county || county === area) cities.add(city);
+  const growers = nurseries(location);
   if (location.municipality) cities.add(location.municipality);
   const list = matches({ location, features, audience });
   const hint = features
@@ -146,6 +149,20 @@ export function ProgramsPanel() {
           <button onClick={() => setState({ programLawn: lawn })}>
             Use this lawn as the starting size
           </button>
+        )}
+        {growers.length > 0 && (
+          <section class="growers">
+            <h4>Native plant nurseries</h4>
+            {growers.map((g) => (
+              <p key={g.url}>
+                <a href={g.url} target="_blank" rel="noreferrer">
+                  {g.name}
+                </a>{' '}
+                · {g.town}
+                <small>Checked {g.checked}</small>
+              </p>
+            ))}
+          </section>
         )}
         {!list.length ? (
           <p>No reviewed matches yet.</p>

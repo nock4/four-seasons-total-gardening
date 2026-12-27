@@ -26,6 +26,7 @@ export const Program = Obj({
   operator: text,
   type: text,
   area: text,
+  town: Type.Optional(text),
   counties: Type.Optional(Type.Array(text)),
   municipalities: Type.Array(text),
   features: Type.Array(choice(...featureNames)),

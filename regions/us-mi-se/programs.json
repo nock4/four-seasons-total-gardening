@@ -1132,6 +1132,456 @@
       "window": "listed",
       "boundary": "Not confirmed",
       "through": "2027-04-10"
+    },
+    {
+      "id": "mi-201",
+      "name": "Native plant sale",
+      "operator": "Kent Conservation District",
+      "type": "sale",
+      "area": "Kent",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Michigan native plants. Prices not confirmed.",
+      "eligibility": "Local gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Check pickup arrangements before ordering.",
+      "apply": "See spring sale details.",
+      "timing": "May 22, 2027",
+      "status": "upcoming",
+      "evidence": "Plant Sale: Saturday, May 22, 2027",
+      "checked": "2026-12-27",
+      "url": "https://kentconservation.org/events-1",
+      "sources": [
+        {
+          "id": 201,
+          "url": "https://kentconservation.org/events-1"
+        }
+      ],
+      "anchor": "Plant Sale: Saturday, May 22, 2027",
+      "audience": "general",
+      "window": "future",
+      "boundary": "Kent · listed by location, not proof of eligibility",
+      "through": "2027-05-22"
+    },
+    {
+      "id": "mi-202",
+      "name": "Green Your Block",
+      "operator": "Friends of Grand Rapids Parks",
+      "type": "trees",
+      "area": "Kent",
+      "municipalities": ["Grand Rapids"],
+      "features": ["tree"],
+      "amount": "Free street trees for selected blocks.",
+      "eligibility": "Grand Rapids residents organizing with neighbors",
+      "tenure": "Not confirmed",
+      "requirements": "Trees go between the sidewalk and road. Neighbors must agree.",
+      "apply": "Send the block application.",
+      "timing": "Applications listed. No confirmed deadline.",
+      "status": "active",
+      "evidence": "Anyone in Grand Rapids can request",
+      "checked": "2026-12-27",
+      "url": "https://friendsofgrparks.org/our-programs/green-your-block",
+      "sources": [
+        {
+          "id": 202,
+          "url": "https://friendsofgrparks.org/our-programs/green-your-block"
+        }
+      ],
+      "anchor": "Anyone in Grand Rapids can request",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Grand Rapids right-of-way"
+    },
+    {
+      "id": "mi-206",
+      "name": "Spring native plant sale",
+      "operator": "Marquette County Conservation District and U.P. Native Plants",
+      "type": "sale",
+      "area": "Marquette",
+      "municipalities": [],
+      "features": ["native", "pollinator"],
+      "amount": "Native flowers, grasses and shrubs. Prices not confirmed.",
+      "eligibility": "Gardeners shopping in Marquette",
+      "tenure": "Not confirmed",
+      "requirements": "One-day sale. Check the event page for preorders.",
+      "apply": "Visit the district on sale day.",
+      "timing": "June 12, 2027, 10 am to 2 pm",
+      "status": "upcoming",
+      "evidence": "Jun 12, 2027",
+      "checked": "2026-12-27",
+      "url": "https://upnativeplants.com/event-details-registration/marquette-conservation-district-spring-plant-sale-2",
+      "sources": [
+        {
+          "id": 206,
+          "url": "https://upnativeplants.com/event-details-registration/marquette-conservation-district-spring-plant-sale-2"
+        }
+      ],
+      "anchor": "Jun 12, 2027",
+      "audience": "general",
+      "window": "future",
+      "boundary": "Marquette · listed by location, not proof of eligibility",
+      "through": "2027-06-12"
+    },
+    {
+      "id": "mi-217",
+      "name": "Rain Garden 101",
+      "operator": "Greater Lansing Regional Committee",
+      "type": "assistance",
+      "area": "Ingham",
+      "municipalities": [],
+      "features": ["rain", "storm"],
+      "amount": "Check drainage and choose a size for your garden.",
+      "eligibility": "Home gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Check your site before digging.",
+      "apply": "Open the guide on the official page.",
+      "timing": "Online guide",
+      "status": "active",
+      "evidence": "Rain Garden 101",
+      "checked": "2026-12-27",
+      "url": "https://mywatersheds.org/rain-garden-101",
+      "sources": [
+        {
+          "id": 217,
+          "url": "https://mywatersheds.org/rain-garden-101"
+        }
+      ],
+      "anchor": "Rain Garden 101",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Ingham · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-218",
+      "name": "Rain garden plans",
+      "operator": "Kalamazoo River Watershed Council",
+      "type": "assistance",
+      "area": "Kalamazoo",
+      "municipalities": [],
+      "features": ["rain", "storm"],
+      "amount": "See sample designs for Kalamazoo County.",
+      "eligibility": "Home gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Check your site before digging.",
+      "apply": "Open the guide on the official page.",
+      "timing": "Online guide",
+      "status": "active",
+      "evidence": "Rain Garden Guide",
+      "checked": "2026-12-27",
+      "url": "https://kalamazooriver.org/act/residents/rain-gardens",
+      "sources": [
+        {
+          "id": 218,
+          "url": "https://kalamazooriver.org/act/residents/rain-gardens"
+        }
+      ],
+      "anchor": "Rain Garden Guide",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Kalamazoo · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-221",
+      "name": "Rain garden manual",
+      "operator": "The Watershed Center Grand Traverse Bay",
+      "type": "assistance",
+      "area": "Grand Traverse",
+      "municipalities": [],
+      "features": ["rain", "storm"],
+      "amount": "Find the homeowner manual under educational resources.",
+      "eligibility": "Home gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Check your site before digging.",
+      "apply": "Open the guide on the official page.",
+      "timing": "Online guide",
+      "status": "active",
+      "evidence": "Rain Gardens: A How-To Manual",
+      "checked": "2026-12-27",
+      "url": "https://gtbay.org/educational-resources/",
+      "sources": [
+        {
+          "id": 221,
+          "url": "https://gtbay.org/educational-resources/"
+        }
+      ],
+      "anchor": "Rain Gardens: A How-To Manual",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Grand Traverse · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-212",
+      "name": "Butterfly Garden Certification",
+      "operator": "North American Butterfly Association",
+      "type": "certification",
+      "area": "Michigan",
+      "municipalities": [],
+      "features": ["pollinator"],
+      "amount": "Five-year certificate. Fee not confirmed.",
+      "eligibility": "Gardens with caterpillar food and nectar plants",
+      "tenure": "Not confirmed",
+      "requirements": "Grow at least three different caterpillar food plants and three different nectar sources. Avoid pesticides.",
+      "apply": "Use the certification form.",
+      "timing": "Apply online or by mail. No confirmed deadline.",
+      "status": "active",
+      "evidence": "Apply Online",
+      "checked": "2026-12-27",
+      "url": "https://naba.org/butterfly-gardens/certification/",
+      "sources": [
+        {
+          "id": 212,
+          "url": "https://naba.org/butterfly-gardens/certification/"
+        }
+      ],
+      "anchor": "Apply Online",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Michigan · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-204",
+      "name": "Spring native plant sale",
+      "operator": "Wild Ones Kalamazoo Area",
+      "type": "sale",
+      "area": "Kalamazoo",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Local gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Next sale not confirmed",
+      "apply": "Check for a new date.",
+      "timing": "Spring 2026 has passed",
+      "status": "closed",
+      "evidence": "sale closes",
+      "checked": "2026-12-27",
+      "url": "https://kalamazoo.wildones.org/2026-native-plant-sale",
+      "sources": [
+        {
+          "id": 204,
+          "url": "https://kalamazoo.wildones.org/2026-native-plant-sale"
+        }
+      ],
+      "anchor": "sale closes",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Kalamazoo · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-205",
+      "name": "Spring native plant sale",
+      "operator": "Grand Traverse Conservation District",
+      "type": "sale",
+      "area": "Grand Traverse",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Local gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Next sale not confirmed",
+      "apply": "Check for a new date.",
+      "timing": "Spring 2026 has passed",
+      "status": "closed",
+      "evidence": "May 16th, 2026",
+      "checked": "2026-12-27",
+      "url": "https://natureiscalling.org/nativeplantsale",
+      "sources": [
+        {
+          "id": 205,
+          "url": "https://natureiscalling.org/nativeplantsale"
+        }
+      ],
+      "anchor": "May 16th, 2026",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Grand Traverse · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-216",
+      "name": "Spring tree sale",
+      "operator": "Kalamazoo Conservation District",
+      "type": "sale",
+      "area": "Kalamazoo",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Local gardeners",
+      "tenure": "Not confirmed",
+      "requirements": "Next sale not confirmed",
+      "apply": "Check for a new date.",
+      "timing": "Spring 2026 has passed",
+      "status": "closed",
+      "evidence": "April 16th, 2026",
+      "checked": "2026-12-27",
+      "url": "https://www.kalamazooconservation.org/category/all-products",
+      "sources": [
+        {
+          "id": 216,
+          "url": "https://www.kalamazooconservation.org/category/all-products"
+        }
+      ],
+      "anchor": "April 16th, 2026",
+      "audience": "general",
+      "window": "hold",
+      "boundary": "Kalamazoo · listed by location, not proof of eligibility"
+    },
+    {
+      "id": "mi-208",
+      "name": "More Trees & Plants! LLC",
+      "operator": "More Trees & Plants! LLC",
+      "type": "nursery",
+      "area": "Kent",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Native plant shoppers",
+      "tenure": "Not confirmed",
+      "requirements": "Check availability before visiting.",
+      "apply": "See listing.",
+      "timing": "Directory listing, not opening hours",
+      "status": "active",
+      "evidence": "MORE TREES & PLANTS!",
+      "checked": "2026-12-27",
+      "url": "https://rivercitygrandrapids.wildones.org/2026-native-plant-sources",
+      "sources": [
+        {
+          "id": 208,
+          "url": "https://rivercitygrandrapids.wildones.org/2026-native-plant-sources"
+        }
+      ],
+      "anchor": "MORE TREES & PLANTS!",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Kent · listed by location, not proof of eligibility",
+      "town": "Rockford"
+    },
+    {
+      "id": "mi-213",
+      "name": "Wildtype",
+      "operator": "Wildtype",
+      "type": "nursery",
+      "area": "Ingham",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Native plant shoppers",
+      "tenure": "Not confirmed",
+      "requirements": "Check availability before visiting.",
+      "apply": "See listing.",
+      "timing": "Directory listing, not opening hours",
+      "status": "active",
+      "evidence": "Mason, MI",
+      "checked": "2026-12-27",
+      "url": "https://www.wildtypeplants.com/",
+      "sources": [
+        {
+          "id": 213,
+          "url": "https://www.wildtypeplants.com/"
+        },
+        {
+          "id": 208,
+          "url": "https://rivercitygrandrapids.wildones.org/2026-native-plant-sources"
+        }
+      ],
+      "anchor": "Mason, MI",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Ingham · listed by location, not proof of eligibility",
+      "town": "Mason"
+    },
+    {
+      "id": "mi-214",
+      "name": "Hidden Savanna Nursery",
+      "operator": "Hidden Savanna Nursery",
+      "type": "nursery",
+      "area": "Kalamazoo",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Native plant shoppers",
+      "tenure": "Not confirmed",
+      "requirements": "Check availability before visiting.",
+      "apply": "See listing.",
+      "timing": "Directory listing, not opening hours",
+      "status": "active",
+      "evidence": "Hidden Savanna Nursery",
+      "checked": "2026-12-27",
+      "url": "https://www.hiddensavanna.com/",
+      "sources": [
+        {
+          "id": 214,
+          "url": "https://www.hiddensavanna.com/"
+        },
+        {
+          "id": 208,
+          "url": "https://rivercitygrandrapids.wildones.org/2026-native-plant-sources"
+        }
+      ],
+      "anchor": "Hidden Savanna Nursery",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Kalamazoo · listed by location, not proof of eligibility",
+      "town": "Kalamazoo"
+    },
+    {
+      "id": "mi-210",
+      "name": "Garden Goods",
+      "operator": "Garden Goods",
+      "type": "nursery",
+      "area": "Grand Traverse",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Native plant shoppers",
+      "tenure": "Not confirmed",
+      "requirements": "Check availability before visiting.",
+      "apply": "See listing.",
+      "timing": "Directory listing, not opening hours",
+      "status": "active",
+      "evidence": "20 species of native plants",
+      "checked": "2026-12-27",
+      "url": "https://habitatmatters.org/garden-goods.html",
+      "sources": [
+        {
+          "id": 210,
+          "url": "https://habitatmatters.org/garden-goods.html"
+        }
+      ],
+      "anchor": "20 species of native plants",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Grand Traverse · listed by location, not proof of eligibility",
+      "town": "Traverse City"
+    },
+    {
+      "id": "mi-209",
+      "name": "U.P. Native Plants",
+      "operator": "U.P. Native Plants",
+      "type": "nursery",
+      "area": "Marquette",
+      "municipalities": [],
+      "features": ["native"],
+      "amount": "Prices not confirmed",
+      "eligibility": "Native plant shoppers",
+      "tenure": "Not confirmed",
+      "requirements": "Check availability before visiting.",
+      "apply": "See listing.",
+      "timing": "Directory listing, not opening hours",
+      "status": "active",
+      "evidence": "Marquette location",
+      "checked": "2026-12-27",
+      "url": "https://upnativeplants.com/",
+      "sources": [
+        {
+          "id": 209,
+          "url": "https://upnativeplants.com/"
+        }
+      ],
+      "anchor": "Marquette location",
+      "audience": "general",
+      "window": "listed",
+      "boundary": "Marquette · listed by location, not proof of eligibility",
+      "town": "Marquette"
     }
   ]
 }

@@ -69,6 +69,10 @@
             "pattern": "\\S",
             "type": "string"
           },
+          "town": {
+            "pattern": "\\S",
+            "type": "string"
+          },
           "counties": {
             "type": "array",
             "items": {
