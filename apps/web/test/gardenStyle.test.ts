@@ -14,6 +14,13 @@ it('places a single deep border, a shaded retreat and visible garden features', 
       'yard',
       1,
     )!;
+  const roses = draw('rosarium');
+  expect(new Set(roses.crowns.map((q) => q.at[0])).size).toBeGreaterThan(2);
+  expect(roses.crowns.every((q) => q.radius === ctx.species['smooth-wild-rose']!.spread / 2)).toBe(
+    true,
+  );
+  expect(draw('mediterranean-garden').beds.length).toBeGreaterThan(6);
+  expect(draw('tropical-garden').crowns.length).toBeGreaterThan(4);
   const border = draw('mixed-planting');
   expect(border.beds).toHaveLength(1);
   expect(border.crowns.every((c) => c.at[0] > 7.62)).toBe(true);

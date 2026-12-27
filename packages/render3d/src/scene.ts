@@ -746,6 +746,8 @@ export function buildYard(
       ].map((x) => x.speciesId),
     ).size + site.existingTrees.length,
   );
+  const singles = [...project.planting.plants, ...project.planting.woody];
+  const compactCrowns = new Map<Proto, THREE.Object3D>();
   const perSpecies = q.triangleBudget / nSpecies;
   let thinned = 0;
   let triangles = 0;
@@ -936,6 +938,27 @@ export function buildYard(
     const fixed =
       recipe && ['hedge', 'cone', 'espalier', 'trellis', 'arbour', 'tomato'].includes(recipe.form);
     const p = proto(s, height, diameter, recipe);
+    // Keep the whole row or canopy on small devices. Budget a shared, spread-fitted
+    // crown instead of losing all but the first few high-detail specimens.
+    if (
+      p.far &&
+      (s.id === 'smooth-wild-rose' || s.id === 'pawpaw') &&
+      singles.filter((item) => item.speciesId === s.id).length * p.tris > perSpecies
+    ) {
+      let compact = compactCrowns.get(p);
+      if (!compact) {
+        compact = p.detail ? farCrown(s, p.height, p.spread, season) : p.far;
+        compactCrowns.set(p, compact);
+      }
+      if (!budgetOk(s, countTriangles(compact))) return;
+      const crown = compact.clone();
+      crown.position.set(at[0], 0, at[1]);
+      crown.name = `plant:${s.id}`;
+      pick(crown, info);
+      group.add(crown);
+      drawn++;
+      return;
+    }
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc =
@@ -1228,7 +1251,7 @@ export function buildYard(
         (x.t.id === 'fence' || x.t.render.primitive === 'box') &&
         x.t.footprint.height >= 0.9,
     );
-  const singles = [...project.planting.plants, ...project.planting.woody];
+
   const houseH = opts.houseHeight ?? 6;
   /** A vine climbs the nearest fence/screen, else a house wall within 2 m, else sprawls. */
   const vineOn = (
@@ -1631,7 +1654,7 @@ function farCrown(s: Species, height: number, spread: number, season: Season) {
     if (!bare) {
       const leaf = new THREE.Color(tint).multiplyScalar(0.72 + 0.36 * u);
       append(
-        new THREE.IcosahedronGeometry(1, 1)
+        new THREE.IcosahedronGeometry(1, s.id === 'smooth-wild-rose' ? 0 : 1)
           .scale(0.17, 0.125, 0.145)
           .rotateY(-angle)
           .translate(end.x, end.y, end.z),
