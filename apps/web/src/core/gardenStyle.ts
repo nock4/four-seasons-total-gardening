@@ -822,7 +822,7 @@ const palettes: Record<string, [string, string, string]> = {
   ],
   'shade-garden': [
     'christmas-fern cinnamon-fern wild-ginger bristleleaf-sedge pennsylvania-sedge',
-    'marginal-woodfern pennsylvania-sedge big-leaved-aster sensitive-fern wild-ginger solomons-seal',
+    'christmas-fern pennsylvania-sedge marginal-woodfern pennsylvania-sedge',
     'trout-lily',
   ],
   'wildlife-garden': [
@@ -946,7 +946,7 @@ export function proposeStyle(
   // Give each sweep a dominant species. Restrict the candidate list, not the
   // engine's light, soil or sight-line checks.
   const sweeps: Record<string, string[]> = {
-    'shade-garden': ['christmas-fern', 'pennsylvania-sedge', 'wild-ginger', 'marginal-woodfern'],
+    'shade-garden': ['wild-ginger'],
     'new-perennial-planting': [
       'prairie-dropseed',
       'rattlesnake-master',
@@ -1012,14 +1012,19 @@ export function proposeStyle(
         ? {
             ...style,
             matrixSpecies: [dominant, ...style.matrixSpecies],
-            fractions: { ...style.fractions, matrix: 0.86, drifts: 0.14 },
+            fractions: {
+              ...style.fractions,
+              matrix: id === 'shade-garden' ? 0.7 : 0.86,
+              drifts: id === 'shade-garden' ? 0.3 : 0.14,
+            },
           }
         : style,
       [bed.id],
       {
         compact: true,
         layered: id === 'mixed-planting' || id === 'courtyard-garden' || id === 'cottage-garden',
-        matrixSpacingCap: id === 'cottage-garden' ? 0.31 : id === 'shade-garden' ? 0.34 : undefined,
+        matrixSpacingCap:
+          id === 'cottage-garden' ? 0.31 : id === 'shade-garden' ? 0.255 : undefined,
         strictSoil: true,
         upkeep: id === 'cottage-garden' ? 'high' : 'medium',
         drought: id === 'gravel-garden',

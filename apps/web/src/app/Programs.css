@@ -1,5 +1,4 @@
 .programs {
-  border-block: 1px solid var(--line);
   margin-block: 10px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -39,8 +38,9 @@
   font-weight: 600;
   display: block;
   text-align: left;
-  padding: 5px 0 10px;
-  background: none;
+  padding: 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sage-ink) 7%, transparent);
   border: 0;
   line-height: 1.4;
 }
