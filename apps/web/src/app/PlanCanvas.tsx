@@ -1352,6 +1352,23 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
       },
     ];
   });
+  // At lot scale the rose beds repeat the same underplanting in tiny tiles.
+  // Give each species one number per bed, including fallback markers.
+  const repeated = useMemo(() => {
+    const skip = new Set<string>();
+    if (!showNums || k >= 45 || !keyOf.has('smooth-wild-rose')) return skip;
+    const seen = new Set<string>();
+    for (const d of pl.drifts) {
+      if (!d.id.includes('try-')) continue;
+      const at = pointOnSurface(shapeOf(d.polygon));
+      const bed = pl.beds.find((b) => contains(shapeOf(b.polygon), at));
+      if (!bed) continue;
+      const pair = `${bed.id}:${d.speciesId}`;
+      if (seen.has(pair)) skip.add(d.id);
+      seen.add(pair);
+    }
+    return skip;
+  }, [pl, keyOf, showNums, k]);
   const placed = useMemo(() => {
     if (hand) return [];
     const L: LabelSpec[] = site.photoSurvey ? markLabels(site.photoSurvey, S) : [];
@@ -1464,6 +1481,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
       });
     }
     const drifts = computed.drifts
+      .filter((d) => !repeated.has(d.id))
       .map((d) => ({ d, it: pl.drifts.find((x) => x.id === d.id)! }))
       .sort((a, b) => b.d.area - a.d.area);
     // every drift gets its key number in a circle, kept inside the drift itself (desktop:
@@ -1658,6 +1676,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
     st.shell.minimap,
     st.multi,
     showNums,
+    repeated,
     pins,
     st.beginner,
   ]);
@@ -2087,6 +2106,12 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                       pointer-events="none"
                       aria-hidden="true"
                     >
+                      <circle
+                        r={px(14)}
+                        fill="var(--ink)"
+                        stroke="var(--field)"
+                        stroke-width={px(2)}
+                      />
                       <circle
                         r={px(10)}
                         fill="var(--field)"
@@ -2520,7 +2545,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
           {/* a drift with no room for a full-size number still gets its number, in a small
             badge drawn under the other labels, so every drift is marked the same way */}
           {project.planting.drifts
-            .filter((d) => showNums && !placedKeys.has(d.id))
+            .filter((d) => showNums && !repeated.has(d.id) && !placedKeys.has(d.id))
             .map((d) => {
               const sh = shapeOf(d.polygon);
               const c0 = pointOnSurface(sh);
@@ -2658,8 +2683,8 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
           style={{
             position: 'absolute',
             top: desk ? 46 : 8,
-            left: '50%',
-            transform: 'translateX(-50%)',
+            left: desk ? 12 : '50%',
+            transform: desk ? undefined : 'translateX(-50%)',
             background: 'var(--field)',
             padding: '7px 10px',
             borderRadius: 6,
@@ -3388,7 +3413,12 @@ function PlanKey({
             Tap a number on the plan for its plant.
           </text>
           {rows.map((e, i) => (
-            <g key={e.id} transform={`translate(0 ${36 + i * 19})`} role="listitem">
+            <g
+              key={e.id}
+              data-species={e.id}
+              transform={`translate(0 ${36 + i * 19})`}
+              role="listitem"
+            >
               <rect
                 x="8"
                 y="-7"

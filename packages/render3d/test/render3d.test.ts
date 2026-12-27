@@ -88,6 +88,34 @@ describe('3D layer (pass 1C)', () => {
   const build = (o: Partial<Parameters<typeof buildYard>[3]> = {}) =>
     buildYard(project, species, objects, { createPlant: stub, ...o });
 
+  it('shows July leaf colour through mature gravel drifts, not brown mulch', () => {
+    const p = structuredClone(project);
+    const ids = ['prairie-smoke', 'prairie-alumroot', 'june-grass', 'little-bluestem'];
+    p.planting.matrix = ids.map((speciesId) => ({
+      id: `try-${speciesId}`,
+      speciesId,
+      polygon: [
+        [0, 0],
+        [2, 0],
+        [2, 2],
+        [0, 2],
+      ],
+    }));
+    const { group } = buildYard(p, species, objects, {
+      createPlant: stub,
+      season: 'summer',
+      age: 'mature',
+    });
+    for (const id of ids) {
+      const ground = group.children.find(
+        (o) => o.userData.pick?.itemId === `try-${id}`,
+      ) as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+      expect(ground.material.color.getHexString()).toBe(
+        id === 'little-bluestem' ? '638571' : '587740',
+      );
+    }
+  });
+
   it('instances herbaceous plants and wraps woody plants in LODs', () => {
     const { group, stats } = build();
     const inst: THREE.InstancedMesh[] = [];
