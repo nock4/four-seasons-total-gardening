@@ -270,7 +270,12 @@ export function TryStyle() {
                 onClick={() => {
                   if (run(proposal.commands, card.name)) {
                     // Keep the preview's age. Year three would immediately clear annual rows.
-                    setState({ selected: null, fitRev: st.fitRev + 1, age: 'mature' });
+                    setState({
+                      selected: null,
+                      fitRev: st.fitRev + 1,
+                      age: 'mature',
+                      ...(card.id === 'rosarium' ? { shell: { ...st.shell, numbers: true } } : {}),
+                    });
                     close();
                   }
                 }}

@@ -1828,8 +1828,14 @@ button:disabled {
 }
 
 /* plant key numbers on the plan */
+.plan :is(.num-ring, .drift-dot) {
+  fill: var(--field);
+  stroke: var(--ink);
+}
+.plan .lbl.lbl-num {
+  fill: var(--ink);
+}
 .num-ring {
-  fill: rgba(248, 243, 231, 0.95);
   stroke-width: 1.4;
 }
 .drift-dot {

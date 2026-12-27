@@ -534,7 +534,9 @@
   background: var(--paper-2);
   color: var(--ink);
   border: 2px solid var(--accent);
-  box-shadow: none;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 3px var(--field);
   width: 18px;
   height: 18px;
   min-height: 18px;
