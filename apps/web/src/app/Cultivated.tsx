@@ -74,7 +74,15 @@ const risks: Record<string, string> = {
   'morus-alba': 'Avoid unripe berries and sap',
   'pastinaca-sativa': 'Avoid contact with sap',
 };
-export function Warnings({ c, card = false }: { c: Cultivated; card?: boolean }) {
+export function Warnings({
+  c,
+  card = false,
+  hazardsOnly = false,
+}: {
+  c: Cultivated;
+  card?: boolean;
+  hazardsOnly?: boolean;
+}) {
   const i = c.invasiveStatus;
   const flag = (text: string, urls: string[] = [], date = i.checked, detail?: string) =>
     urls.length && date ? (
@@ -113,7 +121,9 @@ export function Warnings({ c, card = false }: { c: Cultivated; card?: boolean })
         : undefined);
   return (
     <div class="crop-flags">
-      {food && flag(`Edible: ${food.parts.toLowerCase()}`, [food.url], food.checked)}
+      {!hazardsOnly &&
+        food &&
+        flag(`Edible: ${food.parts.toLowerCase()}`, [food.url], food.checked)}
       {card && !food && c.category !== 'ornamental' && <p>Food use not checked yet.</p>}
       {risk &&
         hazard(
@@ -134,7 +144,7 @@ export function Warnings({ c, card = false }: { c: Cultivated; card?: boolean })
         !animals.length &&
         !/dermatitis/i.test(note) &&
         hazard('Toxicity reported', parts)}
-      {e?.url && (
+      {!hazardsOnly && e?.url && (
         <details class="crop-flag origin">
           <summary>
             <span>Not native</span>

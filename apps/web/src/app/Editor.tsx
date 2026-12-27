@@ -1,3 +1,4 @@
+import { Todo } from './Todo';
 import { sizeBanner } from '../core/yardSize';
 import { Phases } from './Phases';
 import { Prep } from './Prep';
@@ -38,6 +39,7 @@ import {
 } from './actions';
 import {
   closeProject,
+  countIssues,
   getState,
   objectTypes,
   redo,
@@ -292,6 +294,7 @@ export function Editor() {
   if (st.dialog === 'neighbour') return <Neighbour />;
   if (st.dialog === 'phases') return <Phases />;
   if (st.dialog === 'prep') return <Prep />;
+  if (st.dialog === 'todo') return <Todo />;
   if (st.dialog === 'care') return <CareSheet />;
   if (st.dialog === 'stakeout') return <StakeOutSheet />;
   const plant = st.plantId ? speciesById.get(st.plantId) : null;
@@ -568,6 +571,15 @@ export function Editor() {
                   }}
                 >
                   Sun and shade study
+                </button>
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    setMenu(false);
+                    setState({ dialog: 'todo' });
+                  }}
+                >
+                  To do
                 </button>
                 <button
                   role="menuitem"
@@ -974,17 +986,6 @@ function issueClass(st: ReturnType<typeof getState>) {
   return st.session?.report.issues.some((i) => i.severity === 'error')
     ? 'count hazard'
     : 'count calm';
-}
-function countIssues(st: ReturnType<typeof getState>): number {
-  const pl = st.session?.project.planting;
-  const started =
-    pl &&
-    (pl.beds.length || pl.drifts.length || pl.woody.length || pl.matrix.length || pl.plants.length);
-  return (
-    st.session?.report.issues.filter(
-      (i) => i.severity !== 'info' && (started || i.code !== 'W_REMAINDER'),
-    ).length ?? 0
-  );
 }
 
 /** Desktop toasts sit bottom left; they move up when the selection is down there. */

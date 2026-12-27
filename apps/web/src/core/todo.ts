@@ -1,0 +1,124 @@
+import type { Cultivated, Project, Species } from '@fstg/schemas';
+import { carePlan, MONTHS, plantsInPlan, SEASONS, sources, yearsLabel } from './care';
+import { escapeText, foldLine } from './ics';
+
+interface Job {
+  title: string;
+  plants: string[];
+  detail: string;
+  refs: string[];
+}
+const verbs: Record<string, string> = {
+  Rest: 'Leave the garden standing',
+  'Plan and order': 'Order plants for spring',
+  'Thin plants that spread': 'Thin or divide spreading plants',
+  'Seedlings next year?': 'Leave seed heads for birds',
+  'One deep soak before the ground freezes': 'Water before the ground freezes',
+  'Shrubs and trees: dead or broken wood only': 'Remove damaged branches',
+  'Water at planting': 'Water new plants',
+  'Leave stems standing for winter': 'Leave stems standing for insects',
+};
+
+export function todo(p: Project, species: Map<string, Species>, crops: Cultivated[], now: Date) {
+  const placed = plantsInPlan(p, species);
+  const natives = placed.filter((s) => !s.id.startsWith('user:'));
+  const missing = placed.filter((s) => s.id.startsWith('user:')).map((s) => s.commonName);
+  const plan = carePlan(natives, { roadSalt: !!p.site.defaults.roadSalt });
+  const months = Array.from({ length: 12 }, (_, offset) => {
+    const date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    const index = date.getMonth();
+    return { year: date.getFullYear(), month: index + 1, name: MONTHS[index]!, jobs: [] as Job[] };
+  });
+  for (const c of crops) {
+    const name = c.commonName + ' (not native)';
+    const s = c.sowing,
+      h = c.harvest;
+    if (!s?.month && !h?.months.length && !h?.fallMonths?.length) missing.push(name);
+    for (const { month, jobs } of months) {
+      const addCrop = (job: Pick<Job, 'title' | 'detail'>) => {
+        const same = jobs.find((j) => j.title === job.title && j.detail === job.detail);
+        if (same) {
+          same.plants.push(name);
+          same.refs.push(...c.sources);
+        } else jobs.push({ ...job, plants: [name], refs: [...c.sources] });
+      };
+      if (s?.month === month)
+        addCrop({
+          title: /direct/i.test(s.window ?? '') ? 'Sow' : 'Plant',
+          detail: [s.window, s.succession].filter(Boolean).join('. '),
+        });
+      if (h && (h.months.includes(month) || h.fallMonths?.includes(month)))
+        addCrop({
+          title: 'Harvest if ripe',
+          detail: [
+            h.fallMonths?.includes(month) ? 'Fall crop' : null,
+            h.firstYears ? `First harvest in years ${h.firstYears.join('–')}` : null,
+            h.basis?.includes('modelled first harvest')
+              ? 'Estimated first harvest' +
+                (h.basis.startsWith('planting;') ? '' : ` (${h.basis.split(';')[0]})`)
+              : h.basis,
+            h.monthScope,
+          ]
+            .filter(Boolean)
+            .join('. '),
+        });
+    }
+  }
+  for (const { month, jobs } of months) {
+    const season = SEASONS.find((x) => x.months.includes(month))!;
+    if (
+      natives.length &&
+      (season.id === 'spring' || season.id === 'fall') &&
+      season.months[0] === month
+    )
+      jobs.push({
+        title: `Plan ${season.id} planting`,
+        plants: natives.map((s) => s.commonName),
+        detail: '',
+        refs: [sources['MSU planting']],
+      });
+    for (const t of plan.months[month - 1]!.tasks) {
+      const title = verbs[t.title] ?? t.title;
+      const detail = t.detail === title + '.' ? '' : t.detail;
+      jobs.push({
+        title,
+        detail: [yearsLabel(t), detail].filter(Boolean).join(': '),
+        plants: t.plants,
+        refs: Object.values(sources),
+      });
+    }
+  }
+  return { months, missing };
+}
+
+export function todoIcs(list: ReturnType<typeof todo>, p: Project, now: Date) {
+  const stamp = now
+    .toISOString()
+    .replace(/[-:]/g, '')
+    .replace(/\.\d{3}/, '');
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Four Seasons Total Gardening//To do//EN',
+  ];
+  for (const { year, month, name, jobs } of list.months) {
+    if (!jobs.length) continue;
+    const date = `${year}${String(month).padStart(2, '0')}`;
+    const refs = [...new Set(jobs.flatMap((j) => j.refs))];
+    const body = jobs
+      .map((j) => [j.title, j.plants.join(', '), j.detail].filter(Boolean).join(': '))
+      .join('\n');
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${escapeText(p.id)}-${date}@todo.fstg`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${date}01`,
+      `DTEND;VALUE=DATE:${date}02`,
+      `SUMMARY:${escapeText(`${p.name}: ${name} to do`)}`,
+      `DESCRIPTION:${escapeText(body + '\n\nSources:\n' + refs.join('\n'))}`,
+      'TRANSP:TRANSPARENT',
+      'END:VEVENT',
+    );
+  }
+  return [...lines, 'END:VCALENDAR', ''].map(foldLine).join('\r\n');
+}

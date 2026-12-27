@@ -192,6 +192,7 @@ export interface State {
     | 'shortcuts'
     | 'neighbour'
     | 'learn'
+    | 'todo'
     | 'care'
     | 'log'
     | 'observations'
@@ -499,4 +500,22 @@ export function flushSave(): Promise<void> {
       () => setState({ saved: 'error' }),
     );
   return pending;
+}
+
+/** A bare lot still has unplanned ground. Only count it after planting begins. */
+export function countIssues(st: ReturnType<typeof getState>): number {
+  const pl = st.session?.project.planting;
+  const started =
+    pl &&
+    (pl.scatter.length ||
+      pl.beds.length ||
+      pl.drifts.length ||
+      pl.woody.length ||
+      pl.matrix.length ||
+      pl.plants.length);
+  return (
+    st.session?.report.issues.filter(
+      (i) => i.severity !== 'info' && (started || i.code !== 'W_REMAINDER'),
+    ).length ?? 0
+  );
 }
