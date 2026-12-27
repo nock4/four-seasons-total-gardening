@@ -132,12 +132,12 @@ export function specimen(
   } else if (ginger) {
     // Fold broad, notched blades around a raised midrib. Each pair springs
     // from the same crown; retain the ordinary litter model after leaf fall.
-    for (let i = 0; i < countFor(6); i++) {
-      const a = i * 2.4;
-      const base = radial(origin, a, w * (i < 2 ? 0.04 : 0.19), h * rand(0.58, 0.9));
+    for (let i = 0; i < countFor(9); i++) {
+      const a = i * 2.4 + rand(-0.28, 0.28);
+      const base = radial(origin, a, w * (i < 2 ? 0.04 : 0.24), h * rand(0.58, 0.9));
       stem(origin, base, 0.005);
       const mid = radial(base, a, w * 0.15, h * 0.07);
-      const tip = radial(base, a, w * 0.39, -h * 0.19);
+      const tip = radial(base, a, w * 0.44, -h * 0.19);
       for (const sign of [-1, 1]) {
         const tint = shade(leaf, rand(0.88, 1.32));
         const edge = (x: number, z: number) =>

@@ -363,9 +363,9 @@
       "name": "Bog Garden",
       "family": "water",
       "description": "The soil stays damp between rains. Plant the hollow rather than filling it with open water.",
-      "fidelity": 3,
-      "note": "Use only on confirmed wet ground, not as a peat habitat guarantee.",
-      "preview": false,
+      "fidelity": 2,
+      "note": "For ground that stays wet. This planted hollow won’t create a peat bog.",
+      "preview": true,
       "rules": {
         "geometry": "irregular",
         "path": "rim",
@@ -373,42 +373,14 @@
         "beds": "lobes",
         "edging": "rock",
         "focus": "saturated hollow",
-        "layers": ["margin", "clump", "accent"],
+        "layers": ["matrix", "drift"],
         "density": "closed",
         "lawnPct": 5,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "margin": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ],
-        "clump": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ],
-        "accent": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ]
+        "matrix": ["tussock-sedge", "fox-sedge", "soft-rush"],
+        "drift": ["cardinal-flower", "blue-flag-iris", "great-blue-lobelia", "sensitive-fern"]
       }
     },
     {
@@ -1148,8 +1120,8 @@
       "family": "park",
       "description": "A broad lawn runs down to water. Curved groups of trees hide the ends of the view.",
       "fidelity": 2,
-      "note": "Borrow a distant view where a lake will not fit.",
-      "preview": false,
+      "note": "A broad lawn curves between small groups of trees. The long estate view is shortened to fit a yard.",
+      "preview": true,
       "rules": {
         "geometry": "curving-drift",
         "path": "circuit",
@@ -1157,35 +1129,14 @@
         "beds": "clumps",
         "edging": "cut",
         "focus": "lake view",
-        "layers": ["canopy", "understory", "floor"],
+        "layers": ["matrix", "drift"],
         "density": "open",
         "lawnPct": 50,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "canopy": [
-          "red-maple",
-          "pawpaw",
-          "american-hophornbeam",
-          "eastern-redbud",
-          "serviceberry",
-          "chokecherry",
-          "northern-white-cedar",
-          "tamarack",
-          "paper-birch"
-        ],
-        "understory": [
-          "american-hazelnut",
-          "american-plum",
-          "black-chokeberry",
-          "nannyberry",
-          "arrowwood-viburnum",
-          "ninebark",
-          "winterberry",
-          "northern-bush-honeysuckle",
-          "american-witch-hazel"
-        ],
-        "floor": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+        "matrix": ["pennsylvania-sedge"],
+        "drift": ["woodland-phlox", "wild-geranium"]
       }
     },
     {
@@ -1886,8 +1837,8 @@
       "family": "reveal",
       "description": "A turning walk brings a tree and a stone into view together. Leave one side of the water open.",
       "fidelity": 2,
-      "note": "A study in spacing, not a replica of traditional pruning.",
-      "preview": false,
+      "note": "Stepping stones and boulders frame a quiet patch of gravel. Local trees stand in for Japanese maples.",
+      "preview": true,
       "rules": {
         "geometry": "irregular",
         "path": "dogleg",
@@ -1895,35 +1846,14 @@
         "beds": "coves",
         "edging": "rock",
         "focus": "stone crossing",
-        "layers": ["canopy", "understory", "floor"],
+        "layers": ["matrix", "drift"],
         "density": "open",
         "lawnPct": 0,
-        "matrixPct": 15
+        "matrixPct": 70
       },
       "roles": {
-        "canopy": [
-          "red-maple",
-          "pawpaw",
-          "american-hophornbeam",
-          "eastern-redbud",
-          "serviceberry",
-          "chokecherry",
-          "northern-white-cedar",
-          "tamarack",
-          "paper-birch"
-        ],
-        "understory": [
-          "american-hazelnut",
-          "american-plum",
-          "black-chokeberry",
-          "nannyberry",
-          "arrowwood-viburnum",
-          "ninebark",
-          "winterberry",
-          "northern-bush-honeysuckle",
-          "american-witch-hazel"
-        ],
-        "floor": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+        "matrix": ["wild-ginger", "pennsylvania-sedge"],
+        "drift": ["christmas-fern", "marginal-woodfern"]
       }
     },
     {
@@ -2153,9 +2083,9 @@
       "name": "Mediterranean Garden",
       "family": "mineral",
       "description": "Pale paving separates rounded groups of plants. Keep a shaded pause beside the wall.",
-      "fidelity": 1,
-      "note": "Stone suggests the setting without the distinctive crops.",
-      "preview": false,
+      "fidelity": 2,
+      "note": "Dry gravel beds with Michigan-hardy grasses and flowers in place of olives and citrus.",
+      "preview": true,
       "rules": {
         "geometry": "irregular",
         "path": "meander",
@@ -2163,27 +2093,14 @@
         "beds": "islands",
         "edging": "rock",
         "focus": "stone court",
-        "layers": ["crevice", "tuft", "spread"],
+        "layers": ["matrix", "drift"],
         "density": "open",
         "lawnPct": 0,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "crevice": [
-          "prairie-smoke",
-          "prairie-alumroot",
-          "hairy-beardtongue",
-          "kinnikinnick",
-          "june-grass"
-        ],
-        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
-        "spread": [
-          "prairie-smoke",
-          "prairie-alumroot",
-          "hairy-beardtongue",
-          "kinnikinnick",
-          "june-grass"
-        ]
+        "matrix": ["little-bluestem", "june-grass"],
+        "drift": ["prairie-smoke", "prairie-alumroot", "hairy-beardtongue", "prairie-dropseed"]
       }
     },
     {
@@ -2379,6 +2296,31 @@
           "orange-coneflower",
           "sky-blue-aster"
         ]
+      }
+    },
+    {
+      "id": "moorish-garden",
+      "name": "Moorish Garden",
+      "family": "axis",
+      "description": "A long reflecting pool and paired beds suggest a courtyard without the tilework or enclosing walls.",
+      "fidelity": 2,
+      "note": "A long reflecting pool and paired beds suggest a courtyard without the tilework or enclosing walls.",
+      "preview": true,
+      "rules": {
+        "geometry": "rectilinear",
+        "path": "spine",
+        "surface": "gravel",
+        "beds": "rectangles",
+        "edging": "stone",
+        "focus": "reflecting pool",
+        "layers": ["matrix", "drift"],
+        "density": "closed",
+        "lawnPct": 22,
+        "matrixPct": 70
+      },
+      "roles": {
+        "matrix": ["wild-strawberry"],
+        "drift": ["wild-bergamot", "marsh-blazing-star"]
       }
     },
     {
@@ -3270,12 +3212,12 @@
     },
     {
       "id": "rock-garden",
-      "name": "Rock Garden",
+      "name": "Rock / Alpine Garden",
       "family": "mineral",
       "description": "Stones rise in a group rather than a ring. Plants settle into the gaps.",
-      "fidelity": 3,
-      "note": "Small native clumps keep rock visible.",
-      "preview": false,
+      "fidelity": 2,
+      "note": "Low plants tuck between stones on level ground. These are Michigan plants, not mountain species.",
+      "preview": true,
       "rules": {
         "geometry": "irregular",
         "path": "meander",
@@ -3283,27 +3225,14 @@
         "beds": "islands",
         "edging": "rock",
         "focus": "outcrop",
-        "layers": ["crevice", "tuft", "spread"],
+        "layers": ["matrix", "drift"],
         "density": "open",
         "lawnPct": 0,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "crevice": [
-          "prairie-smoke",
-          "prairie-alumroot",
-          "hairy-beardtongue",
-          "kinnikinnick",
-          "june-grass"
-        ],
-        "tuft": ["little-bluestem", "prairie-dropseed", "canada-wildrye"],
-        "spread": [
-          "prairie-smoke",
-          "prairie-alumroot",
-          "hairy-beardtongue",
-          "kinnikinnick",
-          "june-grass"
-        ]
+        "matrix": ["june-grass", "prairie-smoke"],
+        "drift": ["prairie-alumroot", "prairie-smoke", "hairy-beardtongue"]
       }
     },
     {
@@ -3413,12 +3342,12 @@
     },
     {
       "id": "rosarium",
-      "name": "Rosarium",
+      "name": "Rose Garden (Rosarium)",
       "family": "border",
       "description": "Roses fill the main beds. Leave room to walk around each group.",
       "fidelity": 2,
-      "note": "A single native rose cannot show a cultivar collection.",
-      "preview": false,
+      "note": "Local wild roses replace rows of named varieties. Allow room for spreading canes.",
+      "preview": true,
       "rules": {
         "geometry": "curving-drift",
         "path": "edge",
@@ -3426,23 +3355,14 @@
         "beds": "crescents",
         "edging": "soft",
         "focus": "rose islands",
-        "layers": ["mass", "edge"],
+        "layers": ["matrix", "drift"],
         "density": "closed",
         "lawnPct": 15,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "mass": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ],
-        "edge": ["wild-strawberry", "prairie-alumroot", "lowbush-blueberry", "nodding-onion"]
+        "matrix": ["wild-strawberry"],
+        "drift": ["prairie-alumroot"]
       }
     },
     {
@@ -3828,9 +3748,9 @@
       "name": "Tropical Garden",
       "family": "border",
       "description": "Large leaves overlap above a second layer of foliage. Keep the path narrow enough to feel surrounded.",
-      "fidelity": 1,
-      "note": "Pawpaw and fern suggest layers, not palms or year-round cover.",
-      "preview": false,
+      "fidelity": 2,
+      "note": "Broad leaves and tall ferns give a tropical look with plants that winter outdoors in Michigan.",
+      "preview": true,
       "rules": {
         "geometry": "curving-drift",
         "path": "edge",
@@ -3838,33 +3758,14 @@
         "beds": "crescents",
         "edging": "soft",
         "focus": "layered leaves",
-        "layers": ["canopy", "frond", "accent"],
+        "layers": ["matrix", "drift"],
         "density": "closed",
         "lawnPct": 15,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "canopy": [
-          "pawpaw",
-          "red-maple",
-          "american-hophornbeam",
-          "eastern-redbud",
-          "serviceberry",
-          "chokecherry",
-          "northern-white-cedar",
-          "tamarack",
-          "paper-birch"
-        ],
-        "accent": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ]
+        "matrix": ["cinnamon-fern", "sensitive-fern"],
+        "drift": ["spotted-joe-pye", "oswego-tea", "big-leaved-aster"]
       }
     },
     {
@@ -4122,8 +4023,8 @@
       "family": "water",
       "description": "Open water takes the centre of the garden. Leave gaps between the plants along the bank for reflections.",
       "fidelity": 2,
-      "note": "Use shoreline candidates only, not submerged substitutes.",
-      "preview": false,
+      "note": "A rectangular pond with planted banks. The plan shows the water surface, not depth or drainage.",
+      "preview": true,
       "rules": {
         "geometry": "irregular",
         "path": "rim",
@@ -4131,42 +4032,14 @@
         "beds": "lobes",
         "edging": "rock",
         "focus": "open pond",
-        "layers": ["margin", "clump", "accent"],
+        "layers": ["matrix", "drift"],
         "density": "closed",
         "lawnPct": 5,
-        "matrixPct": 0
+        "matrixPct": 70
       },
       "roles": {
-        "margin": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ],
-        "clump": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ],
-        "accent": [
-          "wild-strawberry",
-          "prairie-alumroot",
-          "wild-columbine",
-          "culvers-root",
-          "common-milkweed",
-          "virginia-mountain-mint",
-          "orange-coneflower",
-          "sky-blue-aster"
-        ]
+        "matrix": ["blue-flag-iris", "soft-rush", "fox-sedge"],
+        "drift": ["cardinal-flower", "swamp-milkweed", "blue-vervain"]
       }
     },
     {
@@ -4335,6 +4208,31 @@
           "lowbush-blueberry",
           "bristleleaf-sedge"
         ]
+      }
+    },
+    {
+      "id": "woodland-edge",
+      "name": "Woodland Edge",
+      "family": "woods",
+      "description": "Trees and ferns along one side of a clearing stand in for the edge of a larger wood.",
+      "fidelity": 2,
+      "note": "Trees and ferns along one side of a clearing stand in for the edge of a larger wood.",
+      "preview": true,
+      "rules": {
+        "geometry": "irregular",
+        "path": "loop",
+        "surface": "mulch",
+        "beds": "pockets",
+        "edging": "log",
+        "focus": "clearing",
+        "layers": ["matrix", "drift"],
+        "density": "closed",
+        "lawnPct": 5,
+        "matrixPct": 70
+      },
+      "roles": {
+        "matrix": ["christmas-fern", "pennsylvania-sedge"],
+        "drift": ["wild-geranium", "woodland-phlox", "big-leaved-aster"]
       }
     },
     {

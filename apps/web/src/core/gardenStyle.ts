@@ -85,7 +85,120 @@ const braid: Vec2[][] = [0.285, 0.715].flatMap((y) =>
     }),
   ),
 );
+// Offset islands share a contour, scaled to the available frame before clipping.
+function island(x: number, y: number, w: number, h: number): Vec2[] {
+  return Array.from({ length: 14 }, (_, i) => {
+    const a = (i * Math.PI) / 7;
+    return [x + w * Math.cos(a) * (1 + 0.16 * Math.sin(3 * a)), y + h * Math.sin(a)];
+  });
+}
+function sweep(masses: Vec2[][], walk: Vec2[], surface: Layout['surface'] = 'stones'): Layout {
+  return { masses, walk, surface, width: 0.94, kept: [0, 100], gravel: surface === 'gravel' };
+}
+const rim: Vec2[] = [
+  [0.22, 0.08],
+  [0.1, 0.23],
+  [0.09, 0.65],
+  [0.23, 0.86],
+  [0.5, 0.94],
+];
+const flank = [island(0.2, 0.23, 0.155, 0.19), island(0.78, 0.76, 0.17, 0.19)];
 export const layouts: Record<string, Layout> = {
+  'japanese-garden': sweep(
+    [...flank, island(0.76, 0.24, 0.13, 0.1), island(0.21, 0.8, 0.15, 0.09)],
+    [
+      [0.57, 0.16],
+      [0.43, 0.33],
+      [0.38, 0.54],
+      [0.52, 0.68],
+      [0.47, 0.86],
+    ],
+    'gravel',
+  ),
+  'mediterranean-garden': axial(
+    pairs(
+      panel(0.07, 0.1, 0.17, 0.88),
+      panel(0.22, 0.16, 0.3, 0.82),
+      panel(0.35, 0.23, 0.42, 0.75),
+    ),
+    {
+      gravel: true,
+      cross: [0.93],
+    },
+  ),
+  'rock-garden': sweep(
+    [0.14, 0.37, 0.6, 0.83].flatMap((y, i) => [
+      island(0.19 + (i % 2) * 0.1, y, 0.081, 0.046),
+      island(0.72 + (i % 2) * 0.09, y + 0.045, 0.076, 0.049),
+    ]),
+    bend(0.075),
+    'gravel',
+  ),
+  'bog-garden': sweep(
+    [island(0.5, 0.26, 0.28, 0.14), island(0.62, 0.49, 0.32, 0.19), island(0.48, 0.7, 0.25, 0.14)],
+    rim,
+  ),
+  'water-garden': {
+    ...sweep(
+      [
+        panel(0.2, 0.22, 0.33, 0.74),
+        panel(0.73, 0.22, 0.87, 0.74),
+        island(0.53, 0.155, 0.27, 0.06),
+        island(0.53, 0.797, 0.26, 0.055),
+      ],
+      rim,
+    ),
+    water: [panel(0.335, 0.22, 0.725, 0.74)],
+  },
+  'english-landscape-garden': sweep(
+    [...flank, island(0.77, 0.16, 0.18, 0.12), island(0.18, 0.83, 0.13, 0.1)],
+    bend(0.22),
+    'mown',
+  ),
+  'tropical-garden': sweep(
+    [
+      island(0.22, 0.32, 0.21, 0.29),
+      island(0.75, 0.36, 0.22, 0.31),
+      island(0.24, 0.76, 0.22, 0.18),
+      island(0.78, 0.81, 0.17, 0.15),
+    ],
+    bend(0.09),
+    'mulch',
+  ),
+  'moorish-garden': axial(rows(3, 0.06, 0.315, 0.11, 0.89, 0.06), {
+    water: [panel(0.405, 0.13, 0.595, 0.87)],
+    walk: [
+      [0.5, 0.07],
+      [0.36, 0.07],
+      [0.36, 0.93],
+      [0.64, 0.93],
+      [0.64, 0.07],
+      [0.5, 0.07],
+    ],
+    width: 0.78,
+    gravel: true,
+    edge: true,
+  }),
+  rosarium: axial(rows(3, 0.09, 0.41, 0.09, 0.91, 0.095), {
+    edge: true,
+    cross: [0.346, 0.654],
+    kept: [0, 100],
+  }),
+  'woodland-edge': sweep(
+    [
+      island(0.27, 0.22, 0.24, 0.18),
+      island(0.21, 0.49, 0.18, 0.26),
+      island(0.29, 0.77, 0.25, 0.19),
+    ],
+    [
+      [0.61, 0.14],
+      [0.57, 0.32],
+      [0.47, 0.49],
+      [0.63, 0.79],
+      [0.55, 0.96],
+    ],
+    'mulch',
+  ),
   formal: axial(rows(2, 0.14, 0.425, 0.08, 0.82, 0.075), {
     trim: rows(2, 0.145, 0.39, 0.085, 0.81, 0.09).map((line) => [...line, line[0]!]),
     gravel: true,
@@ -94,7 +207,7 @@ export const layouts: Record<string, Layout> = {
     width: 2,
   }),
   'colonial-garden': axial(rows(3, 0.09, 0.435, 0.115, 0.91, 0.07), {
-    cross: [0.36, 0.65],
+    cross: [0.93],
     edge: true,
   }),
   'dutch-garden': axial(rows(7, 0.07, 0.37, 0.08, 0.92, 0.026), {
@@ -435,7 +548,6 @@ const adaptations: Record<string, string> = {
   espalier: 'dutch-garden',
   'pleaching-and-pollarding': 'colonial-garden',
   'american-garden': 'woodland',
-  'mediterranean-garden': 'gravel-garden',
   'succulent-planting': 'gravel-garden',
 };
 export function styleAvailable(p: Project, c: GardenStyle) {
@@ -537,6 +649,41 @@ export function outline(
   }
   if (!beds.length) return null;
   const accents: Record<string, [string, number, number][]> = {
+    'japanese-garden': [
+      ['boulder', 0.67, 0.47],
+      ['boulder', 0.77, 0.49],
+      ['boulder', 0.7, 0.53],
+      ['bench', 0.48, 0.92],
+    ],
+    // Cluster stones just beyond the planting pockets. The footprint check
+    // below drops individual stones where a narrow yard cannot take the group.
+    'rock-garden': [0.14, 0.37, 0.6, 0.83].flatMap((y, i) => {
+      const x = 0.19 + (i % 2) * 0.1,
+        r = 0.72 + (i % 2) * 0.09;
+      const group: [string, number, number][] = [
+        ['boulder', x, y + 0.063],
+        ['boulder', x + 0.067, y + 0.052],
+        ['boulder', x - 0.068, y + 0.055],
+        ['boulder', x + 0.11, y + 0.019],
+        ['boulder', x - 0.03, y + 0.092],
+        ['boulder', r, y - 0.024],
+        ['boulder', r - 0.067, y - 0.017],
+        ['boulder', r + 0.066, y - 0.012],
+        ['boulder', r - 0.107, y + 0.014],
+        ['boulder', r - 0.108, y + 0.046],
+      ];
+      return group;
+    }),
+    'mediterranean-garden': [
+      ['bench', 0.5, 0.984],
+      ['boulder', 0.35, 0.15],
+      ['boulder', 0.65, 0.15],
+    ],
+    rosarium: [
+      ['garden-arch', 0.5, 0.05],
+      ['garden-arch', 0.5, 0.95],
+    ],
+    'english-landscape-garden': [['bench', 0.49, 0.87]],
     'colonial-garden': [['garden-arch', 0.5, 0.06]],
     'courtyard-garden': [
       ['stone-patio', 0.5, 0.47],
@@ -680,6 +827,52 @@ export function outline(
       break;
     }
   }
+  const groups: Record<string, [string[], Vec2[]]> = {
+    'english-landscape-garden': [
+      ['red-maple', 'serviceberry', 'pagoda-dogwood'],
+      [
+        [0.2, 0.23],
+        [0.78, 0.76],
+        [0.77, 0.16],
+        [0.18, 0.83],
+      ],
+    ],
+    'woodland-edge': [
+      ['pagoda-dogwood', 'serviceberry'],
+      [
+        [0.27, 0.22],
+        [0.21, 0.49],
+        [0.29, 0.77],
+      ],
+    ],
+    'japanese-garden': [
+      ['pagoda-dogwood'],
+      [
+        [0.2, 0.23],
+        [0.78, 0.76],
+      ],
+    ],
+    'tropical-garden': [
+      ['pawpaw'],
+      [
+        [0.22, 0.32],
+        [0.75, 0.36],
+        [0.24, 0.76],
+        [0.78, 0.81],
+      ],
+    ],
+  };
+  const group = groups[card.id];
+  if (group) for (const spot of group[1]) plant(point(spot), group[0]);
+  if (card.id === 'rosarium')
+    for (const bed of beds) {
+      const [x, y, r, b] = bbox(bed.polygon),
+        rose = ctx.species['smooth-wild-rose'];
+      if (!rose) continue;
+      const pitch = Math.max(rose.spacing, rose.spread);
+      for (let v = y + pitch / 2; v <= b - pitch / 2; v += pitch)
+        plant([(x + r) / 2, v], [rose.id]);
+    }
   if (grove || shade) {
     const spots: Vec2[] = grove
       ? [
@@ -822,7 +1015,7 @@ const palettes: Record<string, [string, string, string]> = {
   ],
   'shade-garden': [
     'christmas-fern cinnamon-fern wild-ginger bristleleaf-sedge pennsylvania-sedge',
-    'marginal-woodfern pennsylvania-sedge big-leaved-aster sensitive-fern wild-ginger solomons-seal',
+    'christmas-fern pennsylvania-sedge marginal-woodfern pennsylvania-sedge',
     'trout-lily',
   ],
   'wildlife-garden': [
@@ -887,10 +1080,14 @@ export function proposeStyle(
   // Keep the native understory even when the optional ornamental palette is on.
   // Single-species ornamental drifts are sampled as isolated specimens in 3D.
   const crops =
-    p.options.includeNonNative && id !== 'shade-garden'
+    p.options.includeNonNative && id !== 'shade-garden' && !card.roles.drift
       ? (cropRoles[id] ?? []).filter((sid) => ctx.cultivated?.[sid])
       : [];
-  const palette = palettes[id];
+  const palette =
+    palettes[id] ??
+    (card.roles.matrix && card.roles.drift
+      ? [card.roles.matrix.join(' '), card.roles.drift.join(' '), '']
+      : undefined);
   const [matrixSpecies, pool, scatterSpecies] = palette
     ? palette.map((list) => list.split(' ').filter(Boolean))
     : [card.roles.floor ?? [], Object.values(card.roles).flat(), []];
@@ -902,7 +1099,8 @@ export function proposeStyle(
       t.lightLevels?.length &&
       t.waterLevels?.length &&
       (!shade || t.lightLevels.includes('shade')) &&
-      (id !== 'gravel-garden' || t.waterLevels.includes('dry')),
+      (card.family !== 'mineral' || t.waterLevels.includes('dry')) &&
+      (card.family !== 'water' || t.waterLevels.includes('wet')),
   );
   const plantingContext = { ...ctx, species: Object.fromEntries(eligible) };
   const matrix =
@@ -946,7 +1144,7 @@ export function proposeStyle(
   // Give each sweep a dominant species. Restrict the candidate list, not the
   // engine's light, soil or sight-line checks.
   const sweeps: Record<string, string[]> = {
-    'shade-garden': ['christmas-fern', 'pennsylvania-sedge', 'wild-ginger', 'marginal-woodfern'],
+    'shade-garden': ['wild-ginger'],
     'new-perennial-planting': [
       'prairie-dropseed',
       'rattlesnake-master',
@@ -981,7 +1179,13 @@ export function proposeStyle(
         return [{ type: 'placePlant', at, speciesId, id: `${bed.id}-trim-${j}` }];
       });
     }
-    const crop = crops[i % crops.length];
+    const crop =
+      id === 'mediterranean-garden' &&
+      p.options.includeNonNative &&
+      i % 4 >= 2 &&
+      ctx.cultivated?.['lavandula-angustifolia']
+        ? 'lavandula-angustifolia'
+        : crops[i % crops.length];
     if (crop) {
       const t = ctx.cultivated![crop]!;
       if (t.unit === 'tree' || t.unit === 'shrub') {
@@ -1012,21 +1216,34 @@ export function proposeStyle(
         ? {
             ...style,
             matrixSpecies: [dominant, ...style.matrixSpecies],
-            fractions: { ...style.fractions, matrix: 0.86, drifts: 0.14 },
+            fractions: {
+              ...style.fractions,
+              matrix: id === 'shade-garden' ? 0.7 : 0.86,
+              drifts: id === 'shade-garden' ? 0.3 : 0.14,
+            },
           }
         : style,
       [bed.id],
       {
         compact: true,
         layered: id === 'mixed-planting' || id === 'courtyard-garden' || id === 'cottage-garden',
-        matrixSpacingCap: id === 'cottage-garden' ? 0.31 : id === 'shade-garden' ? 0.34 : undefined,
+        matrixSpacingCap:
+          id === 'cottage-garden' ? 0.31 : id === 'shade-garden' ? 0.255 : undefined,
         strictSoil: true,
         upkeep: id === 'cottage-garden' ? 'high' : 'medium',
         drought: id === 'gravel-garden',
       },
     ).cmds;
   });
-  if (!generated.length || (id === 'knot-garden' && !layout.clips.length)) return null;
+  if (
+    (recipe.water &&
+      ['water-garden', 'moorish-garden'].includes(id) &&
+      !features.some((f) => f.typeId === 'water-channel')) ||
+    (id === 'rosarium' && !layout.crowns.length) ||
+    !generated.length ||
+    (id === 'knot-garden' && !layout.clips.length)
+  )
+    return null;
   commands.push(...generated);
   return {
     commands,

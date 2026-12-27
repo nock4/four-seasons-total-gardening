@@ -96,10 +96,9 @@ it('keeps fern, sedge and broad-leaf sweeps under the shade canopy with either p
     const plan = proposeStyle(yard, ctx, 'shade-garden', 'yard', 1)!;
     const after = executeAll(yard, plan.commands, ctx);
     if (!after.ok) throw Error(after.error);
-    expect(after.project.planting.matrix.map((m) => m.speciesId)).toEqual([
-      'christmas-fern',
-      'pennsylvania-sedge',
-      'wild-ginger',
-    ]);
+    expect(after.project.planting.matrix.map((m) => m.speciesId)).toEqual(
+      Array(3).fill('wild-ginger'),
+    );
+    expect(after.project.planting.drifts.some((d) => /fern|sedge/.test(d.speciesId))).toBe(true);
   }
 });

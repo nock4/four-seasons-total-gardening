@@ -84,6 +84,12 @@ export function ProgramsPanel() {
       : hint && `${hint.amount} · ${hint.area}`;
   return (
     <div class="programs">
+      {hint && (
+        <a class="program-hint" href={hint.url} target="_blank" rel="noreferrer">
+          <span>{hint.name} ↗</span>
+          <small>{reason}</small>
+        </a>
+      )}
       <details>
         <summary>Programs</summary>
         {!county && !location.municipality && (
@@ -174,12 +180,6 @@ export function ProgramsPanel() {
           </>
         )}
       </details>
-      {hint && (
-        <a class="program-hint" href={hint.url} target="_blank" rel="noreferrer">
-          <span>{hint.name} ↗</span>
-          <small>{reason}</small>
-        </a>
-      )}
     </div>
   );
 }

@@ -907,6 +907,7 @@ export function buildYard(
     diameter?: number,
     rim?: number,
   ) => {
+    if (s.id === 'trout-lily' && seasonLook(s, season).litter) return;
     const garden = opts.garden?.get(s.id);
     const recipe: GardenRecipe | undefined =
       info.itemId.includes('-clip-') && diameter
@@ -926,7 +927,14 @@ export function buildYard(
     const p = proto(s, height, diameter, recipe);
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
-    const sc = isCarpetSpecies(s) ? rng.range(0.82, 1.18) : p.detail ? 1 : rng.range(0.85, 1.15);
+    const sc =
+      s.id === 'wild-ginger'
+        ? rng.range(0.99, 1.24)
+        : isCarpetSpecies(s)
+          ? rng.range(0.82, 1.18)
+          : p.detail
+            ? 1
+            : rng.range(0.85, 1.15);
     const rot = fixed ? 0 : rng.next() * Math.PI * 2;
     // A bare stalk no longer shades the footprint of its summer leaves.
     const dormant = opts.field && season === 'winter' && !seasonLook(s, season).leaf;
