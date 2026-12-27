@@ -55,3 +55,15 @@
   gap: 6px 12px;
   flex-wrap: wrap;
 }
+
+.programs .growers {
+  border-block: 1px solid var(--line);
+  margin-block: 12px;
+  padding-block: 10px;
+}
+.programs .growers h4 {
+  margin: 0;
+}
+.programs .growers small {
+  display: block;
+}

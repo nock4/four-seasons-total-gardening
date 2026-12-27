@@ -2,7 +2,9 @@ import type { Cultivated, Project, Species } from '@fstg/schemas';
 import { carePlan, MONTHS, plantsInPlan, SEASONS, sources, yearsLabel } from './care';
 import { escapeText, foldLine } from './ics';
 
+import { calendarStart } from './phases';
 interface Job {
+  msu?: string;
   title: string;
   plants: string[];
   detail: string;
@@ -19,7 +21,13 @@ const verbs: Record<string, string> = {
   'Leave stems standing for winter': 'Leave stems standing for insects',
 };
 
-export function todo(p: Project, species: Map<string, Species>, crops: Cultivated[], now: Date) {
+export function todo(
+  p: Project,
+  species: Map<string, Species>,
+  crops: Cultivated[],
+  now: Date,
+  date = '',
+) {
   const placed = plantsInPlan(p, species);
   const natives = placed.filter((s) => !s.id.startsWith('user:'));
   const missing = placed.filter((s) => s.id.startsWith('user:')).map((s) => s.commonName);
@@ -64,7 +72,11 @@ export function todo(p: Project, species: Map<string, Species>, crops: Cultivate
         });
     }
   }
-  for (const { month, jobs } of months) {
+  const start = calendarStart(p, date, now);
+  const year = Number(start.slice(0, 4)),
+    planted = Number(start.slice(5, 7));
+  let weedNote = false;
+  for (const { month, jobs, year: jobYear } of months) {
     const season = SEASONS.find((x) => x.months.includes(month))!;
     if (
       natives.length &&
@@ -78,11 +90,46 @@ export function todo(p: Project, species: Map<string, Species>, crops: Cultivate
         refs: [sources['MSU planting']],
       });
     for (const t of plan.months[month - 1]!.tasks) {
+      const planting = sources['MSU planting'];
+      if (t.kind === 'water' && t.years === '1') {
+        if (
+          jobYear !== year ||
+          month < planted ||
+          planted < 3 ||
+          (month > planted && (planted >= 9 || month > 8))
+        )
+          continue;
+        const first = month === planted;
+        jobs.push({
+          title: first ? 'Water new plants' : 'Keep watering new plants',
+          plants: [],
+          detail: first
+            ? `At planting${date ? '' : ' (May preview)'}, water thoroughly. Water deeply and slowly each week without rain for the first several weeks.`
+            : 'In dry spells during the first summer.',
+          refs: [planting],
+          msu: first ? planting : undefined,
+        });
+        continue;
+      }
+      if (t.kind === 'weed') {
+        if (weedNote || (jobYear === year && month < planted) || jobYear < year) continue;
+        weedNote = true;
+        jobs.push({
+          title: t.title,
+          plants: [],
+          detail:
+            'For native beds under 500 sq ft: “One or two weedings in the first growing season should control weeds”',
+          refs: [planting],
+          msu: planting,
+        });
+        continue;
+      }
       const title = verbs[t.title] ?? t.title;
       const detail = t.detail === title + '.' ? '' : t.detail;
       jobs.push({
         title,
         detail: [yearsLabel(t), detail].filter(Boolean).join(': '),
+        msu: t.kind === 'mulch' ? sources['MSU mulch'] : undefined,
         plants: t.plants,
         refs: Object.values(sources),
       });

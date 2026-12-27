@@ -71,7 +71,8 @@ export const stages = [
   'Creep: more shoots and flowers.',
   'Leap: plants fill in.',
 ];
-export const mulch = 'Keep 2–3 in of mulch off crowns and away from trunks.';
+export const mulch =
+  'Keep mulch 2–3 in deep, pulled back from stems and trunks. Leave plant crowns uncovered.';
 export const plugs =
   'For small plug beds, weed 1–2 times in the first growing season, then as needed. Check the map before pulling.';
 export const spring =
@@ -238,13 +239,17 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
       detail: 'Cut last year’s flattened fronds once the new fiddleheads show.',
       plants: names(ferns),
     });
-  if (bulbs.length)
-    add(6, {
-      kind: 'cutback',
-      title: 'Leave bulb leaves until they yellow',
-      detail: 'The leaves feed next year’s flowers; cut them only once they’ve turned yellow.',
-      plants: names(bulbs),
-    });
+  for (let month = 2; month <= 12; month++) {
+    // A reminder after the last recorded bloom, not a predicted dieback date.
+    const finished = bulbs.filter((s) => Math.max(...s.bloom.months) === month - 1);
+    if (finished.length)
+      add(month, {
+        kind: 'cutback',
+        title: 'Leave bulb leaves until they yellow',
+        detail: 'The leaves feed next year’s flowers; cut them only once they’ve turned yellow.',
+        plants: names(finished),
+      });
+  }
 
   // ---- shrubs and trees: no pruning facts in the pack, so only the safe part ----
   if (woody.length)

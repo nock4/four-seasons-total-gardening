@@ -74,6 +74,52 @@ const risks: Record<string, string> = {
   'morus-alba': 'Avoid unripe berries and sap',
   'pastinaca-sativa': 'Avoid contact with sap',
 };
+export function cropHazards(c: Cultivated) {
+  const i = c.invasiveStatus;
+  const items: { text: string; urls: string[]; date: string; detail?: string }[] = [];
+  function add(text: string, urls: string[] = [], date = i.checked, detail?: string) {
+    if (urls.length && date) items.push({ text, urls, date, detail });
+  }
+  const note = c.toxic.note ?? '';
+  const citation = c.fieldCitations?.['toxic.toxic']?.citations?.[0];
+  const animals = ['Cats', 'Dogs', 'Horses']
+    .filter((a) => note.includes('Problem for ' + a))
+    .map((a) => a.toLowerCase());
+  const parts = note.split('Parts flagged: ')[1]?.toLowerCase();
+  const severity = note.match(/Poison severity: (\w+)/)?.[1]?.toLowerCase();
+  const hazard = (text: string, detail?: string) =>
+    citation && add(text, [citation.url], citation.accessed, detail);
+  const risk =
+    risks[c.id] ??
+    (note.startsWith('Toxic to')
+      ? note
+      : note.includes('Poisonous to Humans') || note.includes('Problem for Children')
+        ? 'Harmful if eaten'
+        : undefined);
+  if (risk)
+    hazard(
+      risk,
+      [
+        parts && !risks[c.id] && `Parts to watch: ${parts}.`,
+        severity && `Poison severity: ${severity}.`,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
+  if (animals.length > 0) hazard(`Risk to ${new Intl.ListFormat('en').format(animals)}`);
+  if (/dermatitis/i.test(note)) hazard('May irritate skin');
+  if (note.includes('Spines/Thorns')) hazard('Sharp spines or thorns');
+  if (note.includes('Weedy') && !i.warning) hazard('Can spread beyond the bed');
+  if (c.toxic.toxic && !risk && !animals.length && !/dermatitis/i.test(note))
+    hazard('Toxicity reported', parts);
+  if (i.warning) add(i.warning, i.warningSources);
+  if (c.midwestFlag)
+    add(
+      'Midwest list match: ' + i.midwestFlags.map((x) => x.name).join(', '),
+      i.sources.filter((s) => s.includes('mipn.org')),
+    );
+  return items;
+}
 export function Warnings({
   c,
   card = false,
@@ -103,47 +149,13 @@ export function Warnings({
       ? origin
       : null;
   const food = c.food;
-  const note = c.toxic.note ?? '';
-  const citation = c.fieldCitations?.['toxic.toxic']?.citations?.[0];
-  const animals = ['Cats', 'Dogs', 'Horses']
-    .filter((a) => note.includes('Problem for ' + a))
-    .map((a) => a.toLowerCase());
-  const parts = note.split('Parts flagged: ')[1]?.toLowerCase();
-  const severity = note.match(/Poison severity: (\w+)/)?.[1]?.toLowerCase();
-  const hazard = (text: string, detail?: string) =>
-    citation ? flag(text, [citation.url], citation.accessed, detail) : null;
-  const risk =
-    risks[c.id] ??
-    (note.startsWith('Toxic to')
-      ? note
-      : note.includes('Poisonous to Humans') || note.includes('Problem for Children')
-        ? 'Harmful if eaten'
-        : undefined);
   return (
     <div class="crop-flags">
       {!hazardsOnly &&
         food &&
         flag(`Edible: ${food.parts.toLowerCase()}`, [food.url], food.checked)}
       {card && !food && c.category !== 'ornamental' && <p>Food use not checked yet.</p>}
-      {risk &&
-        hazard(
-          risk,
-          [
-            parts && !risks[c.id] && `Parts to watch: ${parts}.`,
-            severity && `Poison severity: ${severity}.`,
-          ]
-            .filter(Boolean)
-            .join(' '),
-        )}
-      {animals.length > 0 && hazard(`Risk to ${new Intl.ListFormat('en').format(animals)}`)}
-      {/dermatitis/i.test(note) && hazard('May irritate skin')}
-      {note.includes('Spines/Thorns') && hazard('Sharp spines or thorns')}
-      {note.includes('Weedy') && !i.warning && hazard('Can spread beyond the bed')}
-      {c.toxic.toxic &&
-        !risk &&
-        !animals.length &&
-        !/dermatitis/i.test(note) &&
-        hazard('Toxicity reported', parts)}
+      {cropHazards(c).map((h) => flag(h.text, h.urls, h.date, h.detail))}
       {!hazardsOnly && e?.url && (
         <details class="crop-flag origin">
           <summary>
@@ -153,12 +165,6 @@ export function Warnings({
           <Links urls={[e.url]} date={e.accessed ?? i.checked} />
         </details>
       )}
-      {i.warning && flag(i.warning, i.warningSources)}
-      {c.midwestFlag &&
-        flag(
-          'Midwest list match: ' + i.midwestFlags.map((x) => x.name).join(', '),
-          i.sources.filter((s) => s.includes('mipn.org')),
-        )}
     </div>
   );
 }
