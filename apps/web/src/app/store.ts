@@ -26,7 +26,7 @@ import {
   type Session,
 } from '../core/session';
 import { saveProject } from '../core/storage';
-import type { PlanDiff } from '../core/ai';
+import { checkCount, type PlanDiff } from '../core/ai';
 import type { UnitSystem } from '../core/units';
 import { parsePanelPrefs, type PanelPrefs } from '../core/shell';
 import { isDesktop } from './desktop';
@@ -504,18 +504,5 @@ export function flushSave(): Promise<void> {
 
 /** A bare lot still has unplanned ground. Only count it after planting begins. */
 export function countIssues(st: ReturnType<typeof getState>): number {
-  const pl = st.session?.project.planting;
-  const started =
-    pl &&
-    (pl.scatter.length ||
-      pl.beds.length ||
-      pl.drifts.length ||
-      pl.woody.length ||
-      pl.matrix.length ||
-      pl.plants.length);
-  return (
-    st.session?.report.issues.filter(
-      (i) => i.severity !== 'info' && (started || i.code !== 'W_REMAINDER'),
-    ).length ?? 0
-  );
+  return st.session ? checkCount(st.session.report, st.session.project) : 0;
 }
