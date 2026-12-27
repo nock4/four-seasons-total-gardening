@@ -69,7 +69,8 @@ test('starter: change area after failed fit, omit empty comparison and keep save
   await page.getByText('Check the changes').click();
   await expect(page.getByText('No changes suggested').first()).toBeVisible();
   await expect(page.getByTestId('ai-delta')).toHaveCount(0);
-  await page.getByText('Reject', { exact: true }).first().click();
+  await expect(page.getByLabel('Show the changes on the plan')).toHaveCount(0);
+  await page.getByText('Dismiss', { exact: true }).first().click();
   await page.getByLabel('Back to start').click();
   const row = page.locator('.saved-list li').first();
   await expect(row).toBeVisible();
