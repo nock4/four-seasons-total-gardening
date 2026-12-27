@@ -2084,7 +2084,7 @@
       "family": "mineral",
       "description": "Pale paving separates rounded groups of plants. Keep a shaded pause beside the wall.",
       "fidelity": 2,
-      "note": "These gravel beds look more like a prairie. Grasses and flowers take the place of olive and citrus trees.",
+      "note": "Low native plants grow in pockets of gravel. There are no olive or citrus trees.",
       "preview": true,
       "rules": {
         "geometry": "irregular",
@@ -2099,8 +2099,8 @@
         "matrixPct": 70
       },
       "roles": {
-        "matrix": ["little-bluestem", "june-grass"],
-        "drift": ["prairie-smoke", "prairie-alumroot", "hairy-beardtongue", "prairie-dropseed"]
+        "matrix": ["prairie-smoke", "prairie-alumroot"],
+        "drift": ["little-bluestem", "june-grass"]
       }
     },
     {
@@ -3749,7 +3749,7 @@
       "family": "border",
       "description": "Large leaves overlap above a second layer of foliage. Keep the path narrow enough to feel surrounded.",
       "fidelity": 2,
-      "note": "Michigan plants fill the borders. You won’t see palms or the big leaves of a tropical canopy.",
+      "note": "Pawpaws and ferns stand in for tropical plants where conditions allow. There are no palms.",
       "preview": true,
       "rules": {
         "geometry": "curving-drift",

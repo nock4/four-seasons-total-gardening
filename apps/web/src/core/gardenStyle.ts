@@ -115,16 +115,20 @@ export const layouts: Record<string, Layout> = {
     ],
     'gravel',
   ),
-  'mediterranean-garden': axial(
-    pairs(
-      panel(0.07, 0.1, 0.17, 0.88),
-      panel(0.22, 0.16, 0.3, 0.82),
-      panel(0.35, 0.23, 0.42, 0.75),
-    ),
-    {
-      gravel: true,
-      cross: [0.93],
-    },
+  'mediterranean-garden': sweep(
+    [
+      island(0.22, 0.14, 0.15, 0.08),
+      island(0.69, 0.22, 0.18, 0.095),
+      island(0.32, 0.32, 0.105, 0.05),
+      island(0.83, 0.39, 0.075, 0.045),
+      island(0.16, 0.5, 0.1, 0.09),
+      island(0.65, 0.55, 0.14, 0.065),
+      island(0.29, 0.71, 0.155, 0.09),
+      island(0.76, 0.8, 0.17, 0.105),
+      island(0.15, 0.87, 0.08, 0.04),
+    ],
+    bend(0.06),
+    'gravel',
   ),
   'rock-garden': sweep(
     [0.14, 0.37, 0.6, 0.83].flatMap((y, i) => [
@@ -136,15 +140,17 @@ export const layouts: Record<string, Layout> = {
   ),
   'bog-garden': {
     water: [
+      panel(0.365, 0.405, 0.665, 0.59),
       panel(0.26, 0.4, 0.37, 0.51),
       panel(0.2, 0.52, 0.31, 0.61),
       panel(0.76, 0.67, 0.91, 0.76),
     ],
     ...sweep(
       [
-        island(0.5, 0.26, 0.28, 0.14),
-        island(0.62, 0.49, 0.32, 0.19),
-        island(0.48, 0.7, 0.25, 0.14),
+        island(0.5, 0.255, 0.31, 0.147),
+        island(0.246, 0.49, 0.11, 0.19),
+        island(0.8, 0.5, 0.125, 0.21),
+        island(0.5, 0.735, 0.31, 0.144),
       ],
       rim,
     ),
@@ -767,6 +773,7 @@ export function outline(
       rotation: 0,
       params: { width: r - l, depth: b - t },
     });
+    if (card.id === 'bog-garden') break;
     available = difference(available, footprint);
   }
   if (rowsOn || recipe.edge)
@@ -866,6 +873,10 @@ export function outline(
     'tropical-garden': [
       ['pawpaw'],
       [
+        [0.22, 0.17],
+        [0.75, 0.21],
+        [0.23, 0.47],
+        [0.74, 0.51],
         [0.22, 0.32],
         [0.75, 0.36],
         [0.24, 0.76],
@@ -880,9 +891,13 @@ export function outline(
       const [x, y, r, b] = bbox(bed.polygon),
         rose = ctx.species['smooth-wild-rose'];
       if (!rose) continue;
-      const pitch = Math.max(rose.spacing, rose.spread);
-      for (let v = y + pitch / 2; v <= b - pitch / 2; v += pitch)
-        plant([(x + r) / 2, v], [rose.id]);
+      // Pack complete crowns symmetrically across the bed as well as along it.
+      const pitch = Math.max(rose.spacing, rose.spread * 0.9);
+      const centres = (lo: number, hi: number) => {
+        const n = Math.max(1, 1 + Math.floor((hi - lo - rose.spread) / pitch));
+        return Array.from({ length: n }, (_, i) => (lo + hi) / 2 + (i - (n - 1) / 2) * pitch);
+      };
+      for (const u of centres(x, r)) for (const v of centres(y, b)) plant([u, v], [rose.id]);
     }
   if (grove || shade) {
     const spots: Vec2[] = grove
@@ -1156,6 +1171,15 @@ export function proposeStyle(
   // engine's light, soil or sight-line checks.
   const sweeps: Record<string, string[]> = {
     'shade-garden': ['wild-ginger'],
+    'mediterranean-garden': [
+      'prairie-smoke',
+      'prairie-alumroot',
+      'june-grass',
+      'little-bluestem',
+      'prairie-smoke',
+      'prairie-alumroot',
+    ],
+    'tropical-garden': ['cinnamon-fern', 'big-leaved-aster', 'sensitive-fern', 'cinnamon-fern'],
     'new-perennial-planting': [
       'prairie-dropseed',
       'rattlesnake-master',
@@ -1220,7 +1244,7 @@ export function proposeStyle(
     const dominant = rhythm?.[(ordered ? Math.floor(i / 2) : i) % rhythm.length];
     return planStyle(
       draft,
-      ordered && dominant && plantingContext.species[dominant]
+      (ordered || id === 'mediterranean-garden') && dominant && plantingContext.species[dominant]
         ? { ...plantingContext, species: { [dominant]: plantingContext.species[dominant]! } }
         : plantingContext,
       dominant

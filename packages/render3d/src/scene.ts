@@ -746,6 +746,8 @@ export function buildYard(
       ].map((x) => x.speciesId),
     ).size + site.existingTrees.length,
   );
+  const singles = [...project.planting.plants, ...project.planting.woody];
+  const compactCrowns = new Map<Proto, THREE.Object3D>();
   const perSpecies = q.triangleBudget / nSpecies;
   let thinned = 0;
   let triangles = 0;
@@ -936,6 +938,27 @@ export function buildYard(
     const fixed =
       recipe && ['hedge', 'cone', 'espalier', 'trellis', 'arbour', 'tomato'].includes(recipe.form);
     const p = proto(s, height, diameter, recipe);
+    // Keep the whole row or canopy on small devices. Budget a shared, spread-fitted
+    // crown instead of losing all but the first few high-detail specimens.
+    if (
+      p.far &&
+      (s.id === 'smooth-wild-rose' || s.id === 'pawpaw') &&
+      singles.filter((item) => item.speciesId === s.id).length * p.tris > perSpecies
+    ) {
+      let compact = compactCrowns.get(p);
+      if (!compact) {
+        compact = p.detail ? farCrown(s, p.height, p.spread, season) : p.far;
+        compactCrowns.set(p, compact);
+      }
+      if (!budgetOk(s, countTriangles(compact))) return;
+      const crown = compact.clone();
+      crown.position.set(at[0], 0, at[1]);
+      crown.name = `plant:${s.id}`;
+      pick(crown, info);
+      group.add(crown);
+      drawn++;
+      return;
+    }
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc =
@@ -1228,7 +1251,7 @@ export function buildYard(
         (x.t.id === 'fence' || x.t.render.primitive === 'box') &&
         x.t.footprint.height >= 0.9,
     );
-  const singles = [...project.planting.plants, ...project.planting.woody];
+
   const houseH = opts.houseHeight ?? 6;
   /** A vine climbs the nearest fence/screen, else a house wall within 2 m, else sprawls. */
   const vineOn = (
@@ -1512,17 +1535,21 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
     obj = bath;
   } else if (t.id === 'garden-arch') {
     const frame = new THREE.Group();
-    const spring = height - width / 2;
-    for (const z of [-depth / 2, depth / 2]) {
-      for (const x of [-width / 2, width / 2]) {
+    const radius = width / 2 - 0.065;
+    const spring = height - radius - 0.065;
+    for (let i = 0; i <= 6; i++) {
+      const a = (i * Math.PI) / 6;
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.065, depth), material);
+      tie.position.set(radius * Math.cos(a), spring + radius * Math.sin(a), 0);
+      frame.add(tie);
+    }
+    for (const z of [-depth / 2 + 0.065, depth / 2 - 0.065]) {
+      for (const x of [-radius, radius]) {
         const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, spring, 0.1), material);
         post.position.set(x, spring / 2, z);
         frame.add(post);
       }
-      const bow = new THREE.Mesh(
-        new THREE.TorusGeometry(width / 2, 0.065, 6, 20, Math.PI),
-        material,
-      );
+      const bow = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.065, 6, 20, Math.PI), material);
       bow.position.set(0, spring, z);
       frame.add(bow);
     }
@@ -1554,8 +1581,17 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
       r.position.set(0, y, -0.04);
       g.add(r);
     }
-    const boards = new THREE.Mesh(new THREE.BoxGeometry(width, height * 0.92, 0.02), material);
-    boards.position.set(0, (height * 0.92) / 2, 0.035);
+    const n = Math.max(1, Math.floor(width / 0.17));
+    const boards = new THREE.InstancedMesh(
+      new THREE.BoxGeometry((width / n) * 0.7, height * 0.91, 0.025),
+      material,
+      n,
+    );
+    for (let i = 0; i < n; i++)
+      boards.setMatrixAt(
+        i,
+        new THREE.Matrix4().makeTranslation(width * ((i + 0.5) / n - 0.5), height * 0.5, 0.035),
+      );
     g.add(boards);
     obj = g;
   } else {
@@ -1631,7 +1667,7 @@ function farCrown(s: Species, height: number, spread: number, season: Season) {
     if (!bare) {
       const leaf = new THREE.Color(tint).multiplyScalar(0.72 + 0.36 * u);
       append(
-        new THREE.IcosahedronGeometry(1, 1)
+        new THREE.IcosahedronGeometry(1, s.id === 'smooth-wild-rose' ? 0 : 1)
           .scale(0.17, 0.125, 0.145)
           .rotateY(-angle)
           .translate(end.x, end.y, end.z),

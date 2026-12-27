@@ -17,8 +17,8 @@ export function featureInk(id: string, c: string) {
     case 'garden-arch':
       return (
         <>
-          <path d="M-48 -40H48V-33H-48ZM-48 33H48V40H-48Z" />
-          {[-43, -22, 0, 22, 43].map((x) => (
+          <path d="M-50 -50H50V-22H-50ZM-50 22H50V50H-50Z" />
+          {[-46, -40, -23, 0, 23, 40, 46].map((x) => (
             <rect key={x} x={x - 3} y={-49} width={6} height={98} />
           ))}
         </>
