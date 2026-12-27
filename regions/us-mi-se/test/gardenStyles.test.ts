@@ -4,8 +4,8 @@ import catalogue from '../garden-styles.json';
 import { gardenStyles, species } from '../index';
 it('validates the regional catalogue and native role lists', () => {
   expect(check(GardenCatalogue, catalogue)).toEqual([]);
-  expect(new Set(gardenStyles.map((c) => c.id)).size).toBe(87);
-  expect(gardenStyles.filter((c) => c.preview)).toHaveLength(21);
+  expect(new Set(gardenStyles.map((c) => c.id)).size).toBe(89);
+  expect(gardenStyles.filter((c) => c.preview)).toHaveLength(31);
   const natives = new Set(species.filter((s) => s.nativity.regionNative).map((s) => s.id));
   for (const c of gardenStyles) {
     if (c.preview) expect(c.fidelity).toBeGreaterThan(1);

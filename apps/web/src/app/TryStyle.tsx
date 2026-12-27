@@ -235,7 +235,7 @@ export function TryStyle() {
             <div class="crop-preview">
               {placedCrops(project).map((c) => (
                 <div key={c.id}>
-                  <strong>{c.commonName}</strong>
+                  <strong>{c.commonName} · Non-native</strong>
                   <Warnings c={c} />
                 </div>
               ))}
@@ -246,11 +246,13 @@ export function TryStyle() {
               {proposal.note}
               {three && ' · Mature size'}
               <small class="style-note">
-                {placedCrops(project).length
-                  ? null
-                  : looks[card.id]
-                    ? 'Michigan native plants only.'
-                    : card.note}
+                {card.roles.drift
+                  ? card.note
+                  : placedCrops(project).length
+                    ? null
+                    : looks[card.id]
+                      ? 'Michigan native plants only.'
+                      : card.note}
               </small>
             </div>
             <div class="style-actions">
