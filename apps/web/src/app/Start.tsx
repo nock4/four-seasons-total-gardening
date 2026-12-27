@@ -1,3 +1,4 @@
+import { nextGardenName } from '../core/storage';
 import { saveTime } from '../core/saveTime';
 import { DriveActions } from './Drive';
 import { GardenWalk, StartWithAI } from './Landing';
@@ -33,7 +34,7 @@ export function Start() {
 
   const gardens = returning && (
     <section class="saved-list" aria-labelledby="saved-h">
-      <h2 id="saved-h">Gardens on this device</h2>
+      <h2 id="saved-h">Gardens in this browser</h2>
       <ul>
         {saved!.map((p) => (
           <li key={p.id}>
@@ -95,20 +96,22 @@ export function Start() {
               <StartWithAI />
             </div>
             <nav class="start-links" aria-label="Other ways to start">
-              <button
-                class="link"
-                aria-label="Explore the demo yard"
-                onClick={() => void openDemo()}
-              >
-                Demo yard
-              </button>
+              {!more && (
+                <button
+                  class="link"
+                  aria-label="Explore the demo yard"
+                  onClick={() => void openDemo()}
+                >
+                  Demo yard
+                </button>
+              )}
               <button
                 class="link"
                 aria-expanded={more}
                 aria-controls="start-more"
                 onClick={() => setMore(!more)}
               >
-                Open a saved garden
+                {returning ? 'More options' : 'Open a saved garden'}
               </button>
               <button class="link" onClick={() => setState({ dialog: 'learn' })}>
                 How it works
@@ -174,7 +177,7 @@ function NewForm({ units, onCancel }: { units: UnitSystem; onCancel: () => void 
     const dm = parseLen(d, units);
     if (!wm || !dm) return setErr('Enter the lot width and depth, like 50 and 120.');
     if (wm > 500 || dm > 500) return setErr('That is bigger than this app handles well (500 m).');
-    const p = newProject({ name, width: wm, depth: dm });
+    const p = newProject({ name: name.trim() || (await nextGardenName()), width: wm, depth: dm });
     await saveProject(p);
     openProject(p);
     if (fromAddress) {

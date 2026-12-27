@@ -2,6 +2,7 @@
 import { useState } from 'preact/hooks';
 import { selectTool } from './actions';
 import type { Style } from '@fstg/schemas';
+import { nextGardenName } from '../core/storage';
 import { saveProject } from '../core/storage';
 import { fmtArea, parseLen, toDisplay, type UnitSystem } from '../core/units';
 import {
@@ -80,7 +81,7 @@ export function Wizard() {
   const next = () => setStep(Math.min(STEPS.length - 1, step + 1));
 
   const finish = async () => {
-    const site = wizardSite(a, ctx);
+    const site = wizardSite({ ...a, name: a.name.trim() || (await nextGardenName()) }, ctx);
     await saveProject(site);
     openProject(site);
     const starter = starterId ? allStarters.find((s) => s.id === starterId) : undefined;

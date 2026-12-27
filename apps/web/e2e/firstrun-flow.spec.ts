@@ -193,7 +193,7 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
     page.getByText('No account. Gardens save in this browser by default.'),
   ).toBeVisible();
   await expect(page.getByText(/TreeGen/)).toHaveCount(0); // credits live on the About page
-  await expect(page.getByRole('heading', { name: 'Gardens on this device' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Gardens in this browser' })).toHaveCount(0);
   await shot(page, '01-start');
   await tap(page.getByRole('button', { name: /Design my yard/ }), 'design my yard');
   await expect(page.getByRole('heading', { name: 'Where’s your yard?' })).toBeVisible();
@@ -475,7 +475,7 @@ test('summary buttons, Save a copy, and a returning visitor sees their gardens f
   // a returning visitor sees the list first, then the two ways in
   await page.goto('/');
   await page.reload();
-  const list = page.getByRole('heading', { name: 'Gardens on this device' });
+  const list = page.getByRole('heading', { name: 'Gardens in this browser' });
   await expect(list).toBeVisible();
   const yListY = (await list.boundingBox())!.y;
   const btnY = (await page.getByRole('button', { name: /Design my yard/ }).boundingBox())!.y;

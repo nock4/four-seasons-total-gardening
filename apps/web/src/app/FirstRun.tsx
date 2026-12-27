@@ -36,6 +36,7 @@ import {
   type StylePick,
   type SunPick,
 } from '../core/firstrun';
+import { nextGardenName } from '../core/storage';
 import { makeProjectId, newProject } from '../core/projectFile';
 import { keepAerial } from '../core/geo/session';
 import type { AerialPicture } from './Backdrop';
@@ -66,7 +67,7 @@ interface Photo extends AerialPicture {
 
 import { YardPhotos } from './YardPhotos';
 export function FirstRun() {
-  const [yardOpen, setYardOpen] = useState(false);
+  const [yardOpen, setYardOpen] = useState('');
   const [step, setStep] = useState<Step>('where');
   const [spot, setSpot] = useState<GoogleSpot | null>(null);
   const [correction, setCorrection] = useState<Vec2>([0, 0]);
@@ -159,7 +160,7 @@ export function FirstRun() {
   const finish = async (a?: QuizAnswers) => {
     if (a && !bed) return;
     const id = makeProjectId();
-    const base = newProject({ id, name: 'My garden', width: lot.w, depth: lot.d });
+    const base = newProject({ id, name: await nextGardenName(), width: lot.w, depth: lot.d });
     const cmds: Command[] = [];
     if (plot) {
       try {
@@ -249,7 +250,7 @@ export function FirstRun() {
   };
 
   const qi = QUIZ.indexOf(step);
-  if (yardOpen) return <YardPhotos fresh onClose={() => setYardOpen(false)} />;
+  if (yardOpen) return <YardPhotos fresh={yardOpen} onClose={() => setYardOpen('')} />;
   return (
     <div class="start firstrun" data-testid="firstrun">
       <div class="start-inner fr-inner packet">
@@ -297,7 +298,11 @@ export function FirstRun() {
                 </button>
               )}
               <PlotPicker apply={usePlot} disabled={!!busy} />
-              <button class="link" disabled={!!busy} onClick={() => setYardOpen(true)}>
+              <button
+                class="link"
+                disabled={!!busy}
+                onClick={() => void nextGardenName().then(setYardOpen)}
+              >
                 Start from photos of my yard
               </button>
               <button class="link" onClick={toDrawings} data-testid="fr-to-drawings">
@@ -406,9 +411,7 @@ export function FirstRun() {
               </>
             ) : (
               <p class="fr-lede small">
-                {photo || plot
-                  ? 'Pick a sunny or open spot you can see from the house or the street.'
-                  : 'Your house is the grey box.'}
+                {photo || plot ? 'Pick a sunny spot in your yard.' : 'Your house is the grey box.'}
               </p>
             )}
             <PlaceMap

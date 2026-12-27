@@ -655,7 +655,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                   : p.winterAccent
                     ? 'Winter accent preview'
                     : nothing
-                      ? 'No changes suggested'
+                      ? 'Your plan already matches this'
                       : p.example
                         ? p.note
                         : 'Preview of the AI’s changes'}

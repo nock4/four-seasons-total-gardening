@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 for (const garden of ['demo', 'showcase'])
   test(`Side view of the ${garden} garden`, async ({ page }, info) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Open a saved garden', exact: true }).click();
+    if (garden === 'showcase')
+      await page.getByRole('button', { name: 'Open a saved garden', exact: true }).click();
     await page
       .getByRole('button', {
         name: garden === 'demo' ? 'Explore the demo yard' : 'Explore the showcase garden',

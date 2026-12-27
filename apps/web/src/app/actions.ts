@@ -58,10 +58,10 @@ export const TOOL_INFO: Record<ToolId, { label: string; hint: string }> = {
     hint: 'Tap something to select it. Drag to move it. Drag empty space to pan.',
   },
   hand: { label: 'Hand', hint: 'Drag to move around the plan. Hold Space to pan with any tool.' },
-  lot: { label: 'Lot', hint: 'Tap each corner of your lot, then tap the first corner (or Done).' },
+  lot: { label: 'Lot', hint: 'Tap each corner of your lot, then tap the first corner.' },
   house: {
     label: 'House',
-    hint: 'Tap each corner of the house, then tap the first corner (or Done).',
+    hint: 'Tap each corner of the house, then tap the first corner.',
   },
   door: { label: 'Door', hint: 'Tap on a house wall to add a door.' },
   window: { label: 'Window', hint: 'Tap on a house wall to add a window.' },
@@ -76,7 +76,7 @@ export const TOOL_INFO: Record<ToolId, { label: string; hint: string }> = {
   moisture: { label: 'Wet / dry', hint: 'Outline a spot that stays wet or dry.' },
   bed: {
     label: 'Bed',
-    hint: 'Tap the corners of a planting bed, then tap the first corner (or Done).',
+    hint: 'Tap the corners of a planting bed, then tap the first corner.',
   },
   drift: {
     label: 'Plant patch',

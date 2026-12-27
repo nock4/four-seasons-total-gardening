@@ -976,7 +976,15 @@ function issueClass(st: ReturnType<typeof getState>) {
     : 'count calm';
 }
 function countIssues(st: ReturnType<typeof getState>): number {
-  return st.session?.report.issues.filter((i) => i.severity !== 'info').length ?? 0;
+  const pl = st.session?.project.planting;
+  const started =
+    pl &&
+    (pl.beds.length || pl.drifts.length || pl.woody.length || pl.matrix.length || pl.plants.length);
+  return (
+    st.session?.report.issues.filter(
+      (i) => i.severity !== 'info' && (started || i.code !== 'W_REMAINDER'),
+    ).length ?? 0
+  );
 }
 
 /** Desktop toasts sit bottom left; they move up when the selection is down there. */
