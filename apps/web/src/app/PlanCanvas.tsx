@@ -2139,6 +2139,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   <g
                     key={s.id}
                     data-crop={crop.id}
+                    data-row={s.id}
                     data-stage={stage}
                     transform={off(s.id)}
                     {...a11y(s.id, `${crop.commonName}, ${s.points.length}`, plantSel)}

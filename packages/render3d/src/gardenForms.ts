@@ -27,7 +27,7 @@ export interface GardenRecipe {
   spike?: boolean;
   foliage?: number;
   flower?: number;
-  habit?: 'umbel' | 'silver' | 'mat' | 'basil';
+  habit?: 'umbel' | 'silver' | 'mat' | 'basil' | 'mound';
 }
 type Point = [number, number, number];
 const { sin, cos, PI } = Math;
@@ -274,9 +274,9 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
             0.032,
           );
           if (recipe.bean && month >= 7 && month <= 9 && i % 4 === 2) {
-            const elbow: Point = [q[0] + 0.035, q[1] - 0.06, q[2] + 0.096];
-            rod(q, elbow, 0.012, 0xb6ca46, 0.029);
-            rod(elbow, [q[0] + 0.02, q[1] - 0.17, q[2] + 0.123], 0.029, 0xe1e75b, 0.003);
+            const elbow: Point = [q[0] + 0.035, q[1] - 0.06, q[2] + 0.17];
+            rod(q, elbow, 0.012, 0xb9d645, 0.043);
+            rod(elbow, [q[0] + 0.02, q[1] - 0.17, q[2] + 0.203], 0.043, 0xffed60, 0.009);
           } else if (!recipe.bean && harvest && i % 4 === 2)
             ball([q[0], q[1] - 0.045, q[2]], 0.02, 0xb8c852, 0.07);
         });
@@ -362,12 +362,13 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
       const { habit, flower, foliage } = recipe;
       const bare = winter && !evergreen,
         dill = habit === 'umbel',
-        mat = habit === 'mat';
+        mat = habit === 'mat',
+        mound = habit === 'mound';
       const crown: Point = [0, 0, 0];
       rod(crown, [0, 0.19, 0], 0.062, bare ? wood : green, 0.028);
       repeat(9, (i, a) => {
         const h = (0.89 - 0.04 * i) * (bare ? 0.22 : 1),
-          p = polar((mat ? 0.38 : 0.25) * Math.sqrt(i / 9), a, h);
+          p = polar((mat ? 0.38 : mound ? 0.32 : 0.27) * Math.sqrt(i / 9), a, h);
         rod(crown, p, bare ? 0.032 : dill ? 0.01 : 0.019, bare ? 0xc6a673 : green);
         if (bare) return;
         repeat(3, (j, b) => {
@@ -377,14 +378,14 @@ export function gardenMesh(recipe: GardenRecipe, month: number, height: number, 
             const angle = a + b + sign * 1.57;
             if (dill) {
               repeat(3, (k) =>
-                leaf(node, angle + k * 0.29, 0.21, 0.014, 0.08 * k, foliage ?? light, 0.025),
+                leaf(node, angle + k * 0.29, 0.265, 0.019, 0.08 * k, foliage ?? light, 0.025),
               );
             } else
               leaf(
                 node,
                 angle,
-                mat ? 0.13 : 0.24,
-                habit === 'basil' ? 0.126 : habit === 'silver' ? 0.071 : 0.089,
+                mat ? 0.18 : mound ? 0.32 : 0.27,
+                mound ? 0.145 : habit === 'basil' ? 0.126 : habit === 'silver' ? 0.071 : 0.089,
                 -0.046,
                 foliage ?? (i % 3 ? green : light),
                 0.083,
