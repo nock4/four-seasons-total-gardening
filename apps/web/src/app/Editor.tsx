@@ -1158,11 +1158,17 @@ function ToolBar() {
             value={o.objectType}
             onChange={(e) => setO({ objectType: (e.target as HTMLSelectElement).value })}
           >
-            {objectTypes.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
+            {objectTypes.map((t) => {
+              const count = st.session?.project.objects.filter(
+                (item) => item.typeId === t.id,
+              ).length;
+              return (
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                  {count ? ` (${count})` : ''}
+                </option>
+              );
+            })}
           </select>
         )}
         {st.tool === 'scatter' && (

@@ -53,8 +53,13 @@ for (const { id } of gardenStyles.filter((c) => c.preview))
     const plants = [...g.plants, ...g.matrix, ...g.woody, ...g.drifts, ...g.scatter];
     if (id === 'rosarium')
       expect(plants.some((w) => w.speciesId === 'smooth-wild-rose')).toBe(true);
-    if (id === 'water-garden' || id === 'moorish-garden')
-      expect(plan.layout.features.some((o) => o.typeId === 'water-channel')).toBe(true);
+    expect(plan.layout.beds.every((b) => !b.label)).toBe(true);
+    if (id === 'bog-garden' || id === 'water-garden' || id === 'moorish-garden')
+      expect(
+        plan.layout.features.some(
+          (o) => o.typeId === (id === 'bog-garden' ? 'pond' : 'water-channel'),
+        ),
+      ).toBe(true);
     for (const t of plants) expect(ctx.species[t.speciesId]?.regionNative).toBe(true);
     expect(plants.length).toBeGreaterThan(0);
     expect(proposeStyle(p, ctx, id, 'yard', 13)?.layout.beds.map((b) => b.polygon)).not.toEqual(

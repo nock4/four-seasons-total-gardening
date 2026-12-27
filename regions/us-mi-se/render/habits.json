@@ -112,6 +112,18 @@
     "spray": 0.067,
     "bark": "#655348"
   },
+  "smooth-wild-rose": {
+    "estimate": true,
+    "habit": "canes",
+    "tiers": 14,
+    "arch": 0.65,
+    "flare": 0.006,
+    "headDiameter": 0.06,
+    "firstLimb": 0,
+    "forks": 6,
+    "spray": 0.068,
+    "bark": "#795239"
+  },
   "ninebark": {
     "estimate": true,
     "habit": "canes",

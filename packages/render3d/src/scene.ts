@@ -14,6 +14,7 @@ import { gardenMesh, type GardenRecipe } from './gardenForms';
 import { habitFor, specimen } from './habits';
 import { cutout, detailBatch } from './plantDetail';
 import { MONTH } from './look';
+import { feature } from './features';
 import { slattedBench } from './bench';
 import * as THREE from 'three';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
@@ -711,8 +712,18 @@ export function buildYard(
     group.add(pick(flatShape(l.polygon, 0.01, turf), { kind: 'lawn', itemId: l.id }));
   }
   const soil = mulch(colours.bed);
+  let peat: typeof soil | undefined;
   for (const b of project.planting.beds)
-    group.add(pick(flatShape(b.polygon, 0.015, soil), { kind: 'bed', itemId: b.id }));
+    group.add(
+      pick(
+        flatShape(
+          b.polygon,
+          0.015,
+          b.id.startsWith('try-bog-') ? (peat ??= mulch('#46372c')) : soil,
+        ),
+        { kind: 'bed', itemId: b.id },
+      ),
+    );
   for (const r of project.planting.rainGardens)
     group.add(pick(flatShape(r.polygon, 0.016, mat('#4f5f6b')), { kind: 'rain', itemId: r.id }));
   for (const p of project.planting.paths)
@@ -1479,7 +1490,9 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
   const { width, depth, height } = objectSize(o, t);
   const material = mat(t.render.colour, 0.7);
   let obj: THREE.Object3D;
-  if (t.id === 'bench') obj = slattedBench(width, depth, height);
+  const custom = feature(t.id, width, depth, height, t.render.colour);
+  if (custom) obj = custom;
+  else if (t.id === 'bench') obj = slattedBench(width, depth, height);
   else if (t.id === 'birdbath') {
     const bath = new THREE.Group();
     const pedestal = new THREE.Mesh(

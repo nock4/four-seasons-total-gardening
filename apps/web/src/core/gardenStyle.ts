@@ -134,10 +134,21 @@ export const layouts: Record<string, Layout> = {
     bend(0.075),
     'gravel',
   ),
-  'bog-garden': sweep(
-    [island(0.5, 0.26, 0.28, 0.14), island(0.62, 0.49, 0.32, 0.19), island(0.48, 0.7, 0.25, 0.14)],
-    rim,
-  ),
+  'bog-garden': {
+    water: [
+      panel(0.26, 0.4, 0.37, 0.51),
+      panel(0.2, 0.52, 0.31, 0.61),
+      panel(0.76, 0.67, 0.91, 0.76),
+    ],
+    ...sweep(
+      [
+        island(0.5, 0.26, 0.28, 0.14),
+        island(0.62, 0.49, 0.32, 0.19),
+        island(0.48, 0.7, 0.25, 0.14),
+      ],
+      rim,
+    ),
+  },
   'water-garden': {
     ...sweep(
       [
@@ -179,7 +190,7 @@ export const layouts: Record<string, Layout> = {
     gravel: true,
     edge: true,
   }),
-  rosarium: axial(rows(3, 0.09, 0.41, 0.09, 0.91, 0.095), {
+  rosarium: axial(rows(2, 0.09, 0.41, 0.09, 0.91, 0.045), {
     edge: true,
     cross: [0.346, 0.654],
     kept: [0, 100],
@@ -596,7 +607,7 @@ export function outline(
   const free = difference(open, union(s.hardscape.map((h) => shapeOf(h.polygon))));
   if (area(free) < 3) return null;
   const used = allIds(p);
-  let prefix = `try-${seed.toString(36)}-`;
+  let prefix = `try-${card.id === 'bog-garden' ? 'bog-' : ''}${seed.toString(36)}-`;
   while ([...used].some((id) => id.startsWith(prefix))) prefix += 'x';
   const path: GardenPath = {
     id: prefix + 'walk',
@@ -643,7 +654,7 @@ export function outline(
         area(buffer(shapeOf(polygon), -0.35)) < 0.3
       )
         continue;
-      beds.push({ id: prefix + beds.length, polygon, label: card.name });
+      beds.push({ id: prefix + beds.length, polygon });
     }
     remaining = difference(remaining, clipped);
   }
@@ -751,7 +762,7 @@ export function outline(
       continue;
     features.push({
       id: prefix + 'water-' + features.length,
-      typeId: 'water-channel',
+      typeId: card.id === 'bog-garden' ? 'pond' : 'water-channel',
       at: [(l + r) / 2, (t + b) / 2],
       rotation: 0,
       params: { width: r - l, depth: b - t },

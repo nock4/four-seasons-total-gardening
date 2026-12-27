@@ -2084,7 +2084,7 @@
       "family": "mineral",
       "description": "Pale paving separates rounded groups of plants. Keep a shaded pause beside the wall.",
       "fidelity": 2,
-      "note": "Dry gravel beds with Michigan-hardy grasses and flowers in place of olives and citrus.",
+      "note": "These gravel beds look more like a prairie. Grasses and flowers take the place of olive and citrus trees.",
       "preview": true,
       "rules": {
         "geometry": "irregular",
@@ -3346,7 +3346,7 @@
       "family": "border",
       "description": "Roses fill the main beds. Leave room to walk around each group.",
       "fidelity": 2,
-      "note": "Local wild roses replace rows of named varieties. Allow room for spreading canes.",
+      "note": "Smooth wild rose fills the rows. Look for pink flowers in June and green foliage in July.",
       "preview": true,
       "rules": {
         "geometry": "curving-drift",
@@ -3749,7 +3749,7 @@
       "family": "border",
       "description": "Large leaves overlap above a second layer of foliage. Keep the path narrow enough to feel surrounded.",
       "fidelity": 2,
-      "note": "Broad leaves and tall ferns give a tropical look with plants that winter outdoors in Michigan.",
+      "note": "Michigan plants fill the borders. You won’t see palms or the big leaves of a tropical canopy.",
       "preview": true,
       "rules": {
         "geometry": "curving-drift",
