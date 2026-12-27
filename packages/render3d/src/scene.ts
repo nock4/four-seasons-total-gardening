@@ -1535,17 +1535,21 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
     obj = bath;
   } else if (t.id === 'garden-arch') {
     const frame = new THREE.Group();
-    const spring = height - width / 2;
-    for (const z of [-depth / 2, depth / 2]) {
-      for (const x of [-width / 2, width / 2]) {
+    const radius = width / 2 - 0.065;
+    const spring = height - radius - 0.065;
+    for (let i = 0; i <= 6; i++) {
+      const a = (i * Math.PI) / 6;
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.065, depth), material);
+      tie.position.set(radius * Math.cos(a), spring + radius * Math.sin(a), 0);
+      frame.add(tie);
+    }
+    for (const z of [-depth / 2 + 0.065, depth / 2 - 0.065]) {
+      for (const x of [-radius, radius]) {
         const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, spring, 0.1), material);
         post.position.set(x, spring / 2, z);
         frame.add(post);
       }
-      const bow = new THREE.Mesh(
-        new THREE.TorusGeometry(width / 2, 0.065, 6, 20, Math.PI),
-        material,
-      );
+      const bow = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.065, 6, 20, Math.PI), material);
       bow.position.set(0, spring, z);
       frame.add(bow);
     }
@@ -1577,8 +1581,17 @@ function buildObject(o: Project['objects'][number], t: ObjectType): THREE.Object
       r.position.set(0, y, -0.04);
       g.add(r);
     }
-    const boards = new THREE.Mesh(new THREE.BoxGeometry(width, height * 0.92, 0.02), material);
-    boards.position.set(0, (height * 0.92) / 2, 0.035);
+    const n = Math.max(1, Math.floor(width / 0.17));
+    const boards = new THREE.InstancedMesh(
+      new THREE.BoxGeometry((width / n) * 0.7, height * 0.91, 0.025),
+      material,
+      n,
+    );
+    for (let i = 0; i < n; i++)
+      boards.setMatrixAt(
+        i,
+        new THREE.Matrix4().makeTranslation(width * ((i + 0.5) / n - 0.5), height * 0.5, 0.035),
+      );
     g.add(boards);
     obj = g;
   } else {

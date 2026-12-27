@@ -100,9 +100,20 @@ export function feature(id: string, w: number, d: number, h: number, c: string) 
       for (let i = 0; i < n; i++) {
         const y = ((i + 0.5) * h) / n;
         for (const j of sides) {
-          box(0, y, j * (d / 2 - 0.027), w, (0.85 * h) / n, 0.054);
-          box(j * (w / 2 - 0.027), y, 0, 0.054, (0.85 * h) / n, d - 0.108);
+          box(0, y, j * (d / 2 - 0.027), w, ((id === 'compost-bin' ? 0.62 : 0.85) * h) / n, 0.054);
+          box(
+            j * (w / 2 - 0.027),
+            y,
+            0,
+            0.054,
+            ((id === 'compost-bin' ? 0.62 : 0.85) * h) / n,
+            d - 0.108,
+          );
         }
+      }
+      if (id === 'compost-bin') {
+        for (const j of sides) box(0, h - 0.04, (j * d) / 4, w, 0.08, d / 2 - 0.018, iron);
+        box(0, h + 0.025, d * 0.33, w * 0.34, 0.05, 0.055, cap);
       }
       box(0, h * 0.38, 0, w - 0.1, h * 0.76, d - 0.1, soil);
       for (const i of sides)
@@ -141,8 +152,12 @@ export function feature(id: string, w: number, d: number, h: number, c: string) 
     }
     case 'gravel-patio': {
       box(0, h / 2, 0, w, h, d);
+      for (const i of sides) {
+        box(0, h, i * (d / 2 - 0.06), w, 0.065, 0.12, soil);
+        box(i * (w / 2 - 0.06), h, 0, 0.12, 0.065, d - 0.24, soil);
+      }
       const pebbles = new T.InstancedMesh(
-        new T.DodecahedronGeometry(0.026),
+        new T.IcosahedronGeometry(0.043),
         new T.MeshStandardMaterial({ color: '#998d77' }),
         Math.ceil(w * d * 32),
       );
@@ -150,9 +165,9 @@ export function feature(id: string, w: number, d: number, h: number, c: string) 
         pebbles.setMatrixAt(
           i,
           new T.Matrix4().makeTranslation(
-            (((i * 0.618034) % 1) - 0.5) * (w - 0.06),
-            h - 0.018,
-            (((i * 0.414214) % 1) - 0.5) * (d - 0.06),
+            (((i * 0.618034) % 1) - 0.5) * (w - 0.32),
+            h - 0.01,
+            (((i * 0.414214) % 1) - 0.5) * (d - 0.32),
           ),
         );
       g.add(pebbles);
@@ -186,10 +201,12 @@ export function feature(id: string, w: number, d: number, h: number, c: string) 
       round(0.48, 0.226, 0.01, soil);
       break;
     case 'path-light':
-      round(0.22, 0.02, 0.44);
-      round(0.48, 0.072, 0.14, '#ffde96');
-      round(0.582, 0.02, 0.076, c, 0.11);
-      round(0.41, 0.08, 0.025);
+      round((h - 0.34) / 2, 0.034, h - 0.34);
+      round(0.055, 0.105, 0.11);
+      round(h - 0.34, 0.11, 0.05);
+      round(h - 0.18, 0.094, 0.28, '#ffde96');
+      for (const j of sides) box(j * 0.094, h - 0.18, 0, 0.02, 0.28, 0.026);
+      round(h - 0.025, 0.11, 0.05);
       break;
     default:
       return null;

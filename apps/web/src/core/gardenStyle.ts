@@ -140,15 +140,17 @@ export const layouts: Record<string, Layout> = {
   ),
   'bog-garden': {
     water: [
+      panel(0.365, 0.405, 0.665, 0.59),
       panel(0.26, 0.4, 0.37, 0.51),
       panel(0.2, 0.52, 0.31, 0.61),
       panel(0.76, 0.67, 0.91, 0.76),
     ],
     ...sweep(
       [
-        island(0.5, 0.26, 0.28, 0.14),
-        island(0.62, 0.49, 0.32, 0.19),
-        island(0.48, 0.7, 0.25, 0.14),
+        island(0.5, 0.255, 0.31, 0.147),
+        island(0.246, 0.49, 0.11, 0.19),
+        island(0.8, 0.5, 0.125, 0.21),
+        island(0.5, 0.735, 0.31, 0.144),
       ],
       rim,
     ),
@@ -771,6 +773,7 @@ export function outline(
       rotation: 0,
       params: { width: r - l, depth: b - t },
     });
+    if (card.id === 'bog-garden') break;
     available = difference(available, footprint);
   }
   if (rowsOn || recipe.edge)

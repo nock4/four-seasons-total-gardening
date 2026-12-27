@@ -373,6 +373,10 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
           : snug && phone
             ? { l: 16, r: 16, t: 64, b: 150 }
             : { l: phone ? 16 : 28, r: 70, t: phone ? 144 : 116, b: phone ? 76 : 48 };
+    if (deskRef.current && !preview) {
+      const hint = el.closest('.stage')?.querySelector<HTMLElement>('.plan-empty');
+      if (hint) pad.b = Math.max(pad.b, r.bottom - hint.getBoundingClientRect().top + 16);
+    }
     // The phase key wraps on narrow stages. Keep the northern beds below its last row.
     if (g.phaseMode)
       pad.t = Math.max(
@@ -1270,7 +1274,18 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
   const walks = desk
     ? []
     : site.hardscape.filter((h) => h.kind === 'walk').map((h) => sbox(h.polygon));
+  const lotScreen = site.lot.map(S);
+  const lotArea = shapeOf(lotScreen);
+  // Keep the full badge inside concave lots too, including displaced leaders.
   const clearsWalk = (x: number, y: number, r: number) =>
+    contains(lotArea, [x, y]) &&
+    lotScreen.every(([a, b], i) => {
+      const [c, d] = lotScreen[(i + 1) % lotScreen.length]!;
+      const dx = c - a,
+        dy = d - b;
+      const t = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(x - a - t * dx, y - b - t * dy) >= r;
+    }) &&
     walks.every(([l, t, right, b]) => x + r < l || x - r > right || y + r < t || y - r > b);
   const showPins =
     !st.aiPreview &&
@@ -1512,6 +1527,8 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
       if (!t || (desk && st.multi.includes(o.id))) continue;
       // paths and step-out gaps read from their fill and the map key
       if (t.category === 'path' || t.category === 'edging') continue;
+      const { w, d } = objectSize(o, t);
+      if (t.footprint.shape === 'line' || Math.min(w, d) * k < t.name.length * 7 + 14) continue;
       L.push({
         key: o.id,
         text: t.name.toLowerCase(),
@@ -1616,7 +1633,13 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
       // plant labels never sit on the house walls
       walls: site.house ? [sbox(site.house.footprint)] : [],
     }).filter(
-      (l) => !l.cls.includes('lbl-num') || clearsWalk(l.x, l.y, Math.max(l.w, l.h) / 2 + 2),
+      (l) =>
+        !l.cls.includes('lbl-num') ||
+        clearsWalk(
+          l.x,
+          l.y,
+          Math.max(l.w / 2, l.h * (l.cls.includes('lbl-first') ? 1.1 : 0.5)) + 2,
+        ),
     );
   }, [
     project,
@@ -1746,10 +1769,10 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
           >
             <path
               d="M2 13Q2 8 7 6Q7 11 2 13ZM9 6Q9 2 13 1Q13 5 9 6Z"
-              stroke="var(--sage-ink)"
-              stroke-width="1"
-              fill="none"
-              opacity=".65"
+              stroke="#294430"
+              stroke-width="1.2"
+              fill="#f8f3e7"
+              opacity=".92"
             />
           </pattern>
           <pattern id="lawnp" width={px(9)} height={px(9)} patternUnits="userSpaceOnUse">
