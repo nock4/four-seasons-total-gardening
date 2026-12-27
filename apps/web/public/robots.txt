@@ -1,2 +1,11 @@
-User-agent: *
+User-agent: Twitterbot
 Allow: /
+
+User-agent: *
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /AGENTS.md
+Allow: /agents/
+Allow: /schemas/
+Allow: /data/
+Disallow: /
