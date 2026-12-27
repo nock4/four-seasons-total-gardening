@@ -711,8 +711,18 @@ export function buildYard(
     group.add(pick(flatShape(l.polygon, 0.01, turf), { kind: 'lawn', itemId: l.id }));
   }
   const soil = mulch(colours.bed);
+  let peat: typeof soil | undefined;
   for (const b of project.planting.beds)
-    group.add(pick(flatShape(b.polygon, 0.015, soil), { kind: 'bed', itemId: b.id }));
+    group.add(
+      pick(
+        flatShape(
+          b.polygon,
+          0.015,
+          b.id.startsWith('try-bog-') ? (peat ??= mulch('#46372c')) : soil,
+        ),
+        { kind: 'bed', itemId: b.id },
+      ),
+    );
   for (const r of project.planting.rainGardens)
     group.add(pick(flatShape(r.polygon, 0.016, mat('#4f5f6b')), { kind: 'rain', itemId: r.id }));
   for (const p of project.planting.paths)

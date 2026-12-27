@@ -16,6 +16,7 @@ import {
 import { getState, setState, packSpecies, speciesById } from './store';
 import './seasons.css';
 
+import { monthLook } from '@fstg/render3d/look';
 export function seasonalKey(entry: KeyEntry, month: number) {
   if (!month) return entry;
   const s = speciesById.get(entry.id);
@@ -30,7 +31,7 @@ export function seasonalKey(entry: KeyEntry, month: number) {
           : undefined;
   return {
     ...entry,
-    colour: colour ?? 'var(--paper-2)',
+    colour: colour ?? (s ? monthLook(s, month).tint : 'var(--paper-2)'),
     edge: colour ? darker(colour) : 'var(--line-strong)',
   };
 }
