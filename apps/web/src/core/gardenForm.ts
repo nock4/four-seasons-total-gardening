@@ -27,7 +27,7 @@ export function bulbVisible(c: Cultivated, month: number) {
 /** Estimated illustration colours, not catalogue traits or flowering dates. */
 const accents: Record<
   string,
-  { foliage: number; flower?: number; habit?: 'umbel' | 'silver' | 'mat' | 'basil' }
+  { foliage: number; flower?: number; habit?: 'umbel' | 'silver' | 'mat' | 'basil' | 'mound' }
 > = {
   'salvia-officinalis': { foliage: 0xacc4b8, flower: 0x9162c6, habit: 'silver' },
   'anethum-graveolens': { foliage: 0x86ac56, flower: 0xffd23b, habit: 'umbel' },
@@ -39,8 +39,8 @@ const accents: Record<
   'thymus-vulgaris': { foliage: 0x557f72, flower: 0xc682de, habit: 'mat' },
   'lavandula-angustifolia': { foliage: 0x92ac95, flower: 0x895aba },
   'salvia-nemorosa': { foliage: 0x708652, flower: 0x8454b3 },
-  'dianthus-gratianopolitanus': { foliage: 0x719e95, flower: 0xda5888 },
-  'paeonia-lactiflora-sarah-bernhardt': { foliage: 0x3d7647, flower: 0xf3a8bc },
+  'dianthus-gratianopolitanus': { foliage: 0x719e95, flower: 0xda5888, habit: 'mound' },
+  'paeonia-lactiflora-sarah-bernhardt': { foliage: 0x49874a, flower: 0xf3a8bc, habit: 'mound' },
   'delphinium-elatum': { foliage: 0x6a8958, flower: 0x597ccf },
 };
 export function gardenAccent(c: Cultivated, month: number) {

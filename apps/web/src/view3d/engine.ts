@@ -814,6 +814,19 @@ export class Viewer {
     return {
       ready: () => !!this.yard,
       stats: () => this.stats,
+      // Count actual visible row instances across both detail tiers, not shadow copies.
+      rowCounts: () => {
+        const counts: Record<string, number> = {};
+        this.yard?.traverseVisible((o) => {
+          const im = o as THREE.InstancedMesh;
+          if (!im.isInstancedMesh || !im.name.startsWith('plant:')) return;
+          for (const pick of im.userData.picks ?? []) {
+            const id = pick.itemId as string;
+            if (id.includes('-row-')) counts[id] = (counts[id] ?? 0) + 1;
+          }
+        });
+        return counts;
+      },
       /** Colours of the instanced plant materials (tests check the seasonal tint). */
       plantColours: () => {
         const out: string[] = [];

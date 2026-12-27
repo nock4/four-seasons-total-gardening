@@ -884,9 +884,12 @@ export function proposeStyle(
       });
     }
   const shade = id === 'shade-garden' || id === 'woodland';
-  const crops = p.options.includeNonNative
-    ? (cropRoles[id] ?? []).filter((sid) => ctx.cultivated?.[sid])
-    : [];
+  // Keep the native understory even when the optional ornamental palette is on.
+  // Single-species ornamental drifts are sampled as isolated specimens in 3D.
+  const crops =
+    p.options.includeNonNative && id !== 'shade-garden'
+      ? (cropRoles[id] ?? []).filter((sid) => ctx.cultivated?.[sid])
+      : [];
   const palette = palettes[id];
   const [matrixSpecies, pool, scatterSpecies] = palette
     ? palette.map((list) => list.split(' ').filter(Boolean))
@@ -943,7 +946,7 @@ export function proposeStyle(
   // Give each sweep a dominant species. Restrict the candidate list, not the
   // engine's light, soil or sight-line checks.
   const sweeps: Record<string, string[]> = {
-    'shade-garden': ['christmas-fern', 'wild-ginger', 'pennsylvania-sedge', 'marginal-woodfern'],
+    'shade-garden': ['christmas-fern', 'pennsylvania-sedge', 'wild-ginger', 'marginal-woodfern'],
     'new-perennial-planting': [
       'prairie-dropseed',
       'rattlesnake-master',

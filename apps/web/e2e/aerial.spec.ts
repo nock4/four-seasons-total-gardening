@@ -215,6 +215,9 @@ test('Programs: Lansing address, county fallback and rain garden', async ({ page
     'https://washtenaw.org/706/Request-a-Design-Visit',
   );
   await expect(panel.locator('[data-program="mi-3"]')).toHaveCount(0);
+  await expect(visit).toContainText('Official page ↗ · washtenaw.org');
+  await expect(visit).toContainText('By appointment');
+  await expect(visit).not.toContainText('Deadline');
   await visit.scrollIntoViewIfNeeded();
   await shot(page, `county-${test.info().project.name}.png`);
   expect(net.outside).toEqual([]);
@@ -231,11 +234,12 @@ test('Programs: Lansing address, county fallback and rain garden', async ({ page
   const hint = panel.locator('.program-hint');
   await expect(hint).toHaveCount(0);
   await page.getByRole('button', { name: 'Redo', exact: true }).click();
-  await expect(hint).toHaveText('Rain garden design visit');
+  await expect(hint).toContainText('Free design visit · Washtenaw County');
+  await expect(hint).toHaveAttribute('target', '_blank');
+  await expect(hint).toHaveAttribute('href', 'https://washtenaw.org/706/Request-a-Design-Visit');
   await hint.scrollIntoViewIfNeeded();
   await shot(page, `hint-${test.info().project.name}.png`);
-  await hint.click();
-  await expect(visit).toBeFocused();
+  await expect(hint).toContainText('Rain garden design visit ↗');
 });
 
 test.describe('aerial photo', () => {

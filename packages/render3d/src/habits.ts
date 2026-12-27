@@ -39,7 +39,8 @@ export function specimen(
     s.form.kind === 'flower' &&
     s.form.shape?.tags.find((t) => ['button', 'plume', 'daisy'].includes(t));
   const liatris = preview && s.id === 'marsh-blazing-star';
-  if (!card && !form && !liatris && !monthLook(s, month).litter) return null;
+  const ginger = s.id === 'wild-ginger' && !!monthLook(s, month).leaf;
+  if (!ginger && !card && !form && !liatris && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
@@ -128,6 +129,28 @@ export function specimen(
         w * 0.058,
         shade(leaf, rand(0.65, 1.24)),
       );
+  } else if (ginger) {
+    // Fold broad, notched blades around a raised midrib. Each pair springs
+    // from the same crown; retain the ordinary litter model after leaf fall.
+    for (let i = 0; i < countFor(6); i++) {
+      const a = i * 2.4;
+      const base = radial(origin, a, w * (i < 2 ? 0.04 : 0.19), h * rand(0.58, 0.9));
+      stem(origin, base, 0.005);
+      const mid = radial(base, a, w * 0.15, h * 0.07);
+      const tip = radial(base, a, w * 0.39, -h * 0.19);
+      for (const sign of [-1, 1]) {
+        const tint = shade(leaf, rand(0.88, 1.32));
+        const edge = (x: number, z: number) =>
+          radial(radial(base, a, w * x), a + (sign * Math.PI) / 2, w * z, -h * 0.06);
+        const lobe = edge(-0.07, 0.12),
+          outer = edge(0.04, 0.21),
+          rim = edge(0.22, 0.17);
+        tri(base, lobe, mid, tint);
+        tri(lobe, outer, mid, tint);
+        tri(outer, rim, mid, tint);
+        tri(rim, tip, mid, shade(tint, 1.1));
+      }
+    }
   } else if (liatris) {
     // Narrow basal leaves, then separated buds below the open upper florets.
     for (let i = 0; i < countFor(5); i++) {

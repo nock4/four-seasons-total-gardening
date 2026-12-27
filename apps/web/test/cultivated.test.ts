@@ -89,3 +89,17 @@ it('cites a specific edible part for every food crop', () => {
     expect(c.food?.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   }
 });
+
+it('keeps fern, sedge and broad-leaf sweeps under the shade canopy with either palette', () => {
+  for (const includeNonNative of [false, true]) {
+    const yard = { ...p, options: { ...p.options, includeNonNative } };
+    const plan = proposeStyle(yard, ctx, 'shade-garden', 'yard', 1)!;
+    const after = executeAll(yard, plan.commands, ctx);
+    if (!after.ok) throw Error(after.error);
+    expect(after.project.planting.matrix.map((m) => m.speciesId)).toEqual([
+      'christmas-fern',
+      'pennsylvania-sedge',
+      'wild-ginger',
+    ]);
+  }
+});

@@ -1253,6 +1253,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
     drag && drag.id === id ? [q[0] + drag.by[0] * k, q[1] + drag.by[1] * k] : q;
   const pavingKinds = [
     ...new Set([
+      ...(project.objects.some((o) => o.typeId === 'edging') ? ['edging'] : []),
       ...site.hardscape.map((h) => h.kind),
       ...(pl.lawn.length ? ['lawn'] : []),
       ...(project.objects.some((o) => objectTypeById.get(o.typeId)?.category === 'path')
@@ -1510,7 +1511,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
       // a selected thing shows its handles and size instead of its name
       if (!t || (desk && st.multi.includes(o.id))) continue;
       // paths and step-out gaps read from their fill and the map key
-      if (t.category === 'path') continue;
+      if (t.category === 'path' || t.category === 'edging') continue;
       L.push({
         key: o.id,
         text: t.name.toLowerCase(),
@@ -2138,6 +2139,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   <g
                     key={s.id}
                     data-crop={crop.id}
+                    data-row={s.id}
                     data-stage={stage}
                     transform={off(s.id)}
                     {...a11y(s.id, `${crop.commonName}, ${s.points.length}`, plantSel)}
@@ -3138,6 +3140,7 @@ function Selection(props: {
 }
 
 const PAVING: Record<string, [string, string]> = {
+  edging: ['Steel edging', 'steel-edge'],
   visits: ['Observations', 'visits'],
   street: ['Street', 'hard-street'],
   drive: ['Driveway', 'hard-drive'],
@@ -3190,7 +3193,15 @@ function MapKey({
       </g>
       {items.map((it) => (
         <g key={it.name} transform={`translate(${it.x} 8)`}>
-          <rect width="16" height="14" rx="2" class={`key-swatch ${it.cls}`} />
+          {it.cls === 'steel-edge' ? (
+            <path
+              d="M0 7H16"
+              stroke={objectTypeById.get('edging')?.render.colour}
+              stroke-width="2"
+            />
+          ) : (
+            <rect width="16" height="14" rx="2" class={`key-swatch ${it.cls}`} />
+          )}
           <text x="21" y="11" class="key-text">
             {it.name}
           </text>

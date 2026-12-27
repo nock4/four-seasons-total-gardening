@@ -1,4 +1,4 @@
-import { useState, useRef } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import type { Program, ProgramInput } from '@fstg/schemas';
 import { matches, notice, published } from '../core/programs';
 import { programFeatures } from '../core/programFeatures';
@@ -23,7 +23,7 @@ function Card({ p }: { p: Program }) {
       </p>
       <div class="program-source">
         <a href={p.url} target="_blank" rel="noreferrer">
-          Official page
+          Official page ↗ · {new URL(p.url).hostname}
         </a>
         <small>
           Checked{' '}
@@ -63,7 +63,6 @@ export function ProgramsPanel() {
   const lawn = session.report.totals?.areas.lawn;
   const [all, setAll] = useState(false);
   const [audience, setAudience] = useState<NonNullable<ProgramInput['audience']>>('general');
-  const panel = useRef<HTMLDetailsElement>(null);
   const location = st.programLocation ?? {};
   const county = location.county?.replace(/ County$/i, '') ?? '';
   const cities = new Set(
@@ -79,17 +78,13 @@ export function ProgramsPanel() {
     )
     .find(Boolean);
   const visible = all ? list : list.slice(0, 3);
-  function reveal() {
-    const d = panel.current!;
-    d.open = true;
-    setAll(true);
-    requestAnimationFrame(() =>
-      d.querySelector<HTMLElement>(`[data-program="${hint?.id}"]`)?.focus(),
-    );
-  }
+  const reason =
+    hint?.id === 'mi-45'
+      ? 'Free design visit · Washtenaw County'
+      : hint && `${hint.amount} · ${hint.area}`;
   return (
     <div class="programs">
-      <details ref={panel}>
+      <details>
         <summary>Programs</summary>
         {!county && !location.municipality && (
           <p>Set your address or choose a county for local programs.</p>
@@ -180,9 +175,10 @@ export function ProgramsPanel() {
         )}
       </details>
       {hint && (
-        <button class="program-hint" onClick={reveal}>
-          {hint.name}
-        </button>
+        <a class="program-hint" href={hint.url} target="_blank" rel="noreferrer">
+          <span>{hint.name} ↗</span>
+          <small>{reason}</small>
+        </a>
       )}
     </div>
   );

@@ -1175,7 +1175,12 @@ export function buildYard(
     // spread across the whole yard. Keep explicit caller limits intact.
     const limit =
       opts.maxPerMatrix ?? (m.id.includes('try-') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
-    samplePositions(m.polygon, spacing, crowns ? CARPET_MAX[q.name] : limit, seed)
+    samplePositions(
+      m.polygon,
+      spacing,
+      crowns || (s.id === 'wild-ginger' && !opts.maxPerMatrix) ? CARPET_MAX[q.name] : limit,
+      seed,
+    )
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
   }
