@@ -69,6 +69,18 @@ async function mockPicture(page: Page): Promise<Buffer> {
 }
 
 /** Mock the outside world; anything else off 127.0.0.1 is recorded as a leak. */
+test('trace from the first aerial without a second search', async ({ page }) => {
+  await mockNet(page, 'ok');
+  await page.goto('/');
+  await page.getByTestId('design-my-yard').click();
+  await page.getByLabel('Your address').fill('100 N Capitol Ave, Lansing, MI');
+  await page.getByText('Show my yard').click();
+  await page.getByTestId('aerial-use').first().click();
+  await page.getByText('Use this spot').click();
+  await page.getByText('Trace the lot and house instead').click();
+  await expect(page.locator('[data-testid="backdrop"] image')).toHaveCount(1);
+  await expect(page.getByText(/Tap each corner of your lot/)).toBeVisible();
+});
 async function mockNet(page: Page, aerial: 'ok' | 'fail') {
   const net = { outside: [] as string[], lookups: 0 };
   let png: Buffer | null = null;
@@ -177,7 +189,9 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   const links = page.getByRole('navigation', { name: 'Other ways to start' });
   await expect(links).toHaveText(/Demo yard.*Open a saved garden.*How it works.*About/);
   await expect(page.getByRole('button', { name: 'Open a file' })).toHaveCount(0);
-  await expect(page.getByText('No account. Your garden stays on this device.')).toBeVisible();
+  await expect(
+    page.getByText('No account. Gardens save in this browser by default.'),
+  ).toBeVisible();
   await expect(page.getByText(/TreeGen/)).toHaveCount(0); // credits live on the About page
   await expect(page.getByRole('heading', { name: 'Gardens on this device' })).toHaveCount(0);
   await shot(page, '01-start');

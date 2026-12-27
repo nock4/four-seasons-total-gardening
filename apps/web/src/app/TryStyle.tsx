@@ -289,8 +289,27 @@ export function TryStyle() {
         <article>
           <h2>{card.name}</h2>
           <p>{card.description}</p>
-          <p>{card.note}</p>
-          {styleAvailable(p, card) ? 'Not enough suitable open ground here.' : 'Preview not ready'}
+          {!(p.options.includeNonNative && card.id === 'kitchen-garden') && <p>{card.note}</p>}
+          {styleAvailable(p, card) ? (
+            <>
+              <p role="status">This style doesn’t fit here. Try another area or style.</p>
+              {p.planting.beds.length > 0 && (
+                <label>
+                  Area{' '}
+                  <select value={scope} onChange={(e) => select(e.currentTarget.value)}>
+                    <option value="yard">Open yard</option>
+                    {p.planting.beds.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.label ?? b.id}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </>
+          ) : (
+            'Preview not ready'
+          )}
         </article>
       )}
     </dialog>

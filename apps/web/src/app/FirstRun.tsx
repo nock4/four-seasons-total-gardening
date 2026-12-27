@@ -156,8 +156,8 @@ export function FirstRun() {
     setStep('drawings');
   };
 
-  const finish = async (a: QuizAnswers) => {
-    if (!bed) return;
+  const finish = async (a?: QuizAnswers) => {
+    if (a && !bed) return;
     const id = makeProjectId();
     const base = newProject({ id, name: 'My garden', width: lot.w, depth: lot.d });
     const cmds: Command[] = [];
@@ -198,9 +198,19 @@ export function FirstRun() {
       });
       cmds.push({ type: 'setBackdrop', backdrop: { ...b, opacity: 0.9, locked: true } });
     }
-    cmds.push(...firstRunCommands(bed, a));
+    if (a && bed) cmds.push(...firstRunCommands(bed, a));
     openProject(base);
-    if (!run(cmds, 'Plant your first bed')) return;
+    if (!run(cmds, a ? 'Plant your first bed' : 'Set yard background')) return;
+    if (!a) {
+      setState({
+        programLocation: photo?.geo.locality ?? spot?.locality,
+        mode: 'site',
+        tool: 'lot',
+        sheetOpen: false,
+      });
+      void flushSave();
+      return;
+    }
     rememberWork(id, a.work);
     // frame the new bed (the open fit ran before it existed)
     setState((st) => ({
@@ -460,9 +470,25 @@ export function FirstRun() {
                 Next
               </button>
             </div>
-            {photo && bed && (
-              <p class="muted small">You can trace your house and add more beds later.</p>
+            {(photo || spot || plot) && (
+              <button
+                class="link"
+                disabled={!!busy}
+                onClick={async () => {
+                  setBusy('Saving…');
+                  try {
+                    await finish();
+                  } catch {
+                    setErr('Couldn’t save the background. Check the space on this device.');
+                  } finally {
+                    setBusy('');
+                  }
+                }}
+              >
+                Trace the lot and house instead
+              </button>
             )}
+            {err && <p role="alert">{err}</p>}
           </section>
         )}
 

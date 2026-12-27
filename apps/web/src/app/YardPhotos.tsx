@@ -20,7 +20,8 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
     fresh ? newProject({ name: 'My garden' }) : getState().session!.project,
   );
   const [measurement, measure] = useState('');
-  const [copied, copy] = useState(false);
+  const [copied, copy] = useState<boolean | 'manual'>(false);
+  const message = useRef<HTMLTextAreaElement>(null);
   const [fixed, fix] = useState(false);
   const [text, paste] = useState('');
   const [error, fail] = useState('');
@@ -175,6 +176,9 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
                             ? 'House widths'
                             : `Yard ${axis}`
                     }
+                    placeholder={
+                      method === 'exact' ? (units === 'm' ? '10–200' : '33–656') : undefined
+                    }
                     value={measurement}
                     inputMode="decimal"
                     maxLength={12}
@@ -232,15 +236,27 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
             </div>
             <button
               class="primary"
+              hidden={copied === 'manual'}
               disabled={!valid}
-              onClick={() => void copyText(brief).then(copy)}
+              onClick={async () => {
+                const ok = await copyText(brief);
+                if (message.current?.value !== brief) return;
+                copy(ok ? true : 'manual');
+                if (!ok) {
+                  const field = message.current;
+                  field.closest('details')!.open = true;
+                  field.focus();
+                  field.select();
+                }
+              }}
             >
-              {copied ? 'Copied ✓' : 'Copy message for your AI'}
+              {copied === true ? 'Copied ✓' : 'Copy message for your AI'}
             </button>
+            {copied === 'manual' && <span role="status">Copy the selected message below.</span>}
             {valid && (
               <details>
                 <summary>What gets copied</summary>
-                <textarea readOnly value={brief} />
+                <textarea ref={message} aria-label="Message for your AI" readOnly value={brief} />
               </details>
             )}
             <label>
@@ -272,18 +288,19 @@ export function YardPhotos({ fresh = false, onClose }: { fresh?: boolean; onClos
         ) : (
           <>
             <div>
-              {size?.houseWidths && (
-                <div>
-                  Yard {axis}: ≈{' '}
-                  {Math.round(
+              <div>
+                Yard {axis}: ≈{' '}
+                {Number(
+                  (
                     (axis === 'width'
                       ? bbox(draft.lot.polygon)[2] - bbox(draft.lot.polygon)[0]
-                      : bbox(draft.lot.polygon)[3] - bbox(draft.lot.polygon)[1]) / 0.3048,
-                  )}{' '}
-                  ft
-                </div>
-              )}
-              Scale:{' '}
+                      : bbox(draft.lot.polygon)[3] - bbox(draft.lot.polygon)[1]) /
+                    (units === 'ft' ? 0.3048 : 1)
+                  ).toFixed(1),
+                )}{' '}
+                {units}
+              </div>
+              Photo reference:{' '}
               {draft.scale.reference === 'door' && draft.house?.doors.length ? (
                 <span class="yard-door">Door</span>
               ) : (

@@ -1,5 +1,6 @@
 /** New-garden wizard: site basics -> 6 plain questions -> pick a style -> generated plan. */
 import { useState } from 'preact/hooks';
+import { selectTool } from './actions';
 import type { Style } from '@fstg/schemas';
 import { saveProject } from '../core/storage';
 import { fmtArea, parseLen, toDisplay, type UnitSystem } from '../core/units';
@@ -483,7 +484,19 @@ export function RestyleDialog() {
       <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="rs-title">
         <h2 id="rs-title">Plant beds in a style or from a plan</h2>
         {!p.planting.beds.length ? (
-          <p>Draw a bed first (Plant mode, Bed tool), then come back here.</p>
+          <>
+            <p>Outline the area you want to plant, then choose a plan from the project menu.</p>
+            <button
+              class="primary"
+              onClick={() => {
+                close();
+                setState({ mode: 'plant', view: 'plan' });
+                selectTool('bed');
+              }}
+            >
+              Draw a bed
+            </button>
+          </>
         ) : (
           <>
             <p class="muted small">

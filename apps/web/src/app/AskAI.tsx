@@ -616,6 +616,10 @@ function DeltaTable({ p }: { p: AiPreview }) {
   );
 }
 
+export function unchangedPreview({ plan, diff }: AiPreview) {
+  return !plan && !diff.added.length && !diff.removed.length && !diff.changed.length;
+}
+
 /** What the pasted reply would change, with Apply / Reject. */
 export function PreviewSummary({ compact = false }: { compact?: boolean }) {
   const st = useStore();
@@ -629,7 +633,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       ? replay(plan.base, plan, plan.steps.slice(0, count), AI_DATA)
       : null;
   const d = p.diff;
-  const nothing = !p.plan && !d.added.length && !d.removed.length && !d.changed.length;
+  const nothing = unchangedPreview(p);
   const blocked = p.plan && auditPlan(p.plan).some((a) => !a.ok);
   const changes = changeList(p, st.session!.project);
   return (
@@ -742,7 +746,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
             )}
-            {!p.example && <DeltaTable p={p} />}
+            {!p.example && !nothing && <DeltaTable p={p} />}
           </>
         )}
         {!compact && (
@@ -791,6 +795,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       <div class="ai-actions">
         <button
           class="primary"
+          hidden={nothing}
           disabled={nothing || blocked}
           onClick={() => {
             const cur = getState().aiPreview;
@@ -841,10 +846,10 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
         <button
           onClick={() => {
             setState({ aiPreview: null });
-            toast('Kept your plan as it was.');
+            if (!nothing) toast('Kept your plan as it was.');
           }}
         >
-          Reject
+          {nothing ? 'Dismiss' : 'Reject'}
         </button>
         {compact && (
           <button class="ghost" onClick={() => setState({ panel: 'ai', sheetOpen: true })}>

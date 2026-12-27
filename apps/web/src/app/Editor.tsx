@@ -60,7 +60,7 @@ import { CareSheet } from './Care';
 import { AddPlantForm } from './AddPlant';
 import { StakeOutSheet } from './StakeOut';
 import { deferred } from './deferred';
-import { AskAI, PreviewSummary } from './AskAI';
+import { AskAI, PreviewSummary, unchangedPreview } from './AskAI';
 import { ExportDialog } from './Export';
 
 import { AboutSheet, HelpSheet } from './Welcome';
@@ -819,7 +819,7 @@ export function Editor() {
               {st.toast.text}
             </div>
           )}
-          {st.view === 'plan' && <ToolBar />}
+          {st.view === 'plan' && st.dialog !== 'restyle' && <ToolBar />}
           {desk && st.view === 'plan' && <DeskToolbar />}
           {!desk && (
             <div class="zoom" hidden={st.view === '3d'}>
@@ -858,6 +858,7 @@ export function Editor() {
           )}
           {st.aiPreview &&
             !st.aiPreview.example &&
+            !unchangedPreview(st.aiPreview) &&
             st.view === 'plan' &&
             st.panel === 'ai' &&
             st.sheetOpen && (
