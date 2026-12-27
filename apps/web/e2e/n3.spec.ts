@@ -280,7 +280,9 @@ test('Year one: local record, seedling guide, calendar and shopping advice', asy
   };
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   await page.goto('/');
-  await expect(page.getByText('No account. Your garden stays on this device.')).toBeVisible();
+  await expect(
+    page.getByText('No account. Gardens save in this browser by default.'),
+  ).toBeVisible();
   await shot('start');
   await page.getByRole('button', { name: /Explore the demo yard/ }).click();
   await settlePlan(page);

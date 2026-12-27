@@ -819,7 +819,7 @@ export function Editor() {
               {st.toast.text}
             </div>
           )}
-          {st.view === 'plan' && <ToolBar />}
+          {st.view === 'plan' && st.dialog !== 'restyle' && <ToolBar />}
           {desk && st.view === 'plan' && <DeskToolbar />}
           {!desk && (
             <div class="zoom" hidden={st.view === '3d'}>

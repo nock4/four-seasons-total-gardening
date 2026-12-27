@@ -742,7 +742,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
             )}
-            {!p.example && <DeltaTable p={p} />}
+            {!p.example && !nothing && <DeltaTable p={p} />}
           </>
         )}
         {!compact && (
@@ -791,6 +791,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       <div class="ai-actions">
         <button
           class="primary"
+          hidden={nothing}
           disabled={nothing || blocked}
           onClick={() => {
             const cur = getState().aiPreview;

@@ -66,7 +66,7 @@ export function Start() {
             Four Seasons <br />
             Total Gardening
           </h1>
-          <p class="small">Free. No account. Your garden stays on this device.</p>
+          <p class="small">Free. No account. Gardens save in this browser by default.</p>
         </header>
         {gardens}
         {creating ? (
