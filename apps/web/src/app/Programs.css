@@ -29,13 +29,14 @@
   font-size: 1.08em;
 }
 .programs a,
-.program-hint {
+.program-hint span {
   color: var(--sage-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .programs .program-hint {
-  font-weight: normal;
+  text-decoration: none;
+  font-weight: 600;
   display: block;
   text-align: left;
   padding: 5px 0 10px;
