@@ -295,7 +295,8 @@ describe('plant palette', () => {
       ...EMPTY_FILTERS,
       wildlife: { host: true, pollinators: false, birds: false },
     });
-    expect(hosts.every((s) => s.wildlife.hostPlant)).toBe(true);
+    expect(hosts.length).toBeGreaterThan(0);
+    expect(hosts.every((s) => s.wildlifeEvidence?.caterpillarHost)).toBe(true);
     expect(wildlifeBadges(sp('wild-bergamot')).length).toBeGreaterThan(0);
   });
   it('fits plants to a spot in plain English', () => {

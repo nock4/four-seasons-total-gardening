@@ -77,7 +77,7 @@ export interface PlantFilters {
   soil: SoilTexture | 'any';
   height: HeightBand;
   bloomMonth: number | 0;
-  wildlife: { host: boolean; pollinators: boolean; birds: boolean };
+  wildlife: { keystone?: boolean; host: boolean; pollinators: boolean; birds: boolean };
   nativeOnly: boolean;
 }
 
@@ -88,7 +88,7 @@ export const EMPTY_FILTERS: PlantFilters = {
   soil: 'any',
   height: 'any',
   bloomMonth: 0,
-  wildlife: { host: false, pollinators: false, birds: false },
+  wildlife: { keystone: false, host: false, pollinators: false, birds: false },
   nativeOnly: false,
 };
 
@@ -101,10 +101,11 @@ export function passesFilters(s: Species, f: PlantFilters): boolean {
     if (s.size.height < lo - 1e-6 || s.size.height >= hi - 1e-6) return false;
   }
   if (f.bloomMonth && !s.bloom.months.includes(f.bloomMonth)) return false;
+  if (f.wildlife.keystone && !s.wildlifeEvidence?.keystone) return false;
   const b = wildlifeBadges(s);
-  if (f.wildlife.host && !b.some((x) => x.key === 'host')) return false;
+  if (f.wildlife.host && !s.wildlifeEvidence?.caterpillarHost) return false;
   if (f.wildlife.pollinators && !b.some((x) => x.key === 'pollinators')) return false;
-  if (f.wildlife.birds && !b.some((x) => x.key === 'birds')) return false;
+  if (f.wildlife.birds && !s.wildlifeEvidence?.birdFood) return false;
   if (f.nativeOnly && !s.nativity.regionNative) return false;
   return true;
 }
