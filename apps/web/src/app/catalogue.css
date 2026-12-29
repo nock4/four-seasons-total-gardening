@@ -277,6 +277,24 @@
   color: var(--poor);
   font-weight: 600;
 }
+.infocard.packet:has(.plant-scroll) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.plant-scroll {
+  overflow: auto;
+  padding: 0 4px;
+}
+.infocard .src-note,
+.infocard .card-photo figcaption,
+.bloom-strip > span:not(.on) {
+  color: #3a3530;
+}
+.bloom-strip > span > span {
+  color: inherit;
+  text-shadow: none;
+}
 .infocard.packet footer {
   position: sticky;
   bottom: 0;

@@ -677,391 +677,394 @@ export function InfoCard() {
         aria-labelledby="info-title"
         onKeyDown={(e) => e.key === 'Escape' && close()}
       >
-        <header>
-          <div class="title-row">
-            <h2 id="info-title">{s.commonName}</h2>
-            <button class="ghost close" onClick={close} aria-label="Close plant info" autoFocus>
-              ✕
-            </button>
-          </div>
-          <p class="latin">
-            <em>{s.scientificName}</em>
-            {syn.shown.length > 0 && (
-              <span class="muted">
-                {' '}
-                · also {(allNames ? s.synonyms : syn.shown).join(', ')}
-                {!allNames && syn.more > 0 && (
-                  <>
-                    {' '}
-                    <button
-                      class="linkish"
-                      onClick={() => setAllNames(true)}
-                      title={s.synonyms.slice(syn.shown.length).join(', ')}
-                    >
-                      +{syn.more} other {syn.more === 1 ? 'name' : 'names'}
-                    </button>
-                  </>
-                )}
-              </span>
-            )}
-          </p>
-          {isUserSpecies(s) ? (
-            <p>
-              <span class="tag user" data-testid="user-badge">
-                {s.nativity.label}
-              </span>{' '}
-              <button
-                class="link small"
-                data-testid="edit-user-plant"
-                onClick={() => setState({ infoId: null, plantForm: { name: '', editId: s.id } })}
-              >
-                Edit or delete
+        <div class="plant-scroll">
+          <header>
+            <div class="title-row">
+              <h2 id="info-title">{s.commonName}</h2>
+              <button class="ghost close" onClick={close} aria-label="Close plant info" autoFocus>
+                ✕
               </button>
-              <br />
-              <span class="small" data-testid="user-native">
-                <strong>Is it native here?</strong> Not checked — your entry.
-              </span>
-            </p>
-          ) : (
-            <p>
-              <span class={`tag ${s.nativity.regionNative ? 'native' : 'warn'}`}>
-                {s.nativity.label}
-              </span>{' '}
-              {s.review === 'unreviewed' && <span class="tag">Facts not yet reviewed</span>}
-            </p>
-          )}
-          <ShapeSwap key={s.id} plant={s} />
-          <BuyLink />
-        </header>
-        {isUserSpecies(s) ? <UserPhoto id={s.id} /> : <CardPhoto key={s.id} s={s} />}
-        {isUserSpecies(s) && (
-          <p class="small muted user-note" data-testid="user-note">
-            You entered these details; nobody has reviewed them.
-            {userNotes(s.id) && <> Your notes: {userNotes(s.id)}</>}
-          </p>
-        )}
-        <BloomStrip s={s} />
-        <dl class="field-guide">
-          <div>
-            <dt>Light</dt>
-            <dd>
-              {s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')} <Src s={s} group="light" />
-            </dd>
-          </div>
-          <div>
-            <dt>Height</dt>
-            <dd>
-              {fmt(s.size.height)} <Src s={s} group="size" />
-            </dd>
-          </div>
-          <div>
-            <dt>Soil</dt>
-            <dd>
-              {s.soil.textures.map((t) => SOIL_LABEL[t]).join(', ')} <Src s={s} group="soil" />
-            </dd>
-          </div>
-          <div>
-            <dt>Water</dt>
-            <dd>
-              {listJoin(s.water.levels.map((w) => (w === 'medium' ? 'average' : w)))}
-              {'\u00a0'}
-              <Src s={s} group="water" />
-            </dd>
-          </div>
-          <WildlifeCard plant={s} />
-          <div class={s.toxic.toxic ? 'wide hazard' : 'wide'}>
-            <dt class="safety-heading">Toxicity</dt>
-            <dd data-testid="toxic-row">
-              {s.toxic.toxic === null ? (
-                <strong>{toxicityAnswer(null)}</strong>
-              ) : (
-                toxicityAnswer(s.toxic.toxic)
-              )}
-              {safetyNote(s.toxic.note)} {s.toxic.toxic !== null && <Src s={s} group="toxic" />}
-            </dd>
-          </div>
-        </dl>
-        {cautions.length > 0 && (
-          <section class="cautions" aria-label="Cautions">
-            <ul>
-              {cautions.map((c, i) => (
-                <li key={i} class={`caution c-${c.kind}`}>
-                  <span class="ci" aria-hidden="true">
-                    {CAUTION_ICON[c.kind] ?? '•'}
-                  </span>{' '}
-                  {michiganCaution(c.text)}{' '}
-                  {c.src === 'estimate' ? (
-                    <span class="src est">estimate</span>
-                  ) : c.src !== 'fstg-kit' ? (
-                    <span class="src">{sourceName(c.src)}</span>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {fit && spot && (
-          <section class={`fitbox fit-${fit.level}`}>
-            <h3>
-              <FitBadge fit={fit} />
-              {isUserSpecies(s) && ' (from your entry)'} for {spot.name}
-            </h3>
-            <ul>
-              {fit.reasons.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-              {fit.unknown.length > 0 && <li>Not marked yet: {fit.unknown.join(', ')}.</li>}
-              {reliesOnEstimates(s) && (
-                <li class="muted">Partly based on estimated light, water or soil facts.</li>
-              )}
-            </ul>
-          </section>
-        )}
-        <p class="muted small src-note" data-testid="src-note">
-          {isUserSpecies(s)
-            ? 'Source: your entry; traits you didn’t give are shown as not given.'
-            : 'Estimates haven’t been verified.'}
-        </p>
-        <dl class="traits">
-          <dt>Form</dt>
-          <dd>
-            {formText(s)}
-            {ROLE_PLAIN[s.form.role] ? `, ${ROLE_PLAIN[s.form.role]}` : ''}{' '}
-            <Src s={s} group="form" />
-            {vineNote && (
-              <>
-                <br />
-                <span class="muted" data-testid="vine-note">
-                  {vineNote}
+            </div>
+            <p class="latin">
+              <em>{s.scientificName}</em>
+              {syn.shown.length > 0 && (
+                <span class="muted">
+                  {' '}
+                  · also {(allNames ? s.synonyms : syn.shown).join(', ')}
+                  {!allNames && syn.more > 0 && (
+                    <>
+                      {' '}
+                      <button
+                        class="linkish"
+                        onClick={() => setAllNames(true)}
+                        title={s.synonyms.slice(syn.shown.length).join(', ')}
+                      >
+                        +{syn.more} other {syn.more === 1 ? 'name' : 'names'}
+                      </button>
+                    </>
+                  )}
                 </span>
-              </>
-            )}
-          </dd>
-          <dt>Lives</dt>
-          <dd data-testid="lifespan">{isUserSpecies(s) ? <NotGiven /> : lifespanText(s)}</dd>
-          <dt>Size</dt>
-          <dd data-testid="size-row">
-            {fmt(s.size.height)} tall{tallerText(s, fmt)}, {fmt(s.size.spread)} wide; plant about{' '}
-            {fmt(s.size.spacing)} apart <Src s={s} group="size" />
-            {yr3 && (
-              <>
-                <br />
-                <span class="muted">{yr3} </span>
-                {s.size.yr3Src === 'estimate' ? (
-                  <span class="src est">estimate</span>
-                ) : s.size.yr3Src !== 'fstg-kit' ? (
-                  <span class="src">{sourceName(s.size.yr3Src)}</span>
-                ) : null}
-                {s.size.yr3Note && !/planting size/i.test(s.size.yr3Note) && (
-                  <>
-                    <br />
-                    <span class="muted small">{s.size.yr3Note}</span>
-                  </>
-                )}
-              </>
-            )}
-          </dd>
-          <dt>Light</dt>
-          <dd data-testid="light-row">
-            {s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')};{' '}
-            {s.light.minSunHours > 0
-              ? `at least ${s.light.minSunHours} hours of sun`
-              : 'no minimum sun'}{' '}
-            <Src s={s} group="light" />
-            {shade && (
-              <>
-                <br />
-                {shade}
-              </>
-            )}
-          </dd>
-          <dt>Water</dt>
-          <dd>
-            {listJoin(s.water.levels.map((w) => (w === 'medium' ? 'average' : w)))} moisture{' '}
-            <Src s={s} group="water" />
-            <br />
+              )}
+            </p>
             {isUserSpecies(s) ? (
-              <>
-                Drought and flood tolerance <NotGiven />
-              </>
-            ) : (
-              <>
-                Drought tolerance {s.water.drought} <Est s={s} path="water.drought" />, flood
-                tolerance {s.water.flood} <Est s={s} path="water.flood" />
-              </>
-            )}
-            {s.water.wetlandIndicator && (
-              <>
+              <p>
+                <span class="tag user" data-testid="user-badge">
+                  {s.nativity.label}
+                </span>{' '}
+                <button
+                  class="link small"
+                  data-testid="edit-user-plant"
+                  onClick={() => setState({ infoId: null, plantForm: { name: '', editId: s.id } })}
+                >
+                  Edit or delete
+                </button>
                 <br />
-                Wetland status: {WETLAND[s.water.wetlandIndicator] ?? s.water.wetlandIndicator} (
-                {s.water.wetlandIndicator})
-              </>
-            )}
-          </dd>
-          <dt>Soil</dt>
-          <dd>
-            {s.soil.textures.map((t) => SOIL_LABEL[t].toLowerCase()).join(', ')};{' '}
-            {listJoin(s.soil.drainage.map((d) => DRAIN[d] ?? d))} drained <Src s={s} group="soil" />
-            <br />
-            {isUserSpecies(s) ? (
-              <>
-                pH and salt tolerance <NotGiven />
-              </>
+                <span class="small" data-testid="user-native">
+                  <strong>Is it native here?</strong> Not checked — your entry.
+                </span>
+              </p>
             ) : (
-              <>
-                pH {s.soil.ph ? `${s.soil.ph[0]} to ${s.soil.ph[1]}` : 'not checked yet'}{' '}
-                {s.soil.ph && <Est s={s} path="soil.ph" />}
-                {s.soil.affinity && ` (${AFFINITY[s.soil.affinity] ?? s.soil.affinity})`}; salt
-                tolerance {s.soil.salt === null ? 'not checked yet' : s.soil.salt}{' '}
-                {s.soil.salt !== null && <Est s={s} path="soil.salt" />}
-              </>
+              <p>
+                <span class={`tag ${s.nativity.regionNative ? 'native' : 'warn'}`}>
+                  {s.nativity.label}
+                </span>{' '}
+                {s.review === 'unreviewed' && <span class="tag">Facts not yet reviewed</span>}
+              </p>
             )}
-          </dd>
-          <dt>Bloom</dt>
-          <dd>
-            {s.bloom.months.length
-              ? s.bloom.months.map((m) => MONTHS[m - 1]).join(', ')
-              : 'Not grown for flowers'}
-            {s.bloom.colourName ? ` (${s.bloom.colourName})` : ''} <Src s={s} group="bloom" />
-          </dd>
-          <dt>Winter</dt>
-          <dd>
-            {notGiven(s, 'appearance') && <NotGiven />}
-            {!notGiven(s, 'appearance') && (
-              <>
-                {s.appearance.winterInterest && !/^not checked/i.test(s.appearance.winterInterest)
-                  ? s.appearance.winterInterest
-                  : s.appearance.winterInterest
-                    ? 'Not checked yet'
-                    : 'No special winter interest noted'}
-                {s.appearance.fruit ? `; fruit: ${s.appearance.fruit.name}` : ''}{' '}
-                <Src s={s} group="appearance" />
-              </>
-            )}
-          </dd>
-          <dt>Deer</dt>
-          <dd>
-            {notGiven(s, 'deer') ? (
-              <NotGiven />
-            ) : (
-              <>
-                Resistance {s.deer.resistance} <Src s={s} group="deer" />
-              </>
-            )}
-          </dd>
-          <dt>Spread</dt>
-          <dd data-testid="spread-row">
-            {notGiven(s, 'spreadHabit') ? (
-              <NotGiven />
-            ) : (
-              <>
-                {spreadText(s)} <Src s={s} group="spreadHabit" />
-              </>
-            )}
-          </dd>
-          <dt>Edible</dt>
-          <dd data-testid="edible-row">
-            {edibleText(s.edible.edible)}
-            {safetyNote(s.edible.note)}{' '}
-            {s.edible.edible === null ? <NotChecked /> : <Src s={s} group="edible" />}
-          </dd>
-          {dist && (
-            <>
-              <dt>Where</dt>
-              <dd data-testid="where-row">
-                <span title={s.distribution?.note}>{dist.text}</span>{' '}
-                {dist.chips.map((c) => (
-                  <span key={c} class="badge b-place">
-                    {c}
-                  </span>
-                ))}{' '}
-                <span class="src">{sourceName(s.distribution!.src)}</span>
-              </dd>
-            </>
+            <ShapeSwap key={s.id} plant={s} />
+            <BuyLink />
+          </header>
+          {isUserSpecies(s) ? <UserPhoto id={s.id} /> : <CardPhoto key={s.id} s={s} />}
+          {isUserSpecies(s) && (
+            <p class="small muted user-note" data-testid="user-note">
+              You entered these details; nobody has reviewed them.
+              {userNotes(s.id) && <> Your notes: {userNotes(s.id)}</>}
+            </p>
           )}
-          {avail && (
-            <>
-              <dt>Buying</dt>
-              <dd data-testid="buy-row">
-                {avail}
-                {availUrl && (
-                  <>
-                    {' '}
-                    (
-                    <a href={availUrl} target="_blank" rel="noopener noreferrer">
-                      see the list
-                    </a>
-                    ; check stock before buying)
-                  </>
-                )}
+          <BloomStrip s={s} />
+          <dl class="field-guide">
+            <div>
+              <dt>Light</dt>
+              <dd>
+                {s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')} <Src s={s} group="light" />
               </dd>
-            </>
-          )}
-          <dt>Cost</dt>
-          <dd>
-            {notGiven(s, 'cost') ? (
-              <NotGiven />
-            ) : (
-              <>
-                ${s.cost.low} to ${s.cost.high} per {s.cost.per} <Src s={s} group="cost" />
-              </>
-            )}
-          </dd>
-        </dl>
-        <section class="evidence">
-          {!isUserSpecies(s) && <h3>Is it native here?</h3>}
-          <ul>
-            {s.nativity.evidence.map((e, i) => (
-              <li key={i}>
-                {e.claim}{' '}
-                {e.url && (
-                  <a href={e.url} target="_blank" rel="noopener noreferrer">
-                    See the {sourceName(e.source)} record
-                  </a>
+            </div>
+            <div>
+              <dt>Height</dt>
+              <dd>
+                {fmt(s.size.height)} <Src s={s} group="size" />
+              </dd>
+            </div>
+            <div>
+              <dt>Soil</dt>
+              <dd>
+                {s.soil.textures.map((t) => SOIL_LABEL[t]).join(', ')} <Src s={s} group="soil" />
+              </dd>
+            </div>
+            <div>
+              <dt>Water</dt>
+              <dd>
+                {listJoin(s.water.levels.map((w) => (w === 'medium' ? 'average' : w)))}
+                {'\u00a0'}
+                <Src s={s} group="water" />
+              </dd>
+            </div>
+            <WildlifeCard plant={s} />
+            <div class={s.toxic.toxic ? 'wide hazard' : 'wide'}>
+              <dt class="safety-heading">Toxicity</dt>
+              <dd data-testid="toxic-row">
+                {s.toxic.toxic === null ? (
+                  <strong>{toxicityAnswer(null)}</strong>
+                ) : (
+                  toxicityAnswer(s.toxic.toxic)
                 )}
-              </li>
-            ))}
-            {s.ids.powoUrl && (
-              <li>
-                Name checked at{' '}
-                <a href={s.ids.powoUrl} target="_blank" rel="noopener noreferrer">
-                  Plants of the World Online
-                </a>
-                .
-              </li>
-            )}
-          </ul>
-          {cites.length > 0 && (
-            <details class="research">
-              <summary>Research behind {cites.length} values</summary>
+                {safetyNote(s.toxic.note)} {s.toxic.toxic !== null && <Src s={s} group="toxic" />}
+              </dd>
+            </div>
+          </dl>
+          {cautions.length > 0 && (
+            <section class="cautions" aria-label="Cautions">
               <ul>
-                {cites.map(([path, c]) => (
-                  <li key={path}>
-                    <strong>{path}</strong>: {michiganCaution(c.text)}{' '}
-                    <span class={`src${c.confidence === 'medium' ? ' est' : ''}`}>
-                      {c.confidence === 'high' ? 'research' : 'research, estimate'}
+                {cautions.map((c, i) => (
+                  <li key={i} class={`caution c-${c.kind}`}>
+                    <span class="ci" aria-hidden="true">
+                      {CAUTION_ICON[c.kind] ?? '•'}
                     </span>{' '}
-                    {c.citations.map((ci, i) => (
-                      <a key={i} href={ci.url} target="_blank" rel="noopener noreferrer">
-                        [{i + 1}]
-                      </a>
-                    ))}
+                    {michiganCaution(c.text)}{' '}
+                    {c.src === 'estimate' ? (
+                      <span class="src est">estimate</span>
+                    ) : c.src !== 'fstg-kit' ? (
+                      <span class="src">{sourceName(c.src)}</span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
-            </details>
+            </section>
           )}
-          {s.render.proxy && !vineNote && (
-            <p class="muted small">
-              3D model: {s.render.proxyNote ?? 'a stand-in for a similar plant'}.
-            </p>
+          {fit && spot && (
+            <section class={`fitbox fit-${fit.level}`}>
+              <h3>
+                <FitBadge fit={fit} />
+                {isUserSpecies(s) && ' (from your entry)'} for {spot.name}
+              </h3>
+              <ul>
+                {fit.reasons.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+                {fit.unknown.length > 0 && <li>Not marked yet: {fit.unknown.join(', ')}.</li>}
+                {reliesOnEstimates(s) && (
+                  <li class="muted">Partly based on estimated light, water or soil facts.</li>
+                )}
+              </ul>
+            </section>
           )}
-          <p class="muted small">
-            “estimate” means we haven’t checked that fact against a published source yet.
+          <p class="muted small src-note" data-testid="src-note">
+            {isUserSpecies(s)
+              ? 'Source: your entry; traits you didn’t give are shown as not given.'
+              : 'Estimates haven’t been verified.'}
           </p>
-        </section>
-        <GoesWellWith s={s} />
-        <WhereToBuy plant={s} />
+          <dl class="traits">
+            <dt>Form</dt>
+            <dd>
+              {formText(s)}
+              {ROLE_PLAIN[s.form.role] ? `, ${ROLE_PLAIN[s.form.role]}` : ''}{' '}
+              <Src s={s} group="form" />
+              {vineNote && (
+                <>
+                  <br />
+                  <span class="muted" data-testid="vine-note">
+                    {vineNote}
+                  </span>
+                </>
+              )}
+            </dd>
+            <dt>Lives</dt>
+            <dd data-testid="lifespan">{isUserSpecies(s) ? <NotGiven /> : lifespanText(s)}</dd>
+            <dt>Size</dt>
+            <dd data-testid="size-row">
+              {fmt(s.size.height)} tall{tallerText(s, fmt)}, {fmt(s.size.spread)} wide; plant about{' '}
+              {fmt(s.size.spacing)} apart <Src s={s} group="size" />
+              {yr3 && (
+                <>
+                  <br />
+                  <span class="muted">{yr3} </span>
+                  {s.size.yr3Src === 'estimate' ? (
+                    <span class="src est">estimate</span>
+                  ) : s.size.yr3Src !== 'fstg-kit' ? (
+                    <span class="src">{sourceName(s.size.yr3Src)}</span>
+                  ) : null}
+                  {s.size.yr3Note && !/planting size/i.test(s.size.yr3Note) && (
+                    <>
+                      <br />
+                      <span class="muted small">{s.size.yr3Note}</span>
+                    </>
+                  )}
+                </>
+              )}
+            </dd>
+            <dt>Light</dt>
+            <dd data-testid="light-row">
+              {s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')};{' '}
+              {s.light.minSunHours > 0
+                ? `at least ${s.light.minSunHours} hours of sun`
+                : 'no minimum sun'}{' '}
+              <Src s={s} group="light" />
+              {shade && (
+                <>
+                  <br />
+                  {shade}
+                </>
+              )}
+            </dd>
+            <dt>Water</dt>
+            <dd>
+              {listJoin(s.water.levels.map((w) => (w === 'medium' ? 'average' : w)))} moisture{' '}
+              <Src s={s} group="water" />
+              <br />
+              {isUserSpecies(s) ? (
+                <>
+                  Drought and flood tolerance <NotGiven />
+                </>
+              ) : (
+                <>
+                  Drought tolerance {s.water.drought} <Est s={s} path="water.drought" />, flood
+                  tolerance {s.water.flood} <Est s={s} path="water.flood" />
+                </>
+              )}
+              {s.water.wetlandIndicator && (
+                <>
+                  <br />
+                  Wetland status: {WETLAND[s.water.wetlandIndicator] ?? s.water.wetlandIndicator} (
+                  {s.water.wetlandIndicator})
+                </>
+              )}
+            </dd>
+            <dt>Soil</dt>
+            <dd>
+              {s.soil.textures.map((t) => SOIL_LABEL[t].toLowerCase()).join(', ')};{' '}
+              {listJoin(s.soil.drainage.map((d) => DRAIN[d] ?? d))} drained{' '}
+              <Src s={s} group="soil" />
+              <br />
+              {isUserSpecies(s) ? (
+                <>
+                  pH and salt tolerance <NotGiven />
+                </>
+              ) : (
+                <>
+                  pH {s.soil.ph ? `${s.soil.ph[0]} to ${s.soil.ph[1]}` : 'not checked yet'}{' '}
+                  {s.soil.ph && <Est s={s} path="soil.ph" />}
+                  {s.soil.affinity && ` (${AFFINITY[s.soil.affinity] ?? s.soil.affinity})`}; salt
+                  tolerance {s.soil.salt === null ? 'not checked yet' : s.soil.salt}{' '}
+                  {s.soil.salt !== null && <Est s={s} path="soil.salt" />}
+                </>
+              )}
+            </dd>
+            <dt>Bloom</dt>
+            <dd>
+              {s.bloom.months.length
+                ? s.bloom.months.map((m) => MONTHS[m - 1]).join(', ')
+                : 'Not grown for flowers'}
+              {s.bloom.colourName ? ` (${s.bloom.colourName})` : ''} <Src s={s} group="bloom" />
+            </dd>
+            <dt>Winter</dt>
+            <dd>
+              {notGiven(s, 'appearance') && <NotGiven />}
+              {!notGiven(s, 'appearance') && (
+                <>
+                  {s.appearance.winterInterest && !/^not checked/i.test(s.appearance.winterInterest)
+                    ? s.appearance.winterInterest
+                    : s.appearance.winterInterest
+                      ? 'Not checked yet'
+                      : 'No special winter interest noted'}
+                  {s.appearance.fruit ? `; fruit: ${s.appearance.fruit.name}` : ''}{' '}
+                  <Src s={s} group="appearance" />
+                </>
+              )}
+            </dd>
+            <dt>Deer</dt>
+            <dd>
+              {notGiven(s, 'deer') ? (
+                <NotGiven />
+              ) : (
+                <>
+                  Resistance {s.deer.resistance} <Src s={s} group="deer" />
+                </>
+              )}
+            </dd>
+            <dt>Spread</dt>
+            <dd data-testid="spread-row">
+              {notGiven(s, 'spreadHabit') ? (
+                <NotGiven />
+              ) : (
+                <>
+                  {spreadText(s)} <Src s={s} group="spreadHabit" />
+                </>
+              )}
+            </dd>
+            <dt>Edible</dt>
+            <dd data-testid="edible-row">
+              {edibleText(s.edible.edible)}
+              {safetyNote(s.edible.note)}{' '}
+              {s.edible.edible === null ? <NotChecked /> : <Src s={s} group="edible" />}
+            </dd>
+            {dist && (
+              <>
+                <dt>Where</dt>
+                <dd data-testid="where-row">
+                  <span title={s.distribution?.note}>{dist.text}</span>{' '}
+                  {dist.chips.map((c) => (
+                    <span key={c} class="badge b-place">
+                      {c}
+                    </span>
+                  ))}{' '}
+                  <span class="src">{sourceName(s.distribution!.src)}</span>
+                </dd>
+              </>
+            )}
+            {avail && (
+              <>
+                <dt>Buying</dt>
+                <dd data-testid="buy-row">
+                  {avail}
+                  {availUrl && (
+                    <>
+                      {' '}
+                      (
+                      <a href={availUrl} target="_blank" rel="noopener noreferrer">
+                        see the list
+                      </a>
+                      ; check stock before buying)
+                    </>
+                  )}
+                </dd>
+              </>
+            )}
+            <dt>Cost</dt>
+            <dd>
+              {notGiven(s, 'cost') ? (
+                <NotGiven />
+              ) : (
+                <>
+                  ${s.cost.low} to ${s.cost.high} per {s.cost.per} <Src s={s} group="cost" />
+                </>
+              )}
+            </dd>
+          </dl>
+          <section class="evidence">
+            {!isUserSpecies(s) && <h3>Is it native here?</h3>}
+            <ul>
+              {s.nativity.evidence.map((e, i) => (
+                <li key={i}>
+                  {e.claim}{' '}
+                  {e.url && (
+                    <a href={e.url} target="_blank" rel="noopener noreferrer">
+                      See the {sourceName(e.source)} record
+                    </a>
+                  )}
+                </li>
+              ))}
+              {s.ids.powoUrl && (
+                <li>
+                  Name checked at{' '}
+                  <a href={s.ids.powoUrl} target="_blank" rel="noopener noreferrer">
+                    Plants of the World Online
+                  </a>
+                  .
+                </li>
+              )}
+            </ul>
+            {cites.length > 0 && (
+              <details class="research">
+                <summary>Research behind {cites.length} values</summary>
+                <ul>
+                  {cites.map(([path, c]) => (
+                    <li key={path}>
+                      <strong>{path}</strong>: {michiganCaution(c.text)}{' '}
+                      <span class={`src${c.confidence === 'medium' ? ' est' : ''}`}>
+                        {c.confidence === 'high' ? 'research' : 'research, estimate'}
+                      </span>{' '}
+                      {c.citations.map((ci, i) => (
+                        <a key={i} href={ci.url} target="_blank" rel="noopener noreferrer">
+                          [{i + 1}]
+                        </a>
+                      ))}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            {s.render.proxy && !vineNote && (
+              <p class="muted small">
+                3D model: {s.render.proxyNote ?? 'a stand-in for a similar plant'}.
+              </p>
+            )}
+            <p class="muted small">
+              “estimate” means we haven’t checked that fact against a published source yet.
+            </p>
+          </section>
+          <GoesWellWith s={s} />
+          <WhereToBuy plant={s} />
+        </div>
         <footer>
           <button
             class="primary"
