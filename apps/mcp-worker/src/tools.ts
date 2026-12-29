@@ -32,10 +32,8 @@ export const data = { ctx, species, objectTypes: objects, styles, starters };
 const catalog = publicPlants();
 const plantWarnings = new Map(catalog.map((p) => [p.id, safetyLines([p])[0]!]));
 const known = new Set(catalog.map((p) => p.id));
-// Narango et al. 2020 Fig 2b, same genus-level priority as tools/data/priorities.yaml.
-const genera = new Set(
-  'Quercus Salix Prunus Pinus Populus Betula Vaccinium Acer Carya Malus'.split(' '),
-);
+// Match the palette's regional list, not the research queue's woody priorities.
+const keystoneIds = new Set(catalog.filter((p) => p.wildlifeEvidence?.keystone).map((p) => p.id));
 const string = { type: 'string', minLength: 1, maxLength: 400 };
 const garden = {
   description: 'Clean garden JSON object or a #/plan URL. Remove private fields and labels first.',
@@ -90,7 +88,7 @@ export const definitions = [
   tool('list_starters', 'Browse regional starter gardens.'),
   tool(
     'search_plants',
-    'Find plant IDs by conditions, deer resistance, salt tolerance, max height (m), bloom month (1–12), name or keystone woody genus for caterpillars. Not a pet safety screen.',
+    'Find plant IDs by conditions, deer resistance, salt tolerance, max height (m), bloom month (1–12), name or keystone genus on NWF’s Eastern Temperate Forests list. See wildlifeEvidence for sources. Not a pet safety screen.',
     object({ ...rest, sun, water, soil, ...ratings, keystone: { type: 'boolean' } }, []),
   ),
   tool('get_plant', 'Read a public plant by ID, including hazards.', object({ id: string })),
@@ -165,7 +163,7 @@ export function replyText(name: string, d: Record<string, unknown>): string {
           `${p.common} (${p.id}), ${p.height} m. Deer resistance: ${p.deer}. Salt tolerance: ${saltById.get(p.id) ?? 'not checked'}.${p.keystone ? ' Keystone genus.' : ''}`,
       ),
       plants.some((p) => p.keystone)
-        ? 'Keystone refers to a woody genus, not a caterpillar count for this species (Narango et al., 2020).'
+        ? 'Keystone refers to a genus on NWF’s Eastern Temperate Forests list, not a caterpillar count for this species.'
         : '',
       ...plants.map((p) => plantWarnings.get(p.id)),
     ]
@@ -274,7 +272,7 @@ function candidates(a: Record<string, unknown>) {
     .map((p) => ({
       ...p,
       salt: saltById.get(p.id) ?? 'not checked',
-      keystone: genera.has(p.latin.split(' ')[0]!),
+      keystone: keystoneIds.has(p.id),
     }))
     .filter(
       (p) =>

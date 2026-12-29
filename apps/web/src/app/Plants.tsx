@@ -1,5 +1,6 @@
 import { Inclusion, Warnings, CropCard } from './Cultivated';
 import { cultivated, cultivatedById } from '@fstg/region-us-mi-se';
+import { WildlifeCard } from './Wildlife';
 import { ShapeSwap } from './ShapeSwap';
 import { FormMark } from './FormMark';
 import { BuyLink, WhereToBuy } from './Buy';
@@ -28,7 +29,6 @@ import {
   spotConditions,
   edibleText,
   toxicityAnswer,
-  wildlifeBadges,
   type Fit,
   type PlantFilters,
   type SpotConditions,
@@ -366,6 +366,7 @@ export function Palette() {
             <legend>Wildlife</legend>
             {(
               [
+                ['keystone', 'Keystone plants'],
                 ['host', 'Caterpillar host'],
                 ['pollinators', 'Pollinators'],
                 ['birds', 'Bird food'],
@@ -767,24 +768,7 @@ export function InfoCard() {
               <Src s={s} group="water" />
             </dd>
           </div>
-          <div class="wide">
-            <dt>Wildlife {!notGiven(s, 'wildlife') && <Src s={s} group="wildlife" />}</dt>
-            <dd>
-              {notGiven(s, 'wildlife') && <NotGiven />}
-              {!notGiven(s, 'wildlife') && (
-                <>
-                  <span class="badges">
-                    {wildlifeBadges(s).map((b) => (
-                      <span key={b.key} class={`badge b-${b.key}`}>
-                        {b.label}
-                      </span>
-                    ))}
-                    {!wildlifeBadges(s).length && 'No wildlife notes yet'}
-                  </span>
-                </>
-              )}
-            </dd>
-          </div>
+          <WildlifeCard plant={s} />
           <div class={s.toxic.toxic ? 'wide hazard' : 'wide'}>
             <dt class="safety-heading">Toxicity</dt>
             <dd data-testid="toxic-row">
@@ -1073,8 +1057,7 @@ export function InfoCard() {
             </p>
           )}
           <p class="muted small">
-            “estimate” means we haven’t checked that fact against a published source yet. Wildlife
-            badges are general guides, not a score.
+            “estimate” means we haven’t checked that fact against a published source yet.
           </p>
         </section>
         <GoesWellWith s={s} />

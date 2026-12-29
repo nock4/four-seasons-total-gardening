@@ -67,7 +67,15 @@ test('lessons, instructions, starters, allowed commands and public plant safety'
   });
   expect(filtered).toContainEqual(expect.objectContaining(p));
   const trees = await invoke('search_plants', { keystone: true });
-  expect(trees.plants).toContainEqual(expect.objectContaining({ keystone: true }));
+  expect(trees.plants).toContainEqual(
+    expect.objectContaining({
+      keystone: true,
+      latin: 'Rudbeckia hirta',
+      wildlifeEvidence: expect.objectContaining({
+        keystone: expect.objectContaining({ lepidoptera: { count: 20, scope: 'genus count' } }),
+      }),
+    }),
+  );
 });
 test('garden, review, render, proposal and caller-held planning replay', async () => {
   const plan = await invoke('make_plan', request);

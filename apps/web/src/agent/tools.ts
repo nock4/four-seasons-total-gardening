@@ -33,6 +33,7 @@ const options = (key: 'light' | 'moisture' | 'soil') => ({
   enum: [...new Set(plants.flatMap((p) => [...p[key]]))],
 });
 const filters = {
+  keystone: { type: 'boolean' },
   light: options('light'),
   moisture: options('moisture'),
   soil: options('soil'),
@@ -179,7 +180,7 @@ const definitions = {
     programInput,
   ],
   list_plants: [
-    'Find public plants by maximum height, month (January = 1), name or growing conditions. Example: {"light":"full","height":1,"bloomMonth":8}',
+    'Find public plants by maximum height, month (January = 1), name, growing conditions or keystone genus. See wildlifeEvidence for sources and genus counts. Example: {"light":"full","height":1,"bloomMonth":8}',
     object(filters),
   ],
   get_checks: ['Read plan issues by severity and code. Example: {}'],
@@ -295,9 +296,12 @@ function search(f: Record<string, unknown>, include = false) {
   )
     return invalid;
   if (text !== undefined && typeof text !== 'string') return invalid;
+  if (f.keystone !== undefined && typeof f.keystone !== 'boolean') return invalid;
   return {
     plants: [...plants, ...extra].filter(
       (p) =>
+        (f.keystone === undefined ||
+          f.keystone === ('wildlifeEvidence' in p && !!p.wildlifeEvidence?.keystone)) &&
         (['light', 'moisture', 'soil'] as const).every(
           (key) => !(key in f) || p[key].some((v) => v === f[key]),
         ) &&

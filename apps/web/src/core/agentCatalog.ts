@@ -22,6 +22,7 @@ export function publicPlants() {
     height: s.size.height,
     spread: s.size.spread,
     bloomMonths: s.bloom.months,
+    ...(s.wildlifeEvidence ? { wildlifeEvidence: s.wildlifeEvidence } : {}),
     flowerColour: s.bloom.colour,
     native: s.nativity.label,
     deer: s.deer.resistance,

@@ -35,6 +35,7 @@ import { matrixSpacingText, plantKey } from '../core/key';
 import { deleteSelected, moveSelected, rotateSelected, updateSelectedSite } from './actions';
 import { allSpecies, objectTypeById, run, setState, speciesById, useStore } from './store';
 import { FitBadge, BloomStrip } from './Plants';
+import { WildlifeTotals } from './Wildlife';
 import { StarterPanel } from './Starters';
 
 const KIND_NAME: Record<string, string> = {
@@ -595,6 +596,12 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
             {keptTrees > 0 &&
               ` Plus ${plural(keptTrees, 'existing tree')} you're keeping (not bought, so not counted).`}
           </p>
+          <WildlifeTotals
+            plants={Object.keys(t.quantities).flatMap((id) => {
+              const s = speciesById.get(id);
+              return s && t.quantities[id]! > 0 ? [s] : [];
+            })}
+          />
           <h3>
             <Label title="Bloom through the year" />
           </h3>
