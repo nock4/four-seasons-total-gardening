@@ -584,13 +584,20 @@ export class Viewer {
         this.opts.fitRows &&
         this.project?.planting.matrix.some((m) => m.id.startsWith('nocare.'))
       ) {
-        // Frame a planting group, rather than reducing a whole lot to dots.
-        const points = this.project.planting.scatter
-          .filter((s) => s.id.startsWith('nocare.'))
-          .flatMap((s) => s.points);
-        const [x, z] = points[Math.floor(points.length / 2)] ?? [b.cx, b.cz];
-        this.orbit.target.set(x, 0.4, z);
-        this.camera.position.set(x - 2.6, 2.7, z + 4.6);
+        // Fit all four corners, including the nearer edge in perspective.
+        const halfX = (b.x1 - b.x0) / 2,
+          halfZ = (b.z1 - b.z0) / 2;
+        const pitch = phone ? 1.13 : 0.84;
+        const near = Math.max(
+          halfX / Math.tan(hfov / 2),
+          (halfZ * Math.sin(pitch) + 0.5) / Math.tan(vfov / 2),
+        );
+        const distance = near * 1.05 + halfZ * Math.cos(pitch) + 0.5;
+        this.camera.position.set(
+          b.cx,
+          0.5 + distance * Math.sin(pitch),
+          b.cz + distance * Math.cos(pitch),
+        );
       } else this.camera.position.set(b.cx + dir.x * dist, dir.y * dist, b.cz + dir.z * dist);
     }
     if (this.project?.id === 'demo-prairie' && keepAngle) {

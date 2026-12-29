@@ -150,15 +150,17 @@ export function planNoCare(
     }
     const width = Math.min(base.spread, careEvidence[base.id]!.width!);
     const pitch = Math.min(base.spacing, width / Math.SQRT2);
-    cmds.push({
-      type: 'fillMatrix',
-      fill: {
-        id: `nocare.floor.${cmds.length}`,
-        speciesId: base.id,
-        polygon,
-        density: 1 / pitch ** 2,
-      },
-    });
+    // Renderers sample the stored outline, not the computed area net of paths.
+    for (const polygon of pieces(open))
+      cmds.push({
+        type: 'fillMatrix',
+        fill: {
+          id: `nocare.floor.${cmds.length}`,
+          speciesId: base.id,
+          polygon,
+          density: 1 / pitch ** 2,
+        },
+      });
     const accents = fits.filter(({ t, score }) => t !== base && score === 0);
     // Repeat loose groups inside the style's beds, not on paths or between beds.
     const patches = pl.beds

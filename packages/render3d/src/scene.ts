@@ -1,3 +1,4 @@
+import { summerBunches } from './bunch';
 import { meadowPreview } from './preview';
 import { fields, type FieldLight, type Patch } from './field';
 /**
@@ -1159,6 +1160,10 @@ export function buildYard(
       plantAt(s, p, H(s), seed + i, info, undefined, rim);
     });
   }
+  const accents = project.planting.scatter
+    .filter((sc) => sc.id.startsWith('nocare.'))
+    .flatMap((sc) => sc.points);
+  let bunchBudget = Math.floor((q.triangleBudget * 0.38) / 70);
   const driftShapes = project.planting.drifts.map((d) => shapeOf(d.polygon));
   let undergrowth: ReturnType<typeof mulch> | undefined;
   for (const m of project.planting.matrix) {
@@ -1178,6 +1183,35 @@ export function buildYard(
     if (extra) {
       group.add(pick(extra, info));
       extrasUsed.push(`matrix:${m.id}`);
+      continue;
+    }
+    if (
+      m.id.startsWith('nocare.') &&
+      age === 'mature' &&
+      season === 'summer' &&
+      isCarpetSpecies(s)
+    ) {
+      group.add(pick(flatShape(m.polygon, 0.018, mulch('#455133')), info));
+      const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
+      const roots = samplePositions(
+        m.polygon,
+        spacing,
+        Math.min(bunchBudget, opts.maxPerMatrix ?? CARPET_MAX[q.name]),
+        seed,
+        true,
+      ).filter(
+        (pt) =>
+          !driftShapes.some((t) => contains(t, pt)) &&
+          !accents.some(([x, z]) => Math.hypot(x - pt[0], z - pt[1]) < spacing * 0.83),
+      );
+      if (roots.length) {
+        const bunches = summerBunches(s, roots, H(s), seed);
+        group.add(pick(bunches, info));
+        drawn += roots.length;
+        triangles += countTriangles(bunches);
+        carpets++;
+        bunchBudget -= roots.length;
+      }
       continue;
     }
     // Tint the existing ground mesh without another layer or draw.
@@ -1279,6 +1313,39 @@ export function buildYard(
     const s = sp(sc.speciesId);
     if (!s) continue;
     const info: PickInfo = { kind: 'plant', itemId: sc.id, speciesId: s.id };
+    // Prairie smoke flowers in spring. By July it carries silvery pink plumes
+    // (UW Extension, linked from the care profile), not another flush of bloom.
+    if (
+      sc.id.startsWith('nocare.') &&
+      s.id === 'prairie-smoke' &&
+      season === 'summer' &&
+      age === 'mature'
+    ) {
+      const points = sc.points.slice(0, q.maxPerItem);
+      const heads = new THREE.InstancedMesh(
+        new THREE.OctahedronGeometry(1),
+        new THREE.MeshBasicMaterial({ color: 0xf2c5be }),
+        points.length * 3,
+      );
+      heads.name = 'prairie-smoke:plumes';
+      points.forEach(([x, z], i) => {
+        for (let j = 0; j < 3; j++) {
+          const a = i * 2.4 + j * 2.094;
+          heads.setMatrixAt(
+            i * 3 + j,
+            new THREE.Matrix4()
+              .makeScale(0.034, 0.064, 0.034)
+              .setPosition(
+                x + 0.062 * Math.cos(a),
+                H(s) - 0.064 - j * 0.021,
+                z + 0.062 * Math.sin(a),
+              ),
+          );
+        }
+      });
+      group.add(pick(heads, info));
+      triangles += countTriangles(heads);
+    }
     sc.points
       .slice(0, habitFor(s.id) && !isWoody(s) ? CARPET_MAX[q.name] : q.maxPerItem)
       .forEach((p, i) => plantAt(s, p, H(s), hashString(sc.id) + i, info));
