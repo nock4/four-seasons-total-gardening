@@ -26,7 +26,8 @@ for (const native of [true, false])
       });
     }, native);
     await page.goto('/');
-    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 29 : 0);
+    expect(await page.evaluate(() => window.captured.size)).toBe(native ? 30 : 0);
+    expect(await page.evaluate(() => window.captured.has('review_plan'))).toBe(native);
     expect(await page.evaluate(() => window.captured.has('get_yard_photo_brief'))).toBe(native);
     expect(await page.evaluate(() => window.captured.has('get_care_plan'))).toBe(native);
     expect(await page.evaluate(() => window.captured.has('make_proposal_link'))).toBe(native);
