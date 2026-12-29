@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { check, Programs } from '@fstg/schemas';
 import data from '../../../regions/us-mi-se/programs.json';
-import { listPrograms, matches, published } from '../src/core/programs';
+import { listPrograms, matches, published, programArea, notice } from '../src/core/programs';
 test('published rows require dated primary evidence and an open window', () => {
   expect(check(Programs, data)).toEqual([]);
   const rows = published('2026-12-26');
@@ -59,4 +59,19 @@ test('city lookup separates directory entries from offers and hides past sales',
     matches({ location: { municipality: 'Grand Rapids' } }).some((p) => p.id === 'mi-202'),
   ).toBe(true);
   expect(matches({ location: { county: 'Kent' } }).some((p) => p.id === 'mi-202')).toBe(false);
+});
+
+test('one Grand Rapids application and plain language on published cards', () => {
+  const kent = matches({ location: { county: 'Kent', municipality: 'Grand Rapids' } });
+  expect(kent.filter((p) => p.name === 'Green Your Block').map((p) => p.id)).toEqual(['mi-202']);
+  expect(kent.find((p) => p.id === 'mi-202')?.timing).toBe('Ongoing');
+  expect(notice).toBe('Check details with the program.');
+  for (const row of published().filter((p) => p.type !== 'nursery')) {
+    expect([row.timing, row.amount, row.eligibility].join(' ')).not.toMatch(
+      /not confirmed|standing/i,
+    );
+  }
+  const map = kent.find((p) => p.id === 'mi-72')!;
+  expect(programArea(map)).toBe('National');
+  expect(map.amount).toContain('Cost not listed');
 });

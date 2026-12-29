@@ -1,4 +1,4 @@
-import { todo, todoIcs } from '../core/todo';
+import { frostNote, todo, todoIcs } from '../core/todo';
 import { sources } from '../core/care';
 import { placedCrops, cropHazards } from './Cultivated';
 import { downloadText } from './download';
@@ -24,11 +24,19 @@ export function Todo() {
       group.push({ name: c.commonName, urls: h.urls, date: h.date });
       groups.set(key, group);
     }
-  const rows: ((typeof list.months)[number] & { end?: string })[] = [];
+  const rows: ((typeof list.months)[number] & { end?: string; endYear?: number })[] = [];
   for (const m of list.months) {
     const prev = rows.at(-1);
-    if (!m.jobs.length && prev && !prev.jobs.length) prev.end = m.name.slice(0, 3);
-    else rows.push({ ...m });
+    if (!m.jobs.length && prev && !prev.jobs.length) {
+      prev.end = m.name.slice(0, 3);
+      prev.endYear = m.year;
+    } else rows.push({ ...m });
+  }
+  const seen = new Set<string>();
+  function firstMention(name: string) {
+    if (seen.has(name)) return name.replace(/ \(not native\)$/, '');
+    seen.add(name);
+    return name;
   }
   const active = list.months.some((m) => m.jobs.length);
   return (
@@ -50,29 +58,32 @@ export function Todo() {
         )}
       </div>
       <h1>To do · {p.name}</h1>
+      {crops.some((c) => c.sowing?.indoors) && <p>{frostNote}</p>}
       {!active && !list.missing.length && <p>Add plants to your plan to see their monthly jobs.</p>}
       {active &&
         rows.map((m) => (
           <section data-month={m.month}>
             <h2>
-              {m.end ? `${m.name.slice(0, 3)}–${m.end}` : m.name}{' '}
-              {!m.end && <small>{m.year}</small>}
+              {m.end
+                ? `${m.name.slice(0, 3)}${m.endYear !== m.year ? ` ${m.year}` : ''}–${m.end}`
+                : m.name}{' '}
+              <small>{m.endYear ?? m.year}</small>
             </h2>
             {m.jobs.length ? (
               <ul>
-                {m.jobs.map((j) => (
+                {m.jobs.map((j, i) => (
                   <li>
-                    <strong>{j.title}</strong>
+                    {m.jobs[i - 1]?.title !== j.title && <strong>{j.title}</strong>}
                     {j.plants.length > 0 && (
                       <div class="todo-names">
                         {j.plants.length > 10 ? (
                           <ul class="todo-columns">
                             {j.plants.map((name) => (
-                              <li>{name}</li>
+                              <li>{firstMention(name)}</li>
                             ))}
                           </ul>
                         ) : (
-                          j.plants.join(', ')
+                          j.plants.map(firstMention).join(', ')
                         )}
                       </div>
                     )}
@@ -94,7 +105,9 @@ export function Todo() {
             )}
           </section>
         ))}
-      {list.missing.length > 0 && <p>No care calendar yet: {list.missing.join(', ')}</p>}
+      {list.missing.length > 0 && (
+        <p>No care calendar yet: {list.missing.map(firstMention).join(', ')}</p>
+      )}
       {groups.size > 0 && (
         <section>
           <h2>Plant safety</h2>
@@ -106,7 +119,7 @@ export function Todo() {
                   <div>
                     {item.urls.map((url) => (
                       <a target="_blank" rel="noreferrer" href={url}>
-                        {item.name} (not native)
+                        {item.name}
                       </a>
                     ))}{' '}
                     Checked {item.date}
@@ -127,7 +140,12 @@ export function Todo() {
           ))}
           {crops.map((c) => (
             <p>
-              {c.commonName} (not native){' '}
+              {c.commonName}{' '}
+              {c.sowing?.indoors && (
+                <a href={c.sowing.indoors.url} target="_blank" rel="noreferrer">
+                  Indoor starts: University of Maine Extension (checked {c.sowing.indoors.checked})
+                </a>
+              )}
               {c.sources.map((url) => (
                 <a href={url} target="_blank" rel="noreferrer">
                   {new URL(url).hostname}
