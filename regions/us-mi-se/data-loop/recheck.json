@@ -298,6 +298,102 @@
       "why": "Usually a multi-stem shrub/small tree forming thickets.",
       "flaggedBy": "vivi-auto visual review 2026-12-19 (weekly species)",
       "status": "open"
+    },
+    {
+      "speciesId": "devils-darning-needles",
+      "field": "toxic",
+      "value": null,
+      "why": "Not added: known toxic genus (protoanemonin) stored as not checked; fix dossier toxicity, then re-run.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "bluejacket",
+      "field": "light.levels",
+      "value": ["full", "part", "shade"],
+      "why": "Not added: full shade and wet soil look wrong for a prairie/savanna FACU plant; UP county may be an escape.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "sideoats-grama",
+      "field": "conservation.miStateRank",
+      "value": null,
+      "why": "Not added: MNFI lists it State Endangered (S1, legally protected); record needs the sourced rank and a protection caution.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "sweetgale",
+      "field": "soil.textureClasses",
+      "value": ["loam", "clay"],
+      "why": "Bog/fen and sandy-peat lakeshore shrub; loam/clay only looks off (USDA).",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "sweetgale",
+      "field": "water.drought",
+      "value": "medium",
+      "why": "Drought tolerance medium sits oddly with OBL; check a second source.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "american-basswood",
+      "field": "light.levels",
+      "value": ["full", "part"],
+      "why": "Shade tolerance high is sourced but light omits shade.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "american-basswood",
+      "field": "water.levels",
+      "value": ["dry", "medium"],
+      "why": "Mesic forest tree; dry to average with low drought tolerance is inconsistent.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "indiangrass",
+      "field": "soil.textures",
+      "value": ["clay"],
+      "why": "Dossier 'clay' overrode USDA sand/loam/clay; Indiangrass grows on sand prairies too.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "indiangrass",
+      "field": "bloom",
+      "value": [],
+      "why": "Card says not grown for flowers; its Aug-Sep plumes are ornamental. Check bloom months.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "jack-in-the-pulpit",
+      "field": "wildlife",
+      "value": "nectar",
+      "why": "Fungus-gnat pollinated, no nectar; value is berries for birds.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "jack-in-the-pulpit",
+      "field": "toxic.parts",
+      "value": null,
+      "why": "Hazard text lists bark for a herb; check tissue list (corm, not roots/bark).",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "jack-in-the-pulpit",
+      "field": "render.treegenPreset",
+      "value": "june-grass",
+      "why": "3D proxy is a grass; poor stand-in for an aroid.",
+      "flaggedBy": "vivi-auto visual review 2026-12-26 (weekly species)",
+      "status": "open"
     }
   ]
 }
