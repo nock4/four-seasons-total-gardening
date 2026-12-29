@@ -5,6 +5,7 @@ import {
   executeAll,
   planNoCare,
   careMatch,
+  careEvidence,
   area,
   shapeOf,
   compute,
@@ -13,6 +14,62 @@ import {
 import { species, rules, styles } from '@fstg/region-us-mi-se';
 import { newProject } from '../src/core/projectFile';
 const ctx = contextFromPack(species, rules, styles);
+// Site in primary profile unless noted. Require positive evidence of behaviour
+// with heads left on and unsupported growth, not absence of a maintenance flag.
+const audit = {
+  'prairie-dropseed': [
+    'sporobolus-heterolepis',
+    'NC: clump, infrequent seedlings. Waynesboro: no staking or deadheading.',
+  ],
+  'little-bluestem': [
+    'schizachyrium-scoparium',
+    'Illinois: slow clumps. Waynesboro: no staking or deadheading.',
+  ],
+  'june-grass': [
+    'koeleriamacrantha',
+    'West Coast Plant Project: non-spreading. Utah State: erect panicles dry in place.',
+  ],
+  'prairie-smoke': [
+    'geum-triflorum',
+    'Wisconsin: very gradual rhizomes; stems rise unassisted with fruit retained for weeks.',
+  ],
+  'pennsylvania-sedge': [
+    'carex-pensylvanica',
+    'USFS: clay and loam. Mt Cuba trial: slow, little competition, winter trim only.',
+  ],
+  'grays-sedge': [
+    'carex-grayi',
+    'Mt Cuba: clumping; trial with winter trim and fruit held for months.',
+  ],
+  'marginal-woodfern': [
+    'dryopteris-marginalis',
+    'NC: non-spreading erect crown, leathery arching fronds, spores not flowers.',
+  ],
+  'cinnamon-fern': [
+    'osmundastrum-cinnamomeum',
+    'Tennessee: soils. PlantNative: slow clumps. NC: stiff upright fertile fronds, spores not flowers.',
+  ],
+  'wild-geranium': [
+    'geranium-maculatum',
+    'Cornell: non-aggressive, erect stalks, leave seed heads to develop.',
+  ],
+  'swamp-milkweed': [
+    'asclepias-incarnata',
+    'Iron Creek: clumping not running, can seed, no deadheading. American Meadows: no stakes in sun.',
+  ],
+};
+it('requires review for every eligible native, including accents', () => {
+  expect(Object.keys(careEvidence).sort()).toEqual(Object.keys(audit).sort());
+  for (const [id, [slug, reason]] of Object.entries(audit)) {
+    const e = careEvidence[id]!;
+    expect(e.url, reason).toContain(slug);
+    expect(ctx.species[id]?.regionNative).toBe(true);
+    expect([e.url, ...e.refs].every((url) => url.startsWith('https://'))).toBe(true);
+    expect(e.sun.length).toBe(2);
+    for (const field of [e.textures, e.moisture, e.drainage])
+      expect(field.length).toBeGreaterThan(0);
+  }
+});
 for (const sunHours of [2, 8])
   for (const texture of ['sand', 'loam', 'clay'] as const)
     for (const drainage of ['well', 'poor'] as const)
@@ -36,15 +93,21 @@ for (const sunHours of [2, 8])
         if (!r.ok) throw Error(r.error);
         expect(r.project.planting.lawn).toEqual([]);
         const m = compute(r.project, ctx).matrix;
-        if (
-          (texture === 'sand' && drainage === 'poor') ||
-          (sunHours === 8 && texture === 'clay' && drainage === 'well')
-        ) {
+        if (texture === 'sand' && drainage === 'poor' && sunHours === 8) {
           expect(m).toHaveLength(0);
           expect(planNoCare(p, ctx, ['bed']).gaps).toBe(1);
           return;
         }
         expect(m).toHaveLength(1);
+        const layers = r.project.planting.scatter;
+        if (
+          (texture === 'sand' && sunHours === 8) ||
+          (texture === 'clay' && sunHours === 2 && drainage === 'well')
+        )
+          expect(new Set([...layers, ...m].map((f) => f.speciesId)).size).toBeGreaterThanOrEqual(4);
+        for (const layer of layers)
+          for (const pt of layer.points)
+            expect(careMatch(ctx.species[layer.speciesId]!, p, pt)).toBeGreaterThanOrEqual(0);
         for (const f of m) {
           const s = ctx.species[f.speciesId]!;
           expect(f.area).toBeCloseTo(area(shapeOf(polygon)));

@@ -1124,16 +1124,28 @@ export function proposeStyle(
       built.project,
       ctx,
       beds.map((b) => b.id),
+      undefined,
+      id,
+      seed,
     );
-    const chosen = plan.cmds.flatMap((c) =>
-      c.type === 'fillMatrix' || c.type === 'scatter'
-        ? [c.type === 'fillMatrix' ? c.fill.speciesId : c.speciesId]
-        : [],
-    );
+    const chosen = [
+      ...new Set(
+        plan.cmds.flatMap((c) =>
+          c.type === 'fillMatrix' || c.type === 'scatter'
+            ? [c.type === 'fillMatrix' ? c.fill.speciesId : c.speciesId]
+            : [],
+        ),
+      ),
+    ];
+    const note = plan.gaps
+      ? 'No match in our data for this site yet' + (chosen.length ? ' in some areas.' : '.')
+      : id === 'cottage-garden'
+        ? 'Cottage layout only. Too few matching flowers for a full cottage garden.'
+        : `${card.name} layout only. The plants change to fit your site.`;
     return {
       commands: [...commands, ...plan.cmds],
       layout,
-      note: [card.name + ' layout.', ...new Set(plan.notes)].join(' '),
+      note,
       care: {
         checked: careChecked,
         chosen: chosen.map((id) => ({ id, ...careEvidence[id] })),

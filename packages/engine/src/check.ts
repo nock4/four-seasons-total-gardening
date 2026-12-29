@@ -1,3 +1,4 @@
+import { careEvidence } from './careEvidence';
 /**
  * Validation rules (port of the prototype kit's check, generalised):
  * geometry, quantities, sight zones, overhead-wire height bands, road-edge heights,
@@ -107,6 +108,18 @@ export function fitIssues(
   label: string,
   itemId: string,
 ): Issue[] {
+  const profile =
+    itemId.startsWith('nocare.') && Object.hasOwn(careEvidence, sp.id)
+      ? careEvidence[sp.id]
+      : undefined;
+  if (profile)
+    sp = {
+      ...sp,
+      textures: profile.textures,
+      waterLevels: profile.moisture,
+      minSunHours: profile.sun[0],
+      lightLevels: profile.sun[1]! >= 6 ? ['full'] : ['part', 'shade'],
+    };
   const out: Issue[] = [];
   const w = (code: string, message: string): Issue => ({
     code,
