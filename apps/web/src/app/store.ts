@@ -114,6 +114,10 @@ export interface AiPreview {
   rhythmBed?: string;
   winterAccent?: boolean;
   reviewFix?: boolean;
+  reviewMonth?: number;
+  loss?: string;
+  heightChange?: string;
+  detail?: string;
   neighbour?: boolean;
   swapSafety?: string;
   project: Project;

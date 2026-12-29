@@ -46,7 +46,9 @@ for (const id of ['bad', 'showcase', 'prairie-garden', 'kitchen-garden'])
       session = openSession(p, ctx);
     const { findings } = reviewPlan(session, ctx);
     expect(p).toEqual(original);
-    expect(new Set(findings.map((f) => f.section))).toEqual(new Set(['Wildlife', 'Looks', 'Fit']));
+    expect(new Set(findings.map((f) => f.section))).toEqual(
+      new Set(id === 'kitchen-garden' ? ['Looks', 'Fit'] : ['Wildlife', 'Looks', 'Fit']),
+    );
     expect(findings.every((f) => f.sources.length && f.why)).toBe(true);
     if (id === 'bad') {
       expect(findings.some((f) => f.sentence.includes('hours of sun'))).toBe(true);
@@ -55,6 +57,27 @@ for (const id of ['bad', 'showcase', 'prairie-garden', 'kitchen-garden'])
     }
     if (id === 'kitchen-garden')
       expect(findings.some((f) => f.sentence.includes('non-native'))).toBe(true);
+    if (id === 'bad') {
+      expect(findings[0]?.severity).toBe('warning');
+      expect(JSON.stringify(findings)).not.toMatch(/widely spaced|Try repeating|Planting 1/);
+    }
+    if (id === 'kitchen-garden')
+      expect(JSON.stringify(findings)).not.toMatch(/native bloom|flowers up close|two clear rows/);
+    if (id === 'prairie-garden') expect(findings[0]?.proposal?.loss).toBeTruthy();
+    if (id === 'showcase') {
+      expect(
+        findings.some((f) =>
+          f.sentence.includes(
+            'Rudbeckia (Black-eyed Susan, Orange coneflower, Sweet black-eyed Susan)',
+          ),
+        ),
+      ).toBe(true);
+      const fix = findings.find((f) => f.sentence.includes('No native blooms'))?.proposal;
+      expect(fix?.reviewMonth).toBe(4);
+      expect(fix?.note).toMatch(/^April native blooms: none →/);
+      expect(fix?.loss).toBeTruthy();
+      expect(fix?.heightChange).toContain('→');
+    }
     if (process.env.REVIEW_SHOTS) {
       writeFileSync(`${process.env.REVIEW_SHOTS}/${id}.json`, JSON.stringify(p));
       writeFileSync(

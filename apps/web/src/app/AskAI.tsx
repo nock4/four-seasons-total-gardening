@@ -652,18 +652,35 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
         ) : (
           <>
             <strong>
-              {p.reviewFix || p.neighbour
-                ? `Preview: ${p.note}`
-                : p.swapSafety
-                  ? `Swap preview: ${p.note}`
-                  : p.winterAccent
-                    ? 'Winter accent preview'
-                    : nothing
-                      ? 'Your plan already matches this'
-                      : p.example
-                        ? p.note
-                        : 'Preview of the AI’s changes'}
+              {p.reviewFix
+                ? p.note
+                : p.neighbour
+                  ? `Preview: ${p.note}`
+                  : p.swapSafety
+                    ? `Swap preview: ${p.note}`
+                    : p.winterAccent
+                      ? 'Winter accent preview'
+                      : nothing
+                        ? 'Your plan already matches this'
+                        : p.example
+                          ? p.note
+                          : 'Preview of the AI’s changes'}
             </strong>
+            {p.reviewFix && (
+              <div class="small">
+                {p.loss && <div>You’d lose: {p.loss}</div>}
+                {p.heightChange && <div>Mature height: {p.heightChange}</div>}
+                {p.heightChange && d.plants[0] !== d.plants[1] && (
+                  <div>Different spacing changes the plant count.</div>
+                )}
+                {p.detail && (
+                  <details>
+                    <summary>Details</summary>
+                    {p.detail}
+                  </details>
+                )}
+              </div>
+            )}
             {p.plan && !compact && <PlanReview plan={p.plan} data={AI_DATA} />}
             {p.winterAccent && (
               <p class="small">
@@ -679,7 +696,9 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
               </p>
             )}
-            {!p.swapSafety && !p.example && p.note && !compact && <p class="ai-note">“{p.note}”</p>}
+            {!p.reviewFix && !p.swapSafety && !p.example && p.note && !compact && (
+              <p class="ai-note">“{p.note}”</p>
+            )}
             {p.stale && (
               <p class="warn small">
                 This answer was written for an earlier version of your plan. Check it carefully.
@@ -699,7 +718,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                   .join(' · ')}
               </p>
             )}
-            {!nothing && !p.swapSafety && (
+            {!nothing && !p.reviewFix && !p.swapSafety && (
               <p class="ai-legend small" data-testid="ai-legend">
                 On the plan:{' '}
                 <span class="nw">
@@ -725,7 +744,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 )}
               </p>
             )}
-            {!nothing && (
+            {!nothing && !p.reviewFix && (
               <div class="ai-changes small" data-testid="ai-changes">
                 {(['add', 'del', 'chg'] as const).map((k) => {
                   const items = changes.filter((c) => c.kind === k);

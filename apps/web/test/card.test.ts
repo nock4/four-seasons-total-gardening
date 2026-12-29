@@ -127,7 +127,7 @@ describe('plant card wording', () => {
       const n = sourceName(slug);
       expect(n, slug).not.toMatch(/-/);
     }
-    expect(sourceName('fstg-garden-dossier-2026-12')).toBe('Garden research notes');
+    expect(sourceName('fstg-garden-dossier-2026-12')).toBe('Regional plant list');
     expect(sourceName('some-new-source-2027')).toBe('Some new source');
   });
 

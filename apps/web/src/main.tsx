@@ -30,7 +30,8 @@ import './agent/bar.css';
 import { Privacy } from './app/Privacy';
 import { Drive } from './app/Drive';
 const privacy = location.pathname === '/privacy';
-if (!privacy) installAgent();
+const shared = location.hash.startsWith('#/garden/');
+if (!privacy && !shared) installAgent();
 function App() {
   const st = useStore();
   return (
@@ -96,6 +97,10 @@ function readLink() {
 }
 window.addEventListener('hashchange', readLink);
 async function boot() {
+  if (shared) {
+    await import('./app/SharedGarden').then((m) => m.showGarden(location.hash));
+    return;
+  }
   readLink();
   const m = location.hash.match(/^#\/p\/([a-z0-9][a-z0-9._-]{0,63})$/);
   if (m) await openSaved(m[1]!).catch(() => false);

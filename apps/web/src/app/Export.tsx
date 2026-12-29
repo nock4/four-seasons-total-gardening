@@ -1,4 +1,8 @@
 /** Export: project file, plan picture, 3D picture, TreeGen Studio scene, plant suggestions. */
+import { plantKey } from '../core/key';
+import { shoppingCsv } from '../core/shopping';
+import { shareGarden } from '../core/shareGarden';
+import { speciesById } from './store';
 import { useState } from 'preact/hooks';
 import { exportProjectText, fileNameFor } from '../core/projectFile';
 import { loadSuggestions, suggestionsFile } from '../core/names';
@@ -75,6 +79,8 @@ export function ExportDialog() {
   const st = useStore();
   const p = st.session!.project;
   const [scene] = useState(() => sceneFromProject(p, allSpecies));
+  const [link, setLink] = useState(''),
+    [message, tell] = useState('');
   const suggestions = loadSuggestions();
   const close = () => setState({ dialog: null });
   const bd = p.site.backdrop;
@@ -85,7 +91,7 @@ export function ExportDialog() {
     <div class="modal-back" onClick={(e) => e.target === e.currentTarget && close()}>
       <div class="dialog export-dialog" role="dialog" aria-modal="true" aria-label="Export">
         <h2>Export</h2>
-        <p class="muted small">Everything is made on this device and saved to your downloads.</p>
+        <p class="muted small">Made on this device. Nothing is uploaded.</p>
         {bd && !bd.google && (
           <div class="export-aerial">
             <label class="check">
@@ -108,6 +114,52 @@ export function ExportDialog() {
           </div>
         )}
         <div class="export-list">
+          <button
+            onClick={async () => {
+              try {
+                const url = await shareGarden(p, location.origin + location.pathname);
+                setLink(url);
+                try {
+                  await navigator.clipboard.writeText(url);
+                  tell('Link copied.');
+                } catch {
+                  tell('Select and copy the link.');
+                }
+              } catch (e) {
+                tell(e instanceof Error ? e.message : 'Use a project file instead.');
+              }
+            }}
+          >
+            <strong>Copy read-only link</strong>
+            <span>
+              Anyone with the link can copy the layout. No photos, title, labels or notes.
+            </span>
+          </button>
+          {message && (
+            <div role="status">
+              {message}{' '}
+              {link && (
+                <input
+                  aria-label="Garden link"
+                  readOnly
+                  value={link}
+                  onFocus={(e) => e.currentTarget.select()}
+                />
+              )}
+            </div>
+          )}
+          <button
+            onClick={() =>
+              downloadText(
+                `${base(p.name)}-shopping.csv`,
+                shoppingCsv(plantKey(p, st.session!.report.totals, speciesById), speciesById),
+                'text/csv;charset=utf-8',
+              )
+            }
+          >
+            <strong>Shopping list (CSV)</strong>
+            <span>Quantities and estimated costs. Blank prices are unknown.</span>
+          </button>
           <button
             onClick={async () => {
               downloadText(fileNameFor(p), exportProjectText(projectForExport(p, await aerial())));
@@ -154,8 +206,9 @@ export function ExportDialog() {
           >
             <strong>Open in TreeGen Studio</strong>
             <span>
-              Scene Designer file: {scene.stats.entities.toLocaleString('en-US')} plants,{' '}
-              {scene.stats.prefabs} plant models
+              {scene.stats.entities
+                ? `Scene Designer file: ${scene.stats.entities.toLocaleString('en-US')} plants, ${scene.stats.prefabs} plant models`
+                : 'Layout only. No supported plant models.'}
             </span>
           </button>
           {suggestions.length > 0 && (
