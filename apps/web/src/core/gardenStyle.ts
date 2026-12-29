@@ -7,6 +7,10 @@ import {
   planNoCare,
   careEvidence,
   careChecked,
+  careMatch,
+  incompleteSite,
+  tentativeCare,
+  pointOnSurface,
   conditionsAt,
   fitsHere,
   soilOk,
@@ -577,6 +581,21 @@ const adaptations: Record<string, string> = {
   'american-garden': 'woodland',
   'succulent-planting': 'gravel-garden',
 };
+// Rank layouts, not unverified plant lists. The actual proposal still checks
+// every planting zone. Rain garden is a starter, not a Try a style card.
+export function careStyles(p: Project, ctx: EngineContext, scope: string): string[] {
+  if (!p.site.defaults.noCare || incompleteSite(p.site.defaults)) return [];
+  const at = pointOnSurface(
+    shapeOf(p.planting.beds.find((b) => b.id === scope)?.polygon ?? p.site.lot),
+  );
+  const fits = Object.values(ctx.species).filter((s) => careMatch(s, p, at) >= 0);
+  if (fits.length < 2 || !fits.some((s) => careEvidence[s.id]?.width)) return [];
+  const c = conditionsAt(p, at);
+  if (c.moisture === 'wet') return ['bog-garden', 'water-garden'];
+  return c.sunHours! < 6
+    ? ['woodland', 'shade-garden', 'woodland-edge']
+    : ['prairie-garden', 'gravel-garden', 'meadow'];
+}
 export function styleAvailable(p: Project, c: GardenStyle) {
   return c.preview || !!(p.options.includeNonNative && adaptations[c.id]);
 }
@@ -1137,15 +1156,21 @@ export function proposeStyle(
         ),
       ),
     ];
-    const note = plan.gaps
-      ? 'No match in our data for this site yet' + (chosen.length ? ' in some areas.' : '.')
-      : id === 'cottage-garden'
-        ? 'Cottage layout only. Too few matching flowers for a full cottage garden.'
-        : `${card.name} layout only. The plants change to fit your site.`;
+    const note = incompleteSite(p.site.defaults)
+      ? tentativeCare
+      : plan.gaps
+        ? 'No match in our data for this site yet' + (chosen.length ? ' in some areas.' : '.')
+        : !careStyles(p, ctx, scope).includes(id)
+          ? `${card.name} layout only. Too few matching plants here.`
+          : `${card.name} · ${chosen.length} native species${id === 'woodland' ? ' · Understory only' : ''}`;
+    const cover = plan.cmds.find((c) => c.type === 'fillMatrix');
     return {
       commands: [...commands, ...plan.cmds],
       layout,
-      note,
+      note:
+        cover?.type === 'fillMatrix' && !plan.gaps && !incompleteSite(p.site.defaults)
+          ? `${note} · ${ctx.species[cover.fill.speciesId]!.commonName} ground cover`
+          : note,
       care: {
         checked: careChecked,
         chosen: chosen.map((id) => ({ id, ...careEvidence[id] })),

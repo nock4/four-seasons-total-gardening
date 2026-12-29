@@ -43,16 +43,49 @@ export function careMatch(s: SpeciesTraits, p: Project, at: Vec2) {
     (moisture && !e.moisture.includes(moisture))
   )
     return -1;
-  // Never assume wet ground, even for an unanswered question.
-  if (e.moisture.length === 1 && e.moisture.includes('wet') && moisture !== 'wet') return -1;
-  if (s.id === 'cinnamon-fern' && !(moisture === 'wet' || (moisture === 'medium' && d !== 'poor')))
-    return -1;
+  // No reviewed species spans every light, moisture or drainage regime.
+  // Don't rank a narrow specialist above an unknown site.
+  if (h === undefined || !d || !moisture || !texture) return -1;
+  if (s.id === 'cinnamon-fern' && moisture !== 'wet' && d === 'poor') return -1;
+  return 0;
+}
+export function incompleteSite(d: Project['site']['defaults']) {
+  return d.sunHours === undefined || !d.texture || !d.moisture || !d.drainage;
+}
+export const tentativeCare =
+  'Tentative layout only. Answer the four questions in Site details before choosing plants.';
+// Recheck after site edits, including a new zone crossing an existing fill.
+export function careStillFits(p: Project, ctx: EngineContext) {
+  const fits = (id: string, pt: Vec2) => {
+    const t = ctx.species[id];
+    return !!t && careMatch(t, p, pt) >= 0;
+  };
   return (
-    (h === undefined && e.sun[0] === 0 ? 1 : 0) +
-    (!texture ? e.textures.length : 0) +
-    (!d ? e.drainage.length : 0) +
-    (!moisture ? e.moisture.length : 0)
+    p.planting.scatter.every(
+      (sc) => !sc.id.startsWith('nocare.') || sc.points.every((pt) => fits(sc.speciesId, pt)),
+    ) &&
+    p.planting.matrix.every((m) => {
+      if (!m.id.startsWith('nocare.')) return true;
+      return siteParts(p, m.polygon).every((part) => fits(m.speciesId, pointOnSurface(part)));
+    })
   );
+}
+function siteParts(p: Project, polygon: Vec2[]) {
+  const s = p.site;
+  let parts = [shapeOf(polygon)];
+  for (const zone of [
+    ...s.soil,
+    ...s.sun,
+    ...s.moisture,
+    ...p.planting.rainGardens,
+    ...s.sightZones,
+  ]) {
+    const z = shapeOf(zone.polygon);
+    parts = parts
+      .flatMap((g) => [intersection(g, z), difference(g, z)])
+      .filter((g) => area(g) > 0.0001);
+  }
+  return parts;
 }
 // A matrix mask has no holes. Slice through interior rings rather than
 // accidentally planting over an unmatched island inside another zone.
@@ -107,13 +140,7 @@ export function planNoCare(
       );
   });
   const s = p.site;
-  let parts = [shapeOf(s.lot)];
-  for (const zone of [...s.soil, ...s.sun, ...s.moisture, ...pl.rainGardens, ...s.sightZones]) {
-    const z = shapeOf(zone.polygon);
-    parts = parts
-      .flatMap((g) => [intersection(g, z), difference(g, z)])
-      .filter((g) => area(g) > 0.0001);
-  }
+  const parts = siteParts(p, s.lot);
   const geom = compute(p, ctx),
     blocked = union([
       geom.hard,
@@ -211,5 +238,8 @@ export function planNoCare(
     notes.push(`${base.commonName}: ${careEvidence[base.id]!.why}`);
   }
   if (gaps) notes.push(noMatch);
+  // A failed match must not remove an existing garden.
+  if (!cmds.some((c) => c.type === 'fillMatrix'))
+    return { cmds: [], notes: incompleteSite(s.defaults) ? [tentativeCare] : notes, gaps };
   return { cmds, notes, gaps };
 }

@@ -3,9 +3,28 @@
 export const careChecked = '2026-12-28';
 export const fernSoil = 'https://tnyards.utk.edu/osmunda-cinnamomea-osmundastrum-cinnamomeum';
 export const grassCare =
-  'https://waynesborogardens.com/2026/10/26/ornamental-grasses-for-valley-landscapes-fall-planting-and-four-season-interest';
-export const sedgeCare =
-  'https://burlingtonwildways.org/sites/default/files/documents/Sedges-for-the-MidAtlantic-Mt-Cuba-Center.pdf';
+  'https://blog-yard-garden-news.extension.umn.edu/2016/02/early-spring-its-time-to-cut-back.html';
+export const sedgeCare = 'https://mtcubacenter.org/trials/carex-for-the-mid-atlantic-region';
+export function carePublisher(url: string) {
+  const host = new URL(url).hostname;
+  const names: Record<string, string> = {
+    'ironcreeknursery.com': 'Iron Creek Nursery',
+    'americanmeadows.com': 'American Meadows',
+    'www.canr.msu.edu': 'MSU Extension',
+    'arboretum.wisc.edu': 'UW Arboretum',
+    'gardening.cornell.edu': 'Cornell',
+    'extension.illinois.edu': 'Illinois Extension',
+    'plantnative.org': 'PlantNative',
+    'tnyards.utk.edu': 'University of Tennessee',
+    'research.fs.usda.gov': 'US Forest Service',
+    'plantproject.ca': 'West Coast Plant Project',
+  };
+  return url === grassCare
+    ? 'Minnesota Extension'
+    : host === 'mtcubacenter.org'
+      ? 'Mt. Cuba Center'
+      : (names[host] ?? host);
+}
 const nc = (slug: string) => `https://plants.ces.ncsu.edu/plants/${slug}/`;
 interface Profile {
   url: string;
@@ -71,8 +90,12 @@ export const careEvidence: Record<string, Profile> = {
     width: 0.305,
     cut: sedgeCare,
     url: nc('carex-pensylvanica'),
-    refs: ['https://research.fs.usda.gov/feis/species-reviews/carpes', sedgeCare],
-    why: 'Slow, low cover for well-drained shade.',
+    refs: [
+      'https://research.fs.usda.gov/feis/species-reviews/carpes',
+      sedgeCare,
+      'https://mtcubacenter.org/plants/pennsylvania-sedge',
+    ],
+    why: 'Low cover that spreads by rhizomes in well-drained shade.',
   },
   'marginal-woodfern': {
     ...woodland,

@@ -559,6 +559,8 @@ export function createAgent(host: Host) {
             }
           : project;
         const plan = proposeStyle(base, host.data.ctx, styleId, scope, seed);
+        if (plan?.care && !plan.care.chosen.length)
+          return { status: 'unavailable', note: plan.note, care: plan.care };
         if (opt && plan)
           plan.commands.unshift({
             type: 'setSiteFact',

@@ -5,6 +5,7 @@ import {
   executeAll,
   planNoCare,
   careMatch,
+  careStillFits,
   careEvidence,
   area,
   shapeOf,
@@ -19,11 +20,11 @@ const ctx = contextFromPack(species, rules, styles);
 const audit = {
   'prairie-dropseed': [
     'sporobolus-heterolepis',
-    'NC: clump, infrequent seedlings. Waynesboro: no staking or deadheading.',
+    'NC: clump, infrequent seedlings. Minnesota: leave tops until winter cut.',
   ],
   'little-bluestem': [
     'schizachyrium-scoparium',
-    'Illinois: slow clumps. Waynesboro: no staking or deadheading.',
+    'Illinois: slow clumps. Minnesota: leave tops until winter cut.',
   ],
   'june-grass': [
     'koeleriamacrantha',
@@ -35,7 +36,7 @@ const audit = {
   ],
   'pennsylvania-sedge': [
     'carex-pensylvanica',
-    'USFS: clay and loam. Mt Cuba trial: slow, little competition, winter trim only.',
+    'USFS: clay and loam. Mt Cuba trial: spreading, winter trim.',
   ],
   'grays-sedge': [
     'carex-grayi',
@@ -91,13 +92,14 @@ for (const sunHours of [2, 8])
           ctx,
         );
         if (!r.ok) throw Error(r.error);
-        expect(r.project.planting.lawn).toEqual([]);
+
         const m = compute(r.project, ctx).matrix;
         if (texture === 'sand' && drainage === 'poor' && sunHours === 8) {
           expect(m).toHaveLength(0);
           expect(planNoCare(p, ctx, ['bed']).gaps).toBe(1);
           return;
         }
+        expect(r.project.planting.lawn).toEqual([]);
         expect(m).toHaveLength(1);
         const layers = r.project.planting.scatter;
         if (
@@ -150,6 +152,13 @@ it('schedules two years of establishment, then only the sourced cut', () => {
   };
   const r = executeAll(p, planNoCare(p, ctx, []).cmds, ctx);
   if (!r.ok) throw Error(r.error);
+  expect(careStillFits(r.project, ctx)).toBe(true);
+  const changed = structuredClone(r.project);
+  delete changed.site.defaults.sunHours;
+  expect(careStillFits(changed, ctx)).toBe(false);
+  expect(planNoCare(changed, ctx, []).cmds).toEqual([]);
+  changed.site.defaults.sunHours = 2;
+  expect(careStillFits(changed, ctx)).toBe(false);
   const jobs = (year: number) =>
     todo(
       r.project,

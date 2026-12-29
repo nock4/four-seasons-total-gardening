@@ -1,10 +1,17 @@
-import { careChecked } from '@fstg/engine';
+import {
+  careChecked,
+  careEvidence,
+  carePublisher,
+  incompleteSite,
+  tentativeCare,
+  careStillFits,
+} from '@fstg/engine';
 import { useState } from 'preact/hooks';
 import { frostNote, todo, todoIcs } from '../core/todo';
-import { sources } from '../core/care';
+import { plantsInPlan, sources } from '../core/care';
 import { placedCrops, cropHazards } from './Cultivated';
 import { downloadText } from './download';
-import { setState, speciesById, useStore } from './store';
+import { ctx, setState, speciesById, useStore } from './store';
 import './todo.css';
 
 export function Todo() {
@@ -13,6 +20,7 @@ export function Todo() {
   const crops = placedCrops(p);
   const keyDate = `fstg.record.${p.id}.date`;
   const [date, change] = useState(localStorage.getItem(keyDate) || '');
+  const covered = plantsInPlan(p, speciesById);
   const list = todo(p, speciesById, crops, now, date);
   const groups = new Map<string, { name: string; urls: string[]; date: string }[]>();
   for (const c of crops)
@@ -75,19 +83,48 @@ export function Todo() {
           />
         </label>
       )}
+      {p.site.defaults.noCare && (
+        <>
+          {incompleteSite(p.site.defaults) ? (
+            <p>{tentativeCare}</p>
+          ) : (
+            !careStillFits(p, ctx) && (
+              <p>Site conditions changed. Recheck the planting. Usual care is shown below.</p>
+            )
+          )}
+          {!!covered.length && (
+            <>
+              <p>Plants covered: {covered.map((s) => s.commonName).join(', ')}</p>
+              <p>
+                Occasional weeding may still be needed after establishment.{' '}
+                <a href={sources['MSU planting']} target="_blank" rel="noreferrer">
+                  MSU Extension · {careChecked}
+                </a>
+              </p>
+              {covered.some((s) => s.id === 'prairie-smoke') && (
+                <p>
+                  Prairie smoke needs spring moisture.{' '}
+                  <a href={careEvidence['prairie-smoke']!.url} target="_blank" rel="noreferrer">
+                    UW Extension · {careChecked}
+                  </a>
+                </p>
+              )}
+            </>
+          )}
+        </>
+      )}
       {list.relative && <p>Enter the planting date to add these jobs to your calendar.</p>}
       {list.relative?.map((j) => (
         <section>
           <h2>{j.title}</h2>
           <div>
             <p>
-              {j.plants.join(', ')}
-              {j.plants.length ? ': ' : ''}
+              {j.title.startsWith('Each year') && j.plants.join(', ') + ': '}
               {j.detail}
             </p>
             {j.refs.map((url) => (
               <a href={url} target="_blank" rel="noreferrer">
-                {new URL(url).hostname} · {careChecked}{' '}
+                {carePublisher(url)} · {careChecked}{' '}
               </a>
             ))}
           </div>
@@ -136,7 +173,7 @@ export function Todo() {
                           j.title.startsWith('Each year') &&
                           j.refs.map((url) => (
                             <a href={url} target="_blank" rel="noreferrer">
-                              {new URL(url).hostname} · {careChecked}{' '}
+                              {carePublisher(url)} · {careChecked}{' '}
                             </a>
                           ))}
                         {j.msu && (
@@ -197,7 +234,7 @@ export function Todo() {
               )}
               {c.sources.map((url) => (
                 <a href={url} target="_blank" rel="noreferrer">
-                  {new URL(url).hostname}
+                  {carePublisher(url)}
                 </a>
               ))}
             </p>

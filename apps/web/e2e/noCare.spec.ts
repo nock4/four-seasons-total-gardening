@@ -37,8 +37,24 @@ for (const [yard, hours, texture, drainage, moisture] of [
     await modal.locator('.care-fields').evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await shot('site');
     await click('Done with site details');
-    await page.getByTestId('try-cottage-garden').click();
-    await expect(modal.getByText(/Care after year 2/)).toBeVisible();
+    const choice = {
+      dry: 'prairie-garden',
+      wet: 'bog-garden',
+      shade: 'woodland',
+      unknown: 'prairie-garden',
+    }[yard];
+    if (yard !== 'unknown') {
+      await expect(modal.locator('.style-grid button').first()).toHaveAttribute(
+        'data-testid',
+        `try-${choice}`,
+      );
+      await expect(page.getByTestId('try-cottage-garden')).toContainText(
+        'Too few matching plants here',
+      );
+    }
+    await shot('styles');
+    await page.getByTestId(`try-${choice}`).click();
+    await expect(modal).toContainText('Plan on watering and weeding');
     await expect(modal).not.toContainText('Minnesota special concern');
     await shot('plan');
     if (shots) {
@@ -51,9 +67,19 @@ for (const [yard, hours, texture, drainage, moisture] of [
       );
       await shot('3d');
     }
-    await modal.getByRole('button', { name: 'Apply' }).click();
+    if (yard === 'unknown') {
+      await expect(modal.locator('footer')).toContainText('Tentative layout');
+      await expect(modal.getByRole('button', { name: 'Apply' })).toBeDisabled();
+      await click('Cancel');
+    } else await modal.getByRole('button', { name: 'Apply' }).click();
     await click('Project menu');
     await page.getByRole('menuitem', { name: 'To do' }).click();
+    if (yard === 'unknown') {
+      await expect(page.locator('.todo')).toContainText('Tentative layout');
+      await shot('todo');
+      return;
+    }
+    await expect(page.locator('.todo')).toContainText('Plants covered');
     await expect(page.getByRole('heading', { name: 'Year 1' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Year 2' })).toBeVisible();
     await expect(page.locator('[data-month]')).toHaveCount(0);
@@ -95,12 +121,8 @@ test('Agent preview explains site-matched choices and exclusions', async ({ page
     }),
   );
   expect(result).toMatchObject({
-    status: 'preview',
-    care: {
-      chosen: expect.arrayContaining([
-        expect.objectContaining({ url: expect.stringMatching(/^https:/), why: expect.any(String) }),
-      ]),
-      missingData: expect.arrayContaining(['common-milkweed']),
-    },
+    status: 'unavailable',
+    note: expect.stringContaining('Tentative layout'),
+    care: { chosen: [], missingData: expect.arrayContaining(['common-milkweed']) },
   });
 });

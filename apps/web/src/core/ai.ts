@@ -184,7 +184,7 @@ export function projectSummary(p: Project, report: ValidationReport, data: AiDat
   if (side) lines.push(side);
   if (p.site.defaults.noCare)
     lines.push(
-      'No mowing, weeding or watering: addBed then applyStyle or applyStarter with beds only. Use the local native cover selector. Allow watering and weeding for the first two years.',
+      'No mowing, weeding or watering: addBed then applyStyle or applyStarter with beds only. Use the local native cover selector. Ask for all four site details before planting. Allow watering and weeding for one or two seasons and occasional weeding later.',
     );
   return lines.join('\n');
 }

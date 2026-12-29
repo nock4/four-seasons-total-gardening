@@ -1,9 +1,11 @@
-import { careEvidence } from '@fstg/engine';
+import { careEvidence, careStillFits, contextFromPack } from '@fstg/engine';
 import type { Cultivated, Project, Species } from '@fstg/schemas';
 import { carePlan, MONTHS, plantsInPlan, SEASONS, sources, yearsLabel } from './care';
 import { escapeText, foldLine } from './ics';
 
 import { calendarStart } from './phases';
+import { species as pack, rules, styles } from '@fstg/region-us-mi-se';
+const careContext = contextFromPack(pack, rules, styles);
 interface Job {
   startTime?: number;
   msu?: string;
@@ -39,6 +41,7 @@ export function todo(
   const cover =
     !!p.site.defaults.noCare &&
     !crops.length &&
+    careStillFits(p, careContext) &&
     p.planting.matrix.length > 0 &&
     !p.planting.lawn.length &&
     !p.planting.paths.some((x) => x.kind === 'mown') &&
@@ -144,7 +147,7 @@ export function todo(
         (wet
           ? ' Check the soil before watering. Skip it if the ground is damp.'
           : ' Water deeply only if the soil dries out.'),
-      plants: [],
+      plants: placed.map((s) => s.commonName),
       refs: [
         sources['MSU planting'],
         'https://arboretum.wisc.edu/content/uploads/2015/04/RGS-5-1_Rain-Garden-Maintenance.pdf',

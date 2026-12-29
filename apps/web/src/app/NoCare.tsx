@@ -1,9 +1,15 @@
 import type { Project } from '@fstg/schemas';
-import { careChecked, careEvidence } from '@fstg/engine';
+import {
+  careChecked,
+  careEvidence,
+  carePublisher,
+  careStillFits,
+  tentativeCare,
+} from '@fstg/engine';
 import { useState } from 'preact/hooks';
 import { species } from '@fstg/region-us-mi-se';
 import { sources } from '../core/care';
-import { run, useStore } from './store';
+import { ctx, run, useStore } from './store';
 import './noCare.css';
 type Defaults = Project['site']['defaults'];
 const fields = [
@@ -76,7 +82,7 @@ export function CareSetting({
             onChange({ ...value, noCare });
           }}
         />
-        No mowing, weeding or watering after year 2
+        No mowing, weeding or watering once established
       </label>
       {value.noCare && (
         <div class="care-site">
@@ -119,25 +125,26 @@ export function CareSetting({
               · Checked {careChecked}
             </>
           )}
-          {missing && (
-            <p>“Not sure” gives a tentative match. Check light and soil before buying.</p>
-          )}
+          {missing && <p>{tentativeCare}</p>}
           <p>
-            Water as needed and pull weeds for the first one or two growing seasons.{' '}
+            Plan on watering and weeding for the first one or two seasons. Occasional weeding may
+            still be needed.{' '}
             <a href={sources['MSU planting']} target="_blank" rel="noreferrer">
               MSU Extension
             </a>{' '}
             · Checked {careChecked}
           </p>
-          {ids.size > 0 ? (
+          {plan && ids.size > 0 && !careStillFits(plan, ctx) ? (
+            <p>Site conditions changed. Recheck the planting before relying on this schedule.</p>
+          ) : ids.size > 0 ? (
             <p>
-              Care after year 2:{' '}
+              Native cover:{' '}
               {cuts.length ? (
                 <>
                   cut back dead blades in late winter.{' '}
                   {cuts.map((url) => (
                     <a href={url} target="_blank" rel="noreferrer">
-                      {url.includes('Sedges') ? 'Sedges' : 'Grasses'} · {careChecked}{' '}
+                      {carePublisher(url)} · {careChecked}{' '}
                     </a>
                   ))}
                 </>
@@ -151,8 +158,16 @@ export function CareSetting({
               care.
             </p>
           )}
+          {ids.has('prairie-smoke') && (
+            <p>
+              Prairie smoke needs a moist spring. Skip it if spring is dry.{' '}
+              <a href={careEvidence['prairie-smoke']!.url} target="_blank" rel="noreferrer">
+                UW Extension · {careChecked}
+              </a>
+            </p>
+          )}
           <details>
-            <summary>Left out (not enough data to be sure): {excluded.length} plants</summary>
+            <summary>Across the catalog: {excluded.length} plants without a care review</summary>
             {excluded.map((s) => s.commonName).join(', ')}
           </details>
           {!!ids.size && (
@@ -169,7 +184,7 @@ export function CareSetting({
                       : {fact.why}{' '}
                       {fact.refs.map((url) => (
                         <a href={url} target="_blank" rel="noreferrer">
-                          {new URL(url).hostname}{' '}
+                          {carePublisher(url)}{' '}
                         </a>
                       ))}
                     </p>
