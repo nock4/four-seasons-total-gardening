@@ -36,6 +36,7 @@ test('views, settings and panels have no serious or critical axe violations', as
       await expect(page.locator('.v3-canvas')).toBeVisible();
       await expect(page.locator('.v3-busy')).toHaveCount(0, { timeout: 30000 });
     }
+    if (name === 'Side') await expect(page.locator('.side-sheet')).toBeVisible();
     if (name !== 'Plan') await audit(page, name);
     if (name === '3D') {
       await expect(page.locator('.v3-canvas')).toHaveAccessibleName(/Beds:/);

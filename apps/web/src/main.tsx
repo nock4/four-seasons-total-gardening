@@ -4,8 +4,8 @@ import { Start } from './app/Start';
 import { deferred } from './app/deferred';
 import { openDemo, openSaved } from './app/files';
 import { flushSave, getState, openProject, run, setState, useStore } from './app/store';
-import { FirstRun } from './app/FirstRun';
-import { Summary } from './app/Summary';
+const FirstRun = deferred(() => import('./app/FirstRun').then((m) => m.FirstRun));
+const Summary = deferred(() => import('./app/Summary').then((m) => m.Summary));
 // Keep component styles before the theme overrides regardless of navigation order.
 import './app/sunstudy.css';
 import './app/backdrop.css';
