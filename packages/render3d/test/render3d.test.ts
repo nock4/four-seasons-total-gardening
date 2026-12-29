@@ -272,6 +272,32 @@ describe('3D layer (pass 1C)', () => {
     expect(lods.filter((n) => n === `plant:${vine.id}`)).toEqual([]);
   });
 
+  it('keeps mature native cover in separate pickable summer bunches', () => {
+    const p = structuredClone(project);
+    p.planting.matrix = [
+      {
+        id: 'nocare.floor.1',
+        polygon: [
+          [0, 0],
+          [6, 0],
+          [6, 4],
+          [0, 4],
+        ],
+        speciesId: 'prairie-dropseed',
+      },
+    ];
+    const { group } = buildYard(p, species, objects, {
+      createPlant: stub,
+      quality: QUALITY.low,
+      age: 'mature',
+      season: 'summer',
+    });
+    const clumps = group.getObjectByName('bunch:prairie-dropseed') as THREE.InstancedMesh;
+    expect(clumps.count).toBeGreaterThan(20);
+    expect(clumps.userData.pick.itemId).toBe('nocare.floor.1');
+    clumps.computeBoundingBox();
+    expect(clumps.boundingBox!.max.y).toBeGreaterThan(0.4);
+  });
   it.each(['sedge', 'prairie-dropseed'])(
     '%s matrix fills draw as a closed carpet at species height',
     (id) => {

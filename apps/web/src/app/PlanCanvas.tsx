@@ -2011,20 +2011,21 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                     class="matrix-ground"
                     data-matrix={m.speciesId}
                   />
-                  {!hand && (!plugTufts.has(m.id) || k < 24) && (
-                    <path
-                      d={polyPath(it.polygon)}
-                      fill="url(#tufts)"
-                      opacity="0.8"
-                      pointer-events="none"
-                    />
-                  )}
-                  {!hand && k >= 24 && plugTufts.get(m.id) && (
+                  {!hand &&
+                    (!plugTufts.has(m.id) || k < (m.id.startsWith('nocare.') ? 13 : 24)) && (
+                      <path
+                        d={polyPath(it.polygon)}
+                        fill="url(#tufts)"
+                        opacity="0.8"
+                        pointer-events="none"
+                      />
+                    )}
+                  {!hand && k >= (m.id.startsWith('nocare.') ? 13 : 24) && plugTufts.get(m.id) && (
                     <path
                       d={plugTufts.get(m.id)}
                       fill="none"
                       stroke={ke(m.speciesId)}
-                      stroke-width={px(1.55)}
+                      stroke-width={px(m.id.startsWith('nocare.') && k < 24 ? 0.8 : 1.55)}
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       class="matrix-plugs"

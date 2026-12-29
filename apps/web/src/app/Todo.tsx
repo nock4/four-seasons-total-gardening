@@ -1,21 +1,27 @@
+import {
+  careChecked,
+  careEvidence,
+  carePublisher,
+  incompleteSite,
+  tentativeCare,
+  careStillFits,
+} from '@fstg/engine';
+import { useState } from 'preact/hooks';
 import { frostNote, todo, todoIcs } from '../core/todo';
-import { sources } from '../core/care';
+import { plantsInPlan, sources } from '../core/care';
 import { placedCrops, cropHazards } from './Cultivated';
 import { downloadText } from './download';
-import { setState, speciesById, useStore } from './store';
+import { ctx, setState, speciesById, useStore } from './store';
 import './todo.css';
 
 export function Todo() {
   const p = useStore().session!.project;
   const now = new Date();
   const crops = placedCrops(p);
-  const list = todo(
-    p,
-    speciesById,
-    crops,
-    now,
-    localStorage.getItem(`fstg.record.${p.id}.date`) || '',
-  );
+  const keyDate = `fstg.record.${p.id}.date`;
+  const [date, change] = useState(localStorage.getItem(keyDate) || '');
+  const covered = plantsInPlan(p, speciesById);
+  const list = todo(p, speciesById, crops, now, date);
   const groups = new Map<string, { name: string; urls: string[]; date: string }[]>();
   for (const c of crops)
     for (const h of cropHazards(c)) {
@@ -27,7 +33,13 @@ export function Todo() {
   const rows: ((typeof list.months)[number] & { end?: string; endYear?: number })[] = [];
   for (const m of list.months) {
     const prev = rows.at(-1);
-    if (!m.jobs.length && prev && !prev.jobs.length) {
+    if (
+      prev &&
+      ((!m.jobs.length && !prev.jobs.length) ||
+        (p.site.defaults.noCare &&
+          prev.year === m.year &&
+          JSON.stringify(prev.jobs) === JSON.stringify(m.jobs)))
+    ) {
       prev.end = m.name.slice(0, 3);
       prev.endYear = m.year;
     } else rows.push({ ...m });
@@ -58,8 +70,74 @@ export function Todo() {
         )}
       </div>
       <h1>To do · {p.name}</h1>
+      {p.site.defaults.noCare && (
+        <label>
+          Planting date{' '}
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => {
+              change(e.currentTarget.value);
+              localStorage.setItem(keyDate, e.currentTarget.value);
+            }}
+          />
+        </label>
+      )}
+      {p.site.defaults.noCare && (
+        <>
+          {incompleteSite(p.site.defaults) ? (
+            <p>{tentativeCare}</p>
+          ) : (
+            !careStillFits(p, ctx) && (
+              <p>Site conditions changed. Recheck the planting. Usual care is shown below.</p>
+            )
+          )}
+          {!!covered.length && (
+            <>
+              <p>Plants covered: {covered.map((s) => s.commonName).join(', ')}</p>
+              <p>
+                Occasional weeding may still be needed after establishment.{' '}
+                <a href={sources['MSU planting']} target="_blank" rel="noreferrer">
+                  MSU Extension · {careChecked}
+                </a>
+              </p>
+              {covered.some((s) => s.id === 'prairie-smoke') && (
+                <p>
+                  Prairie smoke needs spring moisture.{' '}
+                  <a href={careEvidence['prairie-smoke']!.url} target="_blank" rel="noreferrer">
+                    UW Extension · {careChecked}
+                  </a>
+                </p>
+              )}
+            </>
+          )}
+        </>
+      )}
+      {list.relative && <p>Enter the planting date to add these jobs to your calendar.</p>}
+      {list.relative?.map((j) => (
+        <section>
+          <h2>{j.title}</h2>
+          <div>
+            <p>
+              {j.title.startsWith('Each year') && j.plants.join(', ') + ': '}
+              {j.detail}
+            </p>
+            {j.refs.map((url) => (
+              <a href={url} target="_blank" rel="noreferrer">
+                {carePublisher(url)} · {careChecked}{' '}
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+      {!list.relative && !active && !list.missing.length && (
+        <p>
+          {p.site.defaults.noCare && p.planting.matrix.length
+            ? 'No routine care scheduled. Leave stems standing.'
+            : 'Add plants to your plan to see their monthly jobs.'}
+        </p>
+      )}
       {crops.some((c) => c.sowing?.indoors) && <p>{frostNote}</p>}
-      {!active && !list.missing.length && <p>Add plants to your plan to see their monthly jobs.</p>}
       {active &&
         rows.map((m) => (
           <section data-month={m.month}>
@@ -90,6 +168,14 @@ export function Todo() {
                     {j.detail && (
                       <div>
                         {j.detail}{' '}
+                        {p.site.defaults.noCare &&
+                          !j.msu &&
+                          j.title.startsWith('Each year') &&
+                          j.refs.map((url) => (
+                            <a href={url} target="_blank" rel="noreferrer">
+                              {carePublisher(url)} · {careChecked}{' '}
+                            </a>
+                          ))}
                         {j.msu && (
                           <a href={j.msu} target="_blank" rel="noreferrer">
                             MSU Extension
@@ -148,7 +234,7 @@ export function Todo() {
               )}
               {c.sources.map((url) => (
                 <a href={url} target="_blank" rel="noreferrer">
-                  {new URL(url).hostname}
+                  {carePublisher(url)}
                 </a>
               ))}
             </p>

@@ -3,6 +3,14 @@ import cropMap from './cultivatedStyles.json';
 const cropRoles: Record<string, string[]> = cropMap;
 import {
   area,
+  executeAll,
+  planNoCare,
+  careEvidence,
+  careChecked,
+  careMatch,
+  incompleteSite,
+  tentativeCare,
+  pointOnSurface,
   conditionsAt,
   fitsHere,
   soilOk,
@@ -551,7 +559,13 @@ function obstacles(p: Project, ctx: EngineContext, scope: string) {
     ...s.existingTrees.map((t) => disk(t.at, Math.max(0.8, t.crownDiameter / 2))),
     ...p.objects.map((o) => shapeOf(objectFootprint(o, ctx.objects?.[o.typeId]))),
     ...g.paths.map((q) => bufferLine(q.line, q.width / 2)),
-    ...[...g.beds, ...g.rainGardens, ...g.drifts, ...g.matrix, ...g.lawn]
+    ...[
+      ...g.beds,
+      ...g.rainGardens,
+      ...g.drifts,
+      ...g.matrix,
+      ...(p.site.defaults.noCare ? [] : g.lawn),
+    ]
       .filter((b) => b.id !== scope)
       .map((b) => shapeOf(b.polygon)),
     ...[...g.plants, ...g.woody].map((t) =>
@@ -567,6 +581,21 @@ const adaptations: Record<string, string> = {
   'american-garden': 'woodland',
   'succulent-planting': 'gravel-garden',
 };
+// Rank layouts, not unverified plant lists. The actual proposal still checks
+// every planting zone. Rain garden is a starter, not a Try a style card.
+export function careStyles(p: Project, ctx: EngineContext, scope: string): string[] {
+  if (!p.site.defaults.noCare || incompleteSite(p.site.defaults)) return [];
+  const at = pointOnSurface(
+    shapeOf(p.planting.beds.find((b) => b.id === scope)?.polygon ?? p.site.lot),
+  );
+  const fits = Object.values(ctx.species).filter((s) => careMatch(s, p, at) >= 0);
+  if (fits.length < 2 || !fits.some((s) => careEvidence[s.id]?.width)) return [];
+  const c = conditionsAt(p, at);
+  if (c.moisture === 'wet') return ['bog-garden', 'water-garden'];
+  return c.sunHours! < 6
+    ? ['woodland', 'shade-garden', 'woodland-edge']
+    : ['prairie-garden', 'gravel-garden', 'meadow'];
+}
 export function styleAvailable(p: Project, c: GardenStyle) {
   return c.preview || !!(p.options.includeNonNative && adaptations[c.id]);
 }
@@ -1069,6 +1098,11 @@ export function proposeStyle(
   const layout = outline(p, ctx, card, scope, seed);
   if (!layout) return null;
   const { beds, paths, selected, kept, features } = layout;
+  if (p.site.defaults.noCare) {
+    layout.crowns = [];
+    layout.clips = [];
+    for (const path of paths) if (path.kind === 'mown') path.kind = 'mulch';
+  }
   const commands: Command[] = features.map((object) => ({ type: 'placeObject', object }));
   if (selected) commands.push({ type: 'removeItem', id: selected.id });
   for (const bed of beds) commands.push({ type: 'addBed', bed });
@@ -1102,6 +1136,49 @@ export function proposeStyle(
         },
       });
     }
+  if (p.site.defaults.noCare) {
+    const built = executeAll(p, commands, ctx);
+    if (!built.ok) return null;
+    const plan = planNoCare(
+      built.project,
+      ctx,
+      beds.map((b) => b.id),
+      undefined,
+      id,
+      seed,
+    );
+    const chosen = [
+      ...new Set(
+        plan.cmds.flatMap((c) =>
+          c.type === 'fillMatrix' || c.type === 'scatter'
+            ? [c.type === 'fillMatrix' ? c.fill.speciesId : c.speciesId]
+            : [],
+        ),
+      ),
+    ];
+    const note = incompleteSite(p.site.defaults)
+      ? tentativeCare
+      : plan.gaps
+        ? 'No match in our data for this site yet' + (chosen.length ? ' in some areas.' : '.')
+        : !careStyles(p, ctx, scope).includes(id)
+          ? `${card.name} layout only. Too few matching plants here.`
+          : `${card.name} · ${chosen.length} native species${id === 'woodland' ? ' · Understory only' : ''}`;
+    const cover = plan.cmds.find((c) => c.type === 'fillMatrix');
+    return {
+      commands: [...commands, ...plan.cmds],
+      layout,
+      note:
+        cover?.type === 'fillMatrix' && !plan.gaps && !incompleteSite(p.site.defaults)
+          ? `${note} · ${ctx.species[cover.fill.speciesId]!.commonName} ground cover`
+          : note,
+      care: {
+        checked: careChecked,
+        chosen: chosen.map((id) => ({ id, ...careEvidence[id] })),
+        missingData: Object.keys(ctx.species).filter((id) => !Object.hasOwn(careEvidence, id)),
+        notSelected: Object.keys(careEvidence).filter((id) => !chosen.includes(id)),
+      },
+    };
+  }
   const shade = id === 'shade-garden' || id === 'woodland';
   // Keep the native understory even when the optional ornamental palette is on.
   // Single-species ornamental drifts are sampled as isolated specimens in 3D.

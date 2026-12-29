@@ -1,9 +1,10 @@
+import { NoCare } from './NoCare';
 import { Inclusion, placedCrops, Warnings } from './Cultivated';
 import { useMemo, useRef, useState, useLayoutEffect } from 'preact/hooks';
 import { gardenStyles } from '@fstg/region-us-mi-se';
-import { bbox, objectFootprint } from '@fstg/engine';
+import { bbox, objectFootprint, incompleteSite } from '@fstg/engine';
 import type { GardenStyle, Project } from '@fstg/schemas';
-import { outline, proposeStyle, styleAvailable } from '../core/gardenStyle';
+import { outline, proposeStyle, styleAvailable, careStyles } from '../core/gardenStyle';
 import { previewCommands } from '../core/ai';
 import { publicPlants } from '../core/agentCatalog';
 import { safetyLines } from '../core/safetyLines';
@@ -120,6 +121,9 @@ export function TryStyle() {
   useLayoutEffect(() => {
     dialog.current?.showModal();
   }, []);
+  const ranked = useMemo(() => careStyles(p, ctx, scope), [p, scope]);
+  const rank = (c: GardenStyle) => (ranked.includes(c.id) ? ranked.indexOf(c.id) : 100);
+  const uncertain = !!p.site.defaults.noCare && incompleteSite(p.site.defaults);
   const proposal = useMemo(() => {
     if (!card || !styleAvailable(p, card)) return null;
     const plan = proposeStyle(p, ctx, card.id, scope, seed);
@@ -194,15 +198,16 @@ export function TryStyle() {
         <button onClick={close}>Cancel</button>
       </header>
       <Inclusion />
+      <NoCare plan={project} />
       {!card ? (
         <div class="style-grid">
           {gardenStyles
             .filter((c) => !family || c.family === family)
-            .sort((a, b) => Number(b.preview) - Number(a.preview))
+            .sort((a, b) => rank(a) - rank(b) || Number(b.preview) - Number(a.preview))
             .map((c) => (
               <button
                 key={c.id}
-                aria-current={last === c.id ? 'true' : undefined}
+                aria-current={(ranked[0] ?? last) === c.id ? 'true' : undefined}
                 data-testid={`try-${c.id}`}
                 onClick={() => pick(c)}
               >
@@ -212,8 +217,21 @@ export function TryStyle() {
                   <span class="style-placeholder" aria-hidden="true" />
                 )}
                 <strong>{c.name}</strong>
+                {ranked[0] === c.id && c.id === 'bog-garden' && (
+                  <small>For a rain garden, see ready-made plans.</small>
+                )}
                 <small>
-                  {styleAvailable(p, c) ? (looks[c.id] ?? c.note) : 'Preview not ready'}
+                  {!styleAvailable(p, c)
+                    ? 'Preview not ready'
+                    : !p.site.defaults.noCare
+                      ? (looks[c.id] ?? c.note)
+                      : uncertain
+                        ? 'Layout only'
+                        : ranked[0] === c.id
+                          ? 'Best fit for this site'
+                          : ranked.includes(c.id)
+                            ? 'Also fits this site'
+                            : 'Too few matching plants here'}
                 </small>
               </button>
             ))}
@@ -244,16 +262,18 @@ export function TryStyle() {
           <footer>
             <div aria-live="polite">
               {proposal.note}
-              {three && ' · Mature size'}
-              <small class="style-note">
-                {card.roles.drift
-                  ? card.note
-                  : placedCrops(project).length
-                    ? null
-                    : looks[card.id]
-                      ? 'Michigan native plants only.'
-                      : card.note}
-              </small>
+              {three && (uncertain ? '' : ' · July, mature size')}
+              {!proposal.care && (
+                <small class="style-note">
+                  {card.roles.drift
+                    ? card.note
+                    : placedCrops(project).length
+                      ? null
+                      : looks[card.id]
+                        ? 'Michigan native plants only.'
+                        : card.note}
+                </small>
+              )}
             </div>
             <div class="style-actions">
               <button
@@ -266,7 +286,7 @@ export function TryStyle() {
               </button>
               <button
                 class="primary"
-                disabled={current}
+                disabled={current || uncertain || !!(proposal.care && !proposal.care.chosen.length)}
                 onClick={() => {
                   if (run(proposal.commands, card.name)) {
                     // Keep the preview's age. Year three would immediately clear annual rows.

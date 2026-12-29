@@ -9,6 +9,7 @@
  * curved edge (they interlock) rather than standing as parallel stripes. Emergents and
  * bulbs are dotted through the matrix.
  */
+import { planNoCare } from './noCare';
 import type { Command, Project, Starter, Style, Vec2 } from '@fstg/schemas';
 import {
   area,
@@ -838,6 +839,7 @@ export function planStyle(
   bedIds: string[],
   opts: StyleOptions = {},
 ): StylePlan {
+  if (p.site.defaults.noCare) return planNoCare(p, ctx, bedIds, (s) => allowedBy(opts, s));
   const cmds: Command[] = [];
   const notes: string[] = [];
   const planCount = new Map<string, number>();

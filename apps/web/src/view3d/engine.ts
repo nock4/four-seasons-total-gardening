@@ -580,7 +580,25 @@ export class Viewer {
       const dir = phone
         ? new THREE.Vector3(-0.2, 0.92, 0.55).normalize()
         : new THREE.Vector3(-0.42, 0.6, 0.85).normalize();
-      this.camera.position.set(b.cx + dir.x * dist, dir.y * dist, b.cz + dir.z * dist);
+      if (
+        this.opts.fitRows &&
+        this.project?.planting.matrix.some((m) => m.id.startsWith('nocare.'))
+      ) {
+        // Fit all four corners, including the nearer edge in perspective.
+        const halfX = (b.x1 - b.x0) / 2,
+          halfZ = (b.z1 - b.z0) / 2;
+        const pitch = phone ? 1.13 : 0.84;
+        const near = Math.max(
+          halfX / Math.tan(hfov / 2),
+          (halfZ * Math.sin(pitch) + 0.5) / Math.tan(vfov / 2),
+        );
+        const distance = near * 1.05 + halfZ * Math.cos(pitch) + 0.5;
+        this.camera.position.set(
+          b.cx,
+          0.5 + distance * Math.sin(pitch),
+          b.cz + distance * Math.cos(pitch),
+        );
+      } else this.camera.position.set(b.cx + dir.x * dist, dir.y * dist, b.cz + dir.z * dist);
     }
     if (this.project?.id === 'demo-prairie' && keepAngle) {
       const distance = Math.max(39, 28 / this.camera.aspect);

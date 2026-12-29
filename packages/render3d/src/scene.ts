@@ -1,3 +1,4 @@
+import { summerBunches } from './bunch';
 import { meadowPreview } from './preview';
 import { fields, type FieldLight, type Patch } from './field';
 /**
@@ -555,7 +556,13 @@ export function autoWindows(house: NonNullable<Project['site']['house']>) {
 }
 
 /** Deterministic jittered-grid positions inside a polygon, thinned to at most `max`. */
-export function samplePositions(poly: Vec2[], spacing: number, max: number, seed: number): Vec2[] {
+export function samplePositions(
+  poly: Vec2[],
+  spacing: number,
+  max: number,
+  seed: number,
+  organic = false,
+): Vec2[] {
   const shape = shapeOf(poly);
   const [x0, y0, x1, y1] = bbox(poly);
   const rng = createRng(seed);
@@ -569,6 +576,15 @@ export function samplePositions(poly: Vec2[], spacing: number, max: number, seed
       ];
       if (contains(shape, q)) pts.push(q);
     }
+  }
+  // Uniform strides through rows can alias into stripes at the instance cap.
+  // Stratify by sequence and vary the selected index within each stratum.
+  if (organic && pts.length > max) {
+    const stride = pts.length / max;
+    return Array.from(
+      { length: max },
+      (_, i) => pts[rng.int(Math.floor(i * stride), Math.floor((i + 1) * stride) - 1)]!,
+    );
   }
   if (pts.length <= max) return pts;
   const step = pts.length / max;
@@ -1144,6 +1160,10 @@ export function buildYard(
       plantAt(s, p, H(s), seed + i, info, undefined, rim);
     });
   }
+  const accents = project.planting.scatter
+    .filter((sc) => sc.id.startsWith('nocare.'))
+    .flatMap((sc) => sc.points);
+  let bunchBudget = Math.floor((q.triangleBudget * 0.38) / 70);
   const driftShapes = project.planting.drifts.map((d) => shapeOf(d.polygon));
   let undergrowth: ReturnType<typeof mulch> | undefined;
   for (const m of project.planting.matrix) {
@@ -1165,8 +1185,46 @@ export function buildYard(
       extrasUsed.push(`matrix:${m.id}`);
       continue;
     }
+    if (
+      m.id.startsWith('nocare.') &&
+      age === 'mature' &&
+      season === 'summer' &&
+      isCarpetSpecies(s)
+    ) {
+      group.add(pick(flatShape(m.polygon, 0.018, mulch('#455133')), info));
+      const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
+      const roots = samplePositions(
+        m.polygon,
+        spacing,
+        Math.min(bunchBudget, opts.maxPerMatrix ?? CARPET_MAX[q.name]),
+        seed,
+        true,
+      ).filter(
+        (pt) =>
+          !driftShapes.some((t) => contains(t, pt)) &&
+          !accents.some(([x, z]) => Math.hypot(x - pt[0], z - pt[1]) < spacing * 0.83),
+      );
+      if (roots.length) {
+        const bunches = summerBunches(s, roots, H(s), seed);
+        group.add(pick(bunches, info));
+        drawn += roots.length;
+        triangles += countTriangles(bunches);
+        carpets++;
+        bunchBudget -= roots.length;
+      }
+      continue;
+    }
     // Tint the existing ground mesh without another layer or draw.
     let ground = isCarpetSpecies(s) ? fieldGround(s) : soil;
+    if (
+      m.id.startsWith('nocare.') &&
+      age === 'mature' &&
+      season === 'summer' &&
+      !isCarpetSpecies(s)
+    ) {
+      const leaf = seasonLook(s, season).leaf;
+      if (leaf) ground = mulch(leaf);
+    }
     if (isCarpetSpecies(s) && age !== 'year1' && (season === 'summer' || season === 'september')) {
       const cover = age === 'year2' ? stock.year2.areaShare : 1;
       undergrowth ??= mulch(colours.bed, cover);
@@ -1186,9 +1244,13 @@ export function buildYard(
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
     if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season).litter) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
-      const points = samplePositions(m.polygon, spacing, CARPET_MAX[q.name], seed).filter(
-        (p) => !driftShapes.some((t) => contains(t, p)),
-      );
+      const points = samplePositions(
+        m.polygon,
+        spacing,
+        CARPET_MAX[q.name],
+        seed,
+        m.id.startsWith('nocare.'),
+      ).filter((p) => !driftShapes.some((t) => contains(t, p)));
       if (points.length) {
         patches.push({ id: m.id, polygon: m.polygon, species: s, points, exclude: driftShapes });
         continue;
@@ -1227,12 +1289,14 @@ export function buildYard(
     // A full bed of flowers or ferns otherwise gets a handful of specimens
     // spread across the whole yard. Keep explicit caller limits intact.
     const limit =
-      opts.maxPerMatrix ?? (m.id.includes('try-') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
+      opts.maxPerMatrix ??
+      (m.id.includes('try-') || m.id.startsWith('nocare.') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
     samplePositions(
       m.polygon,
       spacing,
       crowns || (s.id === 'wild-ginger' && !opts.maxPerMatrix) ? CARPET_MAX[q.name] : limit,
       seed,
+      m.id.startsWith('nocare.'),
     )
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));
@@ -1249,6 +1313,39 @@ export function buildYard(
     const s = sp(sc.speciesId);
     if (!s) continue;
     const info: PickInfo = { kind: 'plant', itemId: sc.id, speciesId: s.id };
+    // Prairie smoke flowers in spring. By July it carries silvery pink plumes
+    // (UW Extension, linked from the care profile), not another flush of bloom.
+    if (
+      sc.id.startsWith('nocare.') &&
+      s.id === 'prairie-smoke' &&
+      season === 'summer' &&
+      age === 'mature'
+    ) {
+      const points = sc.points.slice(0, q.maxPerItem);
+      const heads = new THREE.InstancedMesh(
+        new THREE.OctahedronGeometry(1),
+        new THREE.MeshBasicMaterial({ color: 0xf2c5be }),
+        points.length * 3,
+      );
+      heads.name = 'prairie-smoke:plumes';
+      points.forEach(([x, z], i) => {
+        for (let j = 0; j < 3; j++) {
+          const a = i * 2.4 + j * 2.094;
+          heads.setMatrixAt(
+            i * 3 + j,
+            new THREE.Matrix4()
+              .makeScale(0.034, 0.064, 0.034)
+              .setPosition(
+                x + 0.062 * Math.cos(a),
+                H(s) - 0.064 - j * 0.021,
+                z + 0.062 * Math.sin(a),
+              ),
+          );
+        }
+      });
+      group.add(pick(heads, info));
+      triangles += countTriangles(heads);
+    }
     sc.points
       .slice(0, habitFor(s.id) && !isWoody(s) ? CARPET_MAX[q.name] : q.maxPerItem)
       .forEach((p, i) => plantAt(s, p, H(s), hashString(sc.id) + i, info));

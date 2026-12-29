@@ -182,6 +182,10 @@ export function projectSummary(p: Project, report: ValidationReport, data: AiDat
   if (warn.length) lines.push(`Warnings: ${warn.map((w) => w.code).join(' | ')}`);
   const side = data.sideView?.(p);
   if (side) lines.push(side);
+  if (p.site.defaults.noCare)
+    lines.push(
+      'No mowing, weeding or watering: addBed then applyStyle or applyStarter with beds only. Use the local native cover selector. Ask for all four site details before planting. Allow watering and weeding for one or two seasons and occasional weeding later.',
+    );
   return lines.join('\n');
 }
 
@@ -554,6 +558,13 @@ export function parseReply(
           .map((e) => `${e.path || 'it'} ${e.message}`)
           .join('; ')}.`,
       );
+    if (
+      p.site.defaults.noCare &&
+      !['addBed', 'applyStyle', 'applyStarter', 'addNote'].includes(String(type))
+    ) {
+      out.errors.push('Use a bed and applyStyle or applyStarter for this care setting.');
+      return;
+    }
     out.commands.push(c as Command);
   });
   if (out.errors.length) return out;
