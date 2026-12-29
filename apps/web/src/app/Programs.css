@@ -67,3 +67,7 @@
 .programs .growers small {
   display: block;
 }
+
+.programs:has(> details[open]) .program-hint {
+  display: none;
+}

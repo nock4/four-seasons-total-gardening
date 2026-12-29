@@ -76,6 +76,13 @@ export const Cultivated = Obj({
       window: nullable,
       season: nullable,
       succession: nullable,
+      indoors: Type.Optional(
+        Obj({
+          weeksBeforeLastFrost: Type.Tuple([count, count]),
+          url: Type.String({ pattern: '^https://' }),
+          checked: Type.String({ pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }),
+        }),
+      ),
     }),
   ]),
   harvest: Type.Union([

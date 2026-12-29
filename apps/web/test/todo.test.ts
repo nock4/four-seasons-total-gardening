@@ -44,12 +44,12 @@ it('uses crop months without inferring native care or filling gaps', () => {
     now,
   );
   expect(list.missing).toEqual(['Unknown (not native)']);
-  expect(list.months.filter((m) => m.jobs.length).map((m) => m.month)).toEqual([5, 7, 8]);
+  expect(list.months.filter((m) => m.jobs.length).map((m) => m.month)).toEqual([3, 5, 7, 8]);
   const ics = todoIcs(list, p, now);
   expect(ics).toContain('Tomato (not native)');
-  expect(ics).toContain('After frost');
+  expect(ics).toContain('After last frost');
   expect(ics).not.toContain('Unknown');
-  expect(new ICAL.Component(ICAL.parse(ics)).getAllSubcomponents('vevent')).toHaveLength(3);
+  expect(new ICAL.Component(ICAL.parse(ics)).getAllSubcomponents('vevent')).toHaveLength(4);
 });
 
 it('uses recorded bloom and the planting calendar, not a blanket June bulb job', () => {
@@ -60,6 +60,8 @@ it('uses recorded bloom and the planting calendar, not a blanket June bulb job',
     todo(p, pack, [], now, date).months.flatMap((m) =>
       m.jobs.map((j) => ({ ...j, month: m.month })),
     );
+  expect(schedule('2026-05-01').filter((j) => j.detail.includes('Second summer'))).toHaveLength(2);
+  expect(schedule('2027-05-01').some((j) => j.detail.includes('Second summer'))).toBe(false);
   const jobs = schedule('2027-05-20');
   expect(jobs.filter((j) => j.title.includes('bulb')).map((j) => j.month)).toEqual([9]);
   expect(jobs.filter((j) => j.title.includes('new plants')).map((j) => j.month)).toEqual([
@@ -73,4 +75,28 @@ it('uses recorded bloom and the planting calendar, not a blanket June bulb job',
       .map((j) => j.month),
   ).toEqual([9]);
   expect(schedule('2025-05-01').some((j) => j.title.includes('new plants'))).toBe(false);
+});
+
+it('opens each sourced window once, including a still-open April window', () => {
+  const crops = [
+    'solanum-lycopersicum',
+    'capsicum-annuum',
+    'solanum-melongena',
+    'solanum-tuberosum',
+    'cucumis-sativus',
+  ].map((id) => cultivatedById.get(id)!);
+  const starts = (date: Date) =>
+    todo(newProject(), new Map(), crops, date).months.flatMap((m) =>
+      m.jobs
+        .filter((j) => j.title === 'Start indoors')
+        .map((j) => [m.month, j.plants[0], j.detail, j.refs[0]]),
+    );
+  const source = expect.stringContaining('extension.umaine.edu');
+  expect(starts(now)).toEqual([
+    [3, 'Pepper (not native)', 'Mar 6–Mar 20 (8–10 weeks before last frost)', source],
+    [3, 'Eggplant (not native)', 'Mar 13–Mar 20 (8–9 weeks before last frost)', source],
+    [3, 'Tomato (not native)', 'Mar 20–Apr 3 (6–8 weeks before last frost)', source],
+    [4, 'Cucumber (not native)', 'Apr 24–May 1 (2–3 weeks before last frost)', source],
+  ]);
+  expect(starts(new Date(2027, 3, 1))[0]?.slice(0, 2)).toEqual([4, 'Tomato (not native)']);
 });
