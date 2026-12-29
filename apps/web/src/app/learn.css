@@ -246,6 +246,9 @@
 }
 
 .lesson.offer .link {
+  max-width: none;
+  flex: 0 1 auto;
+  white-space: normal;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;

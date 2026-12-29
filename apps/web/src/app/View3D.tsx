@@ -1,3 +1,4 @@
+import { SeasonWalk } from './SeasonWalk';
 /** 3D view of the current project: orbit / walk, pick -> plant card + nudge, season/age. */
 import { downloadBlob } from './download';
 import { useStudySun } from './SunStudy';
@@ -338,6 +339,13 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
           >
             Save picture
           </button>
+        )}
+        {!preview && (
+          <SeasonWalk
+            viewer={viewer.current}
+            reduced={reduced}
+            disabled={busy || status !== 'ready'}
+          />
         )}
         <details class="v3-more">
           <summary>Details</summary>

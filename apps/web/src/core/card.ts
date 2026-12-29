@@ -181,8 +181,10 @@ export function textOn(hex: string): string {
   const r = (n >> 16) & 255;
   const g = (n >> 8) & 255;
   const b = n & 255;
-  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return lum > 0.6 ? '#2b2a26' : '#ffffff';
+  const linear = (v: number) => (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  const lum = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  if (lum >= 0.29) return '#2b2a26';
+  return lum > 0.18 ? '#000000' : '#ffffff';
 }
 
 export const AFFINITY: Record<string, string> = {
