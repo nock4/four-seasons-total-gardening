@@ -1,5 +1,15 @@
 # Four Seasons Total Gardening
 
+## You were given this link and asked to design a garden
+
+Ask only for missing details: yard width and depth with units, sun, soil and wetness, goals, plant budget in USD and county or ZIP only. Never ask for a street address. For a first sketch you can assume medium moisture if unknown. Say what you assumed. This is a Michigan pack, not a local survey.
+
+<!-- routes -->
+
+Send the gardener the exact link, picture, counts, estimated cost range, bloom months and plant source. Include cautions with their sources and checked dates. Unknown toxicity means not checked. Nothing is saved or applied by the agent. Only the gardener can save a preview as a new garden. A link contains the design. Never include private notes, names, photos or locations. Providers and browser history may retain URLs.
+
+## Working on an existing garden
+
 > Free, open-source browser app for designing native gardens (Michigan first), by hand or
 > by prompting AI. Every edit is a typed JSON command validated by one rules engine.
 
