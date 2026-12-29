@@ -643,7 +643,9 @@ export function buildYard(
     return o;
   };
 
-  const neutral = mat(colours.lot);
+  const neutral = mat(
+    site.defaults.noCare && !(opts.snow && season === 'winter') ? '#c5bba9' : colours.lot,
+  );
   const grain = createRng(417);
   const pixels = new Uint8Array(64 * 64 * 4);
   for (let i = 0; i < pixels.length; i += 4) {

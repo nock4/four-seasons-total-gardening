@@ -8,6 +8,16 @@
   max-height: 96dvh;
   margin: auto;
 }
+.try-style:has(.style-grid) {
+  height: auto;
+  max-height: 92dvh;
+}
+.try-style:has(.style-grid.compact) {
+  width: min(650px, 96vw);
+}
+.try-style .style-grid.compact {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
 .try-style[open] {
   display: flex;
   flex-direction: column;

@@ -124,6 +124,9 @@ export function TryStyle() {
   const ranked = useMemo(() => careStyles(p, ctx, scope), [p, scope]);
   const rank = (c: GardenStyle) => (ranked.includes(c.id) ? ranked.indexOf(c.id) : 100);
   const uncertain = !!p.site.defaults.noCare && incompleteSite(p.site.defaults);
+  const curated = uncertain || ranked.length > 0;
+  const suggested = (c: GardenStyle) =>
+    uncertain ? c.id === 'meadow' || c.id === 'mixed-planting' : ranked.includes(c.id);
   const proposal = useMemo(() => {
     if (!card || !styleAvailable(p, card)) return null;
     const plan = proposeStyle(p, ctx, card.id, scope, seed);
@@ -161,7 +164,10 @@ export function TryStyle() {
               value={family}
               onChange={(e) => filter(e.currentTarget.value)}
             >
-              <option value="">All styles</option>
+              <option value="">
+                {curated ? (uncertain ? 'Layouts' : 'Site matches') : 'All styles'}
+              </option>
+              {curated && <option value="other">Other styles</option>}
               {families.map((f) => (
                 <option key={f} value={f}>
                   {f}
@@ -200,10 +206,15 @@ export function TryStyle() {
       <Inclusion />
       <NoCare plan={project} />
       {!card ? (
-        <div class="style-grid">
+        <div class={curated && !family ? 'style-grid compact' : 'style-grid'}>
           {gardenStyles
-            .filter((c) => !family || c.family === family)
-            .filter((c) => !uncertain || family || c.id === 'meadow' || c.id === 'mixed-planting')
+            .filter((c) =>
+              !family
+                ? !curated || suggested(c)
+                : family === 'other'
+                  ? !suggested(c)
+                  : c.family === family,
+            )
             .sort((a, b) => rank(a) - rank(b) || Number(b.preview) - Number(a.preview))
             .map((c) => (
               <button
