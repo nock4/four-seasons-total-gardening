@@ -19,7 +19,7 @@ for (const width of [390, 1440])
     await click('Create garden');
     await click('Try a style');
     const modal = page.getByRole('dialog', { name: 'Try a style' });
-    const toggle = modal.getByLabel('Include non-native plants');
+    const toggle = modal.getByLabel('Include plants marked (not native)');
     await expect(toggle).not.toBeChecked();
     await page.getByTestId('try-kitchen-garden').click();
     await expect(modal.getByText('Tomato', { exact: true })).toHaveCount(0);
@@ -83,7 +83,7 @@ for (const width of [390, 1440])
     await expect(card.locator('details[open] a').first()).toBeVisible();
     await shot('card');
     await card.getByLabel('Close plant info').click();
-    await page.locator('.palette').getByLabel('Include non-native plants').uncheck();
+    await page.locator('.palette').getByLabel('Include plants marked (not native)').uncheck();
     await expect(row).toHaveCount(0);
     await page
       .locator('[title="Things to check in this plan"], [role=tab][aria-label^="Things to check"]')

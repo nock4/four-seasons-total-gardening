@@ -202,7 +202,7 @@ export function PrintSheet() {
               <KeyChip e={e} />
               <GardenName name={e.name} />
               {cultivatedById.has(e.id)
-                ? ' (non-native)'
+                ? ' (not native)'
                 : e.layer === 'matrix'
                   ? ' (ground layer)'
                   : e.layer === 'scatter'
@@ -225,7 +225,7 @@ export function PrintSheet() {
           return (
             crop && (
               <p>
-                {e.n}. {e.name} (non-native) × {e.buy} ·{' '}
+                {e.n}. {e.name} (not native) × {e.buy} ·{' '}
                 <a href={crop.sources[0]}>{new URL(crop.sources[0]!).hostname}</a>
               </p>
             )

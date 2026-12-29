@@ -49,7 +49,7 @@ test('starter: change area after failed fit, omit empty comparison and keep save
   const dialog = page.getByRole('dialog', { name: 'Try a style' });
   await expect(dialog.getByText(/doesn’t fit here/)).toBeVisible();
   await expect(dialog.getByLabel('Area')).toBeVisible();
-  await dialog.getByLabel('Include non-native plants').check();
+  await dialog.getByLabel('Include plants marked (not native)').check();
   await expect(dialog.getByText(/Native fruit only/)).toHaveCount(0);
   await dialog.getByText('Cancel').click();
   await page.getByRole('tab', { name: /Ask AI/ }).click();

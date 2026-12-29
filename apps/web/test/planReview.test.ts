@@ -56,7 +56,7 @@ for (const id of ['bad', 'showcase', 'prairie-garden', 'kitchen-garden'])
       expect(reviewPlan(session, ctx).findings).toEqual(findings);
     }
     if (id === 'kitchen-garden')
-      expect(findings.some((f) => f.sentence.includes('non-native'))).toBe(true);
+      expect(findings.some((f) => f.sentence.includes('(not native)'))).toBe(true);
     if (id === 'bad') {
       expect(findings[0]?.severity).toBe('warning');
       expect(JSON.stringify(findings)).not.toMatch(/widely spaced|Try repeating|Planting 1/);

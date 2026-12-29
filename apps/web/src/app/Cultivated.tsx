@@ -21,7 +21,7 @@ export function Inclusion() {
             setState({ plantId: null });
         }}
       />
-      Include non-native plants
+      Include plants marked (not native)
     </label>
   );
 }

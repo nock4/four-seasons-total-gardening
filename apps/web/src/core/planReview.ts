@@ -445,7 +445,7 @@ export function reviewPlan(
     add(
       'Fit',
       'note',
-      `These plants are non-native: ${ordinary.map((c) => c.commonName).join(', ')}.`,
+      `Plants (not native): ${ordinary.map((c) => c.commonName).join(', ')}.`,
       kitchen
         ? 'Check the growing conditions for each crop before planting.'
         : 'They don’t count toward native bloom coverage.',
@@ -480,7 +480,7 @@ export function reviewPlan(
       add(
         'Fit',
         'warning',
-        `Check ${mismatch.join(' and ')} for ${c.commonName} (non-native).`,
+        `Check ${mismatch.join(' and ')} for ${c.commonName} (not native).`,
         'At least one planting is outside its listed range.',
         [{ source: `${c.commonName} · growing conditions`, url: c.sources[0], checked }],
       );
@@ -491,8 +491,8 @@ export function reviewPlan(
     add(
       'Fit',
       warning ? 'warning' : 'note',
-      `${c.commonName} is non-native.`,
-      warning || 'Keep it if you meant to include non-native plants.',
+      `${c.commonName} (not native).`,
+      warning || 'Keep it if you meant to include plants marked (not native).',
       [...(risk.warningSources ?? []), ...risk.sources].map((url) => ({
         url,
         source: new URL(url).hostname,

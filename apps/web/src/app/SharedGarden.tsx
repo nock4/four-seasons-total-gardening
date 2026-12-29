@@ -1,4 +1,6 @@
-import { bounds } from '../core/geo';
+import { fitBounds } from './PlanCanvas';
+import { plantKey, type KeyEntry } from '../core/key';
+import { species, cultivatedById } from '@fstg/region-us-mi-se';
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { validate } from '@fstg/engine';
@@ -13,13 +15,15 @@ export async function showGarden(hash: string) {
   const root = document.getElementById('app')!;
   try {
     const project = await readGarden(hash);
+    const report = validate(project, ctx);
+    const entries = plantKey(project, report.totals, new Map(species.map((s) => [s.id, s])));
     const pic = picture(
-      { project, report: validate(project, ctx) },
+      { project, report },
       ctx,
-      { rect: bounds(project.site.lot) },
+      { rect: fitBounds(project, innerWidth >= 900 ? 'auto' : 'lot', true) },
       getState().units,
     );
-    render(<SharedGarden project={project} image={pic.image.data} />, root);
+    render(<SharedGarden entries={entries} project={project} image={pic.image.data} />, root);
   } catch {
     render(
       <main style={{ padding: 24 }}>
@@ -30,7 +34,15 @@ export async function showGarden(hash: string) {
     );
   }
 }
-function SharedGarden({ project, image }: { project: Project; image: string }) {
+function SharedGarden({
+  project,
+  image,
+  entries,
+}: {
+  entries: KeyEntry[];
+  project: Project;
+  image: string;
+}) {
   const [three, set] = useState(false),
     [saving, save] = useState(false),
     [error, fail] = useState(false);
@@ -52,7 +64,7 @@ function SharedGarden({ project, image }: { project: Project; image: string }) {
         style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: 14 }}
       >
         <strong style={{ marginRight: 'auto' }}>Shared garden · Read only</strong>
-        <div class="seg">
+        <div class="seg shared-view">
           <button aria-pressed={!three} onClick={() => set(false)}>
             Plan
           </button>
@@ -60,6 +72,34 @@ function SharedGarden({ project, image }: { project: Project; image: string }) {
             3D
           </button>
         </div>
+        {!three && entries.length > 0 && (
+          <details style={{ position: 'relative', zIndex: 2 }}>
+            <summary style={{ cursor: 'pointer', padding: 10 }}>
+              Plant key ({entries.length})
+            </summary>
+            <div
+              style={{
+                position: 'fixed',
+                right: 10,
+                background: '#fffdf5',
+                padding: 14,
+                maxHeight: '55dvh',
+                overflow: 'auto',
+                maxWidth: '90vw',
+              }}
+            >
+              {entries.map((e) => (
+                <div style={{ padding: 4 }}>
+                  <span
+                    style={{ background: e.colour, display: 'inline-block', width: 16, height: 16 }}
+                  />{' '}
+                  {e.name}
+                  {cultivatedById.has(e.id) ? ' (not native)' : ''}
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
         <button class="primary" disabled={saving} onClick={copy}>
           Make your own copy
         </button>
