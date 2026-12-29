@@ -268,7 +268,7 @@ export function TryStyle() {
               </button>
               <button
                 class="primary"
-                disabled={current}
+                disabled={current || !!(proposal.care && !proposal.care.chosen.length)}
                 onClick={() => {
                   if (run(proposal.commands, card.name)) {
                     // Keep the preview's age. Year three would immediately clear annual rows.

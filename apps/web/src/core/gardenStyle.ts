@@ -1133,7 +1133,7 @@ export function proposeStyle(
     return {
       commands: [...commands, ...plan.cmds],
       layout,
-      note: [card.name, ...plan.notes].join(' '),
+      note: [card.name + ' layout.', ...new Set(plan.notes)].join(' '),
       care: {
         checked: careChecked,
         chosen: chosen.map((id) => ({ id, ...careEvidence[id] })),

@@ -1167,6 +1167,15 @@ export function buildYard(
     }
     // Tint the existing ground mesh without another layer or draw.
     let ground = isCarpetSpecies(s) ? fieldGround(s) : soil;
+    if (
+      m.id.startsWith('nocare.') &&
+      age === 'mature' &&
+      season === 'summer' &&
+      !isCarpetSpecies(s)
+    ) {
+      const leaf = seasonLook(s, season).leaf;
+      if (leaf) ground = mulch(leaf);
+    }
     if (isCarpetSpecies(s) && age !== 'year1' && (season === 'summer' || season === 'september')) {
       const cover = age === 'year2' ? stock.year2.areaShare : 1;
       undergrowth ??= mulch(colours.bed, cover);
@@ -1227,7 +1236,8 @@ export function buildYard(
     // A full bed of flowers or ferns otherwise gets a handful of specimens
     // spread across the whole yard. Keep explicit caller limits intact.
     const limit =
-      opts.maxPerMatrix ?? (m.id.includes('try-') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
+      opts.maxPerMatrix ??
+      (m.id.includes('try-') || m.id.startsWith('nocare.') ? q.maxPerMatrix * 10 : q.maxPerMatrix);
     samplePositions(
       m.polygon,
       spacing,

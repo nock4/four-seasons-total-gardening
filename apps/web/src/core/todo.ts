@@ -93,8 +93,8 @@ export function todo(
         title: age < 12 ? 'Water new plants and pull weeds' : 'Check for weeds and dry soil',
         detail:
           age < 12
-            ? 'Water deeply if rain falls short. Pull weeds before they crowd the new plants.'
-            : 'Pull weeds as needed. Water only during drought.',
+            ? 'Year 1: Water deeply if the soil dries out. Pull weeds before they crowd the new plants.'
+            : 'Year 2: Pull weeds as needed. Water only during drought.',
         plants: [],
         refs: [
           sources['MSU planting'],

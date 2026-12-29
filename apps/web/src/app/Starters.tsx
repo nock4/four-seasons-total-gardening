@@ -184,8 +184,16 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
     <section aria-labelledby="starter-h" class="starter-detail">
       <h2 id="starter-h">{st.name}</h2>
       <CareSetting value={defaults} plan={view.project} onChange={change} />
-      <StarterImage st={st} />
-      <p>{st.summary}</p>
+      {defaults.noCare ? (
+        !view.project.planting.matrix.length && (
+          <p role="status">No verified cover fits this site and height limit.</p>
+        )
+      ) : (
+        <>
+          <StarterImage st={st} />
+          <p>{st.summary}</p>
+        </>
+      )}
       {st.id === 'prairie-matrix' && <Tip feature="showcase" />}
       <p class="small">
         <strong>Suits:</strong> {suitsText(st)}
@@ -244,7 +252,11 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
       )}
       <StarterSummary p={view.project} st={st} report={view.report} u={u} />
       <div class="row end sticky-go">
-        <button class="primary big" onClick={() => void open()}>
+        <button
+          class="primary big"
+          disabled={!!defaults.noCare && !view.project.planting.matrix.length}
+          onClick={() => void open()}
+        >
           Open this plan
         </button>
       </div>

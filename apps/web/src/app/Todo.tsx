@@ -1,3 +1,4 @@
+import { useState } from 'preact/hooks';
 import { todo, todoIcs } from '../core/todo';
 import { sources } from '../core/care';
 import { placedCrops, cropHazards } from './Cultivated';
@@ -9,13 +10,9 @@ export function Todo() {
   const p = useStore().session!.project;
   const now = new Date();
   const crops = placedCrops(p);
-  const list = todo(
-    p,
-    speciesById,
-    crops,
-    now,
-    localStorage.getItem(`fstg.record.${p.id}.date`) || '',
-  );
+  const keyDate = `fstg.record.${p.id}.date`;
+  const [date, change] = useState(localStorage.getItem(keyDate) || '');
+  const list = todo(p, speciesById, crops, now, date);
   const groups = new Map<string, { name: string; urls: string[]; date: string }[]>();
   for (const c of crops)
     for (const h of cropHazards(c)) {
@@ -27,7 +24,14 @@ export function Todo() {
   const rows: ((typeof list.months)[number] & { end?: string })[] = [];
   for (const m of list.months) {
     const prev = rows.at(-1);
-    if (!m.jobs.length && prev && !prev.jobs.length) prev.end = m.name.slice(0, 3);
+    if (
+      prev &&
+      ((!m.jobs.length && !prev.jobs.length) ||
+        (p.site.defaults.noCare &&
+          prev.year === m.year &&
+          JSON.stringify(prev.jobs) === JSON.stringify(m.jobs)))
+    )
+      prev.end = m.name.slice(0, 3);
     else rows.push({ ...m });
   }
   const active = list.months.some((m) => m.jobs.length);
@@ -50,6 +54,19 @@ export function Todo() {
         )}
       </div>
       <h1>To do · {p.name}</h1>
+      {p.site.defaults.noCare && (
+        <label>
+          Planting date{' '}
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => {
+              change(e.currentTarget.value);
+              localStorage.setItem(keyDate, e.currentTarget.value);
+            }}
+          />
+        </label>
+      )}
       {!active && !list.missing.length && (
         <p>
           {p.site.defaults.noCare && p.planting.matrix.length

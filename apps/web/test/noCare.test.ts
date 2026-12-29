@@ -1,3 +1,4 @@
+import { todo } from '../src/core/todo';
 import { it, expect } from 'vitest';
 import {
   contextFromPack,
@@ -73,4 +74,28 @@ it('leaves a wet sand island open rather than crossing zones', () => {
   expect(compute(r.project, ctx).matrix.reduce((a, b) => a + b.area, 0)).toBeCloseTo(
     area(shapeOf(p.site.lot)) - 1,
   );
+});
+
+it('schedules only the first two years for native cover', () => {
+  const p = newProject({ name: 'Care' });
+  p.site.defaults = {
+    noCare: true,
+    sunHours: 7,
+    texture: 'sand',
+    moisture: 'dry',
+    drainage: 'well',
+  };
+  const r = executeAll(p, planNoCare(p, ctx, []).cmds, ctx);
+  if (!r.ok) throw Error(r.error);
+  const jobs = (year: number) =>
+    todo(
+      r.project,
+      new Map(species.map((s) => [s.id, s])),
+      [],
+      new Date(year, 4, 1),
+      '2026-05-01',
+    ).months.flatMap((m) => m.jobs);
+  expect(jobs(2026).length).toBeGreaterThan(0);
+  expect(jobs(2027).length).toBeGreaterThan(0);
+  expect(jobs(2028)).toEqual([]);
 });

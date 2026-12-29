@@ -133,7 +133,10 @@ export function CareSetting({
               Leave stems standing.
             </p>
           ) : (
-            <p>Applies to new plans, not existing plants. Open ground replaces lawn.</p>
+            <p>
+              Applies to new plans, not existing plants. Native cover replaces lawn across the
+              garden.
+            </p>
           )}
           <details>
             <summary>Left out: not enough data</summary>
