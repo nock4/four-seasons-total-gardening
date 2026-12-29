@@ -113,6 +113,7 @@ export interface AiPreview {
   plan?: import('@fstg/engine').PlanSession;
   rhythmBed?: string;
   winterAccent?: boolean;
+  reviewFix?: boolean;
   neighbour?: boolean;
   swapSafety?: string;
   project: Project;

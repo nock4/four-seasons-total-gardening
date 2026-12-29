@@ -86,6 +86,7 @@ test('garden, review, render, proposal and caller-held planning replay', async (
   expect(cost).toMatchObject({ high: expect.any(Number) });
   expect((cost as { high: number }).high).toBeLessThanOrEqual(100);
   expect((await invoke('get_checks', { garden })).safety).toEqual(safety);
+  expect((await invoke('review_plan', { garden: link })).findings).toBeTruthy();
   expect((await invoke('get_design_review', { garden: link })).review).toBeTruthy();
   expect((await invoke('render_plan', { garden })).svg).toMatch(/^<svg/);
   const { session } = await invoke('start_plan_session', { garden: link, goal: 'Rest' });

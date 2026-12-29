@@ -1,3 +1,4 @@
+import { reviewPlan } from '../core/planReview';
 import { cultivatedById } from '@fstg/region-us-mi-se';
 import { programInput, listPrograms } from '../core/programs';
 import { proposeStyle } from '../core/gardenStyle';
@@ -146,6 +147,9 @@ const definitions = {
     'Review signs of care, street heights and selected city guidance. Example: {}',
   ],
   get_observations: ['Read dated garden marks by group. No photos or free text. Example: {}'],
+  review_plan: [
+    'Review Wildlife, Looks and Fit. Offer one proposal through propose_changes for approval. Example: {}',
+  ],
   get_design_review: [
     'Check recorded bloom gaps, colour masses, layers and empty space. Example: {}',
   ],
@@ -481,6 +485,8 @@ export function createAgent(host: Host) {
         return neighbourCheck(project, host.data.ctx);
       case 'get_observations':
         return { observations: agentObservations(s.project) };
+      case 'review_plan':
+        return reviewPlan(s, host.data.ctx);
       case 'get_design_review':
         return designReview(s, host.data.ctx);
       case 'get_plan_image': {
