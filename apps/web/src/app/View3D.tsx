@@ -71,6 +71,16 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
   const viewer = useRef<Viewer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'nogl' | 'error'>('loading');
   const [mode, setMode] = useState<CamMode>('orbit');
+  const [reduced, reduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      reduce(motion.matches);
+      if (motion.matches) setMode((current) => (current === 'showcase' ? 'orbit' : current));
+    };
+    motion.addEventListener('change', sync);
+    return () => motion.removeEventListener('change', sync);
+  }, []);
   const [saving, setSaving] = useState(false);
   const [scenery, setScenery] = useState(true);
   const [snow, setSnow] = useState(false);
@@ -210,7 +220,12 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
 
   return (
     <div class={`view3d mode-${mode}`} data-testid="view3d">
-      <canvas ref={canvasRef} class="v3-canvas" aria-label="3D view of your garden" />
+      <canvas
+        ref={canvasRef}
+        class="v3-canvas"
+        role="img"
+        aria-label={`3D view of your garden: ${project.name}. ${SEASON_LABEL[look.season]}, ${AGE_LABEL[look.age]}. Beds: ${project.planting.beds.length}. Existing trees: ${project.site.existingTrees.length}. Paths: ${project.planting.paths.length + project.objects.filter((o) => o.typeId.endsWith('-path') || o.typeId === 'stepping-stones').length}.`}
+      />
       {(status === 'loading' || busy) && (
         <div class="v3-busy" role="status">
           Growing plants…
@@ -227,7 +242,8 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
         <button role="radio" aria-checked={mode === 'walk'} onClick={() => setMode('walk')}>
           Walk
         </button>
-        {project.id === 'demo-prairie' &&
+        {!reduced &&
+          project.id === 'demo-prairie' &&
           project.site.hardscape.some((p) => p.id === 'meadow' && p.polygon.length === 50) && (
             <button
               role="radio"

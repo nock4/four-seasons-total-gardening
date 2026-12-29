@@ -143,6 +143,18 @@ button.link.big {
   font-family: var(--serif);
   font-size: 1.1rem;
 }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.menu-wrap .menu button:focus-visible {
+  outline-offset: -4px;
+}
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;

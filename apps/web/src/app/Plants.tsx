@@ -669,7 +669,7 @@ export function InfoCard() {
   const cites = Object.entries(s.fieldCitations ?? {});
   return (
     <div class="modal-back" onClick={(e) => e.target === e.currentTarget && close()}>
-      <article
+      <div
         class="infocard packet"
         role="dialog"
         aria-modal="true"
@@ -1090,7 +1090,7 @@ export function InfoCard() {
             Use this plant
           </button>
         </footer>
-      </article>
+      </div>
     </div>
   );
 }
