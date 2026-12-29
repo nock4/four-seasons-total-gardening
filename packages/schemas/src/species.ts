@@ -14,6 +14,41 @@ import {
   schemaHeader,
 } from './common';
 
+const wildlifeSource = {
+  source: Type.String({ minLength: 1 }),
+  url: Type.String({ format: 'uri', pattern: '^https://' }),
+  checked: Type.String({ format: 'date' }),
+  reviewer: Type.Literal('vivi-auto'),
+};
+export const WildlifeEvidence = Obj(
+  {
+    keystone: Type.Optional(
+      Obj({
+        ...wildlifeSource,
+        ecoregion: Type.String({ minLength: 1 }),
+        genus: Type.String({ pattern: '^[A-Z][a-z]+$' }),
+        lepidoptera: Type.Optional(
+          Obj({ count: Type.Integer({ minimum: 1 }), scope: Type.Literal('genus count') }),
+        ),
+        specialistBees: Type.Optional(Type.Literal(true)),
+      }),
+    ),
+    caterpillarHost: Type.Optional(Obj(wildlifeSource)),
+    birdFood: Type.Optional(
+      Obj({
+        ...wildlifeSource,
+        food: Type.Union([Type.Literal('fruit'), Type.Literal('seed')]),
+        seasons: Type.Array(Type.Union([Type.Literal('fall'), Type.Literal('winter')]), {
+          minItems: 1,
+          uniqueItems: true,
+        }),
+      }),
+    ),
+  },
+  { minProperties: 1 },
+);
+export type WildlifeEvidence = Static<typeof WildlifeEvidence>;
+
 export const NativityStatus = Type.Union([
   Type.Literal('region-native'),
   Type.Literal('us-native'),
@@ -226,6 +261,7 @@ export const Species = Obj(
       fruit: Type.Optional(Obj({ name: Type.String(), colour: HexColour })),
       src: Src,
     }),
+    wildlifeEvidence: Type.Optional(WildlifeEvidence),
     wildlife: Obj({
       pollinators: Level3,
       birds: Level3,

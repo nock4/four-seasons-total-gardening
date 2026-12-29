@@ -865,6 +865,163 @@
         }
       }
     },
+    "wildlifeEvidence": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "keystone": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "source",
+            "url",
+            "checked",
+            "reviewer",
+            "ecoregion",
+            "genus"
+          ],
+          "properties": {
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "pattern": "^https://",
+              "type": "string"
+            },
+            "checked": {
+              "format": "date",
+              "type": "string"
+            },
+            "reviewer": {
+              "const": "vivi-auto",
+              "type": "string"
+            },
+            "ecoregion": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "genus": {
+              "pattern": "^[A-Z][a-z]+$",
+              "type": "string"
+            },
+            "lepidoptera": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "count",
+                "scope"
+              ],
+              "properties": {
+                "count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "scope": {
+                  "const": "genus count",
+                  "type": "string"
+                }
+              }
+            },
+            "specialistBees": {
+              "const": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "caterpillarHost": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "source",
+            "url",
+            "checked",
+            "reviewer"
+          ],
+          "properties": {
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "pattern": "^https://",
+              "type": "string"
+            },
+            "checked": {
+              "format": "date",
+              "type": "string"
+            },
+            "reviewer": {
+              "const": "vivi-auto",
+              "type": "string"
+            }
+          }
+        },
+        "birdFood": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "source",
+            "url",
+            "checked",
+            "reviewer",
+            "food",
+            "seasons"
+          ],
+          "properties": {
+            "source": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "pattern": "^https://",
+              "type": "string"
+            },
+            "checked": {
+              "format": "date",
+              "type": "string"
+            },
+            "reviewer": {
+              "const": "vivi-auto",
+              "type": "string"
+            },
+            "food": {
+              "anyOf": [
+                {
+                  "const": "fruit",
+                  "type": "string"
+                },
+                {
+                  "const": "seed",
+                  "type": "string"
+                }
+              ]
+            },
+            "seasons": {
+              "minItems": 1,
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "const": "fall",
+                    "type": "string"
+                  },
+                  {
+                    "const": "winter",
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "wildlife": {
       "additionalProperties": false,
       "type": "object",
