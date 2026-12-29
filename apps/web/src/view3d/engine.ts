@@ -83,6 +83,7 @@ function grow(poly: Vec2[], d: number): Vec2[] {
 }
 
 export interface ViewerOptions {
+  offline?: boolean;
   fitRows?: boolean;
   species: Species[];
   objectTypes: ObjectType[];
@@ -192,6 +193,8 @@ export class Viewer {
     this.camera.rotation.order = 'YXZ';
     this.applyQuality();
     this.placeSun();
+    this.resizeObs = new ResizeObserver(() => this.resize());
+    if (opts.offline) return;
     this.reduced.addEventListener('change', this.motionChange);
     canvas.addEventListener('wheel', this.wake);
     canvas.addEventListener('pointerdown', this.onDown);
@@ -201,7 +204,6 @@ export class Viewer {
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('keyup', this.onKeyUp);
     window.addEventListener('blur', this.onBlur);
-    this.resizeObs = new ResizeObserver(() => this.resize());
     this.resizeObs.observe(canvas.parentElement ?? canvas);
     this.resize();
     this.renderer.setAnimationLoop(this.frame);
@@ -382,7 +384,7 @@ export class Viewer {
     disposeOwned(this.hedge);
     if (this.yard) disposeOwned(this.yard);
     this.renderer.dispose();
-    delete (window as unknown as { __fstg3d?: unknown }).__fstg3d;
+    if (!this.opts.offline) delete (window as unknown as { __fstg3d?: unknown }).__fstg3d;
   }
 
   // ---------- building ----------
@@ -784,6 +786,59 @@ export class Viewer {
     while (this.frameTimes.length && now - this.frameTimes[0]! > 2000) this.frameTimes.shift();
   };
 
+  async record(
+    height: number,
+    signal: AbortSignal,
+    progress: (percent: number) => void,
+    seconds = 24,
+  ) {
+    const project = this.project;
+    if (!project) throw new Error('No garden');
+    const [{ film }, { seasonRoute }] = await Promise.all([import('./film'), import('./route')]);
+    signal.throwIfAborted();
+    const pose = seasonRoute(project, this.opts.objectTypes);
+    const canvas = document.createElement('canvas');
+    const shot = new Viewer(
+      canvas,
+      { ...this.look },
+      { ...this.opts, offline: true, onBuilt: undefined },
+    );
+    try {
+      this.renderer.setAnimationLoop(null);
+      shot.project = project;
+      shot.golden = this.golden;
+      shot.renderer.setPixelRatio(1);
+      shot.renderer.setSize(1080, height, false);
+      shot.camera.aspect = 1080 / height;
+      shot.camera.fov = height === 1080 ? 62 : 78;
+      shot.camera.updateProjectionMatrix();
+      return await film(
+        canvas,
+        async (season) => {
+          shot.look.season = season;
+          shot.look.snow = season === 'winter';
+          await shot.rebuild();
+        },
+        (t) => {
+          if (shot.renderer.getContext().isContextLost()) throw new Error('Lost WebGL context');
+          const { eye, aim } = pose(t);
+          shot.camera.position.copy(eye);
+          shot.camera.lookAt(aim);
+          shot.sky.position.copy(eye);
+          shot.breeze.value = t * seconds;
+          updatePlants(shot.yard!, shot.camera);
+          shot.renderer.render(shot.scene, shot.camera);
+        },
+        signal,
+        progress,
+        seconds,
+      );
+    } finally {
+      if (!this.disposed) this.renderer.setAnimationLoop(this.frame);
+      shot.dispose();
+      shot.renderer.forceContextLoss();
+    }
+  }
   walkPicture() {
     if (this.mode !== 'walk' || !this.yard || this.disposed) throw new Error('Walk unavailable');
     this.applyWalkCamera();
@@ -859,6 +914,7 @@ export class Viewer {
         });
         return out;
       },
+      clip: () => this.record(1080, new AbortController().signal, () => {}, 1),
       fps: () => this.fps(),
       mode: () => this.mode,
       camera: () => ({

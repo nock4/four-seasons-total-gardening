@@ -4195,3 +4195,31 @@ table,
     margin-left: -122px;
   }
 }
+
+.season-film {
+  width: min(360px, 92vw);
+  font: 16px/1.45 var(--sans);
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--line-strong);
+  padding: 20px;
+  border-radius: 10px;
+}
+.season-film::backdrop {
+  background: #28241e77;
+}
+.season-film h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.season-film progress,
+.season-film select {
+  width: 100%;
+  accent-color: var(--moss);
+}
+.season-film > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
