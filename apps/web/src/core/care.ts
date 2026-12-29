@@ -220,8 +220,7 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
     add(4, {
       kind: 'cutback',
       title: 'Cut grasses to 4–6 in',
-      detail:
-        'Early in spring, before new green shows, cut last year’s grass and tall sedge clumps to 4–6 in.',
+      detail: 'Early in spring, before new green shows, cut last year’s clumps to 4–6 in.',
       plants: names(cut.grasses),
     });
   if (cut.tidy.length)
@@ -229,7 +228,10 @@ export function carePlan(plants: Species[], opts: { roadSalt?: boolean } = {}): 
       kind: 'cutback',
       title: 'Tidy only: remove dead leaves',
       detail:
-        'Don’t cut these down: they are low, leafy or about to bloom. Pull off brown leaves by hand, and comb dead blades out of sedges with your fingers.',
+        'Don’t cut these down: they are low, leafy or about to bloom. Pull off brown leaves by hand.' +
+        (cut.tidy.some((s) => /sedge/i.test(s.commonName))
+          ? ' Comb dead blades out of sedges with your fingers.'
+          : ''),
       plants: names(cut.tidy),
     });
   if (ferns.length)
