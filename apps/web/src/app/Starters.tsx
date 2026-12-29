@@ -1,3 +1,4 @@
+import { CareSetting } from './NoCare';
 /**
  * Starter plans: the "Start from a plan" screen, the plan summary shown in Totals and on the
  * print sheet, and the "Goes well with" list on plant cards. Every change runs as a command.
@@ -93,8 +94,16 @@ function StarterImage({ st }: { st: Starter }) {
 const CAPS = [0.4572, 0.6096, 0.762, 0.9144];
 
 /** Plan + report for a starter at a size and height limit (computed on the device). */
-function preview(st: Starter, w: number, d: number, cap: number | undefined, carGaps = true) {
+function preview(
+  st: Starter,
+  w: number,
+  d: number,
+  cap: number | undefined,
+  carGaps = true,
+  defaults?: Project['site']['defaults'],
+) {
   const o = openStarter(st, ctx, { width: w, depth: d, carGaps }, { id: `preview-${st.id}` });
+  if (defaults) o.site.site.defaults = defaults;
   const cmd = { ...o.planting[0]!, ...(cap !== undefined ? { maxHeight: cap } : {}) };
   const r = executeAll(o.site, [cmd] as typeof o.planting, ctx);
   return { o, cmd, project: r.project, report: r.report };
@@ -156,12 +165,14 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
   const dm = parseLen(d, u) ?? st.bed.depth;
   const size = clampSize(st, { width: wm, depth: dm });
   const [gaps, setGaps] = useState(true);
+  const [defaults, change] = useState<Project['site']['defaults']>({ ...st.site });
   const view = useMemo(
-    () => preview(st, size.w, size.d, cap, gaps),
-    [st, size.w, size.d, cap, gaps],
+    () => preview(st, size.w, size.d, cap, gaps, defaults),
+    [st, size.w, size.d, cap, gaps, defaults],
   );
   const open = async () => {
     const o = openStarter(st, ctx, { width: size.w, depth: size.d, carGaps: gaps });
+    o.site.site.defaults = defaults;
     await saveProject(o.site);
     openProject(o.site);
     const cmd = { ...o.planting[0]!, ...(cap !== undefined ? { maxHeight: cap } : {}) };
@@ -172,6 +183,7 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
   return (
     <section aria-labelledby="starter-h" class="starter-detail">
       <h2 id="starter-h">{st.name}</h2>
+      <CareSetting value={defaults} plan={view.project} onChange={change} />
       <StarterImage st={st} />
       <p>{st.summary}</p>
       {st.id === 'prairie-matrix' && <Tip feature="showcase" />}

@@ -50,7 +50,13 @@ export function Todo() {
         )}
       </div>
       <h1>To do · {p.name}</h1>
-      {!active && !list.missing.length && <p>Add plants to your plan to see their monthly jobs.</p>}
+      {!active && !list.missing.length && (
+        <p>
+          {p.site.defaults.noCare && p.planting.matrix.length
+            ? 'No routine care scheduled. Leave stems standing.'
+            : 'Add plants to your plan to see their monthly jobs.'}
+        </p>
+      )}
       {active &&
         rows.map((m) => (
           <section data-month={m.month}>

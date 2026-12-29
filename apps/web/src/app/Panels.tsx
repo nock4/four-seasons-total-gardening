@@ -1,3 +1,4 @@
+import { NoCare } from './NoCare';
 import { Warnings, placedCrops } from './Cultivated';
 import { usePhaseFilter } from './Phases';
 import { purchases } from '../core/phases';
@@ -540,6 +541,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   return (
     <section class="totals" aria-label="Totals">
       <StarterPanel />
+      <NoCare />
       <ProgramsPanel />
       <button onClick={() => setState({ dialog: 'phases' })}>Phase it</button>
 

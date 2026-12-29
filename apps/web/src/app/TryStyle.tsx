@@ -1,3 +1,4 @@
+import { NoCare } from './NoCare';
 import { Inclusion, placedCrops, Warnings } from './Cultivated';
 import { useMemo, useRef, useState, useLayoutEffect } from 'preact/hooks';
 import { gardenStyles } from '@fstg/region-us-mi-se';
@@ -194,6 +195,7 @@ export function TryStyle() {
         <button onClick={close}>Cancel</button>
       </header>
       <Inclusion />
+      <NoCare plan={project} />
       {!card ? (
         <div class="style-grid">
           {gardenStyles

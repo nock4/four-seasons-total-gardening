@@ -3,6 +3,10 @@ import cropMap from './cultivatedStyles.json';
 const cropRoles: Record<string, string[]> = cropMap;
 import {
   area,
+  executeAll,
+  planNoCare,
+  careEvidence,
+  careChecked,
   conditionsAt,
   fitsHere,
   soilOk,
@@ -551,7 +555,13 @@ function obstacles(p: Project, ctx: EngineContext, scope: string) {
     ...s.existingTrees.map((t) => disk(t.at, Math.max(0.8, t.crownDiameter / 2))),
     ...p.objects.map((o) => shapeOf(objectFootprint(o, ctx.objects?.[o.typeId]))),
     ...g.paths.map((q) => bufferLine(q.line, q.width / 2)),
-    ...[...g.beds, ...g.rainGardens, ...g.drifts, ...g.matrix, ...g.lawn]
+    ...[
+      ...g.beds,
+      ...g.rainGardens,
+      ...g.drifts,
+      ...g.matrix,
+      ...(p.site.defaults.noCare ? [] : g.lawn),
+    ]
       .filter((b) => b.id !== scope)
       .map((b) => shapeOf(b.polygon)),
     ...[...g.plants, ...g.woody].map((t) =>
@@ -1069,6 +1079,11 @@ export function proposeStyle(
   const layout = outline(p, ctx, card, scope, seed);
   if (!layout) return null;
   const { beds, paths, selected, kept, features } = layout;
+  if (p.site.defaults.noCare) {
+    layout.crowns = [];
+    layout.clips = [];
+    for (const path of paths) if (path.kind === 'mown') path.kind = 'mulch';
+  }
   const commands: Command[] = features.map((object) => ({ type: 'placeObject', object }));
   if (selected) commands.push({ type: 'removeItem', id: selected.id });
   for (const bed of beds) commands.push({ type: 'addBed', bed });
@@ -1102,6 +1117,31 @@ export function proposeStyle(
         },
       });
     }
+  if (p.site.defaults.noCare) {
+    const built = executeAll(p, commands, ctx);
+    if (!built.ok) return null;
+    const plan = planNoCare(
+      built.project,
+      ctx,
+      beds.map((b) => b.id),
+    );
+    const chosen = plan.cmds.flatMap((c) =>
+      c.type === 'fillMatrix' || c.type === 'scatter'
+        ? [c.type === 'fillMatrix' ? c.fill.speciesId : c.speciesId]
+        : [],
+    );
+    return {
+      commands: [...commands, ...plan.cmds],
+      layout,
+      note: [card.name, ...plan.notes].join(' '),
+      care: {
+        checked: careChecked,
+        chosen: chosen.map((id) => ({ id, ...careEvidence[id] })),
+        missingData: Object.keys(ctx.species).filter((id) => !Object.hasOwn(careEvidence, id)),
+        notSelected: Object.keys(careEvidence).filter((id) => !chosen.includes(id)),
+      },
+    };
+  }
   const shade = id === 'shade-garden' || id === 'woodland';
   // Keep the native understory even when the optional ornamental palette is on.
   // Single-species ornamental drifts are sampled as isolated specimens in 3D.

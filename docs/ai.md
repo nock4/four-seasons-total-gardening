@@ -174,3 +174,7 @@ For a single feature, choose Show me in Learn. Never edit a personal garden to t
 ## Try a style
 
 Use `preview_style` with `styleId`, `scope` (a bed ID or `yard` for open ground) and a nonnegative integer `seed`. Start at 1. The remote tool also needs `garden`. The browser asks for approval; file and remote previews do not save changes. Use the same style and seed in the editor to compare before applying. Reference-only styles cannot generate a plan. The catalogue in `/agents/commands.md` describes design targets, not measured site conditions.
+
+## No mowing, weeding or watering
+
+Ask about direct sun, soil texture, drainage and usual moisture first. Leave unknowns unset. Use `preview_style` with `{"styleId":"cottage-garden","scope":"yard","seed":42,"noCare":true}`. The local selector uses `site.defaults` and mapped zones. `care.chosen` gives reasons and sources, `missingData` lacks reviewed evidence and `notSelected` did not win a site or layer match. Check the note for uncovered ground. The preview replaces lawn across the lot. Keep existing plants separate. Ask for approval. Water and weed as needed for the first one or two seasons; never promise a weed-free garden.

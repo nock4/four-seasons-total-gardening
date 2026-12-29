@@ -1,3 +1,4 @@
+import { NoCare } from './NoCare';
 /**
  * "Ask an AI": copy a bounded question into any chat AI, paste the reply back, check it,
  * preview the changes on the plan, then apply them as one undoable step (or reject).
@@ -231,6 +232,7 @@ export function AskAI() {
   return (
     <section class="ask-ai" aria-label="Ask an AI">
       <h2 class="sr-only">Ask an AI</h2>
+      <NoCare />
       {import.meta.env.REMOTE_MCP_URL && (
         <button class="ghost connector-link" onClick={() => setState({ dialog: 'connector' })}>
           Use it inside Claude or ChatGPT

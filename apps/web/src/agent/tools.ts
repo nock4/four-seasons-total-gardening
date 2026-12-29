@@ -211,6 +211,7 @@ const definitions = {
       {
         styleId: { type: 'string', enum: gardenStyles.filter((c) => c.preview).map((c) => c.id) },
         scope: { type: 'string' },
+        noCare: { type: 'boolean' },
         seed: { type: 'integer', minimum: 0 },
       },
       ['styleId', 'scope', 'seed'],
@@ -550,7 +551,20 @@ export function createAgent(host: Host) {
         const { styleId, scope, seed } = input as Record<string, unknown>;
         if (typeof styleId !== 'string' || typeof scope !== 'string' || typeof seed !== 'number')
           return invalid;
-        const plan = proposeStyle(project, host.data.ctx, styleId, scope, seed);
+        const opt = (input as Record<string, unknown>).noCare === true;
+        const base = opt
+          ? {
+              ...project,
+              site: { ...project.site, defaults: { ...project.site.defaults, noCare: true } },
+            }
+          : project;
+        const plan = proposeStyle(base, host.data.ctx, styleId, scope, seed);
+        if (opt && plan)
+          plan.commands.unshift({
+            type: 'setSiteFact',
+            fact: 'defaults',
+            value: base.site.defaults,
+          });
         if (!plan) return invalid;
         const after = previewCommands(project, plan.commands, host.data.ctx);
         if (!after) return invalid;
@@ -565,7 +579,7 @@ export function createAgent(host: Host) {
           },
           signal,
         );
-        return { status: decision ? 'preview' : 'unavailable', note: plan.note };
+        return { status: decision ? 'preview' : 'unavailable', note: plan.note, care: plan.care };
       }
       case 'make_proposal_link':
       case 'propose_changes': {

@@ -484,11 +484,12 @@ export async function invoke(
   const { garden, ...input } = a;
   if (name === 'preview_style') {
     const base = await read(garden);
+    if (a.noCare === true) base.site.defaults.noCare = true;
     const plan = proposeStyle(base, ctx, String(a.styleId), String(a.scope), Number(a.seed));
     if (!plan) throw Error('No room for this style.');
     const after = previewCommands(base, plan.commands, ctx);
     if (!after) throw Error('Cannot preview style.');
-    return { note: plan.note, ...summary(after), ...draw(after) };
+    return { note: plan.note, care: plan.care, ...summary(after), ...draw(after) };
   }
   if (['get_checks', 'get_design_review', 'render_plan'].includes(name)) {
     const s = openSession(await read(garden), ctx);

@@ -75,6 +75,36 @@ export function todo(
   const start = calendarStart(p, date, now);
   const year = Number(start.slice(0, 4)),
     planted = Number(start.slice(5, 7));
+  if (
+    p.site.defaults.noCare &&
+    p.planting.matrix.some((m) => m.id.startsWith('nocare.')) &&
+    [
+      ...p.planting.matrix,
+      ...p.planting.drifts,
+      ...p.planting.woody,
+      ...p.planting.scatter,
+      ...p.planting.plants,
+    ].every((i) => i.id.startsWith('nocare.'))
+  ) {
+    for (const m of months) {
+      const age = (m.year - year) * 12 + m.month - planted;
+      if (age < 0 || age >= 24 || m.month < 4 || m.month > 10) continue;
+      m.jobs.push({
+        title: age < 12 ? 'Water new plants and pull weeds' : 'Check for weeds and dry soil',
+        detail:
+          age < 12
+            ? 'Water deeply if rain falls short. Pull weeds before they crowd the new plants.'
+            : 'Pull weeds as needed. Water only during drought.',
+        plants: [],
+        refs: [
+          sources['MSU planting'],
+          'https://arboretum.wisc.edu/content/uploads/2015/04/RGS-5-1_Rain-Garden-Maintenance.pdf',
+        ],
+        msu: sources['MSU planting'],
+      });
+    }
+    return { months, missing };
+  }
   let weedNote = false;
   for (const { month, jobs, year: jobYear } of months) {
     const season = SEASONS.find((x) => x.months.includes(month))!;
