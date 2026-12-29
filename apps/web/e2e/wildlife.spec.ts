@@ -27,6 +27,7 @@ test('regional wildlife links and garden totals', async ({ page }, info) => {
   await k.uncheck();
   await filters.click();
   for (const [name, match] of [
+    ['asclepias syriaca', 'Monarch caterpillars'],
     ['acer rubrum', '238 caterpillar'],
     ['rudbeckia hirta', 'Specialist bees'],
     ['carex pensylvanica', 'Caterpillars feed'],
@@ -41,7 +42,10 @@ test('regional wildlife links and garden totals', async ({ page }, info) => {
     if (match) {
       await expect(w).toContainText(match);
       await expect(w.getByRole('link').first()).toHaveAttribute('href', /^https:/);
-    } else await expect(w).toHaveCount(0);
+    } else await expect(w).toContainText('Not checked yet');
+    if (name === 'acer rubrum')
+      await expect(page.getByTestId('toxic-row')).toContainText('Wilted leaves toxic to horses');
+    if (name === 'rudbeckia hirta') await expect(w).not.toContainText('Caterpillars feed');
     await shot(name.split(' ')[0]!, match ? w : page.getByTestId('toxic-row'));
     await page.getByLabel('Close plant info').click();
   }

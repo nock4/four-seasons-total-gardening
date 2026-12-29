@@ -76,6 +76,8 @@ const birds = new Map<string, WildlifeEvidence['birdFood']>([
 ]);
 export function withWildlife(s: Species): Species {
   if (!s.nativity.regionNative) return s;
+  if (s.commonName === 'Blackeyed Susan')
+    s = { ...s, commonName: 'Black-eyed Susan', synonyms: [...s.synonyms, s.commonName] };
   const name = s.scientificName;
   const genus = name.split(' ')[0]!;
   const count = counts.get(genus);
