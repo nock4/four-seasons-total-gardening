@@ -32,6 +32,7 @@ const shared: ToolName[] = [
   'get_checks',
   'get_totals',
   'get_observations',
+  'review_plan',
   'get_design_review',
   'get_allowed_commands',
   'list_programs',

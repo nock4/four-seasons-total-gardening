@@ -1,3 +1,4 @@
+import { reviewPlan } from '../../web/src/core/planReview';
 import { cultivated } from '@fstg/region-us-mi-se';
 import { listPrograms } from '../../web/src/core/programs';
 import { proposeStyle } from '../../web/src/core/gardenStyle';
@@ -116,6 +117,11 @@ export const definitions = [
     true,
   ),
   tool('get_checks', 'Read checks and plant cautions before critique.', object({ garden })),
+  tool(
+    'review_plan',
+    'Review Wildlife, Looks and Fit. Preview one proposal with propose_changes for approval.',
+    object({ garden }),
+  ),
   tool('get_design_review', 'Review layout and checks.', object({ garden })),
   tool('render_plan', 'Draw the planting plan as SVG.', object({ garden }), true),
   tool(
@@ -489,8 +495,9 @@ export async function invoke(
     if (!after) throw Error('Cannot preview style.');
     return { note: plan.note, care: plan.care, ...summary(after), ...draw(after) };
   }
-  if (['get_checks', 'get_design_review', 'render_plan'].includes(name)) {
+  if (['review_plan', 'get_checks', 'get_design_review', 'render_plan'].includes(name)) {
     const s = openSession(await read(garden), ctx);
+    if (name === 'review_plan') return reviewPlan(s, ctx);
     if (name === 'get_design_review') return { ...summary(s), review: designReview(s, ctx) };
     return name === 'render_plan' ? draw(s) : summary(s);
   }

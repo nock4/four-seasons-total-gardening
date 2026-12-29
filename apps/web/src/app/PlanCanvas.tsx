@@ -3297,10 +3297,10 @@ function MarkerHit({ x, y, id }: { x: number; y: number; id: string }) {
     <rect
       class="marker-hit"
       data-id={id}
-      x={x - 16}
-      y={y - 16}
-      width="32"
-      height="32"
+      x={x - 17}
+      y={y - 17}
+      width="34"
+      height="34"
       fill="transparent"
       pointer-events="all"
     />

@@ -368,7 +368,7 @@ export function Palette() {
               [
                 ['keystone', 'Keystone plants'],
                 ['host', 'Caterpillar host'],
-                ['pollinators', 'Pollinators'],
+                ['pollinators', 'Specialist bees'],
                 ['birds', 'Bird food'],
               ] as const
             ).map(([k, label]) => (
@@ -774,10 +774,13 @@ export function InfoCard() {
             <dd data-testid="toxic-row">
               {s.toxic.toxic === null ? (
                 <strong>{toxicityAnswer(null)}</strong>
+              ) : s.toxic.toxic ? (
+                s.toxic.note?.replace(/^./, (x) => x.toUpperCase()) || 'Toxic'
               ) : (
-                toxicityAnswer(s.toxic.toxic)
+                toxicityAnswer(false)
               )}
-              {safetyNote(s.toxic.note)} {s.toxic.toxic !== null && <Src s={s} group="toxic" />}
+              {!s.toxic.toxic && safetyNote(s.toxic.note)}{' '}
+              {s.toxic.toxic !== null && <Src s={s} group="toxic" />}
             </dd>
           </div>
         </dl>

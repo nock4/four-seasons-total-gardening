@@ -1,3 +1,4 @@
+import { ReviewButton } from './ReviewButton';
 import { NoCare } from './NoCare';
 /**
  * "Ask an AI": copy a bounded question into any chat AI, paste the reply back, check it,
@@ -232,6 +233,7 @@ export function AskAI() {
   return (
     <section class="ask-ai" aria-label="Ask an AI">
       <h2 class="sr-only">Ask an AI</h2>
+      <ReviewButton />
       <NoCare />
       {import.meta.env.REMOTE_MCP_URL && (
         <button class="ghost connector-link" onClick={() => setState({ dialog: 'connector' })}>
@@ -650,7 +652,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
         ) : (
           <>
             <strong>
-              {p.neighbour
+              {p.reviewFix || p.neighbour
                 ? `Preview: ${p.note}`
                 : p.swapSafety
                   ? `Swap preview: ${p.note}`
@@ -805,7 +807,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
             if (
               run(
                 cur.commands,
-                `${cur.neighbour ? 'Border' : cur.swapSafety ? 'Swap' : 'AI'}: ${cur.note || 'changes'}`.slice(
+                `${cur.reviewFix ? 'Review' : cur.neighbour ? 'Border' : cur.swapSafety ? 'Swap' : 'AI'}: ${cur.note || 'changes'}`.slice(
                   0,
                   80,
                 ),
@@ -851,7 +853,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
             if (!nothing) toast('Kept your plan as it was.');
           }}
         >
-          {nothing ? 'Dismiss' : 'Reject'}
+          {nothing || p.reviewFix ? 'Dismiss' : 'Reject'}
         </button>
         {compact && (
           <button class="ghost" onClick={() => setState({ panel: 'ai', sheetOpen: true })}>

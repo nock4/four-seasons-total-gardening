@@ -70,7 +70,7 @@ export function careStillFits(p: Project, ctx: EngineContext) {
     })
   );
 }
-function siteParts(p: Project, polygon: Vec2[]) {
+export function siteParts(p: Project, polygon: Vec2[]) {
   const s = p.site;
   let parts = [shapeOf(polygon)];
   for (const zone of [

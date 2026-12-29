@@ -55,7 +55,7 @@ async function call(name: string, args: Record<string, unknown> = {}, error = fa
   return { data: JSON.parse(first!.text), image };
 }
 it('reads the browser reports and catalog with safety fields', async () => {
-  expect((await client.listTools()).tools).toHaveLength(22);
+  expect((await client.listTools()).tools).toHaveLength(23);
   expect(
     (await call('list_programs', { location: { county: 'Washtenaw' }, features: ['rain'] })).data
       .programs[0].id,
@@ -67,6 +67,7 @@ it('reads the browser reports and catalog with safety fields', async () => {
   expect((await call('get_plan_summary')).data.summary).toContain('Beds:');
   expect((await call('get_checks')).data.issues).toBeInstanceOf(Array);
   expect((await call('get_totals')).data.totals.cost).toBeDefined();
+  expect((await call('review_plan')).data.findings.length).toBeGreaterThan(0);
   expect((await call('get_design_review')).data.records[0].toxicity).toBeTruthy();
   expect((await call('list_plants', { text: 'bergamot' })).data.plants[0].cautions).toBeInstanceOf(
     Array,

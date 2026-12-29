@@ -1,3 +1,4 @@
+import { ReviewButton } from './ReviewButton';
 import { NoCare } from './NoCare';
 import { Warnings, placedCrops } from './Cultivated';
 import { usePhaseFilter } from './Phases';
@@ -541,6 +542,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   const keptTrees = p.site.existingTrees.filter((x) => !x.remove).length;
   return (
     <section class="totals" aria-label="Totals">
+      <ReviewButton />
       <StarterPanel />
       <NoCare />
       <ProgramsPanel />
