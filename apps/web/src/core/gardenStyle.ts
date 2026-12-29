@@ -786,7 +786,7 @@ export function outline(
     features.push(obj);
     available = difference(available, footprint);
   }
-  for (const channel of recipe.water ?? []) {
+  for (const channel of p.site.defaults.noCare ? [] : (recipe.water ?? [])) {
     const [l, t, r, b] = bbox(channel.map(point));
     const footprint = shapeOf(rectPoly(l, t, r - l, b - t));
     if (

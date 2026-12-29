@@ -1191,7 +1191,22 @@ export function buildYard(
       season === 'summer' &&
       isCarpetSpecies(s)
     ) {
-      group.add(pick(flatShape(m.polygon, 0.018, mulch('#455133')), info));
+      group.add(
+        pick(
+          flatShape(
+            m.polygon,
+            0.018,
+            mulch(
+              s.id === 'prairie-dropseed'
+                ? '#807543'
+                : s.id === 'grays-sedge'
+                  ? '#34584c'
+                  : '#465735',
+            ),
+          ),
+          info,
+        ),
+      );
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
       const roots = samplePositions(
         m.polygon,
@@ -1202,7 +1217,7 @@ export function buildYard(
       ).filter(
         (pt) =>
           !driftShapes.some((t) => contains(t, pt)) &&
-          !accents.some(([x, z]) => Math.hypot(x - pt[0], z - pt[1]) < spacing * 0.83),
+          !accents.some(([x, z]) => Math.hypot(x - pt[0], z - pt[1]) < spacing * 1.12),
       );
       if (roots.length) {
         const bunches = summerBunches(s, roots, H(s), seed);
@@ -1315,30 +1330,37 @@ export function buildYard(
     const info: PickInfo = { kind: 'plant', itemId: sc.id, speciesId: s.id };
     // Prairie smoke flowers in spring. By July it carries silvery pink plumes
     // (UW Extension, linked from the care profile), not another flush of bloom.
-    if (
-      sc.id.startsWith('nocare.') &&
-      s.id === 'prairie-smoke' &&
-      season === 'summer' &&
-      age === 'mature'
-    ) {
+    const plume = s.id === 'prairie-smoke' && season === 'summer';
+    const milkweed = s.id === 'swamp-milkweed';
+    const flowering =
+      (milkweed || s.id === 'wild-geranium' || s.id === 'prairie-smoke') &&
+      s.bloom.months.includes(MONTH[season]);
+    if (sc.id.startsWith('nocare.') && age === 'mature' && (plume || flowering)) {
+      // Group small flowers into visible masses at whole-lot scale. Keep the
+      // top inside mature plant height and share the scatter pick target.
+      const radius = milkweed ? 0.16 : 0.073;
+      const depth = plume ? 0.09 : milkweed ? 0.11 : 0.033;
       const points = sc.points.slice(0, q.maxPerItem);
       const heads = new THREE.InstancedMesh(
         new THREE.OctahedronGeometry(1),
-        new THREE.MeshBasicMaterial({ color: 0xf2c5be }),
+        new THREE.MeshBasicMaterial({
+          toneMapped: false,
+          color: plume ? 0xf2b4b7 : s.bloom.colour,
+        }),
         points.length * 3,
       );
-      heads.name = 'prairie-smoke:plumes';
+      heads.name = `${s.id}:${plume ? 'plumes' : 'flowers'}`;
       points.forEach(([x, z], i) => {
         for (let j = 0; j < 3; j++) {
           const a = i * 2.4 + j * 2.094;
           heads.setMatrixAt(
             i * 3 + j,
             new THREE.Matrix4()
-              .makeScale(0.034, 0.064, 0.034)
+              .makeScale(radius, depth, radius)
               .setPosition(
-                x + 0.062 * Math.cos(a),
-                H(s) - 0.064 - j * 0.021,
-                z + 0.062 * Math.sin(a),
+                x + radius * Math.cos(a),
+                H(s) - depth - j * 0.016,
+                z + radius * Math.sin(a),
               ),
           );
         }

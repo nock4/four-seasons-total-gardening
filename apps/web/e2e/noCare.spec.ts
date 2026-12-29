@@ -52,7 +52,7 @@ for (const [yard, hours, texture, drainage, moisture] of [
         'Too few matching plants here',
       );
     }
-    if (yard === 'unknown') await expect(modal.locator('.style-grid button')).toHaveCount(1);
+    if (yard === 'unknown') await expect(modal.locator('.style-grid button')).toHaveCount(2);
     if (yard === 'wet')
       await expect(page.getByTestId('try-water-garden')).not.toContainText('Also fits');
     await shot('styles');

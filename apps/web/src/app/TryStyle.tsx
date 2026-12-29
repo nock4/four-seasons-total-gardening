@@ -203,7 +203,7 @@ export function TryStyle() {
         <div class="style-grid">
           {gardenStyles
             .filter((c) => !family || c.family === family)
-            .filter((c) => !uncertain || family || c.id === 'meadow')
+            .filter((c) => !uncertain || family || c.id === 'meadow' || c.id === 'mixed-planting')
             .sort((a, b) => rank(a) - rank(b) || Number(b.preview) - Number(a.preview))
             .map((c) => (
               <button

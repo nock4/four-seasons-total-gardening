@@ -37,7 +37,7 @@
 .try-style .no-care {
   border-bottom: 1px solid #cfc3b0;
   scroll-padding-bottom: 12px;
-  max-height: 42dvh;
+  max-height: 32dvh;
   overflow: auto;
 }
 .care-site summary {
