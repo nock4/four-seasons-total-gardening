@@ -96,7 +96,7 @@ export function WildlifeTotals({ plants }: { plants: Species[] }) {
               <span>
                 {' '}
                 · {s.bloom.months.map((m) => MONTHS[m - 1]).join(', ')} (
-                {s.bloom.src === 'fstg-kit' ? 'FSTG plant list' : sourceName(s.bloom.src)})
+                {s.bloom.src === 'fstg-kit' ? 'FSTG bloom calendar' : sourceName(s.bloom.src)})
                 {s.fieldCitations?.['bloom.months']?.citations.map((c) => (
                   <a key={c.url} href={c.url} target="_blank" rel="noreferrer">
                     {' '}
