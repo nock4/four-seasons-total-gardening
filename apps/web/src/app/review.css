@@ -33,6 +33,8 @@
   border-top: 1px solid #cccaba;
 }
 .garden-review article {
+  border-top: 1px solid #cccaba;
+  scroll-margin-top: 74px;
   padding: 8px 0 16px;
   overflow-wrap: anywhere;
 }

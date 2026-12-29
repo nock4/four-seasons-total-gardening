@@ -13,30 +13,24 @@ import type { Command, Species } from '@fstg/schemas';
 import { previewCommands, diffPlans } from './ai';
 import type { Session } from './session';
 import { winterState } from './winter';
-import { colourDistance } from './key';
+import { fmtFtIn, fmtLen, type UnitSystem } from './units';
 import { lightLevelOf, plantFit, spotConditions, MONTHS } from './plants';
 import { rankSwaps, swapItems } from './swaps';
-import { sourceName } from './card';
 
-const palette: Record<string, string> = {
-  white: '#ffffff',
-  pink: '#ed99b7',
-  purple: '#975bb7',
-  blue: '#587bcf',
-  yellow: '#f5d245',
-  orange: '#ed8834',
-  red: '#ca4040',
-  green: '#8da558',
-};
-function swatch(s: Species) {
-  return (
-    s.bloom.colourName ??
-    Object.keys(palette).sort(
-      (a, b) =>
-        colourDistance(s.bloom.colour, palette[a]!) - colourDistance(s.bloom.colour, palette[b]!),
-    )[0]!
-  );
+function reference(s: Species, field: string): Source {
+  const citation = Object.entries(s.fieldCitations ?? {}).find(([key]) =>
+    key.startsWith(field + '.'),
+  )?.[1]?.citations[0];
+  return citation
+    ? {
+        source: new URL(citation.url).hostname.replace(/^www\./, ''),
+        url: citation.url,
+        checked: citation.accessed,
+      }
+    : { source: `${s.commonName} · regional ${field} estimate`, url: regional, checked };
 }
+const regional =
+  'https://github.com/nock4/four-seasons-total-gardening/blob/main/regions/us-mi-se/species.json';
 const design = 'Oudolf & Kingsbury, Planting: A New Perspective (2013)';
 const checked = '2026-12-29'; // local rules and field comparison, not a publisher access date
 const catalog = new Map(species.map((s) => [s.id, s]));
@@ -51,7 +45,10 @@ type Finding = {
     note: string;
     commands: Command[];
     diff: ReturnType<typeof diffPlans>;
-    safety?: string;
+    heightChange?: string;
+    loss?: string;
+    detail?: string;
+    reviewMonth?: number;
   };
 };
 const names = (list: Species[]) =>
@@ -60,7 +57,11 @@ const names = (list: Species[]) =>
     .map((s) => s.commonName)
     .join(', ') + (list.length > 3 ? ` and ${list.length - 3} more` : '');
 const unique = <T>(items: T[]) => [...new Set(items)];
-export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: EngineContext) {
+export function reviewPlan(
+  session: Pick<Session, 'project' | 'report'>,
+  ctx: EngineContext,
+  units: UnitSystem = 'ft',
+) {
   const p = session.project,
     g = p.planting,
     findings: Finding[] = [];
@@ -87,22 +88,52 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
     refs: (Source | string)[],
   ) {
     const sources = refs.map((r) =>
-      typeof r === 'string' ? { source: r } : { source: r.source, url: r.url, checked: r.checked },
+      typeof r === 'string'
+        ? {
+            source: r,
+            url: r === design ? 'https://openlibrary.org/isbn/9781604693706' : undefined,
+          }
+        : { source: r.source, url: r.url, checked: r.checked },
     );
     const f: Finding = {
       section,
       severity,
       sentence,
       why,
-      sources: [...new Map(sources.map((r) => [r.source + r.url, r])).values()],
+      sources: [...new Map(sources.map((r) => [r.source + r.url, r])).values()].sort(
+        (a, b) => Number(!!b.url) - Number(!!a.url),
+      ),
     };
     findings.push(f);
     return f;
   }
-  function propose(f: Finding, note: string, commands: Command[], target?: Species) {
+  const crops = unique(items.flatMap((i) => cultivatedById.get(i.speciesId) ?? []));
+  const kitchen =
+    ['kitchen-garden', 'potager', 'herb-garden', 'edible-garden'].includes(p.styleId ?? '') ||
+    (crops.length > 0 &&
+      crops.filter((c) => c.category !== 'ornamental').length > (plants.length + crops.length) / 2);
+  const unsuitable = new Set(
+    items
+      .filter((i) => i.plant && i.spots.some((x) => plantFit(i.plant!, x).level !== 'good'))
+      .map((i) => i.speciesId),
+  );
+  const winter = (s: Species) => !['unknown', 'collapsed'].includes(winterState(s));
+  function strengths(s: Species) {
+    const w = s.wildlifeEvidence;
+    return [
+      w?.keystone && 'keystone group',
+      w?.keystone?.specialistBees && 'specialist bee pollen',
+      w?.caterpillarHost && 'caterpillar host',
+      w?.birdFood?.seasons.includes('winter') && 'winter bird food',
+      winter(s) && 'winter structure',
+      items.filter((i) => i.speciesId === s.id).length > 1 && 'repeated in this plan',
+    ].filter(Boolean);
+  }
+  let calendarFinding: Finding | undefined, winterFinding: Finding | undefined;
+  function propose(f: Finding, note: string, commands: Command[], target?: Species, old?: Species) {
     const after = previewCommands(p, commands, ctx);
     if (!after) return false;
-    const diff = diffPlans(session, after, species, ctx);
+
     if (
       after.report.issues.some(
         (i) =>
@@ -111,11 +142,25 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
       )
     )
       return false;
+    const diff = diffPlans(session, after, species, ctx);
+    const month =
+      f === calendarFinding
+        ? target?.bloom.months.filter((m) => gaps.includes(MONTHS[m - 1]!)).sort((a, b) => a - b)[0]
+        : undefined;
+
+    const loss =
+      old && `${old.commonName}${strengths(old).length ? ` (${strengths(old).join(', ')})` : ''}`;
+    const height = (s: Species) => `${fmtFtIn(s.size.height, units)} (${s.form.kind})`;
     f.proposal = {
-      note,
+      note: month
+        ? `${new Date(2026, month - 1, 1).toLocaleString('en-US', { month: 'long' })} native blooms: none → ${target!.commonName}`
+        : `${f.sentence} ${note}`,
       commands,
       diff,
-      ...(target ? { safety: 'Toxicity: not checked yet.' } : {}),
+      loss,
+      heightChange: old && target ? `${height(old)} → ${height(target)}` : undefined,
+      detail: target ? 'Toxicity: not checked yet.' : undefined,
+      reviewMonth: month || (f === winterFinding ? 1 : target?.bloom.months[0]) || 0,
     };
     return true;
   }
@@ -127,29 +172,47 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
   );
   const candidates = new Map<string, Species[]>();
   function swap(f: Finding, accept: (s: Species) => boolean, only?: string) {
+    const choices: { old: Species; next: Species; id: string; score: number }[] = [];
     for (const i of items) {
       const old = i.plant;
-      if (!old || !i.spots.length || (only ? i.id !== only : accept(old))) continue;
+      if (
+        !old ||
+        (!only && unsuitable.has(old.id)) ||
+        !i.spots.length ||
+        (only ? i.id !== only : accept(old))
+      )
+        continue;
       let list = candidates.get(i.id);
       if (!list) {
         list = rankSwaps(old, species, i.spots)
           .map((x) => catalog.get(x.id)!)
           .filter(
             (s) =>
+              !unsuitable.has(s.id) &&
               !s.cautions?.length &&
               (!s.toxic.note || s.toxic.note === 'Not checked yet.') &&
               (!p.site.defaults.noCare || careEvidence[s.id]),
           );
         candidates.set(i.id, list);
       }
-      const next = list.find(accept);
+      for (const next of list.filter(accept).slice(0, 3)) {
+        const ratio = next.size.height / old.size.height;
+        const score =
+          Number(old.form.role !== next.form.role) * 10 +
+          Number(ratio < 0.7 || ratio > 1.4) * 10 +
+          strengths(old).length +
+          Math.abs(Math.log(ratio));
+        choices.push({ old, next, id: i.id, score });
+      }
+    }
+    for (const { old, next, id } of choices.sort((a, b) => a.score - b.score)) {
       if (
-        next &&
         propose(
           f,
-          `Replace ${old.commonName} with ${next.commonName} in one planting.`,
-          [{ type: 'swapSpecies', ids: [i.id], to: next.id }],
+          `Try ${next.commonName} instead.`,
+          [{ type: 'swapSpecies', ids: [id], to: next.id }],
           next,
+          old,
         )
       )
         return;
@@ -161,6 +224,7 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
         s.nativity.regionNative &&
         s.form.unit === 'plug' &&
         !s.toxic.toxic &&
+        !unsuitable.has(s.id) &&
         !s.cautions?.length &&
         accept(s) &&
         plantFit(s, spotConditions(p, at)).level === 'good',
@@ -180,10 +244,22 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
     accept: (s: Species) => boolean,
   ) {
     const matches = plants.filter(accept);
+    const genera = unique(matches.map((s) => s.wildlifeEvidence?.keystone?.genus).filter(Boolean));
+    const grouped = genera.map(
+      (genus) =>
+        `${genus} (${matches
+          .filter((s) => s.wildlifeEvidence?.keystone?.genus === genus)
+          .map((s) => s.commonName)
+          .join(', ')})`,
+    );
+    const label =
+      field === 'keystone'
+        ? `${genera.length} ${genera.length === 1 ? 'group' : 'groups'}: ${grouped.join('; ')}`
+        : names(matches);
     const f = add(
       'Wildlife',
       matches.length ? 'strength' : 'note',
-      matches.length ? `${topic}: ${names(matches)}.` : `${topic}: none on record here.`,
+      matches.length ? `${topic}: ${label}.` : `${topic}: none on record here.`,
       why,
       [
         'Regional wildlife records · missing entries are unknown',
@@ -194,70 +270,77 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
         ...matches.flatMap((s) => s.wildlifeEvidence?.[field] ?? []),
       ],
     );
-    if (!matches.length) swap(f, accept);
+    if (!matches.length) {
+      swap(f, accept);
+      if (f.proposal) f.severity = 'suggestion';
+      else findings.pop();
+    }
   }
-  wildlife(
-    'keystone',
-    'Keystone plant groups',
-    'These groups feed many kinds of caterpillars, which birds feed to their young.',
-    (s) => !!s.wildlifeEvidence?.keystone,
-  );
-  wildlife(
-    'caterpillarHost',
-    'Caterpillar hosts',
-    'Caterpillars need particular plants to eat, not just flowers.',
-    (s) => !!s.wildlifeEvidence?.caterpillarHost,
-  );
   const gaps = MONTHS.slice(3, 10).filter(
     (_, i) => !plants.some((s) => s.bloom.months.includes(i + 4)),
   );
-  const bloom = plants.map((s) => `${s.commonName} · bloom months (${sourceName(s.bloom.src)})`);
-  const calendar = add(
-    'Wildlife',
-    gaps.length ? 'suggestion' : 'strength',
-    gaps.length
-      ? `No native blooms listed for ${gaps.join(', ')}.`
-      : 'Native blooms are listed every month Apr–Oct.',
-    'Overlapping bloom times help keep pollen available. Dates are estimates.',
-    ['Regional native bloom calendar', ...bloom],
-  );
-  if (gaps.length) swap(calendar, (s) => s.bloom.months.some((m) => gaps.includes(MONTHS[m - 1]!)));
-  wildlife(
-    'birdFood',
-    'Winter food for birds',
-    'Birds can use seed or fruit left on the plant.',
-    (s) => !!s.wildlifeEvidence?.birdFood?.seasons.includes('winter'),
-  );
-  wildlife(
-    'keystone',
-    'Plants for specialist bees',
-    'Some bees collect pollen from only a few plant groups.',
-    (s) => !!s.wildlifeEvidence?.keystone?.specialistBees,
-  );
-  const winter = (s: Species) => !['unknown', 'collapsed'].includes(winterState(s));
-  const standing = plants.filter(winter);
-  const structure = add(
-    'Looks',
-    standing.length ? 'strength' : 'suggestion',
-    standing.length
-      ? `Winter shapes: ${names(standing)}.`
-      : 'No standing winter shapes are recorded.',
-    'Branches, leaves and seed heads give a bed shape after flowering.',
-    [design, 'Plant cards · January appearance'],
-  );
-  if (!standing.length) swap(structure, winter);
+  const bloom = plants.map((s) => reference(s, 'bloom'));
+  if (!kitchen && plants.length) {
+    wildlife(
+      'keystone',
+      'Keystone plants',
+      'These groups feed many kinds of caterpillars, which birds feed to their young.',
+      (s) => !!s.wildlifeEvidence?.keystone,
+    );
+    wildlife(
+      'caterpillarHost',
+      'Caterpillar hosts',
+      'Caterpillars need particular plants to eat, not just flowers.',
+      (s) => !!s.wildlifeEvidence?.caterpillarHost,
+    );
+    calendarFinding = add(
+      'Wildlife',
+      gaps.length ? 'suggestion' : 'strength',
+      gaps.length
+        ? `No native blooms listed for ${gaps.join(', ')}.`
+        : 'Native blooms are listed every month Apr–Oct.',
+      'Overlapping bloom times help keep pollen available. Dates are estimates.',
+      [{ source: 'Regional plant list · bloom calendar', url: regional }, ...bloom],
+    );
+    if (gaps.length)
+      swap(calendarFinding, (s) => s.bloom.months.some((m) => gaps.includes(MONTHS[m - 1]!)));
+    wildlife(
+      'birdFood',
+      'Winter food for birds',
+      'Birds can use seed or fruit left on the plant.',
+      (s) => !!s.wildlifeEvidence?.birdFood?.seasons.includes('winter'),
+    );
+    wildlife(
+      'keystone',
+      'Plants for specialist bees',
+      'Some bees collect pollen from only a few plant groups.',
+      (s) => !!s.wildlifeEvidence?.keystone?.specialistBees,
+    );
+    const standing = plants.filter(winter);
+    winterFinding = add(
+      'Looks',
+      standing.length ? 'strength' : 'suggestion',
+      standing.length
+        ? `Winter shapes: ${names(standing)}.`
+        : 'No standing winter shapes are recorded.',
+      'Stems and seed heads can keep the bed visible in winter.',
+      [design, 'Plant cards · January appearance'],
+    );
+    if (!standing.length) swap(winterFinding, winter);
+  }
   const repeats = unique(items.map((i) => i.speciesId))
     .filter((id) => items.filter((i) => i.speciesId === id).length > 1)
     .flatMap((id) => catalog.get(id)?.commonName ?? cultivatedById.get(id)?.commonName ?? []);
-  add(
-    'Looks',
-    repeats.length ? 'strength' : 'suggestion',
-    repeats.length
-      ? `Repeated plantings: ${repeats.slice(0, 3).join(', ')}.`
-      : 'Try repeating a plant in separate groups.',
-    'A familiar shape can tie different parts of the garden together.',
-    [design, 'Plan · planting groups'],
-  );
+  if (repeats.length || (!unsuitable.size && plants.length > 0))
+    add(
+      'Looks',
+      repeats.length ? 'strength' : 'suggestion',
+      repeats.length
+        ? `Repeated plantings: ${repeats.slice(0, 3).join(', ')}.`
+        : 'Try repeating a plant in separate groups.',
+      'A familiar shape can tie different parts of the garden together.',
+      [design, 'Plan · planting groups'],
+    );
   const layers = g.beds.flatMap((b, index) => {
     const row = items
       .flatMap((i) =>
@@ -284,9 +367,9 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
         : 'Try shorter plants in front so you can see both layers.',
       [
         design,
-        'Plan · group centres and mature heights',
-        sourceName(front.size.src),
-        sourceName(back.size.src),
+        'Plan · group centers and mature heights',
+        reference(front, 'size'),
+        reference(back, 'size'),
       ],
     );
     const { a, b } = pair;
@@ -304,14 +387,7 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
           { type: 'moveItem', id: b.id, to: a.points[0]! },
         ],
       );
-  } else
-    add(
-      'Looks',
-      'note',
-      'There aren’t two clear rows to compare.',
-      'From your usual viewpoint, low plants in front leave taller ones visible.',
-      [design, 'Plan · bed outlines and plant positions'],
-    );
+  }
   const access =
     g.paths.length ||
     p.objects.some((o) => /bench|chair|seat/.test(o.typeId)) ||
@@ -319,35 +395,25 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
   add(
     'Looks',
     access ? 'strength' : 'suggestion',
-    access ? 'The plan includes a walk or a seat.' : 'Consider a path or a place to sit.',
-    'Where would you like to see the flowers up close?',
+    access
+      ? 'The plan includes a walk or a seat.'
+      : kitchen
+        ? 'Leave a path for harvesting.'
+        : 'Consider a path or a place to sit.',
+    kitchen
+      ? 'Leave room to reach your crops without stepping into the beds.'
+      : 'Where would you like to see the flowers up close?',
     ['Plan · paths, paving and seats'],
   );
-  for (const [label, months] of [
-    ['Spring', [4, 5]],
-    ['Summer', [6, 7, 8]],
-    ['Fall', [9, 10]],
-  ] as const) {
-    const colors = unique(
-      plants.flatMap((s) => (months.some((m) => s.bloom.months.includes(m)) ? [swatch(s)] : [])),
-    );
-    if (colors.length)
-      add(
-        'Looks',
-        'note',
-        `${label} plan colours include ${colors.slice(0, 4).join(', ')}.`,
-        'Repeating a colour can link beds in bloom.',
-        [design, 'Approximate colours from the bloom swatches', ...bloom],
-      );
-  }
-  const crops = unique(items.flatMap((i) => cultivatedById.get(i.speciesId) ?? []));
   const ordinary = crops.filter((c) => !c.midwestFlag && !c.invasiveStatus.warning);
   if (ordinary.length)
     add(
       'Fit',
       'note',
       `These plants are non-native: ${ordinary.map((c) => c.commonName).join(', ')}.`,
-      `They don’t count toward native bloom coverage.`,
+      kitchen
+        ? 'Check the growing conditions for each crop before planting.'
+        : 'They don’t count toward native bloom coverage.',
       ordinary.map((c) => ({
         source: c.commonName + ' · regional plant list',
         url: c.nativity.evidence[0]?.url,
@@ -381,7 +447,7 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
         'warning',
         `Check ${mismatch.join(' and ')} for ${c.commonName} (non-native).`,
         'At least one planting is outside its listed range.',
-        [{ source: `${c.commonName} · growing conditions and plan zones`, checked }],
+        [{ source: `${c.commonName} · growing conditions`, url: c.sources[0], checked }],
       );
     if (ordinary.includes(c)) continue;
     const risk = c.invasiveStatus;
@@ -420,14 +486,14 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
           'Fit',
           'warning',
           reason,
-          `Planting ${items.indexOf(i) + 1} falls outside its listed growing conditions.`,
-          [{ source: `Plan zone · ${field} · ${sourceName(s[field].src)}`, checked }],
+          'Choose a different spot or a plant better suited to these conditions.',
+          [reference(s, field), { source: 'Plan zones', checked }],
         );
         swap(f, () => true, i.id);
       }
     }
     const d = g.drifts.find((d) => d.id === i.id);
-    if (!d) continue;
+    if (!d || unsuitable.has(s.id)) continue;
     const count = Math.max(1, Math.round(area(shapeOf(d.polygon)) / s.size.spacing ** 2));
     if (d.count > count * 1.6 || d.count < count * 0.6) {
       const tight = d.count > count;
@@ -435,8 +501,8 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
         'Fit',
         'suggestion',
         `${s.commonName} looks ${tight ? 'crowded' : 'widely spaced'} at ${d.count} plants.`,
-        `${Math.round(s.size.spacing * 100)} cm apart would give about ${count} in this patch.${seen.size ? ' Check growing conditions first.' : ''}`,
-        [`Plan area · spacing (${sourceName(s.size.src)})`],
+        `${fmtLen(s.size.spacing, units)} apart would give about ${count} in this patch.${seen.size ? ' Check growing conditions first.' : ''}`,
+        [reference(s, 'size'), 'Plan area'],
       );
       if (!seen.size)
         propose(f, `Re-space ${s.commonName} from ${d.count} to ${count} plants.`, [
@@ -453,7 +519,13 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
         ? `Not checked for no-care planting: ${names(unknown)}.`
         : 'No-care planting is on.',
       'Even a low-care bed needs water while roots settle.',
-      [{ source: 'Regional no-care plant profiles', checked: careChecked }],
+      [
+        {
+          source: 'Regional no-care plant profiles',
+          url: 'https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se',
+          checked: careChecked,
+        },
+      ],
     );
   }
   if (!findings.some((f) => f.section === 'Fit'))
@@ -464,18 +536,7 @@ export function reviewPlan(session: Pick<Session, 'project' | 'report'>, ctx: En
       'Unmarked light, moisture and soil still need checking.',
       ['Plan zones · regional plant requirements'],
     );
-  if (!plants.length) {
-    const other = findings.filter(
-      (f) => f.section !== 'Wildlife' && !f.sentence.startsWith('No standing winter'),
-    );
-    add(
-      'Wildlife',
-      'note',
-      'No regional native plants to check yet.',
-      'The host, bloom and bird food records cover native plants only.',
-      ['Regional wildlife records and bloom calendar'],
-    );
-    return { findings: [findings.at(-1)!, ...other] };
-  }
+  const order = { warning: 0, suggestion: 1, strength: 2, note: 3 };
+  findings.sort((a, b) => order[a.severity] - order[b.severity]);
   return { findings };
 }

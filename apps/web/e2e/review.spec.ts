@@ -39,12 +39,16 @@ for (const id of dir ? ['showcase', 'prairie-garden', 'kitchen-garden', 'bad'] :
     await open();
     const d = page.getByRole('dialog', { name: 'Plan review' });
     await expect(d).toBeVisible();
-    await shot('wildlife');
-    for (const title of ['Looks', 'Fit']) {
-      const h = d.locator(':scope > details > summary').filter({ hasText: title });
-      await h.click();
-      await h.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-      await shot(title);
+    await shot('review');
+    if (dir) {
+      for (const title of ['Looks', 'Fit', 'Wildlife']) {
+        const h = d.locator('article').filter({ hasText: title }).first();
+        if (!(await h.count())) continue;
+        await h.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        if (title === 'Fit' && (id === 'bad' || id === 'kitchen-garden'))
+          await h.locator('summary').first().click();
+        await shot(title);
+      }
     }
     if (id === 'kitchen-garden' || id === 'bad') return;
     const fix = d.getByRole('button', { name: 'Fix it' }).first();

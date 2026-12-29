@@ -43,6 +43,10 @@ test('regional wildlife links and garden totals', async ({ page }, info) => {
       await expect(w).toContainText(match);
       await expect(w.getByRole('link').first()).toHaveAttribute('href', /^https:/);
     } else await expect(w).toContainText('Not checked yet');
+    if (name === 'asclepias syriaca') {
+      await expect(page.getByText(/Hay remains hazardous/)).toHaveCount(1);
+      await shot('milkweed-hazard', page.getByTestId('toxic-row'));
+    }
     if (name === 'acer rubrum')
       await expect(page.getByTestId('toxic-row')).toContainText('Wilted leaves toxic to horses');
     if (name === 'rudbeckia hirta') await expect(w).not.toContainText('Caterpillars feed');
