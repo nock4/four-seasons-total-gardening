@@ -3748,6 +3748,7 @@ body.resizing * {
 }
 
 button.primary,
+.shared-view button[aria-pressed='true'],
 .seg button[aria-checked='true'],
 .tool[aria-pressed='true'],
 .zoom button[aria-pressed='true'],

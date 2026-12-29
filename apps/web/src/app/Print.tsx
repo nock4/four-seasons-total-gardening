@@ -4,6 +4,8 @@ import { placedCrops } from './Cultivated';
 import { GardenName } from './GardenName';
 import { usePhaseFilter } from './Phases';
 import { purchases } from '../core/phases';
+import { gardenStyles } from '@fstg/region-us-mi-se';
+import { plantingDate } from '../core/prep';
 import { PrepPages, PrepShopping } from './Prep';
 import { ShoppingNote } from './ShoppingNote';
 import { FormMark } from './FormMark';
@@ -76,6 +78,8 @@ export function monthSpan(months: readonly number[]): string {
 /** A generated or placeholder name reads badly as a title; use a plain one instead. */
 export function sheetTitle(name: string, styleName?: string): string {
   const n = name.trim();
+  const display = gardenStyles.find((g) => g.id === n)?.name;
+  if (display) return display;
   if (
     !n ||
     /^(my garden|untitled|synthetic\b|demo\b|project\b)/i.test(n) ||
@@ -111,7 +115,7 @@ export function PrintSheet() {
         list.filter((e) => speciesById.has(e.id)),
       )
     : [];
-  const months = todo(p, speciesById, placedCrops(p), new Date()).months;
+  const months = todo(p, speciesById, placedCrops(p), new Date(), plantingDate(p)).months;
   const style = allStyles.find((s) => s.id === p.styleId);
   const plan = p.starter ? allStarters.find((x) => x.id === p.starter!.id) : undefined;
   const beds = installPlan(p, c, key, u, (tid) => objectTypeById.get(tid)?.name ?? tid);
@@ -198,7 +202,7 @@ export function PrintSheet() {
               <KeyChip e={e} />
               <GardenName name={e.name} />
               {cultivatedById.has(e.id)
-                ? ' (non-native)'
+                ? ' (not native)'
                 : e.layer === 'matrix'
                   ? ' (ground layer)'
                   : e.layer === 'scatter'
@@ -221,7 +225,7 @@ export function PrintSheet() {
           return (
             crop && (
               <p>
-                {e.n}. {e.name} (non-native) × {e.buy} ·{' '}
+                {e.n}. {e.name} (not native) × {e.buy} ·{' '}
                 <a href={crop.sources[0]}>{new URL(crop.sources[0]!).hostname}</a>
               </p>
             )

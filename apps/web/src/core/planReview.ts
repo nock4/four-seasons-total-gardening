@@ -1,3 +1,4 @@
+import { layerOf } from './companions';
 import {
   area,
   contains,
@@ -126,7 +127,7 @@ export function reviewPlan(
       w?.caterpillarHost && 'caterpillar host',
       w?.birdFood?.seasons.includes('winter') && 'winter bird food',
       winter(s) && 'winter structure',
-      items.filter((i) => i.speciesId === s.id).length > 1 && 'repeated in this plan',
+      s.bloom.months.length > 0 && `blooms ${s.bloom.months.map((m) => MONTHS[m - 1]).join(', ')}`,
     ].filter(Boolean);
   }
   let calendarFinding: Finding | undefined, winterFinding: Finding | undefined;
@@ -138,7 +139,24 @@ export function reviewPlan(
       after.report.issues.some(
         (i) =>
           i.severity !== 'info' &&
-          !session.report.issues.some((j) => j.code === i.code && j.message === i.message),
+          !session.report.issues.some(
+            (j) =>
+              j.code === i.code &&
+              (j.message === i.message ||
+                // A partial fix changes the text, but the engine still counts one open check.
+                (i.code === 'W_BLOOM_GAP' &&
+                  f === calendarFinding &&
+                  plants.every(
+                    (s) =>
+                      s !== old ||
+                      items.filter((i) => i.speciesId === s.id).length > 1 ||
+                      s.bloom.months.every(
+                        (m) =>
+                          target?.bloom.months.includes(m) ||
+                          plants.some((other) => other !== s && other.bloom.months.includes(m)),
+                      ),
+                  ))),
+          ),
       )
     )
       return false;
@@ -148,13 +166,22 @@ export function reviewPlan(
         ? target?.bloom.months.filter((m) => gaps.includes(MONTHS[m - 1]!)).sort((a, b) => a - b)[0]
         : undefined;
 
+    const remaining = old
+      ? swapItems(after.project).filter((i) => i.speciesId === old.id).length
+      : 0;
     const loss =
-      old && `${old.commonName}${strengths(old).length ? ` (${strengths(old).join(', ')})` : ''}`;
+      old &&
+      `${old.commonName}${strengths(old).length ? ` (${strengths(old).join(', ')})` : ''}. ${remaining} ${remaining === 1 ? 'planting remains' : 'plantings remain'}.`;
+    const gapPreview = (s: Species) =>
+      gaps
+        .map((label) => {
+          const m = MONTHS.indexOf(label) + 1;
+          return `${new Date(2026, m - 1, 1).toLocaleString('en-US', { month: 'long' })} native blooms: none → ${s.bloom.months.includes(m) ? s.commonName : 'none'}`;
+        })
+        .join('. ');
     const height = (s: Species) => `${fmtFtIn(s.size.height, units)} (${s.form.kind})`;
     f.proposal = {
-      note: month
-        ? `${new Date(2026, month - 1, 1).toLocaleString('en-US', { month: 'long' })} native blooms: none → ${target!.commonName}`
-        : `${f.sentence} ${note}`,
+      note: month ? gapPreview(target!) : `${f.sentence} ${note}`,
       commands,
       diff,
       loss,
@@ -188,6 +215,10 @@ export function reviewPlan(
           .map((x) => catalog.get(x.id)!)
           .filter(
             (s) =>
+              layerOf(s) === layerOf(old) &&
+              // Unmarked light isn't proof that a shade plant can replace a sun plant.
+              (i.spots.every((x) => x.sunHours !== undefined) ||
+                old.light.levels.every((l) => s.light.levels.includes(l))) &&
               !unsuitable.has(s.id) &&
               !s.cautions?.length &&
               (!s.toxic.note || s.toxic.note === 'Not checked yet.') &&
@@ -217,7 +248,10 @@ export function reviewPlan(
       )
         return;
     }
-    if (only || !openBed || p.site.defaults.noCare) return;
+    const noSwap = () => {
+      f.why += ' No good swap in our data for this spot.';
+    };
+    if (only || !openBed || p.site.defaults.noCare) return noSwap();
     const at = pointOnSurface(shapeOf(openBed.polygon));
     const target = species.find(
       (s) =>
@@ -236,6 +270,7 @@ export function reviewPlan(
         [{ type: 'placePlant', id: `review-${g.plants.length + 1}`, speciesId: target.id, at }],
         target,
       );
+    if (!f.proposal) noSwap();
   }
   function wildlife(
     field: 'keystone' | 'caterpillarHost' | 'birdFood',
@@ -410,7 +445,7 @@ export function reviewPlan(
     add(
       'Fit',
       'note',
-      `These plants are non-native: ${ordinary.map((c) => c.commonName).join(', ')}.`,
+      `Plants (not native): ${ordinary.map((c) => c.commonName).join(', ')}.`,
       kitchen
         ? 'Check the growing conditions for each crop before planting.'
         : 'They don’t count toward native bloom coverage.',
@@ -445,7 +480,7 @@ export function reviewPlan(
       add(
         'Fit',
         'warning',
-        `Check ${mismatch.join(' and ')} for ${c.commonName} (non-native).`,
+        `Check ${mismatch.join(' and ')} for ${c.commonName} (not native).`,
         'At least one planting is outside its listed range.',
         [{ source: `${c.commonName} · growing conditions`, url: c.sources[0], checked }],
       );
@@ -456,8 +491,8 @@ export function reviewPlan(
     add(
       'Fit',
       warning ? 'warning' : 'note',
-      `${c.commonName} is non-native.`,
-      warning || 'Keep it if you meant to include non-native plants.',
+      `${c.commonName} (not native).`,
+      warning || 'Keep it if you meant to include plants marked (not native).',
       [...(risk.warningSources ?? []), ...risk.sources].map((url) => ({
         url,
         source: new URL(url).hostname,

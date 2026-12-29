@@ -56,14 +56,30 @@ for (const id of ['bad', 'showcase', 'prairie-garden', 'kitchen-garden'])
       expect(reviewPlan(session, ctx).findings).toEqual(findings);
     }
     if (id === 'kitchen-garden')
-      expect(findings.some((f) => f.sentence.includes('non-native'))).toBe(true);
+      expect(findings.some((f) => f.sentence.includes('(not native)'))).toBe(true);
     if (id === 'bad') {
       expect(findings[0]?.severity).toBe('warning');
       expect(JSON.stringify(findings)).not.toMatch(/widely spaced|Try repeating|Planting 1/);
     }
     if (id === 'kitchen-garden')
       expect(JSON.stringify(findings)).not.toMatch(/native bloom|flowers up close|two clear rows/);
-    if (id === 'prairie-garden') expect(findings[0]?.proposal?.loss).toBeTruthy();
+    if (id === 'prairie-garden') {
+      const fix = findings.find((f) => f.sentence.includes('No native blooms'))?.proposal;
+      expect(fix?.note).not.toContain('miterwort');
+      expect(fix?.note).toMatch(
+        /^April native blooms: none → none. May native blooms: none → Foxglove/,
+      );
+      expect(fix?.diff.checks[1]).toBe(fix?.diff.checks[0]);
+      expect(fix?.loss).toMatch(/blooms .*\d+ plantings? remain/);
+      const sunny = structuredClone(p);
+      sunny.site.defaults.sunHours = 8;
+      for (const f of reviewPlan(openSession(sunny, ctx), ctx).findings) {
+        const cmd = f.proposal?.commands[0];
+        if (cmd?.type !== 'swapSpecies') continue;
+        const next = species.find((s) => s.id === cmd.to)!;
+        expect(next.light.levels).toContain('full');
+      }
+    }
     if (id === 'showcase') {
       expect(
         findings.some((f) =>

@@ -255,7 +255,7 @@ export function PrepPages() {
     <>
       {prepBeds(p).map((b) => (
         <section class="sheet prep-page">
-          <h1>{b.name} · Site prep</h1>
+          <h2>Site prep: {b.name}</h2>
           <p>
             {b.s.ground || 'Ground not checked'} · {b.light} · {b.ft.toFixed(1)} sq ft
           </p>

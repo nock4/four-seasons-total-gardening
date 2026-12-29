@@ -1,4 +1,4 @@
-import { careEvidence, careStillFits, contextFromPack } from '@fstg/engine';
+import { area, shapeOf, careEvidence, careStillFits, contextFromPack } from '@fstg/engine';
 import type { Cultivated, Project, Species } from '@fstg/schemas';
 import { carePlan, MONTHS, plantsInPlan, SEASONS, sources, yearsLabel } from './care';
 import { escapeText, foldLine } from './ics';
@@ -116,8 +116,10 @@ export function todo(
             h.fallMonths?.includes(month) ? 'Fall crop' : null,
             h.firstYears ? `First harvest in years ${h.firstYears.join('–')}` : null,
             h.basis?.includes('modelled first harvest')
-              ? 'Estimated first harvest' +
-                (h.basis.startsWith('planting;') ? '' : ` (${h.basis.split(';')[0]})`)
+              ? (month === h.months[0] ? 'Estimated first harvest' : '') +
+                (month !== h.months[0] || h.basis.startsWith('planting;')
+                  ? ''
+                  : ` (${h.basis.split(';')[0]})`)
               : h.basis,
             h.monthScope,
           ]
@@ -174,6 +176,11 @@ export function todo(
     }
     return { months, missing };
   }
+  const smallNative =
+    !crops.length &&
+    !missing.length &&
+    p.planting.beds.length > 0 &&
+    p.planting.beds.reduce((sum, b) => sum + area(shapeOf(b.polygon)), 0) < 500 * 0.3048 ** 2;
   let weedNote = false;
   for (const { month, jobs, year: jobYear } of months) {
     const season = SEASONS.find((x) => x.months.includes(month))!;
@@ -189,6 +196,11 @@ export function todo(
         refs: [sources['MSU planting']],
       });
     for (const t of plan.months[month - 1]!.tasks) {
+      if (
+        t.kind === 'cutback' &&
+        (jobYear < year || (jobYear === year && (month <= planted || !t.title.includes('bulb'))))
+      )
+        continue;
       const planting = sources['MSU planting'];
       if (t.years === '2' && jobYear !== year + 1) continue;
       if (
@@ -209,7 +221,7 @@ export function todo(
           title: first ? 'Water new plants' : 'Keep watering new plants',
           plants: [],
           detail: first
-            ? `At planting${date ? '' : ' (May preview)'}, water thoroughly. Water deeply and slowly each week without rain for the first several weeks.`
+            ? `At planting, water thoroughly. Water deeply and slowly each week without rain for the first several weeks.`
             : 'In dry spells during the first summer.',
           refs: [planting],
           msu: first ? planting : undefined,
@@ -222,8 +234,9 @@ export function todo(
         jobs.push({
           title: t.title,
           plants: [],
-          detail:
-            'For native beds under 500 sq ft: “One or two weedings in the first growing season should control weeds”',
+          detail: !smallNative
+            ? ''
+            : 'For native beds under 500 sq ft: “One or two weedings in the first growing season should control weeds”',
           refs: [planting],
           msu: planting,
         });

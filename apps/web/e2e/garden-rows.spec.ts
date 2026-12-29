@@ -10,7 +10,7 @@ for (const id of ['cutting-garden', 'herb-garden']) {
     await click('Try a style');
     await page
       .getByRole('dialog', { name: 'Try a style' })
-      .getByLabel('Include non-native plants')
+      .getByLabel('Include plants marked (not native)')
       .check();
     await page.getByTestId('try-' + id).click();
     await click('Apply');

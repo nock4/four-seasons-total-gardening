@@ -6,10 +6,11 @@ import { todo, todoIcs } from '../src/core/todo';
 
 const now = new Date(2026, 11, 18);
 const pack = new Map(species.map((s) => [s.id, s]));
-it('imports twelve local months as all-day events with intact Unicode, punctuation and sources', () => {
+it('imports months with jobs as all-day events with intact Unicode, punctuation and sources', () => {
   const p = newProject({ name: '🌱, a; b\\c'.repeat(10) });
   const s = species.find((s) => s.form.kind === 'grass')!;
   p.planting.plants.push({ id: 'one', speciesId: s.id, at: [1, 1] });
+  expect(JSON.stringify(todo(p, pack, [], now))).not.toContain('Cut grasses');
   const list = todo(p, pack, [], now);
   expect(list.months[0]).toMatchObject({ month: 12, year: 2026 });
   expect(list.months[1]).toMatchObject({ month: 1, year: 2027 });
@@ -22,7 +23,7 @@ it('imports twelve local months as all-day events with intact Unicode, punctuati
   const events = new ICAL.Component(ICAL.parse(ics))
     .getAllSubcomponents('vevent')
     .map((c) => new ICAL.Event(c));
-  expect(new Set(events.map((e) => e.uid)).size).toBe(12);
+  expect(new Set(events.map((e) => e.uid)).size).toBe(11);
   expect(events[0]!.summary).toBe(`${p.name}: December to do`);
   expect(events[1]!.startDate.toString()).toBe('2027-01-01');
   expect(events[1]!.endDate.toString()).toBe('2027-01-02');
@@ -31,7 +32,7 @@ it('imports twelve local months as all-day events with intact Unicode, punctuati
     expect(event.description).toContain('https://');
   }
   expect(events[3]!.description).toContain(s.commonName);
-  expect(events[5]!.description).toContain('mulch');
+  expect(events[4]!.description).toContain('mulch');
 });
 it('uses crop months without inferring native care or filling gaps', () => {
   const p = newProject();
@@ -68,7 +69,18 @@ it('uses recorded bloom and the planting calendar, not a blanket June bulb job',
     5, 6, 7, 8,
   ]);
   expect(jobs.filter((j) => j.detail.includes('first several weeks'))).toHaveLength(1);
-  expect(jobs.filter((j) => j.detail.includes('weedings'))).toHaveLength(1);
+  expect(jobs.filter((j) => j.detail.includes('weedings'))).toHaveLength(0);
+  expect(JSON.stringify(schedule(''))).not.toMatch(/May preview|last year’s stems|sedges/);
+  p.planting.beds.push({
+    id: 'small',
+    polygon: [
+      [0, 0],
+      [3, 0],
+      [3, 3],
+      [0, 3],
+    ],
+  });
+  expect(schedule('2027-05-20').filter((j) => j.detail.includes('weedings'))).toHaveLength(1);
   expect(
     schedule('2027-09-01')
       .filter((j) => j.title.includes('new plants'))

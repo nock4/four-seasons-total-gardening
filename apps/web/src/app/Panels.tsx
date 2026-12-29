@@ -567,7 +567,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
             </div>
             <div>
               {placedCrops(p).length > 0 && (
-                <small>Excludes non-native plants without prices.</small>
+                <small>Excludes plants marked (not native) without prices.</small>
               )}
               <span class="stat stat-cost">{costRange(t.cost.low, t.cost.high)}</span>
               <span class="stat-l">plant cost</span>

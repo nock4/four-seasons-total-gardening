@@ -267,7 +267,7 @@ export function TryStyle() {
             <div class="crop-preview">
               {placedCrops(project).map((c) => (
                 <div key={c.id}>
-                  <strong>{c.commonName} · Non-native</strong>
+                  <strong>{c.commonName} (not native)</strong>
                   <Warnings c={c} />
                 </div>
               ))}
