@@ -1,6 +1,13 @@
 import { useState } from 'preact/hooks';
 import type { Program, ProgramInput } from '@fstg/schemas';
-import { matches, notice, published, regionalCities, nurseries } from '../core/programs';
+import {
+  matches,
+  notice,
+  programArea,
+  published,
+  regionalCities,
+  nurseries,
+} from '../core/programs';
 import { programFeatures } from '../core/programFeatures';
 import { useStore, setState, speciesById } from './store';
 import './Programs.css';
@@ -9,11 +16,20 @@ const counties =
   'Alcona|Alger|Allegan|Alpena|Antrim|Arenac|Baraga|Barry|Bay|Benzie|Berrien|Branch|Calhoun|Cass|Charlevoix|Cheboygan|Chippewa|Clare|Clinton|Crawford|Delta|Dickinson|Eaton|Emmet|Genesee|Gladwin|Gogebic|Grand Traverse|Gratiot|Hillsdale|Houghton|Huron|Ingham|Ionia|Iosco|Iron|Isabella|Jackson|Kalamazoo|Kalkaska|Kent|Keweenaw|Lake|Lapeer|Leelanau|Lenawee|Livingston|Luce|Mackinac|Macomb|Manistee|Marquette|Mason|Mecosta|Menominee|Midland|Missaukee|Monroe|Montcalm|Montmorency|Muskegon|Newaygo|Oakland|Oceana|Ogemaw|Ontonagon|Osceola|Oscoda|Otsego|Ottawa|Presque Isle|Roscommon|Saginaw|Sanilac|Schoolcraft|Shiawassee|St. Clair|St. Joseph|Tuscola|Van Buren|Washtenaw|Wayne|Wexford'.split(
     '|',
   );
+function checked(date: string) {
+  return new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  });
+}
 function Card({ p }: { p: Program }) {
   return (
     <article tabIndex={-1} data-program={p.id}>
       <strong>{p.name}</strong>
-      <small>{p.operator}</small>
+      <small>
+        {p.operator}
+        {programArea(p) === 'National' && ' · National'}
+      </small>
       <p>{p.amount}</p>
       <p>
         <b>Who:</b> {p.eligibility}
@@ -25,19 +41,13 @@ function Card({ p }: { p: Program }) {
         <a href={p.url} target="_blank" rel="noreferrer">
           Official page ↗ · {new URL(p.url).hostname}
         </a>
-        <small>
-          Checked{' '}
-          {new Date(p.checked + 'T12:00:00Z').toLocaleDateString('en-US', {
-            dateStyle: 'medium',
-            timeZone: 'UTC',
-          })}
-        </small>
+        <small>Checked {checked(p.checked)}</small>
       </div>
       <details>
         <summary>Requirements</summary>
         <p>{p.requirements}</p>
-        <p>Renters and owners: {p.tenure}</p>
-        <p>Service area: {p.boundary}</p>
+        {p.tenure !== 'Not listed' && <p>Renters and owners: {p.tenure}</p>}
+        {p.boundary !== 'Not listed' && <p>Service area: {p.boundary}</p>}
         <p>{p.apply}</p>
         {p.sources
           .filter((s) => s.url !== p.url)
@@ -84,7 +94,7 @@ export function ProgramsPanel() {
   const reason =
     hint?.id === 'mi-45'
       ? 'Free design visit · Washtenaw County'
-      : hint && `${hint.amount} · ${hint.area}`;
+      : hint && `${hint.amount} · ${programArea(hint)}`;
   return (
     <div class="programs">
       {hint && (
@@ -159,7 +169,9 @@ export function ProgramsPanel() {
                   {g.name}
                 </a>{' '}
                 · {g.town}
-                <small>Checked {g.checked}</small>
+                <small>
+                  {new URL(g.url).hostname} · Checked {checked(g.checked)}
+                </small>
               </p>
             ))}
           </section>
@@ -168,7 +180,6 @@ export function ProgramsPanel() {
           <p>No reviewed matches yet.</p>
         ) : (
           <>
-            <small>{notice}</small>
             {(['local', 'billing', 'classes'] as const).map((group) => {
               const rows = visible.filter(
                 (p) =>
@@ -194,6 +205,7 @@ export function ProgramsPanel() {
                 {all ? 'Show fewer' : `All programs (${list.length})`}
               </button>
             )}
+            <small>{notice}</small>
           </>
         )}
       </details>

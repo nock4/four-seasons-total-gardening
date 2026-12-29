@@ -1,7 +1,13 @@
 import data from '../../../../regions/us-mi-se/programs.json';
 import { assertValid, Programs, ProgramInput, check, type Program } from '@fstg/schemas';
 export const programInput = ProgramInput;
-export const notice = 'Check details with the program; not financial or legal advice.';
+export const notice = 'Check details with the program.';
+// Coverage in the picker stays Michigan-wide, even for national organizations.
+export function programArea(p: Program) {
+  return ['mi-72', 'mi-13', 'mi-48', 'mi-12', 'mi-15', 'mi-212'].includes(p.id)
+    ? 'National'
+    : p.area;
+}
 export type Feature = Program['features'][number];
 const rows = assertValid<Programs>(Programs, data).programs;
 export function published(
@@ -53,15 +59,21 @@ export function matches({ location = {}, features = [], audience = 'general' }: 
       (p.type === 'sale' || p.type === 'training' ? 1 : 0)
     );
   }
-  return published()
-    .filter((p) => {
-      if (p.type === 'nursery' || p.audience !== audience) return false;
-      if (p.area === 'Michigan') return true;
-      if (p.municipalities.length && !p.municipalities.some((m) => norm(m) === city)) return false;
-      if (!county) return !!p.municipalities.length;
-      return (p.counties ?? [p.area]).some((c) => norm(c) === county);
-    })
-    .sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+  const candidates = published().filter((p) => {
+    if (p.type === 'nursery' || p.audience !== audience) return false;
+    if (p.area === 'Michigan') return true;
+    if (p.municipalities.length && !p.municipalities.some((m) => norm(m) === city)) return false;
+    if (!county) return !!p.municipalities.length;
+    return (p.counties ?? [p.area]).some((c) => norm(c) === county);
+  });
+  // The two Grand Rapids listings point to the same application. Prefer the latest check.
+  const unique = new Map<string, Program>();
+  for (const p of candidates) {
+    const key = `${p.name}|${p.url}`;
+    const earlier = unique.get(key);
+    if (!earlier || earlier.checked < p.checked) unique.set(key, p);
+  }
+  return [...unique.values()].sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
 }
 export function listPrograms(input: unknown) {
   if (check(ProgramInput, input).length)
