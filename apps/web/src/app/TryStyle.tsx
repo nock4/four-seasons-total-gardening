@@ -247,15 +247,17 @@ export function TryStyle() {
             <div aria-live="polite">
               {proposal.note}
               {three && ' · Mature size'}
-              <small class="style-note">
-                {card.roles.drift
-                  ? card.note
-                  : placedCrops(project).length
-                    ? null
-                    : looks[card.id]
-                      ? 'Michigan native plants only.'
-                      : card.note}
-              </small>
+              {!proposal.care && (
+                <small class="style-note">
+                  {card.roles.drift
+                    ? card.note
+                    : placedCrops(project).length
+                      ? null
+                      : looks[card.id]
+                        ? 'Michigan native plants only.'
+                        : card.note}
+                </small>
+              )}
             </div>
             <div class="style-actions">
               <button

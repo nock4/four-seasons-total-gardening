@@ -1,3 +1,4 @@
+import { careEvidence } from '@fstg/engine';
 import type { Cultivated, Project, Species } from '@fstg/schemas';
 import { carePlan, MONTHS, plantsInPlan, SEASONS, sources, yearsLabel } from './care';
 import { escapeText, foldLine } from './ics';
@@ -35,7 +36,23 @@ export function todo(
   const natives = placed.filter((s) => !s.id.startsWith('user:'));
   const missing = placed.filter((s) => s.id.startsWith('user:')).map((s) => s.commonName);
   const plan = carePlan(natives, { roadSalt: !!p.site.defaults.roadSalt });
-  const months = Array.from({ length: 12 }, (_, offset) => {
+  const cover =
+    !!p.site.defaults.noCare &&
+    !crops.length &&
+    p.planting.matrix.length > 0 &&
+    !p.planting.lawn.length &&
+    !p.planting.paths.some((x) => x.kind === 'mown') &&
+    [
+      ...p.planting.matrix,
+      ...p.planting.scatter,
+      ...p.planting.drifts,
+      ...p.planting.woody,
+      ...p.planting.plants,
+    ].every(
+      (i) =>
+        i.id.startsWith('nocare.') && 'speciesId' in i && Object.hasOwn(careEvidence, i.speciesId),
+    );
+  const months = Array.from({ length: cover ? 24 : 12 }, (_, offset) => {
     const date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
     const index = date.getMonth();
     return { year: date.getFullYear(), month: index + 1, name: MONTHS[index]!, jobs: [] as Job[] };
@@ -115,33 +132,42 @@ export function todo(
   const start = calendarStart(p, date, now);
   const year = Number(start.slice(0, 4)),
     planted = Number(start.slice(5, 7));
-  if (
-    p.site.defaults.noCare &&
-    p.planting.matrix.some((m) => m.id.startsWith('nocare.')) &&
-    [
-      ...p.planting.matrix,
-      ...p.planting.drifts,
-      ...p.planting.woody,
-      ...p.planting.scatter,
-      ...p.planting.plants,
-    ].every((i) => i.id.startsWith('nocare.'))
-  ) {
+  if (cover) {
+    const wet =
+      p.site.defaults.moisture === 'wet' ||
+      p.planting.matrix.every((m) => m.speciesId === 'grays-sedge');
+    const cut = placed.filter((s) => careEvidence[s.id]?.cut);
+    const establish = (first: boolean): Job => ({
+      title: first ? 'Year 1' : 'Year 2',
+      detail:
+        (first ? 'Pull weeds before they crowd new plants.' : 'Pull weeds as needed.') +
+        (wet
+          ? ' Check the soil before watering. Skip it if the ground is damp.'
+          : ' Water deeply only if the soil dries out.'),
+      plants: [],
+      refs: [
+        sources['MSU planting'],
+        'https://arboretum.wisc.edu/content/uploads/2015/04/RGS-5-1_Rain-Garden-Maintenance.pdf',
+      ],
+      msu: sources['MSU planting'],
+    });
+    const trim: Job = {
+      title: 'Each year at the end of winter',
+      detail: 'Leave stems standing through winter. Cut back dead blades before new growth starts.',
+      plants: cut.map((s) => s.commonName),
+      refs: [...new Set(cut.map((s) => careEvidence[s.id]!.cut!))],
+    };
+    if (!date)
+      return {
+        months: [],
+        missing,
+        relative: [establish(true), establish(false), ...(cut.length ? [trim] : [])],
+      };
     for (const m of months) {
       const age = (m.year - year) * 12 + m.month - planted;
-      if (age < 0 || age >= 24 || m.month < 4 || m.month > 10) continue;
-      m.jobs.push({
-        title: age < 12 ? 'Water new plants and pull weeds' : 'Check for weeds and dry soil',
-        detail:
-          age < 12
-            ? 'Year 1: Water deeply if the soil dries out. Pull weeds before they crowd the new plants.'
-            : 'Year 2: Pull weeds as needed. Water only during drought.',
-        plants: [],
-        refs: [
-          sources['MSU planting'],
-          'https://arboretum.wisc.edu/content/uploads/2015/04/RGS-5-1_Rain-Garden-Maintenance.pdf',
-        ],
-        msu: sources['MSU planting'],
-      });
+      if (age < 0) continue;
+      if (m.month === 3 && cut.length && age > 0) m.jobs.push(trim);
+      if (age < 24 && m.month >= 4 && m.month <= 10) m.jobs.push(establish(age < 12));
     }
     return { months, missing };
   }

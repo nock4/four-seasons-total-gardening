@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 const shots = process.env.CARE_SHOTS;
 for (const [yard, hours, texture, drainage, moisture] of [
+  ['unknown', '', '', '', ''],
   ['dry', '7', 'sand', 'well', 'dry'],
   ['shade', '2', 'clay', 'well', 'medium'],
   ['wet', '7', 'clay', 'poor', 'wet'],
@@ -19,6 +20,9 @@ for (const [yard, hours, texture, drainage, moisture] of [
     await page.goto('/');
     await click('Open a saved garden');
     await page.getByRole('button', { name: /Blank garden/ }).click();
+    await page.getByRole('radio', { name: 'Metres' }).click();
+    await page.getByLabel('Lot width (m)').fill('9');
+    await page.getByLabel('Lot depth (m)').fill('12');
     await click('Create garden');
     await click('Try a style');
     const modal = page.getByRole('dialog', { name: 'Try a style' });
@@ -27,12 +31,15 @@ for (const [yard, hours, texture, drainage, moisture] of [
     await toggle.check();
     if (!(await modal.locator('.care-fields').count())) await click('Site details');
     await expect(modal.locator('.care-fields select')).toHaveCount(4);
-    await shot('site');
+
     for (const [i, v] of [hours, texture, drainage, moisture].entries())
       await modal.locator('.care-fields select').nth(i).selectOption(v);
+    await modal.locator('.care-fields').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await shot('site');
     await click('Done with site details');
     await page.getByTestId('try-cottage-garden').click();
     await expect(modal.getByText(/Care after year 2/)).toBeVisible();
+    await expect(modal).not.toContainText('Minnesota special concern');
     await shot('plan');
     if (shots) {
       await modal.getByRole('button', { name: '3D', exact: true }).click();
@@ -47,7 +54,53 @@ for (const [yard, hours, texture, drainage, moisture] of [
     await modal.getByRole('button', { name: 'Apply' }).click();
     await click('Project menu');
     await page.getByRole('menuitem', { name: 'To do' }).click();
-    await expect(page.getByText(/Water new plants and pull weeds/).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Year 1' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Year 2' })).toBeVisible();
+    await expect(page.locator('[data-month]')).toHaveCount(0);
     await shot('todo');
   });
 }
+
+test('Ready-made plan keeps the setting in Totals and Ask AI', async ({ page }, info) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Pick a ready-made plan/ }).click();
+  await page.locator('[data-starter="prairie-matrix"]').click();
+  const option = page.getByLabel('No mowing, weeding or watering').filter({ visible: true });
+  await option.check();
+  const site = page.locator('.care-fields');
+  if (!(await site.count())) await page.getByRole('button', { name: 'Site details' }).click();
+  for (const [i, v] of ['7', 'sand', 'well', 'dry'].entries())
+    await site.locator('select').nth(i).selectOption(v);
+  await page.getByRole('button', { name: 'Open this plan' }).click();
+  await page
+    .getByRole('tab', { name: info.project.name === 'phone' ? /Totals/ : /Garden/ })
+    .click();
+  await expect(option).toBeChecked();
+  await page.getByRole('tab', { name: /Ask AI/ }).click();
+  await expect(option).toBeChecked();
+});
+
+test('Agent preview explains site-matched choices and exclusions', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open a saved garden' }).click();
+  await page.getByRole('button', { name: /Blank garden/ }).click();
+  await page.getByRole('button', { name: 'Create garden' }).click();
+  await expect(page.locator('svg.plan')).toBeVisible();
+  const result = await page.evaluate(() =>
+    window.fstgAgent!.callTool('preview_style', {
+      styleId: 'cottage-garden',
+      scope: 'yard',
+      seed: 1,
+      noCare: true,
+    }),
+  );
+  expect(result).toMatchObject({
+    status: 'preview',
+    care: {
+      chosen: expect.arrayContaining([
+        expect.objectContaining({ url: expect.stringMatching(/^https:/), why: expect.any(String) }),
+      ]),
+      missingData: expect.arrayContaining(['common-milkweed']),
+    },
+  });
+});

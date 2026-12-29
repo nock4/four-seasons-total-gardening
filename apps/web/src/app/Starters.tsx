@@ -186,7 +186,7 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
       <CareSetting value={defaults} plan={view.project} onChange={change} />
       {defaults.noCare ? (
         !view.project.planting.matrix.length && (
-          <p role="status">No verified cover fits this site and height limit.</p>
+          <p role="status">No match in our data for this site yet.</p>
         )
       ) : (
         <>

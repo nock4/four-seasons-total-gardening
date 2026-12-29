@@ -1,3 +1,4 @@
+import { careChecked } from '@fstg/engine';
 import { useState } from 'preact/hooks';
 import { frostNote, todo, todoIcs } from '../core/todo';
 import { sources } from '../core/care';
@@ -74,7 +75,25 @@ export function Todo() {
           />
         </label>
       )}
-      {!active && !list.missing.length && (
+      {list.relative && <p>Enter the planting date to add these jobs to your calendar.</p>}
+      {list.relative?.map((j) => (
+        <section>
+          <h2>{j.title}</h2>
+          <div>
+            <p>
+              {j.plants.join(', ')}
+              {j.plants.length ? ': ' : ''}
+              {j.detail}
+            </p>
+            {j.refs.map((url) => (
+              <a href={url} target="_blank" rel="noreferrer">
+                {new URL(url).hostname} · {careChecked}{' '}
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+      {!list.relative && !active && !list.missing.length && (
         <p>
           {p.site.defaults.noCare && p.planting.matrix.length
             ? 'No routine care scheduled. Leave stems standing.'
@@ -112,6 +131,14 @@ export function Todo() {
                     {j.detail && (
                       <div>
                         {j.detail}{' '}
+                        {p.site.defaults.noCare &&
+                          !j.msu &&
+                          j.title.startsWith('Each year') &&
+                          j.refs.map((url) => (
+                            <a href={url} target="_blank" rel="noreferrer">
+                              {new URL(url).hostname} · {careChecked}{' '}
+                            </a>
+                          ))}
                         {j.msu && (
                           <a href={j.msu} target="_blank" rel="noreferrer">
                             MSU Extension

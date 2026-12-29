@@ -1,5 +1,5 @@
 import type { Project } from '@fstg/schemas';
-import { careChecked, careEvidence, fernSoil } from '@fstg/engine';
+import { careChecked, careEvidence } from '@fstg/engine';
 import { useState } from 'preact/hooks';
 import { species } from '@fstg/region-us-mi-se';
 import { sources } from '../core/care';
@@ -53,6 +53,7 @@ export function CareSetting({
   onChange: (d: Defaults) => void;
   plan?: Project;
 }) {
+  const excluded = species.filter((s) => !Object.hasOwn(careEvidence, s.id));
   const [edit, show] = useState(false);
   const missing = fields.some(([key]) => value[key] === undefined);
   const ids = new Set(
@@ -62,6 +63,7 @@ export function CareSetting({
           .map((i) => i.speciesId)
       : [],
   );
+  const cuts = [...new Set([...ids].flatMap((id) => careEvidence[id]?.cut ?? []))];
   return (
     <div class="no-care">
       <label class="crop-option">
@@ -74,7 +76,7 @@ export function CareSetting({
             onChange({ ...value, noCare });
           }}
         />
-        No mowing, weeding or watering
+        No mowing, weeding or watering after year 2
       </label>
       {value.noCare && (
         <div class="care-site">
@@ -118,7 +120,7 @@ export function CareSetting({
             </>
           )}
           {missing && (
-            <p>For “Not sure”, we favor plants that suit more conditions. Check before buying.</p>
+            <p>“Not sure” gives a tentative match. Check light and soil before buying.</p>
           )}
           <p>
             Water as needed and pull weeds for the first one or two growing seasons.{' '}
@@ -129,21 +131,29 @@ export function CareSetting({
           </p>
           {ids.size > 0 ? (
             <p>
-              Care after year 2: no routine mowing, weeding or watering planned for this cover.
-              Leave stems standing.
+              Care after year 2:{' '}
+              {cuts.length ? (
+                <>
+                  cut back dead blades in late winter.{' '}
+                  {cuts.map((url) => (
+                    <a href={url} target="_blank" rel="noreferrer">
+                      {url.includes('Sedges') ? 'Sedges' : 'Grasses'} · {careChecked}{' '}
+                    </a>
+                  ))}
+                </>
+              ) : (
+                'no routine jobs planned for this cover.'
+              )}
             </p>
           ) : (
             <p>
-              Applies to new plans, not existing plants. Native cover replaces lawn across the
-              garden.
+              New plans use native cover where we have a match. Existing plants keep their usual
+              care.
             </p>
           )}
           <details>
-            <summary>Left out: not enough data</summary>
-            {species
-              .filter((s) => !Object.hasOwn(careEvidence, s.id))
-              .map((s) => s.commonName)
-              .join(', ')}
+            <summary>Left out (not enough data to be sure): {excluded.length} plants</summary>
+            {excluded.map((s) => s.commonName).join(', ')}
           </details>
           {!!ids.size && (
             <details>
@@ -156,12 +166,17 @@ export function CareSetting({
                       <a href={fact.url} target="_blank" rel="noreferrer">
                         {species.find((s) => s.id === id)?.commonName}
                       </a>
-                      : {fact.why} {id === 'cinnamon-fern' && <a href={fernSoil}>Soil</a>}
+                      : {fact.why}{' '}
+                      {fact.refs.map((url) => (
+                        <a href={url} target="_blank" rel="noreferrer">
+                          {new URL(url).hostname}{' '}
+                        </a>
+                      ))}
                     </p>
                   )
                 );
               })}
-              NC State Extension · Checked {careChecked}
+              Checked {careChecked}
             </details>
           )}
         </div>

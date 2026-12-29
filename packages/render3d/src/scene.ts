@@ -555,7 +555,13 @@ export function autoWindows(house: NonNullable<Project['site']['house']>) {
 }
 
 /** Deterministic jittered-grid positions inside a polygon, thinned to at most `max`. */
-export function samplePositions(poly: Vec2[], spacing: number, max: number, seed: number): Vec2[] {
+export function samplePositions(
+  poly: Vec2[],
+  spacing: number,
+  max: number,
+  seed: number,
+  organic = false,
+): Vec2[] {
   const shape = shapeOf(poly);
   const [x0, y0, x1, y1] = bbox(poly);
   const rng = createRng(seed);
@@ -569,6 +575,15 @@ export function samplePositions(poly: Vec2[], spacing: number, max: number, seed
       ];
       if (contains(shape, q)) pts.push(q);
     }
+  }
+  // Uniform strides through rows can alias into stripes at the instance cap.
+  // Stratify by sequence and vary the selected index within each stratum.
+  if (organic && pts.length > max) {
+    const stride = pts.length / max;
+    return Array.from(
+      { length: max },
+      (_, i) => pts[rng.int(Math.floor(i * stride), Math.floor((i + 1) * stride) - 1)]!,
+    );
   }
   if (pts.length <= max) return pts;
   const step = pts.length / max;
@@ -1195,9 +1210,13 @@ export function buildYard(
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
     if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season).litter) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
-      const points = samplePositions(m.polygon, spacing, CARPET_MAX[q.name], seed).filter(
-        (p) => !driftShapes.some((t) => contains(t, p)),
-      );
+      const points = samplePositions(
+        m.polygon,
+        spacing,
+        CARPET_MAX[q.name],
+        seed,
+        m.id.startsWith('nocare.'),
+      ).filter((p) => !driftShapes.some((t) => contains(t, p)));
       if (points.length) {
         patches.push({ id: m.id, polygon: m.polygon, species: s, points, exclude: driftShapes });
         continue;
@@ -1243,6 +1262,7 @@ export function buildYard(
       spacing,
       crowns || (s.id === 'wild-ginger' && !opts.maxPerMatrix) ? CARPET_MAX[q.name] : limit,
       seed,
+      m.id.startsWith('nocare.'),
     )
       .filter((p) => !driftShapes.some((t) => contains(t, p)))
       .forEach((p, i) => plantAt(s, p, H(s), seed + i, info));

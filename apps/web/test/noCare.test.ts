@@ -139,7 +139,7 @@ it('leaves a wet sand island open rather than crossing zones', () => {
   );
 });
 
-it('schedules only the first two years for native cover', () => {
+it('schedules two years of establishment, then only the sourced cut', () => {
   const p = newProject({ name: 'Care' });
   p.site.defaults = {
     noCare: true,
@@ -160,5 +160,22 @@ it('schedules only the first two years for native cover', () => {
     ).months.flatMap((m) => m.jobs);
   expect(jobs(2026).length).toBeGreaterThan(0);
   expect(jobs(2027).length).toBeGreaterThan(0);
-  expect(jobs(2028)).toEqual([]);
+  expect(jobs(2028).map((j) => j.title)).toEqual(Array(2).fill('Each year at the end of winter'));
+  expect(new Set(jobs(2026).map((j) => j.title))).toEqual(
+    new Set(['Year 1', 'Year 2', 'Each year at the end of winter']),
+  );
+  const wet = newProject({ name: 'wet' });
+  wet.site.defaults = {
+    sunHours: 7,
+    texture: 'clay',
+    moisture: 'wet',
+    drainage: 'poor',
+    noCare: true,
+  };
+  const w = executeAll(wet, planNoCare(wet, ctx, []).cmds, ctx);
+  if (!w.ok) throw Error(w.error);
+  const list = todo(w.project, new Map(species.map((s) => [s.id, s])), [], new Date());
+  expect(list.months).toHaveLength(0);
+  expect(list.relative?.map((j) => j.title)).toContain('Year 2');
+  expect(JSON.stringify(list)).not.toMatch(/drought/);
 });

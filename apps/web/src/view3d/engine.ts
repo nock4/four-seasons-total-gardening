@@ -580,7 +580,18 @@ export class Viewer {
       const dir = phone
         ? new THREE.Vector3(-0.2, 0.92, 0.55).normalize()
         : new THREE.Vector3(-0.42, 0.6, 0.85).normalize();
-      this.camera.position.set(b.cx + dir.x * dist, dir.y * dist, b.cz + dir.z * dist);
+      if (
+        this.opts.fitRows &&
+        this.project?.planting.matrix.some((m) => m.id.startsWith('nocare.'))
+      ) {
+        // Frame a planting group, rather than reducing a whole lot to dots.
+        const points = this.project.planting.scatter
+          .filter((s) => s.id.startsWith('nocare.'))
+          .flatMap((s) => s.points);
+        const [x, z] = points[Math.floor(points.length / 2)] ?? [b.cx, b.cz];
+        this.orbit.target.set(x, 0.4, z);
+        this.camera.position.set(x - 2.6, 2.7, z + 4.6);
+      } else this.camera.position.set(b.cx + dir.x * dist, dir.y * dist, b.cz + dir.z * dist);
     }
     if (this.project?.id === 'demo-prairie' && keepAngle) {
       const distance = Math.max(39, 28 / this.camera.aspect);

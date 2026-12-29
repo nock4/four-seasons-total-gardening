@@ -18,7 +18,8 @@
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   margin: 8px 0;
 }
-.care-fields select {
+.no-care .care-fields select {
+  max-width: 100%;
   display: block;
   width: 100%;
   min-height: 40px;
