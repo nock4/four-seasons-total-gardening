@@ -63,10 +63,13 @@ export function seasonRoute(project: Project, types: ObjectType[] = []) {
   return (fraction: number) => {
     const t = fraction - Math.sin(2 * Math.PI * fraction) * 0.055;
     if (main) {
-      const u = 0.09 + t * Math.min(0.54, 24 / length);
+      // The Showcase walk ends at a bare bench landing. Stay on the planted
+      // stretch and turn toward the border as the path bends away from it.
+      const u = 0.09 + t * Math.min(showcase ? 0.26 : 0.54, 24 / length);
       const eye = main.getPointAt(u);
       const aim = main.getPointAt(u + Math.min(0.225, 5 / length));
       aim.y -= Math.min(0.95, eye.distanceTo(aim) * 0.23);
+      if (showcase) aim.x += 2.5 * t * t;
       return { eye, aim };
     }
     const angle = (t - 0.5) * 1.24;
