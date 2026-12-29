@@ -524,7 +524,7 @@ export function Editor() {
                   role="menuitem"
                   onClick={() => {
                     setMenu(false);
-                    setState({ dialog: 'export' });
+                    setState({ dialog: 'export', toast: null });
                   }}
                 >
                   Export pictures and TreeGen Studio scene…

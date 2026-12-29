@@ -97,7 +97,7 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
     scenery,
     snow: snow && st.season === 'winter',
     season: st.season,
-    age: preview ? ('mature' as const) : st.age,
+    age: preview && preview.id !== 'shared' ? ('mature' as const) : st.age,
     quality,
     weeds: st.weeds3d,
   };
@@ -140,7 +140,7 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
     setBusy(true);
   }, [project]);
   // the sun study's date and time drive the 3D light (when the study is on)
-  const studySun = useStudySun();
+  const studySun = useStudySun(project);
   useEffect(() => {
     viewer.current?.setSun(studySun, golden);
   }, [studySun?.azimuth, studySun?.elevation, golden, viewer.current]);

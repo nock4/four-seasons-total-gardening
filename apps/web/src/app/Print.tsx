@@ -1,3 +1,6 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
+import { todo } from '../core/todo';
+import { placedCrops } from './Cultivated';
 import { GardenName } from './GardenName';
 import { usePhaseFilter } from './Phases';
 import { purchases } from '../core/phases';
@@ -98,7 +101,17 @@ export function PrintSheet() {
   const c = compute(p, ctx);
   const key = plantKey(p, t, speciesById);
   const { phase, filter } = usePhaseFilter(true);
-  const rows = t ? plantList(p, t, c, speciesById, purchases(key, phase)) : [];
+  const list = purchases(key, phase);
+  const rows = t
+    ? plantList(
+        p,
+        t,
+        c,
+        speciesById,
+        list.filter((e) => speciesById.has(e.id)),
+      )
+    : [];
+  const months = todo(p, speciesById, placedCrops(p), new Date()).months;
   const style = allStyles.find((s) => s.id === p.styleId);
   const plan = p.starter ? allStarters.find((x) => x.id === p.starter!.id) : undefined;
   const beds = installPlan(p, c, key, u, (tid) => objectTypeById.get(tid)?.name ?? tid);
@@ -147,8 +160,7 @@ export function PrintSheet() {
               : ''}
             Lot {fmtFtIn(lot.w, u)} × {fmtFtIn(lot.h, u)}
             {t ? ` · ${fmtArea(t.areas.beds, u)} planted` : ''}
-            {t && t.areas.lawn > 0 ? ` · ${fmtArea(t.areas.lawn, u)} lawn` : ''} · Michigan native
-            plants ·{' '}
+            {t && t.areas.lawn > 0 ? ` · ${fmtArea(t.areas.lawn, u)} lawn` : ''} · Michigan garden ·{' '}
             {new Date().toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'long',
@@ -158,6 +170,25 @@ export function PrintSheet() {
         </header>
         <PlanDrawing entries={key} />
       </section>
+      <section class="sheet print-todo">
+        <h2>To do</h2>
+        {months
+          .filter((m) => m.jobs.length)
+          .map((m) => (
+            <div>
+              <h3>
+                {m.name} {m.year}
+              </h3>
+              <ul>
+                {m.jobs.map((j) => (
+                  <li>
+                    <strong>{j.title}</strong> {j.plants.join(', ')} {j.detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+      </section>
       <PrepPages />
       <section class="sheet">
         <h2>Plan key</h2>
@@ -166,13 +197,15 @@ export function PrintSheet() {
             <li key={e.id}>
               <KeyChip e={e} />
               <GardenName name={e.name} />
-              {e.layer === 'matrix'
-                ? ' (ground layer)'
-                : e.layer === 'scatter'
-                  ? e.bulb
-                    ? ` (${e.count} groups of 3: ${e.buy} plants)`
-                    : ' (sprinkled)'
-                  : ''}
+              {cultivatedById.has(e.id)
+                ? ' (non-native)'
+                : e.layer === 'matrix'
+                  ? ' (ground layer)'
+                  : e.layer === 'scatter'
+                    ? e.bulb
+                      ? ` (${e.count} groups of 3: ${e.buy} plants)`
+                      : ' (sprinkled)'
+                    : ''}
             </li>
           ))}
         </ul>
@@ -180,9 +213,20 @@ export function PrintSheet() {
         <h2 class="shopping-title" id="print-plants" tabIndex={-1}>
           Plant list{phase && ' · Year ' + phase.year + ' · ' + phase.count + ' plants'}
         </h2>
-        <ShoppingNote />
+        {rows.length > 0 && <ShoppingNote />}
         <PrepShopping phase={phase} />
-        <PlantTable rows={rows} u={u} />
+        {rows.length > 0 && <PlantTable rows={rows} u={u} />}
+        {list.map((e) => {
+          const crop = cultivatedById.get(e.id);
+          return (
+            crop && (
+              <p>
+                {e.n}. {e.name} (non-native) × {e.buy} ·{' '}
+                <a href={crop.sources[0]}>{new URL(crop.sources[0]!).hostname}</a>
+              </p>
+            )
+          );
+        })}
         <ul class="small notes">
           {rows.some((r) => r.bulb) && (
             <li>
@@ -309,6 +353,15 @@ function KeyChip({ e }: { e: Pick<KeyEntry, 'n' | 'colour' | 'edge'> }) {
   );
 }
 
+function PlantSource({ id }: { id: string }) {
+  const plant = speciesById.get(id);
+  const ref = plant?.nativity.evidence[0];
+  return ref?.url ? (
+    <a href={ref.url}>{new URL(ref.url).hostname}</a>
+  ) : (
+    <>{id.startsWith('user:') ? 'Your plant' : 'Regional plant list'}</>
+  );
+}
 function PlantTable({ rows, u }: { rows: ListRow[]; u: 'ft' | 'm' }) {
   const lo = rows.reduce((a, r) => a + r.low, 0);
   const hi = rows.reduce((a, r) => a + r.high, 0);
@@ -337,6 +390,10 @@ function PlantTable({ rows, u }: { rows: ListRow[]; u: 'ft' | 'm' }) {
                 <FormMark plant={speciesById.get(r.id)} size={15} /> {r.name}
               </strong>{' '}
               <em>{r.latin}</em>
+              <br />
+              <small>
+                <PlantSource id={r.id} />
+              </small>
             </td>
             <td data-label="Use">{LAYER[r.layer]}</td>
             <td data-label="Height" class="n">
