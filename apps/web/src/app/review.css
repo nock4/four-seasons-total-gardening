@@ -1,0 +1,55 @@
+.garden-review {
+  color: inherit;
+  background: #fffdf6;
+  border: 0;
+  border-radius: 14px;
+  width: min(34rem, 94vw);
+  max-height: 85dvh;
+  padding: 0 20px 20px;
+  overscroll-behavior: contain;
+  text-align: left;
+  line-height: 1.45;
+}
+.garden-review::backdrop {
+  background: #162c2580;
+}
+.garden-review header {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  z-index: 1;
+}
+.garden-review h2 {
+  margin: 0;
+}
+.garden-review > details > summary {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 0;
+  border-top: 1px solid #cccaba;
+}
+.garden-review article {
+  padding: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+.garden-review article strong {
+  display: block;
+  font-size: 16px;
+}
+.garden-review article p {
+  margin: 4px 0;
+  font-size: 15px;
+}
+.garden-review article summary {
+  padding: 8px 0;
+}
+.garden-review summary {
+  cursor: pointer;
+}
+.garden-review article button {
+  margin-top: 6px;
+}

@@ -1,3 +1,4 @@
+import { cultivatedById } from '@fstg/region-us-mi-se';
 /** Opening project files and the demo. */
 import { makeProjectId, parseProjectText } from '../core/projectFile';
 import type { Project } from '@fstg/schemas';
@@ -6,7 +7,7 @@ import { imageKeyFor, projectForDevice } from '../core/aerial';
 import { buildDemo, DEMO_ID } from '../core/demo';
 import { ctx, flushSave, openProject, packSpecies, toast } from './store';
 
-const known = new Set(packSpecies.map((s) => s.id));
+const known = new Set([...packSpecies.map((s) => s.id), ...cultivatedById.keys()]);
 
 export async function importFile(f: File): Promise<boolean> {
   const text = await f.text();

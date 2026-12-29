@@ -198,7 +198,7 @@ test('demo yard: palette fit, info card, totals (screenshots)', async ({ page })
   await page.getByLabel('Search plants').fill('common milkweed');
   await page.getByRole('button', { name: 'Info about Common milkweed' }).click();
   const card = page.getByRole('dialog');
-  await expect(card).toContainText('Yes, keep away from pets and children');
+  await expect(card).toContainText('People and livestock:');
   await expect(card).toContainText(/Edible\s*Not checked yet/);
   await expect(card).not.toContainText(/Edible\s*No\b/);
   await card.getByText('Toxicity', { exact: true }).scrollIntoViewIfNeeded();

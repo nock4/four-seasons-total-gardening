@@ -102,9 +102,8 @@ export function passesFilters(s: Species, f: PlantFilters): boolean {
   }
   if (f.bloomMonth && !s.bloom.months.includes(f.bloomMonth)) return false;
   if (f.wildlife.keystone && !s.wildlifeEvidence?.keystone) return false;
-  const b = wildlifeBadges(s);
   if (f.wildlife.host && !s.wildlifeEvidence?.caterpillarHost) return false;
-  if (f.wildlife.pollinators && !b.some((x) => x.key === 'pollinators')) return false;
+  if (f.wildlife.pollinators && !s.wildlifeEvidence?.keystone?.specialistBees) return false;
   if (f.wildlife.birds && !s.wildlifeEvidence?.birdFood) return false;
   if (f.nativeOnly && !s.nativity.regionNative) return false;
   return true;

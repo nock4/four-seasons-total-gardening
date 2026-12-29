@@ -11,7 +11,13 @@ function facts(s: Species) {
       items.push({ ...k, label: `${k.lepidoptera.count} caterpillar species (genus count)` });
     if (k.specialistBees) items.push({ ...k, label: `Specialist bees collect ${k.genus} pollen` });
   }
-  if (h) items.push({ ...h, label: 'Caterpillars feed on this plant' });
+  if (h && !k?.lepidoptera)
+    items.push({
+      ...h,
+      label: s.scientificName.startsWith('Asclepias ')
+        ? 'Monarch caterpillars feed on this plant'
+        : 'Caterpillars feed on this plant',
+    });
   if (b)
     items.push({
       ...b,
@@ -35,7 +41,13 @@ function Links({ plant }: { plant: Species }) {
 }
 export function WildlifeCard({ plant }: { plant: Species }) {
   const e = plant.wildlifeEvidence;
-  if (!e) return null;
+  if (!e)
+    return (
+      <div class="wide" data-testid="wildlife-card">
+        <dt>Wildlife</dt>
+        <dd>Not checked yet</dd>
+      </div>
+    );
   return (
     <div class="wide" data-testid="wildlife-card">
       <dt>Wildlife</dt>
@@ -43,8 +55,15 @@ export function WildlifeCard({ plant }: { plant: Species }) {
         <Links plant={plant} />
         {e.keystone && (
           <div class="small muted">
-            Keystone plants feed many insects. Counts cover all {e.keystone.genus} species on the
-            regional list.
+            <a
+              href="https://nwf.org/Magazines/National-Wildlife/2022/April-May/Conservation/Keystone-Plants"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Keystone plants
+            </a>{' '}
+            support far more caterpillars than most. Birds feed them to their young. The count
+            covers the whole {e.keystone.genus} group.
           </div>
         )}
         <details class="small">
@@ -79,10 +98,16 @@ export function WildlifeTotals({ plants }: { plants: Species[] }) {
       <h3>Wildlife</h3>
       <p>
         {k} native {k === 1 ? 'species in a keystone genus' : 'species in keystone genera'} · {h}{' '}
-        documented caterpillar {h === 1 ? 'host' : 'hosts'}
+        with caterpillar host records
       </p>
       <p>
-        Native blooms: {months.size} of 7 months, Apr–Oct (estimate).
+        Native blooms (Apr–Oct, estimate):{' '}
+        {months.size === 7
+          ? 'every month'
+          : `none listed for ${MONTHS.slice(3, 10)
+              .filter((_, i) => !months.has(i + 4))
+              .join(', ')}`}
+        .
         <br />
         Winter seed or fruit for birds:{' '}
         {winter.map((s) => s.commonName).join(', ') || 'none documented'}.
@@ -91,7 +116,8 @@ export function WildlifeTotals({ plants }: { plants: Species[] }) {
         <summary>Plants and sources</summary>
         {natives.map((s) => (
           <p key={s.id}>
-            <strong>{s.commonName}</strong> <Links plant={s} />
+            <strong>{s.commonName}</strong>{' '}
+            {s.wildlifeEvidence ? <Links plant={s} /> : 'Wildlife: not checked yet'}
             {s.bloom.months.length > 0 && (
               <span>
                 {' '}
