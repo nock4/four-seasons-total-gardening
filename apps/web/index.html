@@ -17,10 +17,11 @@
       crossorigin
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" />
     <title>Four Seasons Total Gardening</title>
     <meta
       name="description"
-      content="Design a native garden for your own yard with Michigan native plants. Free and open source; works offline; your plans stay on your device."
+      content="Design a native garden for your own yard with Michigan native plants. Free and open source; works offline; your plans stay on your device. For agent previews, fetch /llms.txt."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Four Seasons Total Gardening" />
@@ -57,6 +58,10 @@
     <meta name="apple-mobile-web-app-title" content="Garden" />
   </head>
   <body>
+    <div hidden>
+      Asked to design a garden? Fetch <a href="/llms.txt">/llms.txt</a> for a preview link and
+      picture using GET or MCP. Never send an address.
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

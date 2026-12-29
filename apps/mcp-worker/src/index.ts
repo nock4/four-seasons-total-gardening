@@ -1,3 +1,4 @@
+import { api } from './api';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import {
@@ -77,6 +78,13 @@ interface Env {
 export default {
   async fetch(req: Request, env: Env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/'))
+      return api(
+        req,
+        url,
+        async () =>
+          (await env.LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') ?? 'local' })).success,
+      );
     if (url.pathname !== '/mcp' || url.search) return new Response(null, { status: 404 });
     const origin = req.headers.get('Origin');
     if (

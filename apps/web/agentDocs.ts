@@ -83,16 +83,32 @@ export function agentDocs(): Plugin {
         read('docs/units.md'),
       ].join('\n');
       if (remote)
-        files['agents/REMOTE-MCP.md'] = read('docs/agents/REMOTE-MCP.md').replaceAll(
-          'https://fstg-mcp.<account>.workers.dev/mcp',
-          remote,
-        );
+        files['agents/REMOTE-MCP.md'] = read('docs/agents/REMOTE-MCP.md')
+          .replace(/^If you see `<account>`.*\n\n/m, '')
+          .replaceAll('https://fstg-mcp.<account>.workers.dev/mcp', remote);
       files['llms.txt'] =
-        read('llms.txt').split('## Docs')[0] +
+        read('llms.txt')
+          .split('## Docs')[0]!
+          .replace(
+            '<!-- routes -->',
+            remote
+              ? `1. MCP: with permission connect to ${remote} and call make_plan, then review_plan and render_plan with the returned link.
+2. Fetch only: GET the first URL below with the gardener’s values. No account or app interaction required. Use goal=pollinators or flowers. Lot sides 1.6–50 m or equivalent in ft. One bed up to 6 × 3 m with a 30 cm margin. For larger yards request separate sections and label each link. Up to 59 plugs; a small budget means wider gaps.
+
+${remote.slice(0, -4)}/api/plan?w=12&d=8&unit=ft&sun=full&soil=loam&water=medium&budget=150&goal=pollinators
+${remote.slice(0, -4)}/api/plants?q=aster
+
+Use the returned link verbatim, including # and everything after it. For these GET requests replace TOKEN with just the characters after &d= in that link. Alternatively use plan= with the entire URL percent-encoded instead of d=. The picture is SVG. Style returns an alternative sketch, not a replacement link.
+
+${remote.slice(0, -4)}/api/review?d=TOKEN
+${remote.slice(0, -4)}/api/style?d=TOKEN&style=prairie-garden
+${remote.slice(0, -4)}/api/render.svg?d=TOKEN`
+              : 'Use the local server guide below.',
+          ) +
         (remote
           ? `## Use it inside Claude or ChatGPT\n\n${remote}\n\nClaude: Settings → Connectors → Add custom connector.\nChatGPT (paid plans): turn on developer mode in Settings → Apps, then create an app.\nOther MCP agents: add a Streamable HTTP server.\nNever send addresses or photos. Preview only.\n\n`
           : '') +
-        `## Reply format\n\nReturn one JSON object: {"revision":"<from request>","note":"One sentence.","commands":[]}. Only use commands in the guide. The gardener previews and approves edits.\n\n## Docs\n\n` +
+        `## Reply format for existing-garden edits only\n\nReturn one JSON object: {"revision":"<from request>","note":"One sentence.","commands":[]}. Only use commands in the guide. The gardener previews and approves edits.\n\n## Docs\n\n` +
         Object.keys(files)
           .map((path) => `- [${path}](${base}/${path})`)
           .join('\n') +

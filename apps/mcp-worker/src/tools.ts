@@ -76,8 +76,8 @@ function tool(name: string, description: string, inputSchema = object({}), card 
 export const definitions = [
   tool(
     'preview_style',
-    'Preview native beds on a supplied garden. Ask the gardener to try this style and seed in the editor. Never apply.',
-    object({ garden, ...schema('preview_style').properties }),
+    'Preview native beds on a supplied garden. Scope defaults to the only bed or yard (open ground). Seed defaults to 42. Set noCare to true for low upkeep. Never apply.',
+    object({ garden, ...schema('preview_style').properties }, ['garden', 'styleId']),
   ),
   tool('get_lessons', 'Read the garden guide and lessons.'),
   tool('how_to_use', 'Read privacy and preview instructions.'),
@@ -159,6 +159,8 @@ export function replyText(name: string, d: Record<string, unknown>): string {
     return starters.map((p) => `${p.name} (${p.id}): ${p.summary}`).join('\n');
   if (name === 'get_allowed_commands')
     return `Up to ${MAX_AI_COMMANDS} commands. Use placeObject for a bench or gravel-path. Coordinates in metres, x east and y south.\n${JSON.stringify(d.schemas)}`;
+  if (d.brief) return String(d.brief);
+  if (name === 'list_programs') return JSON.stringify(d);
   if (d.plants || d.plant) {
     const plants = (d.plants ?? [d.plant]) as ReturnType<typeof candidates>;
     if (!plants.length)
@@ -184,6 +186,9 @@ export function replyText(name: string, d: Record<string, unknown>): string {
   ];
   if (name === 'make_plan')
     lines.push('Confirm site conditions in the planner. Drainage and local rules are not checked.');
+  if (d.findings) lines.push(JSON.stringify(d.findings));
+  if (d.shopping) lines.push(JSON.stringify(d.shopping), String(d.source));
+  if (d.note) lines.push(String(d.note));
   if (d.review) lines.push(JSON.stringify(d.review));
   if (d.session)
     lines.push(
@@ -325,18 +330,46 @@ function draft(a: Record<string, unknown>): Payload {
   const commands: unknown[] = [
     { type: 'addBed', bed: { id: 'border', polygon: rectPoly(0.3, 0.3, width, depth) } },
   ];
-  let left = budget;
-  for (let i = 0; i < Math.floor(width); i++)
-    for (let j = 0; j < Math.floor(depth); j++) {
-      const plant = choices.slice(0, 3)[i % Math.min(3, choices.length)]!;
-      if (left < plant.cost.high) continue;
+  // Cover missing months first, then favour the requested wildlife value.
+  // Repeat small groups across the border, tallest at the north edge.
+  const missing = new Set([4, 5, 6, 7, 8, 9, 10]);
+  const palette: typeof choices = [];
+  const rank = (p: (typeof choices)[number]) =>
+    5 * p.bloom.months.filter((m) => missing.has(m)).length +
+    score(p) * 3 -
+    p.cost.high * 2 -
+    p.size.spacing;
+  while (choices.length && palette.length < 4) {
+    choices.sort((a, b) => rank(b) - rank(a));
+    const next = choices.shift()!;
+    palette.push(next);
+    next.bloom.months.forEach((m) => missing.delete(m));
+  }
+  palette.sort((a, b) => b.size.height - a.size.height);
+  const pitch = Math.max(...palette.map((p) => p.size.spacing));
+  const cap = Math.min(
+    MAX_AI_COMMANDS - 1,
+    Math.floor(budget / Math.max(...palette.map((p) => p.cost.high))),
+  );
+  const rows = Math.max(
+    1,
+    Math.min(Math.floor(depth / pitch), Math.round(Math.sqrt((cap * depth) / width)), cap),
+  );
+  const cols = Math.max(1, Math.min(Math.floor(width / pitch), Math.floor(cap / rows)));
+  for (let row = 0; row < rows; row++)
+    for (let col = 0; col < cols; col++) {
+      const band = Math.floor((row * palette.length) / rows);
+      const span = Math.max(1, Math.floor(((row + 1) * palette.length) / rows) - band);
+      const plant =
+        palette[
+          band + (Math.floor(col / Math.max(1, Math.min(2, Math.floor(cols / span)))) % span)
+        ]!;
       commands.push({
         type: 'placePlant',
         speciesId: plant.id,
-        id: `plug-${i}-${j}`,
-        at: [0.8 + i, 0.8 + j],
+        id: `plug-${row}-${col}`,
+        at: [0.3 + ((col + 0.5) * width) / cols, 0.3 + ((row + 0.5) * depth) / rows],
       });
-      left -= plant.cost.high;
     }
   return { note: goal, lot: [w, h], commands };
 }
@@ -482,22 +515,48 @@ export async function invoke(
       const payload = draft(a);
       const s = fromCommands(payload, true);
       if (s.report.totals!.cost.high > Number(a.budget)) throw Error('Over budget.');
-      return { ...payload, garden: s.project, link: await encodeLink(payload, 'plan'), ...draw(s) };
+      const shopping = species
+        .filter((p) => s.report.totals!.quantities[p.id])
+        .map((p) => ({
+          id: p.id,
+          common: p.commonName,
+          count: s.report.totals!.quantities[p.id],
+          spacingMetres: p.size.spacing,
+          bloomMonths: p.bloom.months,
+        }));
+      return {
+        shopping,
+        source:
+          'Michigan pack: https://four-seasons-total-gardening.pages.dev/data/us-mi-se/plants.json',
+        ...payload,
+        garden: s.project,
+        link: await encodeLink(payload, 'plan'),
+        ...draw(s),
+      };
     }
   }
   const { garden, ...input } = a;
   if (name === 'preview_style') {
     const base = await read(garden);
     if (a.noCare === true) base.site.defaults.noCare = true;
-    const plan = proposeStyle(base, ctx, String(a.styleId), String(a.scope), Number(a.seed));
-    if (!plan) throw Error('No room for this style.');
+    const plan = proposeStyle(
+      base,
+      ctx,
+      String(a.styleId),
+      String(a.scope ?? (base.planting.beds.length === 1 ? base.planting.beds[0]!.id : 'yard')),
+      Number(a.seed ?? 42),
+    );
+    if (!plan)
+      throw Error(
+        'Try a larger empty bed, use its ID as scope instead of yard, or choose another style.',
+      );
     const after = previewCommands(base, plan.commands, ctx);
     if (!after) throw Error('Cannot preview style.');
     return { note: plan.note, care: plan.care, ...summary(after), ...draw(after) };
   }
   if (['review_plan', 'get_checks', 'get_design_review', 'render_plan'].includes(name)) {
     const s = openSession(await read(garden), ctx);
-    if (name === 'review_plan') return reviewPlan(s, ctx);
+    if (name === 'review_plan') return { ...summary(s), ...reviewPlan(s, ctx) };
     if (name === 'get_design_review') return { ...summary(s), review: designReview(s, ctx) };
     return name === 'render_plan' ? draw(s) : summary(s);
   }

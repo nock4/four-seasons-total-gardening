@@ -40,6 +40,16 @@ Your AI or messaging provider may keep the chat. The Worker doesn’t save garde
 
 Client requirements checked 2026-12-21. These are setup instructions, not tests with hosted accounts.
 
+## Hermes
+
+`hermes mcp add fstg --url https://fstg-mcp.<account>.workers.dev/mcp`
+
+Restart Hermes. For clients with JSON settings:
+
+```json
+{ "mcpServers": { "fstg": { "url": "https://fstg-mcp.<account>.workers.dev/mcp" } } }
+```
+
 ## Other MCP clients, including agents in Telegram
 
 Telegram itself doesn’t run MCP tools. In your agent’s MCP settings, add a server named `fstg`, choose **Streamable HTTP**, paste the connector URL and leave authentication off. Enable it for your private chat. No SSE-only transport, API key or Four Seasons account is needed.
@@ -51,7 +61,7 @@ Telegram itself doesn’t run MCP tools. In your agent’s MCP settings, add a s
 
 ## Local verification and limits
 
-From the repository root, run `pnpm install --frozen-lockfile`, then `pnpm mcp:test` for the official SDK client round trip in Miniflare, or `pnpm mcp:local` for Wrangler on localhost. Append `/mcp` to the local URL. The default web build advertises nothing. Set `REMOTE_MCP_URL` to the real HTTPS endpoint at build time only after publication.
+From the repository root, run `pnpm install --frozen-lockfile`, then `pnpm mcp:test` for the official SDK client round trip in Miniflare, or `pnpm mcp:local` for Wrangler on localhost. Append `/mcp` to the local URL. Set `REMOTE_MCP_URL` to an empty string to omit remote access. Set `REMOTE_MCP_URL` to the real HTTPS endpoint at build time only after publication.
 
 The stateless Worker accepts single POSTs up to 256 KiB, 60 commands total, 12 steps and links up to 8,192 characters. No Durable Object, database or session cookie. The [rate limit binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) counts requests by connecting IP, approximately 120 per minute per location. Clients sharing an exit IP share that limit. Try again later after HTTP 429.
 

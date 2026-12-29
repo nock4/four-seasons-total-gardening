@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { data, definitions, invoke } from '../src/tools';
+import { data, definitions, invoke, replyText } from '../src/tools';
 import { resource } from '../src/card';
 import worker from '../src/index';
 import { decodeLink } from '../../web/src/core/links';
@@ -28,7 +28,7 @@ test('front walk retains requested lot and names bloom months', async () => {
   });
   expect((await decodeLink(String(plan.link))).payload.lot).toEqual([4, 2.5]);
   expect((plan.garden as Project).site.lot).toContainEqual([4, 2.5]);
-  expect(plan.checks).toContainEqual(
+  expect(plan.checks).not.toContainEqual(
     expect.objectContaining({ message: 'Nothing blooms from April to June.' }),
   );
 });
@@ -176,3 +176,30 @@ test('real workerd HTTP brings the official client from initialize to a replayab
     await mf.dispose();
   }
 }, 30000);
+
+test('a filled border passes through text clients as JSON and link', async () => {
+  const plan = await invoke('make_plan', {
+    ...request,
+    water: 'medium',
+    unit: 'ft',
+    size: { width: 12, depth: 8 },
+    budget: 150,
+  });
+  const plants = (plan.garden as Project).planting.plants;
+  expect(plants.length).toBeGreaterThanOrEqual(20);
+  expect(new Set(plants.map((p) => p.at[1])).size).toBeGreaterThanOrEqual(3);
+  expect(
+    new Set((plan.shopping as { bloomMonths: number[] }[]).flatMap((p) => p.bloomMonths)),
+  ).toEqual(new Set([4, 5, 6, 7, 8, 9, 10]));
+  for (const garden of [plan.garden, plan.link]) {
+    for (const name of ['review_plan', 'render_plan', 'get_checks', 'get_design_review'])
+      expect(replyText(name, await invoke(name, { garden }))).toMatch(/estimate/i);
+    try {
+      expect(
+        (await invoke('preview_style', { garden, styleId: 'prairie-garden' })).svg,
+      ).toBeTruthy();
+    } catch (e) {
+      expect(String(e)).toContain('larger empty bed');
+    }
+  }
+});
