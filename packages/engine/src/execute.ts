@@ -556,12 +556,12 @@ function applyOne(
         const style = styleFromStarter(st);
         let added = 0;
         const notes: string[] = [];
-        for (const b of beds) {
+        for (const b of p.site.defaults.noCare ? beds.slice(0, 1) : beds) {
           const plan = planStyle(
             p,
             ctx,
             style,
-            [b],
+            p.site.defaults.noCare ? beds : [b],
             starterOptions(p, st, {
               maxHeight: cmd.maxHeight,
               upkeep: cmd.upkeep,

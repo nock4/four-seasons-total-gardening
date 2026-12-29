@@ -1222,6 +1222,9 @@
           "additionalProperties": false,
           "type": "object",
           "properties": {
+            "noCare": {
+              "type": "boolean"
+            },
             "sunHours": {
               "minimum": 0,
               "maximum": 16,

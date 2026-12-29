@@ -18,6 +18,8 @@ export interface SpeciesTraits {
   minSunHours?: number;
   waterLevels?: string[];
   textures?: string[];
+  drainage?: string[];
+  spreadHabit?: Species['spreadHabit'];
   bloomMonths: number[];
   regionNative: boolean;
   nativityStatus?: string;
@@ -61,6 +63,8 @@ export function traitsFromSpecies(s: Species): SpeciesTraits {
     minSunHours: s.light.minSunHours,
     waterLevels: [...s.water.levels],
     textures: [...s.soil.textures],
+    drainage: [...s.soil.drainage],
+    spreadHabit: s.spreadHabit,
     bloomMonths: [...s.bloom.months],
     regionNative: s.nativity.regionNative,
     nativityStatus: s.nativity.status,

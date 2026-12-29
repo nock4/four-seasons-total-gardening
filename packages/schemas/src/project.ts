@@ -141,6 +141,7 @@ export const Site = Obj({
   soil: Type.Array(SoilZone, { default: [] }),
   moisture: Type.Array(MoistureZone, { default: [] }),
   defaults: Obj({
+    noCare: Type.Optional(Type.Boolean()),
     sunHours: Type.Optional(Type.Number({ minimum: 0, maximum: 16 })),
     texture: Type.Optional(SoilTexture),
     drainage: Type.Optional(Drainage),

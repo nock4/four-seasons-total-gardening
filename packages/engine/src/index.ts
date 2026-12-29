@@ -11,3 +11,4 @@ export * from './objects';
 export * from './style';
 export * from './rhythm';
 export * from './planning';
+export * from './noCare';
