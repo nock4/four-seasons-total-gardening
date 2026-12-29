@@ -24,8 +24,20 @@
   width: 100%;
   min-height: 40px;
 }
+.try-style .no-care:has(.care-fields) .crop-option {
+  position: sticky;
+  top: 0;
+  background: var(--paper-2);
+  z-index: 1;
+}
+.try-style .no-care:has(.care-fields) {
+  max-height: 58dvh;
+  scroll-padding-top: 4rem;
+}
 .try-style .no-care {
-  max-height: 42dvh;
+  border-bottom: 1px solid #cfc3b0;
+  scroll-padding-bottom: 12px;
+  max-height: 32dvh;
   overflow: auto;
 }
 .care-site summary {

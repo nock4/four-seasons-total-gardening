@@ -298,6 +298,34 @@ describe('3D layer (pass 1C)', () => {
     clumps.computeBoundingBox();
     expect(clumps.boundingBox!.max.y).toBeGreaterThan(0.4);
   });
+  it.each(['spring', 'summer'] as const)(
+    'uses regional bloom months for no-care accents in %s',
+    (season) => {
+      const p = structuredClone(project);
+      const ids = ['prairie-smoke', 'wild-geranium', 'swamp-milkweed'];
+      p.planting.scatter = ids.map((speciesId, i) => ({
+        id: `nocare.layer.${i}`,
+        speciesId,
+        points: [[i + 1, 2]],
+      }));
+      const { group } = buildYard(p, species, objects, {
+        createPlant: stub,
+        quality: QUALITY.low,
+        age: 'mature',
+        season,
+      });
+      for (const id of ids) {
+        const plant = species.find((x) => x.id === id)!;
+        const heads = group.getObjectByName(`${id}:flowers`) as THREE.InstancedMesh | undefined;
+        expect(!!heads).toBe(plant.bloom.months.includes(season === 'summer' ? 7 : 5));
+        if (heads)
+          expect((heads.material as THREE.MeshBasicMaterial).color.getHexString()).toBe(
+            plant.bloom.colour.slice(1),
+          );
+      }
+      expect(!!group.getObjectByName('prairie-smoke:plumes')).toBe(season === 'summer');
+    },
+  );
   it.each(['sedge', 'prairie-dropseed'])(
     '%s matrix fills draw as a closed carpet at species height',
     (id) => {

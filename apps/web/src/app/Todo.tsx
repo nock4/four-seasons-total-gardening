@@ -1,5 +1,5 @@
 import {
-  careChecked,
+  careChecked as checkedISO,
   careEvidence,
   carePublisher,
   incompleteSite,
@@ -13,6 +13,10 @@ import { placedCrops, cropHazards } from './Cultivated';
 import { downloadText } from './download';
 import { ctx, setState, speciesById, useStore } from './store';
 import './todo.css';
+const careChecked = new Date(checkedISO).toLocaleDateString('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
 
 export function Todo() {
   const p = useStore().session!.project;
@@ -132,8 +136,10 @@ export function Todo() {
       ))}
       {!list.relative && !active && !list.missing.length && (
         <p>
-          {p.site.defaults.noCare && p.planting.matrix.length
-            ? 'No routine care scheduled. Leave stems standing.'
+          {p.site.defaults.noCare
+            ? p.planting.matrix.length
+              ? 'No routine care scheduled. Leave stems standing.'
+              : 'Add plants to see seasonal and yearly jobs.'
             : 'Add plants to your plan to see their monthly jobs.'}
         </p>
       )}

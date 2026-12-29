@@ -1,6 +1,6 @@
 import type { Project } from '@fstg/schemas';
 import {
-  careChecked,
+  careChecked as checkedISO,
   careEvidence,
   carePublisher,
   careStillFits,
@@ -11,6 +11,10 @@ import { species } from '@fstg/region-us-mi-se';
 import { sources } from '../core/care';
 import { ctx, run, useStore } from './store';
 import './noCare.css';
+const careChecked = new Date(checkedISO).toLocaleDateString('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
 type Defaults = Project['site']['defaults'];
 const fields = [
   [

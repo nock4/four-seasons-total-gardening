@@ -257,7 +257,10 @@ export class Viewer {
     this.hedge.tint(MONTH[this.look.season], warm);
     this.ground.scale.setScalar(edge * 1.6);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
-      GROUND_COLOURS[this.look.season].lawn,
+      this.project?.site.defaults.noCare ||
+        this.project?.planting.matrix.some((m) => m.id.startsWith('nocare.'))
+        ? '#c5bba9'
+        : GROUND_COLOURS[this.look.season].lawn,
     );
     fitLight(this.sun, this.direction, cx, cz, r);
     this.renderer.shadowMap.needsUpdate = true;
