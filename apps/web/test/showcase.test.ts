@@ -14,6 +14,9 @@ import {
 } from '@fstg/engine';
 import { objects, rules, species, styles, starters } from '@fstg/region-us-mi-se';
 import { showcase } from '../src/core/showcase';
+import { buildYard, updatePlants } from '@fstg/render3d';
+import { InstancedMesh, Matrix4, Mesh, BoxGeometry, PerspectiveCamera, Vector3 } from 'three';
+import { seasonRoute } from '../src/view3d/route';
 import { previewCommands } from '../src/core/ai';
 import { openStarter, plantedStarter } from '../src/core/starters';
 const ctx = contextFromPack(species, rules, styles, objects, starters);
@@ -23,6 +26,51 @@ let garden: ReturnType<typeof showcase>;
 beforeAll(() => {
   garden = showcase(ctx);
 }, 20_000);
+it('keeps perennial instances in the season walk frame through winter', () => {
+  const route = seasonRoute(garden, objects);
+  for (const [season, t] of [
+    ['summer', 0.375],
+    ['fall', 0.75],
+    ['winter', 1],
+  ] as const) {
+    const { group } = buildYard(garden, species, objects, {
+      season,
+      age: 'year3',
+      snow: season === 'winter',
+      field: { seconds: { value: 0 }, warmth: { value: 0 }, bearing: { value: new Vector3() } },
+      createPlant: () => new Mesh(new BoxGeometry(1, 1, 1)),
+    });
+    group.updateMatrixWorld();
+    for (const [fov, aspect] of [
+      [62, 1],
+      [78, 9 / 16],
+    ] as const) {
+      const { eye, aim } = route(t);
+      const camera = new PerspectiveCamera(fov, aspect, 0.05, 100);
+      camera.position.copy(eye);
+      camera.lookAt(aim);
+      camera.updateMatrixWorld();
+      updatePlants(group, camera);
+      let visible = 0;
+      const m = new Matrix4();
+      group.traverseVisible((mesh) => {
+        if (!(mesh instanceof InstancedMesh) || !mesh.name.startsWith('plant:')) return;
+        mesh.geometry.computeBoundingBox();
+        for (let i = 0; i < mesh.count; i++) {
+          mesh.getMatrixAt(i, m);
+          const p = mesh.geometry
+            .boundingBox!.getCenter(new Vector3())
+            .applyMatrix4(m)
+            .applyMatrix4(mesh.matrixWorld)
+            .project(camera);
+          if (Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) <= 1) visible++;
+        }
+      });
+      // Whole-yard stats stay constant even when the camera sees only the bench.
+      expect(visible, `${season} at aspect ${aspect}`).toBeGreaterThan(30);
+    }
+  }
+}, 20000);
 it('repeats distinct blocks and emergents on both banks', () => {
   const p = garden,
     c = compute(p, ctx);
