@@ -48,6 +48,9 @@ for (const [yard, hours, texture, drainage, moisture] of [
         'data-testid',
         `try-${choice}`,
       );
+      await expect(page.getByTestId('try-cottage-garden')).toHaveCount(0);
+      const group = modal.getByLabel('Style group');
+      await group.selectOption({ label: 'Other styles' });
       await expect(page.getByTestId('try-cottage-garden')).toContainText(
         'Too few matching plants here',
       );
@@ -55,6 +58,11 @@ for (const [yard, hours, texture, drainage, moisture] of [
     if (yard === 'unknown') await expect(modal.locator('.style-grid button')).toHaveCount(2);
     if (yard === 'wet')
       await expect(page.getByTestId('try-water-garden')).not.toContainText('Also fits');
+    if (yard !== 'unknown') {
+      await shot('other');
+      await modal.getByLabel('Style group').selectOption('');
+    }
+    if (yard === 'wet') await expect(modal.locator('.style-grid button')).toHaveCount(1);
     await shot('styles');
     await page.getByTestId(`try-${choice}`).click();
     await expect(modal).toContainText('Plan on watering and weeding');

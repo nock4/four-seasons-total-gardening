@@ -129,6 +129,23 @@ export function Editor() {
   const strip = useRef<HTMLDivElement>(null);
   const [noTips, setNoTips] = useState(tipsOff);
   const [menu, setMenu] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const sideButton = useRef<HTMLButtonElement>(null);
+  const lastDialog = useRef(st.dialog);
+  const fromMenu = useRef(false);
+  useLayoutEffect(() => {
+    if (menu) {
+      fromMenu.current = true;
+      menuButton.current?.nextElementSibling
+        ?.querySelector<HTMLButtonElement>('button:enabled')
+        ?.focus();
+    } else if (!st.dialog) {
+      if (lastDialog.current === 'side') sideButton.current?.focus();
+      else if (fromMenu.current) menuButton.current?.focus();
+      fromMenu.current = false;
+    }
+    lastDialog.current = st.dialog;
+  }, [st.dialog, menu]);
   const [month, choose] = useState(() =>
     s.project.id === 'demo-prairie' ? 7 : new Date().getMonth() + 1,
   );
@@ -350,6 +367,7 @@ export function Editor() {
             </button>
             <button
               role="radio"
+              ref={sideButton}
               aria-checked="false"
               onClick={() =>
                 setState({ dialog: 'side', sideMonth: st.profileCut?.month || month || 7 })
@@ -428,6 +446,7 @@ export function Editor() {
           )}
           <div class="menu-wrap">
             <button
+              ref={menuButton}
               aria-haspopup="menu"
               aria-expanded={menu}
               onClick={() => setMenu(!menu)}
@@ -436,7 +455,31 @@ export function Editor() {
               ⋯
             </button>
             {menu && (
-              <div class="menu" role="menu">
+              <div
+                class="menu"
+                role="menu"
+                aria-label="Project"
+                onKeyDown={(e) => {
+                  if (!['Escape', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (e.key === 'Escape') {
+                    setMenu(false);
+                    return;
+                  }
+                  const items = Array.from(
+                    e.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled'),
+                  );
+                  const index = items.findIndex((item) => item === document.activeElement);
+                  const next =
+                    e.key === 'Home'
+                      ? 0
+                      : e.key === 'End'
+                        ? items.length - 1
+                        : index + (e.key === 'ArrowDown' ? 1 : -1);
+                  items[(next + items.length) % items.length]?.focus();
+                }}
+              >
                 <button
                   role="menuitem"
                   disabled={!!st.aiPreview}

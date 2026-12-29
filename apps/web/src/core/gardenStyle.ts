@@ -644,10 +644,12 @@ export function outline(
   const used = allIds(p);
   let prefix = `try-${card.id === 'bog-garden' ? 'bog-' : ''}${seed.toString(36)}-`;
   while ([...used].some((id) => id.startsWith(prefix))) prefix += 'x';
+  // Keep a continuous tread visible between mature sedges, even in the orbit view.
+  const bogWalk = p.site.defaults.noCare && card.id === 'bog-garden';
   const path: GardenPath = {
     id: prefix + 'walk',
-    kind: recipe.surface,
-    width: Math.min(recipe.width, w * 0.12),
+    kind: bogWalk ? 'mulch' : recipe.surface,
+    width: bogWalk ? Math.min(1.35, w * 0.15) : Math.min(recipe.width, w * 0.12),
     line: [start],
   };
   for (const q of rowsOn ? ([[0.5, 0.96]] as Vec2[]) : recipe.walk) {
