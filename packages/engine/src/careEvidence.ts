@@ -14,6 +14,7 @@ export function carePublisher(url: string) {
     'arboretum.wisc.edu': 'UW Arboretum',
     'gardening.cornell.edu': 'Cornell',
     'extension.illinois.edu': 'Illinois Extension',
+    'newmoonnursery.com': 'New Moon Nursery',
     'plantnative.org': 'PlantNative',
     'tnyards.utk.edu': 'University of Tennessee',
     'research.fs.usda.gov': 'US Forest Service',
@@ -116,7 +117,7 @@ export const careEvidence: Record<string, Profile> = {
     ...woodland,
     textures: sunny.textures,
     moisture: ['medium', 'wet'],
-    drainage: ['well', 'moderate', 'poor'],
+    drainage: ['moderate', 'poor'],
     width: 0.61,
     url: nc('osmundastrum-cinnamomeum'),
     refs: [
@@ -138,6 +139,16 @@ export const careEvidence: Record<string, Profile> = {
       'https://mtcubacenter.org/trials/carex-for-the-mid-atlantic-region/carex-grayi-grays-sedge/',
     ],
     why: 'Clumps with star-shaped seed heads for wet soil.',
+  },
+  'tussock-sedge': {
+    sun: [6, 24],
+    textures: ['clay'],
+    moisture: ['wet'],
+    drainage: ['poor'],
+    cut: sedgeCare,
+    url: 'https://mtcubacenter.org/trials/carex-for-the-mid-atlantic-region/carex-stricta',
+    refs: [sedgeCare, 'https://newmoonnursery.com/nursery-plants/carex-stricta'],
+    why: 'Raised clumps with brown seed heads in wet clay. Can spread underground.',
   },
   'swamp-milkweed': {
     sun: [6, 24],

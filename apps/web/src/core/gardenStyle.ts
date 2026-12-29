@@ -591,7 +591,7 @@ export function careStyles(p: Project, ctx: EngineContext, scope: string): strin
   const fits = Object.values(ctx.species).filter((s) => careMatch(s, p, at) >= 0);
   if (fits.length < 2 || !fits.some((s) => careEvidence[s.id]?.width)) return [];
   const c = conditionsAt(p, at);
-  if (c.moisture === 'wet') return ['bog-garden', 'water-garden'];
+  if (c.moisture === 'wet') return ['bog-garden'];
   return c.sunHours! < 6
     ? ['woodland', 'shade-garden', 'woodland-edge']
     : ['prairie-garden', 'gravel-garden', 'meadow'];

@@ -38,6 +38,10 @@ const audit = {
     'carex-pensylvanica',
     'USFS: clay and loam. Mt Cuba trial: spreading, winter trim.',
   ],
+  'tussock-sedge': [
+    'carex-stricta',
+    'Mt Cuba: clump, winter trim. New Moon: wet clay, erect stalks mature to brown seed clusters.',
+  ],
   'grays-sedge': [
     'carex-grayi',
     'Mt Cuba: clumping; trial with winter trim and fruit held for months.',
@@ -102,10 +106,15 @@ for (const sunHours of [2, 8])
         expect(r.project.planting.lawn).toEqual([]);
         expect(m).toHaveLength(1);
         const layers = r.project.planting.scatter;
-        if (
-          (texture === 'sand' && sunHours === 8) ||
-          (texture === 'clay' && sunHours === 2 && drainage === 'well')
-        )
+        if (texture === 'clay' && sunHours === 2 && drainage === 'well') {
+          expect(
+            careMatch(ctx.species['cinnamon-fern']!, p, pointOnSurface(shapeOf(polygon))),
+          ).toBe(-1);
+          expect(new Set([...layers, ...m].map((f) => f.speciesId))).toEqual(
+            new Set(['marginal-woodfern', 'pennsylvania-sedge', 'wild-geranium']),
+          );
+        }
+        if (texture === 'sand' && sunHours === 8)
           expect(new Set([...layers, ...m].map((f) => f.speciesId)).size).toBeGreaterThanOrEqual(4);
         for (const layer of layers)
           for (const pt of layer.points)
@@ -183,6 +192,9 @@ it('schedules two years of establishment, then only the sourced cut', () => {
   };
   const w = executeAll(wet, planNoCare(wet, ctx, []).cmds, ctx);
   if (!w.ok) throw Error(w.error);
+  expect(w.project.planting.scatter.map((s) => s.speciesId)).toEqual(
+    expect.arrayContaining(['tussock-sedge', 'swamp-milkweed']),
+  );
   const list = todo(w.project, new Map(species.map((s) => [s.id, s])), [], new Date());
   expect(list.months).toHaveLength(0);
   expect(list.relative?.map((j) => j.title)).toContain('Year 2');
