@@ -14,7 +14,7 @@ export const SRC_NAME: Record<string, string> = {
   'natureserve-explorer': 'NatureServe Explorer',
   'usace-nwpl-2022': 'US wetland plant list (2022)',
   'usfs-silvics': 'USFS Silvics of North America',
-  'fstg-garden-dossier-2026-12': 'Garden research notes',
+  'fstg-garden-dossier-2026-12': 'Regional plant list',
 };
 
 export function sourceName(slug: string): string {

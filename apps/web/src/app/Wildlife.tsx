@@ -62,7 +62,7 @@ export function WildlifeCard({ plant }: { plant: Species }) {
             >
               Keystone plants
             </a>{' '}
-            support far more caterpillars than most. Birds feed them to their young. The count
+            feed many kinds of caterpillars. Birds feed caterpillars to their young. The count
             covers the whole {e.keystone.genus} group.
           </div>
         )}
@@ -89,7 +89,7 @@ export function WildlifeTotals({ plants }: { plants: Species[] }) {
   const natives = plants.filter((p) => p.nativity.regionNative);
   if (!natives.length) return null;
   const known = natives.filter((p) => p.wildlifeEvidence);
-  const k = known.filter((p) => p.wildlifeEvidence?.keystone).length;
+  const k = new Set(known.flatMap((p) => p.wildlifeEvidence?.keystone?.genus ?? [])).size;
   const h = known.filter((p) => p.wildlifeEvidence?.caterpillarHost).length;
   const winter = known.filter((p) => p.wildlifeEvidence?.birdFood?.seasons.includes('winter'));
   const months = new Set(natives.flatMap((s) => s.bloom.months.filter((m) => m >= 4 && m <= 10)));
@@ -97,8 +97,7 @@ export function WildlifeTotals({ plants }: { plants: Species[] }) {
     <section data-testid="wildlife-totals">
       <h3>Wildlife</h3>
       <p>
-        {k} native {k === 1 ? 'species in a keystone genus' : 'species in keystone genera'} · {h}{' '}
-        with caterpillar host records
+        {k} keystone {k === 1 ? 'group' : 'groups'} (by genus) · {h} with caterpillar host records
       </p>
       <p>
         Native blooms (Apr–Oct, estimate):{' '}

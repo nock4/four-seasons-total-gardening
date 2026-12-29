@@ -151,6 +151,7 @@ export function Editor() {
   );
   useLayoutEffect(() => {
     if (st.aiPreview?.rhythmBed) choose(0);
+    if (st.aiPreview?.reviewMonth !== undefined) choose(st.aiPreview.reviewMonth);
     if (st.aiPreview?.winterAccent) choose(1);
   }, [st.aiPreview]);
   const previewMonth = st.view === 'plan' && !st.sunStudy ? month : 0;
@@ -523,7 +524,7 @@ export function Editor() {
                   role="menuitem"
                   onClick={() => {
                     setMenu(false);
-                    setState({ dialog: 'export' });
+                    setState({ dialog: 'export', toast: null });
                   }}
                 >
                   Export pictures and TreeGen Studio scene…

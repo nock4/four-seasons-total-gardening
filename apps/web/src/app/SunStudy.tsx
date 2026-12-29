@@ -117,10 +117,10 @@ function useCasters(p: Project, planted = true): Caster[] {
 }
 
 /** The study's sun for the 3D light: null when the study is off. */
-export function useStudySun(): SunPos | null {
+export function useStudySun(project?: Project): SunPos | null {
   const st = useStore();
   const s = st.sunStudy;
-  const place = useGardenPlace(st.session!.project);
+  const place = useGardenPlace(project ?? st.session!.project);
   return s ? sunAt(place, s.month, s.minute) : null;
 }
 

@@ -580,7 +580,17 @@ function Src({ s, group, field }: { s: Species; group: keyof Species; field?: st
       </span>
     );
   const partly = !field && partlyEstimated(s, String(group));
-  const name = g.src && g.src !== 'fstg-kit' ? sourceName(g.src) : null;
+  const citation = s.fieldCitations?.[`${String(group)}.${field ?? group}`]?.citations[0];
+  if (citation && group === 'toxic')
+    return (
+      <a class="src" target="_blank" rel="noreferrer" href={citation.url}>
+        {new URL(citation.url).hostname} · checked {citation.accessed}
+      </a>
+    );
+  const name =
+    g.src && g.src !== 'fstg-garden-dossier-2026-12' && g.src !== 'fstg-kit'
+      ? sourceName(g.src)
+      : null;
   return (
     <>
       {name && <span class="src">{name}</span>}
@@ -664,7 +674,9 @@ export function InfoCard() {
   const dist = distributionText(s);
   const avail = availabilityText(s);
   const availUrl = firstUrl(s.availability?.note);
-  const cautions = sortedCautions(s);
+  const cautions = sortedCautions(s).filter(
+    (c) => !(s.toxic.toxic && c.kind === 'toxicity' && c.text === s.toxic.note),
+  );
   const vineNote = vinePlaceholderNote(s, st.weeds3d);
   const shade = shadeText(s);
   const cites = Object.entries(s.fieldCitations ?? {});
@@ -793,10 +805,16 @@ export function InfoCard() {
                     <span class="ci" aria-hidden="true">
                       {CAUTION_ICON[c.kind] ?? '•'}
                     </span>{' '}
-                    {michiganCaution(c.text)}{' '}
+                    {michiganCaution(
+                      s.conservation?.src &&
+                        s.conservation.src !== 'estimate' &&
+                        !/special concern|threatened|endangered/i.test(c.text)
+                        ? c.text.replace('; Michigan protection status unknown', '')
+                        : c.text,
+                    )}{' '}
                     {c.src === 'estimate' ? (
                       <span class="src est">estimate</span>
-                    ) : c.src !== 'fstg-kit' ? (
+                    ) : c.src !== 'fstg-kit' && c.src !== 'fstg-garden-dossier-2026-12' ? (
                       <span class="src">{sourceName(c.src)}</span>
                     ) : null}
                   </li>
@@ -1042,7 +1060,16 @@ export function InfoCard() {
                 <ul>
                   {cites.map(([path, c]) => (
                     <li key={path}>
-                      <strong>{path}</strong>: {michiganCaution(c.text)}{' '}
+                      <strong>{path.replaceAll('.', ' · ')}</strong>:{' '}
+                      {c.text === s.toxic.note
+                        ? 'See Toxicity above.'
+                        : michiganCaution(
+                            s.conservation?.src &&
+                              s.conservation.src !== 'estimate' &&
+                              !/special concern|threatened|endangered/i.test(c.text)
+                              ? c.text.replace('; Michigan protection status unknown', '')
+                              : c.text,
+                          )}{' '}
                       <span class={`src${c.confidence === 'medium' ? ' est' : ''}`}>
                         {c.confidence === 'high' ? 'research' : 'research, estimate'}
                       </span>{' '}
