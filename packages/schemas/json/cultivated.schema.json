@@ -1194,6 +1194,41 @@
                   "type": "null"
                 }
               ]
+            },
+            "indoors": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "weeksBeforeLastFrost",
+                "url",
+                "checked"
+              ],
+              "properties": {
+                "weeksBeforeLastFrost": {
+                  "type": "array",
+                  "items": [
+                    {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  ],
+                  "additionalItems": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "url": {
+                  "pattern": "^https://",
+                  "type": "string"
+                },
+                "checked": {
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "type": "string"
+                }
+              }
             }
           }
         }

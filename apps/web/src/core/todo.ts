@@ -4,6 +4,7 @@ import { escapeText, foldLine } from './ics';
 
 import { calendarStart } from './phases';
 interface Job {
+  startTime?: number;
   msu?: string;
   title: string;
   plants: string[];
@@ -20,6 +21,8 @@ const verbs: Record<string, string> = {
   'Water at planting': 'Water new plants',
   'Leave stems standing for winter': 'Leave stems standing for insects',
 };
+
+export const frostNote = 'Indoor starts assume a mid-May last frost in southern Lower Michigan.';
 
 export function todo(
   p: Project,
@@ -41,19 +44,50 @@ export function todo(
     const name = c.commonName + ' (not native)';
     const s = c.sowing,
       h = c.harvest;
-    if (!s?.month && !h?.months.length && !h?.fallMonths?.length) missing.push(name);
-    for (const { month, jobs } of months) {
-      const addCrop = (job: Pick<Job, 'title' | 'detail'>) => {
+    if (!s?.indoors && !s?.month && !h?.months.length && !h?.fallMonths?.length) missing.push(name);
+    for (const { month, jobs, year } of months) {
+      const addCrop = (job: Pick<Job, 'title' | 'detail' | 'startTime'>, refs = c.sources) => {
         const same = jobs.find((j) => j.title === job.title && j.detail === job.detail);
         if (same) {
           same.plants.push(name);
-          same.refs.push(...c.sources);
-        } else jobs.push({ ...job, plants: [name], refs: [...c.sources] });
+          same.refs.push(...refs);
+        } else jobs.push({ ...job, plants: [name], refs: [...refs] });
       };
+      if (s?.indoors) {
+        const [min, max] = s.indoors.weeksBeforeLastFrost;
+        const from = new Date(year, 4, 15 - 7 * max);
+        const to = new Date(year, 4, 15 - 7 * min);
+        // Remind once, including a window already open when the list begins.
+        const opening = from.getMonth() + 1;
+        if (
+          month === opening ||
+          (month === months[0]!.month &&
+            opening < month &&
+            now.getDate() <= to.getDate() &&
+            month === to.getMonth() + 1)
+        ) {
+          const short = (d: Date) => `${MONTHS[d.getMonth()]!.slice(0, 3)} ${d.getDate()}`;
+          addCrop(
+            {
+              title: 'Start indoors',
+              startTime: from.getTime(),
+              detail: `${short(from)}–${short(to)} (${min}–${max} weeks before last frost)`,
+            },
+            [s.indoors.url],
+          );
+        }
+      }
       if (s?.month === month)
         addCrop({
-          title: /direct/i.test(s.window ?? '') ? 'Sow' : 'Plant',
-          detail: [s.window, s.succession].filter(Boolean).join('. '),
+          title:
+            s.window === 'After last frost' && s.indoors
+              ? 'Plant out'
+              : /direct/i.test(s.window ?? '')
+                ? 'Sow outdoors'
+                : 'Plant outdoors',
+          detail: [s.window === 'Outdoor planting' ? null : s.window, s.succession]
+            .filter(Boolean)
+            .join('. '),
         });
       if (h && (h.months.includes(month) || h.fallMonths?.includes(month)))
         addCrop({
@@ -71,6 +105,12 @@ export function todo(
             .join('. '),
         });
     }
+  }
+  for (const { jobs } of months) {
+    jobs.sort(
+      (a, b) =>
+        (a.startTime ?? Infinity) - (b.startTime ?? Infinity) || a.title.localeCompare(b.title),
+    );
   }
   const start = calendarStart(p, date, now);
   const year = Number(start.slice(0, 4)),
@@ -91,6 +131,12 @@ export function todo(
       });
     for (const t of plan.months[month - 1]!.tasks) {
       const planting = sources['MSU planting'];
+      if (t.years === '2' && jobYear !== year + 1) continue;
+      if (
+        t.years === '1-2' &&
+        (jobYear < year || jobYear > year + 1 || (jobYear === year && month < planted))
+      )
+        continue;
       if (t.kind === 'water' && t.years === '1') {
         if (
           jobYear !== year ||
@@ -112,7 +158,7 @@ export function todo(
         continue;
       }
       if (t.kind === 'weed') {
-        if (weedNote || (jobYear === year && month < planted) || jobYear < year) continue;
+        if (jobYear !== year || weedNote || month < planted) continue;
         weedNote = true;
         jobs.push({
           title: t.title,
@@ -128,7 +174,7 @@ export function todo(
       const detail = t.detail === title + '.' ? '' : t.detail;
       jobs.push({
         title,
-        detail: [yearsLabel(t), detail].filter(Boolean).join(': '),
+        detail: [t.years === '2' ? '' : yearsLabel(t), detail].filter(Boolean).join(': '),
         msu: t.kind === 'mulch' ? sources['MSU mulch'] : undefined,
         plants: t.plants,
         refs: Object.values(sources),
@@ -162,7 +208,7 @@ export function todoIcs(list: ReturnType<typeof todo>, p: Project, now: Date) {
       `DTSTART;VALUE=DATE:${date}01`,
       `DTEND;VALUE=DATE:${date}02`,
       `SUMMARY:${escapeText(`${p.name}: ${name} to do`)}`,
-      `DESCRIPTION:${escapeText(body + '\n\nSources:\n' + refs.join('\n'))}`,
+      `DESCRIPTION:${escapeText(body + (jobs.some((j) => j.title === 'Start indoors') ? `\n${frostNote}` : '') + '\n\nSources:\n' + refs.join('\n'))}`,
       'TRANSP:TRANSPARENT',
       'END:VEVENT',
     );

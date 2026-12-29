@@ -12656,7 +12656,12 @@
       "month": 5,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost",
+      "indoors": {
+        "weeksBeforeLastFrost": [6, 8],
+        "url": "https://extension.umaine.edu/gardening/wp-content/uploads/sites/5/2016/02/Vegetable-growing-chart.pdf",
+        "checked": "2026-12-28"
+      }
     },
     "hazards": {
       "people": "Poisonous to Humans; Problem for Children; Poison severity: Medium",
@@ -12851,7 +12856,12 @@
       "month": 5,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost",
+      "indoors": {
+        "weeksBeforeLastFrost": [8, 10],
+        "url": "https://extension.umaine.edu/gardening/wp-content/uploads/sites/5/2016/02/Vegetable-growing-chart.pdf",
+        "checked": "2026-12-28"
+      }
     },
     "hazards": {
       "people": "Not checked yet",
@@ -13052,7 +13062,12 @@
       "month": 5,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost",
+      "indoors": {
+        "weeksBeforeLastFrost": [8, 9],
+        "url": "https://extension.umaine.edu/gardening/wp-content/uploads/sites/5/2016/02/Vegetable-growing-chart.pdf",
+        "checked": "2026-12-28"
+      }
     },
     "hazards": {
       "people": "Problem for Children; Poison severity: High",
@@ -14355,7 +14370,12 @@
       "month": 5,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost",
+      "indoors": {
+        "weeksBeforeLastFrost": [2, 3],
+        "url": "https://extension.umaine.edu/gardening/wp-content/uploads/sites/5/2016/02/Vegetable-growing-chart.pdf",
+        "checked": "2026-12-28"
+      }
     },
     "hazards": {
       "people": "Not checked yet",
@@ -14946,7 +14966,7 @@
       "month": 6,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost"
     },
     "hazards": {
       "people": "Not checked yet",
@@ -15335,7 +15355,7 @@
       "month": 5,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost"
     },
     "hazards": {
       "people": "Not checked yet",
@@ -15516,7 +15536,7 @@
       "month": 6,
       "season": "warm",
       "succession": null,
-      "window": "After frost"
+      "window": "After last frost"
     },
     "hazards": {
       "people": "Not checked yet",
@@ -15721,7 +15741,12 @@
       "month": 4,
       "season": "cool",
       "succession": null,
-      "window": "Outdoor planting"
+      "window": "Outdoor planting",
+      "indoors": {
+        "weeksBeforeLastFrost": [6, 8],
+        "url": "https://extension.umaine.edu/gardening/wp-content/uploads/sites/5/2016/02/Vegetable-growing-chart.pdf",
+        "checked": "2026-12-28"
+      }
     },
     "hazards": {
       "people": "Poisonous to Humans; Poison severity: Low",
@@ -16146,7 +16171,7 @@
       "zone": "6a",
       "month": 3,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Outdoor planting"
     },
     "hazards": {
@@ -16349,7 +16374,7 @@
       "zone": "6a",
       "month": 3,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Outdoor planting"
     },
     "hazards": {
@@ -17145,7 +17170,7 @@
       "month": null,
       "season": null,
       "succession": null,
-      "window": "May 15-Jun 15 transplant after frost; anecdotal zone guide only, verify locally"
+      "window": "May 15-Jun 15 transplant after last frost; anecdotal zone guide only, verify locally"
     },
     "hazards": {
       "people": "Not checked yet",
@@ -18715,7 +18740,7 @@
       "month": null,
       "season": null,
       "succession": null,
-      "window": "May 15-Jun 15 transplant after frost; anecdotal zone guide only, verify locally"
+      "window": "May 15-Jun 15 transplant after last frost; anecdotal zone guide only, verify locally"
     },
     "hazards": {
       "people": "Not checked yet",
@@ -23144,7 +23169,7 @@
       "zone": "6a",
       "month": null,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Back-count from frost"
     },
     "hazards": {
@@ -23346,8 +23371,13 @@
       "zone": "6a",
       "month": 5,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
-      "window": "Outdoor planting"
+      "succession": null,
+      "window": "Outdoor planting",
+      "indoors": {
+        "weeksBeforeLastFrost": [5, 8],
+        "url": "https://extension.umaine.edu/gardening/wp-content/uploads/sites/5/2016/02/Vegetable-growing-chart.pdf",
+        "checked": "2026-12-28"
+      }
     },
     "hazards": {
       "people": "Not checked yet",
@@ -23736,7 +23766,7 @@
       "zone": "6a",
       "month": null,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Fall: count back from frost plus emergence time"
     },
     "hazards": {
@@ -24116,7 +24146,7 @@
       "zone": "6a",
       "month": null,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Fall: count back from frost plus emergence time"
     },
     "hazards": {
@@ -24490,7 +24520,7 @@
       "zone": "6a",
       "month": 5,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Outdoor planting"
     },
     "hazards": {
@@ -24689,7 +24719,7 @@
       "zone": "6a",
       "month": 4,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Outdoor planting"
     },
     "hazards": {
@@ -30196,7 +30226,7 @@
       "zone": "6a",
       "month": 4,
       "season": "cool",
-      "succession": "Fall option: count back from frost; allow extra time for emergence",
+      "succession": null,
       "window": "Outdoor planting"
     },
     "hazards": {
