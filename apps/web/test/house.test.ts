@@ -17,13 +17,22 @@ it('loads old houses without backfilling fields', () => {
   expect(houseLook(h)).toMatchObject({ style: 'hip', overhang: 0.45 });
 });
 it('round trips house styles', () => {
-  for (const name of ['ranch', 'colonial', 'bungalow']) {
+  for (const name of ['ranch', 'colonial', 'bungalow', 'mcm-arched']) {
     const p = sample(name);
     expect(assertValid(Project, JSON.parse(JSON.stringify(p)), 'project')).toEqual(p);
   }
 });
 it('rejects malformed details', () => {
   for (const bad of [
+    { roof: { crown: 1.1 } },
+    { roof: { overhangs: { front: -1 } } },
+    { roof: { rise: 0 } },
+    { roof: { rafterSpacing: 0 } },
+    { roof: { fasciaDepth: -1 } },
+    { garage: { panels: 1.5 } },
+    { chimneys: [{ at: [10, 10], pots: 7 }] },
+    { gardenWalls: [{ polygon: [], height: -1 }] },
+    { windows: [{ id: 'bad', at: [10, 10], panes: 'none' }] },
     { roof: { pitch: -1 } },
     { walls: { material: 'plastic' } },
     { storeys: 4 },
@@ -43,7 +52,8 @@ it('maps confidence-tagged openings from a sketch', () => {
         polygon: p.site.house!.footprint,
         confidence,
         appearanceConfidence: confidence,
-        roof: { style: 'hip' },
+        roof: { style: 'arched', crown: 0.4 },
+        gardenWalls: sample('mcm-arched').site.house!.gardenWalls,
         windows: [{ at: [8, 18], kind: 'picture', confidence }],
         doors: [],
       },
@@ -55,6 +65,10 @@ it('maps confidence-tagged openings from a sketch', () => {
     }),
   );
   expect(yardCommands(y)[1]).toMatchObject({
-    value: { roof: { style: 'hip' }, windows: [{ kind: 'picture', id: 'photo-window-0' }] },
+    value: {
+      roof: { style: 'arched', crown: 0.4 },
+      gardenWalls: sample('mcm-arched').site.house!.gardenWalls,
+      windows: [{ kind: 'picture', id: 'photo-window-0' }],
+    },
   });
 });

@@ -4,6 +4,7 @@ const colour = Type.Optional(Type.String({ pattern: '^#[0-9a-fA-F]{6}$' }));
 const length = (maximum: number, minimum = 0.1) => Type.Optional(Type.Number({ minimum, maximum }));
 const choice = <T extends string>(...values: T[]) =>
   Type.Optional(Type.Union(values.map((v) => Type.Literal(v))));
+const material = choice('brick', 'painted-brick', 'siding', 'stucco', 'stone', 'wood');
 export const doorFields = {
   at: Vec2,
   width: Type.Optional(NonNegMetres),
@@ -16,20 +17,40 @@ export const windowFields = {
   sill: Type.Optional(NonNegMetres),
   height: length(6),
   frameColour: colour,
+  panes: choice('single', 'slider', 'stacked', 'grid'),
+  followRoof: Type.Optional(Type.Boolean()),
   kind: choice('picture', 'standard', 'clerestory', 'bay'),
 };
 export const appearanceFields = {
   roof: Type.Optional(
     Obj({
-      style: choice('flat', 'low-slope', 'gable', 'hip', 'shed'),
+      style: choice('flat', 'low-slope', 'gable', 'hip', 'shed', 'arched'),
+      rise: length(2, 0.01),
+      crown: length(1, 0),
+      fasciaDepth: length(0.8, 0.03),
+      rafterSpacing: length(3, 0.25),
+      overhangs: Type.Optional(
+        Obj({ front: length(2, 0), back: length(2, 0), left: length(2, 0), right: length(2, 0) }),
+      ),
       pitch: Type.Optional(Type.Number({ minimum: 0, maximum: 60, description: 'Degrees' })),
       overhang: length(2, 0),
       colour,
     }),
   ),
+  gardenWalls: Type.Optional(
+    Type.Array(
+      Obj({
+        polygon: Polygon,
+        height: Type.Number({ minimum: 0.1, maximum: 3 }),
+        material,
+        colour,
+      }),
+      { maxItems: 16 },
+    ),
+  ),
   walls: Type.Optional(
     Obj({
-      material: choice('brick', 'painted-brick', 'siding', 'stucco', 'stone', 'wood'),
+      material: material,
       colour,
     }),
   ),
@@ -37,7 +58,19 @@ export const appearanceFields = {
   storeys: Type.Optional(Type.Integer({ minimum: 1, maximum: 3 })),
   eaveHeight: length(12, 2.3),
   chimneys: Type.Optional(
-    Type.Array(Obj({ at: Vec2, width: length(3), height: length(5), colour }), { maxItems: 8 }),
+    Type.Array(
+      Obj({
+        at: Vec2,
+        width: length(3),
+        height: length(5),
+        colour,
+        bandColour: colour,
+        bandPosition: choice('base', 'top'),
+        pots: Type.Optional(Type.Integer({ minimum: 0, maximum: 6 })),
+        potColour: colour,
+      }),
+      { maxItems: 8 },
+    ),
   ),
   garage: Type.Optional(
     Obj({
@@ -45,6 +78,7 @@ export const appearanceFields = {
       end: choice('left', 'right'),
       doors: Type.Optional(Type.Integer({ minimum: 1, maximum: 3 })),
       width: length(6, 1.8),
+      panels: Type.Optional(Type.Integer({ minimum: 1, maximum: 12 })),
       doorColour: colour,
     }),
   ),
@@ -76,7 +110,8 @@ export function houseLook(h: House) {
       }[material],
     trim: h.trimColour ?? '#fffaf0',
     roof: h.roof?.colour ?? '#514f50',
-    pitch: h.roof?.pitch ?? { flat: 0, 'low-slope': 6, gable: 32, hip: 25, shed: 14 }[style],
+    pitch:
+      h.roof?.pitch ?? { arched: 0, flat: 0, 'low-slope': 6, gable: 32, hip: 25, shed: 14 }[style],
     overhang: h.roof?.overhang ?? 0.45,
     eave:
       h.eaveHeight ??

@@ -2,6 +2,91 @@ import type { House } from '@fstg/schemas';
 import { rectPoly, newProject } from '../src/core/projectFile';
 export function sample(name: string) {
   const p = newProject({ name, id: name, width: 30, depth: 36 });
+  if (name === 'mcm-arched') {
+    const white = '#fffdf8',
+      black = '#171616';
+    p.site.house = {
+      footprint: rectPoly(8, 10, 15, 8),
+      eaveHeight: 2.55,
+      roof: {
+        style: 'arched',
+        rise: 0.5,
+        crown: 0.4,
+        overhangs: { left: 1.4, right: 0.3, front: 0.8 },
+        colour: '#302e2c',
+        fasciaDepth: 0.25,
+        rafterSpacing: 0.85,
+      },
+      walls: { material: 'painted-brick', colour: white },
+      trimColour: white,
+      gardenWalls: [
+        {
+          polygon: rectPoly(5.5, 17.75, 2.5, 0.25),
+          height: 1.275,
+          material: 'painted-brick',
+          colour: white,
+        },
+      ],
+      chimneys: [
+        {
+          at: [11.7, 16.5],
+          width: 1.4,
+          height: 1.55,
+          colour: white,
+          bandColour: black,
+          bandPosition: 'top',
+          pots: 2,
+          potColour: '#b85732',
+        },
+      ],
+      doors: [{ id: 'front-door', at: [14, 18], colour: black, width: 1 }],
+      step: 'stoop',
+      windows: [
+        {
+          id: 'fixed',
+          at: [13, 18],
+          width: 0.8,
+          sill: 0.23,
+          height: 1.91,
+          kind: 'picture',
+          panes: 'single',
+          frameColour: black,
+        },
+        {
+          id: 'high-left',
+          at: [13, 18],
+          width: 0.8,
+          sill: 2.27,
+          kind: 'clerestory',
+          followRoof: true,
+          panes: 'single',
+          frameColour: black,
+        },
+        {
+          id: 'high-right',
+          at: [14, 18],
+          width: 1,
+          sill: 2.27,
+          kind: 'clerestory',
+          followRoof: true,
+          panes: 'single',
+          frameColour: black,
+        },
+        {
+          id: 'slider',
+          at: [16.9, 18],
+          width: 2.65,
+          height: 1.32,
+          sill: 0.82,
+          kind: 'picture',
+          panes: 'slider',
+          frameColour: white,
+        },
+      ],
+      garage: { kind: 'garage', end: 'right', width: 3.4, doors: 1, doorColour: white, panels: 5 },
+    };
+    return p;
+  }
   const ranch = name === 'ranch',
     colonial = name === 'colonial';
   const h: House = {

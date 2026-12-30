@@ -1,4 +1,4 @@
-import { nearestEdge, garageFront, autoWindows } from '@fstg/engine';
+import { eaves, facade, nearestEdge, garageFront, autoWindows } from '@fstg/engine';
 export { nearestEdge, garageFront, autoWindows } from '@fstg/engine';
 import { houseLook, type House } from '@fstg/schemas';
 import { roofShell } from './roof';
@@ -349,31 +349,51 @@ export function buildHouse(
   const look = houseLook({ ...house, height: house.height ?? total });
   const wallH = look.eave;
   const trimColour = look.trim;
-  const siding = mat(look.wall, 0.88);
-  const brick = look.material.includes('brick');
-  const course = brick ? 0.085 : look.material === 'stone' ? 0.32 : 0.185;
-  // Filter mortar at distance; a baked occlusion band also reads in shadow-free stills.
-  siding.onBeforeCompile = (shader) => {
-    shader.vertexShader =
-      'varying vec3 wallPoint;\n' +
-      shader.vertexShader.replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\nwallPoint=position;',
-      );
-    shader.fragmentShader =
-      'varying vec3 wallPoint;\n' +
-      shader.fragmentShader.replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
+  const face = facade(house);
+  const peak = face.l + (face.r - face.l) * (house.roof?.crown ?? 0.5);
+  const xs = eaves(house).map(face.across);
+  const arc =
+    look.style === 'arched'
+      ? `float offsetX=dot(wallPoint.xz,vec2(${face.right.map((n) => n.toFixed(7)).join(',')}))-(${peak.toFixed(6)});
+ float fraction=offsetX/(offsetX<0.?${Math.max(0.001, peak - Math.min(...xs)).toFixed(6)}:${Math.max(0.001, Math.max(...xs) - peak).toFixed(6)});
+ float archLift=${(house.roof?.rise ?? 0.5).toFixed(4)}*(1.-fraction*fraction);`
+      : 'float archLift=0.;';
+  function finishMaterial(finish: ReturnType<typeof houseLook>, shadow: boolean) {
+    const siding = mat(finish.wall, 0.88);
+    const brick = finish.material.includes('brick');
+    const course = brick ? 0.085 : finish.material === 'stone' ? 0.32 : 0.185;
+    // Filter mortar at distance; a baked occlusion band also reads in shadow-free stills.
+    siding.onBeforeCompile = (shader) => {
+      shader.vertexShader =
+        'varying vec3 wallPoint;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nwallPoint=position;',
+        );
+      shader.fragmentShader =
+        'varying vec3 wallPoint;\n' +
+        shader.fragmentShader.replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+ ${arc}
  float row=wallPoint.y/${course.toFixed(3)};
  float joint=(wallPoint.x+wallPoint.z)/${(course * 2.7).toFixed(3)}+.5*mod(floor(row),2.);
  float line=1.-smoothstep(.01,.1,fract(row));
- ${brick || look.material === 'stone' ? 'line=max(line,1.-smoothstep(.01,.05,fract(joint)));' : ''}
- diffuseColor.rgb*=1.-${look.material === 'stucco' ? '0.' : '.23'}*line*(1.-smoothstep(.25,1.,fwidth(row)));
- diffuseColor.rgb*=1.-.64*smoothstep(${(wallH - look.overhang * 0.92 - 0.15).toFixed(3)},${wallH.toFixed(3)},wallPoint.y);`,
-      );
-  };
-  siding.customProgramCacheKey = () => JSON.stringify(look);
+ ${brick || finish.material === 'stone' ? 'line=max(line,1.-smoothstep(.01,.05,fract(joint)));' : ''}
+ diffuseColor.rgb*=1.-${finish.material === 'stucco' ? '0.' : '.23'}*line*(1.-smoothstep(.25,1.,fwidth(row)));
+ diffuseColor.rgb*=1.-${shadow ? '.64' : '0.'}*smoothstep(${(wallH - look.overhang * 0.92 - 0.15).toFixed(3)},${wallH.toFixed(3)},wallPoint.y-archLift);`,
+        );
+    };
+    siding.customProgramCacheKey = () =>
+      JSON.stringify([finish, shadow, house.roof, house.footprint, house.doors[0]?.at]);
+    return siding;
+  }
+  for (const w of house.gardenWalls ?? []) {
+    const m = prism(w.polygon, w.height, finishMaterial(houseLook({ ...house, walls: w }), false));
+    m.name = 'garden-wall';
+    g.add(m);
+  }
+  const siding = finishMaterial(look, true);
   const walls = prism(house.footprint, wallH, siding);
   // Closed volume: casting from its back faces avoids self-shadow stripes.
   siding.shadowSide = THREE.BackSide;
@@ -407,10 +427,66 @@ export function buildHouse(
   });
   const rise = roofShell(g, house, wallH);
 
+  if (look.style === 'arched') {
+    const ends = g.getObjectByName('gable-ends') as THREE.Mesh | undefined;
+    if (ends) {
+      ends.material = siding;
+      siding.side = THREE.DoubleSide;
+    }
+  }
+  const underside = look.style === 'low-slope' ? () => wallH - 0.105 : rise;
+  const spacing = house.roof?.rafterSpacing;
+  if (spacing)
+    fp.forEach(([x, z], i) => {
+      const [u, v] = fp[(i + 1) % fp.length]!;
+      const edge = nearestEdge(fp, [(x + u) / 2, (z + v) / 2]);
+      const d = face.depth(edge.normal);
+      if (d < 0.08) return;
+      const count = Math.min(256, Math.floor(edge.len / spacing));
+      for (let j = 0; j < count; j++) {
+        const t = 0.5 + ((j - (count - 1) / 2) * spacing) / edge.len;
+        const at: Vec2 = [x + t * (u - x), z + t * (v - z)];
+        const tip: Vec2 = [at[0] + edge.normal[0] * d, at[1] + edge.normal[1] * d];
+        profile(
+          at,
+          0.095,
+          0.14,
+          d,
+          Math.min(underside(at), underside(tip)) - 0.06,
+          trimColour,
+          d / 2,
+        );
+      }
+    });
   for (const c of house.chimneys ?? []) {
     const w = c.width ?? 0.8;
     const top = rise(c.at) + (c.height ?? 1.2);
     profile(c.at, w, top, w * 0.75, top / 2, c.colour ?? look.wall);
+    if (c.bandColour)
+      profile(
+        c.at,
+        w + 0.035,
+        0.24,
+        w * 0.75 + 0.035,
+        c.bandPosition === 'base'
+          ? rise(c.at) + (house.roof?.fasciaDepth ?? 0.17) + 0.12
+          : top - 0.18,
+        c.bandColour,
+      );
+    const pots = c.pots ?? 0,
+      dir = nearestEdge(fp, c.at).dir;
+    if (scenery)
+      for (let i = 0; i < pots; i++) {
+        const dx = ((i + 0.5) / pots - 0.5) * w,
+          r = Math.min(0.13, (w / pots) * 0.38);
+        const pot = new THREE.Mesh(
+          new THREE.CylinderGeometry(r, r * 0.82, 0.38, 14),
+          mat(c.potColour ?? '#af5032'),
+        );
+        pot.position.set(c.at[0] + dx * dir[0], top + 0.23, c.at[1] + dx * dir[1]);
+        pot.name = 'flue-pot';
+        g.add(pot);
+      }
     profile(c.at, w + 0.12, 0.12, w * 0.75 + 0.12, top, '#655956');
   }
   const garage = garageFront(house);
@@ -472,17 +548,19 @@ export function buildHouse(
       const width = span / n - 0.16;
       for (let i = 0; i < n; i++) {
         const at = pos(((i + 0.5) * span) / n - span / 2);
-        profile(at, width + 0.15, 2.4, 0.14, 1.2, trimColour, 0.05);
-        profile(at, width, 2.31, 0.15, 1.155, '#807b74', 0.065);
-        for (let k = 0; k < 5; k++)
+        profile(at, width + 0.15, 2.4, 0.05, 1.2, trimColour, 0.018);
+        profile(at, width, 2.31, 0.03, 1.155, '#635e59', 0.031);
+        const panels = house.garage?.panels ?? 5,
+          unit = 2.28 / panels;
+        for (let k = 0; k < panels; k++)
           profile(
             at,
             width - 0.06,
-            0.437,
-            0.06,
-            0.24 + 0.456 * k,
+            unit - 0.022,
+            0.025,
+            0.012 + unit * (k + 0.5),
             house.garage?.doorColour ?? trimColour,
-            0.135,
+            0.05,
           );
       }
     }
@@ -493,6 +571,17 @@ export function buildHouse(
     roughness: 0.2,
     metalness: 0.1,
   });
+  // A view-dependent sky reflection works in the still renderer too (no HDR map).
+  glassMat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
+ float sky=smoothstep(-.11,.35,ray.y+.012*sin(42.*ray.x));
+ float fresnel=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.);
+ outgoingLight=outgoingLight*.22+mix(vec3(.014,.021,.018),vec3(.064,.117,.16),sky)+.22*fresnel;
+ #include <opaque_fragment>`,
+    );
+  };
   const opening = (
     at: Vec2,
     w: number,
@@ -502,6 +591,8 @@ export function buildHouse(
     name: string,
     frame = trimColour,
     bay = false,
+    panes?: House['windows'][number]['panes'],
+    follow = false,
   ) => {
     const e = nearestEdge(fp, at);
     const q: Vec2 = [e.a[0] + e.dir[0] * e.t, e.a[1] + e.dir[1] * e.t];
@@ -515,6 +606,15 @@ export function buildHouse(
     box.name = name;
     const shift = (x: number): Vec2 => [q[0] + x * e.dir[0], q[1] + x * e.dir[1]];
     const out = bay ? 0.66 : 0.08;
+    const lift = (x: number) => (follow ? Math.max(0.1, underside(shift(x)) - y0 - 0.16) : h);
+    const left = lift(-w / 2),
+      right = lift(w / 2);
+    if (follow) {
+      const pos = box.geometry.getAttribute('position');
+      for (let i = 0; i < pos.count; i++)
+        if (pos.getY(i) > 0) pos.setY(i, lift(pos.getX(i)) - h / 2);
+      pos.needsUpdate = true;
+    }
     if (name.startsWith('door:')) {
       const porch = house.step === 'porch';
       profile(
@@ -536,16 +636,50 @@ export function buildHouse(
       profile(shift(0.32), 0.07, 0.14, 0.09, 1, '#cba469', 0.1);
     } else {
       profile(q, w + 0.2, 0.09, bay ? 0.85 : 0.21, y0, frame, bay ? 0.38 : 0.085);
-      if (h > 1) {
+      if (panes === 'slider' || panes === 'grid')
+        profile(q, 0.055, (left + right) / 2, 0.08, y0 + (left + right) / 4, frame, out);
+      if (panes === 'stacked' || panes === 'grid')
+        profile(q, w, 0.05, 0.07, y0 + Math.min(left, right) / 2, frame, out);
+      if (!panes && h > 1) {
         if (w > 1.75) {
           for (const side of [-1, 1])
             profile(shift(side * w * 0.31), 0.048, h, 0.08, y0 + h / 2, frame, out);
         } else profile(q, w, 0.05, 0.07, y0 + h * 0.55, frame, out);
       }
     }
-    profile(q, w + 0.16, 0.09, bay ? 0.8 : 0.16, y0 + h + 0.04, frame, bay ? 0.35 : 0.06);
+    profile(
+      q,
+      Math.hypot(w, right - left) + 0.16,
+      0.09,
+      bay ? 0.8 : 0.16,
+      y0 + (left + right) / 2 + 0.04,
+      frame,
+      bay ? 0.35 : 0.06,
+    );
+    if (follow && scenery) {
+      const m = profiles.at(-1)!.matrix;
+      const pos = new THREE.Vector3(),
+        rot = new THREE.Quaternion(),
+        scale = new THREE.Vector3();
+      m.decompose(pos, rot, scale);
+      rot.multiply(
+        new THREE.Quaternion().setFromAxisAngle(
+          new THREE.Vector3(0, 0, 1),
+          Math.atan2(right - left, w),
+        ),
+      );
+      m.compose(pos, rot, scale);
+    }
     for (const side of [-1, 1])
-      profile(shift((side * (w + 0.075)) / 2), 0.075, h, 0.125, y0 + h / 2, frame, out);
+      profile(
+        shift((side * (w + 0.075)) / 2),
+        0.075,
+        lift((side * w) / 2),
+        0.125,
+        y0 + lift((side * w) / 2) / 2,
+        frame,
+        out,
+      );
     g.add(box);
   };
   for (const d of house.doors) {
@@ -569,7 +703,8 @@ export function buildHouse(
     const high = w.kind === 'clerestory';
     const large = w.kind === 'picture' || w.kind === 'bay';
     const sill = w.sill ?? (high ? 2.2 : large ? 0.55 : 0.8);
-    if (sill >= wallH) continue;
+    const follow = high && w.followRoof;
+    if (sill >= (follow ? underside(w.at) - 0.16 : wallH)) continue;
     const width = w.width ?? (large ? 2.25 : 1.15);
     if (
       garage &&
@@ -580,12 +715,16 @@ export function buildHouse(
     opening(
       w.at,
       width,
-      Math.min(wallH - sill, w.height ?? (high ? 0.38 : large ? 1.58 : 1.35)),
+      follow
+        ? underside(w.at) - sill - 0.16
+        : Math.min(wallH - sill, w.height ?? (high ? 0.38 : large ? 1.58 : 1.35)),
       sill,
       glassMat,
       `window:${w.id}`,
       w.frameColour,
       w.kind === 'bay',
+      w.panes,
+      follow,
     );
   }
   if (profiles.length) {

@@ -105,6 +105,14 @@ function mapHouse(h: NonNullable<Site['house']>, f: (v: Vec2) => Vec2): NonNulla
   return {
     ...h,
     footprint: h.footprint.map((v) => roundPt(f(v))),
+    ...(h.gardenWalls
+      ? {
+          gardenWalls: h.gardenWalls.map((w) => ({
+            ...w,
+            polygon: w.polygon.map((p) => roundPt(f(p))),
+          })),
+        }
+      : {}),
     ...(h.chimneys ? { chimneys: h.chimneys.map((c) => ({ ...c, at: roundPt(f(c.at)) })) } : {}),
     doors: h.doors.map((d) => ({ ...d, at: roundPt(f(d.at)) })),
     windows: h.windows.map((w) => ({ ...w, at: roundPt(f(w.at)) })),

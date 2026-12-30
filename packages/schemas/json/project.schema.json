@@ -646,8 +646,58 @@
                     {
                       "const": "shed",
                       "type": "string"
+                    },
+                    {
+                      "const": "arched",
+                      "type": "string"
                     }
                   ]
+                },
+                "rise": {
+                  "minimum": 0.01,
+                  "maximum": 2,
+                  "type": "number"
+                },
+                "crown": {
+                  "minimum": 0,
+                  "maximum": 1,
+                  "type": "number"
+                },
+                "fasciaDepth": {
+                  "minimum": 0.03,
+                  "maximum": 0.8,
+                  "type": "number"
+                },
+                "rafterSpacing": {
+                  "minimum": 0.25,
+                  "maximum": 3,
+                  "type": "number"
+                },
+                "overhangs": {
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "front": {
+                      "minimum": 0,
+                      "maximum": 2,
+                      "type": "number"
+                    },
+                    "back": {
+                      "minimum": 0,
+                      "maximum": 2,
+                      "type": "number"
+                    },
+                    "left": {
+                      "minimum": 0,
+                      "maximum": 2,
+                      "type": "number"
+                    },
+                    "right": {
+                      "minimum": 0,
+                      "maximum": 2,
+                      "type": "number"
+                    }
+                  }
                 },
                 "pitch": {
                   "minimum": 0,
@@ -663,6 +713,79 @@
                 "colour": {
                   "pattern": "^#[0-9a-fA-F]{6}$",
                   "type": "string"
+                }
+              }
+            },
+            "gardenWalls": {
+              "maxItems": 16,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "polygon",
+                  "height"
+                ],
+                "properties": {
+                  "polygon": {
+                    "minItems": 3,
+                    "description": "Closed ring (first point not repeated), metres",
+                    "type": "array",
+                    "items": {
+                      "description": "[x, y] in metres; x east, y south",
+                      "type": "array",
+                      "items": [
+                        {
+                          "description": "Length in metres",
+                          "type": "number"
+                        },
+                        {
+                          "description": "Length in metres",
+                          "type": "number"
+                        }
+                      ],
+                      "additionalItems": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "height": {
+                    "minimum": 0.1,
+                    "maximum": 3,
+                    "type": "number"
+                  },
+                  "material": {
+                    "anyOf": [
+                      {
+                        "const": "brick",
+                        "type": "string"
+                      },
+                      {
+                        "const": "painted-brick",
+                        "type": "string"
+                      },
+                      {
+                        "const": "siding",
+                        "type": "string"
+                      },
+                      {
+                        "const": "stucco",
+                        "type": "string"
+                      },
+                      {
+                        "const": "stone",
+                        "type": "string"
+                      },
+                      {
+                        "const": "wood",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "colour": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  }
                 }
               }
             },
@@ -758,6 +881,31 @@
                   "colour": {
                     "pattern": "^#[0-9a-fA-F]{6}$",
                     "type": "string"
+                  },
+                  "bandColour": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "bandPosition": {
+                    "anyOf": [
+                      {
+                        "const": "base",
+                        "type": "string"
+                      },
+                      {
+                        "const": "top",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "pots": {
+                    "minimum": 0,
+                    "maximum": 6,
+                    "type": "integer"
+                  },
+                  "potColour": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
                   }
                 }
               }
@@ -799,6 +947,11 @@
                   "minimum": 1.8,
                   "maximum": 6,
                   "type": "number"
+                },
+                "panels": {
+                  "minimum": 1,
+                  "maximum": 12,
+                  "type": "integer"
                 },
                 "doorColour": {
                   "pattern": "^#[0-9a-fA-F]{6}$",
@@ -917,6 +1070,29 @@
                   "frameColour": {
                     "pattern": "^#[0-9a-fA-F]{6}$",
                     "type": "string"
+                  },
+                  "panes": {
+                    "anyOf": [
+                      {
+                        "const": "single",
+                        "type": "string"
+                      },
+                      {
+                        "const": "slider",
+                        "type": "string"
+                      },
+                      {
+                        "const": "stacked",
+                        "type": "string"
+                      },
+                      {
+                        "const": "grid",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "followRoof": {
+                    "type": "boolean"
                   },
                   "kind": {
                     "anyOf": [

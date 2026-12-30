@@ -1,5 +1,5 @@
 import { houseLook, type House, type Project, type Vec2 } from '@fstg/schemas';
-import { bbox, buffer, outerRings, shapeOf } from './geom';
+import { bbox, buffer, union, outerRings, shapeOf } from './geom';
 /** Nearest footprint edge to a point: start, unit direction, outward normal, distance along. */
 export function nearestEdge(
   poly: Vec2[],
@@ -72,7 +72,74 @@ export function autoWindows(house: NonNullable<Project['site']['house']>) {
   return out;
 }
 
+export function facade(h: House) {
+  const [a, b, c, d] = bbox(h.footprint);
+  const { normal } = nearestEdge(h.footprint, h.doors[0]?.at ?? [(a + c) / 2, d + (d - b)]);
+  const right: Vec2 = [normal[1], -normal[0]];
+  const across = ([x, z]: Vec2) => x * right[0] + z * right[1];
+  const along = ([x, z]: Vec2) => x * normal[0] + z * normal[1];
+  const [l, t, r, front] = bbox(h.footprint.map((p) => [across(p), along(p)]));
+  const depth = (n: Vec2) =>
+    h.roof?.overhangs?.[
+      Math.abs(across(n)) > Math.abs(along(n))
+        ? across(n) > 0
+          ? 'right'
+          : 'left'
+        : along(n) > 0
+          ? 'front'
+          : 'back'
+    ] ??
+    h.roof?.overhang ??
+    0.45;
+  return { normal, right, across, along, l, t, r, front, depth };
+}
 export function eaves(h: House) {
+  if (h.roof?.overhangs) {
+    const { normal, right, across, along, l, t, r, front, depth } = facade(h);
+    const o = h.roof.overhangs,
+      fallback = h.roof.overhang ?? 0.45;
+    const at = (x: number, z: number): Vec2 => [
+      x * right[0] + z * normal[0],
+      x * right[1] + z * normal[1],
+    ];
+    if (
+      h.footprint.length === 4 &&
+      h.footprint.every(
+        (p) =>
+          Math.min(Math.abs(across(p) - l), Math.abs(across(p) - r)) < 1e-6 &&
+          Math.min(Math.abs(along(p) - t), Math.abs(along(p) - front)) < 1e-6,
+      )
+    ) {
+      const x = l - (o.left ?? fallback),
+        y = t - (o.back ?? fallback),
+        u = r + (o.right ?? fallback),
+        v = front + (o.front ?? fallback);
+      return [at(x, y), at(u, y), at(u, v), at(x, v)];
+    }
+    // Union swept edges and bevel their joins, preserving inset courtyards.
+    const fp = h.footprint;
+    const offsets = fp.map(([x, y], i) => {
+      const [u, v] = fp[(i + 1) % fp.length]!;
+      const n = nearestEdge(fp, [(x + u) / 2, (y + v) / 2]).normal;
+      const d = depth(n);
+      return ([a, b]: Vec2): Vec2 => [a + n[0] * d, b + n[1] * d];
+    });
+    return (
+      outerRings(
+        union([
+          shapeOf(fp),
+          ...fp.flatMap((p, i) => {
+            const q = fp[(i + 1) % fp.length]!,
+              move = offsets[i]!;
+            return [
+              shapeOf([p, q, move(q), move(p)]),
+              shapeOf([q, move(q), offsets[(i + 1) % fp.length]!(q)]),
+            ];
+          }),
+        ]),
+      )[0] ?? fp
+    );
+  }
   const d = houseLook(h).overhang;
   const [l, t, r, b] = bbox(h.footprint);
   if (
