@@ -13,7 +13,7 @@ import { blades } from './blades';
 import { surfaces } from './surfaces';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
-import { area, bbox, contains, shapeOf } from '@fstg/engine';
+import { area, bbox, contains, nearestEdge, shapeOf } from '@fstg/engine';
 import {
   MONTH,
   GROUND_COLOURS,
@@ -1072,6 +1072,46 @@ export function spawnPoint(
     openGround(approach)
   )
     return { at: approach, yaw: 0.28, pitch: -0.18 };
+  if (p && house && p.site.house) {
+    const { doors } = p.site.house;
+    const street = p.site.roadEdge ?? p.site.hardscape.find((h) => h.kind === 'street')?.polygon;
+    const [l, t, r, b] = bbox(street?.length ? street : lot);
+    const focus: Vec2 = [(l + r) / 2, street?.length ? (t + b) / 2 : b];
+    const front =
+      doors.find((d) => /front|entry/i.test(d.id)) ?? (street?.length ? undefined : doors[0]);
+    const edge = nearestEdge(house, front?.at ?? focus);
+    const { a, dir, normal } = edge;
+    const aim = front?.at ?? [a[0] + (dir[0] * edge.len) / 2, a[1] + (dir[1] * edge.len) / 2];
+    const walks = p.site.hardscape.filter((h) => h.kind === 'walk').map((h) => shapeOf(h.polygon));
+    const lawns = pl!.lawn.map((l) => shapeOf(l.polygon));
+    const roads = p.site.hardscape
+      .filter((h) => h.kind === 'street')
+      .map((h) => shapeOf(h.polygon));
+    const project = (q: Vec2) => (q[0] - aim[0]) * normal[0] + (q[1] - aim[1]) * normal[1];
+    const reach = Math.min(22, Math.max(...(street?.length ? street : lot).map(project)) - 1.5);
+    let best = -Infinity,
+      at: Vec2 | undefined;
+    for (let d = reach; d >= 2; d -= 0.8) {
+      for (let i = -10; i <= 10; i++) {
+        const offset = i * 0.65;
+        const q: Vec2 = [
+          aim[0] + normal[0] * d + dir[0] * offset,
+          aim[1] + normal[1] * d + dir[1] * offset,
+        ];
+        if (!clear(q) || roads.some((s) => contains(s, q)) || !openGround(q)) continue;
+        const path = walks.some((s) => contains(s, q));
+        const lawn = lawns.some((s) => contains(s, q));
+        const forward: Vec2 = [q[0] - normal[0] * 1.6, q[1] - normal[1] * 1.6];
+        const score =
+          d - Math.abs(offset) * 0.65 + (path ? 5 : lawn ? 3 : 0) + (openGround(forward) ? 4 : 0);
+        if (score > best) {
+          best = score;
+          at = q;
+        }
+      }
+    }
+    if (at) return { at, yaw: Math.atan2(at[0] - aim[0], at[1] - aim[1]), pitch: -0.065 };
+  }
   let target: Vec2 = [(x0 + x1) / 2, (z0 + z1) / 2];
   let radius = 3;
   let main: Vec2[] | null = null;

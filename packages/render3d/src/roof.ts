@@ -30,8 +30,11 @@ export function roofShell(g: T.Group, h: House, base: number) {
     (p: Vec2) => u(p) - l,
     (p: Vec2) => r - u(p),
   ];
+  const lowSlope = style === 'low-slope';
   const planes =
-    style === 'flat' ? [() => 0] : sides.slice(0, style === 'shed' ? 1 : style === 'hip' ? 4 : 2);
+    style === 'flat'
+      ? [() => 0]
+      : sides.slice(0, style === 'shed' ? 1 : style === 'hip' || lowSlope ? 4 : 2);
   const slope = Math.tan((pitch * Math.PI) / 180);
   const rise = (p: Vec2) => base + slope * Math.min(...planes.map((f) => f(p)));
   const top: number[] = [],
@@ -65,7 +68,9 @@ export function roofShell(g: T.Group, h: House, base: number) {
       for (let i = 2; i < poly.length; i++) {
         const [p, q, r] = [poly[0]!, poly[i - 1]!, poly[i]!] as const;
         top.push(...point(p, 0.17), ...point(q, 0.17), ...point(r, 0.17));
-        soffit.push(...point(p), ...point(r), ...point(q));
+        // A boxed eave closes the low hip horizontally, without a pale gable wedge.
+        const underside = (x: Vec2) => (lowSlope ? [x[0], base - 0.105, x[1]] : point(x));
+        soffit.push(...underside(p), ...underside(r), ...underside(q));
       }
     }
     for (const [index, ring] of [outline, fp].entries())
@@ -85,7 +90,8 @@ export function roofShell(g: T.Group, h: House, base: number) {
         const x = lerp(lo),
           y = lerp(hi);
         const fascia = index === 0;
-        const low = (p: Vec2) => (fascia ? point(p) : [p[0], base, p[1]]);
+        if (lowSlope && !fascia) return;
+        const low = (p: Vec2) => (fascia ? point(p, lowSlope ? -0.105 : 0) : [p[0], base, p[1]]);
         const high = (p: Vec2) => point(p, fascia ? 0.17 : 0);
         (fascia ? edge : ends).push(
           ...low(x),
@@ -108,6 +114,7 @@ export function roofShell(g: T.Group, h: House, base: number) {
     geom.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
     geom.computeVertexNormals();
     const m = new T.Mesh(geom, new T.MeshStandardMaterial({ color, side: T.DoubleSide }));
+    if (name === 'soffit') m.material.color.multiplyScalar(0.54);
     m.name = name;
     m.castShadow = m.receiveShadow = true;
     g.add(m);
