@@ -228,6 +228,18 @@ export function DeskToolbar() {
       </div>
       {siteOpen && (
         <div class="site-menu" role="menu" aria-label="Site tools">
+          {st.session?.project.site.house && (
+            <button
+              role="menuitem"
+              onClick={() => {
+                setSiteOpen(false);
+                setState({ tool: 'select', draft: [], selected: 'house' });
+                showInspector('details');
+              }}
+            >
+              House details
+            </button>
+          )}
           <p class="site-head">Draw the site</p>
           {SITE_MENU.slice(0, 7).map((t) => siteItem(t))}
           <p class="site-head">Mark conditions</p>

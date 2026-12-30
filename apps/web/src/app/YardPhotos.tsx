@@ -458,7 +458,8 @@ function Sketch({
       ...y.fences.flatMap((f) => f.line),
     ].filter((q) => q[0] === p[0] && q[1] === p[1]);
     const house = y.house;
-    const doors = house?.doors.map((d) => nearestEdge(d.at, house.polygon));
+    const openings = house ? [...house.doors, ...(house.windows ?? [])] : [];
+    const doors = openings.map((d) => nearestEdge(d.at, house!.polygon));
     drag.current = (q) => {
       for (const v of shared) {
         v[0] = q[0];
@@ -468,7 +469,7 @@ function Sketch({
         doors?.forEach(({ i, t }, j) => {
           const a = house.polygon[i]!,
             c = house.polygon[(i + 1) % house.polygon.length]!;
-          house.doors[j]!.at = [a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])];
+          openings[j]!.at = [a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])];
         });
       update({ ...y });
     };

@@ -12,3 +12,5 @@ export * from './style';
 export * from './rhythm';
 export * from './planning';
 export * from './noCare';
+
+export * from './house';

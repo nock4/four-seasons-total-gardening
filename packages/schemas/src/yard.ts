@@ -1,6 +1,7 @@
 import { Type, type Static } from '@sinclair/typebox';
 import { Level3, Obj, Vec2 } from './common';
 
+import { appearanceFields, doorFields, windowFields } from './house';
 const confidence = Level3;
 const polygon = Type.Array(Vec2, { minItems: 3, maxItems: 24 });
 const kinds = (...names: string[]) => Type.Union(names.map((n) => Type.Literal(n)));
@@ -30,7 +31,10 @@ export const YardReply = Obj({
     Obj({
       polygon,
       confidence,
-      doors: Type.Array(Obj({ at: Vec2, confidence }), { maxItems: 16 }),
+      ...appearanceFields,
+      appearanceConfidence: Type.Optional(confidence),
+      windows: Type.Optional(Type.Array(Obj({ ...windowFields, confidence }), { maxItems: 64 })),
+      doors: Type.Array(Obj({ ...doorFields, confidence }), { maxItems: 16 }),
     }),
   ),
   hardscape: Type.Array(

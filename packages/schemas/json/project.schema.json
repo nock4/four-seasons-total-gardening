@@ -621,6 +621,203 @@
               "description": "Length in metres, >= 0",
               "type": "number"
             },
+            "roof": {
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "style": {
+                  "anyOf": [
+                    {
+                      "const": "flat",
+                      "type": "string"
+                    },
+                    {
+                      "const": "low-slope",
+                      "type": "string"
+                    },
+                    {
+                      "const": "gable",
+                      "type": "string"
+                    },
+                    {
+                      "const": "hip",
+                      "type": "string"
+                    },
+                    {
+                      "const": "shed",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "pitch": {
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "Degrees",
+                  "type": "number"
+                },
+                "overhang": {
+                  "minimum": 0,
+                  "maximum": 2,
+                  "type": "number"
+                },
+                "colour": {
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "type": "string"
+                }
+              }
+            },
+            "walls": {
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "material": {
+                  "anyOf": [
+                    {
+                      "const": "brick",
+                      "type": "string"
+                    },
+                    {
+                      "const": "painted-brick",
+                      "type": "string"
+                    },
+                    {
+                      "const": "siding",
+                      "type": "string"
+                    },
+                    {
+                      "const": "stucco",
+                      "type": "string"
+                    },
+                    {
+                      "const": "stone",
+                      "type": "string"
+                    },
+                    {
+                      "const": "wood",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "colour": {
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "type": "string"
+                }
+              }
+            },
+            "trimColour": {
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "type": "string"
+            },
+            "storeys": {
+              "minimum": 1,
+              "maximum": 3,
+              "type": "integer"
+            },
+            "eaveHeight": {
+              "minimum": 2.3,
+              "maximum": 12,
+              "type": "number"
+            },
+            "chimneys": {
+              "maxItems": 8,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "at"
+                ],
+                "properties": {
+                  "at": {
+                    "description": "[x, y] in metres; x east, y south",
+                    "type": "array",
+                    "items": [
+                      {
+                        "description": "Length in metres",
+                        "type": "number"
+                      },
+                      {
+                        "description": "Length in metres",
+                        "type": "number"
+                      }
+                    ],
+                    "additionalItems": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "width": {
+                    "minimum": 0.1,
+                    "maximum": 3,
+                    "type": "number"
+                  },
+                  "height": {
+                    "minimum": 0.1,
+                    "maximum": 5,
+                    "type": "number"
+                  },
+                  "colour": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "garage": {
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "anyOf": [
+                    {
+                      "const": "garage",
+                      "type": "string"
+                    },
+                    {
+                      "const": "carport",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "end": {
+                  "anyOf": [
+                    {
+                      "const": "left",
+                      "type": "string"
+                    },
+                    {
+                      "const": "right",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "doors": {
+                  "minimum": 1,
+                  "maximum": 3,
+                  "type": "integer"
+                },
+                "width": {
+                  "minimum": 1.8,
+                  "maximum": 6,
+                  "type": "number"
+                },
+                "doorColour": {
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "type": "string"
+                }
+              }
+            },
+            "step": {
+              "anyOf": [
+                {
+                  "const": "stoop",
+                  "type": "string"
+                },
+                {
+                  "const": "porch",
+                  "type": "string"
+                }
+              ]
+            },
             "doors": {
               "default": [],
               "type": "array",
@@ -658,6 +855,13 @@
                     "minimum": 0,
                     "description": "Length in metres, >= 0",
                     "type": "number"
+                  },
+                  "colour": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "sidelight": {
+                    "type": "boolean"
                   }
                 }
               }
@@ -704,6 +908,35 @@
                     "minimum": 0,
                     "description": "Length in metres, >= 0",
                     "type": "number"
+                  },
+                  "height": {
+                    "minimum": 0.1,
+                    "maximum": 6,
+                    "type": "number"
+                  },
+                  "frameColour": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "anyOf": [
+                      {
+                        "const": "picture",
+                        "type": "string"
+                      },
+                      {
+                        "const": "standard",
+                        "type": "string"
+                      },
+                      {
+                        "const": "clerestory",
+                        "type": "string"
+                      },
+                      {
+                        "const": "bay",
+                        "type": "string"
+                      }
+                    ]
                   }
                 }
               }
