@@ -982,15 +982,13 @@ export function Editor() {
                 ['plants', 'Plants'],
                 ['details', 'Details'],
                 ['totals', 'Totals'],
-                ['checks', 'Things to check'],
+                ['checks', 'To check'],
                 ['ai', 'Ask AI'],
               ] as [Panel, string][])
           ).map(([k, label]) => (
             <button
               key={k}
-              aria-label={
-                k === 'checks' && !st.beginner ? `Things to check ${countIssues(st)}` : undefined
-              }
+              aria-label={k === 'checks' ? `Things to check ${countIssues(st)}` : undefined}
               role="tab"
               aria-selected={st.panel === k || (desk && k === 'details' && st.panel === 'totals')}
               onClick={() => {
