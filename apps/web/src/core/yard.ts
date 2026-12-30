@@ -40,10 +40,14 @@ export function parseYard(text: string): YardReply {
   const house = y.house && inside(y.house.polygon, 'House', 2);
   if (y.house) {
     const edge = [...y.house.polygon, y.house.polygon[0]!];
-    for (const { at } of y.house.doors) {
+    for (const { at } of [...y.house.doors, ...(y.house.windows ?? [])]) {
       bounds([at]);
       if (distanceToLine(at, edge) > 0.001) throw Error('Put each door on a house edge.');
     }
+  }
+  for (const c of y.house?.chimneys ?? []) {
+    bounds([c.at]);
+    if (house && distanceToShape(house, c.at) > 0.001) throw Error('Put the chimney on the house.');
   }
   for (const [i, h] of y.hardscape.entries()) {
     const s = inside(h.polygon, `${h.kind} ${i + 1}`, 0.1);
@@ -64,6 +68,16 @@ export function yardCommands(
   observationsConfirmed = false,
   size?: YardSize,
 ): Command[] {
+  const {
+    polygon,
+    confidence,
+    appearanceConfidence,
+    doors = [],
+    windows = [],
+    ...look
+  } = y.house ?? ({} as NonNullable<YardReply['house']>);
+  void confidence;
+  void appearanceConfidence;
   return [
     { type: 'setSiteFact', fact: 'lot', value: y.lot.polygon },
     {
@@ -71,9 +85,16 @@ export function yardCommands(
       fact: 'house',
       value: y.house
         ? {
-            footprint: y.house.polygon,
-            windows: [],
-            doors: y.house.doors.map(({ at }, i) => ({ at, id: `photo-door-${i}` })),
+            ...look,
+            footprint: polygon!,
+            windows: windows.map(({ confidence, ...w }, i) => {
+              void confidence;
+              return { ...w, id: `photo-window-${i}` };
+            }),
+            doors: doors.map(({ confidence, ...d }, i) => {
+              void confidence;
+              return { ...d, id: `photo-door-${i}` };
+            }),
           }
         : null,
     },

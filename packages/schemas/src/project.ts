@@ -14,23 +14,8 @@ import {
 } from './common';
 import { UserPlant } from './userPlant';
 
-const Opening = Obj({ id: Id, at: Vec2, width: Type.Optional(NonNegMetres) });
-
-export const House = Obj({
-  footprint: Polygon,
-  height: Type.Optional(NonNegMetres),
-  doors: Type.Array(Opening, { default: [] }),
-  windows: Type.Array(
-    Obj({
-      id: Id,
-      at: Vec2,
-      width: Type.Optional(NonNegMetres),
-      sill: Type.Optional(NonNegMetres),
-    }),
-    { default: [] },
-  ),
-});
-
+import { House } from './house';
+export * from './house';
 export const HardscapeKind = Type.Union(
   ['drive', 'walk', 'patio', 'stoop', 'gravel', 'deck', 'street', 'other'].map((k) =>
     Type.Literal(k),

@@ -48,6 +48,8 @@ function transform(source: YardReply, k: number, origin: Vec2, center: Vec2, ang
   }
   y.lot.polygon.forEach(move);
   y.house?.polygon.forEach(move);
+  y.house?.windows?.forEach((w) => move(w.at));
+  y.house?.chimneys?.forEach((c) => move(c.at));
   y.house?.doors.forEach((d) => move(d.at));
   y.hardscape.forEach((h) => h.polygon.forEach(move));
   y.fences.forEach((f) => f.line.forEach(move));
