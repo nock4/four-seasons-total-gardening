@@ -17,7 +17,7 @@ it('loads old houses without backfilling fields', () => {
   expect(houseLook(h)).toMatchObject({ style: 'hip', overhang: 0.45 });
 });
 it('round trips house styles', () => {
-  for (const name of ['ranch', 'colonial', 'bungalow', 'mcm-arched']) {
+  for (const name of ['ranch', 'colonial', 'bungalow', 'mcm-arched', 'mcm-peak']) {
     const p = sample(name);
     expect(assertValid(Project, JSON.parse(JSON.stringify(p)), 'project')).toEqual(p);
   }
@@ -52,7 +52,7 @@ it('maps confidence-tagged openings from a sketch', () => {
         polygon: p.site.house!.footprint,
         confidence,
         appearanceConfidence: confidence,
-        roof: { style: 'arched', crown: 0.4 },
+        roof: { style: 'peaked', crown: 0.4, rise: 0.5 },
         gardenWalls: sample('mcm-arched').site.house!.gardenWalls,
         windows: [{ at: [8, 18], kind: 'picture', confidence }],
         doors: [],
@@ -66,7 +66,7 @@ it('maps confidence-tagged openings from a sketch', () => {
   );
   expect(yardCommands(y)[1]).toMatchObject({
     value: {
-      roof: { style: 'arched', crown: 0.4 },
+      roof: { style: 'peaked', crown: 0.4, rise: 0.5 },
       gardenWalls: sample('mcm-arched').site.house!.gardenWalls,
       windows: [{ kind: 'picture', id: 'photo-window-0' }],
     },

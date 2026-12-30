@@ -352,8 +352,11 @@ export function buildHouse(
   const face = facade(house);
   const peak = face.l + (face.r - face.l) * (house.roof?.crown ?? 0.5);
   const xs = eaves(house).map(face.across);
-  const arc =
-    look.style === 'arched'
+  const peaked = look.style === 'peaked';
+  const run = Math.max(0.000001, ...xs.map((x) => Math.abs(x - peak)));
+  const arc = peaked
+    ? `float archLift=${(house.roof?.rise ?? 0.5).toFixed(5)}*(1.-abs(dot(wallPoint.xz,vec2(${face.right.map((n) => n.toFixed(7)).join(',')}))-(${peak.toFixed(6)}))/${run.toFixed(6)});`
+    : look.style === 'arched'
       ? `float offsetX=dot(wallPoint.xz,vec2(${face.right.map((n) => n.toFixed(7)).join(',')}))-(${peak.toFixed(6)});
  float fraction=offsetX/(offsetX<0.?${Math.max(0.001, peak - Math.min(...xs)).toFixed(6)}:${Math.max(0.001, Math.max(...xs) - peak).toFixed(6)});
  float archLift=${(house.roof?.rise ?? 0.5).toFixed(4)}*(1.-fraction*fraction);`
@@ -389,7 +392,16 @@ export function buildHouse(
     return siding;
   }
   for (const w of house.gardenWalls ?? []) {
-    const m = prism(w.polygon, w.height, finishMaterial(houseLook({ ...house, walls: w }), false));
+    const base = Math.min(0.32, w.height / 3);
+    const plinth = prism(w.polygon, base, mat('#90887d'));
+    plinth.name = 'garden-plinth';
+    g.add(plinth);
+    const m = prism(
+      w.polygon,
+      w.height - base,
+      finishMaterial(houseLook({ ...house, walls: w }), false),
+    );
+    m.geometry.translate(0, base, 0);
     m.name = 'garden-wall';
     g.add(m);
   }
@@ -410,6 +422,7 @@ export function buildHouse(
     y: number,
     color: string,
     out = 0,
+    depthRise = 0,
   ) => {
     if (!scenery) return;
     const { dir, normal } = nearestEdge(fp, at);
@@ -417,6 +430,10 @@ export function buildHouse(
       .makeRotationY(-Math.atan2(dir[1], dir[0]))
       .scale(new THREE.Vector3(w, h, d))
       .setPosition(at[0] + out * normal[0], y, at[1] + out * normal[1]);
+    // Local +Z can face either way depending on the polygon winding.
+    if (depthRise)
+      matrix.elements[9] =
+        depthRise * Math.sign(matrix.elements[8] * normal[0] + matrix.elements[10] * normal[1]);
     profiles.push({ matrix, color });
   };
   fp.forEach(([x, z], i) => {
@@ -427,7 +444,7 @@ export function buildHouse(
   });
   const rise = roofShell(g, house, wallH);
 
-  if (look.style === 'arched') {
+  if (peaked || look.style === 'arched') {
     const ends = g.getObjectByName('gable-ends') as THREE.Mesh | undefined;
     if (ends) {
       ends.material = siding;
@@ -446,15 +463,19 @@ export function buildHouse(
       for (let j = 0; j < count; j++) {
         const t = 0.5 + ((j - (count - 1) / 2) * spacing) / edge.len;
         const at: Vec2 = [x + t * (u - x), z + t * (v - z)];
-        const tip: Vec2 = [at[0] + edge.normal[0] * d, at[1] + edge.normal[1] * d];
+        const length = peaked ? d - 0.055 : d;
+        const tip: Vec2 = [at[0] + edge.normal[0] * length, at[1] + edge.normal[1] * length];
+        const start = underside(at),
+          end = underside(tip);
         profile(
           at,
           0.095,
           0.14,
-          d,
-          Math.min(underside(at), underside(tip)) - 0.06,
+          length,
+          (peaked ? (start + end) / 2 : Math.min(start, end)) - 0.06,
           trimColour,
-          d / 2,
+          length / 2,
+          peaked ? end - start : 0,
         );
       }
     });
@@ -545,6 +566,16 @@ export function buildHouse(
       wall.name = 'carport-shade';
       g.add(wall);
     } else {
+      if (house.garage?.verticalPaneling) {
+        const boards = Math.ceil(span / 0.16),
+          unit = span / boards;
+        for (let i = 0; i < boards; i++) {
+          const x = (i + 0.5) * unit - span / 2;
+          const height = Math.min(underside(pos(x - unit / 2)), underside(pos(x + unit / 2))) - 2.4;
+          if (height > 0)
+            profile(pos(x), unit - 0.014, height, 0.035, 2.4 + height / 2, trimColour, 0.023);
+        }
+      }
       const width = span / n - 0.16;
       for (let i = 0; i < n; i++) {
         const at = pos(((i + 0.5) * span) / n - span / 2);
@@ -582,6 +613,7 @@ export function buildHouse(
  #include <opaque_fragment>`,
     );
   };
+  const headGap = peaked && spacing ? 0.26 : 0.16;
   const opening = (
     at: Vec2,
     w: number,
@@ -596,7 +628,12 @@ export function buildHouse(
   ) => {
     const e = nearestEdge(fp, at);
     const q: Vec2 = [e.a[0] + e.dir[0] * e.t, e.a[1] + e.dir[1] * e.t];
-    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, bay ? 0.67 : 0.08), m);
+    // A clerestory crossing the ridge needs a third head vertex, not a
+    // single chord cutting straight across the point.
+    const dx = face.across(e.dir);
+    const cross = follow && peaked && Math.abs(dx) > 1e-6 ? (peak - face.across(q)) / dx : Infinity;
+    const split = Math.abs(cross) < w / 2 - 1e-6;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, bay ? 0.67 : 0.08, split ? 2 : 1), m);
     box.position.set(
       q[0] + e.normal[0] * (bay ? 0.31 : 0.03),
       y0 + h / 2,
@@ -606,13 +643,15 @@ export function buildHouse(
     box.name = name;
     const shift = (x: number): Vec2 => [q[0] + x * e.dir[0], q[1] + x * e.dir[1]];
     const out = bay ? 0.66 : 0.08;
-    const lift = (x: number) => (follow ? Math.max(0.1, underside(shift(x)) - y0 - 0.16) : h);
+    const lift = (x: number) => (follow ? Math.max(0.1, underside(shift(x)) - y0 - headGap) : h);
     const left = lift(-w / 2),
       right = lift(w / 2);
     if (follow) {
       const pos = box.geometry.getAttribute('position');
-      for (let i = 0; i < pos.count; i++)
+      for (let i = 0; i < pos.count; i++) {
+        if (split && pos.getX(i) === 0) pos.setX(i, cross);
         if (pos.getY(i) > 0) pos.setY(i, lift(pos.getX(i)) - h / 2);
+      }
       pos.needsUpdate = true;
     }
     if (name.startsWith('door:')) {
@@ -635,9 +674,12 @@ export function buildHouse(
       }
       profile(shift(0.32), 0.07, 0.14, 0.09, 1, '#cba469', 0.1);
     } else {
+      // Recess shadow behind the casing keeps light trim legible on white brick.
+      if (!follow && !bay && name.startsWith('window:'))
+        profile(q, w + 0.2, h + 0.18, 0.02, y0 + h / 2, '#807b72', 0.021);
       profile(q, w + 0.2, 0.09, bay ? 0.85 : 0.21, y0, frame, bay ? 0.38 : 0.085);
       if (panes === 'slider' || panes === 'grid')
-        profile(q, 0.055, (left + right) / 2, 0.08, y0 + (left + right) / 4, frame, out);
+        profile(q, 0.055, lift(0), 0.08, y0 + lift(0) / 2, frame, out);
       if (panes === 'stacked' || panes === 'grid')
         profile(q, w, 0.05, 0.07, y0 + Math.min(left, right) / 2, frame, out);
       if (!panes && h > 1) {
@@ -647,29 +689,27 @@ export function buildHouse(
         } else profile(q, w, 0.05, 0.07, y0 + h * 0.55, frame, out);
       }
     }
-    profile(
-      q,
-      Math.hypot(w, right - left) + 0.16,
-      0.09,
-      bay ? 0.8 : 0.16,
-      y0 + (left + right) / 2 + 0.04,
-      frame,
-      bay ? 0.35 : 0.06,
-    );
-    if (follow && scenery) {
-      const m = profiles.at(-1)!.matrix;
-      const pos = new THREE.Vector3(),
-        rot = new THREE.Quaternion(),
-        scale = new THREE.Vector3();
-      m.decompose(pos, rot, scale);
-      rot.multiply(
-        new THREE.Quaternion().setFromAxisAngle(
-          new THREE.Vector3(0, 0, 1),
-          Math.atan2(right - left, w),
-        ),
+    const head = (a: number, b: number) => {
+      const slope = b > a ? (lift(b) - lift(a)) / (b - a) : 0;
+      const start = a === cross ? a : a - 0.08,
+        end = b === cross ? b : b + 0.08;
+      const middle = (start + end) / 2;
+      profile(
+        shift(middle),
+        end - start,
+        0.09,
+        bay ? 0.8 : 0.16,
+        y0 + lift(a) + slope * (middle - a) + 0.04,
+        frame,
+        bay ? 0.35 : 0.06,
       );
-      m.compose(pos, rot, scale);
-    }
+      // Shear the header so its ends stay vertical at a ridge joint.
+      if (follow && scenery && b > a) profiles.at(-1)!.matrix.elements[1] = slope * (end - start);
+    };
+    if (split) {
+      head(-w / 2, cross);
+      head(cross, w / 2);
+    } else head(-w / 2, w / 2);
     for (const side of [-1, 1])
       profile(
         shift((side * (w + 0.075)) / 2),
@@ -704,7 +744,7 @@ export function buildHouse(
     const large = w.kind === 'picture' || w.kind === 'bay';
     const sill = w.sill ?? (high ? 2.2 : large ? 0.55 : 0.8);
     const follow = high && w.followRoof;
-    if (sill >= (follow ? underside(w.at) - 0.16 : wallH)) continue;
+    if (sill >= (follow ? underside(w.at) - headGap : wallH)) continue;
     const width = w.width ?? (large ? 2.25 : 1.15);
     if (
       garage &&
@@ -716,7 +756,7 @@ export function buildHouse(
       w.at,
       width,
       follow
-        ? underside(w.at) - sill - 0.16
+        ? underside(w.at) - sill - headGap
         : Math.min(wallH - sill, w.height ?? (high ? 0.38 : large ? 1.58 : 1.35)),
       sill,
       glassMat,

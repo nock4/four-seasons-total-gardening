@@ -2,7 +2,7 @@ import type { House } from '@fstg/schemas';
 import { rectPoly, newProject } from '../src/core/projectFile';
 export function sample(name: string) {
   const p = newProject({ name, id: name, width: 30, depth: 36 });
-  if (name === 'mcm-arched') {
+  if (name === 'mcm-arched' || name === 'mcm-peak') {
     const white = '#fffdf8',
       black = '#171616';
     p.site.house = {
@@ -85,6 +85,52 @@ export function sample(name: string) {
       ],
       garage: { kind: 'garage', end: 'right', width: 3.4, doors: 1, doorColour: white, panels: 5 },
     };
+    if (name === 'mcm-peak') {
+      const h = p.site.house;
+      h.roof!.style = 'peaked';
+      h.doors[0] = { id: 'front-door', at: [14, 18], colour: '#ad5b2a', width: 1, sidelight: true };
+      h.windows = [
+        {
+          id: 'fixed',
+          at: [12.58, 18],
+          width: 0.78,
+          sill: 0.25,
+          height: 1.8,
+          kind: 'picture',
+          panes: 'single',
+          frameColour: white,
+        },
+        {
+          id: 'high-left',
+          at: [12.58, 18],
+          width: 0.78,
+          sill: 2.23,
+          kind: 'clerestory',
+          followRoof: true,
+          panes: 'single',
+        },
+        {
+          id: 'high-right',
+          at: [13.78, 18],
+          width: 1.44,
+          sill: 2.23,
+          kind: 'clerestory',
+          followRoof: true,
+          panes: 'single',
+        },
+        {
+          id: 'right',
+          at: [16.9, 18],
+          width: 1.15,
+          height: 0.95,
+          sill: 1.1,
+          kind: 'standard',
+          panes: 'single',
+          frameColour: white,
+        },
+      ];
+      h.garage = { ...h.garage, panels: 4, verticalPaneling: true };
+    }
     return p;
   }
   const ranch = name === 'ranch',

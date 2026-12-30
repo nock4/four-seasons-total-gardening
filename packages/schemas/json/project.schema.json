@@ -648,6 +648,10 @@
                       "type": "string"
                     },
                     {
+                      "const": "peaked",
+                      "type": "string"
+                    },
+                    {
                       "const": "arched",
                       "type": "string"
                     }
@@ -947,6 +951,9 @@
                   "minimum": 1.8,
                   "maximum": 6,
                   "type": "number"
+                },
+                "verticalPaneling": {
+                  "type": "boolean"
                 },
                 "panels": {
                   "minimum": 1,
