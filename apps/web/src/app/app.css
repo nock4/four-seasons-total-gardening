@@ -1303,6 +1303,10 @@ input[type='radio'] {
   }
   .sheet-open .side {
     max-height: 52vh;
+    max-height: 52dvh;
+  }
+  .sheet-open.panel-details .panel-body {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
   .side {
     position: relative;
@@ -3088,6 +3092,16 @@ html:has(.editor.desk) {
 .desk .tb-actions {
   gap: 4px;
 }
+.desk .tb-actions > button {
+  flex: none;
+  white-space: nowrap;
+}
+@media (max-width: 1250px) {
+  .desk .tb-actions .viewtoggle {
+    position: static;
+    transform: none;
+  }
+}
 .desk .tb-actions .seg button {
   min-height: 30px;
 }
@@ -3527,6 +3541,9 @@ body.resizing * {
   width: 34px;
 }
 .navctl .pct {
+  width: max-content;
+  min-width: 42px;
+  white-space: nowrap;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
