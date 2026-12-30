@@ -23,6 +23,8 @@ function planted(p: Project): Vec2[][] {
 
 describe('walk spawn', () => {
   it('stands on open ground at the edge of the main bed, facing it', () => {
+    const project = structuredClone(demo) as unknown as Project;
+    delete project.site.house;
     const s = spawnPoint(project, free, spreadOf);
     for (const poly of planted(project)) expect(contains(shapeOf(poly), s.at)).toBe(false);
     const bed = project.planting.beds[0]!.polygon;
@@ -42,6 +44,13 @@ describe('walk spawn', () => {
     expect(cos).toBeGreaterThan(Math.cos(Math.PI / 6));
   });
 
+  it('approaches the door from the street without standing in a bed', () => {
+    const s = spawnPoint(project, free, spreadOf);
+    const [x, z] = project.site.house!.doors[0]!.at;
+    expect(s.at[1]).toBeGreaterThan(z + 4);
+    expect(s.yaw).toBeCloseTo(Math.atan2(s.at[0] - x, s.at[1] - z));
+    for (const poly of planted(project)) expect(contains(shapeOf(poly), s.at)).toBe(false);
+  });
   it('keeps clear of plant crowns, shrubs and objects', () => {
     // put single plants and a bench right where the first choice would be
     const first = spawnPoint(project, free, spreadOf).at;

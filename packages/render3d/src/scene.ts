@@ -370,7 +370,7 @@ export function buildHouse(
  float line=1.-smoothstep(.01,.1,fract(row));
  ${brick || look.material === 'stone' ? 'line=max(line,1.-smoothstep(.01,.05,fract(joint)));' : ''}
  diffuseColor.rgb*=1.-${look.material === 'stucco' ? '0.' : '.23'}*line*(1.-smoothstep(.25,1.,fwidth(row)));
- diffuseColor.rgb*=1.-.37*smoothstep(${(wallH - look.overhang * 0.8 - 0.05).toFixed(3)},${wallH.toFixed(3)},wallPoint.y);`,
+ diffuseColor.rgb*=1.-.64*smoothstep(${(wallH - look.overhang * 0.92 - 0.15).toFixed(3)},${wallH.toFixed(3)},wallPoint.y);`,
       );
   };
   siding.customProgramCacheKey = () => JSON.stringify(look);
@@ -416,13 +416,64 @@ export function buildHouse(
   const garage = garageFront(house);
   if (garage) {
     const { n, span, pos } = garage;
-    const car = house.garage?.kind === 'carport';
-    const width = span / n - 0.16;
-    for (let i = 0; i < n; i++) {
-      const at = pos(((i + 0.5) * span) / n - span / 2);
-      profile(at, width + 0.15, 2.4, 0.14, 1.2, trimColour, 0.05);
-      profile(at, width, 2.31, 0.15, 1.155, car ? '#292929' : '#807b74', 0.065);
-      if (!car)
+    if (house.garage?.kind === 'carport') {
+      // Extend the eave from the existing wall. No door plane or side panels.
+      const depth = 4.9,
+        top = Math.min(3, wallH - 0.1);
+      const center = pos(0);
+      profile(center, span + 0.36, 0.23, depth, top - 0.115, trimColour, depth / 2);
+      profile(center, span + 0.4, 0.055, depth + 0.04, top + 0.025, look.roof, depth / 2);
+      for (const side of [-1, 1]) {
+        const at = pos(side * (span / 2 - 0.09));
+        for (const z of [0.35, depth - 0.32]) profile(at, 0.17, top, 0.17, top / 2, trimColour, z);
+        profile(at, 0.17, 0.18, depth, top - 0.32, trimColour, depth / 2);
+      }
+      const floor = flatShape(
+        [pos(-span / 2), pos(span / 2), pos(span / 2, depth), pos(-span / 2, depth)],
+        0.036,
+        mat('#aaa8a1'),
+      );
+      floor.name = 'carport-floor';
+      const material = floor.material as THREE.MeshStandardMaterial;
+      material.vertexColors = true;
+      const attr = floor.geometry.getAttribute('position'),
+        shades: number[] = [];
+      for (let i = 0; i < attr.count; i++) {
+        const d = Math.hypot(attr.getX(i) - center[0], attr.getZ(i) - center[1]);
+        const k = d > span / 2 + 0.01 ? 1 : 0.38;
+        shades.push(k, k, k);
+      }
+      floor.geometry.setAttribute('color', new THREE.Float32BufferAttribute(shades, 3));
+      g.add(floor);
+      // Soft contact at the back of the bay, retaining the siding underneath.
+      const wall = flatShape(
+        [pos(-span / 2), pos(span / 2), pos(span / 2, top), pos(-span / 2, top)],
+        0,
+        new THREE.MeshBasicMaterial({
+          color: 0x211d18,
+          transparent: true,
+          opacity: 0.32,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        }),
+      );
+      const axis = pos(0, 1);
+      const normal = new THREE.Vector3(axis[0] - center[0], 0, axis[1] - center[1]);
+      const pivot = new THREE.Vector3(center[0], 0, center[1]);
+      wall.geometry
+        .translate(-pivot.x, 0, -pivot.z)
+        .applyQuaternion(
+          new THREE.Quaternion().setFromUnitVectors(normal, new THREE.Vector3(0, 1, 0)),
+        );
+      wall.position.copy(pivot).addScaledVector(normal, 0.01);
+      wall.name = 'carport-shade';
+      g.add(wall);
+    } else {
+      const width = span / n - 0.16;
+      for (let i = 0; i < n; i++) {
+        const at = pos(((i + 0.5) * span) / n - span / 2);
+        profile(at, width + 0.15, 2.4, 0.14, 1.2, trimColour, 0.05);
+        profile(at, width, 2.31, 0.15, 1.155, '#807b74', 0.065);
         for (let k = 0; k < 5; k++)
           profile(
             at,
@@ -432,18 +483,6 @@ export function buildHouse(
             0.24 + 0.456 * k,
             house.garage?.doorColour ?? trimColour,
             0.135,
-          );
-      else {
-        profile(at, width + 0.32, 0.18, 3, 2.4, trimColour, 1.5);
-        for (const side of [-1, 1])
-          profile(
-            pos(((i + 0.5) * span) / n - span / 2 + (side * width) / 2),
-            0.14,
-            2.4,
-            0.14,
-            1.2,
-            trimColour,
-            2.85,
           );
       }
     }

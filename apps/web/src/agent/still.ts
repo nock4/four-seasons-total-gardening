@@ -99,7 +99,26 @@ export function still(p: Project, { vantage, plantAge = 'year3', month = 7 }: Pe
         );
       }
       camera.position.set(pos.x, vantage === 'front-door' ? 1.75 : 1.6, pos.y);
-      camera.rotation.set(-0.2, (-pos.heading * Math.PI) / 180, 0, 'YXZ');
+      const yaw = (-pos.heading * Math.PI) / 180;
+      let pitch = -0.2;
+      const roof = yard.getObjectByName('house-roof') as THREE.Mesh | undefined;
+      if (roof && vantage !== 'front-door') {
+        // Keep a little sky above visible ridge vertices. Don't translate the
+        // requested eye point or tilt up when looking away from the house.
+        const vertices = roof.geometry.getAttribute('position');
+        for (let i = 0; i < vertices.count; i++) {
+          const dx = vertices.getX(i) - pos.x,
+            dz = vertices.getZ(i) - pos.y;
+          const depth = -dx * Math.sin(yaw) - dz * Math.cos(yaw);
+          const side = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+          if (depth > 3 && Math.abs(side) < depth * 1.08)
+            pitch = Math.max(
+              pitch,
+              Math.min(0.26, Math.atan2(vertices.getY(i) - camera.position.y, depth) - 0.48),
+            );
+        }
+      }
+      camera.rotation.set(pitch, yaw, 0, 'YXZ');
     }
     updatePlants(yard, camera);
     renderer.render(scene, camera);

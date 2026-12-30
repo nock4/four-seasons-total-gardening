@@ -23,3 +23,23 @@ it('builds overhung roofs with the specified slope and eave', () => {
     expect(h.getObjectByName('fascia')).toBeDefined();
   }
 });
+
+it('extends a shaded open carport over the drive', () => {
+  const h = buildHouse({
+    footprint: [
+      [0, 0],
+      [18, 0],
+      [18, 8],
+      [0, 8],
+    ],
+    doors: [{ id: 'front', at: [8, 8] }],
+    windows: [],
+    garage: { kind: 'carport', end: 'right', width: 4 },
+    roof: { style: 'low-slope' },
+  });
+  const floor = new Box3().setFromObject(h.getObjectByName('carport-floor')!);
+  expect(floor.min.z).toBeCloseTo(8);
+  expect(floor.max.z).toBeGreaterThan(12);
+  expect(h.getObjectByName('carport-shade')).toBeDefined();
+  expect(h.getObjectByName('gable-ends')).toBeUndefined();
+});
