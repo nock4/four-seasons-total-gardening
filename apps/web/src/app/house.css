@@ -1,0 +1,47 @@
+.house-look summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 0;
+}
+.house-look canvas,
+.house-look svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.house-look svg {
+  touch-action: none;
+  cursor: grab;
+  max-height: 150px;
+}
+.house-look label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 8px;
+}
+.house-look select,
+.house-look input {
+  max-width: 55%;
+  min-height: 36px;
+}
+.house-look input[type='color'] {
+  width: 60px;
+}
+.house-look input[type='checkbox'] {
+  width: 22px;
+}
+
+.field:has(+ .house-look) .unit {
+  white-space: nowrap;
+  flex: none;
+}
+.field:has(+ .house-look) input {
+  min-width: 0;
+}
+.house-look input[type='color'] {
+  height: 38px;
+}

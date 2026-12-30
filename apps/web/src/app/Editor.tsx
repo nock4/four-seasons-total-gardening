@@ -793,6 +793,22 @@ export function Editor() {
             </div>
           )}
           <div class="tools" role="toolbar" ref={strip} key={st.mode}>
+            {st.mode === 'site' && s.project.site.house && (
+              <button
+                class="tool"
+                onClick={() =>
+                  setState({
+                    tool: 'select',
+                    draft: [],
+                    selected: 'house',
+                    panel: 'details',
+                    sheetOpen: true,
+                  })
+                }
+              >
+                House details
+              </button>
+            )}
             {tools.map((t) => (
               <button
                 key={t}

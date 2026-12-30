@@ -7,6 +7,8 @@ import { folio } from './Catalogue';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Project, Vec2 } from '@fstg/schemas';
 import {
+  eaves,
+  garageFront,
   compute,
   contains,
   objectFootprint,
@@ -1955,6 +1957,19 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                   opacity="0.55"
                   pointer-events="none"
                 />
+                <g pointer-events="none" fill="none" stroke="#54483c" stroke-width={px(1.25)}>
+                  <path d={polyPath(eaves(site.house))} stroke-dasharray={`${px(5)} ${px(4)}`} />
+                  {site.house.garage && <path d={polyPath(garageFront(site.house)!.outline)} />}
+                  {site.house.chimneys?.map(({ at: [x, y], width = 0.8 }) => (
+                    <rect
+                      x={x - width / 2}
+                      y={y - width * 0.375}
+                      width={width}
+                      height={width * 0.75}
+                      fill="#f9f3dc"
+                    />
+                  ))}
+                </g>{' '}
               </g>
             )}
             {siteMarks &&

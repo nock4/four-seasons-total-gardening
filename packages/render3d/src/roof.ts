@@ -1,22 +1,6 @@
 import * as T from 'three';
 import { houseLook, type House, type Vec2 } from '@fstg/schemas';
-import { bbox, buffer, outerRings, shapeOf } from '@fstg/engine';
-
-export function eaves(h: House) {
-  const d = houseLook(h).overhang;
-  const [l, t, r, b] = bbox(h.footprint);
-  if (
-    h.footprint.length === 4 &&
-    h.footprint.every(([x, y]) => (x === l || x === r) && (y === t || y === b))
-  )
-    return [
-      [l - d, t - d],
-      [r + d, t - d],
-      [r + d, b + d],
-      [l - d, b + d],
-    ] as Vec2[];
-  return d ? (outerRings(buffer(shapeOf(h.footprint), d))[0] ?? h.footprint) : h.footprint;
-}
+import { bbox, eaves } from '@fstg/engine';
 
 // Clip each footprint triangle to the domain of each roof plane. Unlike a fan
 // to the centroid, this also keeps re-entrant corners open on L-shaped plans.

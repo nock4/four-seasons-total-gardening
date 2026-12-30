@@ -1,3 +1,4 @@
+import { HouseLook } from './HouseLook';
 import { ReviewButton } from './ReviewButton';
 import { NoCare } from './NoCare';
 import { Warnings, placedCrops } from './Cultivated';
@@ -113,7 +114,7 @@ export function Details() {
           value={h.height}
           onCommit={(m) => updateSelectedSite({ height: m }, 'Set house height')}
         />
-        <p class="muted small">Add doors and windows with the Door and Window tools.</p>
+        <HouseLook house={h} />
       </>
     );
   } else if (loc.where === 'opening') {
