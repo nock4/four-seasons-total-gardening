@@ -345,14 +345,14 @@ test('name a plant: not in the list -> suggest it -> export dialog files', async
   test.setTimeout(180_000);
   const w = watch(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await setMode(page, 'Plant', isPhone());
   await openTab(page, /Plants/);
   await page.getByLabel('Search plants').fill('Japanese barberry');
   await expect(page.getByTestId('name-help')).toContainText('isn’t in the plant list');
   await page.getByTestId('name-help').getByRole('textbox').fill('a synthetic test request');
   await page.getByRole('button', { name: 'Suggest it' }).click();
-  await expect(page.getByTestId('name-help')).toContainText('Saved on this device');
+  await expect(page.getByTestId('name-help')).toContainText('Saved in this browser');
   await shot(page, 'name-a-plant');
   await closeSheetOnPhone(page);
 

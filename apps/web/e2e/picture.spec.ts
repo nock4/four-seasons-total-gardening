@@ -7,7 +7,7 @@ test('paste request first, attach PNG, inspect displaced groundcover', async ({
 }, info) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await page.getByRole('tab', { name: /Ask AI/ }).click();
   const shot = async (label: string) => {
     if (process.env.VISION_SHOTS) {
@@ -45,7 +45,7 @@ test('paste request first, attach PNG, inspect displaced groundcover', async ({
       .startsWith('iVBOR'),
   ).toBe(true);
   await page.reload();
-  const demo = page.getByRole('button', { name: /Explore the demo yard/ });
+  const demo = page.getByRole('button', { name: /Demo yard/ });
   await expect(demo.or(page.locator('.topbar')).first()).toBeVisible();
   if (await demo.isVisible()) await demo.click();
   await expect(page.locator('.topbar')).toBeVisible();

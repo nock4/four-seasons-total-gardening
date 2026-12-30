@@ -385,7 +385,7 @@ for (const showcase of [false, true]) {
     if (showcase) await page.getByRole('button', { name: 'Open a saved garden' }).click();
     await page
       .getByRole('button', {
-        name: showcase ? 'Explore the showcase garden' : 'Explore the demo yard',
+        name: showcase ? 'Switchback Meadow showcase' : 'Demo yard',
       })
       .click();
     await open3d(page);
@@ -456,7 +456,7 @@ test('3D falls back to a friendly note without WebGL', async ({ page }) => {
     } as typeof orig;
   });
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await page.getByRole('radio', { name: '3D' }).click();
   await expect(page.getByText(/3D isn’t available on this device/)).toBeVisible();
   await page.getByRole('button', { name: 'Back to the plan' }).click();

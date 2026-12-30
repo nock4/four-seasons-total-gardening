@@ -20,7 +20,7 @@ for (const paced of [true, false])
       await page.getByLabel('Paces', { exact: true }).fill('26.4');
       await expect(page.locator('.yard-flow output')).toContainText('≈ 65 ft');
       await capture('size');
-    } else await page.getByText(/use rough sizes/).click();
+    } else await page.getByText(/Use rough sizes/).click();
     await expect(page.getByText('Copy message for your AI')).toBeEnabled();
     await page
       .getByLabel(/Paste the whole reply/)
@@ -87,9 +87,7 @@ for (const [season, reply] of Object.entries({ summer, fall }))
     await expect(note).toBeVisible();
     await shot('applied');
     await (
-      phone
-        ? page.getByRole('tab', { name: /Things to check|Tips/ })
-        : page.locator('.checks-badge')
+      phone ? page.getByRole('tab', { name: /Things to check/ }) : page.locator('.checks-badge')
     ).click();
     await expect(page.getByText('Estimated from photos', { exact: true })).toBeVisible();
     await shot('checks');

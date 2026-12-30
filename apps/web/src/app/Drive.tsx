@@ -184,7 +184,7 @@ function DriveSheet({
     const r = parseProjectText(await readDrive(file), new Set(packSpecies.map((s) => s.id)));
     if (!r.ok)
       throw new DriveError(
-        'This file isn’t a valid garden. Your garden on this device hasn’t changed.',
+        'This file isn’t a valid garden. Your garden in this browser hasn’t changed.',
       );
     setAuto(null);
     await openImported({ ...r.project, name: gardenName(file) }, 'Drive');
@@ -201,7 +201,7 @@ function DriveSheet({
   async function remove(file: DriveFile) {
     if (
       !confirm(
-        `Permanently delete “${gardenName(file)}” from Drive? The copy on this device is kept.`,
+        `Permanently delete “${gardenName(file)}” from Drive? The copy in this browser is kept.`,
       )
     )
       return;
@@ -251,13 +251,13 @@ function DriveSheet({
                 <strong> · Newer</strong>
               )}
             </p>
-            <p>Your garden on this device stays as it is if you open the Drive copy.</p>
+            <p>Your garden in this browser stays as it is if you open the Drive copy.</p>
             <button class="primary" onClick={() => void run(() => open(conflict))}>
               Open Drive copy
             </button>
             <p>
-              Replaces the Drive copy from {saveTime(conflict.modifiedTime)} with this device’s
-              version.
+              Replaces the Drive copy from {saveTime(conflict.modifiedTime)} with the copy in this
+              browser.
             </p>
             <button class="danger" onClick={() => void run(() => finish(p, conflict))}>
               Replace Drive copy

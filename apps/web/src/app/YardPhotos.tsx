@@ -232,7 +232,7 @@ export function YardPhotos({
               <span>Sizes may be off by half or more.</span>
             ) : (
               <button class="yard-skip" onClick={() => choose('skip')}>
-                I can’t measure — use rough sizes
+                Use rough sizes
               </button>
             )}
             <div>

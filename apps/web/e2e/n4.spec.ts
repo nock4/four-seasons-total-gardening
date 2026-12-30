@@ -40,7 +40,7 @@ function watch(page: Page) {
 
 async function openDemo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await settlePlan(page);
 }
@@ -244,7 +244,7 @@ test.describe('N4 your own plants', () => {
     await expect(card.getByTestId('src-note')).toHaveText(
       'Source: your entry; traits you didn’t give are shown as not given.',
     );
-    await expect(card.getByTestId('user-native')).toContainText('Not checked — your entry');
+    await expect(card.getByTestId('user-native')).toContainText('Not checked. This is your entry.');
     await expect(card.getByTestId('spread-row')).toContainText('not given');
     await expect(card.locator('dl.traits')).not.toContainText('estimate');
     await shot(page, 'n4-1440x900-user-plant-card.png');

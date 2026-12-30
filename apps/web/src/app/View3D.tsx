@@ -357,7 +357,7 @@ export function View3D({ preview }: { preview?: import('@fstg/schemas').Project 
             />{' '}
             Estimated house details and tree line
           </label>
-          <p>Plant shapes and movement are estimates. Scenery stays out of design checks.</p>
+          <p>Plant shapes and movement are estimates.</p>
           <p>
             Illustrative shadows. North is up on the plan.{' '}
             {studySun

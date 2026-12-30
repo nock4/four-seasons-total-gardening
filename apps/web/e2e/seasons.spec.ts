@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('July shows wild bergamot and All seasons restores the plan', async ({ page }, info) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Explore the demo yard' }).click();
+  await page.getByRole('button', { name: 'Demo yard' }).click();
   const legend = page.getByTestId('month-legend');
   await expect(legend).toBeVisible();
   const season = page.getByRole('region', { name: 'Four seasons' });

@@ -12,7 +12,7 @@ test('regional wildlife links and garden totals', async ({ page }, info) => {
     }
   };
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.getByRole('heading', { name: 'Demo yard (invented)' })).toBeVisible();
   await setMode(page, 'Plant', phone);
   await page.getByRole('tab', { name: /Plants/ }).click();

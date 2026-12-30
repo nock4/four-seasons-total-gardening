@@ -548,13 +548,13 @@ export function changeList(p: AiPreview, before: Project): { kind: Kind; text: s
 const KIND_WORD: Record<Kind, string> = { add: 'Added', del: 'Removed', chg: 'Changed' };
 
 function sign(n: number, f: (x: number) => string = String): string {
-  return n > 0 ? `+${f(n)}` : n < 0 ? `−${f(-n)}` : '—';
+  return n > 0 ? `+${f(n)}` : n < 0 ? `−${f(-n)}` : '0';
 }
 
 function costDelta(c: [[number, number], [number, number]]): string {
   const lo = Math.round(c[1][0] - c[0][0]);
   const hi = Math.round(c[1][1] - c[0][1]);
-  if (!lo && !hi) return '—';
+  if (!lo && !hi) return '0';
   if (lo === hi) return sign(lo, fmtMoney);
   return `${sign(lo, fmtMoney)} to ${sign(hi, fmtMoney)}`;
 }
@@ -573,7 +573,7 @@ function DeltaTable({ p }: { p: AiPreview }) {
       fmtArea(d.area[0], u),
       fmtArea(d.area[1], u),
       Math.abs(d.area[1] - d.area[0]) < 0.05
-        ? '—'
+        ? '0'
         : sign(d.area[1] - d.area[0], (x) => fmtArea(x, u)),
     ],
     [
@@ -581,7 +581,7 @@ function DeltaTable({ p }: { p: AiPreview }) {
       fmtArea(d.lawn[0], u),
       fmtArea(d.lawn[1], u),
       Math.abs(d.lawn[1] - d.lawn[0]) < 0.05
-        ? '—'
+        ? '0'
         : sign(d.lawn[1] - d.lawn[0], (x) => fmtArea(x, u)),
     ],
     ['Things to check', String(d.checks[0]), String(d.checks[1]), sign(d.checks[1] - d.checks[0])],

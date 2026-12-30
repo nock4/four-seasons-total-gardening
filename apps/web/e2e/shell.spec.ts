@@ -57,7 +57,7 @@ function watch(page: Page) {
 
 async function openDemo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await settlePlan(page);
 }

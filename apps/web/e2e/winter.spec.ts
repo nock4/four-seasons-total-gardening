@@ -13,7 +13,7 @@ test('winter drawing saves a window and previews an accent without planting', as
     }
   };
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   const open = page.getByRole('button', { name: 'Winter ink', exact: true });
   await open.click();
   const dialog = page.locator('dialog.winter');

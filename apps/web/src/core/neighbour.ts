@@ -26,7 +26,7 @@ export const cities = records.map((r) =>
     : r,
 );
 export const advice = 'This is not legal advice. Check the current ordinance or call your city.';
-export const unchecked = 'Not checked yet — check with your city.';
+export const unchecked = 'Not checked yet. Check with your city.';
 export const rulesFor = (name: string) => cities.find((r) => r.city === name);
 export const references = {
   'Nassauer (1995)': 'https://doi.org/10.3368/lj.14.2.161',

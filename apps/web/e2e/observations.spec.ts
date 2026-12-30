@@ -11,7 +11,7 @@ test('log a visit, revisit a patch and see its edge', async ({ page }, info) => 
     });
   };
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await setMode(page, 'Plant', info.project.name === 'phone');
   await settlePlan(page);
   await page.locator('svg.plan [data-id=wild-bergamot-ribbon]').first().press('Enter');

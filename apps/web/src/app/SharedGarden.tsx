@@ -103,7 +103,7 @@ function SharedGarden({
         <button class="primary" disabled={saving} onClick={copy}>
           Make your own copy
         </button>
-        {error && <span role="alert">Couldn’t save a copy on this device.</span>}
+        {error && <span role="alert">Couldn’t save a copy in this browser.</span>}
       </header>
       <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
         {three ? (

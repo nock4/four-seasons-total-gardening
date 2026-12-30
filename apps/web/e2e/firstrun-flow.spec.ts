@@ -189,9 +189,7 @@ test('Design my yard: address -> photo -> one bed -> 4 questions -> summary in <
   const links = page.getByRole('navigation', { name: 'Other ways to start' });
   await expect(links).toHaveText(/Demo yard.*Open a saved garden.*How it works.*About/);
   await expect(page.getByRole('button', { name: 'Open a file' })).toHaveCount(0);
-  await expect(
-    page.getByText('No account. Gardens save in this browser by default.'),
-  ).toBeVisible();
+  await expect(page.getByText('No account. Gardens save in this browser.')).toBeVisible();
   await expect(page.getByText(/TreeGen/)).toHaveCount(0); // credits live on the About page
   await expect(page.getByRole('heading', { name: 'Gardens in this browser' })).toHaveCount(0);
   await shot(page, '01-start');
@@ -518,12 +516,12 @@ test('Edit the plan: the calmer editor, no demo tour, and Show all tools', async
     await expect(page.locator('.toolbar .tool')).toHaveCount(4);
     await expect(page.locator('.toolbar')).toContainText('Plant patch');
     await expect(page.locator('.toolbar')).not.toContainText(/Matrix|Scatter|Ground cover/);
-    await expect(page.getByRole('tab', { name: /Tips/ })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Things to check/ })).toBeVisible();
   } else {
     await expect(page.locator('.desk-bar [data-tool="matrix"]')).toHaveCount(0);
     await expect(page.locator('.desk-bar .site-btn')).toBeHidden();
     await expect(page.getByRole('button', { name: 'More tools' })).toBeVisible();
-    await expect(page.locator('.checks-badge')).toContainText('Tips');
+    await expect(page.locator('.checks-badge')).toContainText('Things to check');
   }
   const p = (await state(page)).session.project;
   const d = p.planting.drifts[0] ?? p.planting.matrix[0];

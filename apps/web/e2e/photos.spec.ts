@@ -31,7 +31,7 @@ function watch(page: Page) {
 test('plant card shows a credited photo; tap shows the second', async ({ page }) => {
   const w = watch(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.getByRole('heading', { name: 'Demo yard (invented)' })).toBeVisible();
   await setMode(page, 'Plant', isPhone());
   await page.getByRole('tab', { name: /Plants/ }).click();

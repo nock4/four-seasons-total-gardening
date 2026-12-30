@@ -13,7 +13,7 @@ test('compare the same plants, pin, preview, apply and undo', async ({ page }, i
     }
   }
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('.topbar')).toBeVisible();
   const summary = () => page.evaluate(() => window.fstgAgent!.callTool('get_plan_summary'));
   const before = await summary();

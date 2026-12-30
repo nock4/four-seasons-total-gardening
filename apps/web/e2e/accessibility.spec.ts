@@ -17,7 +17,7 @@ test('views, settings and panels have no serious or critical axe violations', as
   await page.goto('/');
   await page.addScriptTag({ content: axe.source });
   const button = (name: string) => page.getByRole('button', { name, exact: true });
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await button('Project menu').click();
   await audit(page, 'menu');
@@ -139,7 +139,7 @@ test('editor and plant card have no serious or critical axe violations', async (
   test.setTimeout(90000);
   await page.goto('/');
   await page.addScriptTag({ content: axe.source });
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await audit(page, 'editor');
   await setMode(page, 'Plant', test.info().project.name === 'phone');
@@ -150,7 +150,7 @@ test('editor and plant card have no serious or critical axe violations', async (
   const card = page.getByRole('dialog', { name: 'Wild bergamot' });
   await expect(card.getByText(/Toxicity not checked yet/)).toBeVisible();
   await expect(card.getByText(/Kevin Ellis, CC BY 4.0/)).toBeVisible();
-  await expect(card.getByText(/Estimates haven’t been verified/)).toBeVisible();
+  await expect(card.getByText(/Some values are estimates/)).toBeVisible();
   await expect(card).not.toContainText(/not (known to be )?toxic/i);
   await audit(page, 'plant card');
 });

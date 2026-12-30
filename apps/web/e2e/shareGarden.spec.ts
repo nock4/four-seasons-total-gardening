@@ -10,7 +10,7 @@ for (const id of dir ? ['prairie-garden', 'kitchen-garden'] : ['demo'])
     };
     await page.goto('/');
     if (dir) await page.getByTestId('start-import-input').setInputFiles(`${dir}/${id}.json`);
-    else await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+    else await page.getByRole('button', { name: /Demo yard/ }).click();
     await setMode(page, 'Plant', info.project.name === 'phone');
     const menu = page.getByRole('button', { name: 'Project menu' });
     await menu.click();

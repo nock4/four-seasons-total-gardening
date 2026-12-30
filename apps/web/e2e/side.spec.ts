@@ -6,7 +6,7 @@ for (const garden of ['demo', 'showcase'])
       await page.getByRole('button', { name: 'Open a saved garden', exact: true }).click();
     await page
       .getByRole('button', {
-        name: garden === 'demo' ? 'Explore the demo yard' : 'Explore the showcase garden',
+        name: garden === 'demo' ? 'Demo yard' : 'Switchback Meadow showcase',
         exact: true,
       })
       .click();

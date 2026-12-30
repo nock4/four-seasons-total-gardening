@@ -4,7 +4,7 @@ test('picture tools frame the current garden and return a pair before approval',
   page,
 }, info) => {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('.topbar')).toBeVisible();
   const dir = info.project.name === 'desktop' && process.env.VISION_SHOTS;
   const review = await page.evaluate(() => window.fstgAgent!.callTool('get_design_review'));

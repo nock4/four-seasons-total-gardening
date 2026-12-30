@@ -15,7 +15,7 @@ test('Phase it, tint beds, buy for one year and preview a new budget', async ({ 
     await page.getByRole('menuitem', { name }).click();
   };
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('.topbar')).toBeVisible();
   const proposal = await page.evaluate(() =>
     window.fstgAgent!.callTool('propose_changes', {

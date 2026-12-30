@@ -120,7 +120,7 @@ function GardenView({ month }: { month: number }) {
         onto a bed.
       </p>
       <button class="checks-line" onClick={() => showInspector('checks')}>
-        {issues ? `${issues} thing${issues === 1 ? '' : 's'} to check` : 'No problems found'}
+        Things to check: {issues}
         <span aria-hidden="true"> ›</span>
       </button>
       <Totals month={month} showList={false} />
@@ -131,7 +131,7 @@ function GardenView({ month }: { month: number }) {
 
 const LAYER_NAME: Record<PlantLayer, string> = {
   drift: 'Plant patch',
-  matrix: 'Ground cover planting',
+  matrix: 'Ground cover',
   scatter: 'Dotted through',
   plant: 'Single plant',
   woody: 'Shrub or tree',
