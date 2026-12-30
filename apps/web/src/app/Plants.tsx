@@ -154,7 +154,7 @@ function NameHelp(props: { query: string; res: PlantResolution; onPick: (name: s
       </p>
       {sent ? (
         <p class="ok small">
-          Saved on this device. Export it from the menu (Export… › Plant suggestions) to send it to
+          Saved in this browser. Export it from the menu (Export… › Plant suggestions) to send it to
           the project.
         </p>
       ) : (
@@ -732,7 +732,7 @@ export function InfoCard() {
                 </button>
                 <br />
                 <span class="small" data-testid="user-native">
-                  <strong>Is it native here?</strong> Not checked — your entry.
+                  <strong>Is it native here?</strong> Not checked. This is your entry.
                 </span>
               </p>
             ) : (
@@ -842,7 +842,7 @@ export function InfoCard() {
           <p class="muted small src-note" data-testid="src-note">
             {isUserSpecies(s)
               ? 'Source: your entry; traits you didn’t give are shown as not given.'
-              : 'Estimates haven’t been verified.'}
+              : 'Some values are estimates.'}
           </p>
           <dl class="traits">
             <dt>Form</dt>

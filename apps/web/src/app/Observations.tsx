@@ -242,7 +242,7 @@ export function ObservationSheet() {
                   Take photo
                 </button>
               )}
-              <small>Only on this device</small>
+              <small>Only in this browser</small>
             </div>
             {error && <p role="alert">{error}</p>}
             <button

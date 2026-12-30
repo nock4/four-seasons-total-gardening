@@ -39,7 +39,7 @@ test.describe('first visit', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Design my yard/ })).toBeVisible();
     await shot(page, 'start');
-    await page.getByRole('button', { name: 'Explore the demo yard' }).click();
+    await page.getByRole('button', { name: 'Demo yard' }).click();
     await expect(page.getByRole('heading', { name: 'Demo yard' })).toBeVisible();
     await expect(page.locator('body')).not.toContainText(/synthetic|\btest\b/i);
     // look-alike cautions show in the plant list, not only on the card
@@ -161,7 +161,7 @@ test('works offline once loaded: app, plant data and the demo yard', async ({ pa
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Four Seasons Total Gardening' })).toBeVisible();
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.getByRole('heading', { name: 'Demo yard' })).toBeVisible();
   // the Michigan plant list (bundled region pack) is there
   await page.goto('/');

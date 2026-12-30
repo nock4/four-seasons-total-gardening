@@ -10,7 +10,7 @@ test('plant card links dated catalog evidence and the printable list has a state
   page.on('request', (r) => {
     if (r.url().startsWith('http') && new URL(r.url()).origin !== origin) outside.push(r.url());
   });
-  await page.getByRole('button', { name: 'Explore the demo yard' }).click();
+  await page.getByRole('button', { name: 'Demo yard' }).click();
   await setMode(page, 'Plant', info.project.name === 'phone');
   await page.getByRole('tab', { name: /Plants/ }).click();
   await page.getByLabel('Search plants').fill('wild bergamot');

@@ -33,7 +33,7 @@ test('save instructions once, then copy and apply a short request', async ({
 }, info) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await page.getByRole('tab', { name: /Ask AI/ }).click();
   const desktop = page.getByText('Use a desktop AI app', { exact: true });
   await desktop.click();

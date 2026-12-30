@@ -73,8 +73,8 @@ const descriptions: Record<string, string> = {
   'rain-garden': 'Irises and rushes catch runoff in a shallow basin.',
   'salt-tolerant-hellstrip': 'Low plants for the strip beside a salted road.',
   'small-pollinator-patch': 'Flowers from May to October in a corner of lawn.',
-  'prairie-border': 'Grass and flower patches along a curved seam.',
-  'prairie-matrix': 'Pink blooms and pale spires among prairie dropseed.',
+  'prairie-border': 'Grass and flower patches along a curved edge.',
+  'prairie-matrix': 'Wild bergamot and New England aster among prairie dropseed.',
 };
 function StarterImage({ st }: { st: Starter }) {
   const path = `./media/${st.id}`;
@@ -467,9 +467,9 @@ export function GoesWellWith({ s }: { s: Species }) {
         })}
       </ul>
       <p class="gw-legend muted small">
-        <span class="dot" aria-hidden="true" /> = flower colour. Worked out from the plant list: the
-        same light and water, bloom times that carry the season on, and plants for the layers around
-        it (grass, flowers, shrubs).
+        <span class="dot" aria-hidden="true" /> = flower colour. Suggestions match this plant’s
+        light and water needs. Some bloom before or after it. Others fill gaps between grasses,
+        flowers and shrubs.
         {canAdd ? '' : ' Select a plant on the plan to add one next to it.'}
       </p>
     </section>

@@ -106,7 +106,7 @@ async function drag(page: Page, from: Vec2, by: Vec2, mods: string[] = []) {
 
 async function openDemo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   // a bench and a single plant, so every kind of thing is on the plan
   await run(

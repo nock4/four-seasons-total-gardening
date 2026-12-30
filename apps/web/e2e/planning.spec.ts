@@ -10,7 +10,7 @@ const steps = ['bench', 'birdbath'].map((typeId, i) => ({
 test('plan a bigger change, fix it, approve once and undo', async ({ page, context }, info) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   const summary = () => page.evaluate(() => window.fstgAgent!.callTool('get_plan_summary', {}));
   await expect(page.locator('.topbar')).toBeVisible();
   const before = await summary();
@@ -95,7 +95,7 @@ test('plan a bigger change, fix it, approve once and undo', async ({ page, conte
 });
 test('page agent checks steps and opens a preview only', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('.topbar')).toBeVisible();
   const result = await page.evaluate(
     async ({ goal, steps }) => {

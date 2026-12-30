@@ -67,7 +67,7 @@ test('practice the six actions in the demo without touching another garden', asy
     else await l.click({ timeout: 8000 });
   };
   const button = (name: string) => page.getByRole('button', { name, exact: true });
-  await tap(button('Explore the demo yard'));
+  await tap(button('Demo yard'));
   await settlePlan(page);
   const before = await own(page, true);
   await expect(page.getByTestId('month-legend')).toContainText(/\d+ without winter data/);
@@ -204,13 +204,13 @@ test('browser lessons need the demo and cannot apply a change', async ({ page })
   await page.goto('/');
   const start = () =>
     page.evaluate(() => window.fstgAgent!.callTool('start_lesson', { id: 'checks' }));
-  await expect(page.getByRole('button', { name: 'Explore the demo yard' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Demo yard' })).toBeVisible();
   expect(await start()).toHaveProperty('error');
   expect(await page.evaluate(() => window.fstgAgent!.callTool('get_lessons'))).toHaveProperty(
     'steps',
     ['plant', 'july', 'checks', '3d', 'apply', 'care'],
   );
-  await page.getByRole('button', { name: 'Explore the demo yard' }).click();
+  await page.getByRole('button', { name: 'Demo yard' }).click();
   await settlePlan(page);
   expect(await start()).toEqual({ opened: 'checks' });
   await expect(page.getByTestId('tour')).toContainText('3 of 6');

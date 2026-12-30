@@ -241,7 +241,7 @@ export function Prep() {
             </div>
             <Sources />
             <p class="muted small">
-              Saved on this device for this plan. The planting date applies to all beds.
+              Saved in this browser for this plan. The planting date applies to all beds.
             </p>
           </>
         )}

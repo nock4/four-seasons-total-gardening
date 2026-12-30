@@ -138,7 +138,7 @@ export function Tour() {
   const prompts = {
     plant: 'Tap a gold number to identify a plant.',
     july: 'Choose July to see what blooms.',
-    checks: `Open “${st.beginner ? 'Tips' : isDesktop() ? 'Things to check' : 'To check'}” for planting problems.`,
+    checks: 'Open “Things to check” for planting problems.',
     '3d': 'Switch to 3D to compare heights.',
     apply: st.aiPreview?.example
       ? 'Review the bench before applying.'

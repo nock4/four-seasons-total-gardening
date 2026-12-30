@@ -121,7 +121,7 @@ async function centreOf(page: Page, id: string): Promise<Vec2> {
 /** The demo yard plus a bench and a bare bed in the back yard (for library drops). */
 async function openDemo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await run(
     page,
@@ -569,7 +569,7 @@ for (const vp of [
 test('phone: the plant card shows its photo', async ({ page }) => {
   test.skip(!isPhone(), 'phone only');
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await page.getByRole('tab', { name: /Plants/ }).click();
   await page.getByLabel('Search plants').fill('wild bergamot');
   await page.getByRole('button', { name: /Info about Wild bergamot/ }).click();

@@ -424,9 +424,9 @@ export function Editor() {
                   ? setState({ panel: 'plants' })
                   : (showInspector('checks'), act('checks'))
               }
-              title={st.beginner ? 'Tips for this plan' : 'Things to check in this plan'}
+              title="Things to check in this plan"
             >
-              {st.beginner ? 'Tips' : 'Things to check'}
+              Things to check
               {countIssues(st) > 0 && (
                 <span class={issueClass(st)} aria-label={`, ${countIssues(st)} things to check`}>
                   {countIssues(st)}
@@ -982,7 +982,7 @@ export function Editor() {
                 ['plants', 'Plants'],
                 ['details', 'Details'],
                 ['totals', 'Totals'],
-                ['checks', 'To check'],
+                ['checks', 'Things to check'],
                 ['ai', 'Ask AI'],
               ] as [Panel, string][])
           ).map(([k, label]) => (
@@ -998,7 +998,7 @@ export function Editor() {
                 if (k === 'checks') act('checks');
               }}
             >
-              {k === 'checks' && st.beginner ? 'Tips' : label}{' '}
+              {label}{' '}
               {k === 'checks' && countIssues(st) > 0 && (
                 <span class={issueClass(st)} aria-label={`, ${countIssues(st)} things to check`}>
                   {countIssues(st)}
@@ -1008,9 +1008,7 @@ export function Editor() {
           ))}
         </div>
         <div class="panel-body" role="tabpanel" tabIndex={0}>
-          {desk && st.panel === 'checks' && (
-            <h2 class="sr-only">{st.beginner ? 'Tips' : 'Things to check'}</h2>
-          )}
+          {desk && st.panel === 'checks' && <h2 class="sr-only">Things to check</h2>}
           {st.panel === 'plants' && <Palette />}
           {desk && (st.panel === 'details' || st.panel === 'totals') && (
             <Inspector month={previewMonth} />
@@ -1107,29 +1105,29 @@ function EmptyHint() {
       <strong>{tracing ? 'Trace your yard.' : 'Nothing planted yet.'}</strong>{' '}
       {tracing
         ? desk
-          ? 'Site ▾ → Lot to redraw your lot line over the photo, then House and Paving. Or '
-          : 'Site → Lot to redraw your lot line over the photo, then House. Or '
+          ? 'In Site, choose Lot to trace the photo. Then add your house and paving. '
+          : 'In Site, choose Lot to trace the photo. Then add your house. '
         : beds
           ? desk
-            ? 'Drag a plant from the library onto a bed, or press D to draw a drift. Or '
-            : 'Next: pick a plant in the Plants tab and tap or draw in a bed, or '
+            ? 'Drag a plant onto a bed, or press D to draw a group. '
+            : 'Pick a plant in Plants, then tap a bed. '
           : desk
             ? p.site.house
-              ? 'Press B to draw a bed, then drag a plant from the library onto it. Or '
-              : 'Press B to draw a bed (Site ▾ → House adds your house first). Or '
+              ? 'Press B to draw a bed, then drag a plant onto it. '
+              : 'Press B to draw a bed. Add your house under Site. '
             : p.site.house
-              ? 'Next: Plant → Bed to draw a bed. Or '
-              : 'Next: Site → House to draw your house, then Plant → Bed. Or '}
+              ? 'Choose Bed under Plant to draw a bed. '
+              : 'Add your house under Site, then choose Bed under Plant. '}
       {beds && (
         <>
           <button class="link" onClick={() => setState({ dialog: 'restyle', mode: 'plant' })}>
-            plant the beds in a style
+            Plant the beds in a style
           </button>
-          ,{' '}
+          .{' '}
         </>
       )}
       <button class="link" onClick={() => setState({ panel: 'ai', sheetOpen: true })}>
-        ask an AI
+        Ask an AI
       </button>
       . New here?{' '}
       <button class="link" onClick={() => setState({ dialog: 'help' })}>

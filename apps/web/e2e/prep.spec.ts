@@ -13,7 +13,7 @@ test('Site prep follows the bed from the menu to Year one and the install sheet'
     }
   };
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   const menu = async (name: RegExp) => {
     await page.getByRole('button', { name: 'Project menu' }).click();
     await page.getByRole('menuitem', { name }).click();

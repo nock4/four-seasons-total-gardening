@@ -128,8 +128,10 @@ test('Drive uses private storage and checks revisions before replacing', async (
     `On this ${info.project.name === 'phone' ? 'phone' : 'computer'}: today`,
   );
   await expect(sheet).not.toContainText(/\d+:\d+:\d+/);
-  await expect(sheet).toContainText('Your garden on this device stays as it is');
-  await expect(sheet).toContainText(/Replaces the Drive copy from .+ with this device’s version\./);
+  await expect(sheet).toContainText('Your garden in this browser stays as it is');
+  await expect(sheet).toContainText(
+    /Replaces the Drive copy from .+ with the copy in this browser\./,
+  );
   await expect(sheet).toContainText(/today .+ · Newer/);
   await shot('conflict');
   await click('Cancel');
@@ -158,7 +160,7 @@ test('Drive uses private storage and checks revisions before replacing', async (
   page.once('dialog', async (d) => {
     expect(d.type()).toBe('confirm');
     expect(d.message()).toContain('Front border');
-    expect(d.message()).toContain('The copy on this device is kept.');
+    expect(d.message()).toContain('The copy in this browser is kept.');
     await d.dismiss();
   });
   await click('Delete from Drive');

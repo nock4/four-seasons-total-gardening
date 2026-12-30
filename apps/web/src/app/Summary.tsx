@@ -177,7 +177,7 @@ export function Summary() {
           <p class="sum-saveline">
             <span data-testid="summary-saved">
               {st.saved === 'error'
-                ? "Couldn't save on this device"
+                ? "Couldn't save in this browser"
                 : st.saved === 'saving'
                   ? 'Saving…'
                   : st.driveSnapshot === p

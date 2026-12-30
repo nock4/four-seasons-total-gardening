@@ -266,7 +266,7 @@ export function CareSheet() {
               <aside class="care-alert small">
                 <strong>Toxicity warning</strong>
                 <br />
-                Harmful if eaten — keep pets and children from chewing them.
+                Harmful if eaten. Keep pets and children from chewing them.
                 <div>
                   {[...safety].map(([id, name]) => (
                     <button class="ghost" onClick={() => setState({ dialog: null, infoId: id })}>

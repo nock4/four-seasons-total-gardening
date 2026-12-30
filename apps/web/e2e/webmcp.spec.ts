@@ -33,7 +33,7 @@ for (const native of [true, false])
     expect(await page.evaluate(() => window.captured.has('make_proposal_link'))).toBe(native);
     if (native)
       expect(await page.evaluate(() => window.captured.has('suggest_rhythms'))).toBe(true);
-    await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+    await page.getByRole('button', { name: /Demo yard/ }).click();
     await expect(page.locator('.topbar')).toBeVisible();
     const call = (name: ToolName, input: object = {}) =>
       page.evaluate(

@@ -15,7 +15,7 @@ for (const id of dir ? ['showcase', 'prairie-garden', 'kitchen-garden', 'bad'] :
     if (dir) await page.getByTestId('start-import-input').setInputFiles(`${dir}/${id}.json`);
     else {
       await page.getByRole('button', { name: /^Open a saved garden$/ }).click();
-      await page.getByRole('button', { name: 'Explore the showcase garden' }).click();
+      await page.getByRole('button', { name: 'Switchback Meadow showcase' }).click();
     }
     await expect(
       page.getByRole('heading', { name: id === 'showcase' ? 'Switchback Meadow' : id }),

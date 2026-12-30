@@ -43,7 +43,7 @@ import { StarterPanel } from './Starters';
 const KIND_NAME: Record<string, string> = {
   'planting.beds': 'Planting bed',
   'planting.drifts': 'Plant patch',
-  'planting.matrix': 'Ground cover planting',
+  'planting.matrix': 'Ground cover',
   'planting.scatter': 'Sprinkled plants',
   'planting.plants': 'Single plant',
   'planting.woody': 'Shrub or tree',

@@ -165,7 +165,7 @@ export function Wizard() {
                 {
                   value: 'tidy',
                   title: 'Neat and tidy',
-                  text: 'Low, clean edges the neighbours get',
+                  text: 'Low, clean edges that look kept',
                 },
                 {
                   value: 'woodland',
@@ -173,7 +173,7 @@ export function Wizard() {
                   text: 'Layered shrubs, ferns and shade flowers',
                 },
                 { value: 'edible', title: 'Food and birds', text: 'Berries, nuts and tea herbs' },
-                { value: 'rain', title: 'Soaks up rain', text: 'Plants that love wet spots' },
+                { value: 'rain', title: 'Rain garden', text: 'Plants that handle wet soil' },
               ]}
             />
           </Question>
@@ -187,7 +187,7 @@ export function Wizard() {
               choices={[
                 { value: 'low', title: 'A little', text: 'A spring cut-back and some weeding' },
                 { value: 'medium', title: 'Some', text: 'An hour or two a month in season' },
-                { value: 'high', title: 'Plenty', text: 'I enjoy tending lots of kinds of plants' },
+                { value: 'high', title: 'A lot', text: 'I enjoy tending lots of kinds of plants' },
               ]}
             />
           </Question>
@@ -201,7 +201,11 @@ export function Wizard() {
               choices={[
                 { value: 'low', title: 'Keep it small', text: 'Narrow beds, fewer shrubs' },
                 { value: 'medium', title: 'Middle', text: 'Beds about 9 ft deep' },
-                { value: 'high', title: 'Go big', text: 'Deep beds, more shrubs and extras' },
+                {
+                  value: 'high',
+                  title: 'Large',
+                  text: 'Deep beds, more shrubs and more kinds of plants',
+                },
               ]}
             />
           </Question>

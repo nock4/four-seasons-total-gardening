@@ -219,7 +219,7 @@ export function Guide({ beds, open }: { beds: Beds; open: () => void }) {
                 </figcaption>
               </figure>
             ) : (
-              <p>No seedling photo yet — use your planting record</p>
+              <p>No seedling photo yet. Use your planting record.</p>
             )}
           </div>
         );

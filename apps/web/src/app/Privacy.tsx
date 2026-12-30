@@ -21,11 +21,11 @@ export function Privacy() {
       <a href="/">Four Seasons Total Gardening</a>
       <h1>Privacy</h1>
       <p>
-        No app account. We don’t use analytics or set cookies. Your gardens stay on this device
+        No app account. We don’t use analytics or set cookies. Your gardens stay in this browser
         unless you save a file, share them or choose Google Drive.
       </p>
       <p>
-        Clearing site data can erase gardens on this device. Save to Drive or a file to keep a
+        Clearing site data can erase gardens in this browser. Save to Drive or a file to keep a
         backup.
       </p>
       <h2>Google Drive</h2>

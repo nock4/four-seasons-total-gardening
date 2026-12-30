@@ -92,11 +92,11 @@ export function HelpSheet({ connectorOnly = false }: { connectorOnly?: boolean }
             </li>
             <li>
               <strong>Plant</strong>: draw a bed, pick a plant in the Plants tab, then tap or draw
-              in the bed. Plants that suit the spot come first.
+              inside it. Plants that suit the spot come first.
             </li>
             <li>
-              <strong>Check</strong> Tips and Totals: spacing, sun and soil fit, plant counts, cost
-              and bloom through the year.
+              <strong>Open</strong> Things to check and Totals for spacing, sun and soil fit, plant
+              counts, cost and bloom through the year.
             </li>
             <li>
               <strong>See it in 3D</strong>: Plan → 3D. Walk around, tap a plant to read about it.
@@ -119,7 +119,7 @@ export function HelpSheet({ connectorOnly = false }: { connectorOnly?: boolean }
             <li>
               ChatGPT (paid plans): turn on developer mode in Settings → Apps, then create an app.
             </li>
-            <li>Other AI apps that support connectors (MCP): add this address.</li>
+            <li>Other AI apps that accept connectors: add this address.</li>
           </ul>
           <div class="connector">
             <code tabIndex={0}>{import.meta.env.REMOTE_MCP_URL}</code>
@@ -137,7 +137,7 @@ export function HelpSheet({ connectorOnly = false }: { connectorOnly?: boolean }
       )}
       {!connectorOnly && (
         <p class="muted small">
-          Undo is always one tap away (↶). Everything saves on this device as you go.
+          Undo is always one tap away (↶). Your garden saves in this browser as you go.
         </p>
       )}
       <div class="row end">
@@ -170,7 +170,7 @@ const DATA_SOURCES: [string, string, string][] = [
     'https://www.gbif.org',
     'CC BY 4.0 / CC0',
   ],
-  ['Lepidoptera genus totals (Dryad)', 'https://datadryad.org', 'CC0'],
+  ['Caterpillar host-plant records by genus (Dryad)', 'https://datadryad.org', 'CC0'],
   ['Michigan Flora', 'https://michiganflora.net', 'cited by record, nothing copied'],
 ];
 

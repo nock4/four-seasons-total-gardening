@@ -46,7 +46,7 @@ export function Start() {
               class="ghost small"
               aria-label={`Delete ${p.name.trim() || 'My garden'}`}
               onClick={() => {
-                if (confirm(`Delete “${p.name}” from this device? This can't be undone.`))
+                if (confirm(`Delete “${p.name}” from this browser? This can't be undone.`))
                   void deleteProject(p.id).then(refresh);
               }}
             >
@@ -67,7 +67,7 @@ export function Start() {
             Four Seasons <br />
             Total Gardening
           </h1>
-          <p class="small">Free. No account. Gardens save in this browser by default.</p>
+          <p class="small">Free. No account. Gardens save in this browser.</p>
         </header>
         {gardens}
         {creating ? (
@@ -97,11 +97,7 @@ export function Start() {
             </div>
             <nav class="start-links" aria-label="Other ways to start">
               {!more && (
-                <button
-                  class="link"
-                  aria-label="Explore the demo yard"
-                  onClick={() => void openDemo()}
-                >
+                <button class="link" onClick={() => void openDemo()}>
                   Demo yard
                 </button>
               )}
@@ -130,7 +126,7 @@ export function Start() {
             {more && (
               <nav id="start-more" class="start-links more" aria-label="More ways to start">
                 <button class="link" onClick={() => void openShowcase()}>
-                  Explore the showcase garden
+                  Switchback Meadow showcase
                 </button>
                 <button class="link" onClick={() => fileRef.current?.click()}>
                   Open a file

@@ -25,7 +25,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
   };
   await page.goto('/');
   await button(/^Open a saved garden$/).click();
-  await button('Explore the showcase garden').click();
+  await button('Switchback Meadow showcase').click();
   // The first visit imports, builds and saves the showcase before drawing the beds.
   await expect(page.locator('.matrix-ground')).toHaveCount(4, { timeout: 15000 });
   for (const [value, name] of [
@@ -89,7 +89,7 @@ test('walk the showcase garden from summer to winter', async ({ page }, info) =>
     await page.locator('#starter-h').evaluate((el) => el.scrollIntoView());
     await shot('preview');
     await page.goto('/');
-    await button('Explore the demo yard').click();
+    await button('Demo yard').click();
     await view();
     await shot('old');
   }

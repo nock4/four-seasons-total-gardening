@@ -173,7 +173,7 @@ test('demo yard: palette fit, info card, totals (screenshots)', async ({ page })
   const errors = watchErrors(page);
   await page.goto('/');
   await shot(page, '1-start');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.getByRole('heading', { name: 'Demo yard (invented)' })).toBeVisible();
   await page.waitForTimeout(300);
   await shot(page, '2-plan-site');

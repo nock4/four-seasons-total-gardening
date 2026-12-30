@@ -106,7 +106,7 @@ async function clickItem(page: Page, id: string, mods: string[] = []) {
 /** The demo yard plus a bench and a bare bed in the back yard (for library drops). */
 async function openDemo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await run(
     page,
@@ -500,7 +500,7 @@ test('phone: demo yard and plant card unchanged, photo loaded', async ({ page })
   test.skip(!isPhone(), 'phone only');
   const errors = watch(page);
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await settlePlan(page);
   // phones keep the Plants/Details tabs and no desktop power UI

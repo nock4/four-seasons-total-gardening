@@ -34,7 +34,7 @@ function watch(page: Page) {
 
 async function openDemo(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await expect(page.locator('svg.plan')).toBeVisible();
   await settlePlan(page);
 }
@@ -280,11 +280,9 @@ test('Year one: local record, seedling guide, calendar and shopping advice', asy
   };
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   await page.goto('/');
-  await expect(
-    page.getByText('No account. Gardens save in this browser by default.'),
-  ).toBeVisible();
+  await expect(page.getByText('No account. Gardens save in this browser.')).toBeVisible();
   await shot('start');
-  await page.getByRole('button', { name: /Explore the demo yard/ }).click();
+  await page.getByRole('button', { name: /Demo yard/ }).click();
   await settlePlan(page);
   await menu(page, /Year one/);
   await page.getByLabel('Planting date').fill('2027-05-20');
@@ -327,7 +325,7 @@ test('Year one: local record, seedling guide, calendar and shopping advice', asy
   await shot('seedling');
   await button('← Back to the plan').click();
   await menu(page, /Plan sheet, plant list/);
-  const note = page.getByText(/Ask for the straight species/).first();
+  const note = page.getByText(/Ask for the straight native/).first();
   await expect(note).toBeVisible();
   await note.evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await shot('shopping');

@@ -7,7 +7,7 @@ for (const garden of ['one-bed', 'demo'])
     await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1440, height: 900 });
     await page.goto('/');
     if (garden === 'demo') {
-      await page.getByRole('button', { name: 'Explore the demo yard' }).click();
+      await page.getByRole('button', { name: 'Demo yard' }).click();
       if (shots) {
         await page.locator('.matrix-plugs, path[fill="url(#tufts)"]').first().waitFor();
         await page.evaluate(() => document.fonts.ready);
