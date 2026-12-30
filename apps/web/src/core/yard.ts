@@ -45,6 +45,7 @@ export function parseYard(text: string): YardReply {
       if (distanceToLine(at, edge) > 0.001) throw Error('Put each door on a house edge.');
     }
   }
+  for (const w of y.house?.gardenWalls ?? []) inside(w.polygon, 'Garden wall', 0.01);
   for (const c of y.house?.chimneys ?? []) {
     bounds([c.at]);
     if (house && distanceToShape(house, c.at) > 0.001) throw Error('Put the chimney on the house.');
