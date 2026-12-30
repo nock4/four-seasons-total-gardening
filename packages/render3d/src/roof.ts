@@ -36,7 +36,15 @@ export function roofShell(g: T.Group, h: House, base: number) {
   // Concave profile: the lower envelope of chords gives us the same clipping
   // domains for roof, soffit, wall closures and fascia, even on an L plan.
   const chords: ((p: Vec2) => number)[] = [];
-  if (style === 'arched') {
+  if (style === 'peaked') {
+    // Equal pitch on both sides leaves the short end higher. Measure rise
+    // from the lowest eave, not the wall, including unequal overhangs.
+    const { across, l, r } = facade(h);
+    const peak = l + (r - l) * (h.roof?.crown ?? 0.5);
+    const run = Math.max(1e-6, ...outline.map((p) => Math.abs(across(p) - peak)));
+    for (const sign of [-1, 1])
+      chords.push((p) => (h.roof?.rise ?? 0.5) * (1 + (sign * (across(p) - peak)) / run));
+  } else if (style === 'arched') {
     const { across, l, r } = facade(h);
     const peak = l + (r - l) * (h.roof?.crown ?? 0.5),
       height = h.roof?.rise ?? 0.5;
@@ -55,7 +63,7 @@ export function roofShell(g: T.Group, h: House, base: number) {
     : style === 'flat'
       ? [() => 0]
       : sides.slice(0, style === 'shed' ? 1 : style === 'hip' || lowSlope ? 4 : 2);
-  const slope = style === 'arched' ? 1 : Math.tan((pitch * Math.PI) / 180);
+  const slope = chords.length ? 1 : Math.tan((pitch * Math.PI) / 180);
   const rise = (p: Vec2) => base + slope * Math.min(...planes.map((f) => f(p)));
   const top: number[] = [],
     edge: number[] = [],

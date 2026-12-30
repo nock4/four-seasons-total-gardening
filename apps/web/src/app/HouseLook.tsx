@@ -49,7 +49,9 @@ export function HouseLook({ house: h }: { house: House }) {
       {label}
       <select value={value} onChange={(e) => change(e.currentTarget.value as T)}>
         {list.map((v) => (
-          <option value={v}>{v[0]!.toUpperCase() + v.slice(1).replace('-', ' ')}</option>
+          <option value={v}>
+            {v === 'peaked' ? 'Peak' : v[0]!.toUpperCase() + v.slice(1).replace('-', ' ')}
+          </option>
         ))}
       </select>
     </label>
@@ -119,10 +121,10 @@ export function HouseLook({ house: h }: { house: House }) {
           {select(
             'Roof shape',
             look.style,
-            ['hip', 'gable', 'flat', 'low-slope', 'shed', 'arched'] as const,
+            ['hip', 'gable', 'flat', 'low-slope', 'shed', 'peaked', 'arched'] as const,
             (style) => patch({ roof: { ...h.roof, style } }),
           )}
-          {look.style === 'arched' && (
+          {(look.style === 'arched' || look.style === 'peaked') && (
             <>
               {measure('Rise', h.roof?.rise ?? 0.5, 0.01, 2, (rise) => roof({ rise }))}
               {measure(
@@ -383,6 +385,11 @@ export function HouseLook({ house: h }: { house: House }) {
                     12,
                     (panels) => patch({ garage: { ...garage, panels } }),
                     '',
+                  )}
+                  {check(
+                    'Vertical panels above doors',
+                    !!garage.verticalPaneling,
+                    (verticalPaneling) => patch({ garage: { ...garage, verticalPaneling } }),
                   )}
                   {paint('Door color', garage.doorColour ?? look.trim, (doorColour) =>
                     patch({ garage: { ...garage, doorColour } }),

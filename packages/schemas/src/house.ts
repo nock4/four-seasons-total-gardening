@@ -24,7 +24,7 @@ export const windowFields = {
 export const appearanceFields = {
   roof: Type.Optional(
     Obj({
-      style: choice('flat', 'low-slope', 'gable', 'hip', 'shed', 'arched'),
+      style: choice('flat', 'low-slope', 'gable', 'hip', 'shed', 'peaked', 'arched'),
       rise: length(2, 0.01),
       crown: length(1, 0),
       fasciaDepth: length(0.8, 0.03),
@@ -78,6 +78,7 @@ export const appearanceFields = {
       end: choice('left', 'right'),
       doors: Type.Optional(Type.Integer({ minimum: 1, maximum: 3 })),
       width: length(6, 1.8),
+      verticalPaneling: Type.Optional(Type.Boolean()),
       panels: Type.Optional(Type.Integer({ minimum: 1, maximum: 12 })),
       doorColour: colour,
     }),
@@ -111,7 +112,8 @@ export function houseLook(h: House) {
     trim: h.trimColour ?? '#fffaf0',
     roof: h.roof?.colour ?? '#514f50',
     pitch:
-      h.roof?.pitch ?? { arched: 0, flat: 0, 'low-slope': 6, gable: 32, hip: 25, shed: 14 }[style],
+      h.roof?.pitch ??
+      { peaked: 0, arched: 0, flat: 0, 'low-slope': 6, gable: 32, hip: 25, shed: 14 }[style],
     overhang: h.roof?.overhang ?? 0.45,
     eave:
       h.eaveHeight ??
