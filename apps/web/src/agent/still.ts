@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildYard, QUALITY } from '@fstg/render3d';
+import { buildYard, QUALITY, updatePlants } from '@fstg/render3d';
 import { treegenPlant } from '@fstg/render3d/treegen';
 import { objects, species } from '@fstg/region-us-mi-se';
 import { bbox } from '@fstg/engine';
@@ -55,14 +55,14 @@ export function still(p: Project, { vantage, plantAge = 'year3', month = 7 }: Pe
     scene.add(ground);
     const { backdrop, ...site } = p.site;
     void backdrop;
-    scene.add(
-      buildYard({ ...p, site, name: '', notes: [] }, species, objects, {
-        createPlant: treegenPlant,
-        age: plantAge,
-        season,
-        quality: QUALITY.medium,
-      }).group,
-    );
+    const yard = buildYard({ ...p, site, name: '', notes: [] }, species, objects, {
+      createPlant: treegenPlant,
+      age: plantAge,
+      month,
+      season,
+      quality: QUALITY.medium,
+    }).group;
+    scene.add(yard);
     const camera = new THREE.PerspectiveCamera(64, 1.6, 0.05, 600);
     const pos = eye(p, vantage);
     if (vantage === 'overhead') {
@@ -101,6 +101,7 @@ export function still(p: Project, { vantage, plantAge = 'year3', month = 7 }: Pe
       camera.position.set(pos.x, vantage === 'front-door' ? 1.75 : 1.6, pos.y);
       camera.rotation.set(-0.2, (-pos.heading * Math.PI) / 180, 0, 'YXZ');
     }
+    updatePlants(yard, camera);
     renderer.render(scene, camera);
     const canvas = document.createElement('canvas');
     canvas.width = 960;

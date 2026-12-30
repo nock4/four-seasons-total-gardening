@@ -19,6 +19,7 @@ import { meadowPlant } from './meadow';
 import { gardenMesh, type GardenRecipe } from './gardenForms';
 import { habitFor, specimen } from './habits';
 import { cutout, detailBatch } from './plantDetail';
+import { siteTree } from './siteTree';
 import { MONTH } from './look';
 import { feature } from './features';
 import { slattedBench } from './bench';
@@ -96,6 +97,7 @@ export interface ExtraModels {
 }
 
 export interface BuildOptions {
+  month?: number;
   /** Reuse a mesh recipe without changing selection or inventory IDs. */
   garden?: ReadonlyMap<string, GardenRecipe>;
   specimenIds?: ReadonlyMap<string, string>;
@@ -793,7 +795,13 @@ export function buildYard(
   let carpets = 0;
   let vines = 0;
 
-  const proto = (s: Species, height: number, diameter?: number, recipe?: GardenRecipe): Proto => {
+  const proto = (
+    s: Species,
+    height: number,
+    diameter?: number,
+    recipe?: GardenRecipe,
+    sparse = false,
+  ): Proto => {
     const woody = !recipe && isWoody(s);
     const shape = growth(s, recipe?.annual ? 'mature' : age);
     if (recipe) {
@@ -803,7 +811,7 @@ export function buildYard(
     }
     const spread = diameter ?? shape.width;
     const shoots = diameter === undefined ? shape.shoots : 1;
-    const key = `${s.id}@${height}:${spread}:${recipe?.form}`;
+    const key = `${s.id}@${height}:${spread}:${recipe?.form}:${sparse}`;
     const hit = protos.get(key);
     if (hit) return hit;
     const model = opts.specimenIds?.get(s.id);
@@ -815,7 +823,7 @@ export function buildYard(
           height * seasonLook(s, season).height,
           spread,
           false,
-          shoots,
+          sparse ? shoots * 0.74 : shoots,
         );
     if (plant) {
       const distant = woody
@@ -993,7 +1001,9 @@ export function buildYard(
           : garden;
     const fixed =
       recipe && ['hedge', 'cone', 'espalier', 'trellis', 'arbour', 'tomato'].includes(recipe.form);
-    const p = proto(s, height, diameter, recipe);
+    // A second shared stem arrangement, not an extra mesh per plant.
+    const sparse = s.id === 'wild-bergamot' && (seed & 1) === 1;
+    const p = proto(s, height, diameter, recipe, sparse);
     // Keep the whole row or canopy on small devices. Budget a shared, spread-fitted
     // crown instead of losing all but the first few high-detail specimens.
     if (
@@ -1543,21 +1553,22 @@ export function buildYard(
     plantAt(s, pl.at, H(s), hashString(pl.id), info);
   }
   for (const t of site.existingTrees) {
-    if (t.remove || !t.speciesId) continue;
-    const s = sp(t.speciesId);
-    if (s)
-      plantAt(
-        s,
-        t.at,
-        t.height ?? Math.min(s.size.height, t.crownDiameter * 1.3),
-        hashString(t.id),
-        {
-          kind: 'plant',
-          itemId: t.id,
-          speciesId: s.id,
-        },
-        t.crownDiameter,
-      );
+    if (t.remove) continue;
+    const tree = siteTree(
+      t,
+      t.speciesId ? sp(t.speciesId) : undefined,
+      opts.month ?? MONTH[season],
+      Math.min(12500, perSpecies),
+    );
+    tree.castShadow = tree.receiveShadow = q.shadows;
+    if (q.shadows) tree.layers.enable(2);
+    group.add(pick(tree, { kind: 'plant', itemId: t.id, speciesId: t.speciesId }));
+    triangles += countTriangles(tree);
+    drawn++;
+    const radius = Math.max(0.1, t.crownDiameter * 0.17);
+    contacts.push(
+      new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(t.at[0], 0.023, t.at[1]),
+    );
   }
 
   let instancedMeshes = 0;
@@ -1594,7 +1605,7 @@ export function buildYard(
           b.mats,
           b.picks,
           Math.max(p.height, p.spread, 0.85),
-          q.name === 'low' ? 13000 : 33000,
+          (q.name === 'low' ? 13000 : 33000) / (b.picks[0]?.speciesId === 'wild-bergamot' ? 2 : 1),
         );
         if (isCarpetSpecies(byId.get(b.picks[0]!.speciesId!)!))
           im.name = im.name.replace('plant:', 'carpet:');

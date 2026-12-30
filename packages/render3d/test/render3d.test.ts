@@ -85,6 +85,42 @@ describe('3D layer (pass 1C)', () => {
   const stub: Parameters<typeof buildYard>[3]['createPlant'] = () =>
     new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
   const project = demo as unknown as Project;
+  it('keeps measured trees, including unlabelled and repeated trees, across seasons', () => {
+    const p = structuredClone(project);
+    p.site.existingTrees = ['red-maple', undefined, 'missing', 'red-maple', 'red-maple'].map(
+      (speciesId, i) => ({
+        id: `site${i}`,
+        at: [i, 5],
+        speciesId,
+        height: 11,
+        crownDiameter: 13,
+        remove: i === 4,
+      }),
+    );
+    const buildAt = (month: number) =>
+      buildYard(p, species, objects, {
+        createPlant: stub,
+        month,
+        quality: QUALITY.low,
+        triangleBudget: 36000,
+      }).group;
+    const summer = buildAt(7),
+      winter = buildAt(1);
+    for (let i = 0; i < 4; i++) {
+      const tree = summer.getObjectByName(`existing:site${i}`) as THREE.Mesh;
+      expect(tree.userData.pick.itemId).toBe(`site${i}`);
+      const size = new THREE.Box3().setFromObject(tree).getSize(new THREE.Vector3());
+      expect(size.x).toBeCloseTo(13);
+      expect(size.y).toBeCloseTo(11);
+      const count = tree.geometry.getAttribute('position').count;
+      expect(count / 3).toBeLessThanOrEqual(12500);
+      expect(
+        (winter.getObjectByName(tree.name) as THREE.Mesh).geometry.getAttribute('position').count,
+      ).toBeLessThan(count);
+    }
+    expect(summer.getObjectByName('existing:site4')).toBeUndefined();
+  });
+
   const build = (o: Partial<Parameters<typeof buildYard>[3]> = {}) =>
     buildYard(project, species, objects, { createPlant: stub, ...o });
 

@@ -25,10 +25,12 @@ it('demo totals and visible turf both zero', () => {
 it.each(['red-maple', 'ninebark', 'pagoda-dogwood'])(
   '%s keeps plan dimensions across levels',
   (id) => {
-    const tree = yard().getObjectByName('plant:' + id) as THREE.LOD;
+    const measured = p.site.existingTrees.find((t) => t.speciesId === id);
+    const tree = yard().getObjectByName(measured ? `existing:${measured.id}` : 'plant:' + id)!;
     const s = species.find((x) => x.id === id)!;
-    expect(tree.levels).toHaveLength(2);
-    for (const { object } of tree.levels) {
+    const levels = tree instanceof THREE.LOD ? tree.levels : [{ object: tree }];
+    expect(levels).toHaveLength(measured ? 1 : 2);
+    for (const { object } of levels) {
       const size = new THREE.Box3().setFromObject(object, true).getSize(new THREE.Vector3());
       expect(size.x).toBeCloseTo(id === 'red-maple' ? 10 : s.size.spreadYr3);
       expect(size.z).toBeCloseTo(size.x);

@@ -78,13 +78,15 @@ export function cutout(model: T.Mesh) {
   );
   // The horizontal projection is for Orbit only. Seen edge-on it detaches
   // flower heads from their stems and cuts solid shelves through the grass.
+  // Use camera pitch, not a per-vertex ray: a nearby card can otherwise
+  // pass the elevation test even in a level, eye-height shot.
   mesh.material.onBeforeCompile = (shader) => {
     shader.vertexShader =
       'varying float planCard;\n' +
       shader.vertexShader.replace(
         '#include <project_vertex>',
         `#include <project_vertex>
-    planCard=abs(normal.y)*float(abs(dot(normalize(mvPosition.xyz),viewMatrix[1].xyz)) < .52);`,
+    planCard=abs(normal.y)*float(cameraPosition.y < 2.1 || abs(viewMatrix[1].z) < .52);`,
       );
     shader.fragmentShader =
       'varying float planCard;\n' +
