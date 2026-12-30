@@ -1960,6 +1960,14 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                 <g pointer-events="none" fill="none" stroke="#54483c" stroke-width={px(1.25)}>
                   <path d={polyPath(eaves(site.house))} stroke-dasharray={`${px(5)} ${px(4)}`} />
                   {site.house.garage && <path d={polyPath(garageFront(site.house)!.outline)} />}
+                  {site.house.gardenWalls?.map((w) => (
+                    <path
+                      d={polyPath(w.polygon)}
+                      fill={w.colour ?? '#ded5bf'}
+                      stroke="#64594b"
+                      stroke-width={px(1.3)}
+                    />
+                  ))}
                   {site.house.chimneys?.map(({ at: [x, y], width = 0.8 }) => (
                     <rect
                       x={x - width / 2}

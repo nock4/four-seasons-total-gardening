@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { houseLook, type House, type Vec2 } from '@fstg/schemas';
-import { bbox, eaves } from '@fstg/engine';
+import { bbox, eaves, facade } from '@fstg/engine';
 
 // Clip each footprint triangle to the domain of each roof plane. Unlike a fan
 // to the centroid, this also keeps re-entrant corners open on L-shaped plans.
@@ -31,11 +31,31 @@ export function roofShell(g: T.Group, h: House, base: number) {
     (p: Vec2) => r - u(p),
   ];
   const lowSlope = style === 'low-slope';
-  const planes =
-    style === 'flat'
+  const depth = h.roof?.fasciaDepth ?? (lowSlope ? 0.275 : 0.17);
+  const cap = depth - (lowSlope ? 0.105 : 0);
+  // Concave profile: the lower envelope of chords gives us the same clipping
+  // domains for roof, soffit, wall closures and fascia, even on an L plan.
+  const chords: ((p: Vec2) => number)[] = [];
+  if (style === 'arched') {
+    const { across, l, r } = facade(h);
+    const peak = l + (r - l) * (h.roof?.crown ?? 0.5),
+      height = h.roof?.rise ?? 0.5;
+    for (const end of [Math.min(...outline.map(across)), Math.max(...outline.map(across))]) {
+      if (Math.abs(end - peak) < 1e-7) continue;
+      for (let i = 0; i < 20; i++) {
+        const t = i / 20;
+        chords.push(
+          (p) => height * (1 - t * t - (2 * t + 0.05) * ((across(p) - peak) / (end - peak) - t)),
+        );
+      }
+    }
+  }
+  const planes = chords.length
+    ? chords
+    : style === 'flat'
       ? [() => 0]
       : sides.slice(0, style === 'shed' ? 1 : style === 'hip' || lowSlope ? 4 : 2);
-  const slope = Math.tan((pitch * Math.PI) / 180);
+  const slope = style === 'arched' ? 1 : Math.tan((pitch * Math.PI) / 180);
   const rise = (p: Vec2) => base + slope * Math.min(...planes.map((f) => f(p)));
   const top: number[] = [],
     edge: number[] = [],
@@ -67,7 +87,7 @@ export function roofShell(g: T.Group, h: House, base: number) {
       const poly = region(tri.map((i) => outline[i]!));
       for (let i = 2; i < poly.length; i++) {
         const [p, q, r] = [poly[0]!, poly[i - 1]!, poly[i]!] as const;
-        top.push(...point(p, 0.17), ...point(q, 0.17), ...point(r, 0.17));
+        top.push(...point(p, cap), ...point(q, cap), ...point(r, cap));
         // A boxed eave closes the low hip horizontally, without a pale gable wedge.
         const underside = (x: Vec2) => (lowSlope ? [x[0], base - 0.105, x[1]] : point(x));
         soffit.push(...underside(p), ...underside(r), ...underside(q));
@@ -92,7 +112,7 @@ export function roofShell(g: T.Group, h: House, base: number) {
         const fascia = index === 0;
         if (lowSlope && !fascia) return;
         const low = (p: Vec2) => (fascia ? point(p, lowSlope ? -0.105 : 0) : [p[0], base, p[1]]);
-        const high = (p: Vec2) => point(p, fascia ? 0.17 : 0);
+        const high = (p: Vec2) => point(p, fascia ? cap : 0);
         (fascia ? edge : ends).push(
           ...low(x),
           ...low(y),
