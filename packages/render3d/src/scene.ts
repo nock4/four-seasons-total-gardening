@@ -1,3 +1,6 @@
+import { houseLook, type House } from '@fstg/schemas';
+import { roofShell } from './roof';
+export { eaves } from './roof';
 import { summerBunches } from './bunch';
 import { meadowPreview } from './preview';
 import { fields, type FieldLight, type Patch } from './field';
@@ -360,17 +363,62 @@ export function nearestEdge(
   return best;
 }
 
-/** Simple massing: walls, hip roof (pyramid when not a rectangle), doors and windows. */
+// Looking at the entry, right is the outward normal rotated a quarter turn.
+export function garageFront(h: House) {
+  const garage = h.garage;
+  if (!garage) return;
+  const [a, b, c, d] = bbox(h.footprint);
+  const e = nearestEdge(h.footprint, h.doors[0]?.at ?? [(a + c) / 2, d + (d - b)]);
+  const n = garage.doors ?? 1;
+  const span = Math.min(e.len * 0.9, n * ((garage.width ?? 2.7) + 0.22));
+  const right: Vec2 = [e.normal[1], -e.normal[0]];
+  const side = (garage.end === 'left' ? -1 : 1) * (e.len * 0.46 - span / 2);
+  const pos = (x: number, z = 0): Vec2 => [
+    e.a[0] + (e.dir[0] * e.len) / 2 + right[0] * (side + x) + e.normal[0] * z,
+    e.a[1] + (e.dir[1] * e.len) / 2 + right[1] * (side + x) + e.normal[1] * z,
+  ];
+  return {
+    n,
+    span,
+    pos,
+    outline: [pos(-span / 2), pos(span / 2), pos(span / 2, -3), pos(-span / 2, -3)],
+  };
+}
 export function buildHouse(
   house: NonNullable<Project['site']['house']>,
-  total = 6,
+  total?: number,
   scenery = true,
 ): THREE.Group {
   const g = new THREE.Group();
   g.name = 'house';
-  const H = house.height ?? total;
-  const wallH = H > 4.5 ? Math.max(2.6, H * 0.58) : H;
-  const siding = mat('#d9d4cb', 0.8);
+  const look = houseLook({ ...house, height: house.height ?? total });
+  const wallH = look.eave;
+  const trimColour = look.trim;
+  const siding = mat(look.wall, 0.88);
+  const brick = look.material.includes('brick');
+  const course = brick ? 0.085 : look.material === 'stone' ? 0.32 : 0.185;
+  // Filter mortar at distance; a baked occlusion band also reads in shadow-free stills.
+  siding.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'varying vec3 wallPoint;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nwallPoint=position;',
+      );
+    shader.fragmentShader =
+      'varying vec3 wallPoint;\n' +
+      shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+ float row=wallPoint.y/${course.toFixed(3)};
+ float joint=(wallPoint.x+wallPoint.z)/${(course * 2.7).toFixed(3)}+.5*mod(floor(row),2.);
+ float line=1.-smoothstep(.01,.1,fract(row));
+ ${brick || look.material === 'stone' ? 'line=max(line,1.-smoothstep(.01,.05,fract(joint)));' : ''}
+ diffuseColor.rgb*=1.-${look.material === 'stucco' ? '0.' : '.23'}*line*(1.-smoothstep(.25,1.,fwidth(row)));
+ diffuseColor.rgb*=1.-.37*smoothstep(${(wallH - look.overhang * 0.8 - 0.05).toFixed(3)},${wallH.toFixed(3)},wallPoint.y);`,
+      );
+  };
+  siding.customProgramCacheKey = () => JSON.stringify(look);
   const walls = prism(house.footprint, wallH, siding);
   // Closed volume: casting from its back faces avoids self-shadow stripes.
   siding.shadowSide = THREE.BackSide;
@@ -401,122 +449,151 @@ export function buildHouse(
     const mid: Vec2 = [(x + u) / 2, (z + v) / 2];
     const length = Math.hypot(x - u, z - v);
     profile(mid, length + 0.04, 0.32, 0.06, 0.16, '#90887d');
-    profile(mid, length + 0.08, 0.115, 0.19, wallH - 0.06, '#f1e5cf', 0.045);
   });
-  if (H > wallH + 0.2) {
-    const roofMat = mat('#6d625b', 0.9);
-    const [x0, z0, x1, z1] = bbox(fp);
-    const pos: number[] = [];
-    const tri = (a: number[], b: number[], c: number[]) => pos.push(...a, ...b, ...c);
-    const isRect =
-      fp.length === 4 &&
-      fp.every(
-        ([x, z]) =>
-          (Math.abs(x - x0) < 1e-6 || Math.abs(x - x1) < 1e-6) &&
-          (Math.abs(z - z0) < 1e-6 || Math.abs(z - z1) < 1e-6),
-      );
-    const o = scenery ? 0.35 : 0; // eave overhang
-    if (isRect) {
-      const ex0 = x0 - o;
-      const ex1 = x1 + o;
-      const ez0 = z0 - o;
-      const ez1 = z1 + o;
-      const w = ex1 - ex0;
-      const d = ez1 - ez0;
-      const y = wallH;
-      const Y = H;
-      if (w >= d) {
-        const r0 = ex0 + d / 2;
-        const r1 = ex1 - d / 2;
-        const zc = (ez0 + ez1) / 2;
-        tri([ex0, y, ez0], [r0, Y, zc], [ex0, y, ez1]);
-        tri([ex1, y, ez1], [r1, Y, zc], [ex1, y, ez0]);
-        tri([ex0, y, ez0], [ex1, y, ez0], [r1, Y, zc]);
-        tri([ex0, y, ez0], [r1, Y, zc], [r0, Y, zc]);
-        tri([ex1, y, ez1], [ex0, y, ez1], [r0, Y, zc]);
-        tri([ex1, y, ez1], [r0, Y, zc], [r1, Y, zc]);
-      } else {
-        const r0 = ez0 + w / 2;
-        const r1 = ez1 - w / 2;
-        const xc = (ex0 + ex1) / 2;
-        tri([ex0, y, ez0], [ex1, y, ez0], [xc, Y, r0]);
-        tri([ex1, y, ez1], [ex0, y, ez1], [xc, Y, r1]);
-        tri([ex1, y, ez0], [ex1, y, ez1], [xc, Y, r1]);
-        tri([ex1, y, ez0], [xc, Y, r1], [xc, Y, r0]);
-        tri([ex0, y, ez1], [ex0, y, ez0], [xc, Y, r0]);
-        tri([ex0, y, ez1], [xc, Y, r0], [xc, Y, r1]);
-      }
-    } else {
-      let cx = 0;
-      let cz = 0;
-      for (const [x, z] of fp) {
-        cx += x / fp.length;
-        cz += z / fp.length;
-      }
-      for (let i = 0; i < fp.length; i++) {
-        const a = fp[i]!;
-        const b = fp[(i + 1) % fp.length]!;
-        tri([a[0], wallH, a[1]], [b[0], wallH, b[1]], [cx, H, cz]);
-      }
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.computeVertexNormals();
-    if (scenery) {
-      const uv: number[] = [];
-      for (let i = 0; i < pos.length; i += 3)
-        uv.push((pos[i]! + pos[i + 2]!) * 0.53, pos[i + 1]! * 1.2);
-      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-      roofMat.name = 'paving';
-      roofMat.onBeforeCompile = (shader) => {
-        shader.fragmentShader = shader.fragmentShader.replace(
-          '#include <roughnessmap_fragment>',
-          `#include <roughnessmap_fragment>
-        #ifdef USE_ROUGHNESSMAP
-        diffuseColor.rgb *= .86+.14*roughnessFactor+.035*sin(31.416*vRoughnessMapUv.y);
-        #endif`,
-        );
-      };
-    }
-    const roof = new THREE.Mesh(geo, roofMat);
-    roof.name = 'house-roof';
-    roof.castShadow = true;
-    roof.receiveShadow = true;
-    g.add(roof);
+  const rise = roofShell(g, house, wallH);
+
+  for (const c of house.chimneys ?? []) {
+    const w = c.width ?? 0.8;
+    const top = rise(c.at) + (c.height ?? 1.2);
+    profile(c.at, w, top, w * 0.75, top / 2, c.colour ?? look.wall);
+    profile(c.at, w + 0.12, 0.12, w * 0.75 + 0.12, top, '#655956');
   }
-  const doorMat = mat('#5b3b2a', 0.7);
-  doorMat.name = 'wood';
+  const garage = garageFront(house);
+  if (garage) {
+    const { n, span, pos } = garage;
+    const car = house.garage?.kind === 'carport';
+    const width = span / n - 0.16;
+    for (let i = 0; i < n; i++) {
+      const at = pos(((i + 0.5) * span) / n - span / 2);
+      profile(at, width + 0.15, 2.4, 0.14, 1.2, trimColour, 0.05);
+      profile(at, width, 2.31, 0.15, 1.155, car ? '#292929' : '#807b74', 0.065);
+      if (!car)
+        for (let k = 0; k < 5; k++)
+          profile(
+            at,
+            width - 0.06,
+            0.437,
+            0.06,
+            0.24 + 0.456 * k,
+            house.garage?.doorColour ?? trimColour,
+            0.135,
+          );
+      else {
+        profile(at, width + 0.32, 0.18, 3, 2.4, trimColour, 1.5);
+        for (const side of [-1, 1])
+          profile(
+            pos(((i + 0.5) * span) / n - span / 2 + (side * width) / 2),
+            0.14,
+            2.4,
+            0.14,
+            1.2,
+            trimColour,
+            2.85,
+          );
+      }
+    }
+  }
+
   const glassMat = new THREE.MeshStandardMaterial({
     color: '#3d5566',
     roughness: 0.2,
     metalness: 0.1,
   });
-  const opening = (at: Vec2, w: number, h: number, y0: number, m: THREE.Material, name: string) => {
+  const opening = (
+    at: Vec2,
+    w: number,
+    h: number,
+    y0: number,
+    m: THREE.Material,
+    name: string,
+    frame = trimColour,
+    bay = false,
+  ) => {
     const e = nearestEdge(fp, at);
     const q: Vec2 = [e.a[0] + e.dir[0] * e.t, e.a[1] + e.dir[1] * e.t];
-    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), m);
-    box.position.set(q[0] + e.normal[0] * 0.03, y0 + h / 2, q[1] + e.normal[1] * 0.03);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, bay ? 0.67 : 0.08), m);
+    box.position.set(
+      q[0] + e.normal[0] * (bay ? 0.31 : 0.03),
+      y0 + h / 2,
+      q[1] + e.normal[1] * (bay ? 0.31 : 0.03),
+    );
     box.rotation.y = -Math.atan2(e.dir[1], e.dir[0]);
     box.name = name;
-    if (m === doorMat) profile(q, w + 0.38, 0.14, 0.78, 0.07, '#bdb2a0', 0.39);
-    else profile(q, w + 0.23, 0.09, 0.21, y0, '#e7dfce', 0.085);
-    profile(q, w + 0.16, 0.085, 0.13, y0 + h + 0.04, '#f6edda', 0.045);
-    for (const side of [-1, 1])
+    const shift = (x: number): Vec2 => [q[0] + x * e.dir[0], q[1] + x * e.dir[1]];
+    const out = bay ? 0.66 : 0.08;
+    if (name.startsWith('door:')) {
+      const porch = house.step === 'porch';
       profile(
-        [q[0] + (side * e.dir[0] * (w + 0.08)) / 2, q[1] + (side * e.dir[1] * (w + 0.08)) / 2],
+        q,
+        porch ? 4 : w + 0.56,
+        0.16,
+        porch ? 1.8 : 0.9,
         0.08,
-        h,
-        0.125,
-        y0 + h / 2,
-        '#eee4d1',
-        0.045,
+        '#bdb2a0',
+        porch ? 0.9 : 0.45,
       );
+      if (porch) {
+        profile(q, 4.25, 0.17, 2, 2.5, look.roof, 1);
+        for (const side of [-1, 1]) {
+          profile(shift(side * 1.82), 0.21, 2.42, 0.21, 1.21, frame, 1.65);
+          profile(shift(side * 1.82), 0.39, 0.86, 0.39, 0.43, look.wall, 1.65);
+        }
+      }
+      profile(shift(0.32), 0.07, 0.14, 0.09, 1, '#cba469', 0.1);
+    } else {
+      profile(q, w + 0.2, 0.09, bay ? 0.85 : 0.21, y0, frame, bay ? 0.38 : 0.085);
+      if (h > 1) {
+        if (w > 1.75) {
+          for (const side of [-1, 1])
+            profile(shift(side * w * 0.31), 0.048, h, 0.08, y0 + h / 2, frame, out);
+        } else profile(q, w, 0.05, 0.07, y0 + h * 0.55, frame, out);
+      }
+    }
+    profile(q, w + 0.16, 0.09, bay ? 0.8 : 0.16, y0 + h + 0.04, frame, bay ? 0.35 : 0.06);
+    for (const side of [-1, 1])
+      profile(shift((side * (w + 0.075)) / 2), 0.075, h, 0.125, y0 + h / 2, frame, out);
     g.add(box);
   };
-  for (const d of house.doors) opening(d.at, d.width ?? 0.9, 2.05, 0, doorMat, `door:${d.id}`);
-  const windows = house.windows.length || !scenery ? house.windows : autoWindows(house);
-  for (const w of windows)
-    opening(w.at, w.width ?? 1, 1.2, w.sill ?? 0.9, glassMat, `window:${w.id}`);
+  for (const d of house.doors) {
+    const w = d.width ?? 0.9;
+    opening(d.at, w, 2.05, 0, mat(d.colour ?? '#5b3b2a'), `door:${d.id}`);
+    if (d.sidelight) {
+      const { dir } = nearestEdge(fp, d.at);
+      opening(
+        [d.at[0] + dir[0] * (w / 2 + 0.25), d.at[1] + dir[1] * (w / 2 + 0.25)],
+        0.27,
+        1.74,
+        0.27,
+        glassMat,
+        'sidelight',
+      );
+    }
+  }
+  const windows: House['windows'] =
+    house.windows.length || !scenery ? house.windows : autoWindows(house);
+  for (const w of windows) {
+    const high = w.kind === 'clerestory';
+    const large = w.kind === 'picture' || w.kind === 'bay';
+    const sill = w.sill ?? (high ? 2.2 : large ? 0.55 : 0.8);
+    if (sill >= wallH) continue;
+    const width = w.width ?? (large ? 2.25 : 1.15);
+    if (
+      garage &&
+      sill < 2.4 &&
+      Math.hypot(w.at[0] - garage.pos(0)[0], w.at[1] - garage.pos(0)[1]) < (garage.span + width) / 2
+    )
+      continue;
+    opening(
+      w.at,
+      width,
+      Math.min(wallH - sill, w.height ?? (high ? 0.38 : large ? 1.58 : 1.35)),
+      sill,
+      glassMat,
+      `window:${w.id}`,
+      w.frameColour,
+      w.kind === 'bay',
+    );
+  }
   if (profiles.length) {
     const trim = new THREE.InstancedMesh(new THREE.BoxGeometry(), mat('#ffffff'), profiles.length);
     profiles.forEach(({ matrix, color }, i) => {
@@ -731,7 +808,18 @@ export function buildYard(
   }
   const soil = mulch(colours.bed);
   let peat: typeof soil | undefined;
-  for (const b of project.planting.beds)
+  for (const b of project.planting.beds) {
+    // A narrow bevel follows the actual plan vertices, not the planting grid.
+    const edge = new THREE.Shape(b.polygon.map(([x, z]) => new THREE.Vector2(x, z)));
+    const rim = new THREE.ExtrudeGeometry(edge, {
+      depth: 0.009,
+      bevelSize: 0.018,
+      bevelThickness: 0.004,
+      bevelSegments: 1,
+    });
+    rim.rotateX(Math.PI / 2);
+    rim.translate(0, 0.01, 0);
+    group.add(pick(new THREE.Mesh(rim, soil), { kind: 'bed', itemId: b.id }));
     group.add(
       pick(
         flatShape(
@@ -742,11 +830,12 @@ export function buildYard(
         { kind: 'bed', itemId: b.id },
       ),
     );
+  }
   for (const r of project.planting.rainGardens)
     group.add(pick(flatShape(r.polygon, 0.016, mat('#4f5f6b')), { kind: 'rain', itemId: r.id }));
   for (const p of project.planting.paths)
     group.add(pick(strip(p.line, p.width, 0.025, mat('#b7ad98')), { kind: 'path', itemId: p.id }));
-  if (site.house) group.add(buildHouse(site.house, opts.houseHeight ?? 6, opts.scenery));
+  if (site.house) group.add(buildHouse(site.house, opts.houseHeight, opts.scenery));
 
   // ---- plants ----
   const protos = new Map<string, Proto>();
@@ -823,6 +912,25 @@ export function buildYard(
     }
     const choice = presetFor(s);
     if (choice.proxy) proxies.add(s.id);
+    // Proxy woody presets may have only a single tinted canopy. Keep the
+    // proxy label, but build a branching crown at the measured size.
+    if (woody && choice.proxy && s.form.kind !== 'vine') {
+      const crown = farCrown(s, height, spread, season);
+      const mesh = crown.children[0] as THREE.Mesh;
+      crown.updateMatrixWorld();
+      const p: Proto = {
+        object: crown,
+        far: crown,
+        tris: countTriangles(crown),
+        height,
+        spread,
+        parts: [
+          { geometry: mesh.geometry, material: mesh.material, rel: mesh.matrixWorld.clone() },
+        ],
+      };
+      protos.set(key, p);
+      return p;
+    }
     const meadow =
       !woody && s.form.kind === 'flower'
         ? meadowPlant(s, season, height, hashString(s.id), spread, shoots)
