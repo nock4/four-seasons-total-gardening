@@ -282,6 +282,21 @@
   grid-template-rows: minmax(0, 1fr) auto;
   overflow: hidden;
 }
+@media (max-width: 820px) {
+  .infocard.packet:has(.plant-scroll) {
+    max-height: calc(100dvh - 52px);
+    isolation: isolate;
+  }
+  .infocard.packet .plant-scroll {
+    overscroll-behavior: contain;
+  }
+  .infocard.packet .plant-scroll > header:has(.user) {
+    position: sticky;
+    top: 0;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--divider);
+  }
+}
 .plant-scroll {
   overflow: auto;
   padding: 0 4px;

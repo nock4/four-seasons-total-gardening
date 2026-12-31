@@ -5,10 +5,39 @@ import { fmtFtIn } from '../core/units';
 import { toast, useStore } from './store';
 import './addplant.css';
 
+// Name the supplied swatch, not a new botanical claim.
+function bloomName(hex: string) {
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const palette: Record<string, number[]> = {
+    White: [255, 255, 255],
+    Cream: [255, 246, 204],
+    Yellow: [255, 235, 0],
+    Orange: [255, 140, 0],
+    Red: [230, 30, 30],
+    Pink: [255, 170, 194],
+    Magenta: [220, 40, 160],
+    Purple: [135, 55, 175],
+    Lavender: [185, 160, 230],
+    Blue: [50, 95, 230],
+    'Light blue': [140, 205, 250],
+    Green: [95, 150, 55],
+    Brown: [140, 85, 45],
+    Burgundy: [120, 20, 60],
+    Grey: [145, 145, 145],
+    Black: [0, 0, 0],
+  };
+  const distance = (sample: number[]) => sample.reduce((sum, v, i) => sum + (v - rgb[i]!) ** 2, 0);
+  return Object.entries(palette).reduce((best, entry) =>
+    distance(entry[1]) < distance(best[1]) ? entry : best,
+  )[0];
+}
+
 type Trait = keyof NonNullable<UserPlant['citations']>;
 export function Research({ plant: p, preview = false }: { plant: UserPlant; preview?: boolean }) {
   const unit = useStore().units;
-  const link = (i: number) => {
+  const dates = new Set(p.sources?.map((s) => s.accessed));
+  const sharedDate = dates.size === 1 ? p.sources?.[0]?.accessed : undefined;
+  const link = (i: number, warning = false) => {
     const s = p.sources?.[i];
     return (
       s && (
@@ -16,7 +45,8 @@ export function Research({ plant: p, preview = false }: { plant: UserPlant; prev
           <a target="_blank" rel="noopener noreferrer" href={s.url}>
             {s.publisher || new URL(s.url).hostname}
           </a>
-          , checked {s.accessed}
+          {warning && ' link'}
+          {!sharedDate && `, checked ${s.accessed}`}
         </span>
       )
     );
@@ -96,12 +126,13 @@ export function Research({ plant: p, preview = false }: { plant: UserPlant; prev
       </p>
       <p>
         <strong>Blooms</strong> {months}
-        {months && !combined && <small>{credit('bloomMonths')}</small>} {swatch}
+        {months && !combined && <small>{credit('bloomMonths')}</small>} {swatch}{' '}
+        {colour && bloomName(p.bloomColour)}
         {colour ? <small>{credit('bloomColour')}</small> : !months && 'not given'}
       </p>
     </>
   );
-  const { json, url, copy } = suggestion(p);
+  const { json, url, copy, warnings } = suggestion(p);
   return (
     <section class="plant-research small">
       {preview && (
@@ -124,8 +155,9 @@ export function Research({ plant: p, preview = false }: { plant: UserPlant; prev
           <>Safety not checked yet. Check before planting near pets or children.</>
         )}
       </p>
+      {sharedDate && <small>Sources checked {sharedDate}</small>}
       <p data-testid="user-native">
-        <strong>Native here?</strong>{' '}
+        <strong>Native to Michigan?</strong>{' '}
         {native && native.status !== 'unknown' ? (
           <>
             {p.researchedBy === 'ai' ? 'Your AI says' : 'Your entry:'}{' '}
@@ -155,9 +187,21 @@ export function Research({ plant: p, preview = false }: { plant: UserPlant; prev
           <details>
             <summary>Suggest this plant for everyone</summary>
             <p>
-              GitHub suggestions are public. Check the names and source links before sharing. Your
-              yard, notes, hazard text and photo stay here.
+              You need a GitHub account to post a public suggestion. Your yard, notes, photo and the
+              wording of warnings and native range notes stay private.
             </p>
+            <strong>What will be shared</strong>
+            <ul>
+              <li>Name{p.scientificName && ' and Latin name'}, plant type and size</li>
+              <li>Light, water and soil needs</li>
+              <li>Bloom months and colour</li>
+              {!!p.sources?.length && <li>Source links and dates</li>}
+              {warnings.map(({ label, sourceIndex }) => (
+                <li>
+                  {label}: {link(sourceIndex, true)}
+                </li>
+              ))}
+            </ul>
             {copy && (
               <button
                 onClick={() =>

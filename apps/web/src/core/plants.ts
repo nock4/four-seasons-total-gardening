@@ -199,7 +199,7 @@ export function plantFit(s: Species, c: SpotConditions): Fit {
   else if (!s.water.levels.includes(c.moisture)) {
     hard++;
     reasons.push(
-      `${name} likes ${s.water.levels.map((w) => WATER_LABEL[w].toLowerCase()).join(' or ')} soil; this spot is ${WATER_LABEL[c.moisture].toLowerCase()}.`,
+      `${name} likes ${s.water.levels.map((w) => WATER_LABEL[w].toLowerCase()).join(' or ')} moisture; this spot is ${WATER_LABEL[c.moisture].toLowerCase()}.`,
     );
   } else reasons.push(`Moisture suits it (${WATER_LABEL[c.moisture].toLowerCase()}).`);
   if (!c.texture) unknown.push('soil');
