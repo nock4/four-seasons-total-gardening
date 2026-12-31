@@ -183,7 +183,7 @@ Ask about direct sun, soil texture, drainage and usual moisture first. Leave unk
 
 ## Research a plant
 
-Plants → Add a plant → Have my AI research a plant, or call `get_plant_research_brief({"name":"Cotinus coggygria","place":"left of my front door"})`. Check NC State Extension and Missouri Botanical Garden (https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390). Only cite pages actually checked. Example with one source, metres and zero-based citations:
+Plants → Add a plant → Ask my AI, or call `get_plant_research_brief({"name":"Cotinus coggygria","place":"left of my front door"})`. Check [NC State Extension](https://plants.ces.ncsu.edu/plants/cotinus-coggygria/) and Missouri Botanical Garden (https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390). Only cite pages actually checked. Example with two source leads, metres and zero-based citations:
 
 ```json
 {
@@ -208,6 +208,11 @@ Plants → Add a plant → Have my AI research a plant, or call `get_plant_resea
           {
             "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
             "publisher": "NC State Extension",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390",
+            "publisher": "Missouri Botanical Garden",
             "accessed": "2026-12-31"
           }
         ],

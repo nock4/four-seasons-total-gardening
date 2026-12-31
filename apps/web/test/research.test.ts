@@ -46,6 +46,9 @@ import demo from '../src/demo-yard.json';
 it('only exports public plant fields and falls back for long URLs', () => {
   const p = {
     ...example,
+    nativity: { ...example.nativity!, note: 'private' },
+    hazards: [{ text: 'private', sourceIndex: 0 }],
+    sources: [{ ...example.sources![0], title: 'private', publisher: 'private' }],
     site: 'private',
     address: 'private',
     project: 'private',
@@ -54,11 +57,18 @@ it('only exports public plant fields and falls back for long URLs', () => {
     aerial: 'private',
   };
   const s = suggestion(p);
-  expect(JSON.parse(new URL(s.url).searchParams.get('record')!)).toEqual(example);
+  expect(JSON.parse(new URL(s.url).searchParams.get('record')!)).toMatchObject({
+    commonName: example.commonName,
+  });
+  expect(s.json).not.toContain('private');
+  expect(check(UserPlant, JSON.parse(s.json))).toEqual([]);
   expect(
     suggestion({
       ...p,
-      sources: Array(12).fill({ ...example.sources![0], title: 'x'.repeat(200) }),
+      sources: Array(12).fill({
+        ...example.sources![0],
+        url: 'https://example.org/' + 'x'.repeat(200),
+      }),
     }).copy,
   ).toBe(true);
 });

@@ -214,8 +214,7 @@ export function suggestion(p: UserPlant) {
     bloomColour,
     sources,
     citations,
-    nativity,
-    hazards,
+
     researchedBy,
   } = p;
   const json = JSON.stringify({
@@ -230,10 +229,10 @@ export function suggestion(p: UserPlant) {
     soil,
     bloomMonths,
     bloomColour,
-    sources,
-    citations,
-    nativity,
-    hazards,
+    sources: sources?.map(({ url, accessed }) => ({ url, accessed })),
+    citations: citations && { ...citations, hazards: undefined, nativity: undefined },
+    // A range note or hazard can quote the gardener's private placement request.
+    // Only send source leads, never those descriptions or source titles.
     researchedBy,
   });
   const base =

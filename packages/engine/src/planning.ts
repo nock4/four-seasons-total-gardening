@@ -4,7 +4,7 @@ import { validate } from './check';
 import { executeAll } from './execute';
 import { area, bufferLine, contains, intersection, shapeOf } from './geom';
 import { objectFootprint } from './objects';
-import type { EngineContext } from './traits';
+import { withUserPlants, type EngineContext } from './traits';
 
 export interface Constraints {
   budget?: number;
@@ -199,9 +199,10 @@ export function advance(s: PlanSession, step: Step, ctx: EngineContext): PlanSes
       report = r.report;
     }
   // Displaced plants do not pay for new ones. Count positive changes per species.
+  const priced = withUserPlants(ctx, project);
   const addedHigh =
     Object.entries(report.totals!.quantities).reduce((sum, [id, n]) => {
-      const sp = speciesOf(ctx, id);
+      const sp = speciesOf(priced, id);
       return (
         sum +
         Math.max(0, n - (s.baseCounts[id] ?? 0)) *

@@ -85,3 +85,9 @@ it('refuses invalid edits, then previews without applying', async () => {
   expect(await call('undo_last_ai_change')).toEqual({ status: 'declined' });
   expect(requestUndo).not.toHaveBeenCalled();
 });
+
+import reply from './research-reply.txt?raw';
+it('accepts the fresh smoketree proposal', async () => {
+  const fresh = JSON.parse(reply);
+  expect(await call('propose_changes', fresh)).not.toHaveProperty('error');
+});

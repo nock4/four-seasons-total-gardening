@@ -171,3 +171,12 @@ it('talks to a real stdio server over the SDK', async () => {
     await remote.close();
   }
 }, 20000);
+
+import reply from '../../../apps/web/test/research-reply.txt?raw';
+it('accepts the fresh smoketree proposal', async () => {
+  const fresh = JSON.parse(reply);
+  await call('open_garden', { path });
+  expect((await call('make_proposal_link', fresh)).data.link).toContain('#/propose');
+  await call('apply_commands', fresh);
+  expect(read(path)).toBe(source);
+});

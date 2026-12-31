@@ -203,3 +203,13 @@ test('a filled border passes through text clients as JSON and link', async () =>
     }
   }
 });
+
+import demo from '../../web/src/demo-yard.json';
+import reply from '../../web/test/research-reply.txt?raw';
+test('accepts the fresh smoketree proposal', async () => {
+  const fresh = JSON.parse(reply);
+  expect((await invoke('get_plant_research_brief', { name: 'Cotinus' })).brief).toContain(
+    'addUserPlant',
+  );
+  expect((await invoke('propose_changes', { garden: demo, ...fresh })).link).toContain('#/propose');
+});

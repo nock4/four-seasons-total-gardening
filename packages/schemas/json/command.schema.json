@@ -1256,6 +1256,39 @@
               "additionalProperties": false,
               "type": "object",
               "properties": {
+                "commonName": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "scientificName": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "kind": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
                 "height": {
                   "minItems": 1,
                   "maxItems": 12,
@@ -1654,6 +1687,39 @@
               "additionalProperties": false,
               "type": "object",
               "properties": {
+                "commonName": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "scientificName": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "kind": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
                 "height": {
                   "minItems": 1,
                   "maxItems": 12,

@@ -32,6 +32,9 @@ export const UserPlant = Obj({
   ),
   citations: Type.Optional(
     Obj({
+      commonName: refs,
+      scientificName: refs,
+      kind: refs,
       height: refs,
       spread: refs,
       light: refs,
