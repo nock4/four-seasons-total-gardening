@@ -9,6 +9,7 @@ import { cropStage } from '@fstg/schemas';
 import * as THREE from 'three';
 import { bearing, daylightSky, distantHedge, fitLight, previewSun } from './daylight';
 import { picture } from './picture';
+import { pathStart } from './pathStart';
 import { blades } from './blades';
 import { surfaces } from './surfaces';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -1062,6 +1063,19 @@ export function spawnPoint(
   const openGround = (q: Vec2) =>
     !plantedShapes.some((s) => contains(s, q)) &&
     crowns.every(([c, r]) => Math.hypot(q[0] - c[0], q[1] - c[1]) >= r + 0.6);
+
+  // Overhang is fine on a narrow path. Avoid stems rather than excluding
+  // the whole canopy, as we do when looking for a spacious lawn start.
+  const path =
+    p &&
+    pathStart(
+      p,
+      (q) =>
+        free(q) &&
+        !plantedShapes.some((s) => contains(s, q)) &&
+        crowns.every(([c, r]) => Math.hypot(q[0] - c[0], q[1] - c[1]) >= Math.min(0.65, r + 0.15)),
+    );
+  if (path) return path;
 
   // The demo's approach between the two borders. Recheck after edits.
   const approach: Vec2 = [8.6, 34];
