@@ -3,6 +3,85 @@ import { contains, shapeOf } from '@fstg/engine';
 import { species } from '@fstg/region-us-mi-se';
 import type { Project, Vec2 } from '@fstg/schemas';
 import demo from '../src/demo-yard.json';
+import { rectPoly } from '../src/core/projectFile';
+import { sample } from './houses';
+
+describe('ranch approach', () => {
+  const start = (p: Project) =>
+    spawnPoint(
+      p,
+      (q) => contains(shapeOf(p.site.lot), q) && !contains(shapeOf(p.site.house!.footprint), q),
+    );
+  it('keeps the lawn approach without a path', () => {
+    const p = sample('ranch');
+    p.planting.lawn = [{ id: 'grass', polygon: rectPoly(0, 18, 30, 18) }];
+    expect(start(p)).toEqual({ at: [15, 34.5], yaw: 0, pitch: -0.065 });
+  });
+  it('faces down the street end of a reversed gravel line between planted beds', () => {
+    const p = sample('ranch');
+    p.planting.paths = [
+      {
+        id: 'entry',
+        kind: 'gravel',
+        width: 0.9,
+        line: [
+          [15, 18],
+          [14, 29],
+          [15, 35],
+        ],
+      },
+    ];
+    p.planting.beds = [
+      { id: 'left', polygon: rectPoly(0, 18, 13.5, 18) },
+      { id: 'right', polygon: rectPoly(15.45, 18, 14, 18) },
+    ];
+    p.planting.plants = [{ id: 'edge', at: [15.5, 35], speciesId: 'prairie-dropseed' }];
+    const s = start(p);
+    expect(s.at).toEqual([15, 35]);
+    expect(s.yaw).toBeCloseTo(Math.atan2(1, 6));
+  });
+  it('steps off the drive past a trunk onto the stone run', () => {
+    const p = sample('ranch');
+    p.site.hardscape = [{ id: 'drive', kind: 'drive', polygon: rectPoly(19, 18, 5, 18) }];
+    p.site.existingTrees = [{ id: 'tree', at: [19, 32], crownDiameter: 5 }];
+    p.planting.paths = [
+      {
+        id: 'steps',
+        kind: 'stones',
+        width: 0.6,
+        step: 0.6,
+        line: [
+          [20, 34],
+          [15, 24],
+          [15, 18],
+        ],
+      },
+    ];
+    const s = start(p);
+    expect(s.at[0]).toBeLessThan(18.8);
+    expect(s.at[1]).toBeCloseTo(2 * s.at[0] - 6);
+    expect(s.yaw).toBeCloseTo(Math.atan2(1, 2));
+  });
+  it('starts at the outer bend of a loop, looking back along the returning leg', () => {
+    const p = sample('ranch');
+    p.planting.paths = [
+      {
+        id: 'loop',
+        kind: 'gravel',
+        width: 0.9,
+        line: [
+          [15, 19],
+          [11, 28],
+          [15, 33],
+          [15, 19],
+        ],
+      },
+    ];
+    const s = start(p);
+    expect(s.at).toEqual([15, 33]);
+    expect(s.yaw).toBeCloseTo(0);
+  });
+});
 import { distToOutline, spawnPoint } from '../src/view3d/engine';
 
 const project = demo as unknown as Project;

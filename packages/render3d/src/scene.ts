@@ -1,4 +1,15 @@
-import { eaves, facade, nearestEdge, garageFront, autoWindows } from '@fstg/engine';
+import {
+  eaves,
+  facade,
+  nearestEdge,
+  garageFront,
+  autoWindows,
+  K,
+  pathStones,
+  bufferLine,
+  ringToVecs,
+} from '@fstg/engine';
+import type { GardenPath } from '@fstg/schemas';
 export { nearestEdge, garageFront, autoWindows } from '@fstg/engine';
 import { houseLook, type House } from '@fstg/schemas';
 import { roofShell } from './roof';
@@ -322,6 +333,64 @@ function prism(poly: Vec2[], height: number, material: THREE.Material): THREE.Me
   m.castShadow = true;
   m.receiveShadow = true;
   return m;
+}
+
+function gardenPath({ kind, line, width, step }: GardenPath) {
+  const w = width || K.DEFAULT_PATH_WIDTH;
+  if (kind === 'gravel') {
+    // One rounded footprint, including the island inside a loop. Break up
+    // the long straight banks by a few millimetres rather than adding trim.
+    const rng = createRng(67);
+    const rings = bufferLine(line, w / 2).map((r) =>
+      ringToVecs(r).flatMap(([x, z], i, pts) => {
+        const [u, v] = pts[(i + 1) % pts.length]!;
+        const n = Math.ceil(Math.hypot(u - x, v - z) / 0.085);
+        return Array.from(
+          { length: n },
+          (_, k) =>
+            new THREE.Vector2(
+              x + ((u - x) * k) / n + (k ? rng.range(-0.013, 0.013) : 0),
+              z + ((v - z) * k) / n + (k ? rng.range(-0.013, 0.013) : 0),
+            ),
+        );
+      }),
+    );
+    if (!rings.length) return new THREE.Group();
+    rings.sort((a, b) => Math.abs(THREE.ShapeUtils.area(b)) - Math.abs(THREE.ShapeUtils.area(a)));
+    const shape = new THREE.Shape(rings[0]);
+    shape.holes = rings.slice(1).map((points) => new THREE.Path(points));
+    const surface = gravel();
+    surface.color.set('#ded6c7');
+    const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape).rotateX(Math.PI / 2), surface);
+    mesh.position.y = 0.012;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+  if (kind === 'stones') {
+    const spacing = step || K.DEFAULT_STONE_STEP;
+    const points = pathStones(line, spacing);
+    const stones = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(1, 1, 0.04, 9),
+      mat('#bdb5a5'),
+      points.length,
+    );
+    const rng = createRng(26);
+    points.forEach(([x, z], i) => {
+      const a = points[i - 1] ?? points[i]!,
+        b = points[i + 1] ?? points[i]!;
+      const angle = Math.atan2(b[0] - a[0], b[1] - a[1]);
+      const pose = new THREE.Matrix4().makeRotationY(angle + rng.range(-0.14, 0.14));
+      pose
+        .scale(new THREE.Vector3(w * rng.range(0.4, 0.49), 1, Math.min(w * 0.4, spacing * 0.36)))
+        .setPosition(x, 0.02, z);
+      stones.setMatrixAt(i, pose);
+      stones.setColorAt(i, new THREE.Color().setScalar(rng.range(0.8, 1.1)));
+    });
+    stones.receiveShadow = true;
+    stones.castShadow = true;
+    return stones;
+  }
+  return strip(line, width, 0.025, mat('#b7ad98'));
 }
 
 function strip(line: Vec2[], width: number, y: number, material: THREE.Material): THREE.Group {
@@ -1108,7 +1177,7 @@ export function buildYard(
   for (const r of project.planting.rainGardens)
     group.add(pick(flatShape(r.polygon, 0.016, mat('#4f5f6b')), { kind: 'rain', itemId: r.id }));
   for (const p of project.planting.paths)
-    group.add(pick(strip(p.line, p.width, 0.025, mat('#b7ad98')), { kind: 'path', itemId: p.id }));
+    group.add(pick(gardenPath(p), { kind: 'path', itemId: p.id }));
   if (site.house) group.add(buildHouse(site.house, opts.houseHeight, opts.scenery));
 
   // ---- plants ----
