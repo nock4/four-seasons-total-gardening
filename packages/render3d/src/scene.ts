@@ -1157,10 +1157,11 @@ export function buildYard(
     const hit = protos.get(key);
     if (hit) return hit;
     const model = opts.specimenIds?.get(s.id);
+    const specimenModel = model ? { ...s, id: model } : s;
     const plant = recipe
       ? gardenMesh(recipe, MONTH[season], height, spread)
       : specimen(
-          model ? { ...s, id: model } : s,
+          specimenModel,
           MONTH[season],
           height * seasonLook(s, season).height,
           spread,
@@ -1169,7 +1170,7 @@ export function buildYard(
         );
     if (plant) {
       const distant = woody
-        ? specimen(s, MONTH[season], height, spread, true, shoots)!
+        ? specimen(specimenModel, MONTH[season], height, spread, true, shoots)!
         : cutout(plant);
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
