@@ -361,6 +361,34 @@ export function buildHouse(
  float fraction=offsetX/(offsetX<0.?${Math.max(0.001, peak - Math.min(...xs)).toFixed(6)}:${Math.max(0.001, Math.max(...xs) - peak).toFixed(6)});
  float archLift=${(house.roof?.rise ?? 0.5).toFixed(4)}*(1.-fraction*fraction);`
       : 'float archLift=0.;';
+  // Adapt near-white paint to the warm daylight without changing the lights or
+  // coloured finishes. Test the albedo before mortar and eave shading, including
+  // instance colours on the shared trim mesh. Keep shadows dark and roll off
+  // the lift in full sun so the brick courses still show.
+  const whiteBrick = (finish: ReturnType<typeof houseLook>) =>
+    finish.material === 'painted-brick' &&
+    Math.min(...new THREE.Color(finish.wall).toArray()) >= 0.9;
+  function balancePaint(material: THREE.MeshStandardMaterial) {
+    const compile = material.onBeforeCompile;
+    const key = material.customProgramCacheKey();
+    material.customProgramCacheKey = () => `white-paint:${key}`;
+    material.onBeforeCompile = function (shader, renderer) {
+      compile.call(this, shader, renderer);
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+ float paintWhite = smoothstep(.86, .92, min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b)));`,
+        )
+        .replace(
+          '#include <opaque_fragment>',
+          `float lightness = dot(outgoingLight, vec3(.2126, .7152, .0722));
+ float balanced = lightness + lightness * max(0., 1. - lightness);
+ outgoingLight = mix(outgoingLight, vec3(balanced), paintWhite * .95);
+ #include <opaque_fragment>`,
+        );
+    };
+  }
   function finishMaterial(finish: ReturnType<typeof houseLook>, shadow: boolean) {
     const siding = mat(finish.wall, 0.88);
     const brick = finish.material.includes('brick');
@@ -389,6 +417,7 @@ export function buildHouse(
     };
     siding.customProgramCacheKey = () =>
       JSON.stringify([finish, shadow, house.roof, house.footprint, house.doors[0]?.at]);
+    if (whiteBrick(finish)) balancePaint(siding);
     return siding;
   }
   for (const w of house.gardenWalls ?? []) {
@@ -444,6 +473,11 @@ export function buildHouse(
   });
   const rise = roofShell(g, house, wallH);
 
+  if (whiteBrick(look)) {
+    const fascia = g.getObjectByName('fascia') as
+      THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> | undefined;
+    if (fascia) balancePaint(fascia.material);
+  }
   if (peaked || look.style === 'arched') {
     const ends = g.getObjectByName('gable-ends') as THREE.Mesh | undefined;
     if (ends) {
@@ -458,7 +492,12 @@ export function buildHouse(
       const [u, v] = fp[(i + 1) % fp.length]!;
       const edge = nearestEdge(fp, [(x + u) / 2, (z + v) / 2]);
       const d = face.depth(edge.normal);
-      if (d < 0.08) return;
+      // Box the rake: long crosswise tails read as a second roof below the soffit.
+      if (
+        d < 0.08 ||
+        (peaked && Math.abs(face.across(edge.normal)) > Math.abs(face.along(edge.normal)))
+      )
+        return;
       const count = Math.min(256, Math.floor(edge.len / spacing));
       for (let j = 0; j < count; j++) {
         const t = 0.5 + ((j - (count - 1) / 2) * spacing) / edge.len;
@@ -487,11 +526,11 @@ export function buildHouse(
       profile(
         c.at,
         w + 0.035,
-        0.24,
+        0.2,
         w * 0.75 + 0.035,
         c.bandPosition === 'base'
-          ? rise(c.at) + (house.roof?.fasciaDepth ?? 0.17) + 0.12
-          : top - 0.18,
+          ? rise(c.at) + (house.roof?.fasciaDepth ?? 0.17) + 0.1
+          : top - 0.19,
         c.bandColour,
       );
     const pots = c.pots ?? 0,
@@ -499,16 +538,23 @@ export function buildHouse(
     if (scenery)
       for (let i = 0; i < pots; i++) {
         const dx = ((i + 0.5) / pots - 0.5) * w,
-          r = Math.min(0.13, (w / pots) * 0.38);
+          r = Math.min(0.15, (w / pots) * 0.4);
         const pot = new THREE.Mesh(
-          new THREE.CylinderGeometry(r, r * 0.82, 0.38, 14),
+          new THREE.CylinderGeometry(r, r * 0.9, 0.42, 16),
           mat(c.potColour ?? '#af5032'),
         );
-        pot.position.set(c.at[0] + dx * dir[0], top + 0.23, c.at[1] + dx * dir[1]);
+        pot.position.set(c.at[0] + dx * dir[0], top + 0.27, c.at[1] + dx * dir[1]);
         pot.name = 'flue-pot';
         g.add(pot);
       }
-    profile(c.at, w + 0.12, 0.12, w * 0.75 + 0.12, top, '#655956');
+    profile(
+      c.at,
+      w + 0.12,
+      0.12,
+      w * 0.75 + 0.12,
+      top,
+      c.bandColour ? (c.colour ?? look.wall) : '#655956',
+    );
   }
   const garage = garageFront(house);
   if (garage) {
@@ -773,6 +819,7 @@ export function buildHouse(
       trim.setMatrixAt(i, matrix);
       trim.setColorAt(i, new THREE.Color(color));
     });
+    if (whiteBrick(look)) balancePaint(trim.material);
     trim.name = 'estimated-trim';
     trim.userData.picks = profiles.map(() => ({ kind: 'house', itemId: 'house' }));
     trim.receiveShadow = true;

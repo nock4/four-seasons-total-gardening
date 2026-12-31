@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { Box3 } from 'three';
+import { Box3, Color, Matrix4, type InstancedMesh } from 'three';
 import { buildHouse } from '../src/scene';
 it('builds overhung roofs with the specified slope and eave', () => {
   for (const style of ['hip', 'gable', 'low-slope', 'shed', 'flat'] as const) {
@@ -111,9 +111,79 @@ it.each(['arched', 'peaked'] as const)(
         'position',
       );
       expect(edge.count).toBe(6 * 6);
+      const trim = g.getObjectByName('estimated-trim') as InstancedMesh;
+      const matrix = new Matrix4();
+      for (let i = 0; i < trim.count; i++) {
+        trim.getMatrixAt(i, matrix);
+        // No projecting tails below the left rake.
+        expect(matrix.elements[12]).toBeGreaterThanOrEqual(-0.05);
+      }
+      const soffit = (g.getObjectByName('soffit') as import('three').Mesh).geometry.getAttribute(
+        'position',
+      );
+      for (let i = 0; i < soffit.count; i++)
+        expect(soffit.getY(i)).toBeCloseTo(3.05 - (0.5 * Math.abs(soffit.getX(i) - 6)) / 9.3, 5);
       for (let i = 0; i < roof.count; i++)
         expect(roof.getY(i)).toBeCloseTo(3.3 - (0.5 * Math.abs(roof.getX(i) - 6)) / 9.3, 5);
     }
+  },
+);
+
+it.each(['top', 'base'] as const)(
+  'seats pots on the body-coloured crown above a %s band',
+  (bandPosition) => {
+    const g = buildHouse({
+      footprint: [
+        [0, 0],
+        [15, 0],
+        [15, 8],
+        [0, 8],
+      ],
+      doors: [],
+      windows: [],
+      eaveHeight: 3,
+      roof: { style: 'flat' },
+      chimneys: [
+        {
+          at: [5, 7],
+          colour: '#fffdf8',
+          height: 1.5,
+          width: 1.4,
+          pots: 2,
+          bandColour: '#111111',
+          bandPosition,
+        },
+      ],
+    });
+    const trim = g.getObjectByName('estimated-trim') as InstancedMesh;
+    const profiles = Array.from({ length: trim.count }, (_, i) => {
+      const m = new Matrix4(),
+        color = new Color();
+      trim.getMatrixAt(i, m);
+      trim.getColorAt(i, color);
+      return {
+        color: color.getHexString(),
+        box: new Box3()
+          .setFromBufferAttribute(
+            trim.geometry.attributes.position as import('three').BufferAttribute,
+          )
+          .applyMatrix4(m),
+      };
+    });
+    const band = profiles.find((p) => p.color === '111111')!.box;
+    const cap = profiles.find((p) => p.box.max.y > 4.55)!;
+    expect(cap.color).toBe('fffdf8');
+    expect(band.max.y - band.min.y).toBeCloseTo(0.2);
+    if (bandPosition === 'top') expect(cap.box.max.y - band.max.y).toBeCloseTo(0.15);
+    else expect(band.min.y).toBeCloseTo(3.17);
+    const pots = g.getObjectsByProperty('name', 'flue-pot').map((p) => new Box3().setFromObject(p));
+    expect(pots).toHaveLength(2);
+    for (const pot of pots) {
+      expect(pot.min.y).toBeCloseTo(cap.box.max.y);
+      expect(pot.max.y - pot.min.y).toBeCloseTo(0.42);
+      expect(pot.max.x - pot.min.x).toBeCloseTo(0.3);
+    }
+    expect(Math.abs(pots[0]!.min.x - pots[1]!.min.x)).toBeCloseTo(0.7);
   },
 );
 
