@@ -1022,6 +1022,62 @@
                   },
                   "sidelight": {
                     "type": "boolean"
+                  },
+                  "fixtures": {
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "offset"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "anyOf": [
+                            {
+                              "const": "number-plate",
+                              "type": "string"
+                            },
+                            {
+                              "const": "mailbox",
+                              "type": "string"
+                            },
+                            {
+                              "const": "lantern",
+                              "type": "string"
+                            },
+                            {
+                              "const": "sconce",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "colour": {
+                          "pattern": "^#[0-9a-fA-F]{6}$",
+                          "type": "string"
+                        },
+                        "orientation": {
+                          "anyOf": [
+                            {
+                              "const": "vertical",
+                              "type": "string"
+                            },
+                            {
+                              "const": "horizontal",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "offset": {
+                          "minimum": -30,
+                          "maximum": 30,
+                          "description": "Metres from door centre, positive to the right as viewed from outside",
+                          "type": "number"
+                        }
+                      }
+                    }
                   }
                 }
               }

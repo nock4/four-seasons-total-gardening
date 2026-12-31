@@ -221,3 +221,34 @@ it('spaces flues across the street elevation even by the side wall', () => {
   expect(pots.map((p) => p.position.z)).toEqual([4, 4]);
   expect(pots[1]!.position.x - pots[0]!.position.x).toBeCloseTo(0.675);
 });
+
+it.each([true, false])(
+  'mounts a mailbox on the wall to the visitor’s right (reverse %s)',
+  (reverse) => {
+    const footprint: [number, number][] = [
+      [0, 0],
+      [12, 0],
+      [12, 8],
+      [0, 8],
+    ];
+    const g = buildHouse({
+      footprint: reverse ? footprint.reverse() : footprint,
+      doors: [
+        { id: 'entry', at: [5, 8], fixtures: [{ kind: 'mailbox', offset: 1, colour: '#123456' }] },
+      ],
+      windows: [],
+    });
+    const trim = g.getObjectByName('estimated-trim') as InstancedMesh;
+    const m = new Matrix4(),
+      color = new Color();
+    for (let i = 0; i < trim.count; i++) {
+      trim.getColorAt(i, color);
+      if (color.getHexString() !== '123456') continue;
+      trim.getMatrixAt(i, m);
+      expect(m.elements[12]).toBeCloseTo(6);
+      expect(m.elements[14] - Math.abs(m.elements[10]) / 2).toBeCloseTo(8);
+      return;
+    }
+    throw Error('No mailbox');
+  },
+);

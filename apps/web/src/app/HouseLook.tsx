@@ -248,6 +248,70 @@ export function HouseLook({ house: h }: { house: House }) {
           )}
           {paint('Wall color', look.wall, (colour) => patch({ walls: { ...h.walls, colour } }))}
           {paint('Trim', look.trim, (trimColour) => patch({ trimColour }))}
+          {h.doors.map((door, index) => {
+            const fixtures = door.fixtures ?? [];
+            const set = (next: typeof fixtures) =>
+              patch({ doors: h.doors.map((d, i) => (i === index ? { ...d, fixtures: next } : d)) });
+            return (
+              <details key={door.id}>
+                <summary>
+                  {h.doors.length > 1 ? `Door ${index + 1} fixtures` : 'Entry fixtures'}
+                </summary>
+                {fixtures.map((f, i) => {
+                  const change = (delta: Partial<typeof f>) =>
+                    set(fixtures.map((v, j) => (j === i ? { ...v, ...delta } : v)));
+                  return (
+                    <fieldset key={i}>
+                      <legend>Fixture {i + 1}</legend>
+                      {select(
+                        'Type',
+                        f.kind,
+                        ['number-plate', 'mailbox', 'lantern', 'sconce'] as const,
+                        (kind) => change({ kind }),
+                      )}
+                      {f.kind === 'number-plate' &&
+                        select(
+                          'Layout',
+                          f.orientation ?? 'vertical',
+                          ['vertical', 'horizontal'] as const,
+                          (orientation) => change({ orientation }),
+                        )}
+                      {select(
+                        'Facing the door',
+                        f.offset < 0 ? 'left' : 'right',
+                        ['left', 'right'] as const,
+                        (side) =>
+                          change({ offset: (side === 'left' ? -1 : 1) * Math.abs(f.offset) }),
+                      )}
+                      {measure('From door center', Math.abs(f.offset), 0, 30, (n) =>
+                        change({ offset: f.offset < 0 ? -n : n }),
+                      )}
+                      {paint('Color', f.colour ?? '#191919', (colour) => change({ colour }))}
+                      <button type="button" onClick={() => set(fixtures.filter((_, j) => i !== j))}>
+                        Remove fixture
+                      </button>
+                    </fieldset>
+                  );
+                })}
+                {fixtures.length < 8 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      set([
+                        ...fixtures,
+                        {
+                          kind: 'lantern',
+                          offset: (door.width ?? 0.9) / 2 + 0.4 + fixtures.length * 0.5,
+                        },
+                      ])
+                    }
+                  >
+                    Add fixture
+                  </button>
+                )}
+              </details>
+            );
+          })}
           <details>
             <summary>Windows</summary>
             {(h.windows.length ? h.windows : (autoWindows(h) as House['windows'])).map((w, i) => {

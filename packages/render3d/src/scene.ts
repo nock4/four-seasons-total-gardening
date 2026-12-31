@@ -776,6 +776,78 @@ export function buildHouse(
   for (const d of house.doors) {
     const w = d.width ?? 0.9;
     opening(d.at, w, 2.05, 0, mat(d.colour ?? '#5b3b2a'), `door:${d.id}`);
+    // Anchor to this door's wall, independent of polygon winding. Keep the
+    // whole backing plate on that wall even after shortening the footprint.
+    const edge = nearestEdge(fp, d.at);
+    const right: Vec2 = [edge.normal[1], -edge.normal[0]];
+    const sign = Math.sign(right[0] * edge.dir[0] + right[1] * edge.dir[1]);
+    for (const f of d.fixtures ?? []) {
+      const ink = f.colour ?? '#191919';
+      const vertical = f.orientation !== 'horizontal';
+      const half =
+        f.kind === 'number-plate' ? (vertical ? 0.12 : 0.28) : f.kind === 'mailbox' ? 0.23 : 0.14;
+      if (edge.len < 2 * half) continue;
+      const t = THREE.MathUtils.clamp(edge.t + sign * f.offset, half, edge.len - half);
+      const part = (
+        x: number,
+        y: number,
+        width: number,
+        height: number,
+        depth: number,
+        out: number,
+        color = ink,
+      ) => {
+        const u = t + sign * x;
+        profile(
+          [edge.a[0] + u * edge.dir[0], edge.a[1] + u * edge.dir[1]],
+          width,
+          height,
+          depth,
+          y,
+          color,
+          out,
+        );
+      };
+      if (f.kind === 'number-plate') {
+        if (vertical) part(0, 1.07, 0.24, 2.14, 0.09, 0.04, trimColour);
+        const front = vertical ? 0.12 : 0.04;
+        part(0, 1.48, vertical ? 0.18 : 0.56, vertical ? 0.56 : 0.2, 0.045, front - 0.0225);
+        // Sample digits only. Never collect or reproduce an address.
+        const text =
+          new THREE.Color(ink).getHSL({ h: 0, s: 0, l: 0 }).l > 0.55 ? '#181818' : '#fffdf4';
+        ['bc', 'abged', 'abgcd'].forEach((segments, i) => {
+          const x = vertical ? 0 : (i - 1) * 0.15,
+            y = 1.48 + (vertical ? (1 - i) * 0.17 : 0);
+          for (const bar of segments) {
+            const flat = 'agd'.includes(bar);
+            part(
+              x + (flat ? 0 : 'bc'.includes(bar) ? 0.038 : -0.038),
+              y + (flat ? (1 - 'agd'.indexOf(bar)) * 0.06 : 'bf'.includes(bar) ? 0.03 : -0.03),
+              flat ? 0.094 : 0.021,
+              flat ? 0.02 : 0.065,
+              0.01,
+              front + 0.004,
+              text,
+            );
+          }
+        });
+      } else if (f.kind === 'mailbox') {
+        part(0, 1.13, 0.42, 0.31, 0.14, 0.068);
+        part(0, 1.3, 0.46, 0.045, 0.18, 0.089);
+        part(0, 1.215, 0.3, 0.025, 0.012, 0.14, '#948d80');
+      } else if (f.kind === 'lantern') {
+        part(0, 1.78, 0.13, 0.28, 0.14, 0.065);
+        part(0, 1.78, 0.19, 0.29, 0.17, 0.19, '#fff0ce');
+        for (const side of [-1, 1]) {
+          part(side * 0.1, 1.78, 0.026, 0.3, 0.2, 0.19);
+          part(0, 1.78 + side * 0.17, 0.265, 0.055, 0.25, 0.19);
+        }
+        part(0, 2.0, 0.15, 0.05, 0.15, 0.19);
+      } else {
+        part(0, 1.8, 0.17, 0.4, 0.14, 0.068);
+        part(0, 1.8, 0.115, 0.21, 0.02, 0.145, '#fff0ce');
+      }
+    }
     if (d.sidelight) {
       const { dir } = nearestEdge(fp, d.at);
       opening(

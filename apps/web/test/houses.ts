@@ -88,11 +88,24 @@ export function sample(name: string) {
     if (name === 'mcm-peak') {
       const h = p.site.house;
       h.roof!.style = 'peaked';
-      h.doors[0] = { id: 'front-door', at: [14, 18], colour: '#ad5b2a', width: 1, sidelight: true };
+      h.chimneys![0]!.width = 1.8;
+      h.doors[0] = {
+        id: 'front-door',
+        at: [14, 18],
+        colour: '#ad5b2a',
+        width: 1,
+        sidelight: true,
+        fixtures: [
+          { kind: 'number-plate', orientation: 'vertical', offset: -1.18, colour: black },
+          { kind: 'lantern', offset: 0.87, colour: black },
+          { kind: 'mailbox', offset: 0.87, colour: black },
+          { kind: 'sconce', offset: 4.25, colour: black },
+        ],
+      };
       h.windows = [
         {
           id: 'fixed',
-          at: [12.58, 18],
+          at: [12.15, 18],
           width: 0.78,
           sill: 0.25,
           height: 1.8,
@@ -102,7 +115,7 @@ export function sample(name: string) {
         },
         {
           id: 'high-left',
-          at: [12.58, 18],
+          at: [12.15, 18],
           width: 0.78,
           sill: 2.23,
           kind: 'clerestory',

@@ -10,6 +10,26 @@ export const doorFields = {
   width: Type.Optional(NonNegMetres),
   colour,
   sidelight: Type.Optional(Type.Boolean()),
+  fixtures: Type.Optional(
+    Type.Array(
+      Obj({
+        kind: Type.Union([
+          Type.Literal('number-plate'),
+          Type.Literal('mailbox'),
+          Type.Literal('lantern'),
+          Type.Literal('sconce'),
+        ]),
+        colour,
+        orientation: choice('vertical', 'horizontal'),
+        offset: Type.Number({
+          minimum: -30,
+          maximum: 30,
+          description: 'Metres from door centre, positive to the right as viewed from outside',
+        }),
+      }),
+      { maxItems: 8 },
+    ),
+  ),
 };
 export const windowFields = {
   at: Vec2,
