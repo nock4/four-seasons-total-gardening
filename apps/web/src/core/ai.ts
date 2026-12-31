@@ -554,7 +554,7 @@ export function parseReply(
     }
     if (type === 'addUserPlant' && c.plant && typeof c.plant === 'object') {
       const plant = c.plant as Record<string, unknown>;
-      if ('photo' in plant || 'notes' in plant || 'index' in c)
+      if ('edited' in plant || 'photo' in plant || 'notes' in plant || 'index' in c)
         return void out.errors.push(`${where}: omit private details and index.`);
       plant.researchedBy = 'ai';
     }
@@ -682,6 +682,7 @@ export function diffPlans(
   const qa = before.report.totals?.quantities ?? {};
   const qb = after.report.totals?.quantities ?? {};
   const names = new Map(species.map((s) => [s.id, s.commonName]));
+  for (const plant of after.project.userPlants ?? []) names.set(plant.id, plant.commonName);
   const sp = [...new Set([...Object.keys(qa), ...Object.keys(qb)])]
     .map((id) => ({ id, name: names.get(id) ?? id, before: qa[id] ?? 0, after: qb[id] ?? 0 }))
     .filter((x) => x.before !== x.after)
@@ -782,7 +783,7 @@ export function plantBrief(name: string, place = '', p?: Project) {
           beds: p.planting.beds.map((b) => b.polygon),
         })
       : '';
-  return `Research ${JSON.stringify(name)} for a Michigan garden. ${place ? `Place it ${JSON.stringify(place)}. Plan metres [x,y] right and down, left facing the first door from outside. Use the supplied coordinates or resolve against this geometry: ${plan}. Avoid walls and paths; omit placement and ask in note if unclear.` : 'Do not place it.'}
+  return `Research ${JSON.stringify(name)} for a Michigan garden. ${place ? `Place it ${JSON.stringify(place)}. x runs left to right and y top to bottom on the plan, in metres; 'left of the door' means left as you face the door from outside. The first door is the front door. Use the supplied coordinates or resolve against this geometry: ${plan}. Avoid walls and paths; omit placement and ask in note if unclear.` : 'Do not place it.'}
 Check university extension, botanic gardens, USDA PLANTS, Michigan Flora and MOBOT. Only use a nursery as a last resort and label it nursery in publisher. Verify the taxon. Cite every trait by zero-based source index. Never guess. For unknown soil or bloom months use [], unknown colour #8a9a5b without citation. If required facts are unknown return empty commands and explain in note. Omit unknown hazards; report only sourced warnings, never a safety verdict. No personal or site details in the plant.
 Reply strict JSON only: {"note":"short summary","commands":[{"type":"addUserPlant","plant":{"id":"user:lowercase-slug","commonName":"...","scientificName":"...","kind":"shrub","height":1,"spread":1,"light":["full"],"water":["medium"],"soil":[],"bloomMonths":[],"bloomColour":"#8a9a5b","researchedBy":"ai","sources":[{"url":"https://...","publisher":"...","accessed":"YYYY-MM-DD"}],"citations":{"height":[0],"spread":[0],"light":[0],"water":[0]},"nativity":{"status":"unknown","note":"Unknown"},"hazards":[]}}]}
 Replace placeholders. Mature metres. kind flower|grass|sedge|fern|groundcover|bulb|vine|shrub|tree. light full|part|shade, water dry|medium|wet, soil sand|loam|clay. Months 1–12. Add citations for soil, bloomMonths, bloomColour, nativity and hazards when known. Nativity michigan-native|us-native|not-native|unknown. Hazard {"text":"...","sourceIndex":0}. Max 12 sources. Optional subsequent commands using the same user: id:

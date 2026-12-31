@@ -19,6 +19,25 @@ const refs = Type.Optional(
 );
 const short = Type.String({ minLength: 1, maxLength: 200 });
 export const UserPlant = Obj({
+  edited: Type.Optional(
+    Type.Array(
+      Type.Union(
+        [
+          'commonName',
+          'scientificName',
+          'kind',
+          'light',
+          'water',
+          'height',
+          'spread',
+          'soil',
+          'bloomMonths',
+          'bloomColour',
+        ].map((k) => Type.Literal(k)),
+      ),
+      { uniqueItems: true },
+    ),
+  ),
   sources: Type.Optional(
     Type.Array(
       Obj({
@@ -117,6 +136,7 @@ export function researchError(p: UserPlant): string | undefined {
       'bloomColour',
     ] as const) {
       if (
+        !p.edited?.includes(k) &&
         !c[k] &&
         !(
           (k === 'soil' && !p.soil.length) ||

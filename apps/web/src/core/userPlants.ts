@@ -231,6 +231,7 @@ export function suggestion(p: UserPlant) {
     bloomColour,
     sources: sources?.map(({ url, accessed }) => ({ url, accessed })),
     citations: citations && { ...citations, hazards: undefined, nativity: undefined },
+    edited: p.edited,
     // A range note or hazard can quote the gardener's private placement request.
     // Only send source leads, never those descriptions or source titles.
     researchedBy,
@@ -239,4 +240,38 @@ export function suggestion(p: UserPlant) {
     'https://github.com/nock4/four-seasons-total-gardening/issues/new?template=plant-suggestion.yml&labels=plant-suggestion';
   const full = base + '&record=' + encodeURIComponent(json);
   return { json, url: full.length > 1900 ? base : full, copy: full.length > 1900 };
+}
+
+/** The form never edits source records, warnings or native-range claims. */
+export function keepResearch(old: UserPlant, next: UserPlant): UserPlant {
+  if (!old.researchedBy && !old.sources) return next;
+  const citations = { ...old.citations };
+  const edited = new Set(old.edited);
+  const normalized = (v: unknown) => JSON.stringify(Array.isArray(v) ? [...v].sort() : v);
+  for (const k of [
+    'kind',
+    'commonName',
+    'scientificName',
+    'light',
+    'water',
+    'soil',
+    'height',
+    'spread',
+    'bloomColour',
+    'bloomMonths',
+  ] as const) {
+    if (normalized(old[k]) !== normalized(next[k])) {
+      delete citations[k];
+      edited.add(k);
+    }
+  }
+  return {
+    ...next,
+    ...(old.researchedBy ? { researchedBy: old.researchedBy } : {}),
+    ...(old.sources ? { sources: old.sources } : {}),
+    ...(old.hazards ? { hazards: old.hazards } : {}),
+    ...(old.nativity ? { nativity: old.nativity } : {}),
+    citations,
+    edited: [...edited],
+  };
 }

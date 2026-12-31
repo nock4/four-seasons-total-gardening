@@ -2370,6 +2370,54 @@
           "bloomColour"
         ],
         "properties": {
+          "edited": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "const": "commonName",
+                  "type": "string"
+                },
+                {
+                  "const": "scientificName",
+                  "type": "string"
+                },
+                {
+                  "const": "kind",
+                  "type": "string"
+                },
+                {
+                  "const": "light",
+                  "type": "string"
+                },
+                {
+                  "const": "water",
+                  "type": "string"
+                },
+                {
+                  "const": "height",
+                  "type": "string"
+                },
+                {
+                  "const": "spread",
+                  "type": "string"
+                },
+                {
+                  "const": "soil",
+                  "type": "string"
+                },
+                {
+                  "const": "bloomMonths",
+                  "type": "string"
+                },
+                {
+                  "const": "bloomColour",
+                  "type": "string"
+                }
+              ]
+            }
+          },
           "sources": {
             "maxItems": 12,
             "type": "array",

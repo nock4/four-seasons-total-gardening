@@ -10,6 +10,7 @@ import { MONTHS } from '../core/plants';
 import { fmtFtIn, parseLen } from '../core/units';
 import {
   draftOf,
+  keepResearch,
   emptyDraft,
   USER_KINDS,
   userPlantId,
@@ -101,8 +102,10 @@ export function AddPlantForm() {
   const unitHint = u === 'ft' ? 'e.g. 3 ft or 2 ft 6 in' : 'e.g. 0.9 m';
 
   const save = () => {
-    const height = parseLen(h, u) ?? undefined;
-    const spread = parseLen(w, u) ?? undefined;
+    const height =
+      editing && h === fmtFtIn(editing.height, u) ? editing.height : (parseLen(h, u) ?? undefined);
+    const spread =
+      editing && w === fmtFtIn(editing.spread, u) ? editing.spread : (parseLen(w, u) ?? undefined);
     const draft = {
       ...d,
       ...(height !== undefined ? { height } : {}),
@@ -116,7 +119,10 @@ export function AddPlantForm() {
       return;
     }
     const ok = editing
-      ? run([{ type: 'updateUserPlant', plant: r.plant }], `Edit ${r.plant.commonName}`)
+      ? run(
+          [{ type: 'updateUserPlant', plant: keepResearch(editing, r.plant) }],
+          `Edit ${r.plant.commonName}`,
+        )
       : run([{ type: 'addUserPlant', plant: r.plant }], `Add ${r.plant.commonName}`);
     if (!ok) return;
     close();
@@ -156,20 +162,32 @@ export function AddPlantForm() {
       >
         <h2 id="ap-title">{editing ? `Edit ${editing.commonName}` : 'Add a plant'}</h2>
         {!editing && (
-          <button type="button" class="ghost" onClick={() => setResearch(!research)}>
-            {research ? 'Enter details myself' : 'Have my AI research a plant'}
-          </button>
+          <div class="ap-choice" role="group" aria-label="Plant details">
+            {['Ask my AI', 'Enter myself'].map((label, i) => (
+              <button
+                type="button"
+                aria-pressed={research === (i === 0)}
+                onClick={() => setResearch(i === 0)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         )}
+        <label class="field">
+          Plant name
+          <input
+            placeholder="Common or Latin name"
+            value={d.commonName}
+            maxLength={80}
+            autoFocus
+            onInput={(e) => set({ commonName: e.currentTarget.value })}
+          />
+          {err('commonName')}
+        </label>
         {research && (
-          <div>
-            <label>
-              Plant name
-              <input
-                value={d.commonName}
-                onInput={(e) => setD({ ...d, commonName: e.currentTarget.value })}
-              />
-            </label>
-            <label>
+          <div class="ap-request">
+            <label class="field">
               Where? (optional)
               <input
                 placeholder="Left of my front door"
@@ -177,13 +195,22 @@ export function AddPlantForm() {
                 onInput={(e) => setPlace(e.currentTarget.value)}
               />
             </label>
-            <textarea
-              style={{ width: '100%' }}
-              rows={7}
-              readOnly
-              value={plantBrief(d.commonName, place, p)}
-            />
+            <p>
+              Ask your AI to check the plant’s needs and cite its sources.{' '}
+              {place && 'Includes your yard layout so your AI can place it.'}
+            </p>
+            <details>
+              <summary>Show the full request</summary>
+              <textarea
+                aria-label="Full request"
+                style={{ width: '100%' }}
+                rows={7}
+                readOnly
+                value={plantBrief(d.commonName, place, p)}
+              />
+            </details>
             <button
+              class="primary"
               type="button"
               disabled={!d.commonName.trim()}
               onClick={async () => {
@@ -201,20 +228,6 @@ export function AddPlantForm() {
           </div>
         )}
         <div hidden={research}>
-          <p class="muted small">
-            For this garden only. It will show as “Your entry · not reviewed”: never as a Michigan
-            native, and nobody has checked whether it is safe for people or pets.
-          </p>
-          <label class="field">
-            Common name
-            <input
-              value={d.commonName}
-              maxLength={80}
-              autoFocus
-              onInput={(e) => set({ commonName: (e.target as HTMLInputElement).value })}
-            />
-            {err('commonName')}
-          </label>
           <label class="field">
             Latin name <span class="muted">(optional)</span>
             <input

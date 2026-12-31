@@ -117,3 +117,24 @@ it('resolves a new user id in order without modifying the demo', () => {
   expect(previewCommands(project, parsed.commands, ctx)?.project.userPlants).toHaveLength(1);
   expect(project.userPlants ?? []).toHaveLength(0);
 });
+
+import { keepResearch } from '../src/core/userPlants';
+it('retains untouched evidence and rejects self-declared manual edits from AI', () => {
+  const changed = keepResearch(example, { ...example, light: ['shade'] });
+  expect(changed.edited).toEqual(['light']);
+  expect(changed.citations?.light).toBeUndefined();
+  expect(changed.citations?.height).toEqual([0]);
+  expect(changed.nativity).toEqual(example.nativity);
+  expect(check(UserPlant, changed)).toEqual([]);
+  const parsed = parseReply(
+    JSON.stringify({ note: 'test', commands: [{ type: 'addUserPlant', plant: changed }] }),
+    demo as unknown as Project,
+    {
+      ctx: contextFromPack(species, rules, styles, objects),
+      species,
+      styles,
+      objectTypes: objects,
+    },
+  );
+  expect(parsed.ok).toBe(false);
+});
