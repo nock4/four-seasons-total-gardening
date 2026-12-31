@@ -1219,6 +1219,215 @@
             "bloomColour"
           ],
           "properties": {
+            "sources": {
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "url",
+                  "accessed"
+                ],
+                "properties": {
+                  "url": {
+                    "pattern": "^https?://[^\\s]+$",
+                    "maxLength": 1500,
+                    "type": "string"
+                  },
+                  "title": {
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "accessed": {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "citations": {
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "height": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "spread": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "light": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "water": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "soil": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "bloomMonths": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "bloomColour": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "nativity": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "hazards": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "nativity": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "status",
+                "note"
+              ],
+              "properties": {
+                "status": {
+                  "anyOf": [
+                    {
+                      "const": "michigan-native",
+                      "type": "string"
+                    },
+                    {
+                      "const": "us-native",
+                      "type": "string"
+                    },
+                    {
+                      "const": "not-native",
+                      "type": "string"
+                    },
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "note": {
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "type": "string"
+                }
+              }
+            },
+            "hazards": {
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "text",
+                  "sourceIndex"
+                ],
+                "properties": {
+                  "text": {
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "sourceIndex": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "researchedBy": {
+              "anyOf": [
+                {
+                  "const": "ai",
+                  "type": "string"
+                },
+                {
+                  "const": "person",
+                  "type": "string"
+                }
+              ]
+            },
             "id": {
               "pattern": "^user:[a-z0-9][a-z0-9._-]{0,58}$",
               "description": "user: plus a lower-case slug",
@@ -1408,6 +1617,215 @@
             "bloomColour"
           ],
           "properties": {
+            "sources": {
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "url",
+                  "accessed"
+                ],
+                "properties": {
+                  "url": {
+                    "pattern": "^https?://[^\\s]+$",
+                    "maxLength": 1500,
+                    "type": "string"
+                  },
+                  "title": {
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "accessed": {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "citations": {
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "height": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "spread": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "light": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "water": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "soil": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "bloomMonths": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "bloomColour": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "nativity": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                },
+                "hazards": {
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "uniqueItems": true,
+                  "type": "array",
+                  "items": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "nativity": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "status",
+                "note"
+              ],
+              "properties": {
+                "status": {
+                  "anyOf": [
+                    {
+                      "const": "michigan-native",
+                      "type": "string"
+                    },
+                    {
+                      "const": "us-native",
+                      "type": "string"
+                    },
+                    {
+                      "const": "not-native",
+                      "type": "string"
+                    },
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "note": {
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "type": "string"
+                }
+              }
+            },
+            "hazards": {
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "text",
+                  "sourceIndex"
+                ],
+                "properties": {
+                  "text": {
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  "sourceIndex": {
+                    "minimum": 0,
+                    "maximum": 11,
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "researchedBy": {
+              "anyOf": [
+                {
+                  "const": "ai",
+                  "type": "string"
+                },
+                {
+                  "const": "person",
+                  "type": "string"
+                }
+              ]
+            },
             "id": {
               "pattern": "^user:[a-z0-9][a-z0-9._-]{0,58}$",
               "description": "user: plus a lower-case slug",

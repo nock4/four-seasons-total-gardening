@@ -17,6 +17,7 @@ export * from './project';
 export * from './species';
 export * from './pack';
 export * from './photos';
+import { UserPlant, researchError } from './userPlant';
 export * from './userPlant';
 export * from './command';
 export * from './units';
@@ -68,7 +69,22 @@ export interface SchemaError {
 
 /** Validate a value; returns [] when valid. Unknown fields are errors (closed objects). */
 export function check(schema: TSchema, value: unknown): SchemaError[] {
-  if (Value.Check(schema, value)) return [];
+  if (Value.Check(schema, value)) {
+    const v = value as { plant?: UserPlant; userPlants?: UserPlant[] };
+    const plants =
+      schema === UserPlant
+        ? [value as UserPlant]
+        : schema === Project
+          ? v.userPlants
+          : schema === Command && v.plant
+            ? [v.plant]
+            : [];
+    for (const [i, p] of (plants ?? []).entries()) {
+      const message = researchError(p);
+      if (message) return [{ path: schema === Project ? `/userPlants/${i}` : '/plant', message }];
+    }
+    return [];
+  }
   return [...Value.Errors(schema, value)].slice(0, 20).map((e) => ({
     path: e.path || '/',
     message: e.message,
