@@ -20,6 +20,51 @@ import { CARPET_MAX } from '../src/procedural';
 import { treegenPlant, treegenPresetNames } from '../src/treegen';
 import demo from '../../../apps/web/src/demo-yard.json';
 
+it('keeps gravel continuous around an island and leaves gaps between pickable steps', () => {
+  const p = structuredClone(demo) as unknown as Project;
+  p.planting.paths = [
+    {
+      id: 'loop',
+      kind: 'gravel',
+      width: 0.9,
+      line: [
+        [2, 2],
+        [6, 2],
+        [6, 6],
+        [2, 6],
+        [2, 2],
+      ],
+    },
+    {
+      id: 'steps',
+      kind: 'stones',
+      width: 0.6,
+      step: 0.6,
+      line: [
+        [2, 9],
+        [2, 10],
+        [2, 12],
+      ],
+    },
+  ];
+  const { group } = buildYard(p, species, objects, { createPlant: () => new THREE.Group() });
+  group.updateMatrixWorld();
+  const paths = group.children.filter((o) => o.userData.pick?.kind === 'path');
+  const hits = (x: number, z: number) =>
+    new THREE.Raycaster(new THREE.Vector3(x, 1, z), new THREE.Vector3(0, -1, 0)).intersectObjects(
+      paths,
+    )[0];
+  expect(paths).toHaveLength(2);
+  expect(hits(4, 4)).toBeUndefined();
+  for (const x of [2, 3, 5.9, 6]) expect(hits(x, 2)?.point.y).toBeCloseTo(0.012, 4);
+  expect(
+    (paths[0] as THREE.Mesh<THREE.ShapeGeometry, THREE.MeshStandardMaterial>).material.map,
+  ).toBeTruthy();
+  for (const z of [9, 9.6, 10.2, 10.8, 11.4, 12])
+    expect(pickInfoOf(hits(2, z)!)?.itemId).toBe('steps');
+  expect(hits(2, 9.9)).toBeUndefined();
+});
+
 describe('TreeGen adapter', () => {
   const names = treegenPresetNames();
 
