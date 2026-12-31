@@ -534,11 +534,13 @@ export function buildHouse(
         c.bandColour,
       );
     const pots = c.pots ?? 0,
-      dir = nearestEdge(fp, c.at).dir;
+      dir = face.right,
+      // The narrow crown dimension is safe even beside a side wall.
+      span = Math.abs(face.across(nearestEdge(fp, c.at).dir)) > 0.999 ? w : w * 0.75;
     if (scenery)
       for (let i = 0; i < pots; i++) {
-        const dx = ((i + 0.5) / pots - 0.5) * w,
-          r = Math.min(0.15, (w / pots) * 0.4);
+        const dx = ((i + 0.5) / pots - 0.5) * span,
+          r = Math.min(0.15, (span / pots) * 0.4);
         const pot = new THREE.Mesh(
           new THREE.CylinderGeometry(r, r * 0.9, 0.42, 16),
           mat(c.potColour ?? '#af5032'),
@@ -644,7 +646,7 @@ export function buildHouse(
   }
 
   const glassMat = new THREE.MeshStandardMaterial({
-    color: '#3d5566',
+    color: '#77797b',
     roughness: 0.2,
     metalness: 0.1,
   });
@@ -653,13 +655,14 @@ export function buildHouse(
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
       `vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
- float sky=smoothstep(-.11,.35,ray.y+.012*sin(42.*ray.x));
+ float sky=smoothstep(-.12,.18,ray.y+.012*sin(42.*ray.x));
  float fresnel=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.);
- outgoingLight=outgoingLight*.22+mix(vec3(.014,.021,.018),vec3(.064,.117,.16),sky)+.22*fresnel;
+ outgoingLight=outgoingLight*.18+mix(vec3(.082,.082,.079),vec3(.205,.235,.265),sky)+.18*fresnel;
  #include <opaque_fragment>`,
     );
   };
-  const headGap = peaked && spacing ? 0.26 : 0.16;
+  // 5 cm header, 14 cm clear wall and the exposed rafter below the soffit.
+  const headGap = 0.19 + (spacing ? 0.13 : 0);
   const opening = (
     at: Vec2,
     w: number,
@@ -688,7 +691,9 @@ export function buildHouse(
     box.rotation.y = -Math.atan2(e.dir[1], e.dir[0]);
     box.name = name;
     const shift = (x: number): Vec2 => [q[0] + x * e.dir[0], q[1] + x * e.dir[1]];
-    const out = bay ? 0.66 : 0.08;
+    const door = name.startsWith('door:');
+    const jamb = door ? 0.075 : 0.05;
+    const out = bay ? 0.66 : door ? 0.08 : 0.057;
     const lift = (x: number) => (follow ? Math.max(0.1, underside(shift(x)) - y0 - headGap) : h);
     const left = lift(-w / 2),
       right = lift(w / 2);
@@ -700,7 +705,7 @@ export function buildHouse(
       }
       pos.needsUpdate = true;
     }
-    if (name.startsWith('door:')) {
+    if (door) {
       const porch = house.step === 'porch';
       profile(
         q,
@@ -722,8 +727,8 @@ export function buildHouse(
     } else {
       // Recess shadow behind the casing keeps light trim legible on white brick.
       if (!follow && !bay && name.startsWith('window:'))
-        profile(q, w + 0.2, h + 0.18, 0.02, y0 + h / 2, '#807b72', 0.021);
-      profile(q, w + 0.2, 0.09, bay ? 0.85 : 0.21, y0, frame, bay ? 0.38 : 0.085);
+        profile(q, w + 0.12, h + 0.11, 0.02, y0 + h / 2, '#807b72', 0.021);
+      profile(q, w + 0.12, 0.055, bay ? 0.85 : 0.14, y0, frame, bay ? 0.38 : 0.06);
       if (panes === 'slider' || panes === 'grid')
         profile(q, 0.055, lift(0), 0.08, y0 + lift(0) / 2, frame, out);
       if (panes === 'stacked' || panes === 'grid')
@@ -737,15 +742,15 @@ export function buildHouse(
     }
     const head = (a: number, b: number) => {
       const slope = b > a ? (lift(b) - lift(a)) / (b - a) : 0;
-      const start = a === cross ? a : a - 0.08,
-        end = b === cross ? b : b + 0.08;
+      const start = a === cross ? a : a - jamb,
+        end = b === cross ? b : b + jamb;
       const middle = (start + end) / 2;
       profile(
         shift(middle),
         end - start,
-        0.09,
-        bay ? 0.8 : 0.16,
-        y0 + lift(a) + slope * (middle - a) + 0.04,
+        door ? 0.09 : jamb,
+        bay ? 0.8 : door ? 0.16 : 0.1,
+        y0 + lift(a) + slope * (middle - a) + (door ? 0.04 : jamb / 2),
         frame,
         bay ? 0.35 : 0.06,
       );
@@ -758,10 +763,10 @@ export function buildHouse(
     } else head(-w / 2, w / 2);
     for (const side of [-1, 1])
       profile(
-        shift((side * (w + 0.075)) / 2),
-        0.075,
+        shift((side * (w + jamb)) / 2),
+        jamb,
         lift((side * w) / 2),
-        0.125,
+        door ? 0.125 : 0.1,
         y0 + lift((side * w) / 2) / 2,
         frame,
         out,
@@ -771,6 +776,78 @@ export function buildHouse(
   for (const d of house.doors) {
     const w = d.width ?? 0.9;
     opening(d.at, w, 2.05, 0, mat(d.colour ?? '#5b3b2a'), `door:${d.id}`);
+    // Anchor to this door's wall, independent of polygon winding. Keep the
+    // whole backing plate on that wall even after shortening the footprint.
+    const edge = nearestEdge(fp, d.at);
+    const right: Vec2 = [edge.normal[1], -edge.normal[0]];
+    const sign = Math.sign(right[0] * edge.dir[0] + right[1] * edge.dir[1]);
+    for (const f of d.fixtures ?? []) {
+      const ink = f.colour ?? '#191919';
+      const vertical = f.orientation !== 'horizontal';
+      const half =
+        f.kind === 'number-plate' ? (vertical ? 0.12 : 0.28) : f.kind === 'mailbox' ? 0.23 : 0.14;
+      if (edge.len < 2 * half) continue;
+      const t = THREE.MathUtils.clamp(edge.t + sign * f.offset, half, edge.len - half);
+      const part = (
+        x: number,
+        y: number,
+        width: number,
+        height: number,
+        depth: number,
+        out: number,
+        color = ink,
+      ) => {
+        const u = t + sign * x;
+        profile(
+          [edge.a[0] + u * edge.dir[0], edge.a[1] + u * edge.dir[1]],
+          width,
+          height,
+          depth,
+          y,
+          color,
+          out,
+        );
+      };
+      if (f.kind === 'number-plate') {
+        if (vertical) part(0, 1.07, 0.24, 2.14, 0.09, 0.04, trimColour);
+        const front = vertical ? 0.12 : 0.04;
+        part(0, 1.48, vertical ? 0.18 : 0.56, vertical ? 0.56 : 0.2, 0.045, front - 0.0225);
+        // Sample digits only. Never collect or reproduce an address.
+        const text =
+          new THREE.Color(ink).getHSL({ h: 0, s: 0, l: 0 }).l > 0.55 ? '#181818' : '#fffdf4';
+        ['bc', 'abged', 'abgcd'].forEach((segments, i) => {
+          const x = vertical ? 0 : (i - 1) * 0.15,
+            y = 1.48 + (vertical ? (1 - i) * 0.17 : 0);
+          for (const bar of segments) {
+            const flat = 'agd'.includes(bar);
+            part(
+              x + (flat ? 0 : 'bc'.includes(bar) ? 0.038 : -0.038),
+              y + (flat ? (1 - 'agd'.indexOf(bar)) * 0.06 : 'bf'.includes(bar) ? 0.03 : -0.03),
+              flat ? 0.094 : 0.021,
+              flat ? 0.02 : 0.065,
+              0.01,
+              front + 0.004,
+              text,
+            );
+          }
+        });
+      } else if (f.kind === 'mailbox') {
+        part(0, 1.13, 0.42, 0.31, 0.14, 0.068);
+        part(0, 1.3, 0.46, 0.045, 0.18, 0.089);
+        part(0, 1.215, 0.3, 0.025, 0.012, 0.14, '#948d80');
+      } else if (f.kind === 'lantern') {
+        part(0, 1.78, 0.13, 0.28, 0.14, 0.065);
+        part(0, 1.78, 0.19, 0.29, 0.17, 0.19, '#fff0ce');
+        for (const side of [-1, 1]) {
+          part(side * 0.1, 1.78, 0.026, 0.3, 0.2, 0.19);
+          part(0, 1.78 + side * 0.17, 0.265, 0.055, 0.25, 0.19);
+        }
+        part(0, 2.0, 0.15, 0.05, 0.15, 0.19);
+      } else {
+        part(0, 1.8, 0.17, 0.4, 0.14, 0.068);
+        part(0, 1.8, 0.115, 0.21, 0.02, 0.145, '#fff0ce');
+      }
+    }
     if (d.sidelight) {
       const { dir } = nearestEdge(fp, d.at);
       opening(

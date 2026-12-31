@@ -202,5 +202,53 @@ it('breaks the clerestory head at an off-centre ridge', () => {
   });
   const glass = g.getObjectByName('window:high')!;
   const box = new Box3().setFromObject(glass);
-  expect(box.max.y).toBeCloseTo(3.05 - 0.26, 5);
+  expect(box.max.y).toBeCloseTo(3.05 - 0.13 - 0.14 - 0.05, 5);
 });
+
+it('spaces flues across the street elevation even by the side wall', () => {
+  const g = buildHouse({
+    footprint: [
+      [0, 0],
+      [15, 0],
+      [15, 8],
+      [0, 8],
+    ],
+    doors: [{ id: 'front', at: [6, 8] }],
+    windows: [],
+    chimneys: [{ at: [1, 4], width: 1.8, pots: 2 }],
+  });
+  const pots = g.getObjectsByProperty('name', 'flue-pot');
+  expect(pots.map((p) => p.position.z)).toEqual([4, 4]);
+  expect(pots[1]!.position.x - pots[0]!.position.x).toBeCloseTo(0.675);
+});
+
+it.each([true, false])(
+  'mounts a mailbox on the wall to the visitor’s right (reverse %s)',
+  (reverse) => {
+    const footprint: [number, number][] = [
+      [0, 0],
+      [12, 0],
+      [12, 8],
+      [0, 8],
+    ];
+    const g = buildHouse({
+      footprint: reverse ? footprint.reverse() : footprint,
+      doors: [
+        { id: 'entry', at: [5, 8], fixtures: [{ kind: 'mailbox', offset: 1, colour: '#123456' }] },
+      ],
+      windows: [],
+    });
+    const trim = g.getObjectByName('estimated-trim') as InstancedMesh;
+    const m = new Matrix4(),
+      color = new Color();
+    for (let i = 0; i < trim.count; i++) {
+      trim.getColorAt(i, color);
+      if (color.getHexString() !== '123456') continue;
+      trim.getMatrixAt(i, m);
+      expect(m.elements[12]).toBeCloseTo(6);
+      expect(m.elements[14] - Math.abs(m.elements[10]) / 2).toBeCloseTo(8);
+      return;
+    }
+    throw Error('No mailbox');
+  },
+);

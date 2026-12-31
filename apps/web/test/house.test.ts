@@ -38,6 +38,16 @@ it('rejects malformed details', () => {
     { storeys: 4 },
     { trimColour: 'url()' },
     { chimneys: [{}] },
+    { doors: [{ id: 'entry', at: [10, 10], fixtures: [{ kind: 'mailbox', offset: 31 }] }] },
+    {
+      doors: [
+        {
+          id: 'entry',
+          at: [10, 10],
+          fixtures: [{ kind: 'number-plate', offset: 1, digits: '123' }],
+        },
+      ],
+    },
     { garage: { doors: 0 } },
   ])
     expect(() => assertValid(House, { ...sample('ranch').site.house, ...bad }, 'house')).toThrow();
@@ -55,7 +65,7 @@ it('maps confidence-tagged openings from a sketch', () => {
         roof: { style: 'peaked', crown: 0.4, rise: 0.5 },
         gardenWalls: sample('mcm-arched').site.house!.gardenWalls,
         windows: [{ at: [8, 18], kind: 'picture', confidence }],
-        doors: [],
+        doors: [{ at: [15, 18], confidence, fixtures: [{ kind: 'lantern', offset: 1 }] }],
       },
       scale: { reference: 'door', metres: 2, confidence },
       hardscape: [],
@@ -68,6 +78,7 @@ it('maps confidence-tagged openings from a sketch', () => {
     value: {
       roof: { style: 'peaked', crown: 0.4, rise: 0.5 },
       gardenWalls: sample('mcm-arched').site.house!.gardenWalls,
+      doors: [{ fixtures: [{ kind: 'lantern', offset: 1 }] }],
       windows: [{ kind: 'picture', id: 'photo-window-0' }],
     },
   });
