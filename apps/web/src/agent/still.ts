@@ -1,3 +1,4 @@
+import { plantModels } from '../view3d/plantModels';
 import * as THREE from 'three';
 import { buildYard, QUALITY, updatePlants } from '@fstg/render3d';
 import { treegenPlant } from '@fstg/render3d/treegen';
@@ -55,7 +56,10 @@ export function still(p: Project, { vantage, plantAge = 'year3', month = 7 }: Pe
     scene.add(ground);
     const { backdrop, ...site } = p.site;
     void backdrop;
-    const yard = buildYard({ ...p, site, name: '', notes: [] }, species, objects, {
+    const { models, garden, specimenIds } = plantModels(p.planting, species, month, plantAge);
+    const yard = buildYard({ ...p, site, name: '', notes: [] }, models, objects, {
+      garden,
+      specimenIds,
       createPlant: treegenPlant,
       age: plantAge,
       month,

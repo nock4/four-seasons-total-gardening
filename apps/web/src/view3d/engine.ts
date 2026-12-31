@@ -1,7 +1,5 @@
-import { bulbVisible, gardenAccent, gardenBloom, gardenForm } from '../core/gardenForm';
-import type { GardenRecipe } from '@fstg/render3d';
+import { plantModels } from './plantModels';
 import { cultivatedById } from '@fstg/region-us-mi-se';
-import { cropStage } from '@fstg/schemas';
 /**
  * The 3D view: renderer, orbit + walk cameras, picking, rebuilds. Loaded lazily so the
  * plan editor never downloads three.js / TreeGen until someone opens 3D.
@@ -402,68 +400,12 @@ export class Viewer {
     await new Promise((r) => setTimeout(r, 0));
     if (seq !== this.buildSeq || this.disposed) return;
     const t0 = performance.now();
-    // Borrow native mesh recipes only inside the renderer. Keep pick IDs and physical size.
-    const models = this.opts.species.filter((s) => !cultivatedById.has(s.id));
-    const garden = new Map<string, GardenRecipe>();
-    const specimenIds = new Map<string, string>();
-    const g = p.planting;
-    const year = this.look.age === 'year2' ? 2 : this.look.age === 'year3' ? 3 : 1;
-    for (const id of new Set(
-      [...g.plants, ...g.woody, ...g.scatter, ...g.drifts, ...g.matrix].map((x) => x.speciesId),
-    )) {
-      const crop = cultivatedById.get(id);
-      if (!crop) continue;
-      const month = MONTH[this.look.season];
-      const stage = cropStage(crop, month, year);
-      if (stage === 'cleared' || stage === 'absent' || !bulbVisible(crop, month)) continue;
-      // A dormant rhubarb crown shouldn't borrow the summer lettuce rosette.
-      if (id === 'rheum-rhabarbarum' && (month <= 3 || month >= 11)) continue;
-      const shape = gardenForm(crop);
-      if (shape)
-        garden.set(id, {
-          ...gardenAccent(crop, month),
-          bean: id === 'phaseolus-coccineus',
-          spike: crop.archetype === 'spire',
-          form: shape,
-          young: stage === 'young',
-          harvest: stage === 'harvest',
-          annual: !!crop.annual,
-          evergreen: !!crop.form.evergreen,
-          bloom: shape === 'bulb' ? gardenBloom(crop, month) : crop.bloom.months.includes(month),
-        });
-      const form =
-        crop.archetype === 'spire'
-          ? 'marsh-blazing-star'
-          : crop.archetype === 'rosette-leafy'
-            ? 'wild-ginger'
-            : crop.category === 'herb'
-              ? crop.size.height < 0.5
-                ? 'pennsylvania-sedge'
-                : crop.size.height > 0.85
-                  ? 'golden-alexanders'
-                  : 'christmas-fern'
-              : crop.category === 'vegetable'
-                ? 'golden-alexanders'
-                : crop.archetype === 'flower-mound'
-                  ? 'wild-bergamot'
-                  : undefined;
-      const proxy =
-        this.opts.species.find((s) => s.id === form) ??
-        this.opts.species.find((s) => s.form.kind === crop.form.kind) ??
-        this.opts.species.find((s) => s.form.unit === crop.form.unit);
-      if (proxy && form && !shape) specimenIds.set(id, proxy.id);
-      if (proxy)
-        models.push({
-          ...proxy,
-          id,
-          form: shape ? { ...proxy.form, kind: crop.form.kind } : proxy.form,
-          size: {
-            ...crop.size,
-            heightYr3: crop.size.heightYr3 * (!shape && stage === 'young' ? 0.35 : 1),
-            height: crop.size.height * (!shape && stage === 'young' ? 0.35 : 1),
-          },
-        });
-    }
+    const { models, garden, specimenIds } = plantModels(
+      p.planting,
+      this.opts.species,
+      MONTH[this.look.season],
+      this.look.age,
+    );
     const built = buildYard(p, models, this.opts.objectTypes, {
       garden,
       specimenIds,
