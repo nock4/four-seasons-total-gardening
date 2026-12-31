@@ -202,5 +202,22 @@ it('breaks the clerestory head at an off-centre ridge', () => {
   });
   const glass = g.getObjectByName('window:high')!;
   const box = new Box3().setFromObject(glass);
-  expect(box.max.y).toBeCloseTo(3.05 - 0.26, 5);
+  expect(box.max.y).toBeCloseTo(3.05 - 0.13 - 0.14 - 0.05, 5);
+});
+
+it('spaces flues across the street elevation even by the side wall', () => {
+  const g = buildHouse({
+    footprint: [
+      [0, 0],
+      [15, 0],
+      [15, 8],
+      [0, 8],
+    ],
+    doors: [{ id: 'front', at: [6, 8] }],
+    windows: [],
+    chimneys: [{ at: [1, 4], width: 1.8, pots: 2 }],
+  });
+  const pots = g.getObjectsByProperty('name', 'flue-pot');
+  expect(pots.map((p) => p.position.z)).toEqual([4, 4]);
+  expect(pots[1]!.position.x - pots[0]!.position.x).toBeCloseTo(0.675);
 });

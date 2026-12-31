@@ -534,11 +534,13 @@ export function buildHouse(
         c.bandColour,
       );
     const pots = c.pots ?? 0,
-      dir = nearestEdge(fp, c.at).dir;
+      dir = face.right,
+      // The narrow crown dimension is safe even beside a side wall.
+      span = Math.abs(face.across(nearestEdge(fp, c.at).dir)) > 0.999 ? w : w * 0.75;
     if (scenery)
       for (let i = 0; i < pots; i++) {
-        const dx = ((i + 0.5) / pots - 0.5) * w,
-          r = Math.min(0.15, (w / pots) * 0.4);
+        const dx = ((i + 0.5) / pots - 0.5) * span,
+          r = Math.min(0.15, (span / pots) * 0.4);
         const pot = new THREE.Mesh(
           new THREE.CylinderGeometry(r, r * 0.9, 0.42, 16),
           mat(c.potColour ?? '#af5032'),
@@ -644,7 +646,7 @@ export function buildHouse(
   }
 
   const glassMat = new THREE.MeshStandardMaterial({
-    color: '#3d5566',
+    color: '#77797b',
     roughness: 0.2,
     metalness: 0.1,
   });
@@ -653,13 +655,14 @@ export function buildHouse(
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
       `vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
- float sky=smoothstep(-.11,.35,ray.y+.012*sin(42.*ray.x));
+ float sky=smoothstep(-.12,.18,ray.y+.012*sin(42.*ray.x));
  float fresnel=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.);
- outgoingLight=outgoingLight*.22+mix(vec3(.014,.021,.018),vec3(.064,.117,.16),sky)+.22*fresnel;
+ outgoingLight=outgoingLight*.18+mix(vec3(.082,.082,.079),vec3(.205,.235,.265),sky)+.18*fresnel;
  #include <opaque_fragment>`,
     );
   };
-  const headGap = peaked && spacing ? 0.26 : 0.16;
+  // 5 cm header, 14 cm clear wall and the exposed rafter below the soffit.
+  const headGap = 0.19 + (spacing ? 0.13 : 0);
   const opening = (
     at: Vec2,
     w: number,
@@ -688,7 +691,9 @@ export function buildHouse(
     box.rotation.y = -Math.atan2(e.dir[1], e.dir[0]);
     box.name = name;
     const shift = (x: number): Vec2 => [q[0] + x * e.dir[0], q[1] + x * e.dir[1]];
-    const out = bay ? 0.66 : 0.08;
+    const door = name.startsWith('door:');
+    const jamb = door ? 0.075 : 0.05;
+    const out = bay ? 0.66 : door ? 0.08 : 0.057;
     const lift = (x: number) => (follow ? Math.max(0.1, underside(shift(x)) - y0 - headGap) : h);
     const left = lift(-w / 2),
       right = lift(w / 2);
@@ -700,7 +705,7 @@ export function buildHouse(
       }
       pos.needsUpdate = true;
     }
-    if (name.startsWith('door:')) {
+    if (door) {
       const porch = house.step === 'porch';
       profile(
         q,
@@ -722,8 +727,8 @@ export function buildHouse(
     } else {
       // Recess shadow behind the casing keeps light trim legible on white brick.
       if (!follow && !bay && name.startsWith('window:'))
-        profile(q, w + 0.2, h + 0.18, 0.02, y0 + h / 2, '#807b72', 0.021);
-      profile(q, w + 0.2, 0.09, bay ? 0.85 : 0.21, y0, frame, bay ? 0.38 : 0.085);
+        profile(q, w + 0.12, h + 0.11, 0.02, y0 + h / 2, '#807b72', 0.021);
+      profile(q, w + 0.12, 0.055, bay ? 0.85 : 0.14, y0, frame, bay ? 0.38 : 0.06);
       if (panes === 'slider' || panes === 'grid')
         profile(q, 0.055, lift(0), 0.08, y0 + lift(0) / 2, frame, out);
       if (panes === 'stacked' || panes === 'grid')
@@ -737,15 +742,15 @@ export function buildHouse(
     }
     const head = (a: number, b: number) => {
       const slope = b > a ? (lift(b) - lift(a)) / (b - a) : 0;
-      const start = a === cross ? a : a - 0.08,
-        end = b === cross ? b : b + 0.08;
+      const start = a === cross ? a : a - jamb,
+        end = b === cross ? b : b + jamb;
       const middle = (start + end) / 2;
       profile(
         shift(middle),
         end - start,
-        0.09,
-        bay ? 0.8 : 0.16,
-        y0 + lift(a) + slope * (middle - a) + 0.04,
+        door ? 0.09 : jamb,
+        bay ? 0.8 : door ? 0.16 : 0.1,
+        y0 + lift(a) + slope * (middle - a) + (door ? 0.04 : jamb / 2),
         frame,
         bay ? 0.35 : 0.06,
       );
@@ -758,10 +763,10 @@ export function buildHouse(
     } else head(-w / 2, w / 2);
     for (const side of [-1, 1])
       profile(
-        shift((side * (w + 0.075)) / 2),
-        0.075,
+        shift((side * (w + jamb)) / 2),
+        jamb,
         lift((side * w) / 2),
-        0.125,
+        door ? 0.125 : 0.1,
         y0 + lift((side * w) / 2) / 2,
         frame,
         out,
