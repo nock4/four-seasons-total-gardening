@@ -62,6 +62,68 @@ describe('ranch approach', () => {
     expect(s.at[1]).toBeCloseTo(2 * s.at[0] - 6);
     expect(s.yaw).toBeCloseTo(Math.atan2(1, 2));
   });
+  const route = (line: Vec2[]) => {
+    const p = sample('ranch');
+    p.site.hardscape = [{ id: 'front-walk', kind: 'walk', polygon: rectPoly(13.5, 18, 3, 3) }];
+    p.planting.paths = [{ id: 'route', kind: 'gravel', width: 1.2, line }];
+    return p;
+  };
+  const portraitHalfAngle = Math.atan((Math.tan((31 * Math.PI) / 180) * 390) / 844);
+  it('frames the door on a phone without turning more than 35° off the S path', () => {
+    const s = start(
+      route([
+        [15, 31],
+        [12, 27],
+        [12, 25],
+        [16, 22],
+        [15, 18],
+      ]),
+    );
+    expect(s.at).toEqual([15, 31]);
+    expect(Math.abs(s.yaw)).toBeLessThan(portraitHalfAngle);
+    expect(Math.atan2(3, 4) - s.yaw).toBeCloseTo((35 * Math.PI) / 180);
+  });
+  it('moves along the path past the street tree before looking toward the entry', () => {
+    const p = route([
+      [15, 30],
+      [16.8, 30],
+      [17, 27],
+      [15, 23],
+      [15, 18],
+    ]);
+    p.site.existingTrees = [{ id: 'tree', at: [15.8, 29.85], height: 7, crownDiameter: 5 }];
+    const {
+      at: [x, z],
+      yaw,
+    } = start(p);
+    expect(Math.hypot(x - 15.8, z - 29.85)).toBeGreaterThanOrEqual(1.2);
+    expect(z).toBeGreaterThan(28);
+    expect(x).toBeCloseTo(16.8 + (30 - z) / 15);
+    expect(yaw).toBeCloseTo(Math.atan2(x - 15, z - 18));
+  });
+  it('uses the farthest bend when separate ends meet the front walk', () => {
+    const p = route([
+      [14, 20],
+      [11, 24],
+      [13, 29],
+      [17, 27],
+      [16, 20],
+    ]);
+    const s = start(p);
+    expect(s.at).toEqual([13, 29]);
+    expect(Math.abs(s.yaw - Math.atan2(-2, 11))).toBeLessThan(portraitHalfAngle);
+  });
+  it('faces the door directly when the first leg points away', () => {
+    const s = start(
+      route([
+        [15, 30],
+        [16, 31],
+        [15, 18],
+      ]),
+    );
+    expect(s.at).toEqual([15, 30]);
+    expect(s.yaw).toBeCloseTo(0);
+  });
   it('starts at the outer bend of a loop, looking back along the returning leg', () => {
     const p = sample('ranch');
     p.planting.paths = [
