@@ -66,3 +66,44 @@ From the repository root, run `pnpm install --frozen-lockfile`, then `pnpm mcp:t
 The stateless Worker accepts single POSTs up to 256 KiB, 60 commands total, 12 steps and links up to 8,192 characters. No Durable Object, database or session cookie. The [rate limit binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) counts requests by connecting IP, approximately 120 per minute per location. Clients sharing an exit IP share that limit. Try again later after HTTP 429.
 
 [Workers Free](https://developers.cloudflare.com/workers/platform/limits/) allows 100,000 requests per day and 10 ms CPU per invocation. Large gardens or many replayed steps can exceed this even within the input limits. Use a smaller garden, fewer steps or the local server instead.
+
+## Research a plant
+
+Plants → Add a plant → Have my AI research a plant, or call `get_plant_research_brief({"name":"Cotinus coggygria","place":"left of my front door"})`. Check NC State Extension and Missouri Botanical Garden (https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390). Only cite pages actually checked. Example with one source, metres and zero-based citations:
+
+```json
+{
+  "note": "Check clearance at maturity.",
+  "commands": [
+    {
+      "type": "addUserPlant",
+      "plant": {
+        "id": "user:smoketree",
+        "commonName": "Common smoketree",
+        "scientificName": "Cotinus coggygria",
+        "kind": "shrub",
+        "height": 3.65,
+        "spread": 3.65,
+        "light": ["full"],
+        "water": ["medium"],
+        "soil": [],
+        "bloomMonths": [],
+        "bloomColour": "#8a9a5b",
+        "researchedBy": "ai",
+        "sources": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "publisher": "NC State Extension",
+            "accessed": "2026-12-31"
+          }
+        ],
+        "citations": { "height": [0], "spread": [0], "light": [0], "water": [0], "nativity": [0] },
+        "nativity": { "status": "not-native", "note": "Southern Europe to China." }
+      }
+    },
+    { "type": "placePlant", "id": "smoke-1", "speciesId": "user:smoketree", "at": [12, 12] }
+  ]
+}
+```
+
+Paste into Ask AI for preview. Use the new user: id after addUserPlant in placePlant, scatter or drawDrift. The gardener checks sources and position, then applies or rejects. Undo reverses the batch. The plant is unreviewed, never counted as native. Suggesting it on GitHub is optional and public.

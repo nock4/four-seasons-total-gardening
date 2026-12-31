@@ -36,3 +36,74 @@ it('checks references, dates, links and safety in commands', () => {
       [],
     );
 });
+
+import { suggestion } from '../src/core/userPlants';
+import { parseReply, previewCommands } from '../src/core/ai';
+import { contextFromPack } from '@fstg/engine';
+import { objects, rules, species, styles } from '@fstg/region-us-mi-se';
+import type { Project } from '@fstg/schemas';
+import demo from '../src/demo-yard.json';
+it('only exports public plant fields and falls back for long URLs', () => {
+  const p = {
+    ...example,
+    site: 'private',
+    address: 'private',
+    project: 'private',
+    notes: 'private',
+    photo: 'private',
+    aerial: 'private',
+  };
+  const s = suggestion(p);
+  expect(JSON.parse(new URL(s.url).searchParams.get('record')!)).toEqual(example);
+  expect(
+    suggestion({
+      ...p,
+      sources: Array(12).fill({ ...example.sources![0], title: 'x'.repeat(200) }),
+    }).copy,
+  ).toBe(true);
+});
+it('resolves a new user id in order without modifying the demo', () => {
+  const ctx = contextFromPack(species, rules, styles, objects);
+  const project = demo as unknown as Project;
+  const proposal = {
+    note: 'Check clearance at maturity.',
+    commands: [
+      {
+        type: 'addUserPlant',
+        plant: {
+          id: 'user:smoketree',
+          commonName: 'Common smoketree',
+          scientificName: 'Cotinus coggygria',
+          kind: 'shrub',
+          height: 3.65,
+          spread: 3.65,
+          light: ['full'],
+          water: ['medium'],
+          soil: [],
+          bloomMonths: [],
+          bloomColour: '#8a9a5b',
+          researchedBy: 'ai',
+          sources: [
+            {
+              url: 'https://plants.ces.ncsu.edu/plants/cotinus-coggygria/',
+              publisher: 'NC State Extension',
+              accessed: '2026-12-31',
+            },
+          ],
+          citations: { height: [0], spread: [0], light: [0], water: [0], nativity: [0] },
+          nativity: { status: 'not-native', note: 'Southern Europe to China.' },
+        },
+      },
+      { type: 'placePlant', id: 'smoke-1', speciesId: 'user:smoketree', at: [12, 12] },
+    ],
+  };
+  const parsed = parseReply(JSON.stringify(proposal), project, {
+    ctx,
+    species,
+    styles,
+    objectTypes: objects,
+  });
+  expect(parsed.errors).toEqual([]);
+  expect(previewCommands(project, parsed.commands, ctx)?.project.userPlants).toHaveLength(1);
+  expect(project.userPlants ?? []).toHaveLength(0);
+});

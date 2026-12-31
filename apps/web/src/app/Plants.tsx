@@ -1,3 +1,4 @@
+import { Research } from './Research';
 import { Inclusion, Warnings, CropCard } from './Cultivated';
 import { cultivated, cultivatedById } from '@fstg/region-us-mi-se';
 import { WildlifeCard } from './Wildlife';
@@ -749,10 +750,16 @@ export function InfoCard() {
           {isUserSpecies(s) ? <UserPhoto id={s.id} /> : <CardPhoto key={s.id} s={s} />}
           {isUserSpecies(s) && (
             <p class="small muted user-note" data-testid="user-note">
-              You entered these details; nobody has reviewed them.
+              {!st.session?.project.userPlants?.find((u) => u.id === s.id)?.researchedBy &&
+                'You entered these details; nobody has reviewed them.'}
               {userNotes(s.id) && <> Your notes: {userNotes(s.id)}</>}
             </p>
           )}
+          {st.session?.project.userPlants
+            ?.filter((u) => u.id === s.id)
+            .map((u) => (
+              <Research key={u.id} plant={u} />
+            ))}
           <BloomStrip s={s} />
           <dl class="field-guide">
             <div>

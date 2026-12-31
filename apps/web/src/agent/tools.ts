@@ -75,8 +75,18 @@ const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && Ma
 const validMonth = (m?: number) => m === undefined || (Number.isInteger(m) && m >= 1 && m <= 12);
 const strings = { type: 'array', items: { type: 'string' } };
 import { lessons, steps, type Step } from '../core/lesson';
-import { yardBrief } from '../core/ai';
+import { plantBrief, yardBrief } from '../core/ai';
 const definitions = {
+  get_plant_research_brief: [
+    'Research one plant for preview. Example: {"name":"Cotinus coggygria","place":"left of my front door"}',
+    object(
+      {
+        name: { type: 'string', minLength: 1, maxLength: 400 },
+        place: { type: 'string', maxLength: 400 },
+      },
+      ['name'],
+    ),
+  ],
   get_yard_photo_brief: [
     'Return the yard photo request. Attach photos only in your chat. Return JSON for the gardener to paste and preview. Never apply. Example: {}',
     object(),
@@ -334,6 +344,17 @@ export function createAgent(host: Host) {
       Object.keys(input).some((k) => !Object.hasOwn(def.inputSchema.properties, k))
     )
       return invalid;
+    if (name === 'get_plant_research_brief') {
+      const { name: q, place } = input as Record<string, unknown>;
+      if (
+        typeof q !== 'string' ||
+        !q.trim() ||
+        q.length > 400 ||
+        (place !== undefined && (typeof place !== 'string' || place.length > 400))
+      )
+        return invalid;
+      return { brief: plantBrief(q, place, host.session()?.project) };
+    }
     if (name === 'get_yard_photo_brief') return { brief: yardBrief() };
     if (name === 'get_lessons') return { steps: [...steps], cards: structuredClone(lessons) };
     if (name === 'start_lesson') {

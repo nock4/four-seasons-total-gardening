@@ -1,0 +1,12 @@
+name: Suggest a plant
+description: A person reviews this public suggestion. Remove private details.
+title: Plant suggestion
+labels: [plant-suggestion]
+body:
+  - type: textarea
+    id: record
+    attributes:
+      label: Plant record
+      render: json
+    validations:
+      required: true

@@ -198,3 +198,46 @@ export function userPlantToSpecies(u: UserPlant): Species {
     review: 'unreviewed',
   } as Species;
 }
+
+export function suggestion(p: UserPlant) {
+  const {
+    id,
+    commonName,
+    scientificName,
+    kind,
+    height,
+    spread,
+    light,
+    water,
+    soil,
+    bloomMonths,
+    bloomColour,
+    sources,
+    citations,
+    nativity,
+    hazards,
+    researchedBy,
+  } = p;
+  const json = JSON.stringify({
+    id,
+    commonName,
+    scientificName,
+    kind,
+    height,
+    spread,
+    light,
+    water,
+    soil,
+    bloomMonths,
+    bloomColour,
+    sources,
+    citations,
+    nativity,
+    hazards,
+    researchedBy,
+  });
+  const base =
+    'https://github.com/nock4/four-seasons-total-gardening/issues/new?template=plant-suggestion.yml&labels=plant-suggestion';
+  const full = base + '&record=' + encodeURIComponent(json);
+  return { json, url: full.length > 1900 ? base : full, copy: full.length > 1900 };
+}

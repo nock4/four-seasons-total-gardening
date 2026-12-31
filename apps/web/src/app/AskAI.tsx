@@ -1,3 +1,4 @@
+import { Research, queueSuggestion } from './Research';
 import { ReviewButton } from './ReviewButton';
 import { NoCare } from './NoCare';
 /**
@@ -620,8 +621,14 @@ function DeltaTable({ p }: { p: AiPreview }) {
   );
 }
 
-export function unchangedPreview({ plan, diff }: AiPreview) {
-  return !plan && !diff.added.length && !diff.removed.length && !diff.changed.length;
+export function unchangedPreview({ plan, diff, commands }: AiPreview) {
+  return (
+    !commands.some((c) => c.type === 'addUserPlant') &&
+    !plan &&
+    !diff.added.length &&
+    !diff.removed.length &&
+    !diff.changed.length
+  );
 }
 
 /** What the pasted reply would change, with Apply / Reject. */
@@ -647,6 +654,8 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       aria-label="AI changes preview"
     >
       <div class={p.plan && !compact ? 'plan-scroll' : undefined}>
+        {!compact &&
+          p.commands.map((c) => c.type === 'addUserPlant' && <Research preview plant={c.plant} />)}
         {p.rhythmBed && compact ? (
           <strong>{p.note}</strong>
         ) : (
@@ -833,7 +842,12 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
               )
             ) {
               if (cur.example) act('apply');
-              toast('Applied.');
+              const added = cur.commands.find((c) => c.type === 'addUserPlant');
+              if (added?.type === 'addUserPlant') {
+                const id = added.plant.id;
+                queueSuggestion(id);
+                setState({ infoId: id });
+              } else toast('Applied.');
             }
           }}
         >
