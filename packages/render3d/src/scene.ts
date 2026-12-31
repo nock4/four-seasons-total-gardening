@@ -1,3 +1,4 @@
+import { woodchips } from './woodchips';
 import {
   eaves,
   facade,
@@ -337,20 +338,22 @@ function prism(poly: Vec2[], height: number, material: THREE.Material): THREE.Me
 
 function gardenPath({ kind, line, width, step }: GardenPath) {
   const w = width || K.DEFAULT_PATH_WIDTH;
-  if (kind === 'gravel') {
+  const chips = kind === 'mulch';
+  if (kind === 'gravel' || chips) {
+    const jitter = chips ? 0.032 : 0.013;
     // One rounded footprint, including the island inside a loop. Break up
     // the long straight banks by a few millimetres rather than adding trim.
     const rng = createRng(67);
-    const rings = bufferLine(line, w / 2).map((r) =>
+    const rings = bufferLine(line, w / 2 + (chips ? 0.018 : 0)).map((r) =>
       ringToVecs(r).flatMap(([x, z], i, pts) => {
         const [u, v] = pts[(i + 1) % pts.length]!;
-        const n = Math.ceil(Math.hypot(u - x, v - z) / 0.085);
+        const n = Math.ceil(Math.hypot(u - x, v - z) / (chips ? 0.052 : 0.085));
         return Array.from(
           { length: n },
           (_, k) =>
             new THREE.Vector2(
-              x + ((u - x) * k) / n + (k ? rng.range(-0.013, 0.013) : 0),
-              z + ((v - z) * k) / n + (k ? rng.range(-0.013, 0.013) : 0),
+              x + ((u - x) * k) / n + (k ? rng.range(-jitter, jitter) : 0),
+              z + ((v - z) * k) / n + (k ? rng.range(-jitter, jitter) : 0),
             ),
         );
       }),
@@ -359,10 +362,11 @@ function gardenPath({ kind, line, width, step }: GardenPath) {
     rings.sort((a, b) => Math.abs(THREE.ShapeUtils.area(b)) - Math.abs(THREE.ShapeUtils.area(a)));
     const shape = new THREE.Shape(rings[0]);
     shape.holes = rings.slice(1).map((points) => new THREE.Path(points));
-    const surface = gravel();
-    surface.color.set('#ded6c7');
+    const surface = chips ? woodchips() : gravel();
+    if (!chips) surface.color.set('#ded6c7');
     const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape).rotateX(Math.PI / 2), surface);
-    mesh.position.y = 0.012;
+    // ShapeGeometry UVs are plan metres, preserved as world XZ by the rotation.
+    mesh.position.y = chips ? 0.022 : 0.012;
     mesh.receiveShadow = true;
     return mesh;
   }
