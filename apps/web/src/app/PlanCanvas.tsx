@@ -16,6 +16,7 @@ import {
   pointOnSurface,
   shapeOf,
   type Shape,
+  K,
 } from '@fstg/engine';
 import type { PlacedObject } from '@fstg/schemas';
 import { bounds, dist, pointInPoly, selfIntersects, simplify, snapPoint } from '../core/geo';
@@ -1715,6 +1716,19 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         }}
       >
         <defs>
+          <pattern id="pathChips" patternUnits="userSpaceOnUse" width=".56" height=".48">
+            <rect width=".56" height=".48" fill="#775033" />
+            <g stroke-linecap="round" stroke-width=".038">
+              <path
+                stroke="#c18e60"
+                d="M.04 .09l.1 -.04 M.34 .2l-.04 -.1 M.15 .31l.08 .05 M.46 .4l.05 -.06"
+              />
+              <path
+                stroke="#492f21"
+                d="M.06 .24l.06 -.03 M.41 .13l.09 .04 M.3 .43l.04 -.09 M.2 .12l.02 .06"
+              />
+            </g>
+          </pattern>
           {hand && (
             <>
               <pattern id="matrixInk" width=".19" height=".17" patternUnits="userSpaceOnUse">
@@ -2019,6 +2033,21 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
                 <path class="bed" d={sketchPath(b.polygon, b.id, 0.04)} stroke-width={px(1.4)} />
               </g>
             ))}
+            {pl.paths.map(
+              (path) =>
+                path.kind === 'mulch' && (
+                  <polyline
+                    key={path.id}
+                    points={path.line.join(' ')}
+                    fill="none"
+                    stroke="url(#pathChips)"
+                    stroke-width={path.width || K.DEFAULT_PATH_WIDTH}
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    pointer-events="none"
+                  />
+                ),
+            )}
             {computed.matrix.map((m) => {
               const it = pl.matrix.find((x) => x.id === m.id)!;
               return (

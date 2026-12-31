@@ -65,6 +65,44 @@ it('keeps gravel continuous around an island and leaves gaps between pickable st
   expect(hits(2, 9.9)).toBeUndefined();
 });
 
+it('lays mulch as one untrimmed surface with metre UVs across bends', () => {
+  const p = structuredClone(demo) as unknown as Project;
+  p.planting.paths = [
+    {
+      id: 'chips',
+      kind: 'mulch',
+      width: 0.9,
+      line: [
+        [3, 2],
+        [4, 5],
+        [3, 7],
+        [3, 10],
+      ],
+    },
+  ];
+  const { group } = buildYard(p, species, objects, { createPlant: () => new THREE.Group() });
+  group.updateMatrixWorld();
+  const paths = group.children.filter((o) => o.userData.pick?.kind === 'path');
+  expect(paths).toHaveLength(1);
+  const path = paths[0] as THREE.Mesh<THREE.ShapeGeometry, THREE.MeshStandardMaterial>;
+  expect(path.isMesh).toBe(true);
+  expect(path.children).toHaveLength(0);
+  expect(path.geometry.groups).toHaveLength(0);
+  expect(path.material.name).toBe('woodchips');
+  expect(path.material.map?.wrapS).toBe(THREE.RepeatWrapping);
+  expect(path.material.bumpMap).toBe(path.material.map);
+  const uv = path.geometry.getAttribute('uv');
+  const position = path.geometry.getAttribute('position');
+  for (let i = 0; i < position.count; i++) {
+    const world = new THREE.Vector3()
+      .fromBufferAttribute(position, i)
+      .applyMatrix4(path.matrixWorld);
+    expect(uv.getX(i)).toBeCloseTo(world.x, 5);
+    expect(uv.getY(i)).toBeCloseTo(world.z, 5);
+    expect(world.y).toBeCloseTo(0.022, 4);
+  }
+});
+
 describe('TreeGen adapter', () => {
   const names = treegenPresetNames();
 
