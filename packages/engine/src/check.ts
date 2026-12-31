@@ -147,7 +147,7 @@ export function fitIssues(
     out.push(
       w(
         'W_WATER',
-        `${label} wants ${sp.waterLevels.join('/')} soil; this spot is ${cond.moisture}`,
+        `${label} wants ${sp.waterLevels.map((m) => (m === 'medium' ? 'average' : m)).join(' or ')} moisture; this spot is ${cond.moisture === 'medium' ? 'average' : cond.moisture}`,
       ),
     );
   if (cond.texture && sp.textures && !sp.textures.includes(cond.texture))

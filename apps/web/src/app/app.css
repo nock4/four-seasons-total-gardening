@@ -2740,13 +2740,17 @@ a.btn:hover {
   .check-pin.cluster {
     border-radius: 50%;
   }
+  .stage:has(.ai-show-plan, .ai-float) .plate-toggle {
+    display: none;
+  }
   .stage:has(.plankey) .ai-show-plan {
     left: 128px;
     transform: none;
     font-size: 14px;
     padding-inline: 8px;
   }
-  .ask-ai .ai-preview:not(:has(.plan-scroll)) {
+  /* Let long research, totals and actions scroll together in the sheet. */
+  .ask-ai .ai-preview:not(:has(.plan-scroll, .plant-research)) {
     display: flex;
     flex-direction: column;
     max-height: calc(66dvh - 94px);

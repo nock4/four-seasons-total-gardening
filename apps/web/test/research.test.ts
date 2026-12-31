@@ -61,6 +61,7 @@ it('only exports public plant fields and falls back for long URLs', () => {
     commonName: example.commonName,
   });
   expect(s.json).not.toContain('private');
+  expect(JSON.parse(s.json).hazards).toEqual([{ text: 'Safety warning', sourceIndex: 0 }]);
   expect(check(UserPlant, JSON.parse(s.json))).toEqual([]);
   expect(
     suggestion({

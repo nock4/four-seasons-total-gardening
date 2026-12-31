@@ -1115,7 +1115,9 @@ export function InfoCard() {
               usePlant(s.id);
             }}
           >
-            Use this plant
+            {isUserSpecies(s) && st.session?.report.totals?.quantities[s.id]
+              ? 'Place another'
+              : 'Use this plant'}
           </button>
         </footer>
       </div>

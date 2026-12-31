@@ -205,7 +205,7 @@ export function AskAI() {
     if (r.commands.some((c) => c.type === 'addUserPlant')) setReply('');
     // bring the preview (and its Apply / Reject) into view
     requestAnimationFrame(() =>
-      document.querySelector('.ask-ai .ai-preview')?.scrollIntoView({ block: 'nearest' }),
+      document.querySelector('.ask-ai .ai-preview')?.scrollIntoView({ block: 'start' }),
     );
   };
 
@@ -668,7 +668,8 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
   const nothing = unchangedPreview(p);
   const blocked = p.plan && auditPlan(p.plan).some((a) => !a.ok);
   const research = p.commands.some((c) => c.type === 'addUserPlant');
-  const fewer = d.species.reduce((sum, x) => sum + Math.max(0, x.before - x.after), 0);
+  const losses = research ? d.species.filter((x) => x.before > x.after) : [];
+  const fewer = losses.reduce((sum, x) => sum + x.before - x.after, 0);
   const changes = changeList(p, st.session!.project);
   return (
     <div
@@ -802,7 +803,14 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
               </p>
             )}
             {research && fewer > 0 && !d.displaced && (
-              <p class="small">The plan now calls for {fewer} fewer plants of other kinds.</p>
+              <p class="small">
+                {fewer} fewer:{' '}
+                {losses
+                  .slice(0, 3)
+                  .map((x) => `${x.name} ${x.before - x.after}`)
+                  .join(', ')}
+                {losses.length > 3 && ` and ${losses.length - 3} more kinds`}.
+              </p>
             )}
             {!p.example && !nothing && <DeltaTable p={p} />}
           </>

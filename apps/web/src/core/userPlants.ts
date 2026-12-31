@@ -217,6 +217,14 @@ export function suggestion(p: UserPlant) {
 
     researchedBy,
   } = p;
+  // Only fixed labels cross the privacy boundary. Never copy warning or publisher prose.
+  const warnings = (p.hazards ?? []).flatMap(({ text, sourceIndex }) => {
+    const url = sources?.[sourceIndex]?.url;
+    const label = /\b(dermatitis|skin irritation|skin irritant)\b/i.test(text)
+      ? 'Skin irritation warning'
+      : 'Safety warning';
+    return url ? [{ label, url, sourceIndex }] : [];
+  });
   const json = JSON.stringify({
     id,
     commonName,
@@ -230,6 +238,9 @@ export function suggestion(p: UserPlant) {
     bloomMonths,
     bloomColour,
     sources: sources?.map(({ url, accessed }) => ({ url, accessed })),
+    hazards: warnings.length
+      ? warnings.map(({ label, sourceIndex }) => ({ text: label, sourceIndex }))
+      : undefined,
     citations: citations && { ...citations, hazards: undefined, nativity: undefined },
     edited: p.edited,
     // A range note or hazard can quote the gardener's private placement request.
@@ -239,7 +250,7 @@ export function suggestion(p: UserPlant) {
   const base =
     'https://github.com/nock4/four-seasons-total-gardening/issues/new?template=plant-suggestion.yml&labels=plant-suggestion';
   const full = base + '&record=' + encodeURIComponent(json);
-  return { json, url: full.length > 1900 ? base : full, copy: full.length > 1900 };
+  return { json, warnings, url: full.length > 1900 ? base : full, copy: full.length > 1900 };
 }
 
 /** The form never edits source records, warnings or native-range claims. */

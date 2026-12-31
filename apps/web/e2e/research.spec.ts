@@ -5,6 +5,7 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   context,
 }, info) => {
   const dir = process.env.RESEARCH_SHOTS;
+  if (process.env.SMALL_PHONE) await page.setViewportSize({ width: 360, height: 740 });
   const shot = async (s: string) => {
     if (dir)
       await page.screenshot({
@@ -37,6 +38,17 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   const preview = page.locator('.ai-preview:visible');
   await expect(preview).toContainText('European smoketree in Front meadow');
   await expect(preview).not.toContainText('user:');
+  await expect(preview).toContainText('27 fewer: Little bluestem 27');
+  await expect(preview).toContainText('wants average moisture; this spot is wet');
+  if (info.project.name === 'phone') {
+    await expect(page.locator('.plate-toggle')).toBeHidden();
+    const table = preview.locator('.ai-delta');
+    await table.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(table).toBeInViewport({ ratio: 0.99 });
+    await shot('table');
+    await apply.scrollIntoViewIfNeeded();
+    await shot('actions');
+  }
   if (info.project.name === 'phone') {
     await page.getByRole('button', { name: 'Show the changes on the plan' }).click();
     await expect(page.locator('.ai-float')).toBeVisible();
@@ -45,10 +57,21 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   await apply.click();
   const card = page.locator('.infocard');
   await expect(card).toContainText('Your AI says not native');
+  await expect(card).toContainText('Place another');
+  await expect(card).toContainText('Native to Michigan?');
+  await expect(card).toContainText('Yellow');
+  await expect(card.getByText(/Sources checked 2026-12-31/)).toHaveCount(1);
   await shot('card');
   const suggest = page.getByText('Suggest this plant for everyone');
   await suggest.click();
   await page.getByText('Open GitHub form').scrollIntoViewIfNeeded();
+  await expect(card).toContainText('Skin irritation warning: NC State Extension link');
+  await expect(card).toContainText('GitHub account');
+  if (info.project.name === 'phone') {
+    const top = await page.locator('.topbar').boundingBox();
+    expect((await card.boundingBox())!.y).toBeGreaterThanOrEqual(top!.y + top!.height);
+    await expect(card.locator('header')).toBeInViewport();
+  }
   await shot('suggest');
   await expect(card).not.toContainText(/you entered|not given|user:|Where to buy/);
   await expect(card).toContainText('May, Jun, Jul');
