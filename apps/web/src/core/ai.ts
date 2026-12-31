@@ -208,7 +208,7 @@ export function speciesLines(data: AiData): string {
     .join('\n');
 }
 
-export const COMMAND_SHAPES = `{"type":"addUserPlant","plant":<only from get_plant_research_brief, with citations>}
+export const COMMAND_SHAPES = `{"type":"addUserPlant","plant":{"id":"user:smoketree","commonName":"Common smoketree","scientificName":"Cotinus coggygria","kind":"shrub","height":3.65,"spread":3.65,"light":["full"],"water":["medium"],"soil":[],"bloomMonths":[],"bloomColour":"#8a9a5b","researchedBy":"ai","sources":[{"url":"https://plants.ces.ncsu.edu/plants/cotinus-coggygria/","accessed":"2026-12-31"}],"citations":{"height":[0],"spread":[0],"light":[0],"water":[0]}}}
 {"type":"placePlant","id":"<new id>","speciesId":"<species id>","at":[x,y]}
 {"type":"drawDrift","id":"<new id>","speciesId":"<species id>","polygon":[[x,y],[x,y],[x,y],[x,y]]}
 {"type":"fillMatrix","fill":{"id":"<new id>","speciesId":"<species id>","polygon":[[x,y],[x,y],[x,y]]}}

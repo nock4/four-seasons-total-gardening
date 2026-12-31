@@ -190,7 +190,7 @@ export function AddPlantForm() {
                 await navigator.clipboard.writeText(plantBrief(d.commonName, place, p));
                 toast('Paste into your AI, then paste its reply here.');
                 close();
-                setState({ panel: 'ai' });
+                setState({ panel: 'ai', sheetOpen: true });
               }}
             >
               Copy request and open Ask AI
