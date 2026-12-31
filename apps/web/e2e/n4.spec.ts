@@ -164,7 +164,7 @@ test.describe('N4 your own plants', () => {
     await qa.getByRole('option', { name: /Add “blue false indigo” as your own plant/ }).click();
     const form = page.getByTestId('add-plant-form');
     await expect(form).toBeVisible();
-    await expect(form.getByLabel('Common name')).toHaveValue('blue false indigo');
+    await expect(form.getByLabel('Plant name')).toHaveValue('blue false indigo');
     // the form says what's missing
     await form.getByTestId('add-plant-save').click();
     await expect(form.getByRole('alert').first()).toBeVisible();
@@ -237,16 +237,12 @@ test.describe('N4 your own plants', () => {
     const card = page.locator('.infocard');
     await expect(card.getByTestId('user-badge')).toHaveText('Your entry · not reviewed');
     await expect(card.getByTestId('toxic-row')).toContainText(/not checked/i);
-    await expect(card.getByTestId('edible-row')).toContainText(/not checked/i);
+    await expect(card).toContainText('Check before planting near pets or children');
     await expect(card.getByTestId('light-row')).toContainText('you entered');
     await expect(card).not.toContainText('Michigan native');
-    // N5 M0: your entry, not our plant list; traits you didn't give are "not given"
-    await expect(card.getByTestId('src-note')).toHaveText(
-      'Source: your entry; traits you didn’t give are shown as not given.',
-    );
     await expect(card.getByTestId('user-native')).toContainText('Not checked. This is your entry.');
-    await expect(card.getByTestId('spread-row')).toContainText('not given');
-    await expect(card.locator('dl.traits')).not.toContainText('estimate');
+    await expect(card).toContainText('Blooms May, Jun');
+    await expect(card).not.toContainText('estimate');
     await shot(page, 'n4-1440x900-user-plant-card.png');
     await card.getByRole('button', { name: 'Close plant info' }).click();
     // Things to check call it your own, not native

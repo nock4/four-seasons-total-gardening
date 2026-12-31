@@ -124,3 +124,39 @@
   border-color: var(--sage-active);
   color: var(--paper-2);
 }
+
+.ap-choice {
+  display: flex;
+  background: rgba(40, 80, 50, 0.07);
+  padding: 4px;
+  border-radius: 12px;
+}
+.ap-choice button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  min-height: 44px;
+}
+.ap-choice button[aria-pressed='true'] {
+  background: #28573c;
+  color: white;
+}
+.ap-request,
+.plant-research {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.plant-research p {
+  margin: 0;
+}
+.plant-research small {
+  display: block;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.plant-research a {
+  text-decoration: underline;
+  color: #27583b;
+}

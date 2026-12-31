@@ -3,12 +3,14 @@
  * (addUserPlant, or updateUserPlant when editing), so it undoes like any other edit. The
  * plant lives in this garden's file, marked "Your entry · not reviewed".
  */
+import { plantBrief } from '../core/ai';
 import { useState } from 'preact/hooks';
 import type { LightLevel, Moisture, SoilTexture } from '@fstg/schemas';
 import { MONTHS } from '../core/plants';
 import { fmtFtIn, parseLen } from '../core/units';
 import {
   draftOf,
+  keepResearch,
   emptyDraft,
   USER_KINDS,
   userPlantId,
@@ -83,6 +85,8 @@ export function AddPlantForm() {
   const form = st.plantForm!;
   const p = st.session!.project;
   const u = st.units;
+  const [research, setResearch] = useState(false);
+  const [place, setPlace] = useState('');
   const editing = form.editId ? p.userPlants?.find((x) => x.id === form.editId) : undefined;
   const [d, setD] = useState<UserPlantDraft>(() =>
     editing ? draftOf(editing) : emptyDraft(form.name),
@@ -98,8 +102,10 @@ export function AddPlantForm() {
   const unitHint = u === 'ft' ? 'e.g. 3 ft or 2 ft 6 in' : 'e.g. 0.9 m';
 
   const save = () => {
-    const height = parseLen(h, u) ?? undefined;
-    const spread = parseLen(w, u) ?? undefined;
+    const height =
+      editing && h === fmtFtIn(editing.height, u) ? editing.height : (parseLen(h, u) ?? undefined);
+    const spread =
+      editing && w === fmtFtIn(editing.spread, u) ? editing.spread : (parseLen(w, u) ?? undefined);
     const draft = {
       ...d,
       ...(height !== undefined ? { height } : {}),
@@ -113,7 +119,10 @@ export function AddPlantForm() {
       return;
     }
     const ok = editing
-      ? run([{ type: 'updateUserPlant', plant: r.plant }], `Edit ${r.plant.commonName}`)
+      ? run(
+          [{ type: 'updateUserPlant', plant: keepResearch(editing, r.plant) }],
+          `Edit ${r.plant.commonName}`,
+        )
       : run([{ type: 'addUserPlant', plant: r.plant }], `Add ${r.plant.commonName}`);
     if (!ok) return;
     close();
@@ -147,178 +156,232 @@ export function AddPlantForm() {
         data-testid="add-plant-form"
         onSubmit={(e) => {
           e.preventDefault();
-          save();
+          if (!research) save();
         }}
         onKeyDown={(e) => e.key === 'Escape' && close()}
       >
         <h2 id="ap-title">{editing ? `Edit ${editing.commonName}` : 'Add a plant'}</h2>
-        <p class="muted small">
-          For this garden only. It will show as “Your entry · not reviewed”: never as a Michigan
-          native, and nobody has checked whether it is safe for people or pets.
-        </p>
+        {!editing && (
+          <div class="ap-choice" role="group" aria-label="Plant details">
+            {['Ask my AI', 'Enter myself'].map((label, i) => (
+              <button
+                type="button"
+                aria-pressed={research === (i === 0)}
+                onClick={() => setResearch(i === 0)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <label class="field">
-          Common name
+          Plant name
           <input
+            placeholder="Common or Latin name"
             value={d.commonName}
             maxLength={80}
             autoFocus
-            onInput={(e) => set({ commonName: (e.target as HTMLInputElement).value })}
+            onInput={(e) => set({ commonName: e.currentTarget.value })}
           />
           {err('commonName')}
         </label>
-        <label class="field">
-          Latin name <span class="muted">(optional)</span>
-          <input
-            value={d.scientificName ?? ''}
-            maxLength={120}
-            onInput={(e) => set({ scientificName: (e.target as HTMLInputElement).value })}
-          />
-        </label>
-        <fieldset class="field">
-          <legend>Kind of plant</legend>
-          <div class="ap-chips" role="group" aria-label="Kind of plant">
-            {USER_KINDS.map((k) => (
-              <button
-                key={k.id}
-                type="button"
-                class="chip"
-                aria-pressed={d.kind === k.id}
-                onClick={() => set({ kind: k.id })}
-              >
-                {k.label}
-              </button>
-            ))}
+        {research && (
+          <div class="ap-request">
+            <label class="field">
+              Where? (optional)
+              <input
+                placeholder="Left of my front door"
+                value={place}
+                onInput={(e) => setPlace(e.currentTarget.value)}
+              />
+            </label>
+            <p>
+              Ask your AI to check the plant’s needs and cite its sources.{' '}
+              {place && 'Includes your yard layout so your AI can place it.'}
+            </p>
+            <details>
+              <summary>Show the full request</summary>
+              <textarea
+                aria-label="Full request"
+                style={{ width: '100%' }}
+                rows={7}
+                readOnly
+                value={plantBrief(d.commonName, place, p)}
+              />
+            </details>
+            <button
+              class="primary"
+              type="button"
+              disabled={!d.commonName.trim()}
+              onClick={async () => {
+                await navigator.clipboard.writeText(plantBrief(d.commonName, place, p));
+                toast('Paste into your AI, then paste its reply here.');
+                close();
+                setState({ panel: 'ai', sheetOpen: true });
+              }}
+            >
+              Copy request and open Ask AI
+            </button>
+            <button type="button" onClick={close}>
+              Cancel
+            </button>
           </div>
-          {err('kind')}
-        </fieldset>
-        <div class="ap-row">
+        )}
+        <div hidden={research}>
           <label class="field">
-            Height
+            Latin name <span class="muted">(optional)</span>
             <input
-              value={h}
-              placeholder={unitHint}
-              inputMode="decimal"
-              onInput={(e) => {
-                setH((e.target as HTMLInputElement).value);
-                setErrors({});
+              value={d.scientificName ?? ''}
+              maxLength={120}
+              onInput={(e) => set({ scientificName: (e.target as HTMLInputElement).value })}
+            />
+          </label>
+          <fieldset class="field">
+            <legend>Kind of plant</legend>
+            <div class="ap-chips" role="group" aria-label="Kind of plant">
+              {USER_KINDS.map((k) => (
+                <button
+                  key={k.id}
+                  type="button"
+                  class="chip"
+                  aria-pressed={d.kind === k.id}
+                  onClick={() => set({ kind: k.id })}
+                >
+                  {k.label}
+                </button>
+              ))}
+            </div>
+            {err('kind')}
+          </fieldset>
+          <div class="ap-row">
+            <label class="field">
+              Height
+              <input
+                value={h}
+                placeholder={unitHint}
+                inputMode="decimal"
+                onInput={(e) => {
+                  setH((e.target as HTMLInputElement).value);
+                  setErrors({});
+                }}
+              />
+              {err('height')}
+            </label>
+            <label class="field">
+              Width
+              <input
+                value={w}
+                placeholder={unitHint}
+                inputMode="decimal"
+                onInput={(e) => {
+                  setW((e.target as HTMLInputElement).value);
+                  setErrors({});
+                }}
+              />
+              {err('spread')}
+            </label>
+          </div>
+          <fieldset class="field">
+            <legend>Light</legend>
+            <Chips
+              name="Light"
+              options={LIGHTS}
+              value={d.light}
+              onChange={(light) => set({ light })}
+            />
+            {err('light')}
+          </fieldset>
+          <fieldset class="field">
+            <legend>Water</legend>
+            <Chips
+              name="Water"
+              options={WATERS}
+              value={d.water}
+              onChange={(water) => set({ water })}
+            />
+            {err('water')}
+          </fieldset>
+          <fieldset class="field">
+            <legend>
+              Soil <span class="muted">(optional)</span>
+            </legend>
+            <Chips name="Soil" options={SOILS} value={d.soil} onChange={(soil) => set({ soil })} />
+          </fieldset>
+          <fieldset class="field">
+            <legend>
+              Blooms <span class="muted">(optional)</span>
+            </legend>
+            <div class="ap-months" role="group" aria-label="Bloom months">
+              {MONTHS.map((m, i) => (
+                <button
+                  key={m}
+                  type="button"
+                  class="chip"
+                  aria-pressed={d.bloomMonths.includes(i + 1)}
+                  onClick={() => set({ bloomMonths: toggle(d.bloomMonths, i + 1) })}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+            <label class="ap-colour">
+              Flower colour
+              <input
+                type="color"
+                value={d.bloomColour ?? '#8a9a5b'}
+                onInput={(e) => set({ bloomColour: (e.target as HTMLInputElement).value })}
+              />
+            </label>
+          </fieldset>
+          <label class="field">
+            Notes <span class="muted">(optional)</span>
+            <textarea
+              rows={2}
+              maxLength={1000}
+              value={d.notes ?? ''}
+              onInput={(e) => set({ notes: (e.target as HTMLTextAreaElement).value })}
+            />
+          </label>
+          <div class="field ap-photo">
+            <span>
+              Photo <span class="muted">(optional, stays on this device and in your file)</span>
+            </span>
+            {d.photo && <img src={d.photo} alt="" width={72} height={72} />}
+            <input
+              type="file"
+              accept="image/*"
+              aria-label="Photo"
+              onChange={async (e) => {
+                const f = (e.target as HTMLInputElement).files?.[0];
+                if (!f) return;
+                try {
+                  set({ photo: await shrinkPhoto(f) });
+                } catch {
+                  toast('Couldn’t read that picture.', 'error');
+                }
               }}
             />
-            {err('height')}
-          </label>
-          <label class="field">
-            Width
-            <input
-              value={w}
-              placeholder={unitHint}
-              inputMode="decimal"
-              onInput={(e) => {
-                setW((e.target as HTMLInputElement).value);
-                setErrors({});
-              }}
-            />
-            {err('spread')}
-          </label>
-        </div>
-        <fieldset class="field">
-          <legend>Light</legend>
-          <Chips
-            name="Light"
-            options={LIGHTS}
-            value={d.light}
-            onChange={(light) => set({ light })}
-          />
-          {err('light')}
-        </fieldset>
-        <fieldset class="field">
-          <legend>Water</legend>
-          <Chips
-            name="Water"
-            options={WATERS}
-            value={d.water}
-            onChange={(water) => set({ water })}
-          />
-          {err('water')}
-        </fieldset>
-        <fieldset class="field">
-          <legend>
-            Soil <span class="muted">(optional)</span>
-          </legend>
-          <Chips name="Soil" options={SOILS} value={d.soil} onChange={(soil) => set({ soil })} />
-        </fieldset>
-        <fieldset class="field">
-          <legend>
-            Blooms <span class="muted">(optional)</span>
-          </legend>
-          <div class="ap-months" role="group" aria-label="Bloom months">
-            {MONTHS.map((m, i) => (
-              <button
-                key={m}
-                type="button"
-                class="chip"
-                aria-pressed={d.bloomMonths.includes(i + 1)}
-                onClick={() => set({ bloomMonths: toggle(d.bloomMonths, i + 1) })}
-              >
-                {m}
+            {d.photo && (
+              <button type="button" class="link" onClick={() => set({ photo: undefined })}>
+                Remove photo
               </button>
-            ))}
+            )}
           </div>
-          <label class="ap-colour">
-            Flower colour
-            <input
-              type="color"
-              value={d.bloomColour ?? '#8a9a5b'}
-              onInput={(e) => set({ bloomColour: (e.target as HTMLInputElement).value })}
-            />
-          </label>
-        </fieldset>
-        <label class="field">
-          Notes <span class="muted">(optional)</span>
-          <textarea
-            rows={2}
-            maxLength={1000}
-            value={d.notes ?? ''}
-            onInput={(e) => set({ notes: (e.target as HTMLTextAreaElement).value })}
-          />
-        </label>
-        <div class="field ap-photo">
-          <span>
-            Photo <span class="muted">(optional, stays on this device and in your file)</span>
-          </span>
-          {d.photo && <img src={d.photo} alt="" width={72} height={72} />}
-          <input
-            type="file"
-            accept="image/*"
-            aria-label="Photo"
-            onChange={async (e) => {
-              const f = (e.target as HTMLInputElement).files?.[0];
-              if (!f) return;
-              try {
-                set({ photo: await shrinkPhoto(f) });
-              } catch {
-                toast('Couldn’t read that picture.', 'error');
-              }
-            }}
-          />
-          {d.photo && (
-            <button type="button" class="link" onClick={() => set({ photo: undefined })}>
-              Remove photo
+          {err('form')}
+          <div class="ap-actions">
+            {editing && (
+              <button type="button" class="danger ghost" onClick={remove}>
+                Delete
+              </button>
+            )}
+            <span class="ap-gap" />
+            <button type="button" class="ghost" onClick={close}>
+              Cancel
             </button>
-          )}
-        </div>
-        {err('form')}
-        <div class="ap-actions">
-          {editing && (
-            <button type="button" class="danger ghost" onClick={remove}>
-              Delete
+            <button type="submit" class="primary" data-testid="add-plant-save">
+              {editing ? 'Save' : 'Add plant'}
             </button>
-          )}
-          <span class="ap-gap" />
-          <button type="button" class="ghost" onClick={close}>
-            Cancel
-          </button>
-          <button type="submit" class="primary" data-testid="add-plant-save">
-            {editing ? 'Save' : 'Add plant'}
-          </button>
+          </div>
         </div>
       </form>
     </div>

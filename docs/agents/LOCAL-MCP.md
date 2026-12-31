@@ -72,3 +72,49 @@ Ask your AI to list the gardens. If yours is missing, check the folder path and 
 - Read `get_allowed_commands`. Call `make_proposal_link` with `{note,commands}` **before** writing. Open the original garden in the planner, follow the link in the same browser and review the preview. Only the gardener chooses Apply. Anyone with the link can read its note and commands. For long proposals, paste the JSON into Ask AI instead.
 - With permission, `apply_commands` takes the same input, validates up to 60 changes without editing site facts and writes `yard.proposal-1.fstg.json` (or the next free number). It returns the difference and selects the new copy. Run checks again. Open the copy in the planner to inspect it.
 - `save_as({path:"another.fstg.json"})` saves a copy. Replacing an existing garden requires explicit permission, `overwrite:true` and `confirmation:"OVERWRITE another.fstg.json"` matching the target filename. This removes any embedded photo and location. Keep a backup and require approval for file writes in your AI app.
+
+## Research a plant
+
+Plants → Add a plant → Ask my AI, or call `get_plant_research_brief({"name":"Cotinus coggygria","place":"left of my front door"})`. Check [NC State Extension](https://plants.ces.ncsu.edu/plants/cotinus-coggygria/) and Missouri Botanical Garden (https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390). Only cite pages actually checked. Example with two source leads, metres and zero-based citations:
+
+```json
+{
+  "note": "Check clearance at maturity.",
+  "commands": [
+    {
+      "type": "addUserPlant",
+      "plant": {
+        "id": "user:smoketree",
+        "commonName": "Common smoketree",
+        "scientificName": "Cotinus coggygria",
+        "kind": "shrub",
+        "height": 3.65,
+        "spread": 3.65,
+        "light": ["full"],
+        "water": ["medium"],
+        "soil": [],
+        "bloomMonths": [],
+        "bloomColour": "#8a9a5b",
+        "researchedBy": "ai",
+        "sources": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "publisher": "NC State Extension",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390",
+            "publisher": "Missouri Botanical Garden",
+            "accessed": "2026-12-31"
+          }
+        ],
+        "citations": { "height": [0], "spread": [0], "light": [0], "water": [0], "nativity": [0] },
+        "nativity": { "status": "not-native", "note": "Southern Europe to China." }
+      }
+    },
+    { "type": "placePlant", "id": "smoke-1", "speciesId": "user:smoketree", "at": [12, 12] }
+  ]
+}
+```
+
+Paste into Ask AI for preview. Use the new user: id after addUserPlant in placePlant, scatter or drawDrift. The gardener checks sources and position, then applies or rejects. Undo reverses the batch. The plant is unreviewed, never counted as native. Suggesting it on GitHub is optional and public.

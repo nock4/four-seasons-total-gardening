@@ -180,3 +180,49 @@ Use `preview_style` with `styleId`, `scope` (a bed ID or `yard` for open ground)
 ## No mowing, weeding or watering
 
 Ask about direct sun, soil texture, drainage and usual moisture first. Leave unknowns unset. If the preview is unavailable, ask again rather than assuming shade or changing the site. Use `preview_style` with `{"styleId":"prairie-garden","scope":"yard","seed":42,"noCare":true}`. The local selector uses `site.defaults` and mapped zones. `care.chosen` gives reasons and sources, `missingData` lacks reviewed evidence and `notSelected` did not win a site or layer match. Check the note for uncovered ground. The preview replaces lawn across the lot. Keep existing plants separate. Ask for approval. Water and weed as needed for the first one or two seasons; never promise a weed-free garden.
+
+## Research a plant
+
+Plants → Add a plant → Ask my AI, or call `get_plant_research_brief({"name":"Cotinus coggygria","place":"left of my front door"})`. Check [NC State Extension](https://plants.ces.ncsu.edu/plants/cotinus-coggygria/) and Missouri Botanical Garden (https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390). Only cite pages actually checked. Example with two source leads, metres and zero-based citations:
+
+```json
+{
+  "note": "Check clearance at maturity.",
+  "commands": [
+    {
+      "type": "addUserPlant",
+      "plant": {
+        "id": "user:smoketree",
+        "commonName": "Common smoketree",
+        "scientificName": "Cotinus coggygria",
+        "kind": "shrub",
+        "height": 3.65,
+        "spread": 3.65,
+        "light": ["full"],
+        "water": ["medium"],
+        "soil": [],
+        "bloomMonths": [],
+        "bloomColour": "#8a9a5b",
+        "researchedBy": "ai",
+        "sources": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "publisher": "NC State Extension",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390",
+            "publisher": "Missouri Botanical Garden",
+            "accessed": "2026-12-31"
+          }
+        ],
+        "citations": { "height": [0], "spread": [0], "light": [0], "water": [0], "nativity": [0] },
+        "nativity": { "status": "not-native", "note": "Southern Europe to China." }
+      }
+    },
+    { "type": "placePlant", "id": "smoke-1", "speciesId": "user:smoketree", "at": [12, 12] }
+  ]
+}
+```
+
+Paste into Ask AI for preview. Use the new user: id after addUserPlant in placePlant, scatter or drawDrift. The gardener checks sources and position, then applies or rejects. Undo reverses the batch. The plant is unreviewed, never counted as native. Suggesting it on GitHub is optional and public.

@@ -1,3 +1,4 @@
+import { Research } from './Research';
 import { ReviewButton } from './ReviewButton';
 import { NoCare } from './NoCare';
 /**
@@ -85,7 +86,7 @@ import type { Project } from '@fstg/schemas';
 import { locate } from '../core/edit';
 import { objectTypeById, speciesById, type AiPreview } from './store';
 
-import { fmtArea, localizeMessage } from '../core/units';
+import { fmtFtIn, fmtArea, localizeMessage } from '../core/units';
 
 const fmtMoney = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
@@ -116,7 +117,7 @@ export function loadByo(): { baseUrl: string; model: string; key: string; rememb
 
 import { PlanReview } from './PlanReview';
 import { combined, replay } from '../agent/planning';
-import { auditPlan } from '@fstg/engine';
+import { auditPlan, contains, shapeOf } from '@fstg/engine';
 import { extractJson } from '../core/ai';
 import { act } from './lessonActions';
 export function showReply(s: Session, r: ReturnType<typeof parseReply>, example = false) {
@@ -201,6 +202,7 @@ export function AskAI() {
     setState({ toast: null }); // no stale toasts over the preview
     if (!r.ok) return setState({ aiPreview: null });
     showReply(s, r);
+    if (r.commands.some((c) => c.type === 'addUserPlant')) setReply('');
     // bring the preview (and its Apply / Reject) into view
     requestAnimationFrame(() =>
       document.querySelector('.ask-ai .ai-preview')?.scrollIntoView({ block: 'nearest' }),
@@ -224,6 +226,12 @@ export function AskAI() {
     requestAnimationFrame(() => step3Ref.current?.scrollIntoView({ block: 'nearest' }));
   };
 
+  if (preview?.commands.some((c) => c.type === 'addUserPlant'))
+    return !st.sheetOpen ? null : (
+      <section class="ask-ai">
+        <PreviewSummary />
+      </section>
+    );
   if (preview?.example)
     return (
       <section class="ask-ai" aria-label="Example AI reply">
@@ -522,7 +530,21 @@ export function changeList(p: AiPreview, before: Project): { kind: Kind; text: s
     if (!loc) return id;
     if (loc.where !== 'planting') return 'part of the site';
     const it = loc.item as { speciesId?: string; typeId?: string; label?: string };
-    const sp = it.speciesId ? (speciesById.get(it.speciesId)?.commonName ?? it.speciesId) : null;
+    const custom = proj.userPlants?.find((x) => x.id === it.speciesId);
+    const point = p.commands.find((c) => c.type === 'placePlant' && c.id === id);
+    if (custom && point?.type === 'placePlant') {
+      const bed = proj.planting.beds.find((b) => contains(shapeOf(b.polygon), point.at));
+      const door = proj.site.house?.doors[0]?.at;
+      const [x, y] = point.at;
+      const distance = (m: number) => fmtFtIn(Math.abs(m), getState().units);
+      const where = door
+        ? `, ${distance(x - door[0])} to the ${x < door[0] ? 'left' : 'right'} of the front door on the plan and ${distance(y - door[1])} ${y >= door[1] ? 'below' : 'above'} it`
+        : '';
+      return `1 ${custom.commonName} ${bed ? `in ${bed.label || 'a bed'}` : 'outside the beds'}${where}`;
+    }
+    const sp =
+      custom?.commonName ??
+      (it.speciesId ? (speciesById.get(it.speciesId)?.commonName ?? 'plant') : null);
     switch (loc.collection) {
       case 'objects':
         return objectTypeById.get(it.typeId ?? '')?.name ?? 'thing';
@@ -567,7 +589,7 @@ function DeltaTable({ p }: { p: AiPreview }) {
     Math.round(c[0]) === Math.round(c[1]) ? fmtMoney(c[0]) : `${fmtMoney(c[0])}–${fmtMoney(c[1])}`;
   const rows: [string, string, string, string][] = [
     ['Plants', String(d.plants[0]), String(d.plants[1]), sign(d.plants[1] - d.plants[0])],
-    ['Cost', money(d.cost[0]), money(d.cost[1]), costDelta(d.cost)],
+    ['Cost estimate', money(d.cost[0]), money(d.cost[1]), costDelta(d.cost)],
     [
       'Planted area',
       fmtArea(d.area[0], u),
@@ -620,8 +642,14 @@ function DeltaTable({ p }: { p: AiPreview }) {
   );
 }
 
-export function unchangedPreview({ plan, diff }: AiPreview) {
-  return !plan && !diff.added.length && !diff.removed.length && !diff.changed.length;
+export function unchangedPreview({ plan, diff, commands }: AiPreview) {
+  return (
+    !commands.some((c) => c.type === 'addUserPlant') &&
+    !plan &&
+    !diff.added.length &&
+    !diff.removed.length &&
+    !diff.changed.length
+  );
 }
 
 /** What the pasted reply would change, with Apply / Reject. */
@@ -639,6 +667,8 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
   const d = p.diff;
   const nothing = unchangedPreview(p);
   const blocked = p.plan && auditPlan(p.plan).some((a) => !a.ok);
+  const research = p.commands.some((c) => c.type === 'addUserPlant');
+  const fewer = d.species.reduce((sum, x) => sum + Math.max(0, x.before - x.after), 0);
   const changes = changeList(p, st.session!.project);
   return (
     <div
@@ -647,6 +677,8 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
       aria-label="AI changes preview"
     >
       <div class={p.plan && !compact ? 'plan-scroll' : undefined}>
+        {!compact &&
+          p.commands.map((c) => c.type === 'addUserPlant' && <Research preview plant={c.plant} />)}
         {p.rhythmBed && compact ? (
           <strong>{p.note}</strong>
         ) : (
@@ -696,7 +728,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 {d.plants[0] !== d.plants[1] && ' · Spacing changes the count.'}
               </p>
             )}
-            {!p.reviewFix && !p.swapSafety && !p.example && p.note && !compact && (
+            {!p.reviewFix && !p.swapSafety && !research && !p.example && p.note && !compact && (
               <p class="ai-note">“{p.note}”</p>
             )}
             {p.stale && (
@@ -704,7 +736,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 This answer was written for an earlier version of your plan. Check it carefully.
               </p>
             )}
-            {!nothing && (
+            {!research && !nothing && (
               <p class="ai-counts small" data-testid="ai-counts">
                 {[
                   d.added.length ? `${d.added.length} added` : '',
@@ -718,7 +750,7 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                   .join(' · ')}
               </p>
             )}
-            {!nothing && !p.reviewFix && !p.swapSafety && (
+            {!research && !nothing && !p.reviewFix && !p.swapSafety && (
               <p class="ai-legend small" data-testid="ai-legend">
                 On the plan:{' '}
                 <span class="nw">
@@ -768,6 +800,9 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 {d.displaced.count} fewer groundcover {d.displaced.count === 1 ? 'plant' : 'plants'}{' '}
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
+            )}
+            {research && fewer > 0 && !d.displaced && (
+              <p class="small">The plan now calls for {fewer} fewer plants of other kinds.</p>
             )}
             {!p.example && !nothing && <DeltaTable p={p} />}
           </>
@@ -833,7 +868,12 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
               )
             ) {
               if (cur.example) act('apply');
-              toast('Applied.');
+              const added = cur.commands.find((c) => c.type === 'addUserPlant');
+              if (added?.type === 'addUserPlant') {
+                const id = added.plant.id;
+
+                setState({ infoId: id });
+              } else toast('Applied.');
             }
           }}
         >

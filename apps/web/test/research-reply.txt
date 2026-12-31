@@ -1,0 +1,74 @@
+{
+  "note": "European smoketree is non-native and hardy in USDA zones 5–8. Placed in the bed left of the front door, allowing for its mature spread without obstructing the entrance. Full sun and good drainage are important.",
+  "commands": [
+    {
+      "type": "addUserPlant",
+      "plant": {
+        "id": "user:cotinus-coggygria",
+        "commonName": "European smoketree",
+        "scientificName": "Cotinus coggygria",
+        "kind": "shrub",
+        "height": 4.572,
+        "spread": 4.572,
+        "light": ["full"],
+        "water": ["medium"],
+        "soil": ["sand", "loam", "clay"],
+        "bloomMonths": [5, 6, 7],
+        "bloomColour": "#ffff00",
+        "researchedBy": "ai",
+        "sources": [
+          {
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=c390",
+            "publisher": "Missouri Botanical Garden",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "publisher": "NC State Extension",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://plants.usda.gov/core/profile?symbol=COCO10",
+            "publisher": "USDA NRCS PLANTS Database",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://michiganflora.net/genus/Cotinus",
+            "publisher": "University of Michigan Herbarium, Michigan Flora Online",
+            "accessed": "2026-12-31"
+          }
+        ],
+        "citations": {
+          "commonName": [2],
+          "scientificName": [0, 1, 2, 3],
+          "kind": [0, 1],
+          "height": [0],
+          "spread": [0],
+          "light": [0, 1],
+          "water": [0],
+          "soil": [0, 1],
+          "bloomMonths": [0],
+          "bloomColour": [0],
+          "nativity": [0],
+          "hazards": [1]
+        },
+        "nativity": {
+          "status": "not-native",
+          "note": "Native to southern Europe and temperate Asia, extending to central China."
+        },
+        "hazards": [
+          {
+            "text": "Contact with resinous sap may cause contact dermatitis, especially in people sensitive to poison ivy.",
+            "sourceIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "placePlant",
+      "id": "user:cotinus-coggygria-01",
+      "speciesId": "user:cotinus-coggygria",
+      "at": [4.5, 27.5]
+    }
+  ]
+}

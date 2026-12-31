@@ -23,6 +23,7 @@ import { revisionOf } from '../../../apps/web/src/core/ai';
 const ctx = contextFromPack(species, rules, styles, objects, starters, cultivated);
 const data = { ctx, species, objectTypes: objects, styles, starters };
 const shared: ToolName[] = [
+  'get_plant_research_brief',
   'get_yard_photo_brief',
   'start_plan_session',
   'add_step',
@@ -157,6 +158,7 @@ export function gardenServer(folder: string) {
         });
       }
       if (
+        name === 'get_plant_research_brief' ||
         name === 'get_yard_photo_brief' ||
         name === 'list_programs' ||
         name === 'list_plants' ||
