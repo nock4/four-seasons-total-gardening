@@ -1252,10 +1252,12 @@ export function buildYard(
           spread,
           false,
           sparse ? shoots * 0.74 : shoots,
+          undefined,
+          age,
         );
     if (plant) {
       const distant = woody
-        ? specimen(specimenModel, month, height, spread, true, shoots)!
+        ? specimen(specimenModel, month, height, spread, true, shoots, undefined, age)!
         : cutout(plant);
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
@@ -1283,7 +1285,7 @@ export function buildYard(
     // Proxy woody presets may have only a single tinted canopy. Keep the
     // proxy label, but build a branching crown at the measured size.
     if (woody && choice.proxy && s.form.kind !== 'vine') {
-      const crown = farCrown(s, height, spread, season, month);
+      const crown = farCrown(s, height, spread, season, month, age);
       const mesh = crown.children[0] as THREE.Mesh;
       crown.updateMatrixWorld();
       const p: Proto = {
@@ -1364,7 +1366,7 @@ export function buildYard(
     wrap.add(raw);
     if (woody) {
       fitCrown(wrap, target, spread);
-      dressCrown(wrap, s, month, target, spread);
+      dressCrown(wrap, s, month, target, age);
     }
     wrap.name = `plant:${s.id}`;
     wrap.updateMatrixWorld(true);
@@ -1379,7 +1381,7 @@ export function buildYard(
         });
     });
     let far: THREE.Object3D | undefined;
-    if (woody) far = farCrown(s, target, spread, season, month);
+    if (woody) far = farCrown(s, target, spread, season, month, age);
     const p: Proto = {
       object: wrap,
       tris: countTriangles(wrap),
@@ -1446,7 +1448,7 @@ export function buildYard(
     ) {
       let compact = compactCrowns.get(p);
       if (!compact) {
-        compact = p.detail ? farCrown(s, p.height, p.spread, season, month) : p.far;
+        compact = p.detail ? farCrown(s, p.height, p.spread, season, month, age) : p.far;
         compactCrowns.set(p, compact);
       }
       if (!budgetOk(s, countTriangles(compact))) return;
@@ -2264,7 +2266,14 @@ function fitCrown(g: THREE.Group, height: number, spread: number) {
 }
 
 /** One draw per distant plant. Branch tips describe an oval even after leaf drop. */
-function farCrown(s: Species, height: number, spread: number, season: Season, month: number) {
+function farCrown(
+  s: Species,
+  height: number,
+  spread: number,
+  season: Season,
+  month: number,
+  age: Age,
+) {
   const { bare, tint } = seasonLook(s, season, month);
   const tree = s.form.kind === 'tree';
   const vertices: number[] = [],
@@ -2290,6 +2299,7 @@ function farCrown(s: Species, height: number, spread: number, season: Season, mo
       wood,
     );
   };
+  const tips: THREE.Vector3[] = [];
   if (tree) limb(new THREE.Vector3(), new THREE.Vector3(0, 0.91, 0), 0.023);
   for (let i = 0; i < 20; i++) {
     const angle = i * 2.4,
@@ -2302,6 +2312,7 @@ function farCrown(s: Species, height: number, spread: number, season: Season, mo
     elbow.y += tree ? -0.04 : 0.08;
     limb(start, elbow, 0.012);
     limb(elbow, end, 0.007);
+    tips.push(end);
     if (!bare) {
       const leaf = new THREE.Color(tint).multiplyScalar(0.72 + 0.36 * u);
       append(
@@ -2321,7 +2332,7 @@ function farCrown(s: Species, height: number, spread: number, season: Season, mo
   g.name = 'far';
   g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })));
   fitCrown(g, height, spread);
-  dressCrown(g, s, month, height, spread, true);
+  dressCrown(g, s, month, height, age, tips);
   return g;
 }
 
