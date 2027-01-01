@@ -1,0 +1,22 @@
+{
+  "id": "american-witch-hazel",
+  "taxa": [{ "id": 51970, "name": "Hamamelis virginiana" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=51970&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:45:09.316Z",
+      "counts": [6, 0, 3, 0, 1, 0, 0, 1, 8, 62, 35, 2],
+      "n": 118,
+      "months": [10, 11]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=51970&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:45:10.742Z",
+      "counts": [3, 0, 0, 0, 0, 8, 17, 15, 7, 10, 0, 2],
+      "n": 62,
+      "months": [6, 7, 8, 9, 10]
+    }
+  }
+}

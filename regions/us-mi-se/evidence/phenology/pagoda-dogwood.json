@@ -1,0 +1,22 @@
+{
+  "id": "pagoda-dogwood",
+  "taxa": [{ "id": 54775, "name": "Cornus alternifolia" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=54775&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:42:00.545Z",
+      "counts": [0, 0, 0, 0, 12, 13, 0, 0, 0, 0, 0, 0],
+      "n": 25,
+      "months": [5, 6]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=54775&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:42:02.607Z",
+      "counts": [0, 0, 0, 0, 0, 3, 20, 28, 3, 0, 0, 0],
+      "n": 54,
+      "months": [7, 8]
+    }
+  }
+}

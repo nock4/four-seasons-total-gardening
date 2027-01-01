@@ -1,0 +1,22 @@
+{
+  "id": "common-milkweed",
+  "taxa": [{ "id": 47911, "name": "Asclepias syriaca" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=47911&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:46:10.826Z",
+      "counts": [0, 0, 0, 1, 0, 106, 151, 24, 1, 1, 0, 0],
+      "n": 284,
+      "months": [6, 7]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=47911&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:46:12.821Z",
+      "counts": [4, 2, 4, 1, 2, 1, 21, 63, 104, 85, 24, 3],
+      "n": 314,
+      "months": [8, 9, 10]
+    }
+  }
+}

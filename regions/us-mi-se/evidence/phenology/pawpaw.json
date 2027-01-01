@@ -1,0 +1,22 @@
+{
+  "id": "pawpaw",
+  "taxa": [{ "id": 50897, "name": "Asimina triloba" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=50897&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:42:04.548Z",
+      "counts": [0, 0, 0, 25, 160, 3, 0, 0, 0, 0, 0, 0],
+      "n": 188,
+      "months": [4, 5]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=50897&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:42:06.577Z",
+      "counts": [0, 0, 0, 1, 2, 6, 17, 32, 25, 10, 0, 0],
+      "n": 93,
+      "months": [7, 8, 9, 10]
+    }
+  }
+}

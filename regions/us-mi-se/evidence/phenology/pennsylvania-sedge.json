@@ -1,0 +1,38 @@
+{
+  "id": "pennsylvania-sedge",
+  "taxa": [{ "id": 127326, "name": "Carex pensylvanica" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=127326&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:06.635Z",
+      "counts": [0, 0, 1, 10, 2, 0, 0, 0, 0, 0, 0, 0],
+      "n": 13,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=127326&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:08.699Z",
+      "counts": [0, 0, 11, 129, 56, 0, 0, 0, 0, 0, 0, 0],
+      "n": 196,
+      "months": [4, 5]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=127326&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:10.629Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=127326&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:12.706Z",
+      "counts": [0, 0, 0, 1, 15, 11, 0, 0, 0, 0, 0, 0],
+      "n": 27,
+      "months": [5, 6]
+    }
+  }
+}

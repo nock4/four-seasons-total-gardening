@@ -1,0 +1,30 @@
+{
+  "id": "american-hazelnut",
+  "taxa": [{ "id": 54770, "name": "Corylus americana" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=54770&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:39:48.422Z",
+      "counts": [0, 0, 9, 3, 0, 0, 0, 0, 1, 0, 0, 0],
+      "n": 13,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=54770&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:39:50.475Z",
+      "counts": [1, 15, 118, 53, 8, 1, 4, 1, 1, 0, 0, 1],
+      "n": 203,
+      "months": [3, 4]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=54770&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:39:52.433Z",
+      "counts": [1, 3, 0, 0, 0, 1, 12, 4, 1, 0, 0, 0],
+      "n": 22,
+      "months": [2, 7, 8]
+    }
+  }
+}

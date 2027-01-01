@@ -301,6 +301,20 @@ datasets:
     status: use
     exclude: third-party text, images and datasets; only our compiled facts
     credit: FSTG plant review (2026-12-31), individual references in evidence.
+  # CC0 covers our compiled facts only, not underlying mixed-licence sightings.
+  - id: fstg-inat-phenology
+    title: FSTG Michigan phenology review
+    publisher: FSTG
+    version: iNaturalist API v1 month_of_year
+    access: api-facet
+    url: https://api.inaturalist.org/v1/observations/histogram
+    license: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+    fields: [bloom.months, fruit.months]
+    geography: Michigan; Great Lakes for comparison only
+    status: use
+    exclude: individual observations, locations, media, third-party text
+    credit: FSTG summary of iNaturalist community annotations. Queries and dates in phenology evidence.
   # Plant photos (images only; never used for trait values).
   - id: inaturalist-photos
     title: iNaturalist observation photos (research grade, CC0 / CC BY only)

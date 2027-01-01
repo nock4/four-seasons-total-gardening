@@ -1,0 +1,38 @@
+{
+  "id": "rough-blazing-star",
+  "taxa": [{ "id": 130380, "name": "Liatris aspera" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=130380&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:46.653Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 8, 2, 0, 0, 0],
+      "n": 10,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=130380&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:48.779Z",
+      "counts": [2, 0, 0, 0, 0, 0, 21, 296, 167, 3, 1, 0],
+      "n": 490,
+      "months": [8, 9]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=130380&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:50.690Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0],
+      "n": 3,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=130380&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:43:52.711Z",
+      "counts": [2, 1, 1, 1, 0, 0, 1, 12, 41, 17, 1, 0],
+      "n": 77,
+      "months": [8, 9, 10]
+    }
+  }
+}

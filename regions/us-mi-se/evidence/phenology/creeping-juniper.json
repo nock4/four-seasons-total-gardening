@@ -1,0 +1,38 @@
+{
+  "id": "creeping-juniper",
+  "taxa": [{ "id": 47573, "name": "Juniperus horizontalis" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=47573&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:40:32.486Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=47573&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:40:34.543Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=47573&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:40:36.463Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=47573&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:40:38.470Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    }
+  }
+}

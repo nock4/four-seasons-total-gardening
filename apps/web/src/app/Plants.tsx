@@ -769,6 +769,7 @@ export function InfoCard() {
             <>
               {' '}
               <BloomStrip s={s} />
+              <MichiganBloom id={s.id} />
               <dl class="field-guide">
                 <div>
                   <dt>Light</dt>
@@ -1158,6 +1159,34 @@ const FULL_MONTHS = [
   'November',
   'December',
 ];
+
+const sightings = import.meta.glob<{
+  michigan: { months: number[]; n: number; url: string; retrieved: string };
+}>('../../../../regions/us-mi-se/evidence/phenology/*.json', { eager: true, import: 'flowering' });
+
+function MichiganBloom({ id }: { id: string }) {
+  const sample = sightings[`../../../../regions/us-mi-se/evidence/phenology/${id}.json`]?.michigan;
+  if (!sample?.months.length) return null;
+  const { months, n, url, retrieved } = sample;
+  const names = months.map((m) => MONTHS[m - 1]);
+  const range =
+    months.length > 1 && months.every((m, i) => m === months[0]! + i)
+      ? `${names[0]}–${names.at(-1)}`
+      : names.join(', ');
+  return (
+    <p class="small muted">
+      Seen flowering in Michigan: {range} (n={n}) ·{' '}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={`Research-grade sightings, checked ${retrieved.slice(0, 10)}`}
+      >
+        iNaturalist
+      </a>
+    </p>
+  );
+}
 
 export function BloomStrip({ s }: { s: Species }) {
   const names = s.bloom.months.map((m) => FULL_MONTHS[m - 1]).join(', ');
