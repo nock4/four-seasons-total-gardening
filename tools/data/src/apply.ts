@@ -164,6 +164,18 @@ export function mapClaim(c: EvidenceClaim): Mapping {
         ? { path: c.field, value, mapped: `${String(v)} → ${value} (display swatch)` }
         : { skip: 'expected a named flower colour from the swatch table' };
     }
+    case 'soil.textures':
+      if (v !== 'clay' || !Array.isArray(c.packValue) || c.packValue.includes(v))
+        return { skip: 'expected an additional clay tolerance' };
+      return { path: c.field, value: [...c.packValue, v] };
+    case 'appearance.winterColour':
+      return v === 'light copper'
+        ? { path: c.field, value: '#bc875d', mapped: 'light copper display swatch' }
+        : { skip: 'unknown winter swatch' };
+    case 'render.summerColour':
+      return v === 'medium green'
+        ? { path: c.field, value: '#699438', mapped: 'medium green display swatch' }
+        : { skip: 'unknown summer swatch' };
     case 'soil.ph': {
       if (!Array.isArray(v) || v.length !== 2) return { skip: 'pH is not a [min, max] pair' };
       const [a, b] = v.map(Number) as [number, number];
