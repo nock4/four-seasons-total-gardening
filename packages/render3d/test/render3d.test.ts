@@ -460,6 +460,7 @@ describe('3D layer (pass 1C)', () => {
         roots.push(root);
         sizes.push(new THREE.Vector3().setFromMatrixScale(m).x);
       });
+      expect(Math.min(...sizes)).toBeGreaterThan(1.18);
       expect(Math.max(...sizes) - Math.min(...sizes)).toBeGreaterThan(0.25);
       // Each mature skirt should meet at least one neighbour.
       for (const root of roots)

@@ -21,6 +21,25 @@ it('keeps a fine July fountain below the late summer seed heads and budgets Low 
     expect(model.geometry.boundingBox!.max.y).toBeCloseTo(month === 7 ? 0.55 : 1);
   }
 });
+it('retains a low, straw-buff skirt in January', () => {
+  const g = specimen(by('prairie-dropseed'), 1, 0.9144, 0.762)!.geometry;
+  const p = g.getAttribute('position'),
+    color = g.getAttribute('color');
+  let low = 0,
+    red = 0,
+    green = 0,
+    blue = 0;
+  for (let i = 0; i < p.count; i++) {
+    if (!g.getAttribute('thin').getX(i)) continue;
+    if (p.getY(i) < 0.18 && Math.hypot(p.getX(i), p.getZ(i)) > 0.3) low++;
+    red += color.getX(i);
+    green += color.getY(i);
+    blue += color.getZ(i);
+  }
+  expect(low / p.count).toBeGreaterThan(0.025);
+  expect(green / red).toBeGreaterThan(0.66);
+  expect(blue).toBeLessThan(green);
+});
 it('opens the dropseed panicles above the skirt, then loses height, blades and heads in winter', () => {
   const sample = (month: number) => {
     const g = specimen(by('prairie-dropseed'), month, 0.9144, 0.762)!.geometry;
