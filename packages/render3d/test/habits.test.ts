@@ -14,7 +14,9 @@ it.each(Object.entries(cards))(
       const box = mesh.geometry.boundingBox!;
       expect(box.min.y).toBeCloseTo(0);
       expect(box.max.y).toBeLessThanOrEqual(s.size.height + 0.0001);
-      expect(box.max.y).toBeGreaterThan(s.size.height * 0.45);
+      // Evergreen Christmas fern holds its fronds against the ground in winter.
+      const resting = s.id === 'christmas-fern' && (month === 12 || month <= 3);
+      expect(box.max.y).toBeGreaterThan(s.size.height * (resting ? 0.25 : 0.45));
       const size = box.getSize(new T.Vector3());
       expect(size.x).toBeCloseTo(s.size.spread);
       expect(size.z).toBeCloseTo(s.size.spread);

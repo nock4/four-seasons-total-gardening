@@ -1,5 +1,5 @@
 import { fruitColour } from './crownDetail';
-import { hasUnderstory, understory } from './understory';
+import { hasUnderstory, lodgedHeight, understory } from './understory';
 import { meadowPreview } from './preview';
 import * as T from 'three';
 import { createRng, hashString } from '@fstg/engine';
@@ -180,7 +180,8 @@ export function specimen(
     tri(centre, prev, base, c);
   }
   const collapsed = s.id === 'wild-geranium' && state.standing;
-  if ((state.litter && s.id !== 'bluejoint' && s.id !== 'canada-wildrye') || collapsed) {
+  const lodged = state.litter ? lodgedHeight(s.id, w) : 0;
+  if ((state.litter && !lodged && s.id !== 'bluejoint' && s.id !== 'canada-wildrye') || collapsed) {
     // Low crossed fragments, never a summer flower model squashed upright.
     for (let i = 0; i < countFor(collapsed ? 8 : 18); i++)
       blade(
@@ -192,7 +193,12 @@ export function specimen(
         shade(leaf, rand(0.65, 1.24)),
       );
   } else if (native) {
-    fraction = understory(s, month, state, h, w, shoots, { strip, stem, rand, tri });
+    fraction = understory(s, month, state, Math.max(h, lodged), w, shoots, {
+      strip,
+      stem,
+      rand,
+      tri,
+    });
   } else if ((columbine || s.id === 'twoleaf-miterwort') && (state.leaf || flower)) {
     const tint =
       columbine && !drying ? new T.Color(leaf).lerp(new T.Color('#498982'), 0.55).getStyle() : leaf;
@@ -922,7 +928,7 @@ export function specimen(
   const box = geo.boundingBox!,
     size = box.getSize(new V());
   const height = native
-    ? h * fraction
+    ? Math.max(h, lodged) * fraction
     : card &&
         !state.litter &&
         'blades' in card &&

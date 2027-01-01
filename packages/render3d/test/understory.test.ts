@@ -69,6 +69,33 @@ it('distributes fern stipes and lodged winter stems across the crown', () => {
   }
 });
 
+it('keeps winter sedges above the mulch without standing at summer height', () => {
+  for (const id of ['bristleleaf-sedge', 'grays-sedge']) {
+    const s = species.find((plant) => plant.id === id)!;
+    const litter = s.size.height * 0.08;
+    const mesh = specimen(s, 1, litter, s.size.spread, false, 1)!.geometry;
+    const height = mesh.boundingBox!.max.y;
+    expect(height).toBeGreaterThan(litter * 1.5);
+    expect(height).toBeLessThan(s.size.height / 3);
+    const colors = mesh.getAttribute('color');
+    let green = false;
+    for (let i = 0; i < colors.count; i++) green ||= colors.getY(i) > colors.getX(i);
+    expect(green).toBe(id === 'bristleleaf-sedge');
+  }
+});
+
+it('lays Christmas fronds low and keeps several juvenile fern blades', () => {
+  expect(geometry('christmas-fern', 1).boundingBox!.max.y).toBeLessThan(
+    geometry('christmas-fern', 7).boundingBox!.max.y / 3,
+  );
+  for (const id of ['marginal-woodfern', 'sensitive-fern']) {
+    // May isolates vegetative fronds from the later fertile spikes.
+    expect(geometry(id, 5, 0.3).getAttribute('position').count).toBeGreaterThan(
+      geometry(id, 5).getAttribute('position').count * 0.4,
+    );
+  }
+});
+
 it('keeps sedge spikes seasonal and distinct', () => {
   for (const id of ['pennsylvania-sedge', 'bristleleaf-sedge'])
     expect(triangles(id, 5)).toBeGreaterThan(triangles(id, 7));
