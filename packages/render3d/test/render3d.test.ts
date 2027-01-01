@@ -446,6 +446,24 @@ describe('3D layer (pass 1C)', () => {
         40,
       );
       expect(group.getObjectByName('plant:prairie-dropseed:detail')).toBeUndefined();
+      const sizes: number[] = [];
+      const roots: THREE.Vector3[] = [];
+      crowns.userData.picks.forEach((pick: PickInfo, i: number) => {
+        if (pick.itemId !== 'fountain') return;
+        const m = new THREE.Matrix4();
+        crowns.getMatrixAt(i, m);
+        const root = new THREE.Vector3().setFromMatrixPosition(m);
+        expect(root.x).toBeGreaterThanOrEqual(6);
+        expect(root.x).toBeLessThanOrEqual(10);
+        expect(root.z).toBeGreaterThanOrEqual(10);
+        expect(root.z).toBeLessThanOrEqual(14);
+        roots.push(root);
+        sizes.push(new THREE.Vector3().setFromMatrixScale(m).x);
+      });
+      expect(Math.max(...sizes) - Math.min(...sizes)).toBeGreaterThan(0.25);
+      // Each mature skirt should meet at least one neighbour.
+      for (const root of roots)
+        expect(roots.some((other) => other !== root && root.distanceTo(other) < 0.91)).toBe(true);
       return crowns.geometry.boundingBox!.max.y;
     };
     expect(top(6)).toBeCloseTo(0.503, 2);

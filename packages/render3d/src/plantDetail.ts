@@ -38,9 +38,9 @@ export function cutout(model: T.Mesh) {
     ctx.rect(0, 0, 256, 256);
     ctx.clip();
     ctx.lineWidth = !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
-    if (fountain) ctx.lineWidth = 0.12;
+    if (fountain) ctx.lineWidth = 0.065;
     for (const k of order) {
-      if (fountain) ctx.globalAlpha = g.getAttribute('thin').getX(k) ? 1 : 0.54;
+      if (fountain) ctx.globalAlpha = g.getAttribute('thin').getX(k) ? 1 : 0.37;
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
       ctx.beginPath();
       for (let j = k; j < k + 3; j++)
@@ -99,7 +99,16 @@ export function cutout(model: T.Mesh) {
   // flower heads from their stems and cuts solid shelves through the grass.
   // Use camera pitch, not a per-vertex ray: a nearby card can otherwise
   // pass the elevation test even in a level, eye-height shot.
+  if (fountain) mesh.material.defines = { DROPSEED: 1 };
   mesh.material.onBeforeCompile = (shader) => {
+    // Fade compressed, edge-on elevations through the existing alpha cutout.
+    // The other projections still cover the crown, without a dark vertical rib.
+    if (fountain)
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <alphatest_fragment>',
+        `diffuseColor.a *= smoothstep(0.06, 0.42, abs(dot(normalize(vNormal), normalize(vViewPosition))));
+       #include <alphatest_fragment>`,
+      );
     shader.vertexShader =
       'varying float planCard;\n' +
       shader.vertexShader.replace(
