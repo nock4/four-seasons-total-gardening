@@ -45,6 +45,30 @@ it('separates spring spires, standing beads and evergreen fronds', () => {
     expect(triangles(id, 1)).toEqual(triangles(id, 7));
 });
 
+it('keeps Pennsylvania sedge six to eight inches tall across its summer spread', () => {
+  const box = geometry('pennsylvania-sedge', 7).boundingBox!;
+  expect(box.max.y / 0.0254).toBeGreaterThanOrEqual(6);
+  expect(box.max.y / 0.0254).toBeLessThanOrEqual(8);
+  expect(box.max.x - box.min.x).toBeGreaterThan(0.4);
+});
+
+it('distributes fern stipes and lodged winter stems across the crown', () => {
+  for (const [id, month] of [
+    ['christmas-fern', 7],
+    ['marginal-woodfern', 7],
+    ['sensitive-fern', 1],
+    ['cinnamon-fern', 5],
+    ['canada-wildrye', 1],
+    ['bluejoint', 1],
+  ] as const) {
+    const p = geometry(id, month).getAttribute('position');
+    const bases = new Set<number>();
+    for (let i = 0; i < p.count; i++)
+      if (p.getY(i) < 0.0001) bases.add(Math.round(p.getX(i) * 100));
+    expect(bases.size, id).toBeGreaterThan(3);
+  }
+});
+
 it('keeps sedge spikes seasonal and distinct', () => {
   for (const id of ['pennsylvania-sedge', 'bristleleaf-sedge'])
     expect(triangles(id, 5)).toBeGreaterThan(triangles(id, 7));
