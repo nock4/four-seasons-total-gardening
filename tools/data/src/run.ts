@@ -44,6 +44,8 @@ import { validateEvidence } from './validate';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
+import { refresh } from './phenology';
+
 export interface PackPaths {
   pack: string;
   speciesFile: string;
@@ -428,6 +430,17 @@ export async function runNightly(opts: NightlyOptions = {}): Promise<NightlyResu
       files: [] as { path: string; existed: boolean; backup?: string; sha256Before?: string }[],
     };
     const toWrite: { path: string; text: string }[] = [];
+    if (paths.pack === 'us-mi-se' && !opts.replay) {
+      for (const sp of chosen) {
+        try {
+          const update = await refresh(client, sp, paths.evidenceDir);
+          if (update) toWrite.push({ path: update.path, text: await formatJson(update.data) });
+        } catch (err) {
+          failures.push(`${sp.id}: iNaturalist phenology deferred: ${String(err)}`);
+          if (err instanceof SourceStopped) break;
+        }
+      }
+    }
     for (const [id, sc] of updated)
       toWrite.push({ path: sidecarPath(paths.evidenceDir, id), text: await formatJson(sc) });
     const allSidecars = [

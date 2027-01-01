@@ -1,0 +1,38 @@
+{
+  "id": "american-highbush-cranberry",
+  "taxa": [{ "id": 205878, "name": "Viburnum opulus americanum" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=205878&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:44.388Z",
+      "counts": [0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0],
+      "n": 3,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=205878&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:46.456Z",
+      "counts": [0, 0, 0, 0, 4, 25, 2, 0, 0, 0, 0, 0],
+      "n": 31,
+      "months": [5, 6]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=205878&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:48.380Z",
+      "counts": [0, 0, 0, 1, 0, 0, 0, 4, 1, 0, 0, 0],
+      "n": 6,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=205878&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:50.454Z",
+      "counts": [0, 2, 1, 1, 0, 3, 15, 40, 18, 6, 0, 0],
+      "n": 86,
+      "months": [7, 8, 9]
+    }
+  }
+}

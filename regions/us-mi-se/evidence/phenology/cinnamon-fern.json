@@ -1,0 +1,38 @@
+{
+  "id": "cinnamon-fern",
+  "taxa": [{ "id": 204165, "name": "Osmundastrum cinnamomeum" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=204165&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:46:02.784Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=204165&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:46:04.798Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=204165&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:46:06.813Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=204165&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:46:08.835Z",
+      "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "n": 0,
+      "months": []
+    }
+  }
+}

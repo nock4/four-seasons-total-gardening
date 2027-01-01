@@ -1,0 +1,30 @@
+{
+  "id": "bottlebrush-grass",
+  "taxa": [{ "id": 81594, "name": "Elymus hystrix" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=81594&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:08.464Z",
+      "counts": [0, 0, 0, 0, 0, 0, 6, 1, 0, 0, 0, 0],
+      "n": 7,
+      "months": []
+    },
+    "status": "not enough Michigan sightings",
+    "greatLakes": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=81594&place_id=29%2C31%2C20%2C35%2C32%2C38%2C6883&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:10.418Z",
+      "counts": [0, 0, 0, 0, 0, 24, 64, 4, 6, 0, 0, 0],
+      "n": 98,
+      "months": [6, 7]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=81594&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:38:12.363Z",
+      "counts": [1, 2, 0, 0, 0, 3, 6, 8, 2, 4, 0, 0],
+      "n": 26,
+      "months": [6, 7, 8, 10]
+    }
+  }
+}

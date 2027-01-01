@@ -1,0 +1,22 @@
+{
+  "id": "wild-bergamot",
+  "taxa": [{ "id": 85320, "name": "Monarda fistulosa" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=85320&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:37:42.336Z",
+      "counts": [0, 0, 0, 0, 0, 14, 154, 42, 9, 1, 0, 0],
+      "n": 220,
+      "months": [7, 8]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=85320&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:37:44.333Z",
+      "counts": [2, 1, 2, 0, 0, 0, 0, 3, 8, 3, 0, 1],
+      "n": 20,
+      "months": [1, 3, 8, 9, 10]
+    }
+  }
+}

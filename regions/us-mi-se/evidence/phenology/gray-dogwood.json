@@ -1,0 +1,22 @@
+{
+  "id": "gray-dogwood",
+  "taxa": [{ "id": 320160, "name": "Cornus racemosa" }],
+  "flowering": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=320160&place_id=29&quality_grade=research&term_id=12&term_value_id=13&interval=month_of_year",
+      "retrieved": "2027-01-01T14:39:24.407Z",
+      "counts": [0, 0, 0, 0, 8, 79, 0, 1, 0, 1, 0, 0],
+      "n": 89,
+      "months": [6]
+    }
+  },
+  "fruiting": {
+    "michigan": {
+      "url": "https://api.inaturalist.org/v1/observations/histogram?taxon_id=320160&place_id=29&quality_grade=research&term_id=12&term_value_id=14&interval=month_of_year",
+      "retrieved": "2027-01-01T14:39:26.427Z",
+      "counts": [0, 0, 0, 0, 1, 2, 36, 159, 70, 8, 1, 0],
+      "n": 277,
+      "months": [7, 8, 9]
+    }
+  }
+}
