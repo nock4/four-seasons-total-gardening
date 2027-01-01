@@ -11,13 +11,15 @@
   height: 1.1rem;
 }
 .crop-flag {
-  color: #723d22;
+  color: var(--ink-2);
   font-size: 0.83rem;
   line-height: 1.45;
   overflow-wrap: normal;
 }
 .crop-flag summary {
   cursor: pointer;
+  list-style-position: outside;
+  margin-inline-start: 1rem;
   padding: 0.22rem 0;
 }
 .crop-flag a,
@@ -80,7 +82,7 @@
 }
 .crop-links time,
 .crop-links a {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .crop-body .crop-flag summary,
 .crop-body .crop-flag summary span {
@@ -97,6 +99,35 @@
 }
 
 .crop-flag.food {
-  color: #33582e;
+  color: var(--good);
   font-weight: 600;
+}
+
+.crop-flag.exposure summary,
+.infocard .hazard [data-testid='toxic-row'],
+.pl-lookalike,
+.cautions .c-look-alike {
+  color: var(--poor);
+  font-weight: 600;
+}
+.crop-flag.exposure summary {
+  border-inline-start: 3px solid var(--poor);
+  padding-inline-start: 0.5rem;
+}
+.crop-flag.spread summary {
+  color: var(--poor);
+}
+.crop-flag.exposure + .crop-flag.exposure {
+  margin-top: 0.4rem;
+}
+.card-evidence a {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.crop-flags .crop-links {
+  color: var(--ink-2);
+  font-weight: 400;
 }

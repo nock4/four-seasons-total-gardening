@@ -4637,7 +4637,7 @@
       {
         "kind": "toxicity",
         "src": "estimate",
-        "text": "Sap can cause contact dermatitis, especially if you react to poison ivy."
+        "text": "Sap can cause a skin rash, especially if you react to poison ivy."
       }
     ],
     "fieldCitations": {
@@ -4699,7 +4699,7 @@
       "hazards.people": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Sap can cause contact dermatitis, especially if you react to poison ivy.",
+        "text": "Sap can cause a skin rash, especially if you react to poison ivy.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
@@ -4760,7 +4760,7 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Sap can cause contact dermatitis, especially if you react to poison ivy.",
+      "people": "Sap can cause a skin rash, especially if you react to poison ivy.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -31124,7 +31124,7 @@
       },
       {
         "kind": "spread",
-        "text": "Weedy mustard. Remove seed heads. Michigan limits Indian mustard seeds in seed lots. This is not a planting ban.",
+        "text": "Remove seed heads to prevent spread. Michigan limits how much Indian mustard seed can be mixed into seed lots. This is not a planting ban.",
         "src": "estimate"
       }
     ],
@@ -31213,7 +31213,7 @@
       "invasiveStatus.warning": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Weedy mustard. Remove seed heads. Michigan limits Indian mustard seeds in seed lots. This is not a planting ban.",
+        "text": "Remove seed heads to prevent spread. Michigan limits how much Indian mustard seed can be mixed into seed lots. This is not a planting ban.",
         "citations": [
           {
             "url": "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
@@ -31284,7 +31284,7 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Weedy mustard. Remove seed heads. Michigan limits Indian mustard seeds in seed lots. This is not a planting ban.",
+      "warning": "Remove seed heads to prevent spread. Michigan limits how much Indian mustard seed can be mixed into seed lots. This is not a planting ban.",
       "warningSources": [
         "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
         "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",

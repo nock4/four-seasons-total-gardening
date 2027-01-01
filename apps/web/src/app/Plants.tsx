@@ -1,3 +1,4 @@
+import { cardRisk, Evidence } from './cardEvidence';
 import { Research } from './Research';
 import { Inclusion, Warnings, CropCard } from './Cultivated';
 import { cultivated, cultivatedById } from '@fstg/region-us-mi-se';
@@ -481,7 +482,7 @@ export function Palette() {
                     )}
                     {lookAlike(s) && (
                       <span class="pl-lookalike small" data-testid="lookalike">
-                        <span aria-hidden="true">⚠</span> {lookAlike(s)}
+                        <span aria-hidden="true">⚠</span> {lookAlike(s)} <Evidence s={s} caution />
                       </span>
                     )}
                     {fit && (
@@ -675,9 +676,17 @@ export function InfoCard() {
   const dist = distributionText(s);
   const avail = availabilityText(s);
   const availUrl = firstUrl(s.availability?.note);
-  const cautions = sortedCautions(s).filter(
-    (c) => !(s.toxic.toxic && c.kind === 'toxicity' && c.text === s.toxic.note),
-  );
+  const cautions = sortedCautions(s).filter((c, index, all) => {
+    if (
+      s.toxic.toxic &&
+      ((c.kind === 'toxicity' && s.toxic.note?.startsWith(c.text)) ||
+        c.text.startsWith('Exposure hazard; see toxicity.'))
+    )
+      return false;
+    if (s.id === 'virginia-creeper' && c.kind === 'look-alike')
+      return index === all.findIndex((x) => x.kind === 'look-alike');
+    return true;
+  });
   const vineNote = vinePlaceholderNote(s, st.weeds3d);
   const shade = shadeText(s);
   const cites = Object.entries(s.fieldCitations ?? {});
@@ -796,12 +805,19 @@ export function InfoCard() {
                     {s.toxic.toxic === null ? (
                       <strong>{toxicityAnswer(null)}</strong>
                     ) : s.toxic.toxic ? (
-                      s.toxic.note?.replace(/^./, (x) => x.toUpperCase()) || 'Toxic'
+                      cardRisk(s).text || 'Toxic'
                     ) : (
                       toxicityAnswer(false)
                     )}
                     {!s.toxic.toxic && safetyNote(s.toxic.note)}{' '}
-                    {s.toxic.toxic !== null && <Src s={s} group="toxic" />}
+                    {s.toxic.toxic && cardRisk(s).citations?.length ? (
+                      <>
+                        {s.toxic.src === 'estimate' && <span class="src est">estimate</span>}
+                        <Evidence s={s} />
+                      </>
+                    ) : (
+                      s.toxic.toxic !== null && <Src s={s} group="toxic" />
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -813,18 +829,21 @@ export function InfoCard() {
                         <span class="ci" aria-hidden="true">
                           {CAUTION_ICON[c.kind] ?? '•'}
                         </span>{' '}
-                        {michiganCaution(
-                          s.conservation?.src &&
-                            s.conservation.src !== 'estimate' &&
-                            !/special concern|threatened|endangered/i.test(c.text)
-                            ? c.text.replace('; Michigan protection status unknown', '')
-                            : c.text,
-                        )}{' '}
+                        {s.id === 'virginia-creeper' && c.kind === 'look-alike'
+                          ? 'Look for five leaflets and adhesive pads. Poison ivy has three leaflets.'
+                          : michiganCaution(
+                              s.conservation?.src &&
+                                s.conservation.src !== 'estimate' &&
+                                !/special concern|threatened|endangered/i.test(c.text)
+                                ? c.text.replace('; Michigan protection status unknown', '')
+                                : c.text,
+                            )}{' '}
                         {c.src === 'estimate' ? (
                           <span class="src est">estimate</span>
                         ) : c.src !== 'fstg-kit' && c.src !== 'fstg-garden-dossier-2026-12' ? (
                           <span class="src">{sourceName(c.src)}</span>
                         ) : null}
+                        <Evidence s={s} caution />
                       </li>
                     ))}
                   </ul>

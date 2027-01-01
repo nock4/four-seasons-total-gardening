@@ -47,6 +47,9 @@ function Links({ urls, date }: { urls: string[]; date: string }) {
           'misin.msu.edu': 'MISIN',
           'michigan.gov': 'State of Michigan',
           'mipn.org': 'Midwest Invasive Plant Network',
+          'dec.ny.gov': 'New York DEC',
+          'aspca.org': 'ASPCA',
+          'fda.gov': 'FDA',
         };
         return (
           <a key={url} href={url} target="_blank" rel="noopener noreferrer">
@@ -72,13 +75,21 @@ const risks: Record<string, string> = {
   'prunus-armeniaca': 'Leaves, seeds and stems are toxic',
   'sambucus-nigra': 'Avoid leaves, roots, seeds and stems',
   'morus-alba': 'Avoid unripe berries and sap',
-  'pastinaca-sativa': 'Avoid contact with sap',
+  'lilium-regale': 'Eating this lily can cause vomiting in people',
 };
 export function cropHazards(c: Cultivated) {
   const i = c.invasiveStatus;
-  const items: { text: string; urls: string[]; date: string; detail?: string }[] = [];
+  const items: {
+    text: string;
+    urls: string[];
+    date: string;
+    detail?: string;
+    spread: boolean;
+    followUp?: { text: string; url: string; date: string };
+  }[] = [];
+  let spread = false;
   function add(text: string, urls: string[] = [], date = i.checked, detail?: string) {
-    if (urls.length && date) items.push({ text, urls, date, detail });
+    if (urls.length && date) items.push({ text, urls, date, detail, spread });
   }
   // Keep each reviewed exposure with its own evidence, ahead of any cutting advice.
   for (const key of ['hazards.people', 'hazards.pets']) {
@@ -89,6 +100,14 @@ export function cropHazards(c: Cultivated) {
         claim.citations.map((s) => s.url),
         claim.citations[0]?.accessed,
       );
+  }
+  if (c.id === 'pastinaca-sativa' && items[0] && c.fieldCitations?.['hazards.people']) {
+    // Separate check date: don't re-date the Michigan warning or the animal risk.
+    items[0].followUp = {
+      text: 'Wash sap off with soap and water. Keep the skin covered and out of sunlight for at least 48 hours.',
+      url: 'https://dec.ny.gov/nature/animals-fish-plants/wild-parsnip',
+      date: '2027-01-01',
+    };
   }
   const reviewed = items.length > 0;
   const note = c.toxic.note ?? '';
@@ -107,11 +126,11 @@ export function cropHazards(c: Cultivated) {
       : note.includes('Poisonous to Humans') || note.includes('Problem for Children')
         ? 'Harmful if eaten'
         : undefined);
-  if (risk)
+  if (risk && !c.fieldCitations?.['hazards.people'])
     hazard(
       risk,
       [
-        parts && !risks[c.id] && `Parts to watch: ${parts}.`,
+        parts && (!risks[c.id] || c.id === 'lilium-regale') && `Parts to watch: ${parts}.`,
         severity && `Poison severity: ${severity}.`,
       ]
         .filter(Boolean)
@@ -120,15 +139,38 @@ export function cropHazards(c: Cultivated) {
   if (animals.length > 0) hazard(`Risk to ${new Intl.ListFormat('en').format(animals)}`);
   if (/dermatitis/i.test(note)) hazard('May irritate skin');
   if (note.includes('Spines/Thorns')) hazard('Sharp spines or thorns');
-  if (note.includes('Weedy') && !i.warning) hazard('Can spread beyond the bed');
   if (!reviewed && c.toxic.toxic && !risk && !animals.length && !/dermatitis/i.test(note))
     hazard('Toxicity reported', parts);
-  if (i.warning) add(i.warning, i.warningSources);
-  if (c.midwestFlag)
-    add(
-      'Midwest list match: ' + i.midwestFlags.map((x) => x.name).join(', '),
-      i.sources.filter((s) => s.includes('mipn.org')),
-    );
+  spread = true;
+  // MIPN includes genus-wide and subspecies entries. A match isn't a state ban.
+  const list = c.midwestFlag
+    ? i.sources.filter((url) => new URL(url).hostname.endsWith('mipn.org'))
+    : [];
+  if (list.length) {
+    const entry = i.midwestFlags[0]?.name ?? '';
+    const scope = /spp\./i.test(entry)
+      ? `The ${c.scientificName.split(' ')[0]} genus is on`
+      : /ssp\./.test(entry)
+        ? 'One subspecies is on'
+        : c.id === 'daucus-carota-subsp-sativus'
+          ? 'The parent species is on'
+          : 'On';
+    const label = `${scope} MIPN’s Midwest Invasive Plant List`;
+    if (i.warning) {
+      const [action, seedRule] = i.warning.split(/ (?=Michigan (?:limits|lists) )/);
+      add(
+        `${action!.replace(/([^.!?])$/, '$1.')} ${label}.`,
+        [...(i.warningSources ?? []), ...list],
+        i.checked,
+        seedRule,
+      );
+    } else if (note.includes('Weedy') && citation) {
+      add('Can spread beyond the bed', [citation.url], citation.accessed);
+      const row = items.at(-1);
+      if (row) row.followUp = { text: label + '.', url: list[0]!, date: i.checked };
+    } else add(label, list);
+  } else if (i.warning) add(i.warning, i.warningSources);
+  else if (note.includes('Weedy')) hazard('Can spread beyond the bed');
   return items;
 }
 export function Warnings({
@@ -141,16 +183,33 @@ export function Warnings({
   hazardsOnly?: boolean;
 }) {
   const i = c.invasiveStatus;
-  const flag = (text: string, urls: string[] = [], date = i.checked, detail?: string) =>
+  const flag = (
+    text: string,
+    urls: string[] = [],
+    date = i.checked,
+    detail?: string,
+    row?: ReturnType<typeof cropHazards>[number],
+  ) =>
     urls.length && date ? (
       <details
-        open={card && text.startsWith('Risk to ')}
-        class={text.startsWith('Edible:') ? 'crop-flag food' : 'crop-flag'}
+        class={
+          text.startsWith('Edible:')
+            ? 'crop-flag food'
+            : row?.spread
+              ? 'crop-flag spread'
+              : 'crop-flag exposure'
+        }
         key={text}
       >
         <summary>{text}</summary>
         {detail && <div>{detail}</div>}
         <Links urls={urls} date={date} />
+        {row?.followUp && (
+          <div>
+            {row.followUp.text}
+            <Links urls={[row.followUp.url]} date={row.followUp.date} />
+          </div>
+        )}
       </details>
     ) : null;
   const e = c.nativity.evidence[0];
@@ -166,7 +225,7 @@ export function Warnings({
         food &&
         flag(`Edible: ${food.parts.toLowerCase()}`, [food.url], food.checked)}
       {card && !food && c.category !== 'ornamental' && <p>Food use not checked yet.</p>}
-      {cropHazards(c).map((h) => flag(h.text, h.urls, h.date, h.detail))}
+      {cropHazards(c).map((h) => flag(h.text, h.urls, h.date, h.detail, h))}
       {!hazardsOnly && e?.url && (
         <details class="crop-flag origin">
           <summary>
@@ -183,6 +242,26 @@ const name = (m: number) =>
   'January February March April May June July August September October November December'.split(
     ' ',
   )[m - 1];
+export function harvestTime(h: NonNullable<Cultivated['harvest']>) {
+  const months = h.months.map(name);
+  const range = months.length > 1 ? `${months[0]}–${months.at(-1)}` : months[0];
+  const scope =
+    h.monthScope === 'end only'
+      ? 'ends around'
+      : h.monthScope === 'start only'
+        ? 'starts around'
+        : 'around';
+  return (
+    [
+      range && `${scope} ${range}`,
+      h.days && `about ${h.days.join('–')} days`,
+      h.firstYears && `about ${h.firstYears.join('–')} years`,
+      h.firstMonths && `about ${h.firstMonths} months`,
+    ]
+      .filter(Boolean)
+      .join(' · ') || 'not checked yet'
+  );
+}
 export function CropCard({ c }: { c: Cultivated }) {
   const st = useStore();
   const close = () => setState({ infoId: null });
@@ -212,26 +291,29 @@ export function CropCard({ c }: { c: Cultivated }) {
             Sun: {c.light.levels.join(' / ')} · Water:{' '}
             {c.moisture?.join(' / ') ?? 'Not checked yet'}
           </p>
-          {s && h && (
-            <>
-              <p>
-                <strong>Plant: </strong>
-                {s.month ? name(s.month) + (s.window ? ',' : '') : ''}{' '}
-                {(s.month && s.window === 'After frost' ? 'after frost' : s.window) ??
-                  (!s.month ? 'Not checked yet' : '')}
-              </p>
-              <p>
-                <strong>First harvest: </strong>
-                {h.months.length ? h.months.map(name).join(' – ') : 'Month not checked yet'} ·
-                {h.days ? `about ${h.days.join('–')} days` : 'Estimate'}
-                {h.firstYears && ` · Years ${h.firstYears.join('–')}`}
-                {h.firstMonths && ` · ${h.firstMonths} months`}
-              </p>
+          {s && h && !s.month && !s.window && harvestTime(h) === 'not checked yet' ? (
+            <p>
+              <strong>Planting and harvest times: </strong>not checked yet
+            </p>
+          ) : (
+            s &&
+            h && (
+              <>
+                <p>
+                  <strong>Planting time: </strong>
+                  {[s.month && name(s.month), s.window].filter(Boolean).join(', ') ||
+                    'not checked yet'}
+                </p>
+                <p>
+                  <strong>{h.monthScope === 'end only' ? 'Harvest' : 'First harvest'}: </strong>
+                  {harvestTime(h)}
+                </p>
 
-              {h.fallMonths && <p>Fall crop: {h.fallMonths.map(name).join(' – ')}</p>}
-            </>
+                {h.fallMonths && <p>Fall crop: {h.fallMonths.map(name).join(' – ')}</p>}
+              </>
+            )
           )}
-          {!c.toxic.toxic && <p>Toxicity: Not checked yet</p>}
+          {!c.toxic.toxic && <p>Toxicity: not checked yet</p>}
 
           <details>
             <summary>Growing guides</summary>
