@@ -51,7 +51,6 @@ import {
   spreadText,
   synonymSummary,
   tallerText,
-  textOn,
   vinePlaceholderNote,
   yearThreeText,
 } from '../core/card';
@@ -769,14 +768,13 @@ export function InfoCard() {
             <>
               {' '}
               <BloomStrip s={s} />
-              <MichiganBloom id={s.id} />
+              <MichiganBloom s={s} />
               <dl class="field-guide">
                 <div>
-                  <dt>Light</dt>
-                  <dd>
-                    {s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')}{' '}
-                    <Src s={s} group="light" />
-                  </dd>
+                  <dt>
+                    Light <Src s={s} group="light" />
+                  </dt>
+                  <dd>{s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')}</dd>
                 </div>
                 <div>
                   <dt>Height</dt>
@@ -1164,10 +1162,13 @@ const sightings = import.meta.glob<{
   michigan: { months: number[]; n: number; url: string; retrieved: string };
 }>('../../../../regions/us-mi-se/evidence/phenology/*.json', { eager: true, import: 'flowering' });
 
-function MichiganBloom({ id }: { id: string }) {
-  const sample = sightings[`../../../../regions/us-mi-se/evidence/phenology/${id}.json`]?.michigan;
+function MichiganBloom({ s }: { s: Species }) {
+  const sample =
+    sightings[`../../../../regions/us-mi-se/evidence/phenology/${s.id}.json`]?.michigan;
   if (!sample?.months.length) return null;
   const { months, n, url, retrieved } = sample;
+  if (MONTHS.every((_, i) => months.includes(i + 1) === s.bloom.months.includes(i + 1)))
+    return null;
   const names = months.map((m) => MONTHS[m - 1]);
   const range =
     months.length > 1 && months.every((m, i) => m === months[0]! + i)
@@ -1175,7 +1176,7 @@ function MichiganBloom({ id }: { id: string }) {
       : names.join(', ');
   return (
     <p class="small muted">
-      Seen flowering in Michigan: {range} (n={n}) ·{' '}
+      Seen flowering in Michigan {range}, from {n} {n === 1 ? 'sighting' : 'sightings'} on{' '}
       <a
         href={url}
         target="_blank"
@@ -1201,11 +1202,6 @@ export function BloomStrip({ s }: { s: Species }) {
               key={m}
               title={`${FULL_MONTHS[i]}${on ? ': in bloom' : ''}`}
               class={on ? 'on' : ''}
-              style={
-                on
-                  ? { background: s.bloom.colour, color: textOn(s.bloom.colour) }
-                  : { background: s.appearance.winterColour + '40' }
-              }
             >
               <span aria-hidden="true">{m[0]}</span>
               <span class="sr-only">

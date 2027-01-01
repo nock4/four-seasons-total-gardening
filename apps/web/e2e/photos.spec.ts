@@ -40,6 +40,14 @@ test('plant card shows a credited photo; tap shows the second', async ({ page })
   const card = page.getByRole('dialog');
   const fig = card.getByTestId('card-photo');
   await expect(fig).toBeVisible();
+  await expect(fig.locator('.card-photo-count')).toHaveCount(0);
+  await expect(card).toContainText(
+    'Seen flowering in Michigan Jul–Aug, from 220 sightings on iNaturalist',
+  );
+  await expect(card.getByRole('link', { name: 'iNaturalist', exact: true })).toHaveAttribute(
+    'href',
+    /inaturalist\.org/,
+  );
   const img = fig.locator('img');
   await expect(img).toHaveAttribute('alt', 'Wild bergamot (Monarda fistulosa)');
   await expect(img).toHaveAttribute('loading', 'lazy');
@@ -73,6 +81,28 @@ test('plant card shows a credited photo; tap shows the second', async ({ page })
   await expect(img).toHaveAttribute('src', './photos/season-wild-bergamot/5.webp');
 
   // another plant's card starts on its own first photo
+  await page.getByRole('button', { name: 'Close plant info' }).click();
+  await page.getByLabel('Search plants').fill('common milkweed');
+  await page.getByRole('button', { name: /Info about Common milkweed/i }).click();
+  await expect(card).not.toContainText('Seen flowering in Michigan');
+  await expect(card.locator('.field-guide dt').first()).toContainText('estimate');
+  const gap = await card.locator('.plant-scroll').evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+    return el.getBoundingClientRect().bottom - el.lastElementChild!.getBoundingClientRect().bottom;
+  });
+  expect(gap).toBeGreaterThan(16);
+  await page.getByRole('button', { name: 'Close plant info' }).click();
+  await page.getByLabel('Search plants').fill('serviceberry');
+  await page.getByRole('button', { name: /Info about Serviceberry/i }).click();
+  await expect(card.locator('.bloom-strip .on')).toHaveAttribute('title', 'April: in bloom');
+  await expect(card.locator('.bloom-strip .on')).not.toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)',
+  );
+  await expect(card.locator('.bloom-strip > span:not(.on)').first()).toHaveCSS(
+    'background-color',
+    'rgba(0, 0, 0, 0)',
+  );
   await page.getByRole('button', { name: 'Close plant info' }).click();
   await page.getByLabel('Search plants').fill('wild ginger');
   await page.getByRole('button', { name: 'Info about Wild ginger' }).click();
