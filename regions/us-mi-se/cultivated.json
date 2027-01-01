@@ -4631,14 +4631,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Contact Dermatitis; Possible contact dermatitis; Sap can cause contact dermatitis, especially if you react to poison ivy."
+      "note": "Sap can cause a skin rash, especially if you react to poison ivy."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Contact Dermatitis; Possible contact dermatitis",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -4693,7 +4688,7 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Sap can cause contact dermatitis, especially if you react to poison ivy.",
+        "text": "Sap can cause a skin rash, especially if you react to poison ivy.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
@@ -4765,7 +4760,7 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Sap can cause contact dermatitis, especially if you react to poison ivy. Contact Dermatitis; Possible contact dermatitis",
+      "people": "Sap can cause contact dermatitis, especially if you react to poison ivy.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -9867,13 +9862,13 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Poisonous to Humans; Problem for Cats; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems"
+      "note": "Lilies are toxic to cats. Even licking pollen can cause kidney failure. Poisonous to Humans; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems"
     },
     "cautions": [
       {
         "kind": "toxicity",
-        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems",
-        "src": "estimate"
+        "src": "estimate",
+        "text": "Poisonous to Humans; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems"
       },
       {
         "kind": "toxicity",
@@ -9929,11 +9924,19 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems",
+        "text": "Lilies are toxic to cats. Even licking pollen can cause kidney failure. Poisonous to Humans; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/lilium-regale/",
             "accessed": "2026-12-26"
+          },
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -9980,7 +9983,7 @@
     "sowing": null,
     "hazards": {
       "people": "Poisonous to Humans; Problem for Children; Poison severity: Medium",
-      "pets": "Toxic to cats. Even licking pollen can cause kidney failure. Problem for Cats"
+      "pets": "Toxic to cats. Even licking pollen can cause kidney failure."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -23479,14 +23482,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; May harm horses."
+      "note": "May harm horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -23693,14 +23691,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; May harm horses."
+      "note": "May harm horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -23914,14 +23907,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; May harm horses."
+      "note": "May harm horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -24127,14 +24115,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; May harm horses."
+      "note": "May harm horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -24327,13 +24310,13 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis; May harm horses."
+      "note": "May cause contact dermatitis. May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
-        "text": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis",
-        "src": "estimate"
+        "src": "estimate",
+        "text": "Contact dermatitis"
       },
       {
         "kind": "toxicity",
@@ -24389,7 +24372,7 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "May harm horses.",
+        "text": "May cause contact dermatitis. May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kai-lan-chinese-kale-group/",
@@ -24435,7 +24418,7 @@
       "window": null
     },
     "hazards": {
-      "people": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis",
+      "people": "Contact dermatitis",
       "pets": "May harm horses."
     },
     "invasiveStatus": {
@@ -24520,14 +24503,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; May harm horses."
+      "note": "May harm horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -24735,14 +24713,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; May harm horses."
+      "note": "May harm horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -27162,23 +27135,23 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Problem for Horses; Poison severity: High; Parts flagged: Flowers, Leaves, Roots, Stems"
+      "note": "Highly toxic to people, including children. Eating the flowers, leaves, roots or stems can be fatal. Problem for Cats; Problem for Dogs; Problem for Horses"
     },
     "cautions": [
       {
         "kind": "toxicity",
-        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Problem for Horses; Poison severity: High; Parts flagged: Flowers, Leaves, Roots, Stems",
-        "src": "estimate"
+        "src": "estimate",
+        "text": "Highly toxic to people, including children. Eating the flowers, leaves, roots or stems can be fatal."
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Risk to cats, dogs and horses"
       },
       {
         "kind": "spread",
         "text": "Midwest list match: Digitalis purpurea",
         "src": "estimate"
-      },
-      {
-        "kind": "toxicity",
-        "src": "estimate",
-        "text": "Highly toxic to people and animals. Eating foxglove can be fatal."
       },
       {
         "kind": "spread",
@@ -27234,18 +27207,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Problem for Dogs; Problem for Horses; Poison severity: High; Parts flagged: Flowers, Leaves, Roots, Stems",
+        "text": "Highly toxic to people, including children. Eating the flowers, leaves, roots or stems can be fatal. Problem for Cats; Problem for Dogs; Problem for Horses",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.misin.msu.edu/facts/121",
+            "accessed": "2026-12-31"
           }
         ]
       },
       "hazards.people": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Highly toxic to people and animals. Eating foxglove can be fatal.",
+        "text": "Highly toxic to people, including children. Eating the flowers, leaves, roots or stems can be fatal.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
@@ -27295,8 +27272,8 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Highly toxic to people and animals. Eating foxglove can be fatal. Poisonous to Humans; Problem for Children; Poison severity: High",
-      "pets": "Problem for Cats; Problem for Dogs"
+      "people": "Highly toxic to people, including children. Eating the flowers, leaves, roots or stems can be fatal.",
+      "pets": "Risk to cats, dogs and horses"
     },
     "invasiveStatus": {
       "checked": "2026-12-31",
@@ -27776,14 +27753,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Cats; Weedy; Toxic to cats. Even licking pollen can cause kidney failure."
+      "note": "Lilies are toxic to cats. Even licking pollen can cause kidney failure."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Cats; Weedy",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -27843,7 +27815,7 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Toxic to cats. Even licking pollen can cause kidney failure.",
+        "text": "Lilies are toxic to cats. Even licking pollen can cause kidney failure.",
         "citations": [
           {
             "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
@@ -27902,7 +27874,7 @@
     "sowing": null,
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Toxic to cats. Even licking pollen can cause kidney failure. Problem for Cats"
+      "pets": "Toxic to cats. Even licking pollen can cause kidney failure."
     },
     "invasiveStatus": {
       "checked": "2026-12-31",
@@ -29936,18 +29908,18 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Toxic to cats and dogs."
+      "note": "Watercress is toxic to cats and dogs."
     },
     "cautions": [
-      {
-        "kind": "spread",
-        "text": "Midwest list match: Nasturtium officinale / Rorippa nasturtium-aquaticum",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
         "text": "Toxic to cats and dogs."
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest list match: Nasturtium officinale / Rorippa nasturtium-aquaticum",
+        "src": "estimate"
       },
       {
         "kind": "spread",
@@ -29992,7 +29964,7 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Toxic to cats and dogs.",
+        "text": "Watercress is toxic to cats and dogs.",
         "citations": [
           {
             "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
@@ -31145,19 +31117,9 @@
     "toxic": {
       "src": "estimate",
       "toxic": true,
-      "note": "Problem for Horses; Weedy; Mustard can trigger an allergic reaction."
+      "note": "Mustard can trigger an allergic reaction. NC State lists mustard as a problem for horses."
     },
     "cautions": [
-      {
-        "kind": "toxicity",
-        "text": "Problem for Horses; Weedy",
-        "src": "estimate"
-      },
-      {
-        "kind": "spread",
-        "text": "Midwest list match: Brassica juncea",
-        "src": "estimate"
-      },
       {
         "kind": "toxicity",
         "src": "estimate",
@@ -31166,7 +31128,12 @@
       {
         "kind": "toxicity",
         "src": "estimate",
-        "text": "May harm horses."
+        "text": "NC State lists mustard as a problem for horses."
+      },
+      {
+        "kind": "spread",
+        "text": "Midwest list match: Brassica juncea",
+        "src": "estimate"
       },
       {
         "kind": "spread",
@@ -31222,10 +31189,14 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Mustard can trigger an allergic reaction.",
+        "text": "Mustard can trigger an allergic reaction. NC State lists mustard as a problem for horses.",
         "citations": [
           {
             "url": "https://pfaf.org/user/Plant.aspx?LatinName=Brassica+juncea",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
             "accessed": "2026-12-31"
           }
         ]
@@ -31244,7 +31215,7 @@
       "hazards.pets": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "May harm horses.",
+        "text": "NC State lists mustard as a problem for horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
@@ -31306,7 +31277,7 @@
     },
     "hazards": {
       "people": "Mustard can trigger an allergic reaction.",
-      "pets": "May harm horses."
+      "pets": "NC State lists mustard as a problem for horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-31",

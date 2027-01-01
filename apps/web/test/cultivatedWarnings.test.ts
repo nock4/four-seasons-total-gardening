@@ -19,6 +19,42 @@ it('puts sourced exposure advice before spread and seed handling', () => {
     expect(first.urls[0]).toMatch(/^https:/);
   }
 });
+it('keeps each warning linked and dated, without repeating a reviewed exposure', () => {
+  for (const c of cultivated) {
+    const rows = cropHazards(c);
+    expect(new Set(rows.map((r) => r.text)).size, c.id).toBe(rows.length);
+    for (const row of rows) {
+      expect(row.date, c.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(row.urls.length, c.id).toBeGreaterThan(0);
+      for (const url of row.urls) expect(url, c.id).toMatch(/^https?:\/\//);
+      expect(row.text, c.id).not.toMatch(/\b(?:not |non-?)toxic\b/i);
+    }
+    for (const key of ['hazards.people', 'hazards.pets']) {
+      const claim = c.fieldCitations?.[key];
+      if (!claim) continue;
+      const row = rows.find((r) => r.text === claim.text);
+      expect(row?.urls, c.id).toEqual(claim.citations.map((s) => s.url));
+      expect(row?.date, c.id).toBe(claim.citations[0]?.accessed);
+    }
+    if (c.id.startsWith('brassica-') && c.fieldCitations?.['hazards.pets']) {
+      const horses = rows.filter((r) => /horses/i.test(r.text));
+      expect(horses, c.id).toHaveLength(1);
+      expect(horses[0]?.urls).toEqual([`https://plants.ces.ncsu.edu/plants/${c.id}/`]);
+    }
+    if (['lilium-regale', 'lilium-lancifolium', 'nasturtium-officinale'].includes(c.id))
+      expect(
+        rows.filter((r) => /cats/i.test(r.text)),
+        c.id,
+      ).toHaveLength(1);
+    if (c.id === 'lilium-regale')
+      expect(rows.some((r) => r.detail?.includes('flowers'))).toBe(true);
+    if (c.id === 'cotinus-coggygria') expect(rows).toHaveLength(1);
+    if (c.id === 'digitalis-purpurea') {
+      expect(rows.some((r) => r.text.includes('cats, dogs, and horses'))).toBe(true);
+      expect(rows.some((r) => r.text === 'Harmful if eaten')).toBe(false);
+    }
+  }
+});
 it('distinguishes escapes and seed-lot limits from Michigan planting bans', () => {
   for (const c of cultivated) {
     expect(JSON.stringify(c.cautions)).not.toContain('outside Michigan');
