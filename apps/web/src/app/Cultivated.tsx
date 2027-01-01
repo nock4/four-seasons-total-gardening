@@ -80,6 +80,17 @@ export function cropHazards(c: Cultivated) {
   function add(text: string, urls: string[] = [], date = i.checked, detail?: string) {
     if (urls.length && date) items.push({ text, urls, date, detail });
   }
+  // Keep each reviewed exposure with its own evidence, ahead of any cutting advice.
+  for (const key of ['hazards.people', 'hazards.pets']) {
+    const claim = c.fieldCitations?.[key];
+    if (claim)
+      add(
+        claim.text,
+        claim.citations.map((s) => s.url),
+        claim.citations[0]?.accessed,
+      );
+  }
+  const reviewed = items.length > 0;
   const note = c.toxic.note ?? '';
   const citation = c.fieldCitations?.['toxic.toxic']?.citations?.[0];
   const animals = ['Cats', 'Dogs', 'Horses']
@@ -110,7 +121,7 @@ export function cropHazards(c: Cultivated) {
   if (/dermatitis/i.test(note)) hazard('May irritate skin');
   if (note.includes('Spines/Thorns')) hazard('Sharp spines or thorns');
   if (note.includes('Weedy') && !i.warning) hazard('Can spread beyond the bed');
-  if (c.toxic.toxic && !risk && !animals.length && !/dermatitis/i.test(note))
+  if (!reviewed && c.toxic.toxic && !risk && !animals.length && !/dermatitis/i.test(note))
     hazard('Toxicity reported', parts);
   if (i.warning) add(i.warning, i.warningSources);
   if (c.midwestFlag)

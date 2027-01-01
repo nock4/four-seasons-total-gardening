@@ -19,6 +19,26 @@ it('keeps the supplemental catalogue separate and screened', () => {
     for (const pair of Object.values(p.matureMetres)) expect(pair[0]).toBeLessThanOrEqual(pair[1]);
   }
 });
+it('keeps cited cultivated colours, flowering and layout dimensions distinct', () => {
+  const get = (id: string) =>
+    assertValid<Cultivated>(
+      Cultivated,
+      plants.find((p) => p.id === id),
+    );
+  const smoke = get('cotinus-coggygria');
+  expect(smoke.bloom).toMatchObject({ months: [5, 6, 7], colourName: 'Yellow' });
+  expect(smoke.fieldCitations?.['bloom.colourName']?.text).toMatch(/Pink hairs/);
+  expect(get('ginkgo-biloba').fieldCitations?.fallColour?.text).toMatch(/golden yellow/);
+  expect(get('allium-giganteum').bloom.colourName).toBe('Purple');
+  expect(get('pastinaca-sativa').soil.textures).toContain('clay');
+  expect(get('pastinaca-sativa').bloom.months).toEqual([]);
+  for (const id of ['chamaemelum-nobile', 'hosta-plantaginea']) {
+    const p = get(id);
+    const [low, high] = p.matureMetres.spread;
+    expect(p.size.spacing).toBeCloseTo((low + high) / 2, 5);
+    expect(p.size.spreadYr3).toBe(p.size.spread);
+  }
+});
 it('models a single tomato planting, not a recurring harvest', () => {
   const tomato = assertValid<Cultivated>(
     Cultivated,
