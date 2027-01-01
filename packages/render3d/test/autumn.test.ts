@@ -23,6 +23,27 @@ it('keeps green October leaf blades distinct from drying stalks', () => {
   expect(monthLook(by('cinnamon-fern'), 10).leaf).toBe(foliage.colours.yellow);
 });
 
+it.each([
+  'boneset',
+  'culvers-root',
+  'virginia-mountain-mint',
+  'marsh-blazing-star',
+  'lance-leaved-coreopsis',
+  'blackeyed-susan',
+])('fades spent summer foliage on %s without changing summer green', (id) => {
+  const plant = by(id);
+  const greenShare = (month: number) => {
+    const colours = specimen(plant, month, 1, 0.5)!.geometry.getAttribute('color');
+    let green = 0;
+    for (let i = 0; i < colours.count; i++) {
+      if (colours.getY(i) > 1.3 * colours.getX(i)) green++;
+    }
+    return green / colours.count;
+  };
+  expect(greenShare(7)).toBeGreaterThan(0.1);
+  expect(greenShare(10)).toBeLessThan(0.1);
+});
+
 it('shows maroon pawpaw flowers on bare twigs before the summer canopy', () => {
   const s = by('pawpaw');
   for (const month of [4, 5]) {
