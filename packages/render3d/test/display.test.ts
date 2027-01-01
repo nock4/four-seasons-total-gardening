@@ -40,6 +40,49 @@ it('reserves columbine flowers for later years and lowers spent geranium and phl
   expect(height('woodland-phlox', 10)).toBeLessThan(height('woodland-phlox', 9));
 });
 const by = (id: string) => species.find((s) => s.id === id)!;
+
+function display(id: string, month: number, age: 'year1' | 'mature' = 'mature') {
+  const root = new T.Group();
+  const bark = new T.Mesh(new T.BoxGeometry(0.4, 0.3, 0.3).translate(0, 0.76, 0));
+  bark.name = 'bark';
+  root.add(bark);
+  const model = id === 'cotinus-coggygria' ? { ...by('arrowwood-viburnum'), id } : by(id);
+  dressCrown(root, model, month, 1, age);
+  return root;
+}
+
+it('changes attached displays with age and month, retaining buttonbush nutlets into winter', () => {
+  for (const [id, month, stage] of [
+    ['buttonbush', 7, 'blossom'],
+    ['buttonbush', 9, 'seed'],
+    ['buttonbush', 1, 'seed'],
+    ['serviceberry', 4, 'blossom'],
+    ['serviceberry', 7, 'fruit'],
+  ] as const) {
+    const name = `${id}:${stage}`;
+    expect(display(id, month, 'year1').getObjectByName(name)).toBeUndefined();
+    const mesh = display(id, month).getObjectByName(name) as T.InstancedMesh;
+    expect(mesh.count).toBeGreaterThan(0);
+    const m = new T.Matrix4();
+    mesh.getMatrixAt(0, m);
+    expect(Math.abs(m.elements[12]!)).toBeCloseTo(0.2);
+  }
+  expect(display('buttonbush', 4).children).toHaveLength(1);
+  const winter = display('winterberry', 1);
+  const lod = winter.getObjectByName('holly')!.parent as T.LOD;
+  expect(lod.getObjectForDistance(1)?.name).toBe('winterberry:fruit');
+  expect(lod.getObjectForDistance(8)?.name).toBe('holly');
+});
+
+it('keeps smoke separate from proxy fruit, first-year foliage and fall colour', () => {
+  const tree = (m: number) => display('cotinus-coggygria', m);
+  for (const month of [6, 7, 8]) expect(tree(month).getObjectByName('smoke')).toBeDefined();
+  expect(tree(10).getObjectByName('smoke')).toBeUndefined();
+  expect(tree(10).getObjectByName('leaves')).toBeDefined();
+  expect(tree(10).getObjectByName('cotinus-coggygria:fruit')).toBeUndefined();
+  expect(tree(1).children).toHaveLength(1);
+  expect(display('cotinus-coggygria', 7, 'year1').getObjectByName('smoke')).toBeUndefined();
+});
 function colours(id: string, month: number) {
   const s = by(id);
   const g = specimen(s, month, s.size.height, s.size.spread)!.geometry;

@@ -1334,7 +1334,7 @@ export function buildYard(
         // TreeGen cards bake multiple organs into one texture. Preserve luminance,
         // never a preset flower hue. Bark is a separate mesh.
         if (mesh.name === 'bark') return;
-        if (woody && look.bare) {
+        if (woody && (look.bare || s.id === 'cotinus-coggygria')) {
           mesh.visible = false;
           return;
         }
