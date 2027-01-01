@@ -462,8 +462,8 @@ for (const vp of [
 
     test('A2: a photo that fails to load collapses its box and credit', async ({ page }) => {
       // photos may come from the service worker cache, which page.route can't see
-      await page.context().route('**/photos/wild-bergamot/**', (r) => r.abort());
-      await page.route('**/photos/wild-bergamot/**', (r) => r.abort());
+      await page.context().route('**/photos/season-wild-bergamot/**', (r) => r.abort());
+      await page.route('**/photos/season-wild-bergamot/**', (r) => r.abort());
       await openDemo(page);
       await clickItem(page, 'wild-bergamot-ribbon');
       await expect(page.getByTestId('insp-plant')).toBeVisible();
