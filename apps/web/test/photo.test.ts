@@ -1,4 +1,6 @@
 import { existsSync } from 'node:fs';
+import cultivated from '../../../regions/us-mi-se/cultivated.json';
+import seasons from '../../../regions/us-mi-se/photos/seasonal.json';
 import seedlings from '../src/core/seedlings.json';
 import { validatePhotoCredits } from '../../../tools/data/src/photos/store';
 import { loadRights } from '../../../tools/data/src/rights';
@@ -16,6 +18,18 @@ it('checks seedling file hashes, size limits and image licences against the pack
   // The original guide includes a coneflower outside this region's current plant list.
   keys.push('seedling-echinacea-purpurea');
   expect(validatePhotoCredits(seedlings, PHOTOS, keys, loadRights())).toEqual([]);
+});
+
+it('checks seasonal files, licence, dates, stages and pack membership', () => {
+  const ids = [...species, ...cultivated].map((s) => s.id);
+  expect(validatePhotoCredits(seasons, PHOTOS, ids, loadRights(), true)).toEqual([]);
+  expect(seasons.photos['cotinus-coggygria'].length).toBeGreaterThan(0);
+  for (const p of Object.values(seasons.photos).flat()) {
+    expect(p.dataset).toBe('inaturalist-photos');
+    expect(new URL(p.queryUrl).searchParams.get('quality_grade')).toBe('research');
+    if (p.stage === 'spring') expect([4, 5]).toContain(p.month);
+    if (p.stage === 'fall') expect([10, 11, 12, 1, 2, 3]).toContain(p.month);
+  }
 });
 
 describe('plant card photos', () => {

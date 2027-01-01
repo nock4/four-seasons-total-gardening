@@ -106,7 +106,7 @@ function packPhotos(): Plugin {
     name: 'fstg-pack-photos',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const m = /^\/photos\/([a-z0-9-]+\/[12](-thumb)?\.webp)$/.exec(
+        const m = /^\/photos\/([a-z0-9-]+\/[1-6](-thumb)?\.webp)$/.exec(
           (req.url ?? '').split('?')[0]!,
         );
         const file = m ? join(PHOTOS_DIR, m[1]!) : '';

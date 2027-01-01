@@ -9,7 +9,12 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { PhotoCredits, check, type SpeciesPhoto } from '../../../../packages/schemas/src/index';
+import {
+  PhotoCredits,
+  SeasonalCredits,
+  check,
+  type SpeciesPhoto,
+} from '../../../../packages/schemas/src/index';
 import type { RightsLedger } from '../rights';
 import { IMAGE_LICENSE_URL, normalizeImageLicense } from './licence';
 import type { PhotoCandidate } from './sources';
@@ -29,7 +34,7 @@ function magick(args: string[]): void {
 /** Encode `src` (any image) to a centre-cropped 4:3 WebP with no metadata. */
 export function encodeWebp(src: string, out: string, w: number, h: number, cap: number): void {
   mkdirSync(dirname(out), { recursive: true });
-  for (const q of [72, 64, 56, 48, 40, 32]) {
+  for (const q of [72, 64, 56, 48, 40, 32, 22, 14]) {
     magick([
       src,
       '-auto-orient',
@@ -61,8 +66,9 @@ export function storePhoto(
   rawPath: string,
   photosDir: string,
   speciesId: string,
-  n: 1 | 2,
+  n: 1 | 2 | 3 | 4 | 5 | 6,
 ): StoredPhoto {
+  if (n > 2) speciesId = `season-${speciesId}`;
   const file = `${speciesId}/${n}.webp`;
   const thumb = `${speciesId}/${n}-thumb.webp`;
   encodeWebp(rawPath, join(photosDir, file), PHOTO_W, PHOTO_H, MAX_PHOTO_BYTES);
@@ -135,8 +141,11 @@ export function validatePhotoCredits(
   photosDir: string,
   speciesIds: Iterable<string>,
   ledger: RightsLedger,
+  seasonal = false,
 ): string[] {
-  const errs = check(PhotoCredits, credits).map((e) => `schema ${e.path}: ${e.message}`);
+  const errs = check(seasonal ? SeasonalCredits : PhotoCredits, credits).map(
+    (e) => `schema ${e.path}: ${e.message}`,
+  );
   if (errs.length) return errs;
   const c = credits as PhotoCredits;
   const ids = new Set(speciesIds);
@@ -146,8 +155,16 @@ export function validatePhotoCredits(
       const where = `${id}[${i}]`;
       const want = i === 0 ? 'primary' : 'secondary';
       if (p.role !== want) errs.push(`${where}: role should be ${want}`);
-      if (p.file !== `${id}/${i + 1}.webp` || p.thumb !== `${id}/${i + 1}-thumb.webp`)
-        errs.push(`${where}: file names must be ${id}/${i + 1}.webp and -thumb`);
+      const sp = seasonal ? (credits as SeasonalCredits).photos[id]![i] : undefined;
+      const stem = sp
+        ? `season-${id}/${{ flower: 3, fruit: 4, fall: 5, spring: 6 }[sp.stage]}`
+        : `${id}/${i + 1}`;
+      if (
+        p.file !== `${stem}.webp` ||
+        p.thumb !== `${stem}-thumb.webp` ||
+        list.findIndex((x) => x.file === p.file) !== i
+      )
+        errs.push(`${where}: expected unique ${stem}.webp and -thumb`);
       if (!p.credit.trim() || !p.author.trim()) errs.push(`${where}: missing credit`);
       if (normalizeImageLicense(p.license) !== p.license)
         errs.push(`${where}: licence ${p.license} is not allowed for images`);
