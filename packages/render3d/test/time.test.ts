@@ -21,6 +21,32 @@ it('keeps a fine July fountain below the late summer seed heads and budgets Low 
     expect(model.geometry.boundingBox!.max.y).toBeCloseTo(month === 7 ? 0.55 : 1);
   }
 });
+it('opens the dropseed panicles above the skirt, then loses height, blades and heads in winter', () => {
+  const sample = (month: number) => {
+    const g = specimen(by('prairie-dropseed'), month, 0.9144, 0.762)!.geometry;
+    const p = g.getAttribute('position'),
+      mask = g.getAttribute('thin');
+    let blades = 0,
+      fan = 0,
+      skirt = 0;
+    for (let i = 0; i < p.count; i++) {
+      if (mask.getX(i)) {
+        blades++;
+        skirt = Math.max(skirt, p.getY(i));
+      } else if (p.getY(i) > 0.62) fan = Math.max(fan, Math.hypot(p.getX(i), p.getZ(i)));
+    }
+    return { blades, fan, skirt, stalks: p.count - blades, top: g.boundingBox!.max.y };
+  };
+  const summer = sample(8),
+    winter = sample(1);
+  expect(summer.fan).toBeGreaterThan(0.25);
+  expect(summer.top - summer.skirt).toBeGreaterThan(0.3);
+  expect(summer.top - summer.skirt).toBeLessThan(0.5);
+  expect(winter.skirt).toBeLessThan(summer.skirt);
+  expect(winter.top).toBeLessThan(summer.top);
+  expect(winter.blades).toBeLessThan(summer.blades);
+  expect(winter.stalks).toBeLessThan(summer.stalks);
+});
 it('uses explicit estimates before the pack dimensions, with separate shoot, height and width curves', () => {
   for (const row of Object.values(stock)) expect(row.estimate).toBe(true);
   for (const id of ['red-maple', 'little-bluestem', 'ninebark']) {

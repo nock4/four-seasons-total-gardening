@@ -1448,7 +1448,7 @@ export function buildYard(
     const rng = createRng(seed);
     const sc =
       s.id === 'prairie-dropseed'
-        ? rng.range(1.09, 1.18)
+        ? rng.range(1.11, 1.18)
         : s.id === 'wild-ginger'
           ? rng.range(0.99, 1.24)
           : isCarpetSpecies(s)
@@ -1499,17 +1499,19 @@ export function buildYard(
             width,
             fixed
               ? 1
-              : rim !== undefined
-                ? rng.range(0.75, 1) * (1 - 0.22 * rim)
-                : emergent
-                  ? rng.range(0.64, 1)
-                  : cone
-                    ? rng.range(0.81, 0.99)
-                    : p.detail
-                      ? rng.range(0.82, 1)
-                      : isCarpetSpecies(s)
-                        ? 0.5 + 0.5 * sc
-                        : sc,
+              : s.id === 'prairie-dropseed'
+                ? rng.range(0.81, 1.07)
+                : rim !== undefined
+                  ? rng.range(0.75, 1) * (1 - 0.22 * rim)
+                  : emergent
+                    ? rng.range(0.64, 1)
+                    : cone
+                      ? rng.range(0.81, 0.99)
+                      : p.detail
+                        ? rng.range(0.82, 1)
+                        : isCarpetSpecies(s)
+                          ? 0.5 + 0.5 * sc
+                          : sc,
             width,
           ),
         ),
@@ -2003,7 +2005,17 @@ export function buildYard(
   for (const [p, b] of batches) {
     for (const part of p.parts) {
       const im = new THREE.InstancedMesh(part.geometry, part.material, b.mats.length);
-      b.mats.forEach((m, i) => im.setMatrixAt(i, tmpM.multiplyMatrices(m, part.rel)));
+      b.mats.forEach((m, i) => {
+        im.setMatrixAt(i, tmpM.multiplyMatrices(m, part.rel));
+        if (p.object.name === 'plant:prairie-dropseed') {
+          // Use the seeded orientation to vary maturity of colour without another batch.
+          const warmth = m.elements[0]! / 1.18;
+          im.setColorAt(
+            i,
+            new THREE.Color(1 + warmth * 0.13, 1 - warmth * 0.22, 1 - warmth * 0.16),
+          );
+        }
+      });
       im.instanceMatrix.needsUpdate = true;
       im.computeBoundingSphere();
       im.computeBoundingBox();

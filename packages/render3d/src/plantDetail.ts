@@ -10,11 +10,13 @@ export function cutout(model: T.Mesh) {
     box = g.boundingBox!,
     size = box.getSize(new T.Vector3());
   const canvas = document.createElement('canvas');
-  canvas.width = 768;
-  canvas.height = 256;
+  const fountain = model.name === 'dropseed';
+  const scale = fountain ? 2 : 1;
+  canvas.width = 768 * scale;
+  canvas.height = 256 * scale;
   const ctx = canvas.getContext('2d');
   if (!ctx) return model.clone();
-  const fountain = model.name === 'dropseed';
+  ctx.scale(scale, scale);
   const planes: number[] = [],
     uv: number[] = [];
   const color = new T.Color();
@@ -36,7 +38,7 @@ export function cutout(model: T.Mesh) {
     ctx.rect(0, 0, 256, 256);
     ctx.clip();
     ctx.lineWidth = !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
-    if (fountain) ctx.lineWidth = 0.24;
+    if (fountain) ctx.lineWidth = 0.12;
     for (const k of order) {
       if (fountain) ctx.globalAlpha = g.getAttribute('thin').getX(k) ? 1 : 0.54;
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
@@ -87,9 +89,10 @@ export function cutout(model: T.Mesh) {
     new T.MeshLambertMaterial({
       map,
       emissiveMap: map,
-      emissive: 0x777777,
+      emissive: fountain ? 0x888888 : 0x777777,
       side: T.DoubleSide,
-      alphaTest: 0.22,
+      // Retain subpixel spikelets as the atlas mipmaps down in a drift.
+      alphaTest: fountain ? 0.13 : 0.22,
     }),
   );
   // The horizontal projection is for Orbit only. Seen edge-on it detaches
