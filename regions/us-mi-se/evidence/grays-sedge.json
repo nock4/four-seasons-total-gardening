@@ -26,7 +26,11 @@
       "method": "deterministic read; season-to-month map used only for the conflict check",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "bloom.months", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "bloom.months",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -81,7 +85,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -99,7 +106,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "5d701077721c01944a3f914567a252c7d50eced7c198cbc1d296c11b35d599da",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -140,7 +150,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Often resistant", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Often resistant",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "high",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -163,7 +177,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -181,8 +198,16 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "ea19eb5699e3e2437158d5cbb867e23f4bebabb3bab370081773635db69c02a0",
-      "quotedValue": { "recordsRead": 34, "recordsTotal": 34, "counties": 3 },
-      "normalizedValue": { "Clinton": 2, "Gratiot": 1, "Isabella": 8 },
+      "quotedValue": {
+        "recordsRead": 34,
+        "recordsTotal": 34,
+        "counties": 3
+      },
+      "normalizedValue": {
+        "Clinton": 2,
+        "Gratiot": 1,
+        "Isabella": 8
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -193,8 +218,16 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "Clinton": 2, "Gratiot": 1, "Isabella": 8 },
-        "valueB": { "Clinton": 2, "Gratiot": 1, "Isabella": 8 }
+        "valueA": {
+          "Clinton": 2,
+          "Gratiot": 1,
+          "Isabella": 8
+        },
+        "valueB": {
+          "Clinton": 2,
+          "Gratiot": 1,
+          "Isabella": 8
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -222,8 +255,14 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d9860b99eaa6b32cbb192f17e9962a5a0938f679e7daab28f652d4f9ee4f7fa2",
-      "quotedValue": { "total": 11, "counties": 2 },
-      "normalizedValue": { "Clinton": 2, "Gratiot": 1 },
+      "quotedValue": {
+        "total": 11,
+        "counties": 2
+      },
+      "normalizedValue": {
+        "Clinton": 2,
+        "Gratiot": 1
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -234,8 +273,14 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Clinton": 2, "Gratiot": 1 },
-        "valueB": { "Clinton": 2, "Gratiot": 1 }
+        "valueA": {
+          "Clinton": 2,
+          "Gratiot": 1
+        },
+        "valueB": {
+          "Clinton": 2,
+          "Gratiot": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -263,8 +308,16 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "ea19eb5699e3e2437158d5cbb867e23f4bebabb3bab370081773635db69c02a0",
-      "quotedValue": { "recordsRead": 34, "recordsTotal": 34, "counties": 3 },
-      "normalizedValue": { "St. Clair": 1, "Washtenaw": 1, "Wayne": 2 },
+      "quotedValue": {
+        "recordsRead": 34,
+        "recordsTotal": 34,
+        "counties": 3
+      },
+      "normalizedValue": {
+        "St. Clair": 1,
+        "Washtenaw": 1,
+        "Wayne": 2
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -275,8 +328,16 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "St. Clair": 1, "Washtenaw": 1, "Wayne": 2 },
-        "valueB": { "St. Clair": 1, "Washtenaw": 1, "Wayne": 2 }
+        "valueA": {
+          "St. Clair": 1,
+          "Washtenaw": 1,
+          "Wayne": 2
+        },
+        "valueB": {
+          "St. Clair": 1,
+          "Washtenaw": 1,
+          "Wayne": 2
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -304,7 +365,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "3b48d293a90fbb31de5ee9062b9b3225fdc3cb483c026544bb325cc4b3d2c027",
-      "quotedValue": { "total": 11, "counties": 0 },
+      "quotedValue": {
+        "total": 11,
+        "counties": 0
+      },
       "normalizedValue": {},
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
@@ -345,7 +409,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "ea19eb5699e3e2437158d5cbb867e23f4bebabb3bab370081773635db69c02a0",
-      "quotedValue": { "recordsRead": 34, "recordsTotal": 34, "counties": 6 },
+      "quotedValue": {
+        "recordsRead": 34,
+        "recordsTotal": 34,
+        "counties": 6
+      },
       "normalizedValue": {
         "Barry": 1,
         "Clinton": 1,
@@ -407,7 +475,10 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "56c1b37546e0db9d964ec2f080d44e7401ab6cd276681cd8526d3af04a9760ba",
-      "quotedValue": { "total": 12, "counties": 6 },
+      "quotedValue": {
+        "total": 12,
+        "counties": 6
+      },
       "normalizedValue": {
         "Eaton": 1,
         "Genesee": 3,
@@ -469,7 +540,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -510,7 +584,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "perennial",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -561,7 +639,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "light.levels",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -596,7 +678,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "conifer": false, "text": "Sedge with spiky globe fruits" },
+      "normalizedValue": {
+        "conifer": false,
+        "text": "Sedge with spiky globe fruits"
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (look3D); B: independent reader",
@@ -607,8 +692,14 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "conifer": false, "text": "Sedge with spiky globe fruits" },
-        "valueB": { "conifer": false, "text": "Sedge with spiky globe fruits" }
+        "valueA": {
+          "conifer": false,
+          "text": "Sedge with spiky globe fruits"
+        },
+        "valueB": {
+          "conifer": false,
+          "text": "Sedge with spiky globe fruits"
+        }
       },
       "conflicts": [],
       "holdReasons": [
@@ -618,7 +709,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -643,7 +737,11 @@
       "method": "feet to metres (x 0.3048), 3 dp",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "size.maxHeight", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "size.maxHeight",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -671,7 +769,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "2–3 ft", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "2–3 ft",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": [0.61, 0.914],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -694,7 +796,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" },
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://www.minnesotawildflowers.info/grass-sedge-rush/grays-sedge",
           "accessed": "2026-12-16"
@@ -743,7 +848,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -761,7 +869,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "941c4f1b07c12fe74cef2a0b60e2c6c987fa55a1c32f8c7b75c64c9e0635b2df",
-      "quotedValue": { "min": 5.7, "max": 7.2 },
+      "quotedValue": {
+        "min": 5.7,
+        "max": 7.2
+      },
       "normalizedValue": [5.7, 7.2],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -837,14 +948,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "941c4f1b07c12fe74cef2a0b60e2c6c987fa55a1c32f8c7b75c64c9e0635b2df",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "soil.textures",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -883,7 +1002,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "textures": ["loam", "clay"], "partial": false },
+      "normalizedValue": {
+        "textures": ["loam", "clay"],
+        "partial": false
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -894,8 +1016,14 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["loam", "clay"], "partial": false },
-        "valueB": { "textures": ["loam", "clay"], "partial": false }
+        "valueA": {
+          "textures": ["loam", "clay"],
+          "partial": false
+        },
+        "valueB": {
+          "textures": ["loam", "clay"],
+          "partial": false
+        }
       },
       "conflicts": [],
       "holdReasons": [
@@ -905,7 +1033,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -923,7 +1054,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Clump about 1.5–2 ft across", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Clump about 1.5–2 ft across",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "clump",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -946,7 +1081,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -1005,7 +1143,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Moist to wet", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Moist to wet",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": ["medium", "wet"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1028,7 +1170,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -1046,7 +1191,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "FACW",
+        "NCNE": "FACW"
+      },
       "normalizedValue": "FACW",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -1058,8 +1206,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACW", "NCNE": "FACW" },
-        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -1114,9 +1268,153 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
+    },
+    {
+      "claimId": "a02e97f3f43db73f",
+      "taxon": "Carex grayi",
+      "conceptId": "wcvp:227118",
+      "field": "wildlife.hostPlant",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+      "recordId": "grays-sedge.wildlife.hostPlant",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "8f34027d7bcfd6b30ae0e7343e32b3b5787b3e08415c0034fde4fd6081685e1f",
+      "quotedValue": "Host for some satyr butterfly caterpillars.",
+      "normalizedValue": true,
+      "unit": null,
+      "scope": "wildlife.hostPlant",
+      "method": "Project summary of the cited record.",
+      "packValue": false,
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": true,
+        "valueB": true
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json wildlife.hostPlant",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "6768d347751943d7",
+      "taxon": "Carex grayi",
+      "conceptId": "wcvp:227118",
+      "field": "bloom.months",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+      "recordId": "grays-sedge.bloom.months",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "78226594b2b5d195f254559ed3bb8030200c823335e757c0848b918fbf901d86",
+      "quotedValue": "Reported flowering: May to June. Local dates vary.",
+      "normalizedValue": [5, 6],
+      "unit": null,
+      "scope": "bloom.months",
+      "method": "Project summary of the cited record.",
+      "packValue": [],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [5, 6],
+        "valueB": [5, 6]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.months",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "c40efa4e9a3064ed",
+      "taxon": "Carex grayi",
+      "conceptId": "wcvp:227118",
+      "field": "appearance.winterInterest",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+      "recordId": "grays-sedge.appearance.winterInterest",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "40bafc484b93a6bb337706e1b0e778cd47a3dfca92cc66dd920cd7ecea6f9f27",
+      "quotedValue": "Dried fruits can persist into winter.",
+      "normalizedValue": "Dried fruits",
+      "unit": null,
+      "scope": "appearance.winterInterest",
+      "method": "Project summary of the cited record.",
+      "packValue": "Not checked yet.",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "Dried fruits",
+        "valueB": "Dried fruits"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json appearance.winterInterest",
+        "auto": true
+      }
     }
   ],
   "history": [

@@ -26,7 +26,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": ["full", "part"], "provenance": "fstg-kit" },
+      "related": {
+        "field": "light.levels",
+        "value": ["full", "part"],
+        "provenance": "fstg-kit"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -60,7 +64,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "dbc2c739c26a2477faa0693b55cd2417be80c3f7a21725619b35aecebc8ce7cb",
-      "quotedValue": { "min": 5.5, "max": 7.5 },
+      "quotedValue": {
+        "min": 5.5,
+        "max": 7.5
+      },
       "normalizedValue": [5.5, 7.5],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -142,14 +149,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "dbc2c739c26a2477faa0693b55cd2417be80c3f7a21725619b35aecebc8ce7cb",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["loam", "clay"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["loam", "clay"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -198,11 +213,63 @@
         "valueA": "none",
         "valueB": "none"
       },
-      "conflicts": [{ "kind": "opposing-category", "detail": "drought tolerance medium vs None" }],
+      "conflicts": [
+        {
+          "kind": "opposing-category",
+          "detail": "drought tolerance medium vs None"
+        }
+      ],
       "holdReasons": ["opposing-category: drought tolerance medium vs None"],
       "state": "held",
       "confidence": null,
       "review": null
+    },
+    {
+      "claimId": "814a5da966824b8d",
+      "taxon": "Viburnum trilobum",
+      "conceptId": "wcvp:2458670",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/viburnum-trilobum/",
+      "recordId": "american-highbush-cranberry.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "4eb08d26a6f8a6a5d6e41166ab8880e6ce6e4ccff21058a6186b7d371f2b8ab9",
+      "quotedValue": "The flowers are white.",
+      "normalizedValue": "white",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#9c3d54",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "white",
+        "valueB": "white"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/viburnum-trilobum/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
+        "auto": true
+      }
     }
   ],
   "history": [

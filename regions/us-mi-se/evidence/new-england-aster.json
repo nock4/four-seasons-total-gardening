@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "bc307c052823f8f6e6b400e868f9392beff80ae7916f62f6c3ea4604df83188f",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "FACW",
+        "NCNE": "FACW"
+      },
       "normalizedValue": "FACW",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACW", "NCNE": "FACW" },
-        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,147 @@
         "at": "2026-12-20T07:04:18.351Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "6f463431c7a96558",
+      "taxon": "Symphyotrichum novae-angliae",
+      "conceptId": "wcvp:3103552",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+      "recordId": "new-england-aster.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "fbe42282ccc9b0a13f5070f2c181eb5c997e00c030c75ba3bbcec951ea645eb8",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["full", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["full"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["full", "part"],
+        "valueB": ["full", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "c0e8aa3d2b3f9650",
+      "taxon": "Symphyotrichum novae-angliae",
+      "conceptId": "wcvp:3103552",
+      "field": "light.minSunHours",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+      "recordId": "new-england-aster.light.minSunHours",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "fbe42282ccc9b0a13f5070f2c181eb5c997e00c030c75ba3bbcec951ea645eb8",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": 2,
+      "unit": null,
+      "scope": "light.minSunHours",
+      "method": "Project summary of the cited record.",
+      "packValue": 6,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 2,
+        "valueB": 2
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.minSunHours",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "bd6af20c67cf115c",
+      "taxon": "Symphyotrichum novae-angliae",
+      "conceptId": "wcvp:3103552",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+      "recordId": "new-england-aster.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "f462c3bde2b6f255ea4c8039e2d589b9d43b039549e41a1421c2a9ab32ad4b5a",
+      "quotedValue": "Also grows in sand. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay", "sand"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam", "clay"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay", "sand"],
+        "valueB": ["loam", "clay", "sand"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

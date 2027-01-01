@@ -83,9 +83,7 @@ for (const id of ['bad', 'showcase', 'prairie-garden', 'kitchen-garden'])
     if (id === 'showcase') {
       expect(
         findings.some((f) =>
-          f.sentence.includes(
-            'Rudbeckia (Black-eyed Susan, Orange coneflower, Sweet black-eyed Susan)',
-          ),
+          f.sentence.includes('Rudbeckia (Black-eyed Susan, Orange coneflower)'),
         ),
       ).toBe(true);
       const fix = findings.find((f) => f.sentence.includes('No native blooms'))?.proposal;

@@ -64,7 +64,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "c0e275d4050e031f4df7a2d7389477789e029bdfb528203d24f56fd20ade6a72",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -105,7 +108,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Often resistant", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Often resistant",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "high",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -125,7 +132,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -143,7 +153,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "c4c8ef2c49ded2575354d4dd2ac24a9d353e61bb6589957451c70f8550442392",
-      "quotedValue": { "total": 23, "counties": 5 },
+      "quotedValue": {
+        "total": 23,
+        "counties": 5
+      },
       "normalizedValue": {
         "Isabella": 2,
         "Jackson": 4,
@@ -161,8 +174,20 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Isabella": 2, "Jackson": 4, "Livingston": 1, "Oakland": 1, "Washtenaw": 1 },
-        "valueB": { "Isabella": 2, "Jackson": 4, "Livingston": 1, "Oakland": 1, "Washtenaw": 1 }
+        "valueA": {
+          "Isabella": 2,
+          "Jackson": 4,
+          "Livingston": 1,
+          "Oakland": 1,
+          "Washtenaw": 1
+        },
+        "valueB": {
+          "Isabella": 2,
+          "Jackson": 4,
+          "Livingston": 1,
+          "Oakland": 1,
+          "Washtenaw": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -190,7 +215,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d315e35e767388946cb2c923ec0395c4164333460a59750f97cfab9f87c4dc2d",
-      "quotedValue": { "recordsRead": 27, "recordsTotal": 27, "counties": 9 },
+      "quotedValue": {
+        "recordsRead": 27,
+        "recordsTotal": 27,
+        "counties": 9
+      },
       "normalizedValue": {
         "Charlevoix": 5,
         "Clare": 1,
@@ -261,8 +290,14 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d315e35e767388946cb2c923ec0395c4164333460a59750f97cfab9f87c4dc2d",
-      "quotedValue": { "recordsRead": 27, "recordsTotal": 27, "counties": 1 },
-      "normalizedValue": { "Mackinac": 1 },
+      "quotedValue": {
+        "recordsRead": 27,
+        "recordsTotal": 27,
+        "counties": 1
+      },
+      "normalizedValue": {
+        "Mackinac": 1
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -273,8 +308,12 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "Mackinac": 1 },
-        "valueB": { "Mackinac": 1 }
+        "valueA": {
+          "Mackinac": 1
+        },
+        "valueB": {
+          "Mackinac": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -302,7 +341,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "182f91ed2e874be7659482f68176f71c0d77c72305facf49a0aea08adb8374e4",
-      "quotedValue": { "total": 3, "counties": 0 },
+      "quotedValue": {
+        "total": 3,
+        "counties": 0
+      },
       "normalizedValue": {},
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
@@ -343,8 +385,14 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "d315e35e767388946cb2c923ec0395c4164333460a59750f97cfab9f87c4dc2d",
-      "quotedValue": { "recordsRead": 27, "recordsTotal": 27, "counties": 1 },
-      "normalizedValue": { "Chippewa": 1 },
+      "quotedValue": {
+        "recordsRead": 27,
+        "recordsTotal": 27,
+        "counties": 1
+      },
+      "normalizedValue": {
+        "Chippewa": 1
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -355,8 +403,12 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "Chippewa": 1 },
-        "valueB": { "Chippewa": 1 }
+        "valueA": {
+          "Chippewa": 1
+        },
+        "valueB": {
+          "Chippewa": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -384,8 +436,13 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "e2d94de4cf5673bc006be42abfe10a7c41b139b996f27b637c33d000ad4bfdc5",
-      "quotedValue": { "total": 1, "counties": 1 },
-      "normalizedValue": { "Chippewa": 1 },
+      "quotedValue": {
+        "total": 1,
+        "counties": 1
+      },
+      "normalizedValue": {
+        "Chippewa": 1
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -396,8 +453,12 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Chippewa": 1 },
-        "valueB": { "Chippewa": 1 }
+        "valueA": {
+          "Chippewa": 1
+        },
+        "valueB": {
+          "Chippewa": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -425,7 +486,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -511,7 +575,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "perennial",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -557,7 +625,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "conifer": false, "text": "Upright broadleaf with pink domes" },
+      "normalizedValue": {
+        "conifer": false,
+        "text": "Upright broadleaf with pink domes"
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (look3D); B: independent reader",
@@ -568,15 +639,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "conifer": false, "text": "Upright broadleaf with pink domes" },
-        "valueB": { "conifer": false, "text": "Upright broadleaf with pink domes" }
+        "valueA": {
+          "conifer": false,
+          "text": "Upright broadleaf with pink domes"
+        },
+        "valueB": {
+          "conifer": false,
+          "text": "Upright broadleaf with pink domes"
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -594,7 +674,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "3–5 ft", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "3–5 ft",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": [0.914, 1.524],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -650,7 +734,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "textures": ["sand", "loam", "clay"], "partial": false },
+      "normalizedValue": {
+        "textures": ["sand", "loam", "clay"],
+        "partial": false
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -661,15 +748,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["sand", "loam", "clay"], "partial": false },
-        "valueB": { "textures": ["sand", "loam", "clay"], "partial": false }
+        "valueA": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        },
+        "valueB": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -687,7 +783,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Rapid underground colonies", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Rapid underground colonies",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "rhizome",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -811,7 +911,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -829,8 +932,14 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "UPL" },
-      "normalizedValue": { "MW": "FACU", "NCNE": "UPL" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "UPL"
+      },
+      "normalizedValue": {
+        "MW": "FACU",
+        "NCNE": "UPL"
+      },
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
       "method": "exact name and column; no conversion",
@@ -841,8 +950,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "UPL" },
-        "valueB": { "MW": "FACU", "NCNE": "UPL" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "UPL"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "UPL"
+        }
       },
       "conflicts": [
         {
@@ -895,9 +1010,59 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
+    },
+    {
+      "claimId": "79a423de2d523e7e",
+      "taxon": "Asclepias syriaca",
+      "conceptId": "wcvp:501428",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://michiganflora.net/record/162",
+      "recordId": "common-milkweed.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "1f52b0abed36bf261ff483511b43067d6ba40df19f1e0583cd27b0dc97513ba5",
+      "quotedValue": "The flowers are typically dusty pink.",
+      "normalizedValue": "dusty-pink",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#e6e4c4",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "dusty-pink",
+        "valueB": "dusty-pink"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://michiganflora.net/record/162",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
+        "auto": true
+      }
     }
   ],
   "history": [

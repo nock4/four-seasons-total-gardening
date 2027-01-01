@@ -241,7 +241,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -331,6 +332,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "82ee230a30d3bb72",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/viburnum-dentatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -389,9 +410,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -496,6 +518,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "4b94079be0134e6a",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "63c823891d7e5781",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-oolentangiense/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-oolentangiense/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -733,7 +793,8 @@
     },
     "light": {
       "levels": [
-        "shade"
+        "shade",
+        "part"
       ],
       "minSunHours": 0,
       "src": "fstg-kit"
@@ -751,7 +812,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -848,6 +910,44 @@
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true,
         "mapped": "source says \"None\"; pack scale low/medium/high has no none, so low"
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "53e9ae163a8bf511",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "2c7be8d4b10d5783",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -894,7 +994,7 @@
     "size": {
       "height": 1.2192,
       "spread": 1.2192,
-      "maxHeight": 1.2192,
+      "maxHeight": 1.8288,
       "heightYr3": 1.2192,
       "spreadYr3": 1.2192,
       "spacing": 0.9144,
@@ -943,7 +1043,7 @@
         5,
         6
       ],
-      "colour": "#5a2a5a",
+      "colour": "#f4efe6",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -1047,6 +1147,45 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "5db2281263d372d9",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true,
+        "mapped": "white → #f4efe6 (display swatch)"
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "f65c16863ad85219",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers have five white petals.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 6 feet tall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -1122,7 +1261,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well"
@@ -1252,6 +1392,26 @@
         "reviewedAt": "2026-12-22T15:03:30.004Z",
         "auto": true,
         "mapped": "purple-bronze → #906573 (display swatch)"
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "3167d20ebbb69325",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Tolerates clay. Keep the soil well drained.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -1325,7 +1485,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "moderate",
@@ -1416,6 +1577,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "abcbebf656fc0063",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -1491,7 +1672,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -1507,7 +1689,7 @@
         7,
         8
       ],
-      "colour": "#c9a46e",
+      "colour": "#78964d",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -1586,11 +1768,50 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e9f515c6da30e72f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e18c4fb1e47e4a25",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "green → #78964d (display swatch)"
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Clay is suitable. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flower spikes start out green.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -1645,9 +1866,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -1662,7 +1884,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well"
@@ -1671,7 +1894,7 @@
         4.8,
         6.8
       ],
-      "salt": "low",
+      "salt": "medium",
       "src": "estimate",
       "textureClasses": [
         "coarse",
@@ -1712,8 +1935,8 @@
     },
     "toxic": {
       "toxic": true,
-      "src": "estimate",
-      "note": "milky sap; toxic if eaten"
+      "src": "fstg-plant-review-2026-12",
+      "note": "The clear sap can irritate skin. Eating the plant can cause stomach upset and vomiting."
     },
     "cost": {
       "low": 3,
@@ -1763,12 +1986,11 @@
         "auto": true
       },
       "soil.salt": {
-        "src": "usda-plants-characteristics",
-        "claimId": "5b52dae25dd7300b",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-16T22:21:44.803Z",
-        "auto": true,
-        "mapped": "source says \"None\"; pack scale low/medium/high has no none, so low"
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "29820ce36b1b0bee",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       },
       "soil.textureClasses": {
         "src": "usda-plants-characteristics",
@@ -1776,6 +1998,109 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "5844b04999d19d51",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "toxic.toxic": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c1285799e8f02439",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "9ef6fd37ba731e20",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e652f45ced1a64cf",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e3ff64114b273813",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The clear sap can irritate skin. Eating the plant can cause stomach upset and vomiting.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The clear sap can irritate skin. Eating the plant can cause stomach upset and vomiting.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Use well-drained soil.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.salt": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Moderate salt tolerance.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -1822,7 +2147,7 @@
     },
     "size": {
       "height": 2.4384,
-      "spread": 2.4384,
+      "spread": 1.8288,
       "maxHeight": 2.4384,
       "heightYr3": 1.463,
       "spreadYr3": 1.463,
@@ -1873,7 +2198,7 @@
         7,
         8
       ],
-      "colour": "#8fa36a",
+      "colour": "#ece6cf",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -1965,6 +2290,45 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6208c6324a8a647d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c14e8e4ed66a9a26",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "cream-white → #ece6cf (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Using the nearest published mature width, 6 feet. Spacing is separate.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are creamy or dull white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -2238,7 +2602,7 @@
       "months": [
         5
       ],
-      "colour": "#3a2a48",
+      "colour": "#f1dcdc",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -2326,6 +2690,27 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ab5b11153d85b9fc",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "pink-white → #f1dcdc (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are off-white to pink.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/aronia-melanocarpa/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -2569,9 +2954,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -2691,6 +3077,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "3b99ec7930c41b6b",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "fe9c4748f1f8c264",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/coreopsis-lanceolata/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/coreopsis-lanceolata/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -2789,7 +3213,7 @@
         5,
         6
       ],
-      "colour": "#9c3d54",
+      "colour": "#f4efe6",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -2886,6 +3310,27 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:47.951Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "814a5da966824b8d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "white → #f4efe6 (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/viburnum-trilobum/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -3929,7 +4374,7 @@
       "months": [
         6
       ],
-      "colour": "#a4b08e",
+      "colour": "#f4efe6",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -4019,6 +4464,27 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "2df20028828c8186",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "white → #f4efe6 (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cornus-foemina/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -4092,7 +4558,9 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -4185,11 +4653,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "439eb4988d9ba0d2",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay and sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -4263,7 +4751,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well"
@@ -4372,6 +4861,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ec3f834648aea567",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Well-drained soil is best.",
+        "citations": [
+          {
+            "url": "https://hort.extension.wisc.edu/articles/prairie-smoke-geum-triflorum/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -4427,7 +4936,8 @@
     },
     "light": {
       "levels": [
-        "shade"
+        "shade",
+        "part"
       ],
       "minSunHours": 0,
       "src": "fstg-kit"
@@ -4457,7 +4967,7 @@
       "months": [
         4
       ],
-      "colour": "#5f7d4c",
+      "colour": "#704356",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -4467,7 +4977,7 @@
     "wildlife": {
       "pollinators": "low",
       "birds": "low",
-      "hostPlant": false,
+      "hostPlant": true,
       "src": "estimate"
     },
     "deer": {
@@ -4532,6 +5042,63 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "1fe08d7a74e54bfb",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "99a7b418080ef65c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "9aaf64071f15b568",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "brown-purple → #704356 (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Host for pipevine swallowtail caterpillars.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flower lobes are brownish purple.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -4604,7 +5171,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -4729,6 +5297,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "82d510750f17cb66",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/corylus-americana/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -4803,7 +5391,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -4917,6 +5506,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "2c03b8e9fea1969b",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -4990,7 +5599,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -5111,6 +5721,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T07:05:13.270Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "0c973804a8ba3e11",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ostrya-virginiana/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -5673,9 +6303,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 4,
       "src": "fstg-kit"
     },
     "water": {
@@ -5795,6 +6426,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "f2fcdc7798cf0a45",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "26668b2259caf895",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/grass-sedge-rush/junegrass",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Also grows in part shade. The planner uses four hours for part shade.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/grass-sedge-rush/junegrass",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -6201,7 +6870,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -6316,6 +6986,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T07:05:13.270Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "2dd98b51b32c7783",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/liatris-spicata/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -6577,9 +7267,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -6711,6 +7402,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-20T07:04:18.351Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "2be9773e41d2db09",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "fd17c20b74fcbb57",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -6757,7 +7486,7 @@
     "size": {
       "height": 1.524,
       "spread": 0.3048,
-      "maxHeight": 1.524,
+      "maxHeight": 1.8288,
       "heightYr3": 1.524,
       "spreadYr3": 0.3048,
       "spacing": 0.4572,
@@ -6886,6 +7615,13 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T02:15:41.755Z",
         "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "aad5451961bd5fe4",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -6905,6 +7641,17 @@
           {
             "url": "https://arb.umn.edu/plantsale/plants?page=47",
             "accessed": "2026-12-21"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 6 feet tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/michigan-lily",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -6981,7 +7728,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -7076,11 +7824,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-20T07:04:18.351Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "265e0ff33695d38f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-virginianum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -7152,7 +7920,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -7173,7 +7942,7 @@
       "months": [
         5
       ],
-      "colour": "#7e9c70",
+      "colour": "#ece6cf",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -7270,6 +8039,45 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-20T07:04:18.351Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "dfad045053e7222d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c23e4ba89d66851d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "cream-white → #ece6cf (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/viburnum-lentago/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are creamy or dull white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/viburnum-lentago/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -7327,9 +8135,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -7345,7 +8154,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -7440,11 +8250,67 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-20T07:04:18.351Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6f463431c7a96558",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c0e8aa3d2b3f9650",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "bd6af20c67cf115c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-novae-angliae/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -8052,9 +8918,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 4,
       "src": "fstg-kit"
     },
     "water": {
@@ -8160,11 +9027,49 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "de5e7fe6f7b75146",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "62637a23814a1713",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/nodding-wild-onion",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Also grows in part shade. The planner uses four hours for part shade.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/nodding-wild-onion",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -8969,7 +9874,9 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -9085,6 +9992,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "fb69de2c2e588f5d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay and sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/phlox-divaricata/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -9130,7 +10057,7 @@
     },
     "size": {
       "height": 6.096,
-      "spread": 3.6576,
+      "spread": 4.572,
       "maxHeight": 6.096,
       "heightYr3": 1.8288,
       "spreadYr3": 1.0973,
@@ -9156,7 +10083,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -9275,6 +10203,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "18b9fa1a5c1990de",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "90c832b2422ff670",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Using the nearest published mature width, 15 feet. Spacing is separate.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/prunus-americana/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/prunus-americana/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -9347,7 +10313,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -9462,6 +10429,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6bdaedbe4af27248",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -9552,7 +10539,7 @@
         5,
         6
       ],
-      "colour": "#b4473f",
+      "colour": "#ece6cf",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -9631,6 +10618,27 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6d7df35ef7080013",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "cream-white → #ece6cf (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are creamy or dull white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cornus-sericea/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -9706,7 +10714,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -9800,11 +10809,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "14548e0545a3b7b1",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/veronicastrum-virginicum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -10051,7 +11080,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "moderate",
@@ -10167,6 +11197,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c4aef95c6f3da9f5",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/juncus-effusus/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -10222,7 +11272,8 @@
     },
     "light": {
       "levels": [
-        "shade"
+        "shade",
+        "part"
       ],
       "minSunHours": 0,
       "src": "fstg-kit"
@@ -10238,7 +11289,9 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -10327,6 +11380,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ca2de7be0455f91e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "36077a790003f370",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay and sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/polygonatum-pubescens/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/polygonatum-pubescens/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -10371,7 +11462,7 @@
     "size": {
       "height": 0.3048,
       "spread": 0.4572,
-      "maxHeight": 0.3048,
+      "maxHeight": 0.4572,
       "heightYr3": 0.3048,
       "spreadYr3": 0.4572,
       "spacing": 0.3048,
@@ -10483,6 +11574,26 @@
         "reviewedAt": "2026-12-22T15:03:30.004Z",
         "auto": true,
         "mapped": "winter retention unverified; remove estimate (unknown)"
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "db04f6f6662c803e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 1.5 feet tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/grass-sedge-rush/pennsylvania-sedge",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -10546,7 +11657,8 @@
     },
     "water": {
       "levels": [
-        "wet"
+        "wet",
+        "medium"
       ],
       "drought": "low",
       "flood": "medium",
@@ -10646,11 +11758,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "water.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "8b4faa04f542e1e0",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "water.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in moist soil.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/onoclea-sensibilis/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -10894,7 +12026,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -10972,7 +12105,29 @@
         "look": "bare"
       }
     ],
-    "review": "unreviewed"
+    "review": "unreviewed",
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-obovatus/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6caead959eb6d288",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    }
   },
   {
     "schema": "fstg.species",
@@ -11191,9 +12346,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -11208,7 +12364,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well"
@@ -11297,6 +12454,62 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "fb77ae3e4d772fc0",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "50c9c4588ada8927",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "df26ac0aae3a58fb",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/liatris-aspera/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/liatris-aspera/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/liatris-aspera/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -11384,7 +12597,7 @@
         4,
         5
       ],
-      "colour": "#8fbf6a",
+      "colour": "#f4efe6",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -11466,11 +12679,32 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "a50d6048014eb7ab",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "white → #f4efe6 (display swatch)"
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are white.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/wild-strawberry",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -11543,7 +12777,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well"
@@ -11556,7 +12791,7 @@
       "months": [
         4
       ],
-      "colour": "#c4664a",
+      "colour": "#d4d668",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -11639,11 +12874,50 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c9070931399fe14d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "d41ebf7708785553",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "green-yellow → #d4d668 (display swatch)"
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rhus-aromatica/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are greenish yellow.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rhus-aromatica/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -11715,7 +12989,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -11831,6 +13106,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "de2c2bff98cac92e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/amelanchier-laevis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -11847,16 +13142,16 @@
       "michiganFlora": 438
     },
     "nativity": {
-      "status": "region-native",
-      "regionNative": true,
-      "label": "Michigan native",
+      "status": "us-native",
+      "regionNative": false,
+      "label": "US native, not Michigan native",
       "evidence": [
         {
           "source": "michigan-flora",
-          "claim": "Michigan Flora record for this species lists it as native to Michigan.",
+          "claim": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
           "ref": "438",
           "url": "https://michiganflora.net/record/438",
-          "accessed": "2026-12-16"
+          "accessed": "2026-12-31"
         }
       ]
     },
@@ -11886,9 +13181,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -11904,7 +13200,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -11993,6 +13290,134 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "nativity.status": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "26171980a2848689",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "nativity.label": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ffb065cb0bf18530",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "nativity.regionNative": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "8943bd3f66ad2047",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "nativity.evidence": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "07b108283f86789a",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "3749d3993247111d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ce232ce2930f3729",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "2f04c14be4aeac2d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "nativity.status": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "nativity.label": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "nativity.regionNative": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "nativity.evidence": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -12040,7 +13465,7 @@
     "size": {
       "height": 1.524,
       "spread": 0.762,
-      "maxHeight": 1.524,
+      "maxHeight": 2.1336,
       "heightYr3": 1.524,
       "spreadYr3": 0.762,
       "spacing": 0.762,
@@ -12049,9 +13474,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 4,
       "src": "fstg-kit"
     },
     "water": {
@@ -12067,7 +13493,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -12092,7 +13519,7 @@
         9,
         10
       ],
-      "colour": "#b9b37a",
+      "colour": "#8c4064",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -12191,6 +13618,99 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "a0e359daa50dc405",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "48b77be36a9192f2",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "781477ac867f296a",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "71c3027d596c6735",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "4ce476fc39ea5c9f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "red-purple → #8c4064 (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade. Stems may flop.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Also grows in part shade. Stems may flop. The planner uses four hours for part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 7 feet tall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flower parts are dark red to purple.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -12587,7 +14107,7 @@
     "size": {
       "height": 1.2192,
       "spread": 0.6096,
-      "maxHeight": 1.2192,
+      "maxHeight": 1.524,
       "heightYr3": 1.2192,
       "spreadYr3": 0.6096,
       "spacing": 0.6096,
@@ -12614,7 +14134,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "moderate",
@@ -12736,6 +14257,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "7edecbf09257297e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "b0b139fa0f38cb0c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Keep sand moist.",
+        "citations": [
+          {
+            "url": "https://illinoiswildflowers.info/grasses/plants/tussock_sedge.html",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 5 feet tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/grass-sedge-rush/tussock-sedge",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -12791,9 +14350,10 @@
     },
     "light": {
       "levels": [
-        "full"
+        "full",
+        "part"
       ],
-      "minSunHours": 6,
+      "minSunHours": 2,
       "src": "fstg-kit"
     },
     "water": {
@@ -12808,7 +14368,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "moderate",
@@ -12902,11 +14463,67 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "798b7cd0d5d44798",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "983787cf3e12bdc2",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "f56a9d82d4791371",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/verbena-hastata/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/verbena-hastata/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/verbena-hastata/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -12979,7 +14596,8 @@
     "soil": {
       "textures": [
         "loam",
-        "clay"
+        "clay",
+        "sand"
       ],
       "drainage": [
         "moderate",
@@ -13094,6 +14712,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c76fa74cfbb45905",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-virginica/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -13150,7 +14788,8 @@
     "light": {
       "levels": [
         "part",
-        "shade"
+        "shade",
+        "full"
       ],
       "minSunHours": 2,
       "src": "fstg-kit"
@@ -13166,7 +14805,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -13282,6 +14922,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "f580df35da24ebde",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "1cbd33c81fa7a381",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/viola-sororia/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in full sun.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/viola-sororia/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -13378,7 +15056,7 @@
       "months": [
         6
       ],
-      "colour": "#c0392b",
+      "colour": "#dce6c8",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -13475,6 +15153,27 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ac1dc65304abf871",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "green-white → #dce6c8 (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are greenish white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ilex-verticillata/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -13547,7 +15246,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -13662,6 +15362,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-23T07:02:25.435Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6dfcbec6cd136341",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -13873,7 +15593,7 @@
     "size": {
       "height": 0.6096,
       "spread": 0.6096,
-      "maxHeight": 0.6096,
+      "maxHeight": 0.9144,
       "heightYr3": 0.6096,
       "spreadYr3": 0.6096,
       "spacing": 0.4572,
@@ -13882,7 +15602,8 @@
     },
     "light": {
       "levels": [
-        "shade"
+        "shade",
+        "part"
       ],
       "minSunHours": 0,
       "src": "fstg-kit"
@@ -13898,7 +15619,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -13986,6 +15708,62 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T07:05:13.270Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "f9ca59883e5a5485",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "efd30af56a117eaf",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "44af00a82745b5ce",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in part shade.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in sand. Check drainage and moisture separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 3 feet tall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -14458,7 +16236,7 @@
     },
     "bloom": {
       "months": [],
-      "colour": "#c9a46e",
+      "colour": "#a9bd85",
       "src": "estimate"
     },
     "appearance": {
@@ -14699,6 +16477,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The spikelets range from pale green to purple.",
+        "citations": [
+          {
+            "url": "https://illinoiswildflowers.info/grasses/plants/bluejoint.html",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -14788,6 +16577,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "99a5cfa2b0f36c41",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "pale-green → #a9bd85 (display swatch)"
       }
     }
   },
@@ -15283,7 +17080,9 @@
       "src": "fstg-garden-dossier-2026-12"
     },
     "bloom": {
-      "months": [],
+      "months": [
+        4
+      ],
       "colour": "#a1b994",
       "src": "estimate"
     },
@@ -15504,6 +17303,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Reported flowering: April. Local dates vary.",
+        "citations": [
+          {
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=279734",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -15578,6 +17388,13 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ce3bb8720b4a1574",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     }
   },
@@ -15635,7 +17452,7 @@
     "size": {
       "height": 0.808,
       "spread": 0.915,
-      "maxHeight": 1.006,
+      "maxHeight": 1.8288,
       "heightYr3": 0.727,
       "spreadYr3": 0.824,
       "spacing": 0.915,
@@ -15794,17 +17611,13 @@
         ]
       },
       "size.maxHeight": {
-        "src": "fstg-garden-dossier-2026-12",
+        "src": "fstg-plant-review-2026-12",
         "confidence": "high",
-        "text": "2–3.3 ft (NC allows up to 6 ft.)",
+        "text": "Can reach 6 feet tall.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/osmundastrum-cinnamomeum/",
-            "accessed": "2026-12-16"
-          },
-          {
-            "url": "https://www.minnesotawildflowers.info/fern/cinnamon-fern",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -15966,10 +17779,10 @@
         "auto": true
       },
       "size.maxHeight": {
-        "src": "fstg-garden-dossier-2026-12",
-        "claimId": "01289f5cc104dd6b",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-16T23:39:51.518Z",
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "0f46380904b8ccfd",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
       },
       "light.levels": {
@@ -16148,7 +17961,7 @@
         6,
         7
       ],
-      "colour": "#e6e4c4",
+      "colour": "#cd91a6",
       "src": "estimate"
     },
     "appearance": {
@@ -16382,6 +18195,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are typically dusty pink.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/162",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -16420,6 +18244,14 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "79a423de2d523e7e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "dusty-pink → #cd91a6 (display swatch)"
       }
     }
   },
@@ -16492,9 +18324,10 @@
     "light": {
       "levels": [
         "full",
-        "part"
+        "part",
+        "shade"
       ],
-      "minSunHours": 4,
+      "minSunHours": 0,
       "shadeTolerance": "medium",
       "src": "fstg-garden-dossier-2026-12"
     },
@@ -16531,8 +18364,11 @@
       "src": "usda-plants-characteristics"
     },
     "bloom": {
-      "months": [],
-      "colour": "#c8507e",
+      "months": [
+        6,
+        7
+      ],
+      "colour": "#dce6c8",
       "src": "estimate"
     },
     "appearance": {
@@ -16563,8 +18399,8 @@
     },
     "toxic": {
       "toxic": true,
-      "note": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
-      "src": "fstg-garden-dossier-2026-12"
+      "note": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+      "src": "fstg-plant-review-2026-12"
     },
     "cost": {
       "low": 4,
@@ -16619,8 +18455,8 @@
     "cautions": [
       {
         "kind": "toxicity",
-        "text": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
-        "src": "fstg-garden-dossier-2026-12"
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+        "src": "fstg-plant-review-2026-12"
       },
       {
         "kind": "look-alike",
@@ -16657,32 +18493,24 @@
         ]
       },
       "light.levels": {
-        "src": "fstg-garden-dossier-2026-12",
+        "src": "fstg-plant-review-2026-12",
         "confidence": "high",
-        "text": "Full sun to part shade (Also tolerates deep shade per NC resistance list.)",
+        "text": "Tolerates full shade, with less fall colour.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
-            "accessed": "2026-12-16"
-          },
-          {
-            "url": "https://www.minnesotawildflowers.info/shrub/virginia-creeper",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
       "light.minSunHours": {
-        "src": "fstg-garden-dossier-2026-12",
+        "src": "fstg-plant-review-2026-12",
         "confidence": "high",
-        "text": "Full sun to part shade (Also tolerates deep shade per NC resistance list.)",
+        "text": "Tolerates full shade, with less fall colour.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
-            "accessed": "2026-12-16"
-          },
-          {
-            "url": "https://www.minnesotawildflowers.info/shrub/virginia-creeper",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -16720,17 +18548,13 @@
         ]
       },
       "toxic.toxic": {
-        "src": "fstg-garden-dossier-2026-12",
+        "src": "fstg-plant-review-2026-12",
         "confidence": "high",
-        "text": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
-            "accessed": "2026-12-16"
-          },
-          {
-            "url": "https://poison.org/articles/virginia-creeper-and-wisteria-toxicity-192",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -16746,13 +18570,13 @@
         ]
       },
       "cautions": {
-        "src": "fstg-garden-dossier-2026-12",
-        "confidence": "medium",
-        "text": "Poison ivy confusion; check five leaflets and adhesive pads (Buy nursery-propagated; Michigan protection status unknown.)",
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
         "citations": [
           {
-            "url": "https://ask.ifas.ufl.edu/publication/ep220",
-            "accessed": "2026-12-16"
+            "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -16788,23 +18612,55 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Reported flowering: June to July. Local dates vary.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/shrub/virginia-creeper",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are greenish white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
       "light.levels": {
-        "src": "fstg-garden-dossier-2026-12",
-        "claimId": "1178ccf957d93ed8",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-16T23:39:51.518Z",
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "d3f3774386409cd1",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
       },
       "light.minSunHours": {
-        "src": "fstg-garden-dossier-2026-12",
-        "claimId": "1178ccf957d93ed8",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-16T23:39:51.518Z",
-        "auto": true,
-        "mapped": "derived from the dossier light range"
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c17b0014682bebb7",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       },
       "light.shadeTolerance": {
         "src": "usda-plants-characteristics",
@@ -16857,11 +18713,40 @@
         "mapped": "union of 2 cleared voucher claims: gbif-cmu-herbarium"
       },
       "toxic.toxic": {
-        "src": "fstg-garden-dossier-2026-12",
-        "claimId": "80cb9afdb61bfd98",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-16T23:39:51.518Z",
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e5a20129e86a2a4d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
+      },
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "1ae8fcf5d3a576ad",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "cautions": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "82db9a9b87e81c0b",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "da8acef23b95fddb",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e700f1bf6fafe3bc",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "green-white → #dce6c8 (display swatch)"
       }
     }
   },
@@ -16951,7 +18836,8 @@
     },
     "soil": {
       "textures": [
-        "sand"
+        "sand",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -17022,7 +18908,6 @@
       "soil.affinity",
       "soil.drainage",
       "soil.ph",
-      "soil.textures",
       "water.flood"
     ],
     "render": {
@@ -17138,17 +19023,13 @@
         ]
       },
       "soil.textures": {
-        "src": "fstg-garden-dossier-2026-12",
-        "confidence": "medium",
-        "text": "Acid lover: target pH 4–5 in organic sandy soil (Maine crop target; NC also lists clay but Maine warns against heavy soil.)",
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Also grows in clay. Use acidic, well-drained soil.",
         "citations": [
           {
-            "url": "https://extension.umaine.edu/blueberries/resources/planting-guide",
-            "accessed": "2026-12-16"
-          },
-          {
             "url": "https://plants.ces.ncsu.edu/plants/vaccinium-angustifolium/",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -17277,6 +19158,13 @@
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true,
         "mapped": "union of 4 cleared voucher claims: gbif-cmu-herbarium, gbif-nybg-herbarium"
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "5a69489e659e02a8",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     }
   },
@@ -17337,7 +19225,7 @@
     },
     "size": {
       "height": 22.86,
-      "spread": 13.716,
+      "spread": 18.288,
       "maxHeight": 24.384,
       "heightYr3": 2.85,
       "spreadYr3": 1.71,
@@ -17387,7 +19275,9 @@
       "src": "usda-plants-characteristics"
     },
     "bloom": {
-      "months": [],
+      "months": [
+        5
+      ],
       "colour": "#526e50",
       "src": "estimate"
     },
@@ -17631,6 +19521,28 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Using the nearest published mature width, 60 feet. Spacing is separate.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/betula-alleghaniensis/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Reported flowering: May. Local dates vary.",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/yellow-birch",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -17683,6 +19595,20 @@
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true,
         "mapped": "union of 6 cleared voucher claims: gbif-cmu-herbarium, gbif-nybg-herbarium, gbif-harvard-herbaria"
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "619122fd8858e6b6",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ce303db122579964",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     }
   },
@@ -17791,19 +19717,22 @@
       "src": "usda-plants-characteristics"
     },
     "bloom": {
-      "months": [],
+      "months": [
+        5,
+        6
+      ],
       "colour": "#a9b46e",
       "src": "estimate"
     },
     "appearance": {
       "winterColour": "#8a7a62",
-      "winterInterest": "Not checked yet.",
+      "winterInterest": "Dried fruits",
       "src": "estimate"
     },
     "wildlife": {
       "pollinators": "low",
       "birds": "high",
-      "hostPlant": false,
+      "hostPlant": true,
       "note": "Satyr larvae; seed for birds (research, medium confidence). Editorial tags: bird-food.",
       "src": "estimate"
     },
@@ -18016,6 +19945,39 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Host for some satyr butterfly caterpillars.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Reported flowering: May to June. Local dates vary.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "appearance.winterInterest": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Dried fruits can persist into winter.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -18062,6 +20024,27 @@
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true,
         "mapped": "union of 6 cleared voucher claims: gbif-cmu-herbarium, gbif-nybg-herbarium, gbif-harvard-herbaria"
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "a02e97f3f43db73f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "6768d347751943d7",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "appearance.winterInterest": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c40efa4e9a3064ed",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     }
   },
@@ -18175,8 +20158,9 @@
         8,
         9
       ],
-      "colour": "#d5c9ea",
-      "src": "estimate"
+      "colour": "#f2a516",
+      "src": "estimate",
+      "accentColour": "#503421"
     },
     "appearance": {
       "winterColour": "#8a7a62",
@@ -18186,12 +20170,12 @@
     "wildlife": {
       "pollinators": "high",
       "birds": "high",
-      "hostPlant": false,
+      "hostPlant": true,
       "note": "Silvery checkerspot and wavy-lined emerald larvae (research, medium confidence). Editorial tags: nectar, bird-food.",
       "src": "estimate"
     },
     "deer": {
-      "resistance": "high",
+      "resistance": "medium",
       "src": "estimate"
     },
     "spreadHabit": {
@@ -18405,13 +20389,13 @@
         ]
       },
       "deer.resistance": {
-        "src": "fstg-garden-dossier-2026-12",
-        "confidence": "medium",
-        "text": "Often resistant",
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Moderate deer resistance.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -18434,6 +20418,39 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
             "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Yellow to orange rays surround a domed centre.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.accentColour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The centre can be brown or green.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Feeds silvery checkerspot and wavy-lined emerald caterpillars.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -18518,6 +20535,36 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ff0a32d64e7c85e2",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true,
+        "mapped": "yellow-orange → #f2a516 (display swatch)"
+      },
+      "bloom.accentColour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "770cc32528d38729",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true,
+        "mapped": "brown → #503421 (display swatch)"
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e7dd2c8c018ebfc9",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "deer.resistance": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "df3dea0962b5a927",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     }
   },
@@ -18580,7 +20627,7 @@
     "size": {
       "height": 0.914,
       "spread": 0.61,
-      "maxHeight": 0.914,
+      "maxHeight": 1.524,
       "heightYr3": 0.823,
       "spreadYr3": 0.549,
       "spacing": 0.366,
@@ -18630,7 +20677,7 @@
     },
     "bloom": {
       "months": [],
-      "colour": "#e5d995",
+      "colour": "#6a9582",
       "src": "estimate"
     },
     "appearance": {
@@ -18722,7 +20769,12 @@
     "cautions": [
       {
         "kind": "other",
-        "text": "Exposure hazard; see toxicity. Michigan protection status unknown. Buy nursery-propagated.",
+        "text": "Barbed seed tips can injure dogs’ eyes and pierce their skin. Keep this grass away from dog runs.",
+        "src": "fstg-plant-review-2026-12"
+      },
+      {
+        "kind": "other",
+        "text": "Michigan protection status unknown. Buy nursery-propagated.",
         "src": "estimate"
       }
     ],
@@ -18802,13 +20854,17 @@
         ]
       },
       "cautions": {
-        "src": "fstg-garden-dossier-2026-12",
-        "confidence": "medium",
-        "text": "Exposure hazard; see toxicity (Michigan protection status unknown. Buy nursery-propagated.)",
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Barbed seed tips can injure dogs’ eyes and pierce their skin. Keep this grass away from dog runs.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.akc.org/expert-advice/health/dog-hot-weather/",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -18837,6 +20893,28 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 5 feet tall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The spikelets are blue-green.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -18849,12 +20927,11 @@
         "mapped": "USDA wild mature height used as garden height"
       },
       "size.maxHeight": {
-        "src": "usda-plants-characteristics",
-        "claimId": "6a6c0cd819399f1d",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-19T09:11:01.417Z",
-        "auto": true,
-        "mapped": "USDA wild mature height"
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e5f9eae1c2d51dc8",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       },
       "light.levels": {
         "src": "fstg-garden-dossier-2026-12",
@@ -18920,6 +20997,21 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
         "auto": true
+      },
+      "cautions": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "662c99f19b91772c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "03fd17d3711e8b38",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "blue-green → #6a9582 (display swatch)"
       }
     }
   },
@@ -18975,7 +21067,7 @@
       "habit": "broadleaf shrub; creeping, dense, prostrate, spreading; broadleaf evergreen; pink, white",
       "lifespan": "woody",
       "unit": "shrub",
-      "evergreen": false,
+      "evergreen": true,
       "src": "estimate"
     },
     "size": {
@@ -19041,7 +21133,7 @@
     "wildlife": {
       "pollinators": "high",
       "birds": "high",
-      "hostPlant": false,
+      "hostPlant": true,
       "note": "Birds eat fruit (research, medium confidence). Editorial tags: nectar, bird-fruit.",
       "src": "estimate"
     },
@@ -19239,6 +21331,28 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "A broadleaf evergreen.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Host for hoary elfin and brown elfin butterflies.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -19328,6 +21442,20 @@
         "claimId": "3454b65e625e85a0",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
+        "auto": true
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "7b68c2310ab1f90e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "8e85929177b393bd",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
       }
     }
@@ -19439,7 +21567,10 @@
       "src": "usda-plants-characteristics"
     },
     "bloom": {
-      "months": [],
+      "months": [
+        4,
+        5
+      ],
       "colour": "#526e50",
       "src": "estimate"
     },
@@ -19626,6 +21757,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Reported flowering: April to May. Local dates vary.",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/paper-birch",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -19716,6 +21858,13 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
         "auto": true
+      },
+      "bloom.months": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "1820882cedbbe6da",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
       }
     }
   },
@@ -19774,10 +21923,10 @@
       "src": "estimate"
     },
     "size": {
-      "height": 0.8,
+      "height": 0.4572,
       "spread": 0.152,
-      "maxHeight": 0.8,
-      "heightYr3": 0.72,
+      "maxHeight": 0.4572,
+      "heightYr3": 0.4115,
       "spreadYr3": 0.137,
       "spacing": 0.3,
       "src": "estimate",
@@ -20018,6 +22167,39 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "size.height": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Usually 10 to 18 inches tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/two-leaf-miterwort",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Usually 10 to 18 inches tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/two-leaf-miterwort",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.heightYr3": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Year three estimate: 90% of the 18-inch height.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/two-leaf-miterwort",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -20063,6 +22245,27 @@
         "claimId": "e3ebfd97cad21e67",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
+        "auto": true
+      },
+      "size.height": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "dcb08e24f8497efd",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "91fb389bcf27ef45",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "size.heightYr3": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "a9c391471013251b",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
       }
     }
@@ -20119,13 +22322,13 @@
       "habit": "fern; arching, creeping; broadleaf evergreen",
       "lifespan": "perennial",
       "unit": "plug",
-      "evergreen": false,
+      "evergreen": true,
       "src": "estimate"
     },
     "size": {
       "height": 0.6,
       "spread": 0.61,
-      "maxHeight": 0.6,
+      "maxHeight": 0.9144,
       "heightYr3": 0.54,
       "spreadYr3": 0.549,
       "spacing": 0.61,
@@ -20361,6 +22564,28 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The fronds stay green over winter.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/dryopteris-marginalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Can reach 3 feet tall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/dryopteris-marginalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -20406,6 +22631,20 @@
         "claimId": "a1156e8fa8d5e28b",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
+        "auto": true
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "19b3acea21bdfb29",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "aee6572d9641ebdb",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
       }
     }
@@ -20463,7 +22702,7 @@
     },
     "size": {
       "height": 7.62,
-      "spread": 4.572,
+      "spread": 5.4864,
       "maxHeight": 7.62,
       "heightYr3": 3.6,
       "spreadYr3": 2.16,
@@ -20515,7 +22754,7 @@
       "months": [
         5
       ],
-      "colour": "#cf6fa8",
+      "colour": "#f4efe6",
       "src": "estimate"
     },
     "appearance": {
@@ -20760,6 +22999,28 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Using the nearest published mature width, 18 feet. Spacing is separate.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/prunus-virginiana/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers are white.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/prunus-virginiana/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -20828,6 +23089,21 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
         "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "745b44acf17b8d64",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "4fb826922aa7a204",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true,
+        "mapped": "white → #f4efe6 (display swatch)"
       }
     }
   }

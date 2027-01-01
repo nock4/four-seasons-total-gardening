@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "b305eab4e77a06f9d4464054fde2ee2e14e0a1314bdf4bedbc7bbde1b877c376",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,100 @@
         "at": "2026-12-16T22:21:46.415Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e9f515c6da30e72f",
+      "taxon": "Elymus hystrix",
+      "conceptId": "wcvp:469244",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+      "recordId": "bottlebrush-grass.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "387a4009d5d5860c7e74df7db0a01a31140356ed084630b3737a5212b0d63c20",
+      "quotedValue": "Clay is suitable. Check drainage separately.",
+      "normalizedValue": ["sand", "loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["sand", "loam", "clay"],
+        "valueB": ["sand", "loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e18c4fb1e47e4a25",
+      "taxon": "Elymus hystrix",
+      "conceptId": "wcvp:469244",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+      "recordId": "bottlebrush-grass.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "9a01fb32adcc3aa2338c27d6e8a762f7670a1e6ce505db41059c5adf7df7cc6c",
+      "quotedValue": "The flower spikes start out green.",
+      "normalizedValue": "green",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#c9a46e",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "green",
+        "valueB": "green"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
         "auto": true
       }
     }

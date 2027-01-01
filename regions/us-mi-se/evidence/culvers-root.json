@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "06155edc49e331762164418bb422c4c1f95051b36b0c1e152f69651d49505643",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G4" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G4"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FAC", "NCNE": "FAC" },
+      "quotedValue": {
+        "MW": "FAC",
+        "NCNE": "FAC"
+      },
       "normalizedValue": "FAC",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FAC", "NCNE": "FAC" },
-        "valueB": { "MW": "FAC", "NCNE": "FAC" }
+        "valueA": {
+          "MW": "FAC",
+          "NCNE": "FAC"
+        },
+        "valueB": {
+          "MW": "FAC",
+          "NCNE": "FAC"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,53 @@
         "at": "2026-12-21T07:04:02.523Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "14548e0545a3b7b1",
+      "taxon": "Veronicastrum virginicum",
+      "conceptId": "wcvp:2461992",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/veronicastrum-virginicum/",
+      "recordId": "culvers-root.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "c03ece9878dae7e3d132974a2381af81b733aab2a0b171d19ac23fa715eebf37",
+      "quotedValue": "Also grows in sand. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay", "sand"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam", "clay"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay", "sand"],
+        "valueB": ["loam", "clay", "sand"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/veronicastrum-virginicum/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

@@ -290,7 +290,8 @@ describe('plant palette', () => {
     );
     const natives = searchPlants(species, { ...EMPTY_FILTERS, nativeOnly: true });
     expect(natives.find((s) => s.id === 'american-smoketree')).toBeUndefined();
-    expect(natives.length).toBe(species.length - 1);
+    expect(natives.find((s) => s.id === 'sweet-black-eyed-susan')).toBeUndefined();
+    expect(natives.length).toBe(species.length - 2);
     const hosts = searchPlants(species, {
       ...EMPTY_FILTERS,
       wildlife: { host: true, pollinators: false, birds: false },

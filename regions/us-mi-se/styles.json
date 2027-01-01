@@ -21,7 +21,7 @@
           "rough-blazing-star",
           "marsh-blazing-star",
           "new-england-aster",
-          "sweet-black-eyed-susan"
+          "blackeyed-susan"
         ]
       },
       {
@@ -185,12 +185,7 @@
       {
         "role": "rim",
         "weight": 3,
-        "species": [
-          "new-england-aster",
-          "marsh-blazing-star",
-          "virginia-mountain-mint",
-          "sweet-black-eyed-susan"
-        ]
+        "species": ["new-england-aster", "marsh-blazing-star", "virginia-mountain-mint"]
       },
       {
         "role": "shrubs",

@@ -184,6 +184,18 @@
       "accessed": ["2026-12-16", "2026-12-19"],
       "claims": 16,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
+    },
+    {
+      "id": "fstg-plant-review-2026-12",
+      "title": "FSTG plant review",
+      "credit": "FSTG plant review (2026-12-31), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "releases": ["2026-12-31"],
+      "accessed": ["2026-12-31"],
+      "claims": 124,
+      "changes": "Project summaries, named flower swatches and unit conversions. See each claim for its sources and method."
     }
   ]
 }

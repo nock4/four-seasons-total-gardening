@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "2da0e4bb6f429f3bcb78854244e3871aa60c254cc918a7805ce06246790d97ec",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,8 +63,14 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "UPL", "NCNE": "FACU" },
-      "normalizedValue": { "MW": "UPL", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "UPL",
+        "NCNE": "FACU"
+      },
+      "normalizedValue": {
+        "MW": "UPL",
+        "NCNE": "FACU"
+      },
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
       "method": "exact name and column; no conversion",
@@ -72,15 +81,24 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "UPL", "NCNE": "FACU" },
-        "valueB": { "MW": "UPL", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "UPL",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "UPL",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [
         {
           "kind": "regional-ratings-differ",
           "detail": "MW UPL vs NCNE FACU; Michigan spans both regions; subregion check needed"
         },
-        { "kind": "different-category", "detail": "wetland indicator FACU vs UPL" }
+        {
+          "kind": "different-category",
+          "detail": "wetland indicator FACU vs UPL"
+        }
       ],
       "holdReasons": [
         "regional-ratings-differ: MW UPL vs NCNE FACU; Michigan spans both regions; subregion check needed",
@@ -89,6 +107,147 @@
       "state": "held",
       "confidence": null,
       "review": null
+    },
+    {
+      "claimId": "f9ca59883e5a5485",
+      "taxon": "Polystichum acrostichoides",
+      "conceptId": "wcvp:3151207",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+      "recordId": "christmas-fern.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "b0465ee32a6d83901ed5fa1454faaf82bbc1be0173a06bdc9f37a651e9200f78",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["shade", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["shade"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["shade", "part"],
+        "valueB": ["shade", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "efd30af56a117eaf",
+      "taxon": "Polystichum acrostichoides",
+      "conceptId": "wcvp:3151207",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+      "recordId": "christmas-fern.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "9081d807d8fa1977c9e090ab4089fff874adf86f98bf5ae59e9045b087479461",
+      "quotedValue": "Also grows in sand. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "sand"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "sand"],
+        "valueB": ["loam", "sand"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "44af00a82745b5ce",
+      "taxon": "Polystichum acrostichoides",
+      "conceptId": "wcvp:3151207",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+      "recordId": "christmas-fern.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "5dbfa44a5986182876741243a26deb9a3e6f9187432166f12b8d66760f71d2f4",
+      "quotedValue": "Can reach 3 feet tall.",
+      "normalizedValue": 0.9144,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 0.6096,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.9144,
+        "valueB": 0.9144
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/polystichum-acrostichoides/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
+        "auto": true
+      }
     }
   ],
   "history": [

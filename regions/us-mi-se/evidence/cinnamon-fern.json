@@ -19,7 +19,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "None; spring spores", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "None; spring spores",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": [],
       "unit": "month",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -77,7 +81,11 @@
       "method": "deterministic read; season-to-month map used only for the conflict check",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "bloom.months", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "bloom.months",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -150,7 +158,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "598dd2228d04cf051b856a1a55bf2cc75ff9c4f002749a250fbda6f092d3b270",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -191,7 +202,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Often resistant", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Often resistant",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "high",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -232,8 +247,13 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "cad425ea22afef933fec458329621f1e340375de60bd8208ea223525f229d0a5",
-      "quotedValue": { "total": 31, "counties": 1 },
-      "normalizedValue": { "Wexford": 1 },
+      "quotedValue": {
+        "total": 31,
+        "counties": 1
+      },
+      "normalizedValue": {
+        "Wexford": 1
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -244,8 +264,12 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Wexford": 1 },
-        "valueB": { "Wexford": 1 }
+        "valueA": {
+          "Wexford": 1
+        },
+        "valueB": {
+          "Wexford": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -273,7 +297,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "b7f386a1ece594aa72967447acc3d83f493762e8ab9f33f6bf22aebfed4b30f3",
-      "quotedValue": { "recordsRead": 37, "recordsTotal": 37, "counties": 6 },
+      "quotedValue": {
+        "recordsRead": 37,
+        "recordsTotal": 37,
+        "counties": 6
+      },
       "normalizedValue": {
         "Charlevoix": 25,
         "Clare": 1,
@@ -335,8 +363,14 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "e07ea092af902b6bca0bd1f4caf809983cedf3ef53b97c84b43e2f6f0c213550",
-      "quotedValue": { "total": 6, "counties": 2 },
-      "normalizedValue": { "Mecosta": 1, "Oceana": 3 },
+      "quotedValue": {
+        "total": 6,
+        "counties": 2
+      },
+      "normalizedValue": {
+        "Mecosta": 1,
+        "Oceana": 3
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -347,8 +381,14 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Mecosta": 1, "Oceana": 3 },
-        "valueB": { "Mecosta": 1, "Oceana": 3 }
+        "valueA": {
+          "Mecosta": 1,
+          "Oceana": 3
+        },
+        "valueB": {
+          "Mecosta": 1,
+          "Oceana": 3
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -376,8 +416,15 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "b7f386a1ece594aa72967447acc3d83f493762e8ab9f33f6bf22aebfed4b30f3",
-      "quotedValue": { "recordsRead": 37, "recordsTotal": 37, "counties": 2 },
-      "normalizedValue": { "Mecosta": 1, "Oceana": 3 },
+      "quotedValue": {
+        "recordsRead": 37,
+        "recordsTotal": 37,
+        "counties": 2
+      },
+      "normalizedValue": {
+        "Mecosta": 1,
+        "Oceana": 3
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -388,8 +435,14 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "Mecosta": 1, "Oceana": 3 },
-        "valueB": { "Mecosta": 1, "Oceana": 3 }
+        "valueA": {
+          "Mecosta": 1,
+          "Oceana": 3
+        },
+        "valueB": {
+          "Mecosta": 1,
+          "Oceana": 3
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -417,7 +470,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -458,7 +514,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "perennial",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -561,7 +621,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "light.levels",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -645,7 +709,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "2–3.3 ft", "confidence": "high", "note": "NC allows up to 6 ft." },
+      "quotedValue": {
+        "value": "2–3.3 ft",
+        "confidence": "high",
+        "note": "NC allows up to 6 ft."
+      },
       "normalizedValue": [0.61, 1.006],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -703,7 +771,11 @@
       "method": "feet to metres (x 0.3048), 3 dp",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "size.maxHeight", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "size.maxHeight",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -731,7 +803,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Acid lover; texture unknown", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Acid lover; texture unknown",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "acid",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -772,7 +848,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Acid lover; texture unknown", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Acid lover; texture unknown",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": [5, 6.5],
       "unit": "pH",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -813,7 +893,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "f0136a3fad3518d2e70651b2ceeac4c7d601433708bde41fad43de22c2a33739",
-      "quotedValue": { "min": 4.5, "max": 7 },
+      "quotedValue": {
+        "min": 4.5,
+        "max": 7
+      },
       "normalizedValue": [4.5, 7],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -889,14 +972,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "f0136a3fad3518d2e70651b2ceeac4c7d601433708bde41fad43de22c2a33739",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "soil.textures",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -930,7 +1021,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Clumps 2–4 ft wide", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Clumps 2–4 ft wide",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "clump",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1012,7 +1107,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Moist to wet", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Moist to wet",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": ["medium", "wet"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1063,7 +1162,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "FACW",
+        "NCNE": "FACW"
+      },
       "normalizedValue": "FACW",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -1075,8 +1177,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACW", "NCNE": "FACW" },
-        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -1134,6 +1242,53 @@
         }
       ],
       "review": null
+    },
+    {
+      "claimId": "0f46380904b8ccfd",
+      "taxon": "Osmundastrum cinnamomeum",
+      "conceptId": "wcvp:3144388",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/osmundastrum-cinnamomeum/",
+      "recordId": "cinnamon-fern.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "ac56290a851ed6e990fb5c85bff321f0dffde533aa76896fdf4ee9c9d19b9d86",
+      "quotedValue": "Can reach 6 feet tall.",
+      "normalizedValue": 1.8288,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 1.006,
+      "packProvenance": "reviewed",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 1.8288,
+        "valueB": 1.8288
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/osmundastrum-cinnamomeum/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
+        "auto": true
+      }
     }
   ],
   "history": [

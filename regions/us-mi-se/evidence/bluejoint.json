@@ -26,7 +26,11 @@
       "method": "deterministic read; season-to-month map used only for the conflict check",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "bloom.months", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "bloom.months",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -78,7 +82,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" }
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -96,7 +103,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "39404424c1794d01bc1165210cc7ecc25869a63dd4f06fe5ccfc430ca7d7d136",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -137,7 +147,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "130054fd4072e0d56e681f1b8abe41bab4130c83f4d6c6889ce31fc99ac23a0e",
-      "quotedValue": { "total": 48, "counties": 6 },
+      "quotedValue": {
+        "total": 48,
+        "counties": 6
+      },
       "normalizedValue": {
         "Allegan": 2,
         "Hillsdale": 1,
@@ -199,7 +212,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "33126375311e625b0fec0c5e8155ce029b3222f7cdc8afcb3813f5a4f0d1e42d",
-      "quotedValue": { "recordsRead": 80, "recordsTotal": 80, "counties": 11 },
+      "quotedValue": {
+        "recordsRead": 80,
+        "recordsTotal": 80,
+        "counties": 11
+      },
       "normalizedValue": {
         "Allegan": 2,
         "Branch": 1,
@@ -276,7 +293,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "33126375311e625b0fec0c5e8155ce029b3222f7cdc8afcb3813f5a4f0d1e42d",
-      "quotedValue": { "recordsRead": 80, "recordsTotal": 80, "counties": 12 },
+      "quotedValue": {
+        "recordsRead": 80,
+        "recordsTotal": 80,
+        "counties": 12
+      },
       "normalizedValue": {
         "Baraga": 1,
         "Charlevoix": 1,
@@ -356,7 +377,10 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "26b5bf03ed366dc0893ae7c0aa833c2d03cedbfca771cfa36f9fe9025832673f",
-      "quotedValue": { "total": 32, "counties": 8 },
+      "quotedValue": {
+        "total": 32,
+        "counties": 8
+      },
       "normalizedValue": {
         "Cheboygan": 1,
         "Houghton": 8,
@@ -424,7 +448,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -465,7 +492,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "perennial",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -506,7 +537,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Full sun to part sun", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Full sun to part sun",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": ["full", "part"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -526,7 +561,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://arboretum.wisc.edu/content/uploads/2015/03/PI_Bluejoint-grass.pdf",
           "accessed": "2026-12-16"
@@ -561,7 +599,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "light.levels",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -596,7 +638,10 @@
         "confidence": "high",
         "note": ""
       },
-      "normalizedValue": { "conifer": false, "text": "Grass with branched purple haze" },
+      "normalizedValue": {
+        "conifer": false,
+        "text": "Grass with branched purple haze"
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (look3D); B: independent reader",
@@ -607,15 +652,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "conifer": false, "text": "Grass with branched purple haze" },
-        "valueB": { "conifer": false, "text": "Grass with branched purple haze" }
+        "valueA": {
+          "conifer": false,
+          "text": "Grass with branched purple haze"
+        },
+        "valueB": {
+          "conifer": false,
+          "text": "Grass with branched purple haze"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
       "state": "pending",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://uipress.lib.uiowa.edu/ppi/display.php?record=Calamagrostis_canadensis",
           "accessed": "2026-12-16"
@@ -644,7 +698,11 @@
       "method": "feet to metres (x 0.3048), 3 dp",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "size.maxHeight", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "size.maxHeight",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -672,7 +730,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "3–5 ft", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "3–5 ft",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": [0.914, 1.524],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -692,7 +754,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://uipress.lib.uiowa.edu/ppi/display.php?record=Calamagrostis_canadensis",
           "accessed": "2026-12-16"
@@ -744,7 +809,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" }
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -762,7 +830,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "074e270bb0428b1635828d60bf04b5e4b1b96fc8f09be98cc6fe10c86f0bc6d0",
-      "quotedValue": { "min": 4.5, "max": 8 },
+      "quotedValue": {
+        "min": 4.5,
+        "max": 8
+      },
       "normalizedValue": [4.5, 8],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -838,14 +909,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "074e270bb0428b1635828d60bf04b5e4b1b96fc8f09be98cc6fe10c86f0bc6d0",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "soil.textures",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -884,7 +963,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "textures": ["sand", "loam", "clay"], "partial": false },
+      "normalizedValue": {
+        "textures": ["sand", "loam", "clay"],
+        "partial": false
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -895,15 +977,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["sand", "loam", "clay"], "partial": false },
-        "valueB": { "textures": ["sand", "loam", "clay"], "partial": false }
+        "valueA": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        },
+        "valueB": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" }
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -921,7 +1012,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Running rhizomes form turf", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Running rhizomes form turf",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": "rhizome",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -941,7 +1036,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://arboretum.wisc.edu/content/uploads/2015/03/PI_Bluejoint-grass.pdf",
           "accessed": "2026-12-16"
@@ -1010,7 +1108,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Average to wet", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Average to wet",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": ["medium", "wet"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1030,7 +1132,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/calamagrostis-canadensis", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/calamagrostis-canadensis",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://arboretum.wisc.edu/content/uploads/2015/03/PI_Bluejoint-grass.pdf",
           "accessed": "2026-12-16"
@@ -1058,7 +1163,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "OBL", "NCNE": "OBL" },
+      "quotedValue": {
+        "MW": "OBL",
+        "NCNE": "OBL"
+      },
       "normalizedValue": "OBL",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -1070,8 +1178,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "OBL", "NCNE": "OBL" },
-        "valueB": { "MW": "OBL", "NCNE": "OBL" }
+        "valueA": {
+          "MW": "OBL",
+          "NCNE": "OBL"
+        },
+        "valueB": {
+          "MW": "OBL",
+          "NCNE": "OBL"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -1082,6 +1196,53 @@
         "at": "2026-12-16T23:39:51.518Z",
         "decision": "approved",
         "note": "new species added to species.json",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "99a5cfa2b0f36c41",
+      "taxon": "Calamagrostis canadensis",
+      "conceptId": "wcvp:402503",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://illinoiswildflowers.info/grasses/plants/bluejoint.html",
+      "recordId": "bluejoint.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "bc41d9d979cb5dbbf2e3c767ed26dfdc26f79fe5b6fffc3e68e2787ec55e2f8a",
+      "quotedValue": "The spikelets range from pale green to purple.",
+      "normalizedValue": "pale-green",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#c9a46e",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "pale-green",
+        "valueB": "pale-green"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://illinoiswildflowers.info/grasses/plants/bluejoint.html",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
         "auto": true
       }
     }

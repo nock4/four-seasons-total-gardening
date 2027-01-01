@@ -26,7 +26,11 @@
       "method": "deterministic read; season-to-month map used only for the conflict check",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "bloom.months", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "bloom.months",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -54,7 +58,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "338c2b11d59876b1e03371ae75ff56965251ef2d485357257253e04305ad294b",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -95,7 +102,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "aee09904033e8a1191c53c187e01368d426efcc1fdca673f1d17382c14596a4c",
-      "quotedValue": { "total": 95, "counties": 6 },
+      "quotedValue": {
+        "total": 95,
+        "counties": 6
+      },
       "normalizedValue": {
         "Berrien": 2,
         "Calhoun": 1,
@@ -157,7 +167,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "118b488672cf62ab75e8355ff1d67b627bea4b6d5d41b1bcc6c053b87b49e460",
-      "quotedValue": { "recordsRead": 141, "recordsTotal": 141, "counties": 10 },
+      "quotedValue": {
+        "recordsRead": 141,
+        "recordsTotal": 141,
+        "counties": 10
+      },
       "normalizedValue": {
         "Berrien": 3,
         "Calhoun": 1,
@@ -231,7 +245,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "118b488672cf62ab75e8355ff1d67b627bea4b6d5d41b1bcc6c053b87b49e460",
-      "quotedValue": { "recordsRead": 141, "recordsTotal": 141, "counties": 8 },
+      "quotedValue": {
+        "recordsRead": 141,
+        "recordsTotal": 141,
+        "counties": 8
+      },
       "normalizedValue": {
         "Cheboygan": 6,
         "Chippewa": 3,
@@ -299,7 +317,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "493b40faf325d6ad2dd2998fb53d249bcad173579259c8481891b8445253a215",
-      "quotedValue": { "total": 27, "counties": 0 },
+      "quotedValue": {
+        "total": 27,
+        "counties": 0
+      },
       "normalizedValue": {},
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
@@ -340,7 +361,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "118b488672cf62ab75e8355ff1d67b627bea4b6d5d41b1bcc6c053b87b49e460",
-      "quotedValue": { "recordsRead": 141, "recordsTotal": 141, "counties": 7 },
+      "quotedValue": {
+        "recordsRead": 141,
+        "recordsTotal": 141,
+        "counties": 7
+      },
       "normalizedValue": {
         "Baraga": 1,
         "Cheboygan": 2,
@@ -405,8 +430,16 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "3ec93ac79278e315511eae00095e21682cb44821d2ea2e45d049ab4bb942415e",
-      "quotedValue": { "total": 19, "counties": 4 },
-      "normalizedValue": { "Baraga": 1, "Cheboygan": 1, "Chippewa": 1, "Huron": 1 },
+      "quotedValue": {
+        "total": 19,
+        "counties": 4
+      },
+      "normalizedValue": {
+        "Baraga": 1,
+        "Cheboygan": 1,
+        "Chippewa": 1,
+        "Huron": 1
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -417,8 +450,18 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Baraga": 1, "Cheboygan": 1, "Chippewa": 1, "Huron": 1 },
-        "valueB": { "Baraga": 1, "Cheboygan": 1, "Chippewa": 1, "Huron": 1 }
+        "valueA": {
+          "Baraga": 1,
+          "Cheboygan": 1,
+          "Chippewa": 1,
+          "Huron": 1
+        },
+        "valueB": {
+          "Baraga": 1,
+          "Cheboygan": 1,
+          "Chippewa": 1,
+          "Huron": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -446,7 +489,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -487,7 +533,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": "woody",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -538,7 +588,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "full sun / part shade", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "full sun / part shade",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": ["full", "part"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -596,7 +650,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "light.levels",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -626,7 +684,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "ff7377266ba04ed2234b51212c862e1debd91320e3471f50f1c8b55470f904a1",
-      "quotedValue": { "phraseA": "intolerant", "phraseB": "intolerant" },
+      "quotedValue": {
+        "phraseA": "intolerant",
+        "phraseB": "intolerant"
+      },
       "normalizedValue": "low",
       "unit": null,
       "scope": "Shade tolerance class of the species (forest trees), Reaction to Competition",
@@ -700,7 +761,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -745,7 +809,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -770,7 +837,11 @@
       "method": "feet to metres (x 0.3048), 3 dp",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "size.maxHeight", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "size.maxHeight",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -831,7 +902,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -873,7 +947,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -891,7 +968,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "b68044ef7f2228d1fabaecdb94a74c390113193423a4574d65526473615ea5b6",
-      "quotedValue": { "min": 4.2, "max": 7.4 },
+      "quotedValue": {
+        "min": 4.2,
+        "max": 7.4
+      },
       "normalizedValue": [4.2, 7.4],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -967,14 +1047,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "b68044ef7f2228d1fabaecdb94a74c390113193423a4574d65526473615ea5b6",
-      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "Yes",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["coarse", "medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "soil.textures",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -1013,7 +1101,10 @@
         "confidence": "medium",
         "note": "Listed tolerances, not tested optima."
       },
-      "normalizedValue": { "textures": ["sand", "loam", "clay"], "partial": false },
+      "normalizedValue": {
+        "textures": ["sand", "loam", "clay"],
+        "partial": false
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -1024,15 +1115,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["sand", "loam", "clay"], "partial": false },
-        "valueB": { "textures": ["sand", "loam", "clay"], "partial": false }
+        "valueA": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        },
+        "valueB": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -1091,7 +1191,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "free draining, moist", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "free draining, moist",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": ["medium"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1111,7 +1215,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -1129,7 +1236,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -1141,8 +1251,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -1194,9 +1310,59 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/", "accessed": "2026-12-16" }
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-papyrifera/",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
+    },
+    {
+      "claimId": "1820882cedbbe6da",
+      "taxon": "Betula papyrifera",
+      "conceptId": "wcvp:21557",
+      "field": "bloom.months",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://www.minnesotawildflowers.info/tree/paper-birch",
+      "recordId": "paper-birch.bloom.months",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d5096f667dfc7e8125e4441dadadf5a4ef8142c2f66107634765963258682af8",
+      "quotedValue": "Reported flowering: April to May. Local dates vary.",
+      "normalizedValue": [4, 5],
+      "unit": null,
+      "scope": "bloom.months",
+      "method": "Project summary of the cited record.",
+      "packValue": [],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [4, 5],
+        "valueB": [4, 5]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://www.minnesotawildflowers.info/tree/paper-birch",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.months",
+        "auto": true
+      }
     }
   ],
   "history": [

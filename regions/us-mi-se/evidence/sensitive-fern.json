@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "131192f0a72e1da5bb550f68a00d1be0bfc6ff1cccc2fe1a14da8e76c16d6f0d",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "FACW",
+        "NCNE": "FACW"
+      },
       "normalizedValue": "FACW",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACW", "NCNE": "FACW" },
-        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,53 @@
         "at": "2026-12-16T22:21:44.803Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "8b4faa04f542e1e0",
+      "taxon": "Onoclea sensibilis",
+      "conceptId": "wcvp:3150552",
+      "field": "water.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/onoclea-sensibilis/",
+      "recordId": "sensitive-fern.water.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "fd2daa475e5b695fb11382c30a8df1bce89bf71fb3b00b7b3f53cdf154c2eab4",
+      "quotedValue": "Also grows in moist soil.",
+      "normalizedValue": ["wet", "medium"],
+      "unit": null,
+      "scope": "water.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["wet"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["wet", "medium"],
+        "valueB": ["wet", "medium"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/onoclea-sensibilis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json water.levels",
         "auto": true
       }
     }

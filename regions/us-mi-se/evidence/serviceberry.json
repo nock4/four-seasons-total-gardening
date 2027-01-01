@@ -26,7 +26,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": ["full", "part"], "provenance": "fstg-kit" },
+      "related": {
+        "field": "light.levels",
+        "value": ["full", "part"],
+        "provenance": "fstg-kit"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -56,7 +60,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "933042e9dc948f9a2251d84b37f8253a066cd24cbe7121192e46ff0dafc3d890",
-      "quotedValue": { "min": 4.8, "max": 7 },
+      "quotedValue": {
+        "min": 4.8,
+        "max": 7
+      },
       "normalizedValue": [4.8, 7],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -138,14 +145,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "933042e9dc948f9a2251d84b37f8253a066cd24cbe7121192e46ff0dafc3d890",
-      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "No" },
+      "quotedValue": {
+        "coarse": "Yes",
+        "medium": "Yes",
+        "fine": "No"
+      },
       "normalizedValue": ["coarse", "medium"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -203,6 +218,53 @@
         "at": "2026-12-22T07:03:58.196Z",
         "decision": "approved",
         "note": "applied to species.json water.drought",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "de2c2bff98cac92e",
+      "taxon": "Amelanchier laevis",
+      "conceptId": "wcvp:2940246",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/amelanchier-laevis/",
+      "recordId": "serviceberry.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "105952b42604c636c14b11b57ddc2fd1b5f6fdbef748786f30c6d437c1fed7f0",
+      "quotedValue": "Also grows in clay. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay"],
+        "valueB": ["loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/amelanchier-laevis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

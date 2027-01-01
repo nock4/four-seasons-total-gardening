@@ -162,9 +162,21 @@ describe('applyStarter', () => {
 
   it('says so in Things to check when the list has too few fitting plants (dry shade)', () => {
     const p = plantedStarter(st('dry-shade-side-yard'), ctx);
-    const few = validate(p, ctx).issues.filter((i) => i.code === 'W_STARTER_FEW');
+    expect(validate(p, ctx).issues.some((i) => i.code === 'W_STARTER_FEW')).toBe(false);
+    // The full pack now has enough choices. Exercise the warning on a limited list.
+    const limited = contextFromPack(
+      species.map((s) => ({
+        ...s,
+        nativity: { ...s.nativity, regionNative: s.id === 'pennsylvania-sedge' },
+      })),
+      rules,
+      styles,
+      objects,
+      starters,
+    );
+    const few = validate(p, limited).issues.filter((i) => i.code === 'W_STARTER_FEW');
     expect(few).toHaveLength(1);
-    expect(few[0]!.message).toMatch(/only \d+ Michigan natives/);
+    expect(few[0]!.message).toContain('only 1 Michigan native ');
   });
 
   it('records only when plant is false, and rejects unknown plans', () => {

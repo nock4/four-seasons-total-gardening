@@ -293,6 +293,13 @@
       "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/dossiers",
       "license": "CC0-1.0",
       "note": "High-confidence facts may be sourced; medium-confidence facts are shown as estimates with their citations (see fieldCitations)."
+    },
+    {
+      "id": "fstg-plant-review-2026-12",
+      "name": "Plant review, December 2026",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "license": "CC0-1.0",
+      "note": "Project summaries only. See field citations for the original publications."
     }
   ],
   "files": {
