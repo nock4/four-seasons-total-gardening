@@ -123,7 +123,7 @@ export function specimen(
       );
   }
   function rays(tip: T.Vector3, r: number, petal: string) {
-    const disc = border.rays.disc;
+    const disc = s.bloom.accentColour ?? border.rays.disc;
     for (let j = 0; j < 12; j++) {
       const a = (j * tau) / 12,
         b = ((j + 1) * tau) / 12;
