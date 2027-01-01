@@ -437,7 +437,22 @@ export function specimen(
       if (flower && fertile(i)) {
         const c = flower ?? leaf,
           r = Math.min(w * headRadius * (form === 'daisy' ? 1.52 : 1.16), h * 0.095);
-        if (form === 'plume')
+        if (form === 'plume' && s.id === 'showy-goldenrod') {
+          // Short ascending branches form a dense taper. The catalogue swatch
+          // reads orange in this light; use the regional petal estimate.
+          const gold = border.showyGoldenrod.petal;
+          const highlight = shade(gold, 1.32);
+          dome(tip, r * 0.56, r, highlight, 5);
+          for (let j = 1; j <= 12; j++) {
+            const fork = tip.clone().multiplyScalar(1 - j * 0.014);
+            const angle = a + j * 2.4;
+            const reach = r * (0.24 + j * 0.085);
+            const end = radial(fork, angle, reach, r * 0.75);
+            stem(fork, end, r * 0.1);
+            dome(fork.lerp(end, 0.35), r * 0.76, r * 1.24, gold, 5);
+            dome(end, r * 0.59, r * 1.08, highlight, 5);
+          }
+        } else if (form === 'plume')
           for (let j = 0; j < 8; j++)
             dome(tip.clone().multiplyScalar(1 - j * 0.021), r * (0.45 + j * 0.12), r, c, 5);
         else {
