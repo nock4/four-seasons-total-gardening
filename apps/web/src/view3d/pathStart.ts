@@ -6,12 +6,14 @@ const degree = Math.PI / 180;
 // 62° vertical at 390×844 gives ±15.5°. Leave space for the door frame.
 const framed = 12 * degree;
 
-function approachYaw(at: Vec2, aim: Vec2, heading: number) {
+function approachYaw(at: Vec2, aim: Vec2, heading: number, wide: boolean) {
   const target = Math.atan2(at[0] - aim[0], at[1] - aim[1]);
   const turn = Math.atan2(Math.sin(target - heading), Math.cos(target - heading));
   // Keep an already framed approach aligned with the path (especially stones).
   if (Math.abs(turn) <= framed) return heading;
   if (Math.abs(turn) > Math.PI / 2) return target;
+  // Keep the near leg in view rather than looking across the bed.
+  if (wide) return target - Math.sign(turn) * Math.min(Math.abs(turn), 20 * degree);
   // Prefer a 35° limit. On tighter bends turn just enough farther to keep
   // the door in portrait, where both constraints can't be met at once.
   const limit = Math.max(35 * degree, Math.abs(turn) - framed);
@@ -42,9 +44,15 @@ export function pathStart({ site, planting }: Project, safe: (at: Vec2) => boole
     let direction = start === 0 ? 1 : -1;
     // An open line can still make a loop via the front walk. Distance to
     // the door peaks at a vertex, not necessarily the one nearest the road.
-    const returns = walks.some((walk) =>
-      [line[0]!, line[last]!].every((q) => distanceToShape(walk, q) <= path.width / 2),
-    );
+    const ends = [line[0]!, line[last]!];
+    const returns = walks.some((walk) => {
+      const meetsWalk = (q: Vec2) => distanceToShape(walk, q) <= path.width / 2;
+      // The return leg may stop at the stoop, just short of the paving.
+      return (
+        ends.some(meetsWalk) &&
+        ends.every((q) => meetsWalk(q) || (door && distance(q, door.at) <= 2))
+      );
+    });
     if (returns || distance(line[0]!, line[last]!) <= Math.max(path.width, 0.5)) {
       for (let i = 1; i < last; i++) if (outward(line[i]!) > outward(line[start]!)) start = i;
       if (start > 0 && start < last) {
@@ -69,7 +77,13 @@ export function pathStart({ site, planting }: Project, safe: (at: Vec2) => boole
           if (trunks.some((t) => distance(t.at, at) < 1.2)) continue;
           if (!safe(at) || paving.some((s) => contains(s, at))) continue;
           const heading = Math.atan2(-dx, -dz);
-          return { at, yaw: site.house ? approachYaw(at, aim, heading) : heading, pitch: -0.21 };
+          const wide = !!door && planting.beds.some((b) => contains(shapeOf(b.polygon), at));
+          return {
+            at,
+            yaw: site.house ? approachYaw(at, aim, heading, wide) : heading,
+            pitch: wide ? -0.34 : -0.21,
+            wide,
+          };
         }
       }
     }

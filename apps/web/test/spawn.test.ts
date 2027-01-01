@@ -5,6 +5,7 @@ import type { Project, Vec2 } from '@fstg/schemas';
 import demo from '../src/demo-yard.json';
 import { rectPoly } from '../src/core/projectFile';
 import { sample } from './houses';
+import { westApproach } from './westApproach';
 
 describe('ranch approach', () => {
   const start = (p: Project) =>
@@ -112,6 +113,22 @@ describe('ranch approach', () => {
     const s = start(p);
     expect(s.at).toEqual([13, 29]);
     expect(Math.abs(s.yaw - Math.atan2(-2, 11))).toBeLessThan(portraitHalfAngle);
+  });
+  const wideHalfAngle = Math.atan(390 / 844);
+  it('starts at the far bend when a path through a bed returns just short of the walk', () => {
+    const p = westApproach(true);
+    const s = start(p);
+    expect(s.wide).toBe(true);
+    expect(s.at).toEqual([7.8, 7.5]);
+    expect(Math.abs(s.yaw - Math.atan2(7.8 - 17, 7.5 - 9.2))).toBeLessThan(wideHalfAngle);
+  });
+  it('keeps both the driveway path and the door in view through a continuous bed', () => {
+    const s = start(westApproach(false));
+    expect(s.wide).toBe(true);
+    expect(s.at).toEqual([8, 14.8]);
+    expect(Math.abs(s.yaw - Math.atan2(-9, 5.6))).toBeLessThan(wideHalfAngle);
+    // At two metres the full width of the path should still be visible.
+    expect(Math.abs(s.yaw - Math.atan2(-2, 3.8))).toBeLessThan(wideHalfAngle - Math.atan(0.4 / 2));
   });
   it('faces the door directly when the first leg points away', () => {
     const s = start(

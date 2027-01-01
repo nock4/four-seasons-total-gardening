@@ -127,6 +127,7 @@ export class Viewer {
   private keys = new Set<string>();
   private yaw = 0;
   private pitch = 0;
+  private wideWalk = false;
   private walkPos = new THREE.Vector2();
   private move = new THREE.Vector2(); // joystick: x right, y forward
   private clock = new THREE.Clock();
@@ -300,6 +301,10 @@ export class Viewer {
     if (m === this.mode) return;
     this.wake();
     this.mode = m;
+    if (m !== 'walk' && this.wideWalk) {
+      this.wideWalk = false;
+      this.updateLens();
+    }
     // A camera change affects fill, not the cached sun shadow map.
     this.updateFill();
     this.orbit.enabled = m === 'orbit';
@@ -571,6 +576,8 @@ export class Viewer {
     this.walkPos.set(s.at[0], s.at[1]);
     this.yaw = s.yaw;
     this.pitch = s.pitch;
+    this.wideWalk = !!s.wide;
+    this.updateLens();
     this.applyWalkCamera();
   }
 
@@ -807,7 +814,13 @@ export class Viewer {
     const h = el.clientHeight || 1;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    this.camera.fov = w < 600 ? 62 : 50;
+    this.updateLens();
+  }
+
+  private updateLens() {
+    // Give a path through a bed room alongside the door on a narrow screen.
+    const normal = this.canvas.clientWidth < 600 ? 62 : 50;
+    this.camera.fov = this.wideWalk ? (this.camera.aspect < 0.8 ? 90 : 68) : normal;
     this.camera.updateProjectionMatrix();
   }
 
@@ -957,7 +970,7 @@ export function spawnPoint(
   p: Project | null,
   free: (q: Vec2) => boolean,
   spreadOf: (speciesId: string) => number = () => 0.6,
-): { at: Vec2; yaw: number; pitch: number } {
+): { at: Vec2; yaw: number; pitch: number; wide?: boolean } {
   const lot = p?.site.lot ?? [
     [0, 0],
     [20, 0],
@@ -1006,15 +1019,16 @@ export function spawnPoint(
     !plantedShapes.some((s) => contains(s, q)) &&
     crowns.every(([c, r]) => Math.hypot(q[0] - c[0], q[1] - c[1]) >= r + 0.6);
 
-  // Overhang is fine on a narrow path. Avoid stems rather than excluding
-  // the whole canopy, as we do when looking for a spacious lawn start.
+  // A drawn path cuts through the underlying bed. Still avoid planted
+  // groups, individual stems and objects, but allow canopy overhang.
+  const groups = plantedShapes.slice(beds.length);
   const path =
     p &&
     pathStart(
       p,
       (q) =>
         free(q) &&
-        !plantedShapes.some((s) => contains(s, q)) &&
+        !groups.some((s) => contains(s, q)) &&
         crowns.every(([c, r]) => Math.hypot(q[0] - c[0], q[1] - c[1]) >= Math.min(0.65, r + 0.15)),
     );
   if (path) return path;
