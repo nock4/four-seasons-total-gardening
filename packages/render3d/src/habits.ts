@@ -63,23 +63,34 @@ export function specimen(
   const forb = s.form.kind === 'flower' || s.form.kind === 'bulb';
   // October is a mix of green and drying tissue, not winter dormancy.
   // Respect explicit fall swatches and late flowers.
+  const calendar = foliage.plants[s.id as keyof typeof foliage.plants];
   const drying =
-    forb &&
-    month === 10 &&
-    !!state.leaf &&
-    !Object.hasOwn(foliage.plants[s.id as keyof typeof foliage.plants]?.fall ?? {}, 10);
-  const tone = drying
-    ? new T.Color(state.tint)
+    forb && month === 10 && !!state.leaf && !Object.hasOwn(calendar?.fall ?? {}, month);
+  // Render estimate, not a new phenology claim: in the last month before
+  // dormancy, fade spent summer forbs toward their dry stem pigment. Use
+  // the lighter flowering mix only for exposed (full-sun-only) bloomers.
+  // Spring foliage and shaded late blooms keep their own blade colour.
+  const senescing =
+    drying &&
+    !s.form.evergreen &&
+    calendar?.dormant === month + 1 &&
+    s.bloom.months.some((m) => m >= 7 && m < month) &&
+    (!state.inBloom || (s.light.levels.length === 1 && s.light.levels[0] === 'full'));
+  const tone = bladeColour(s, state);
+  const stemTone = drying
+    ? new T.Color(tone)
         .lerp(new T.Color(s.appearance.winterColour), state.inBloom ? 0.36 : 0.72)
         .getStyle()
-    : bladeColour(s, state);
+    : tone;
   const leaf =
       month === 11 && !state.bare && !s.form.evergreen
         ? new T.Color(tone).offsetHSL(0, -0.06, 0.01).getStyle()
         : month === 3 && state.standing
           ? shade(tone, rand(0.74, 1.13))
-          : tone,
-    stalk = shade(leaf, state.standing ? 1.48 : 0.74),
+          : senescing
+            ? stemTone
+            : tone,
+    stalk = shade(drying ? stemTone : leaf, state.standing ? 1.48 : 0.74),
     flower =
       age === 'year1' && (s.id === 'wild-columbine' || (card && 'branches' in card))
         ? undefined

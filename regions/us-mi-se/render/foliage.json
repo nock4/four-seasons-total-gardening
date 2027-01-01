@@ -411,13 +411,15 @@
     },
     "june-grass": {
       "sources": [
+        "https://extension.psu.edu/cool-season-native-ornamental-grasses-for-the-home-garden",
         "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285326"
       ],
+      "basis": "Penn State describes mature leaves as light gray or straw. October is an estimated display month.",
       "estimate": true,
       "habit": "seasonal",
       "green": "green",
-      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
-      "fall": {},
+      "greenMonths": [4, 5, 6, 7, 8, 9],
+      "fall": { "10": "straw brown" },
       "dormant": 11
     },
     "kinnikinnick": {
@@ -497,12 +499,13 @@
     },
     "nannyberry": {
       "sources": ["https://plants.ces.ncsu.edu/plants/viburnum-lentago/"],
+      "basis": "NC State describes orange to red autumn foliage; red is one display choice, not a uniform peak date.",
       "estimate": true,
       "habit": "seasonal",
       "green": "dark green",
       "greenMonths": [5, 6, 7, 8, 9],
       "fall": {
-        "10": "purple"
+        "10": "red"
       },
       "dormant": 11
     },
@@ -610,11 +613,15 @@
       "dormant": 11
     },
     "pawpaw": {
-      "sources": ["https://plants.ces.ncsu.edu/plants/asimina-triloba/"],
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/asimina-triloba/",
+        "https://extension.psu.edu/pawpaw-fruit-in-the-garden-and-the-kitchen"
+      ],
+      "basis": "Show early May during maroon bloom before leaf-out. June represents the first full canopy, not an observed leaf-out date.",
       "estimate": true,
       "habit": "seasonal",
       "green": "green",
-      "greenMonths": [5, 6, 7, 8, 9],
+      "greenMonths": [6, 7, 8, 9],
       "fall": {
         "10": "yellow"
       },

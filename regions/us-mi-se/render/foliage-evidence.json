@@ -1,0 +1,26 @@
+[
+  {
+    "speciesId": "june-grass",
+    "field": "fall.10",
+    "claim": "Koeleria macrantha foliage matures to light gray or straw. The autumn month is an illustration, not a local phenology measurement.",
+    "source": "https://extension.psu.edu/cool-season-native-ornamental-grasses-for-the-home-garden",
+    "retrieved": "2027-01-01",
+    "reviewer": "vivi-auto"
+  },
+  {
+    "speciesId": "nannyberry",
+    "field": "fall.10",
+    "claim": "Viburnum lentago can turn red in fall. The account also lists other colours; October is an estimated display month.",
+    "source": "https://plants.ces.ncsu.edu/plants/viburnum-lentago/",
+    "retrieved": "2027-01-01",
+    "reviewer": "vivi-auto"
+  },
+  {
+    "speciesId": "pawpaw",
+    "field": "greenMonths",
+    "claim": "Asimina triloba has maroon-brown, hanging bell-shaped flowers in April or early May before leaf emergence. The May scene represents that early phase, not a prediction for the whole month.",
+    "source": "https://extension.psu.edu/pawpaw-fruit-in-the-garden-and-the-kitchen",
+    "retrieved": "2027-01-01",
+    "reviewer": "vivi-auto"
+  }
+]
