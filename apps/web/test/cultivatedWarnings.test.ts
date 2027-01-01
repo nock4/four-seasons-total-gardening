@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { cultivated } from '@fstg/region-us-mi-se';
+import { cardRisk } from '../src/app/cardEvidence';
+import { cultivated, species } from '@fstg/region-us-mi-se';
 import { cropHazards } from '../src/app/Cultivated';
 
 it('puts sourced exposure advice before spread and seed handling', () => {
@@ -69,5 +70,36 @@ it('distinguishes escapes and seed-lot limits from Michigan planting bans', () =
       expect(i.warning).toMatch(/seed lots.*not a planting ban/);
     if (['actinidia-arguta', 'iris-pseudacorus', 'morus-alba'].includes(c.id))
       expect(i.warningSources?.[0]).toMatch(/misin.msu.edu\/facts\/\d+/);
+  }
+});
+
+it('keeps sources on estimated safety notes and each caution', () => {
+  for (const s of species) {
+    if (s.toxic.toxic) expect(cardRisk(s).citations?.length, s.id).toBeGreaterThan(0);
+    if (s.cautions?.length)
+      expect(s.fieldCitations?.cautions?.citations.length, s.id).toBeGreaterThan(0);
+  }
+});
+it('combines list evidence with spread advice without overstating genus matches', () => {
+  for (const c of cultivated) {
+    const rows = cropHazards(c);
+    if (c.midwestFlag) {
+      const list = rows.filter((r) => r.text.includes('MIPN') || r.followUp?.text.includes('MIPN'));
+      expect(list, c.id).toHaveLength(1);
+      expect(
+        [...list[0]!.urls, list[0]!.followUp?.url].some((url) => url?.includes('mipn.org')),
+        c.id,
+      ).toBe(true);
+      expect(
+        rows.filter((r) => r.spread),
+        c.id,
+      ).toHaveLength(1);
+    }
+    if (c.id === 'pastinaca-sativa') {
+      expect(rows.filter((r) => /sap/i.test(r.text))).toHaveLength(1);
+      expect(rows[0]?.followUp?.url).toContain('dec.ny.gov');
+    }
+    if (c.id === 'digitalis-purpurea')
+      expect(rows.find((r) => r.text.startsWith('Risk to'))?.date).toBe('2026-12-31');
   }
 });

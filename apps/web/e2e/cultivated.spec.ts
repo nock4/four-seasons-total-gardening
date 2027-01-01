@@ -65,6 +65,8 @@ for (const width of [390, 1440])
     await card.getByText('Not native', { exact: true }).click();
     await expect(card.locator('.origin[open]')).toContainText('Checked 2026-12-26');
     const pets = card.locator('details').filter({ hasText: 'Risk to cats' });
+    await expect(pets).not.toHaveAttribute('open');
+    await pets.locator('summary').click();
     await expect(pets.locator('a')).toBeVisible();
     await expect(pets.locator('time')).toHaveText('Checked 2026-12-26');
     await expect(card).toContainText('about 65–75 days');
