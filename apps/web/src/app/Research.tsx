@@ -187,8 +187,9 @@ export function Research({ plant: p, preview = false }: { plant: UserPlant; prev
           <details>
             <summary>Suggest this plant for everyone</summary>
             <p>
-              You need a GitHub account to post a public suggestion. Your yard, notes, photo and the
-              wording of warnings and native range notes stay private.
+              You need a GitHub account to post a public suggestion. Your yard, notes, photo and
+              native range notes stay private. Warnings are shared as their source links only, not
+              the wording.
             </p>
             <strong>What will be shared</strong>
             <ul>

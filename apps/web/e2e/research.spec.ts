@@ -5,7 +5,10 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   context,
 }, info) => {
   const dir = process.env.RESEARCH_SHOTS;
-  if (process.env.SMALL_PHONE) await page.setViewportSize({ width: 360, height: 740 });
+  if (process.env.SMALL_DESKTOP && info.project.name === 'desktop')
+    await page.setViewportSize({ width: 1280, height: 800 });
+  if (process.env.SMALL_PHONE && info.project.name === 'phone')
+    await page.setViewportSize({ width: 360, height: 740 });
   const shot = async (s: string) => {
     if (dir)
       await page.screenshot({
@@ -38,7 +41,21 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   const preview = page.locator('.ai-preview:visible');
   await expect(preview).toContainText('European smoketree in Front meadow');
   await expect(preview).not.toContainText('user:');
-  await expect(preview).toContainText('27 fewer: Little bluestem 27');
+  await expect(preview).toContainText('Removes 27 Little bluestem to make room.');
+  if (info.project.name === 'phone') await expect(page.locator('.zoom button')).toHaveCount(3);
+  for (const button of await page.locator('.zoom button').all()) {
+    await expect(button).toBeInViewport({ ratio: 0.99 });
+  }
+  const costs = preview.getByRole('row', { name: /Cost estimate/ });
+  for (const cell of await costs.locator('td:not(.ai-dd)').all()) {
+    expect(
+      await cell.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el.querySelector('strong') ?? el);
+        return range.getClientRects().length;
+      }),
+    ).toBe(1);
+  }
   await expect(preview).toContainText('wants average moisture; this spot is wet');
   if (info.project.name === 'phone') {
     await expect(page.locator('.plate-toggle')).toBeHidden();
@@ -67,11 +84,15 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   await page.getByText('Open GitHub form').scrollIntoViewIfNeeded();
   await expect(card).toContainText('Skin irritation warning: NC State Extension link');
   await expect(card).toContainText('GitHub account');
-  if (info.project.name === 'phone') {
-    const top = await page.locator('.topbar').boundingBox();
-    expect((await card.boundingBox())!.y).toBeGreaterThanOrEqual(top!.y + top!.height);
-    await expect(card.locator('header')).toBeInViewport();
-  }
+  await expect(card).toContainText(
+    'Warnings are shared as their source links only, not the wording.',
+  );
+  const top = await page.locator('.topbar').boundingBox();
+  expect((await card.boundingBox())!.y).toBeGreaterThanOrEqual(top!.y + top!.height);
+  await expect(card.locator('header')).toBeInViewport({ ratio: 0.99 });
+  await expect(card.getByRole('button', { name: 'Close plant info' })).toBeInViewport({
+    ratio: 0.99,
+  });
   await shot('suggest');
   await expect(card).not.toContainText(/you entered|not given|user:|Where to buy/);
   await expect(card).toContainText('May, Jun, Jul');

@@ -624,7 +624,7 @@ function DeltaTable({ p }: { p: AiPreview }) {
       </thead>
       <tbody>
         {rows.map(([k, a, b, c]) => (
-          <tr key={k}>
+          <tr key={k} class={k === 'Cost estimate' ? 'ai-cost' : undefined}>
             <th scope="row">{k}</th>
             <td>{a}</td>
             <td>
@@ -669,7 +669,8 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
   const blocked = p.plan && auditPlan(p.plan).some((a) => !a.ok);
   const research = p.commands.some((c) => c.type === 'addUserPlant');
   const losses = research ? d.species.filter((x) => x.before > x.after) : [];
-  const fewer = losses.reduce((sum, x) => sum + x.before - x.after, 0);
+  const removals = losses.slice(0, 3).map((x) => `${x.before - x.after} ${x.name}`);
+  if (losses.length > 3) removals.push(`${losses.length - 3} more`);
   const changes = changeList(p, st.session!.project);
   return (
     <div
@@ -802,14 +803,9 @@ export function PreviewSummary({ compact = false }: { compact?: boolean }) {
                 under the {d.displaced.names.join(' and ')} (estimated).
               </p>
             )}
-            {research && fewer > 0 && !d.displaced && (
+            {removals.length > 0 && !d.displaced && (
               <p class="small">
-                {fewer} fewer:{' '}
-                {losses
-                  .slice(0, 3)
-                  .map((x) => `${x.name} ${x.before - x.after}`)
-                  .join(', ')}
-                {losses.length > 3 && ` and ${losses.length - 3} more kinds`}.
+                Removes {new Intl.ListFormat('en').format(removals)} to make room.
               </p>
             )}
             {!p.example && !nothing && <DeltaTable p={p} />}

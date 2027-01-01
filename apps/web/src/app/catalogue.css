@@ -281,23 +281,23 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   overflow: hidden;
+  /* Reserve the top bar above the centred desktop card and bottom phone sheet. */
+  max-height: calc(100dvh - 104px);
+  isolation: isolate;
 }
 @media (max-width: 820px) {
   .infocard.packet:has(.plant-scroll) {
     max-height: calc(100dvh - 52px);
-    isolation: isolate;
-  }
-  .infocard.packet .plant-scroll {
-    overscroll-behavior: contain;
-  }
-  .infocard.packet .plant-scroll > header:has(.user) {
-    position: sticky;
-    top: 0;
-    background: var(--paper-2);
-    border-bottom: 1px solid var(--divider);
   }
 }
+.infocard.packet .plant-scroll > header:has(.user) {
+  position: sticky;
+  top: 0;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--divider);
+}
 .plant-scroll {
+  overscroll-behavior: contain;
   overflow: auto;
   padding: 0 4px;
 }
