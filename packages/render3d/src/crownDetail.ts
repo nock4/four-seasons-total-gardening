@@ -1,3 +1,4 @@
+import { sprays } from './sprays';
 import * as T from 'three';
 import type { Species } from '@fstg/schemas';
 import { monthLook, type Age } from './look';
@@ -37,21 +38,38 @@ export function dressCrown(
   age: Age,
   branchEnds?: T.Vector3[],
 ) {
-  if (age === 'year1') return;
+  const cotinus = s.id === 'cotinus-coggygria';
+  if (age === 'year1' && !cotinus) return;
   const { flower } = monthLook(s, month);
   const fruit = fruitColour(s, month);
   // https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/
   const globe = s.id === 'buttonbush';
-  const seed = globe && month >= 9 && month <= 11;
-  const pigment = flower ?? fruit ?? (seed ? s.appearance.winterColour : null);
+  const seed = globe && (month >= 9 || month <= 2);
+  const pigment = cotinus
+    ? '#528778'
+    : (flower ?? fruit ?? (seed ? s.appearance.winterColour : null));
   if (!pigment) return;
   group.updateMatrixWorld(true);
   const tips = new Map<number, T.Vector3>();
   const point = new T.Vector3();
   const compact = !!branchEnds;
   const dense = s.id === 'winterberry' || s.id === 'serviceberry';
-  const sectors = age === 'year2' ? 12 : age === 'year3' ? 24 : dense ? 76 : 44;
-  const tiers = dense && age === 'mature' ? 18 : 10;
+  const featured = cotinus || globe || s.id === 'serviceberry' || (s.id === 'winterberry' && fruit);
+  const sectors =
+    age === 'year1'
+      ? 9
+      : age === 'year2'
+        ? 12
+        : age === 'year3'
+          ? 24
+          : featured
+            ? globe
+              ? 55
+              : 122
+            : dense
+              ? 76
+              : 44;
+  const tiers = featured && age === 'mature' ? 32 : dense && age === 'mature' ? 18 : 10;
   if (branchEnds)
     branchEnds.forEach((p, i) => tips.set(i, p.clone().applyMatrix4(group.matrixWorld)));
   else
@@ -59,7 +77,11 @@ export function dressCrown(
       if (!(o instanceof T.Mesh) || !o.visible || o.name !== 'bark') return;
       const pos = o.geometry.getAttribute('position');
       if (!pos) return;
-      for (let i = 0; i < pos.count; i += Math.max(1, Math.floor(pos.count / 6000))) {
+      for (
+        let i = 0;
+        i < pos.count;
+        i += Math.max(1, Math.floor(pos.count / (featured ? 21000 : 6000)))
+      ) {
         point.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
         if (point.y < height * (s.form.kind === 'tree' ? 0.18 : 0.14)) continue;
         const sector =
@@ -71,10 +93,27 @@ export function dressCrown(
       }
     });
   if (!tips.size) return;
+  // The cultivated proxy supplies the scaffold, not its fruit or flower colour.
+  // https://plants.ces.ncsu.edu/plants/cotinus-coggygria/ : smoke is the
+  // persistent hairy pedicels, distinct from the earlier tiny flowers.
+  if (cotinus) {
+    if (month >= 5 && month <= 10 && !compact)
+      group.add(sprays(group, tips, 'leaves', pigment, month, height));
+    if (age !== 'year1' && month >= 6 && month <= 8)
+      group.add(sprays(group, tips, 'smoke', pigment, month, height));
+    return;
+  }
+  if (globe || s.id === 'serviceberry') {
+    const kind = globe ? (seed ? 'nutlets' : 'button') : flower ? 'raceme' : 'pomes';
+    const shoot = sprays(group, tips, kind, pigment, month, height);
+    shoot.name = `${s.id}:${flower ? 'blossom' : seed ? 'seed' : 'fruit'}`;
+    group.add(shoot);
+    return;
+  }
   const large = fruit && ['pawpaw', 'american-plum'].includes(s.id);
   // Metres in fitted space: even a large tree bears small fruit. Keep a
   // single sphere at distance rather than inflating it to stand for a bunch.
-  const n = compact || large || seed ? 1 : globe ? 15 : dense ? 8 : fruit ? 5 : 6;
+  const n = compact || large ? 1 : dense ? 8 : fruit ? 5 : 6;
   const mesh = new T.InstancedMesh(
     new T.IcosahedronGeometry(1, 0),
     new T.MeshLambertMaterial({
@@ -84,21 +123,11 @@ export function dressCrown(
     }),
     tips.size * n,
   );
-  mesh.name = `${s.id}:${flower ? 'blossom' : fruit ? 'fruit' : 'seed'}`;
+  mesh.name = `${s.id}:${flower ? 'blossom' : 'fruit'}`;
   const inverse = group.matrixWorld.clone().invert();
-  const radius = globe
-    ? flower
-      ? 0.019
-      : 0.014
-    : large
-      ? 0.022
-      : fruit
-        ? s.id === 'winterberry'
-          ? 0.00462
-          : 0.006
-        : 0.011;
+  const radius = large ? 0.022 : fruit ? (s.id === 'winterberry' ? 0.00462 : 0.006) : 0.011;
   let index = 0;
-  const up = new T.Vector3(0, 1, 0);
+
   for (const [key, p] of tips) {
     const r = radius * (0.9 + 0.18 * Math.sin(key * 7) ** 2);
     const outward = new T.Vector3(p.x, 0.3 * Math.sin(key), p.z).normalize();
@@ -106,19 +135,16 @@ export function dressCrown(
     for (let j = 0; j < n; j++) {
       const a = key + j * 2.4;
       const axis = new T.Vector3(Math.cos(a), Math.sin(j * 1.7 + key), Math.sin(a)).normalize();
-      const style = globe && j > 0;
-      const size = style ? r * 0.065 : r;
-      const m = new T.Matrix4().makeScale(size, style ? r * 0.37 : size, size);
-      if (style)
-        m.premultiply(
-          new T.Matrix4().makeRotationFromQuaternion(
-            new T.Quaternion().setFromUnitVectors(up, axis),
-          ),
-        );
+      const m = new T.Matrix4().makeScale(r, r, r);
       // Each satellite overlaps its centre; no disconnected offsets in air.
-      m.setPosition(centre.clone().addScaledVector(axis, j ? r * (style ? 1.04 : 1.48) : 0));
+      m.setPosition(centre.clone().addScaledVector(axis, j ? r * 1.48 : 0));
       mesh.setMatrixAt(index++, m.premultiply(inverse));
     }
   }
-  group.add(mesh);
+  if (s.id === 'winterberry' && fruit) {
+    const lod = new T.LOD();
+    lod.addLevel(mesh, 0);
+    lod.addLevel(sprays(group, tips, 'holly', fruit, month, height), 2.6, 0.1);
+    group.add(lod);
+  } else group.add(mesh);
 }
