@@ -69,7 +69,7 @@ export function CardPhoto({
         img
       )}
       {stages && photos.length > 1 && (
-        <div class="season-strip">
+        <div class="card-photo-stages">
           {photos.map((x, j) => (
             <button key={x.file} type="button" aria-pressed={j === n} onClick={() => setI(j)}>
               {label(x)}

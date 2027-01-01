@@ -42,12 +42,12 @@
 .card-photo figcaption a {
   color: inherit;
 }
-.season-strip {
+.card-photo-stages {
   display: flex;
   gap: 4px;
   margin-top: 5px;
 }
-.season-strip button {
+.card-photo-stages button {
   flex: 1;
   min-height: 44px;
   padding: 3px;
@@ -57,7 +57,7 @@
   border: 1px solid currentColor;
   border-radius: 8px;
 }
-.season-strip button[aria-pressed='true'] {
+.card-photo-stages button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--paper);
   font-weight: 700;
