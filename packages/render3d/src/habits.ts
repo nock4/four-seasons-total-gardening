@@ -1,4 +1,5 @@
 import { fruitColour } from './crownDetail';
+import { hasUnderstory, understory } from './understory';
 import { meadowPreview } from './preview';
 import * as T from 'three';
 import { createRng, hashString } from '@fstg/engine';
@@ -53,7 +54,8 @@ export function specimen(
     );
   const liatris = preview && s.id === 'marsh-blazing-star';
   const ginger = s.id === 'wild-ginger' && !!monthLook(s, month).leaf;
-  if (!ginger && !card && !form && !liatris && !monthLook(s, month).litter) return null;
+  const native = hasUnderstory(s.id);
+  if (!native && !ginger && !card && !form && !liatris && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
@@ -152,6 +154,7 @@ export function specimen(
     dome(p, r, -r * 0.55, '#503925');
   }
   const countFor = (n: number) => Math.max(1, Math.round(n * shoots));
+  let fraction = 1;
   if (state.litter) {
     // Low crossed fragments, never a summer flower model squashed upright.
     for (let i = 0; i < countFor(18); i++)
@@ -163,6 +166,8 @@ export function specimen(
         w * 0.058,
         shade(leaf, rand(0.65, 1.24)),
       );
+  } else if (native) {
+    fraction = understory(s, month, state, h, w, shoots, { strip, stem, rand });
   } else if (ginger) {
     // Fold broad, notched blades around a raised midrib. Each pair springs
     // from the same crown; retain the ordinary litter model after leaf fall.
@@ -798,13 +803,14 @@ export function specimen(
   geo.computeBoundingBox();
   const box = geo.boundingBox!,
     size = box.getSize(new V());
-  const height =
-    card &&
-    !state.litter &&
-    'blades' in card &&
-    !state.inBloom &&
-    !state.heads &&
-    !(s.id === 'prairie-dropseed' && (month === 10 || month === 11))
+  const height = native
+    ? h * fraction
+    : card &&
+        !state.litter &&
+        'blades' in card &&
+        !state.inBloom &&
+        !state.heads &&
+        !(s.id === 'prairie-dropseed' && (month === 10 || month === 11))
       ? h * card.foliageHeight
       : h;
   geo.translate(0, -box.min.y, 0);
@@ -821,6 +827,7 @@ export function specimen(
       mat.name = card && 'blades' in card ? 'grass' : 'forb';
     }
   }
+  if (native) mat.name = 'grass';
   const mesh = new T.Mesh(geo, mat);
   if (s.id === 'prairie-dropseed' && !state.litter) mesh.name = 'dropseed';
   return mesh;

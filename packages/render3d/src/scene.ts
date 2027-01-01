@@ -30,6 +30,7 @@ import { fields, type FieldLight, type Patch } from './field';
  */
 import { meadowPlant } from './meadow';
 import { gardenMesh, type GardenRecipe } from './gardenForms';
+import { hasUnderstory } from './understory';
 import { habitFor, specimen } from './habits';
 import { cutout, detailBatch } from './plantDetail';
 import { siteTree } from './siteTree';
@@ -1640,6 +1641,7 @@ export function buildYard(
       opts.field &&
       island &&
       s.id !== 'prairie-dropseed' &&
+      !hasUnderstory(s.id) &&
       isCarpetSpecies(s) &&
       !seasonLook(s, season, month).litter &&
       pts.length
@@ -1683,7 +1685,8 @@ export function buildYard(
       age === 'mature' &&
       season === 'summer' &&
       isCarpetSpecies(s) &&
-      s.id !== 'prairie-dropseed'
+      s.id !== 'prairie-dropseed' &&
+      !hasUnderstory(s.id)
     ) {
       group.add(
         pick(
@@ -1741,7 +1744,7 @@ export function buildYard(
       if (leaf) ground = mulch(leaf);
     }
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
-    if (s.id === 'prairie-dropseed') {
+    if (s.id === 'prairie-dropseed' || (isCarpetSpecies(s) && hasUnderstory(s.id))) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
       const noCare = m.id.startsWith('nocare.');
       samplePositions(m.polygon, spacing, opts.maxPerMatrix ?? CARPET_MAX[q.name], seed, noCare)
