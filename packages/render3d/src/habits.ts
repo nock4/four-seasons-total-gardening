@@ -521,7 +521,7 @@ export function specimen(
     const n = Math.round(grass.blades * Math.sqrt(shoots) * (winter ? 1.04 : 1.18));
     // Mix in linear RGB, not HSL offsets on a saturated orange swatch.
     const [shadow, light] = winter
-      ? ['#ad8652', '#ebd698']
+      ? ['#986f45', '#d3bf91']
       : fall
         ? ['#863e22', '#f5bc55']
         : ['#285640', '#789955'];
