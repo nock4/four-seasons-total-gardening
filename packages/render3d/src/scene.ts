@@ -1017,6 +1017,39 @@ export function samplePositions(
   return Array.from({ length: max }, (_, i) => pts[Math.floor(i * step)]!);
 }
 
+// Relax the jittered roots toward uncovered soil, without snapping them back
+// onto rows. A small local stencil keeps the cost bounded for large matrices.
+function spaceDropseed(points: Vec2[], polygon: Vec2[], spacing: number) {
+  const shape = shapeOf(polygon);
+  for (let pass = 0; pass < 3; pass++) {
+    const cells = new Map<number, Vec2[]>();
+    const key = (x: number, y: number) => Math.floor(x / spacing) * 65536 + Math.floor(y / spacing);
+    for (const p of points) {
+      const k = key(...p);
+      if (!cells.has(k)) cells.set(k, []);
+      cells.get(k)!.push(p);
+    }
+    points = points.map(([x, y]) => {
+      let dx = 0,
+        dy = 0;
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++) {
+          for (const [u, v] of cells.get(key(x + i * spacing, y + j * spacing)) ?? []) {
+            const d = Math.hypot(x - u, y - v);
+            if (d > 0 && d < spacing) {
+              const force = (0.38 * (spacing - d)) / d;
+              dx += (x - u) * force;
+              dy += (y - v) * force;
+            }
+          }
+        }
+      const next: Vec2 = [x + dx, y + dy];
+      return contains(shape, next) ? next : [x, y];
+    });
+  }
+  return points;
+}
+
 interface Proto {
   detail?: THREE.Mesh;
   object: THREE.Object3D;
@@ -1464,7 +1497,7 @@ export function buildYard(
     const rng = createRng(seed);
     const sc =
       s.id === 'prairie-dropseed'
-        ? rng.range(1.11, 1.18)
+        ? rng.range(1.02, 1.36)
         : s.id === 'wild-ginger'
           ? rng.range(0.99, 1.24)
           : isCarpetSpecies(s)
@@ -1484,6 +1517,13 @@ export function buildYard(
       let b = batches.get(p);
       if (!b) batches.set(p, (b = { mats: [], picks: [] }));
       tmpQ.setFromAxisAngle(up, rot);
+      if (s.id === 'prairie-dropseed')
+        tmpQ.multiply(
+          new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(1, 0, 0),
+            rng.range(-0.13, 0.13),
+          ),
+        );
       const cone = s.id === 'orange-coneflower';
       const bergamot = s.id === 'wild-bergamot';
       const emergent =
@@ -1590,7 +1630,7 @@ export function buildYard(
       habitFor(s.id) && !isWoody(s)
         ? Math.min(d.count, CARPET_MAX[q.name])
         : Math.min(d.count, q.maxPerItem);
-    const pts = samplePositions(d.polygon, s.size.spacing, limit, seed);
+    let pts = samplePositions(d.polygon, s.size.spacing, limit, seed);
     // A half-cell inset can miss narrow borders and small islands entirely.
     if (pts.length < limit && habitFor(s.id) && !isWoody(s)) {
       const [x, y, X, Y] = bbox(d.polygon),
@@ -1611,7 +1651,8 @@ export function buildYard(
     // Scatter only the visible crowns across internal seams. Keep roots in
     // the plan and never move a crown out onto the path.
     const island = project.planting.beds.find((b) => d.id.startsWith(b.id + '.tile'));
-    if (island && !opts.field) {
+    if (s.id === 'prairie-dropseed') pts = spaceDropseed(pts, d.polygon, s.size.spacing);
+    else if (island && !opts.field) {
       const inside = shapeOf(island.polygon),
         patch = shapeOf(d.polygon),
         rng = createRng(seed + 37);
@@ -1749,7 +1790,15 @@ export function buildYard(
     if (s.id === 'prairie-dropseed' || (isCarpetSpecies(s) && hasUnderstory(s.id))) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
       const noCare = m.id.startsWith('nocare.');
-      samplePositions(m.polygon, spacing, opts.maxPerMatrix ?? CARPET_MAX[q.name], seed, noCare)
+      const roots = samplePositions(
+        m.polygon,
+        spacing,
+        opts.maxPerMatrix ?? CARPET_MAX[q.name],
+        seed,
+        noCare,
+      );
+      const placed = s.id === 'prairie-dropseed' ? spaceDropseed(roots, m.polygon, spacing) : roots;
+      placed
         .filter(
           (pt) =>
             !driftShapes.some((shape) => contains(shape, pt)) &&
@@ -2027,7 +2076,7 @@ export function buildYard(
         im.setMatrixAt(i, tmpM.multiplyMatrices(m, part.rel));
         if (p.object.name === 'plant:prairie-dropseed') {
           // Use the seeded orientation to vary maturity of colour without another batch.
-          const warmth = m.elements[0]! / 1.18;
+          const warmth = (m.elements[0]! / 1.36) * (month === 10 || month === 11 ? 1.7 : 1);
           im.setColorAt(
             i,
             new THREE.Color(1 + warmth * 0.13, 1 - warmth * 0.22, 1 - warmth * 0.16),

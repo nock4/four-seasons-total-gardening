@@ -502,24 +502,31 @@ export function specimen(
     const grass = habits['prairie-dropseed'];
     const fall = month === 10 || month === 11;
     const winter = state.standing && !fall && !state.inBloom;
-    const n = Math.round(grass.blades * Math.sqrt(shoots) * (winter ? 0.61 : 1));
+    const n = Math.round(grass.blades * Math.sqrt(shoots) * (winter ? 0.76 : 1.18));
     // Mix in linear RGB, not HSL offsets on a saturated orange swatch.
     const [shadow, light] = winter
       ? ['#a76a42', '#e7c59b']
       : fall
-        ? ['#9f4718', '#f7b944']
-        : ['#26643b', '#6c993f'];
+        ? ['#863e22', '#f5bc55']
+        : ['#285640', '#789955'];
     bladeMask = 1;
     for (let i = 0; i < n; i++) {
       const f = Math.sqrt((i + 0.5) / n),
         a = i * 2.4 + rand(-0.15, 0.15);
-      const reach = w * 0.5 * f ** 0.4,
-        peak = h * grass.foliageHeight * rand(0.61, 1) * (1 - 0.32 * f ** 3) * (winter ? 0.82 : 1);
-      const arc = Math.min(2, 1 + grass.arch * f * rand(0.83, 1.24)),
-        width = grass.bladeWidth * rand(0.68, 1);
-      const root = rand(0.05, 0.36);
+      const reach = w * 0.5 * f ** 0.25,
+        peak = h * grass.foliageHeight * rand(0.53, 1) * (1 - 0.19 * f ** 3) * (winter ? 0.82 : 1);
+      const arc = Math.min(2, 1 + grass.arch * f * rand(0.55, 1.33)),
+        width = grass.bladeWidth * rand(0.45, 0.89);
+      // Cross the axis at different heights rather than parting down the middle.
+      const root = rand(-0.35, 0.42),
+        curl = rand(-0.46, 0.46);
       const point = (t: number) =>
-        radial(origin, a, reach * (root + (1 - root) * t ** 1.14), peak * (1 - (1 - arc * t) ** 2));
+        radial(
+          origin,
+          a + curl * t,
+          reach * (root + (1 - root) * t ** 0.86),
+          peak * (1 - (1 - arc * t) ** 2),
+        );
       const tint = new T.Color(shadow).lerp(new T.Color(light), rand(0, 1));
       for (let j = 0; j < 9; j++) {
         const t = j / 9,
@@ -534,7 +541,7 @@ export function specimen(
           tint
             .clone()
             .multiplyScalar(0.72 + 0.42 * t + 0.31 * sheen)
-            .lerp(new T.Color('#f3fff6'), winter || fall ? 0 : 0.085 * sheen ** 4)
+            .lerp(new T.Color('#f3fff6'), winter || fall ? 0 : 0.19 * sheen ** 4)
             .getStyle(),
         );
       }
@@ -545,12 +552,12 @@ export function specimen(
       for (let i = 0; i < culms; i++) {
         const a = i * 2.4 + rand(-0.24, 0.24),
           rise = h * (i === 0 ? 1 : rand(0.71, 0.99)) * (winter ? 0.8 : 1),
-          reach = w * rand(0.26, 0.48),
-          bow = rand(0.2, winter ? 0.85 : 0.52);
+          reach = w * (i === 0 ? 0.19 : rand(0.36, 0.5)),
+          bow = rand(0.49, 0.93);
         const at = (t: number) =>
-          radial(origin, a, reach * (0.12 + 0.88 * t ** 1.35), rise * t * (1 + bow * (1 - t)));
+          radial(origin, a, reach * (0.08 + 0.92 * t ** 1.19), rise * t * (1 + bow * (1 - t)));
         const straw = winter ? '#d5b786' : fall ? '#c89450' : '#9a9966';
-        for (let j = 0; j < 6; j++) stem(at(j / 6), at((j + 1) / 6), 0.00085, straw);
+        for (let j = 0; j < 6; j++) strip(at(j / 6), at((j + 1) / 6), a, 0.00085, 0.00062, straw);
         const hue = new T.Color(flower ?? straw)
           .lerp(new T.Color('#e5d9c4'), rand(0.13, 0.65))
           .getStyle();

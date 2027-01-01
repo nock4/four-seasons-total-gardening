@@ -39,7 +39,7 @@ it('opens the dropseed panicles above the skirt, then loses height, blades and h
   };
   const summer = sample(8),
     winter = sample(1);
-  expect(summer.fan).toBeGreaterThan(0.25);
+  expect(summer.fan).toBeGreaterThan(0.34);
   expect(summer.top - summer.skirt).toBeGreaterThan(0.3);
   expect(summer.top - summer.skirt).toBeLessThan(0.5);
   expect(winter.skirt).toBeLessThan(summer.skirt);
