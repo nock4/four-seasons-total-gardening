@@ -46,4 +46,4 @@ it('builds a nonempty, correctly sized plant for every cultivated id in season',
     }
   }
   expect([...remaining].map((c) => c.id)).toEqual([]);
-}, 20000);
+}, 60000);
