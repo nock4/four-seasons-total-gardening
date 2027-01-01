@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { cardRisk } from '../src/app/cardEvidence';
 import { cultivated, species } from '@fstg/region-us-mi-se';
-import { cropHazards } from '../src/app/Cultivated';
+import { cropHazards, harvestTime } from '../src/app/Cultivated';
 
 it('puts sourced exposure advice before spread and seed handling', () => {
   for (const [id, pattern] of Object.entries({
@@ -10,7 +10,7 @@ it('puts sourced exposure advice before spread and seed handling', () => {
     'lilium-lancifolium': /cats.*pollen.*kidney/,
     'lilium-regale': /cats.*pollen.*kidney/,
     'iris-pseudacorus': /irritate skin/,
-    'cotinus-coggygria': /Sap.*dermatitis/,
+    'cotinus-coggygria': /Sap.*skin rash/,
     'iris-sibirica': /cats and dogs/,
     'nasturtium-officinale': /cats and dogs/,
   })) {
@@ -102,4 +102,11 @@ it('combines list evidence with spread advice without overstating genus matches'
     if (c.id === 'digitalis-purpurea')
       expect(rows.find((r) => r.text.startsWith('Risk to'))?.date).toBe('2026-12-31');
   }
+});
+
+it('does not label missing harvest dates as estimates', () => {
+  const harvest = (id: string) => harvestTime(cultivated.find((c) => c.id === id)!.harvest!);
+  expect(harvest('brassica-juncea')).toBe('not checked yet');
+  expect(harvest('solanum-lycopersicum')).toBe('around July–August · about 65–75 days');
+  expect(harvest('abelmoschus-esculentus')).toMatch(/^about .* days$/);
 });

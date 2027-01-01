@@ -156,12 +156,15 @@ export function cropHazards(c: Cultivated) {
           ? 'The parent species is on'
           : 'On';
     const label = `${scope} MIPN’s Midwest Invasive Plant List`;
-    if (i.warning)
-      add(`${i.warning.replace(/([^.!?])$/, '$1.')} ${label}.`, [
-        ...(i.warningSources ?? []),
-        ...list,
-      ]);
-    else if (note.includes('Weedy') && citation) {
+    if (i.warning) {
+      const [action, seedRule] = i.warning.split(/ (?=Michigan (?:limits|lists) )/);
+      add(
+        `${action!.replace(/([^.!?])$/, '$1.')} ${label}.`,
+        [...(i.warningSources ?? []), ...list],
+        i.checked,
+        seedRule,
+      );
+    } else if (note.includes('Weedy') && citation) {
       add('Can spread beyond the bed', [citation.url], citation.accessed);
       const row = items.at(-1);
       if (row) row.followUp = { text: label + '.', url: list[0]!, date: i.checked };
@@ -239,6 +242,26 @@ const name = (m: number) =>
   'January February March April May June July August September October November December'.split(
     ' ',
   )[m - 1];
+export function harvestTime(h: NonNullable<Cultivated['harvest']>) {
+  const months = h.months.map(name);
+  const range = months.length > 1 ? `${months[0]}–${months.at(-1)}` : months[0];
+  const scope =
+    h.monthScope === 'end only'
+      ? 'ends around'
+      : h.monthScope === 'start only'
+        ? 'starts around'
+        : 'around';
+  return (
+    [
+      range && `${scope} ${range}`,
+      h.days && `about ${h.days.join('–')} days`,
+      h.firstYears && `about ${h.firstYears.join('–')} years`,
+      h.firstMonths && `about ${h.firstMonths} months`,
+    ]
+      .filter(Boolean)
+      .join(' · ') || 'not checked yet'
+  );
+}
 export function CropCard({ c }: { c: Cultivated }) {
   const st = useStore();
   const close = () => setState({ infoId: null });
@@ -268,26 +291,29 @@ export function CropCard({ c }: { c: Cultivated }) {
             Sun: {c.light.levels.join(' / ')} · Water:{' '}
             {c.moisture?.join(' / ') ?? 'Not checked yet'}
           </p>
-          {s && h && (
-            <>
-              <p>
-                <strong>Plant: </strong>
-                {s.month ? name(s.month) + (s.window ? ',' : '') : ''}{' '}
-                {(s.month && s.window === 'After frost' ? 'after frost' : s.window) ??
-                  (!s.month ? 'Not checked yet' : '')}
-              </p>
-              <p>
-                <strong>First harvest: </strong>
-                {h.months.length ? h.months.map(name).join(' – ') : 'Month not checked yet'} ·
-                {h.days ? `about ${h.days.join('–')} days` : 'Estimate'}
-                {h.firstYears && ` · Years ${h.firstYears.join('–')}`}
-                {h.firstMonths && ` · ${h.firstMonths} months`}
-              </p>
+          {s && h && !s.month && !s.window && harvestTime(h) === 'not checked yet' ? (
+            <p>
+              <strong>Planting and harvest times: </strong>not checked yet
+            </p>
+          ) : (
+            s &&
+            h && (
+              <>
+                <p>
+                  <strong>Planting time: </strong>
+                  {[s.month && name(s.month), s.window].filter(Boolean).join(', ') ||
+                    'not checked yet'}
+                </p>
+                <p>
+                  <strong>{h.monthScope === 'end only' ? 'Harvest' : 'First harvest'}: </strong>
+                  {harvestTime(h)}
+                </p>
 
-              {h.fallMonths && <p>Fall crop: {h.fallMonths.map(name).join(' – ')}</p>}
-            </>
+                {h.fallMonths && <p>Fall crop: {h.fallMonths.map(name).join(' – ')}</p>}
+              </>
+            )
           )}
-          {!c.toxic.toxic && <p>Toxicity: Not checked yet</p>}
+          {!c.toxic.toxic && <p>Toxicity: not checked yet</p>}
 
           <details>
             <summary>Growing guides</summary>
