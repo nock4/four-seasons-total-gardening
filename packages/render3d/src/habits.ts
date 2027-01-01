@@ -265,7 +265,65 @@ export function specimen(
       }
     }
   } else if (!card) return null;
-  else if ('blades' in card) {
+  else if (s.id === 'prairie-dropseed') {
+    // One fountain for the viewer and the yard atlas. Outer blades bend back to
+    // grade; the progressively shorter inner arcs close the centre of the tuft.
+    const grass = habits['prairie-dropseed'];
+    const n = Math.round(grass.blades * Math.sqrt(shoots));
+    bladeMask = 1;
+    for (let i = 0; i < n; i++) {
+      const f = Math.sqrt((i + 0.5) / n),
+        a = i * 2.4 + rand(-0.15, 0.15);
+      const reach = w * 0.51 * f,
+        peak = h * grass.foliageHeight * rand(0.82, 1) * (1 - 0.24 * f ** 3);
+      const arc = 1 + grass.arch * f,
+        width = grass.bladeWidth * rand(0.72, 1.2);
+      const point = (t: number) =>
+        radial(origin, a, reach * (0.17 + 0.83 * t ** 1.65), peak * (1 - (1 - arc * t) ** 2));
+      const tint = new T.Color(leaf).offsetHSL(rand(-0.022, 0.022), 0, rand(-0.055, 0.065));
+      if (state.standing) tint.multiply(new T.Color('#e1c5b2'));
+      if (month === 10 || month === 11) tint.offsetHSL(-0.019, -0.1, -0.03);
+      for (let j = 0; j < 9; j++) {
+        const t = j / 9,
+          u = (j + 1) / 9;
+        const sheen = Math.exp(-65 * (arc * t - 1) ** 2);
+        strip(
+          point(t),
+          point(u),
+          a,
+          width * (1 - t ** 3),
+          width * (1 - u ** 3),
+          tint
+            .clone()
+            .multiplyScalar(0.47 + 0.75 * t + 0.52 * sheen)
+            .getStyle(),
+        );
+      }
+    }
+    bladeMask = 0;
+    if (state.inBloom || state.heads || month === 10 || month === 11) {
+      for (let i = 0; i < countFor(22); i++) {
+        const a = i * 2.4,
+          rise = h * rand(0.75, 1),
+          reach = w * rand(0.05, 0.45);
+        const at = (t: number) => radial(origin, a, reach * t * t, rise * t);
+        const straw = shade(leaf, 1.22);
+        for (let j = 0; j < 4; j++) stem(at(j / 4), at((j + 1) / 4), 0.0015, straw);
+        const hue = new T.Color(flower ?? leaf)
+          .lerp(new T.Color('#e5d9c4'), rand(0.13, 0.65))
+          .getStyle();
+        for (let j = 0; j < 10; j++) {
+          const f = (j + 1) / 10,
+            start = at(1 - 0.21 * f),
+            angle = a + j * 2.4;
+          const tip = radial(start, angle, w * 0.08 * f, h * 0.045 * f);
+          strip(start, tip, angle, 0.001, 0.0006, hue);
+          for (const t of [0.52, 1])
+            blade(start.clone().lerp(tip, t), angle, 0.006, 0.009, 0.004, hue);
+        }
+      }
+    }
+  } else if ('blades' in card) {
     const fern = card.habit === 'fern',
       fan = card.habit === 'fan';
     for (let i = 0; i < countFor(card.blades); i++) {
@@ -273,21 +331,11 @@ export function specimen(
         a = fan ? (i % 2) * Math.PI + rand(-0.38, 0.38) : i * 2.4 + rand(-0.17, 0.17);
       const r = w * 0.49 * Math.sqrt(f),
         y = h * card.foliageHeight * rand(0.78, 1.02),
-        width =
-          preview && s.id === 'prairie-dropseed'
-            ? rand(0.001, 0.002)
-            : card.bladeWidth * (fan || fern ? 1 : rand(0.67, 0.95));
+        width = card.bladeWidth * (fan || fern ? 1 : rand(0.67, 0.95));
       const taper = fan || fern ? 4 : border.bunch.taper;
       const c = shade(leaf, rand(state.standing ? 1 : 0.62, 1.42));
       const point = (t: number) =>
-        radial(
-          origin,
-          a,
-          r * (0.25 + 0.75 * t * t),
-          preview && s.id === 'prairie-dropseed'
-            ? y * (1 - (1 - t * (1 + 0.96 * Math.sqrt(f))) ** 2)
-            : y * (t + card.arch * f * t * (2 - 3 * t)),
-        );
+        radial(origin, a, r * (0.25 + 0.75 * t * t), y * (t + card.arch * f * t * (2 - 3 * t)));
       bladeMask = fern ? 0 : 1;
       const steps = fern ? 27 : 5;
       for (let j = 1; j <= steps; j++) {
@@ -312,20 +360,15 @@ export function specimen(
       for (let i = 0; i < countFor(fan ? 3 : 12); i++) {
         const a = i * 2.4,
           p = radial(origin, a, w * rand(0.05, 0.39), h * rand(0.75, 1));
-        if (preview && s.id === 'prairie-dropseed') {
-          const knee = radial(p.clone().multiplyScalar(0.76), a, -0.052, h * 0.08);
-          stem(origin, knee, 0.002);
-          stem(knee, p, 0.0015);
-        } else stem(origin, p, 0.004);
+        stem(origin, p, 0.004);
         if (fan && flower && 'headDiameter' in card) {
           for (let j = 0; j < 3; j++)
             for (const side of [-1, 1])
               blade(p, (j * tau) / 3, card.headDiameter * 0.45, side * 0.031, 0.029, flower);
         } else if (!fan) {
-          const airy = s.id === 'prairie-dropseed';
           for (let j = 0; j < 8; j++) {
             const q = p.clone().multiplyScalar(1 - 0.018 * j),
-              tip = radial(q, a + j * 2.4, airy ? 0.054 : 0.012, h * 0.04);
+              tip = radial(q, a + j * 2.4, 0.012, h * 0.04);
             stem(q, tip, 0.0016);
             blade(tip, a, 0.007, 0.019, 0.006, flower ?? shade(leaf, 1.32));
           }
@@ -635,7 +678,12 @@ export function specimen(
   const box = geo.boundingBox!,
     size = box.getSize(new V());
   const height =
-    card && !state.litter && 'blades' in card && !state.inBloom && !state.heads
+    card &&
+    !state.litter &&
+    'blades' in card &&
+    !state.inBloom &&
+    !state.heads &&
+    !(s.id === 'prairie-dropseed' && (month === 10 || month === 11))
       ? h * card.foliageHeight
       : h;
   geo.translate(0, -box.min.y, 0);
@@ -649,5 +697,7 @@ export function specimen(
       mat.name = card && 'blades' in card ? 'grass' : 'forb';
     }
   }
-  return new T.Mesh(geo, mat);
+  const mesh = new T.Mesh(geo, mat);
+  if (s.id === 'prairie-dropseed' && !state.litter) mesh.name = 'dropseed';
+  return mesh;
 }

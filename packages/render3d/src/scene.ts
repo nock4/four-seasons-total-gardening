@@ -1231,12 +1231,13 @@ export function buildYard(
     if (hit) return hit;
     const model = opts.specimenIds?.get(s.id);
     const specimenModel = model ? { ...s, id: model } : s;
+    const dropseed = s.id === 'prairie-dropseed' && !recipe;
     const plant = recipe
       ? gardenMesh(recipe, MONTH[season], height, spread)
       : specimen(
           specimenModel,
-          MONTH[season],
-          height * seasonLook(s, season).height,
+          dropseed ? (opts.month ?? MONTH[season]) : MONTH[season],
+          dropseed ? height : height * seasonLook(s, season).height,
           spread,
           false,
           sparse ? shoots * 0.74 : shoots,
@@ -1253,10 +1254,12 @@ export function buildYard(
       const p: Proto = {
         object,
         far: woody ? distant : undefined,
-        detail: plant,
+        // Use the same projected fountain at all distances, never swap part
+        // of a drift to a different silhouette at the detail budget boundary.
+        detail: dropseed ? undefined : plant,
         height,
         spread,
-        tris: woody ? countTriangles(distant) : 6,
+        tris: woody ? countTriangles(distant) : dropseed ? 10 : 6,
         parts: [
           { geometry: distant.geometry, material: distant.material, rel: new THREE.Matrix4() },
         ],
@@ -1444,13 +1447,15 @@ export function buildYard(
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
     const sc =
-      s.id === 'wild-ginger'
-        ? rng.range(0.99, 1.24)
-        : isCarpetSpecies(s)
-          ? rng.range(0.82, 1.18)
-          : p.detail
-            ? 1
-            : rng.range(0.85, 1.15);
+      s.id === 'prairie-dropseed'
+        ? rng.range(1.09, 1.18)
+        : s.id === 'wild-ginger'
+          ? rng.range(0.99, 1.24)
+          : isCarpetSpecies(s)
+            ? rng.range(0.82, 1.18)
+            : p.detail
+              ? 1
+              : rng.range(0.85, 1.15);
     const rot = fixed ? 0 : rng.next() * Math.PI * 2;
     // A bare stalk no longer shades the footprint of its summer leaves.
     const dormant = opts.field && season === 'winter' && !seasonLook(s, season).leaf;
@@ -1616,7 +1621,14 @@ export function buildYard(
       drawn += pts.length;
       continue;
     }
-    if (opts.field && island && isCarpetSpecies(s) && !seasonLook(s, season).litter && pts.length) {
+    if (
+      opts.field &&
+      island &&
+      s.id !== 'prairie-dropseed' &&
+      isCarpetSpecies(s) &&
+      !seasonLook(s, season).litter &&
+      pts.length
+    ) {
       patches.push({ id: d.id, polygon: d.polygon, species: s, points: pts, exclude: [] });
       group.add(pick(flatShape(d.polygon, 0.019, fieldGround(s)), info));
       continue;
@@ -1655,21 +1667,12 @@ export function buildYard(
       m.id.startsWith('nocare.') &&
       age === 'mature' &&
       season === 'summer' &&
-      isCarpetSpecies(s)
+      isCarpetSpecies(s) &&
+      s.id !== 'prairie-dropseed'
     ) {
       group.add(
         pick(
-          flatShape(
-            m.polygon,
-            0.018,
-            mulch(
-              s.id === 'prairie-dropseed'
-                ? '#807543'
-                : s.id === 'grays-sedge'
-                  ? '#34584c'
-                  : '#465735',
-            ),
-          ),
+          flatShape(m.polygon, 0.018, mulch(s.id === 'grays-sedge' ? '#34584c' : '#465735')),
           info,
         ),
       );
@@ -1723,6 +1726,21 @@ export function buildYard(
       if (leaf) ground = mulch(leaf);
     }
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
+    if (s.id === 'prairie-dropseed') {
+      const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
+      const noCare = m.id.startsWith('nocare.');
+      samplePositions(m.polygon, spacing, opts.maxPerMatrix ?? CARPET_MAX[q.name], seed, noCare)
+        .filter(
+          (pt) =>
+            !driftShapes.some((shape) => contains(shape, pt)) &&
+            !(
+              noCare && accents.some(([x, z]) => Math.hypot(x - pt[0], z - pt[1]) < spacing * 1.12)
+            ),
+        )
+        .forEach((pt, i) => plantAt(s, pt, H(s), seed + i, info));
+      carpets++;
+      continue;
+    }
     if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season).litter) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
       const points = samplePositions(
@@ -1737,13 +1755,7 @@ export function buildYard(
         continue;
       }
     }
-    // Individual dropseed specimens use the habit card. A matrix needs the
-    // overlapping fine blades and spray of the continuous carpet instead.
-    if (
-      isCarpetSpecies(s) &&
-      (!habitFor(s.id) || s.id === 'prairie-dropseed') &&
-      !seasonLook(s, season).litter
-    ) {
+    if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season).litter) {
       const carpet = buildCarpet({
         growth: growth(s, age),
         bladeDetail: project.id === 'demo-prairie',
@@ -1998,7 +2010,8 @@ export function buildYard(
       im.castShadow = q.shadows;
       im.receiveShadow = q.shadows;
       im.userData.picks = b.picks;
-      im.name = p.object.name;
+      im.name =
+        p.object.name === 'plant:prairie-dropseed' ? 'carpet:prairie-dropseed' : p.object.name;
       if (q.shadows && p.height >= 0.28 && p.detail) {
         const caster = im.clone();
         caster.name = 'shadow';

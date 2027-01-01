@@ -10,10 +10,10 @@
   "prairie-dropseed": {
     "estimate": true,
     "habit": "bunch",
-    "bladeWidth": 0.003,
-    "arch": 0.82,
-    "blades": 206,
-    "foliageHeight": 0.67
+    "bladeWidth": 0.0016,
+    "arch": 0.98,
+    "blades": 460,
+    "foliageHeight": 0.55
   },
   "pennsylvania-sedge": {
     "estimate": true,

@@ -18,7 +18,7 @@ it('keeps a fine July fountain below the late summer seed heads and budgets Low 
   expect(width).toBeLessThanOrEqual(0.002);
   for (const month of [7, 8, 9]) {
     const model = specimen(by('prairie-dropseed'), month, 1, 0.762, false, 1, true)!;
-    expect(model.geometry.boundingBox!.max.y).toBeCloseTo(month === 7 ? 0.67 : 1);
+    expect(model.geometry.boundingBox!.max.y).toBeCloseTo(month === 7 ? 0.55 : 1);
   }
 });
 it('uses explicit estimates before the pack dimensions, with separate shoot, height and width curves', () => {

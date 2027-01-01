@@ -14,6 +14,7 @@ export function cutout(model: T.Mesh) {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
   if (!ctx) return model.clone();
+  const fountain = model.name === 'dropseed';
   const planes: number[] = [],
     uv: number[] = [];
   const color = new T.Color();
@@ -35,7 +36,9 @@ export function cutout(model: T.Mesh) {
     ctx.rect(0, 0, 256, 256);
     ctx.clip();
     ctx.lineWidth = !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
+    if (fountain) ctx.lineWidth = 0.24;
     for (const k of order) {
+      if (fountain) ctx.globalAlpha = g.getAttribute('thin').getX(k) ? 1 : 0.54;
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
       ctx.beginPath();
       for (let j = k; j < k + 3; j++)
@@ -55,8 +58,21 @@ export function cutout(model: T.Mesh) {
       q.setComponent(x, left + u * dx);
       q.setComponent(y, bottom + v * dy);
       if (i === 2) q.y = size.y * 0.66;
+      // Splay the elevations around the crown instead of intersecting
+      // every skirt on one vertical line. Keep the plan projection centred.
+      if (fountain && i !== 2) q.setComponent(z, (i === 0 ? 1 : -1) * dx * (0.13 - 0.09 * v));
       planes.push(...q.toArray());
       uv.push((i + u) / 3, v);
+    }
+  }
+  // Two more diagonal elevations keep the fine skirt round between views.
+  if (fountain) {
+    for (let k = 0; k < 12; k++) {
+      const v = new T.Vector3()
+        .fromArray(planes, 3 * k)
+        .applyAxisAngle(new T.Vector3(0, 1, 0), Math.PI / 4);
+      planes.push(v.x, v.y, v.z);
+      uv.push(uv[2 * k]!, uv[2 * k + 1]!);
     }
   }
   const geo = new T.BufferGeometry();
