@@ -145,15 +145,15 @@ export function monthLook(s: Species, month: number) {
     tint,
   };
 }
-export function seasonLook(s: Species, season: Season) {
-  const state = monthLook(s, MONTH[season]);
+export function seasonLook(s: Species, season: Season, month = MONTH[season]) {
+  const state = monthLook(s, month);
   const height = isWoody(s)
     ? 1
     : state.litter
       ? 0.08
       : state.standing
         ? 0.8
-        : season === 'spring'
+        : season === 'spring' && !state.inBloom
           ? 0.5
           : 1;
   return { ...state, height };

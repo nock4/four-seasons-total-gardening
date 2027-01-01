@@ -1,3 +1,4 @@
+import { dressCrown } from './crownDetail';
 import { woodchips } from './woodchips';
 import {
   eaves,
@@ -1039,7 +1040,16 @@ export function buildYard(
   opts: BuildOptions,
 ): { group: THREE.Group; stats: BuildStats } {
   const byId = new Map(species.map((s) => [s.id, s]));
-  const season = opts.season ?? 'summer';
+  // Agent stills supply a coarse season as well as the requested month.
+  const season =
+    opts.month === 9
+      ? 'september'
+      : opts.month === 11
+        ? 'november'
+        : opts.month === 3
+          ? 'march'
+          : (opts.season ?? 'summer');
+  const month = opts.month ?? MONTH[season];
   const age = opts.age ?? 'year3';
   const q: Quality = {
     ...(opts.quality ?? QUALITY.high),
@@ -1236,15 +1246,15 @@ export function buildYard(
       ? gardenMesh(recipe, MONTH[season], height, spread)
       : specimen(
           specimenModel,
-          dropseed ? (opts.month ?? MONTH[season]) : MONTH[season],
-          dropseed ? height : height * seasonLook(s, season).height,
+          month,
+          dropseed ? height : height * seasonLook(s, season, month).height,
           spread,
           false,
           sparse ? shoots * 0.74 : shoots,
         );
     if (plant) {
       const distant = woody
-        ? specimen(specimenModel, MONTH[season], height, spread, true, shoots)!
+        ? specimen(specimenModel, month, height, spread, true, shoots)!
         : cutout(plant);
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
@@ -1272,7 +1282,7 @@ export function buildYard(
     // Proxy woody presets may have only a single tinted canopy. Keep the
     // proxy label, but build a branching crown at the measured size.
     if (woody && choice.proxy && s.form.kind !== 'vine') {
-      const crown = farCrown(s, height, spread, season);
+      const crown = farCrown(s, height, spread, season, month);
       const mesh = crown.children[0] as THREE.Mesh;
       crown.updateMatrixWorld();
       const p: Proto = {
@@ -1309,7 +1319,7 @@ export function buildYard(
     });
     const box = new THREE.Box3().setFromObject(raw);
     const h = Math.max(0.01, box.max.y - box.min.y);
-    const look = seasonLook(s, season);
+    const look = seasonLook(s, season, month);
     const target = meadow ? h : height * look.height;
     raw.scale.multiplyScalar(target / h);
     raw.position.y -= box.min.y * (target / h);
@@ -1351,7 +1361,10 @@ export function buildYard(
     }
     const wrap = new THREE.Group();
     wrap.add(raw);
-    if (woody) fitCrown(wrap, target, spread);
+    if (woody) {
+      fitCrown(wrap, target, spread);
+      dressCrown(wrap, s, month, target, spread);
+    }
     wrap.name = `plant:${s.id}`;
     wrap.updateMatrixWorld(true);
     const parts: Proto['parts'] = [];
@@ -1365,7 +1378,7 @@ export function buildYard(
         });
     });
     let far: THREE.Object3D | undefined;
-    if (woody) far = farCrown(s, target, spread, season);
+    if (woody) far = farCrown(s, target, spread, season, month);
     const p: Proto = {
       object: wrap,
       tris: countTriangles(wrap),
@@ -1403,7 +1416,7 @@ export function buildYard(
     diameter?: number,
     rim?: number,
   ) => {
-    if (s.id === 'trout-lily' && seasonLook(s, season).litter) return;
+    if (s.id === 'trout-lily' && seasonLook(s, season, month).litter) return;
     const garden = opts.garden?.get(s.id);
     const recipe: GardenRecipe | undefined =
       info.itemId.includes('-clip-') && diameter
@@ -1432,7 +1445,7 @@ export function buildYard(
     ) {
       let compact = compactCrowns.get(p);
       if (!compact) {
-        compact = p.detail ? farCrown(s, p.height, p.spread, season) : p.far;
+        compact = p.detail ? farCrown(s, p.height, p.spread, season, month) : p.far;
         compactCrowns.set(p, compact);
       }
       if (!budgetOk(s, countTriangles(compact))) return;
@@ -1458,7 +1471,7 @@ export function buildYard(
               : rng.range(0.85, 1.15);
     const rot = fixed ? 0 : rng.next() * Math.PI * 2;
     // A bare stalk no longer shades the footprint of its summer leaves.
-    const dormant = opts.field && season === 'winter' && !seasonLook(s, season).leaf;
+    const dormant = opts.field && season === 'winter' && !seasonLook(s, season, month).leaf;
     const radius = Math.max(0.046, p.spread * (isWoody(s) ? 0.19 : dormant ? 0.15 : 0.5));
     contacts.push(
       new THREE.Matrix4().makeScale(radius, 1, radius).setPosition(at[0], 0.023, at[1]),
@@ -1539,7 +1552,7 @@ export function buildYard(
         o.layers.set(2);
         o.castShadow = true;
       });
-      group.add(caster);
+      group.add(pick(caster, info));
     }
     group.add(lod);
     woodyLods++;
@@ -1553,7 +1566,7 @@ export function buildYard(
   const fieldGround = (s: Species) => {
     if (!opts.field || season !== 'winter' || opts.snow || age === 'year1' || age === 'year2')
       return soil;
-    const look = seasonLook(s, season);
+    const look = seasonLook(s, season, month);
     if (!look.standing) return soil;
     if (!straw.has(look.tint)) {
       const litter = mulch(look.tint);
@@ -1626,7 +1639,7 @@ export function buildYard(
       island &&
       s.id !== 'prairie-dropseed' &&
       isCarpetSpecies(s) &&
-      !seasonLook(s, season).litter &&
+      !seasonLook(s, season, month).litter &&
       pts.length
     ) {
       patches.push({ id: d.id, polygon: d.polygon, species: s, points: pts, exclude: [] });
@@ -1706,7 +1719,7 @@ export function buildYard(
       season === 'summer' &&
       !isCarpetSpecies(s)
     ) {
-      const leaf = seasonLook(s, season).leaf;
+      const leaf = seasonLook(s, season, month).leaf;
       if (leaf) ground = mulch(leaf);
     }
     if (isCarpetSpecies(s) && age !== 'year1' && (season === 'summer' || season === 'september')) {
@@ -1722,7 +1735,7 @@ export function buildYard(
       season === 'summer' &&
       age === 'mature'
     ) {
-      const leaf = seasonLook(s, season).leaf;
+      const leaf = seasonLook(s, season, month).leaf;
       if (leaf) ground = mulch(leaf);
     }
     group.add(pick(flatShape(m.polygon, 0.018, ground), info));
@@ -1741,7 +1754,7 @@ export function buildYard(
       carpets++;
       continue;
     }
-    if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season).litter) {
+    if (opts.field && isCarpetSpecies(s) && !seasonLook(s, season, month).litter) {
       const spacing = m.density ? 1 / Math.sqrt(m.density) : s.size.spacing;
       const points = samplePositions(
         m.polygon,
@@ -1755,7 +1768,7 @@ export function buildYard(
         continue;
       }
     }
-    if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season).litter) {
+    if (isCarpetSpecies(s) && !habitFor(s.id) && !seasonLook(s, season, month).litter) {
       const carpet = buildCarpet({
         growth: growth(s, age),
         bladeDetail: project.id === 'demo-prairie',
@@ -1812,7 +1825,7 @@ export function buildYard(
     const milkweed = s.id === 'swamp-milkweed';
     const flowering =
       (milkweed || s.id === 'wild-geranium' || s.id === 'prairie-smoke') &&
-      s.bloom.months.includes(MONTH[season]);
+      s.bloom.months.includes(month);
     if (sc.id.startsWith('nocare.') && age === 'mature' && (plume || flowering)) {
       // Group small flowers into visible masses at whole-lot scale. Keep the
       // top inside mature plant height and share the scatter pick target.
@@ -2236,8 +2249,8 @@ function fitCrown(g: THREE.Group, height: number, spread: number) {
 }
 
 /** One draw per distant plant. Branch tips describe an oval even after leaf drop. */
-function farCrown(s: Species, height: number, spread: number, season: Season) {
-  const { bare, tint } = seasonLook(s, season);
+function farCrown(s: Species, height: number, spread: number, season: Season, month: number) {
+  const { bare, tint } = seasonLook(s, season, month);
   const tree = s.form.kind === 'tree';
   const vertices: number[] = [],
     colours: number[] = [];
@@ -2293,6 +2306,7 @@ function farCrown(s: Species, height: number, spread: number, season: Season) {
   g.name = 'far';
   g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })));
   fitCrown(g, height, spread);
+  dressCrown(g, s, month, height, spread, true);
   return g;
 }
 
