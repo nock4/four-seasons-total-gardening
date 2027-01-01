@@ -1021,6 +1021,15 @@ export function samplePositions(
 // onto rows. A small local stencil keeps the cost bounded for large matrices.
 function spaceDropseed(points: Vec2[], polygon: Vec2[], spacing: number) {
   const shape = shapeOf(polygon);
+  // Bend rows into shallow waves before relaxing crowded pairs. Use the
+  // same displacement field in adjacent patches and at every age.
+  points = points.map(([x, y]) => {
+    const shifted: Vec2 = [
+      x + spacing * 0.29 * Math.sin(2.7 * y + x),
+      y + spacing * 0.27 * Math.sin(3.1 * x - y),
+    ];
+    return contains(shape, shifted) ? shifted : [x, y];
+  });
   for (let pass = 0; pass < 3; pass++) {
     const cells = new Map<number, Vec2[]>();
     const key = (x: number, y: number) => Math.floor(x / spacing) * 65536 + Math.floor(y / spacing);
@@ -1305,7 +1314,7 @@ export function buildYard(
         detail: dropseed ? undefined : plant,
         height,
         spread,
-        tris: woody ? countTriangles(distant) : dropseed ? 10 : 6,
+        tris: woody ? countTriangles(distant) : dropseed ? 12 : 6,
         parts: [
           { geometry: distant.geometry, material: distant.material, rel: new THREE.Matrix4() },
         ],
@@ -1499,7 +1508,9 @@ export function buildYard(
     const rng = createRng(seed);
     const sc =
       s.id === 'prairie-dropseed'
-        ? rng.range(1.02, 1.36)
+        ? !fixed && (age === 'mature' || age === 'year3')
+          ? rng.range(1.19, 1.49)
+          : rng.range(1.02, 1.36)
         : s.id === 'wild-ginger'
           ? rng.range(0.99, 1.24)
           : isCarpetSpecies(s)
@@ -1558,7 +1569,7 @@ export function buildYard(
             fixed
               ? 1
               : s.id === 'prairie-dropseed'
-                ? rng.range(0.81, 1.07)
+                ? rng.range(0.79, 0.97) + 0.1 * Math.sin(2.6 * at[0] + 1.7 * at[1])
                 : rim !== undefined
                   ? rng.range(0.75, 1) * (1 - 0.22 * rim)
                   : emergent
@@ -2078,7 +2089,9 @@ export function buildYard(
         im.setMatrixAt(i, tmpM.multiplyMatrices(m, part.rel));
         if (p.object.name === 'plant:prairie-dropseed') {
           // Use the seeded orientation to vary maturity of colour without another batch.
-          const warmth = (m.elements[0]! / 1.36) * (month === 10 || month === 11 ? 1.7 : 1);
+          const warmth =
+            (m.elements[0]! / 1.36) *
+            (month === 10 || month === 11 ? 1.7 : season === 'winter' ? 0.25 : 1);
           im.setColorAt(
             i,
             new THREE.Color(1 + warmth * 0.13, 1 - warmth * 0.22, 1 - warmth * 0.16),
