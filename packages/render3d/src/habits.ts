@@ -269,20 +269,27 @@ export function specimen(
     // One fountain for the viewer and the yard atlas. Outer blades bend back to
     // grade; the progressively shorter inner arcs close the centre of the tuft.
     const grass = habits['prairie-dropseed'];
-    const n = Math.round(grass.blades * Math.sqrt(shoots));
+    const fall = month === 10 || month === 11;
+    const winter = state.standing && !fall && !state.inBloom;
+    const n = Math.round(grass.blades * Math.sqrt(shoots) * (winter ? 0.61 : 1));
+    // Mix in linear RGB, not HSL offsets on a saturated orange swatch.
+    const [shadow, light] = winter
+      ? ['#a76a42', '#e7c59b']
+      : fall
+        ? ['#9f4718', '#f7b944']
+        : ['#26643b', '#6c993f'];
     bladeMask = 1;
     for (let i = 0; i < n; i++) {
       const f = Math.sqrt((i + 0.5) / n),
         a = i * 2.4 + rand(-0.15, 0.15);
-      const reach = w * 0.51 * f,
-        peak = h * grass.foliageHeight * rand(0.82, 1) * (1 - 0.24 * f ** 3);
-      const arc = 1 + grass.arch * f,
-        width = grass.bladeWidth * rand(0.72, 1.2);
+      const reach = w * 0.5 * f ** 0.4,
+        peak = h * grass.foliageHeight * rand(0.61, 1) * (1 - 0.32 * f ** 3) * (winter ? 0.82 : 1);
+      const arc = Math.min(2, 1 + grass.arch * f * rand(0.83, 1.24)),
+        width = grass.bladeWidth * rand(0.68, 1);
+      const root = rand(0.05, 0.36);
       const point = (t: number) =>
-        radial(origin, a, reach * (0.17 + 0.83 * t ** 1.65), peak * (1 - (1 - arc * t) ** 2));
-      const tint = new T.Color(leaf).offsetHSL(rand(-0.022, 0.022), 0, rand(-0.055, 0.065));
-      if (state.standing) tint.multiply(new T.Color('#e1c5b2'));
-      if (month === 10 || month === 11) tint.offsetHSL(-0.019, -0.1, -0.03);
+        radial(origin, a, reach * (root + (1 - root) * t ** 1.14), peak * (1 - (1 - arc * t) ** 2));
+      const tint = new T.Color(shadow).lerp(new T.Color(light), rand(0, 1));
       for (let j = 0; j < 9; j++) {
         const t = j / 9,
           u = (j + 1) / 9;
@@ -295,31 +302,35 @@ export function specimen(
           width * (1 - u ** 3),
           tint
             .clone()
-            .multiplyScalar(0.47 + 0.75 * t + 0.52 * sheen)
+            .multiplyScalar(0.72 + 0.42 * t + 0.31 * sheen)
+            .lerp(new T.Color('#f3fff6'), winter || fall ? 0 : 0.085 * sheen ** 4)
             .getStyle(),
         );
       }
     }
     bladeMask = 0;
-    if (state.inBloom || state.heads || month === 10 || month === 11) {
-      for (let i = 0; i < countFor(22); i++) {
-        const a = i * 2.4,
-          rise = h * rand(0.75, 1),
-          reach = w * rand(0.05, 0.45);
-        const at = (t: number) => radial(origin, a, reach * t * t, rise * t);
-        const straw = shade(leaf, 1.22);
-        for (let j = 0; j < 4; j++) stem(at(j / 4), at((j + 1) / 4), 0.0015, straw);
-        const hue = new T.Color(flower ?? leaf)
+    if (state.inBloom || state.heads || fall) {
+      const culms = countFor(winter ? 4 : fall ? 8 : 12);
+      for (let i = 0; i < culms; i++) {
+        const a = i * 2.4 + rand(-0.24, 0.24),
+          rise = h * (i === 0 ? 1 : rand(0.71, 0.99)) * (winter ? 0.8 : 1),
+          reach = w * rand(0.26, 0.48),
+          bow = rand(0.2, winter ? 0.85 : 0.52);
+        const at = (t: number) =>
+          radial(origin, a, reach * (0.12 + 0.88 * t ** 1.35), rise * t * (1 + bow * (1 - t)));
+        const straw = winter ? '#d5b786' : fall ? '#c89450' : '#9a9966';
+        for (let j = 0; j < 6; j++) stem(at(j / 6), at((j + 1) / 6), 0.00085, straw);
+        const hue = new T.Color(flower ?? straw)
           .lerp(new T.Color('#e5d9c4'), rand(0.13, 0.65))
           .getStyle();
-        for (let j = 0; j < 10; j++) {
-          const f = (j + 1) / 10,
-            start = at(1 - 0.21 * f),
+        for (let j = 0; j < 7; j++) {
+          const f = (j + 1) / 7,
+            start = at(1 - 0.23 * f),
             angle = a + j * 2.4;
-          const tip = radial(start, angle, w * 0.08 * f, h * 0.045 * f);
-          strip(start, tip, angle, 0.001, 0.0006, hue);
-          for (const t of [0.52, 1])
-            blade(start.clone().lerp(tip, t), angle, 0.006, 0.009, 0.004, hue);
+          const tip = radial(start, angle, w * 0.084 * f, h * 0.05 * f);
+          strip(start, tip, angle, 0.0007, 0.0004, hue);
+          for (const t of [0.42, 0.75, 1])
+            blade(start.clone().lerp(tip, t), angle, 0.005, 0.007, 0.003, hue);
         }
       }
     }
@@ -687,7 +698,10 @@ export function specimen(
       ? h * card.foliageHeight
       : h;
   geo.translate(0, -box.min.y, 0);
-  geo.scale(w / size.x, height / size.y, w / size.z);
+  // Preserve the shorter standing culms rather than stretching them back to August height.
+  const slump =
+    s.id === 'prairie-dropseed' && state.heads && (month === 12 || month <= 3) ? 0.8 : 1;
+  geo.scale(w / size.x, (slump * height) / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
   const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
