@@ -6,7 +6,7 @@ import type { Species } from '@fstg/schemas';
 import border from '../../../regions/us-mi-se/render/border.json';
 import habits from '../../../regions/us-mi-se/render/habits.json';
 import foliage from '../../../regions/us-mi-se/render/foliage.json';
-import { monthLook } from './look';
+import { monthLook, type Age } from './look';
 
 type Card = (typeof habits)[keyof typeof habits];
 export const habitFor = (id: string): Card | undefined =>
@@ -34,6 +34,7 @@ export function specimen(
   distant = false,
   shoots = 1,
   preview = meadowPreview,
+  age: Age = 'mature',
 ) {
   const card = habitFor(s.id);
   const form =
@@ -77,7 +78,14 @@ export function specimen(
           ? shade(tone, rand(0.74, 1.13))
           : tone,
     stalk = shade(leaf, state.standing ? 1.48 : 0.74),
-    flower = state.flower;
+    flower =
+      age === 'year1' && (s.id === 'wild-columbine' || (card && 'branches' in card))
+        ? undefined
+        : state.flower;
+  // Display estimates, not a prediction of first bloom. Keep vegetative shoots.
+  const fertile = (i: number) => (age === 'year1' ? i === 0 : age === 'year2' ? i % 2 === 0 : true);
+  const phlox = s.id === 'woodland-phlox';
+  const columbine = s.id === 'wild-columbine';
   const spent = state.heads || (drying && !flower && s.bloom.months.some((m) => m >= 6 && m < 10));
   const pos: number[] = [],
     colors: number[] = [];
@@ -152,9 +160,26 @@ export function specimen(
     dome(p, r, -r * 0.55, '#503925');
   }
   const countFor = (n: number) => Math.max(1, Math.round(n * shoots));
-  if (state.litter) {
+  // Round, shallowly pleated fans. A scalloped edge keeps the leaflets
+  // distinct from the pointed blades used by the upright border plants.
+  function leaflet(base: T.Vector3, a: number, length: number, c: string) {
+    const centre = radial(base, a, length * 0.48, length * 0.17);
+    const edge = (i: number) => {
+      const t = (i / 12 - 0.5) * 4.3;
+      return radial(base, a + t * 0.52, length * (i % 4 === 0 ? 0.69 : 0.98), length * 0.04);
+    };
+    let prev = base;
+    for (let i = 0; i <= 12; i++) {
+      const next = edge(i);
+      tri(centre, prev, next, i < 6 ? c : shade(c, 1.15));
+      prev = next;
+    }
+    tri(centre, prev, base, c);
+  }
+  const collapsed = s.id === 'wild-geranium' && state.standing;
+  if (state.litter || collapsed) {
     // Low crossed fragments, never a summer flower model squashed upright.
-    for (let i = 0; i < countFor(18); i++)
+    for (let i = 0; i < countFor(collapsed ? 8 : 18); i++)
       blade(
         origin,
         i * 2.4,
@@ -163,10 +188,96 @@ export function specimen(
         w * 0.058,
         shade(leaf, rand(0.65, 1.24)),
       );
+  } else if ((columbine || s.id === 'twoleaf-miterwort') && (state.leaf || flower)) {
+    const tint =
+      columbine && !drying ? new T.Color(leaf).lerp(new T.Color('#498982'), 0.55).getStyle() : leaf;
+    for (let i = 0; i < countFor(11); i++) {
+      const a = i * 2.4,
+        node = radial(origin, a, w * rand(0.09, 0.3), h * rand(0.12, columbine ? 0.48 : 0.22));
+      stem(origin, node, 0.003);
+      for (const turn of columbine ? [-1.15, 0, 1.15] : [0])
+        leaflet(node, a + turn, w * (columbine ? 0.15 : 0.31), shade(tint, rand(0.78, 1.26)));
+    }
+    if (flower)
+      for (let i = 0; i < countFor(columbine ? 5 : 2); i++) {
+        if (!fertile(i)) continue;
+        const a = i * 2.4,
+          tip = radial(origin, a, w * rand(0.1, 0.36), h * rand(0.72, 1));
+        stem(origin, tip, 0.003);
+        if (columbine) {
+          const r = Math.min(0.018, w * 0.068),
+            neck = radial(tip, a, r * 1.4, -r * 0.9),
+            mouth = radial(neck, a, r * 0.32, -r * 1.18);
+          stem(tip, neck, 0.002);
+          const gold = s.bloom.accentColour ?? '#efcf54';
+          dome(mouth, r * 0.91, r * 1.24, flower);
+          dome(mouth, r * 0.85, -r * 0.85, gold);
+          for (let j = 0; j < 5; j++) {
+            const b = (j * tau) / 5;
+            blade(radial(mouth, b, r * 0.62), b, r * 0.48, r * 2.08, r * 0.32, flower);
+            blade(mouth, b, r * 0.42, -r * 1.29, r * 0.16, gold);
+          }
+        } else {
+          for (let j = 0; j < 9; j++) {
+            const node = tip.clone().multiplyScalar(0.48 + j * 0.06),
+              bud = radial(node, j * 2.4, 0.012, 0.006);
+            stem(node, bud, 0.0015);
+            ball(bud, 0.006, flower);
+            for (let k = 0; k < 5; k++) blade(bud, (k * tau) / 5, 0.01, 0.004, 0.004, '#fffef6');
+          }
+        }
+      }
+  } else if (s.id === 'solomons-seal' && (state.leaf || flower)) {
+    for (let i = 0; i < countFor(3); i++) {
+      const a = i * 2.4;
+      let prev = origin;
+      for (let j = 1; j <= 10; j++) {
+        const t = j / 10,
+          node = radial(origin, a, w * 0.41 * t * t, h * Math.sin(t * 2.03));
+        stem(prev, node, 0.005);
+        prev = node;
+        if (j < 3) continue;
+        blade(
+          node,
+          a + (j % 2 ? 1 : -1) * 1.23,
+          w * 0.28,
+          h * (0.14 - 0.2 * t),
+          w * 0.105,
+          shade(leaf, rand(0.82, 1.23)),
+        );
+        if (flower && fertile(i) && j > 4)
+          for (const side of [-1, 1]) {
+            const bell = radial(node, a + side * 1.57, 0.016, -0.051);
+            stem(node, bell, 0.002);
+            dome(bell, 0.011, 0.029, flower);
+            dome(bell, 0.011, -0.009, '#fffdea');
+          }
+      }
+    }
+  } else if (s.id === 'wild-mint' && (state.leaf || flower)) {
+    for (let i = 0; i < countFor(6); i++) {
+      const tip = radial(origin, i * 2.4, w * rand(0.1, 0.37), h * rand(0.75, 1));
+      stem(origin, tip, 0.004);
+      for (let j = 1; j <= 7; j++) {
+        const node = tip.clone().multiplyScalar(j / 7);
+        for (const side of [0, Math.PI])
+          blade(
+            node,
+            i + (j * Math.PI) / 2 + side,
+            w * 0.19,
+            h * 0.07,
+            w * 0.08,
+            shade(leaf, rand(0.8, 1.2)),
+          );
+        if (flower && fertile(i) && j >= 3 && j < 7)
+          for (let k = 0; k < 6; k++)
+            ball(radial(node, (k * tau) / 6, 0.014, 0.009), 0.009, shade(flower, 1.48));
+      }
+    }
   } else if (ginger) {
     // Fold broad, notched blades around a raised midrib. Each pair springs
     // from the same crown; retain the ordinary litter model after leaf fall.
-    for (let i = 0; i < countFor(9); i++) {
+    for (let i = 0; i < countFor(15); i++) {
       const a = i * 2.4 + rand(-0.28, 0.28);
       const base = radial(origin, a, w * (i < 2 ? 0.04 : 0.24), h * rand(0.58, 0.9));
       stem(origin, base, 0.005);
@@ -176,9 +287,9 @@ export function specimen(
         const tint = shade(leaf, rand(0.88, 1.32));
         const edge = (x: number, z: number) =>
           radial(radial(base, a, w * x), a + (sign * Math.PI) / 2, w * z, -h * 0.06);
-        const lobe = edge(-0.07, 0.12),
-          outer = edge(0.04, 0.21),
-          rim = edge(0.22, 0.17);
+        const lobe = edge(-0.14, 0.15),
+          outer = edge(0.04, 0.28),
+          rim = edge(0.22, 0.24);
         tri(base, lobe, mid, tint);
         tri(lobe, outer, mid, tint);
         tri(outer, rim, mid, tint);
@@ -207,7 +318,7 @@ export function specimen(
         bladeMask = 0;
       }
       if (spent) seedHead(tip);
-      if (flower) {
+      if (flower && fertile(i)) {
         const c = flower ? new T.Color(flower).offsetHSL(0.045, -0.09, 0.025).getStyle() : stalk;
         for (let j = 0; j < 22; j++) {
           const p = tip.clone().multiplyScalar(1 - j * 0.013);
@@ -226,12 +337,10 @@ export function specimen(
   ) {
     // A leafy lower tier with the display raised on its own stalks. Dimensions
     // are visual estimates in metres, compressed with the plug envelope.
-    const bells = ['wild-columbine', 'solomons-seal', 'prairie-smoke', 'michigan-lily'].includes(
-      s.id,
-    );
+    const bells = ['prairie-smoke', 'michigan-lily'].includes(s.id);
     const fan = s.id === 'southern-blue-flag';
     const spike = form === 'spire' || s.id === 'prairie-alumroot';
-    const low = form === 'groundcover' || s.id === 'wild-geranium';
+    const low = phlox || form === 'groundcover' || s.id === 'wild-geranium';
     const fruit = fruitColour(s, month);
     const n = countFor(low ? 7 : 5);
     for (let i = 0; i < n; i++) {
@@ -253,9 +362,18 @@ export function specimen(
         }
       const r = Math.min(w * 0.15, h * 0.21, 0.045);
       if (spent) seedHead(tip);
-      if (fruit) ball(tip, r * 0.62, fruit);
-      if (!flower) continue;
-      if (spike) {
+      if (fruit && fertile(i)) ball(tip, Math.min(0.011, r * 0.62), fruit);
+      if (!flower || !fertile(i)) continue;
+      if (fan) {
+        for (let j = 0; j < 3; j++) {
+          const b = a + (j * tau) / 3,
+            elbow = radial(tip, b, r * 0.83, r * 0.15);
+          blade(tip, b + 1, r * 0.58, r * 1.15, r * 0.59, flower);
+          strip(tip, elbow, b, r * 0.29, r * 0.71, flower);
+          strip(elbow, radial(tip, b, r * 1.19, -r * 0.75), b, r * 0.71, r * 0.43, flower);
+          blade(tip, b, r * 0.68, r * 0.23, r * 0.21, '#fff3b2');
+        }
+      } else if (spike) {
         for (let j = 0; j < 14; j++) {
           const p = tip.clone().multiplyScalar(1 - j * 0.019);
           const q = radial(p, a + j * 2.4, r * 0.55, r * 0.18);
@@ -305,7 +423,7 @@ export function specimen(
           );
         }
       if (spent) seedHead(tip);
-      if (flower) {
+      if (flower && fertile(i)) {
         const c = flower ?? leaf,
           r = Math.min(w * headRadius * (form === 'daisy' ? 1.52 : 1.16), h * 0.095);
         if (form === 'plume')
@@ -552,7 +670,7 @@ export function specimen(
           }
         }
       if (spent) seedHead(tip);
-      if (!flower) continue;
+      if (!flower || !fertile(i)) continue;
       const r = card.headDiameter * (habit === 'tubes' || habit === 'umbel' ? 0.66 : 0.5);
       if ('sideSpikes' in card) {
         const fork = root.clone().lerp(tip, 0.92);
@@ -811,7 +929,16 @@ export function specimen(
   // Preserve the shorter standing culms rather than stretching them back to August height.
   const slump =
     s.id === 'prairie-dropseed' && state.heads && (month === 12 || month <= 3) ? 0.8 : 1;
-  geo.scale(w / size.x, (slump * height) / size.y, w / size.z);
+  const stature = collapsed
+    ? 0.09
+    : phlox && drying
+      ? 0.52
+      : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
+        ? columbine
+          ? 0.56
+          : 0.26
+        : 1;
+  geo.scale(w / size.x, (stature * slump * height) / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
   const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });

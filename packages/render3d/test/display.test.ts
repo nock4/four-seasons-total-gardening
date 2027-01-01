@@ -4,7 +4,41 @@ import { species, objects } from '@fstg/region-us-mi-se';
 import type { Project } from '@fstg/schemas';
 import demo from '../../../apps/web/src/demo-yard.json';
 import { buildYard, specimen, seasonLook } from '../src';
-import { fruitColour } from '../src/crownDetail';
+import { dressCrown, fruitColour } from '../src/crownDetail';
+
+it('attaches small winterberry clusters only to bark after establishment', () => {
+  const group = new T.Group();
+  const twig = new T.Mesh(new T.BoxGeometry(0.02, 0.1, 0.02).translate(0.2, 0.7, 0));
+  twig.name = 'bark';
+  group.add(twig, new T.Mesh(new T.SphereGeometry(0.1).translate(1, 0.7, 0)));
+  group.scale.set(2, 1, 0.5);
+  dressCrown(group, by('winterberry'), 1, 1, 'year1');
+  expect(group.getObjectByName('winterberry:fruit')).toBeUndefined();
+  dressCrown(group, by('winterberry'), 1, 1, 'mature');
+  const fruit = group.getObjectByName('winterberry:fruit') as T.InstancedMesh;
+  expect(fruit.count).toBeGreaterThan(1);
+  for (let i = 0; i < fruit.count; i++) {
+    const m = new T.Matrix4();
+    fruit.getMatrixAt(i, m);
+    m.premultiply(group.matrixWorld);
+    const diameter = 2 * m.getMaxScaleOnAxis();
+    expect(diameter).toBeGreaterThanOrEqual(0.006);
+    expect(diameter).toBeLessThanOrEqual(0.01);
+    expect(Math.abs(m.elements[12]! - 0.4)).toBeLessThan(0.035);
+  }
+});
+it('reserves columbine flowers for later years and lowers spent geranium and phlox', () => {
+  const s = by('wild-columbine');
+  const plug = specimen(s, 5, 0.2, 0.15, false, 1, false, 'year1')!.geometry.getAttribute('color');
+  expect(
+    Array.from({ length: plug.count }, (_, i) =>
+      new T.Color().fromBufferAttribute(plug, i).getHexString(),
+    ),
+  ).not.toContain(s.bloom.colour.slice(1));
+  const height = (id: string, m: number) => specimen(by(id), m, 1, 1)!.geometry.boundingBox!.max.y;
+  expect(height('wild-geranium', 1)).toBeLessThan(0.12);
+  expect(height('woodland-phlox', 10)).toBeLessThan(height('woodland-phlox', 9));
+});
 const by = (id: string) => species.find((s) => s.id === id)!;
 function colours(id: string, month: number) {
   const s = by(id);
