@@ -1,11 +1,12 @@
 import * as T from 'three';
 import { createRng } from '@fstg/engine';
 
-type Spray = 'raceme' | 'pomes' | 'smoke' | 'leaves';
+type Spray = 'raceme' | 'pomes' | 'bunches' | 'smoke' | 'leaves';
 // Width of a complete shoot, not the diameter of an individual flower or fruit.
 const metres = {
   raceme: 0.19,
-  pomes: 0.165,
+  pomes: 0.14,
+  bunches: 0.14,
   smoke: 0.42,
   leaves: 0.34,
 };
@@ -21,8 +22,8 @@ function paint(kind: Spray, pigment: string, month: number, blooming: boolean) {
   if (!c) return null;
   // Bleed petal colour into transparent texels so distant mip levels don't
   // mix subpixel whites with black. The base alpha stays below the cutout.
-  if (kind === 'raceme' || kind === 'pomes') {
-    c.fillStyle = kind === 'raceme' ? '#fffff508' : '#a8243909';
+  if (kind === 'raceme') {
+    c.fillStyle = '#fffff508';
     c.fillRect(0, 0, 256, 256);
   }
   const rng = createRng(119);
@@ -46,8 +47,25 @@ function paint(kind: Spray, pigment: string, month: number, blooming: boolean) {
     dot(x + r * 0.12, y + r * 0.18, r * 0.78, '#300e263d');
     dot(x - r * 0.3, y - r * 0.35, r * 0.27, '#fff4dd87');
   };
-  if (kind === 'raceme' || kind === 'pomes') {
-    const bloom = kind === 'raceme';
+  if (kind === 'pomes' || kind === 'bunches') {
+    // One loose cluster. At distance use three round marks for the bunch;
+    // no coloured backing between them, even in the smaller mip levels.
+    const distant = kind === 'bunches';
+    line(128, 256, 126, 119, 3);
+    const fruit: [number, number][] = [
+      [49, 141],
+      [207, 145],
+      [126, 48],
+      [90, 159],
+      [158, 86],
+      [81, 66],
+    ];
+    for (const [i, [x, y]] of fruit.slice(0, distant ? 3 : 6).entries()) {
+      line(126, Math.min(203, y + 75), x, y, 2);
+      const red = i === 0 || (month === 6 && i % 2 === 1);
+      ball(x, y, distant ? 44 : rand(7, 9), red ? '#ed4941' : pigment);
+    }
+  } else if (kind === 'raceme') {
     // Separate, arching racemes with pendent individual pedicels.
     for (let k = 0; k < 3; k++) {
       let x = 128,
@@ -55,27 +73,17 @@ function paint(kind: Spray, pigment: string, month: number, blooming: boolean) {
       for (let i = 0; i < 9; i++) {
         const u = 128 + (k - 1) * (29 + i * 8) + rand(-5, 5),
           v = 93 - 46 * (k % 2) + 1.45 * (i - 2) ** 2;
-        line(x, y, u, v, 3.5, bloom ? '#baa87d' : '#795039');
+        line(x, y, u, v, 3.5, '#baa87d');
         x = u;
         y = v;
         const a = x + (i % 2 ? 1 : -1) * rand(11, 21),
           b = y + rand(13, 32);
         line(x, y, a, b, 1.7);
-        if (bloom) {
-          for (let j = 0; j < 5; j++) {
-            const t = j * Math.PI * 0.4 + i;
-            dot(
-              a + Math.cos(t) * 7,
-              b + Math.sin(t) * 7,
-              8.4,
-              j % 2 ? '#ffffff' : pigment,
-              0.46,
-              t,
-            );
-          }
-          dot(a, b, 3, '#e6b453');
-        } else
-          ball(a, b, rand(10, 12), rng.next() < (month === 6 ? 0.76 : 0.36) ? '#d84043' : pigment);
+        for (let j = 0; j < 5; j++) {
+          const t = j * Math.PI * 0.4 + i;
+          dot(a + Math.cos(t) * 7, b + Math.sin(t) * 7, 8.4, j % 2 ? '#ffffff' : pigment, 0.46, t);
+        }
+        dot(a, b, 3, '#e6b453');
       }
     }
   } else {
@@ -140,7 +148,8 @@ export function sprays(
     toneMapped: false,
   });
   const geometry = new T.PlaneGeometry(1, 1).translate(0, 0.5, 0);
-  const copies = leaves ? 3 : 2;
+  const fruit = kind === 'pomes' || kind === 'bunches';
+  const copies = fruit ? 1 : leaves ? 3 : 2;
   const mesh = new T.InstancedMesh(geometry, material, tips.size * copies);
   const inverse = group.matrixWorld.clone().invert();
   const rng = createRng(427);
@@ -152,7 +161,11 @@ export function sprays(
       const a = Math.atan2(p.x, p.z) + j * 2.4 + rng.range(-0.55, 0.55);
       const size = Math.min(metres[kind], height * 0.29) * rng.range(0.82, 1);
       const rot = new T.Euler(
-        smoke ? rng.range(0.74, 1.54) : rng.range(0.23, leaves ? 1 : 1.56),
+        fruit
+          ? rng.range(2.35, 2.88)
+          : smoke
+            ? rng.range(0.74, 1.54)
+            : rng.range(0.23, leaves ? 1 : 1.56),
         a,
         rng.range(-0.5, 0.5),
         'YXZ',
