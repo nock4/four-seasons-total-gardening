@@ -1327,7 +1327,9 @@ export function buildYard(
     raw.scale.multiplyScalar(target / h);
     raw.position.y -= box.min.y * (target / h);
     if (!meadow) {
-      const tint = new THREE.Color(look.tint);
+      const tint = new THREE.Color(
+        s.id === 'buttonbush' && month >= 5 && month <= 9 ? '#507340' : look.tint,
+      );
       raw.traverse((m) => {
         const mesh = m as THREE.Mesh;
         if (!mesh.isMesh) return;

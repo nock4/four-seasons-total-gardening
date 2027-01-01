@@ -1,3 +1,4 @@
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sprays } from './sprays';
 import * as T from 'three';
 import type { Species } from '@fstg/schemas';
@@ -46,7 +47,7 @@ export function dressCrown(
   const globe = s.id === 'buttonbush';
   const seed = globe && (month >= 9 || month <= 2);
   const pigment = cotinus
-    ? '#528778'
+    ? '#667f55'
     : (flower ?? fruit ?? (seed ? s.appearance.winterColour : null));
   if (!pigment) return;
   group.updateMatrixWorld(true);
@@ -64,12 +65,18 @@ export function dressCrown(
           ? 24
           : featured
             ? globe
-              ? 55
+              ? 30
               : 122
             : dense
               ? 76
               : 44;
-  const tiers = featured && age === 'mature' ? 32 : dense && age === 'mature' ? 18 : 10;
+  const tiers = globe
+    ? 13
+    : featured && age === 'mature'
+      ? 32
+      : dense && age === 'mature'
+        ? 18
+        : 10;
   if (branchEnds)
     branchEnds.forEach((p, i) => tips.set(i, p.clone().applyMatrix4(group.matrixWorld)));
   else
@@ -99,14 +106,39 @@ export function dressCrown(
   if (cotinus) {
     if (month >= 5 && month <= 10 && !compact)
       group.add(sprays(group, tips, 'leaves', pigment, month, height));
+
     if (age !== 'year1' && month >= 6 && month <= 8)
-      group.add(sprays(group, tips, 'smoke', pigment, month, height));
+      group.add(
+        sprays(group, tips, 'smoke', pigment, month, height, s.bloom.months.includes(month)),
+      );
     return;
   }
-  if (globe || s.id === 'serviceberry') {
-    const kind = globe ? (seed ? 'nutlets' : 'button') : flower ? 'raceme' : 'pomes';
+  if (globe) {
+    const heads = buttonHeads(group, tips, seed, month);
+    // At 8 m the head covers only a few pixels. Preserve its outline
+    // without changing the stalk anchor or the close-up diameter.
+    const distant = heads.clone();
+    distant.name += ':distant';
+    distant.geometry = heads.geometry.clone();
+    const points = distant.geometry.getAttribute('position');
+    const center = new T.Vector3(0, 0.125, 0);
+    const v = new T.Vector3();
+    for (let i = 0; i < points.count; i++) {
+      v.fromBufferAttribute(points, i);
+      if (v.y < 0.1) continue;
+      v.sub(center).multiplyScalar(1.48).add(center);
+      points.setXYZ(i, v.x, v.y, v.z);
+    }
+    const lod = new T.LOD();
+    lod.addLevel(heads, 0);
+    lod.addLevel(distant, 5.5, 0.1);
+    group.add(lod);
+    return;
+  }
+  if (s.id === 'serviceberry') {
+    const kind = flower ? 'raceme' : 'pomes';
     const shoot = sprays(group, tips, kind, pigment, month, height);
-    shoot.name = `${s.id}:${flower ? 'blossom' : seed ? 'seed' : 'fruit'}`;
+    shoot.name = `${s.id}:${flower ? 'blossom' : 'fruit'}`;
     group.add(shoot);
     return;
   }
@@ -144,7 +176,53 @@ export function dressCrown(
   if (s.id === 'winterberry' && fruit) {
     const lod = new T.LOD();
     lod.addLevel(mesh, 0);
-    lod.addLevel(sprays(group, tips, 'holly', fruit, month, height), 2.6, 0.1);
+    // One round bunch per node at distance, never an elongated red shoot.
+    const bunches = new T.InstancedMesh(mesh.geometry, mesh.material, tips.size);
+    bunches.name = 'holly';
+    let i = 0;
+    for (const [key, p] of tips) {
+      const r = 0.013 + 0.005 * Math.sin(key * 7) ** 2;
+      bunches.setMatrixAt(
+        i++,
+        new T.Matrix4().makeScale(r, r, r).setPosition(p).premultiply(inverse),
+      );
+    }
+    lod.addLevel(bunches, 2.6, 0.1);
     group.add(lod);
   } else group.add(mesh);
+}
+
+// The local origin is the cut end of the stalk. Keep the globe round even
+// edge-on, and batch stem and head in one instanced draw per crown.
+function buttonHeads(group: T.Group, tips: Map<number, T.Vector3>, seed: boolean, month: number) {
+  const stem = new T.CylinderGeometry(0.0014, 0.002, 0.125, 4, 1, true)
+    .translate(0, 0.0625, 0)
+    .toNonIndexed();
+  const head = new T.IcosahedronGeometry(0.0175, 1).translate(0, 0.125, 0);
+  for (const part of [stem, head]) {
+    const color = new T.Color(part === stem ? '#737243' : seed ? '#c36339' : '#fffef0');
+    const count = part.getAttribute('position').count;
+    if (part === head) color.multiplyScalar(1.55);
+    const colours = new T.BufferAttribute(new Float32Array(count * 3), 3);
+    for (let i = 0; i < count; i++) colours.setXYZ(i, color.r, color.g, color.b);
+    part.setAttribute('color', colours);
+  }
+  const geometry = mergeGeometries([stem, head]);
+  const material = new T.MeshLambertMaterial({ vertexColors: true });
+  const mesh = new T.InstancedMesh(geometry, material, tips.size);
+  mesh.name = seed ? 'buttonbush:seed' : 'buttonbush:blossom';
+  const inverse = group.matrixWorld.clone().invert();
+  let n = 0;
+  for (const [key, p] of tips) {
+    if (seed && (month <= 2 || month >= 11) && n > 0 && Math.sin(key * 11) < 0.5) continue;
+    const a = Math.atan2(p.x, p.z) + 0.34 * Math.sin(key);
+    const size = 0.92 + 0.08 * Math.cos(key);
+    const m = new T.Matrix4()
+      .makeRotationFromEuler(new T.Euler(1.04 + 0.47 * Math.sin(key * 7), a, 0, 'YXZ'))
+      .scale(new T.Vector3(size, size, size))
+      .setPosition(p);
+    mesh.setMatrixAt(n++, m.premultiply(inverse));
+  }
+  mesh.count = n;
+  return mesh;
 }
