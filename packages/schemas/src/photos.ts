@@ -53,3 +53,28 @@ export const PhotoCredits = Obj(
   },
 );
 export type PhotoCredits = Static<typeof PhotoCredits>;
+
+/** Separate from the curated 1/2 pair, which the legacy importer replaces. */
+export const SeasonalPhoto = Obj({
+  ...SpeciesPhoto.properties,
+  file: Type.String({ pattern: '^season-[a-z0-9-]+/[3-6]\\.webp$' }),
+  thumb: Type.String({ pattern: '^season-[a-z0-9-]+/[3-6]-thumb\\.webp$' }),
+  stage: Type.Union([
+    Type.Literal('spring'),
+    Type.Literal('flower'),
+    Type.Literal('fruit'),
+    Type.Literal('fall'),
+  ]),
+  month: Type.Integer({ minimum: 1, maximum: 12 }),
+  queryUrl: Type.String({
+    format: 'uri',
+    pattern: '^https://api\\.inaturalist\\.org/v1/observations\\?',
+  }),
+  queried: Type.String({ format: 'date' }),
+});
+export type SeasonalPhoto = Static<typeof SeasonalPhoto>;
+export const SeasonalCredits = Obj({
+  ...PhotoCredits.properties,
+  photos: Type.Record(Id, Type.Array(SeasonalPhoto, { minItems: 1, maxItems: 4 })),
+});
+export type SeasonalCredits = Static<typeof SeasonalCredits>;
