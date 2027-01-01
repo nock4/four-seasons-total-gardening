@@ -60,6 +60,8 @@ it('distinguishes escapes and seed-lot limits from Michigan planting bans', () =
     expect(JSON.stringify(c.cautions)).not.toContain('outside Michigan');
     const i = c.invasiveStatus;
     if (i.warning) {
+      if (i.warningSources?.some((url) => /misin\.msu\.edu\/facts\/\d+/.test(url)))
+        expect(i.warningSources).not.toContain('https://misin.msu.edu/facts');
       expect(i.checked).toBe('2026-12-31');
       expect(c.cautions.some((a) => a.kind === 'spread' && a.text === i.warning)).toBe(true);
     }

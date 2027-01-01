@@ -26063,8 +26063,7 @@
       "warning": "Watch for seedlings beyond the garden. Wind carries the seeds, but aggressive spread is not known.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/526",
-        "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/"
       ]
     },
     "sources": [
@@ -26662,8 +26661,7 @@
       "warning": "MISIN tracks common lilac. Watch for spread beyond the garden.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/67",
-        "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/"
       ]
     },
     "sources": [
@@ -27296,8 +27294,7 @@
       "warning": "Can escape into clearings and crowd out native plants.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/121",
-        "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/"
       ]
     },
     "sources": [
@@ -27679,8 +27676,7 @@
       "warning": "MISIN tracks this lupine. Watch for spread beyond the bed.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/52",
-        "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
-        "https://misin.msu.edu/facts"
+        "https://www.minnesotawildflowers.info/flower/large-leaved-lupine"
       ]
     },
     "sources": [
@@ -28101,8 +28097,7 @@
       "warning": "MISIN tracks bugleweed. Watch for spread beyond the bed.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/64",
-        "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/ajuga-reptans/"
       ]
     },
     "sources": [
@@ -28283,8 +28278,7 @@
       "warning": "Watch for escapes. Tubers and rooted pieces can spread beyond the garden.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/155",
-        "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/"
       ]
     },
     "sources": [
@@ -29106,8 +29100,7 @@
       "warning": "Chicory self-seeds along roads and in fields. Remove seed heads.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/431",
-        "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/cichorium-intybus/"
       ]
     },
     "sources": [
@@ -29349,9 +29342,7 @@
         "https://www.misin.msu.edu/facts/122",
         "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
         "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
-        "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
-        "https://misin.msu.edu/facts",
-        "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
+        "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"
       ]
     },
     "sources": [
@@ -29831,8 +29822,7 @@
       "warning": "MISIN tracks perilla. It self-seeds. Remove flowers before seeds form.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/430",
-        "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/perilla-frutescens/"
       ]
     },
     "sources": [
@@ -30311,8 +30301,7 @@
       "warning": "Birds spread the seeds. White mulberry crosses with native red mulberry and can crowd it out.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/301",
-        "https://plants.ces.ncsu.edu/plants/morus-alba/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/morus-alba/"
       ]
     },
     "sources": [
@@ -30510,8 +30499,7 @@
       "warning": "Can escape into woodlands and smother trees and shrubs.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/517",
-        "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/actinidia-arguta/"
       ]
     },
     "sources": [
@@ -30608,7 +30596,7 @@
       },
       {
         "kind": "spread",
-        "text": "Remove flower heads before seed sets",
+        "text": "Remove flower heads before seeds set.",
         "src": "estimate"
       }
     ],
@@ -30671,7 +30659,7 @@
       "invasiveStatus.warning": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Remove flower heads before seed sets",
+        "text": "Remove flower heads before seeds set.",
         "citations": [
           {
             "url": "https://www.minnesotawildflowers.info/flower/wild-parsnip",
@@ -30777,7 +30765,7 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Remove flower heads before seed sets",
+      "warning": "Remove flower heads before seeds set.",
       "warningSources": [
         "https://www.minnesotawildflowers.info/flower/wild-parsnip",
         "https://misin.msu.edu/facts"
@@ -31043,8 +31031,7 @@
       "warning": "Spreads in wetlands and crowds out native plants.",
       "warningSources": [
         "https://www.misin.msu.edu/facts/177",
-        "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
-        "https://misin.msu.edu/facts"
+        "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/"
       ]
     },
     "sources": [
@@ -31302,8 +31289,7 @@
         "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
         "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
         "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
-        "https://mipn.org/invasive-plant-list",
-        "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
+        "https://mipn.org/invasive-plant-list"
       ]
     },
     "sources": [
@@ -31765,8 +31751,7 @@
         "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
         "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
         "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
-        "https://mipn.org/invasive-plant-list",
-        "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
+        "https://mipn.org/invasive-plant-list"
       ]
     },
     "sources": [
