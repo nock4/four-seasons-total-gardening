@@ -4618,14 +4618,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Contact Dermatitis; Possible contact dermatitis"
+      "toxic": true,
+      "note": "Contact Dermatitis; Possible contact dermatitis; Sap can cause contact dermatitis, especially if you react to poison ivy."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Contact Dermatitis; Possible contact dermatitis",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Sap can cause contact dermatitis, especially if you react to poison ivy."
       }
     ],
     "fieldCitations": {
@@ -4676,11 +4681,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Contact Dermatitis; Possible contact dermatitis",
+        "text": "Sap can cause contact dermatitis, especially if you react to poison ivy.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Sap can cause contact dermatitis, especially if you react to poison ivy.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -4700,7 +4716,7 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Contact Dermatitis; Possible contact dermatitis",
+      "people": "Sap can cause contact dermatitis, especially if you react to poison ivy. Contact Dermatitis; Possible contact dermatitis",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -8894,7 +8910,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Galanthus nivalis",
+        "text": "Midwest list match: Galanthus nivalis",
         "src": "estimate"
       }
     ],
@@ -8953,6 +8969,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Galanthus nivalis",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -8974,7 +9001,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -8992,7 +9019,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/galanthus-nivalis/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/galanthus-nivalis/",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -9068,7 +9098,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Allium spp.",
+        "text": "Midwest list match: Allium spp.",
         "src": "estimate"
       }
     ],
@@ -9127,6 +9157,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Allium spp.",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -9148,7 +9189,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -9166,7 +9207,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/allium-giganteum/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/allium-giganteum/",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -9554,10 +9598,16 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "The bulb is poisonous."
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "The bulb is poisonous."
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -9606,11 +9656,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "The bulb is poisonous.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/fritillaria-meleagris/",
-            "accessed": "2026-12-26"
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Fritillaria+meleagris",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "The bulb is poisonous.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Fritillaria+meleagris",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -9630,7 +9691,7 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Not checked yet",
+      "people": "The bulb is poisonous.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -9644,7 +9705,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/fritillaria-meleagris/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/fritillaria-meleagris/",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Fritillaria+meleagris"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -9717,6 +9781,11 @@
         "kind": "toxicity",
         "text": "Poisonous to Humans; Problem for Cats; Problem for Children; Poison severity: Medium; Parts flagged: Flowers, Fruits, Leaves, Seeds, Stems",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Toxic to cats. Even licking pollen can cause kidney failure."
       }
     ],
     "fieldCitations": {
@@ -9774,6 +9843,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Toxic to cats. Even licking pollen can cause kidney failure.",
+        "citations": [
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -9792,7 +9876,7 @@
     "sowing": null,
     "hazards": {
       "people": "Poisonous to Humans; Problem for Children; Poison severity: Medium",
-      "pets": "Problem for Cats"
+      "pets": "Toxic to cats. Even licking pollen can cause kidney failure. Problem for Cats"
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -9805,7 +9889,11 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/lilium-regale/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/lilium-regale/",
+      "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+      "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -9879,6 +9967,11 @@
         "kind": "toxicity",
         "text": "Contact Dermatitis; Poison severity: Low; Parts flagged: Roots, Sap/Juice",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Toxic to cats and dogs."
       }
     ],
     "fieldCitations": {
@@ -9936,6 +10029,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Toxic to cats and dogs.",
+        "citations": [
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -9954,7 +10062,7 @@
     "sowing": null,
     "hazards": {
       "people": "Contact Dermatitis; Poison severity: Low",
-      "pets": "Not checked yet"
+      "pets": "Toxic to cats and dogs."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -9967,7 +10075,11 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/iris-sibirica/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/iris-sibirica/",
+      "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+      "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -12752,10 +12864,16 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "Hot peppers can cause painful eye irritation."
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Hot peppers can cause painful eye irritation."
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -12820,15 +12938,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "Hot peppers can cause painful eye irritation.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum/",
-            "accessed": "2026-12-26"
-          },
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Capsicum+annuum",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Hot peppers can cause painful eye irritation.",
+        "citations": [
           {
-            "url": "https://extension.missouri.edu/g6201?p=2",
-            "accessed": "2026-12-26"
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Capsicum+annuum",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -12864,7 +12989,7 @@
       }
     },
     "hazards": {
-      "people": "Not checked yet",
+      "people": "Hot peppers can cause painful eye irritation.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -12881,7 +13006,8 @@
     "sources": [
       "https://plants.ces.ncsu.edu/plants/capsicum-annuum/",
       "https://extension.missouri.edu/g6201?p=2",
-      "https://canr.msu.edu/resources/garden_planning_calendar"
+      "https://canr.msu.edu/resources/garden_planning_calendar",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Capsicum+annuum"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
@@ -13360,10 +13486,16 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "Raw mature soybeans are toxic. Cook them thoroughly."
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Raw mature soybeans are toxic. Cook them thoroughly."
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -13401,11 +13533,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "Raw mature soybeans are toxic. Cook them thoroughly.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/glycine-max/",
-            "accessed": "2026-12-26"
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Glycine+max",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Raw mature soybeans are toxic. Cook them thoroughly.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Glycine+max",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -13436,7 +13579,7 @@
       "window": null
     },
     "hazards": {
-      "people": "Not checked yet",
+      "people": "Raw mature soybeans are toxic. Cook them thoroughly.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -13450,7 +13593,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/glycine-max/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/glycine-max/",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Glycine+max"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
     "food": {
@@ -13919,10 +14065,16 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "Sap from celery infected with Sclerotinia can irritate skin."
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Sap from celery infected with Sclerotinia can irritate skin."
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -13971,11 +14123,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "Sap from celery infected with Sclerotinia can irritate skin.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/apium-graveolens/",
-            "accessed": "2026-12-26"
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Apium+graveolens",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Sap from celery infected with Sclerotinia can irritate skin.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Apium+graveolens",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -14006,7 +14169,7 @@
       "window": null
     },
     "hazards": {
-      "people": "Not checked yet",
+      "people": "Sap from celery infected with Sclerotinia can irritate skin.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -14020,7 +14183,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/apium-graveolens/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/apium-graveolens/",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Apium+graveolens"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
     "food": {
@@ -15637,7 +15803,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Allium spp.",
+        "text": "Midwest list match: Allium spp.",
         "src": "estimate"
       }
     ],
@@ -15716,6 +15882,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Allium spp.",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -15753,7 +15930,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -15774,7 +15951,8 @@
     "sources": [
       "https://plants.ces.ncsu.edu/plants/allium-cepa/",
       "https://extension.missouri.edu/g6201?p=2",
-      "https://canr.msu.edu/resources/garden_planning_calendar"
+      "https://canr.msu.edu/resources/garden_planning_calendar",
+      "https://mipn.org/invasive-plant-list"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
@@ -15856,7 +16034,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Allium spp.",
+        "text": "Midwest list match: Allium spp.",
         "src": "estimate"
       }
     ],
@@ -15935,6 +16113,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Allium spp.",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -15968,7 +16157,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -15989,7 +16178,8 @@
     "sources": [
       "https://plants.ces.ncsu.edu/plants/allium-sativum/",
       "https://canr.msu.edu/news/growing_and_using_herbs",
-      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/crop-and-field-planning-tools-for-vegetable-farmers"
+      "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/crop-and-field-planning-tools-for-vegetable-farmers",
+      "https://mipn.org/invasive-plant-list"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
@@ -18843,7 +19033,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Mentha spicata",
+        "text": "Midwest list match: Mentha spicata",
         "src": "estimate"
       }
     ],
@@ -18902,6 +19092,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Mentha spicata",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "herb",
@@ -18934,7 +19135,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -18953,7 +19154,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/mentha-spicata/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/mentha-spicata/",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -19035,7 +19239,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Melissa officinalis ssp. officinalis",
+        "text": "Midwest list match: Melissa officinalis ssp. officinalis",
         "src": "estimate"
       }
     ],
@@ -19094,6 +19298,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Melissa officinalis ssp. officinalis",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "herb",
@@ -19126,7 +19341,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -19144,7 +19359,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/melissa-officinalis/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/melissa-officinalis/",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -19774,10 +19992,16 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "Sap or essential oil on skin may cause a rash or sensitivity to sunlight."
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Sap or essential oil on skin may cause a rash or sensitivity to sunlight."
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -19842,15 +20066,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "Sap or essential oil on skin may cause a rash or sensitivity to sunlight.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/foeniculum-vulgare/",
-            "accessed": "2026-12-26"
-          },
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Foeniculum+vulgare",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Sap or essential oil on skin may cause a rash or sensitivity to sunlight.",
+        "citations": [
           {
-            "url": "https://canr.msu.edu/news/growing_and_using_herbs",
-            "accessed": "2026-12-26"
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Foeniculum+vulgare",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -19881,7 +20112,7 @@
       "window": "Spring (Michigan annual herb group; exact dates unchecked)"
     },
     "hazards": {
-      "people": "Not checked yet",
+      "people": "Sap or essential oil on skin may cause a rash or sensitivity to sunlight.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -19897,7 +20128,8 @@
     },
     "sources": [
       "https://plants.ces.ncsu.edu/plants/foeniculum-vulgare/",
-      "https://canr.msu.edu/news/growing_and_using_herbs"
+      "https://canr.msu.edu/news/growing_and_using_herbs",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Foeniculum+vulgare"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
@@ -20503,10 +20735,16 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "Hyssop essential oil can cause seizures."
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Hyssop essential oil can cause seizures."
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -20555,11 +20793,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "Hyssop essential oil can cause seizures.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/",
-            "accessed": "2026-12-26"
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Hyssopus+officinalis",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Hyssop essential oil can cause seizures.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Hyssopus+officinalis",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -20590,7 +20839,7 @@
       "window": null
     },
     "hazards": {
-      "people": "Not checked yet",
+      "people": "Hyssop essential oil can cause seizures.",
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
@@ -20604,7 +20853,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/hyssopus-officinalis/",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Hyssopus+officinalis"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
     "food": {
@@ -20878,7 +21130,7 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: pyrus spp.",
+        "text": "Midwest list match: pyrus spp.",
         "src": "estimate"
       }
     ],
@@ -20957,6 +21209,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: pyrus spp.",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "fruit",
@@ -20990,7 +21253,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -21011,7 +21274,8 @@
     "sources": [
       "https://plants.ces.ncsu.edu/plants/pyrus-communis/",
       "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home",
-      "https://plantingguides.com/zone-5-planting-calendar"
+      "https://plantingguides.com/zone-5-planting-calendar",
+      "https://mipn.org/invasive-plant-list"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
@@ -21089,7 +21353,7 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: pyrus spp.",
+        "text": "Midwest list match: pyrus spp.",
         "src": "estimate"
       }
     ],
@@ -21153,6 +21417,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: pyrus spp.",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "fruit",
@@ -21185,7 +21460,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -21205,7 +21480,8 @@
     },
     "sources": [
       "https://plants.ces.ncsu.edu/plants/pyrus-pyrifolia/",
-      "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
+      "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home",
+      "https://mipn.org/invasive-plant-list"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
@@ -21891,7 +22167,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Prunus avium",
+        "text": "Midwest list match: Prunus avium",
         "src": "estimate"
       }
     ],
@@ -21970,6 +22246,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Prunus avium",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "fruit",
@@ -22003,7 +22290,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -22024,7 +22311,8 @@
     "sources": [
       "https://plants.ces.ncsu.edu/plants/prunus-avium/",
       "https://extension.umn.edu/fruit/growing-stone-fruits-home-garden",
-      "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home"
+      "https://canr.msu.edu/resources/michigan_fresh_growing_tree_fruits_at_home",
+      "https://mipn.org/invasive-plant-list"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
@@ -22310,7 +22598,7 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Cornus mas",
+        "text": "Midwest list match: Cornus mas",
         "src": "estimate"
       }
     ],
@@ -22369,6 +22657,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Cornus mas",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "fruit",
@@ -22401,7 +22700,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "no-name-match",
       "midwestFlags": [
         {
@@ -22419,7 +22718,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/cornus-mas/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/cornus-mas/",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -23058,14 +23360,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses"
+      "toxic": true,
+      "note": "Problem for Horses; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Horses",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -23132,15 +23439,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-brussels-sprouts-group/",
-            "accessed": "2026-12-26"
-          },
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
           {
-            "url": "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden",
-            "accessed": "2026-12-26"
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-brussels-sprouts-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -23174,7 +23488,7 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -23260,14 +23574,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses"
+      "toxic": true,
+      "note": "Problem for Horses; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Horses",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -23334,15 +23653,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/",
-            "accessed": "2026-12-26"
-          },
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
           {
-            "url": "https://extension.missouri.edu/g6201?p=2",
-            "accessed": "2026-12-26"
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -23381,7 +23707,7 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -23469,14 +23795,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses"
+      "toxic": true,
+      "note": "Problem for Horses; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Horses",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -23543,15 +23874,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cauliflower-broccoli-group/",
-            "accessed": "2026-12-26"
-          },
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
           {
-            "url": "https://canr.msu.edu/resources/garden_planning_calendar",
-            "accessed": "2026-12-26"
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cauliflower-broccoli-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -23583,7 +23921,7 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -23670,14 +24008,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses"
+      "toxic": true,
+      "note": "Problem for Horses; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Horses",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -23729,15 +24072,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-collards-group/",
-            "accessed": "2026-12-26"
-          },
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
           {
-            "url": "https://extension.missouri.edu/g6201?p=2",
-            "accessed": "2026-12-26"
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-collards-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -23771,7 +24121,7 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -23858,14 +24208,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis"
+      "toxic": true,
+      "note": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -23916,11 +24271,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kai-lan-chinese-kale-group/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kai-lan-chinese-kale-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -23952,7 +24318,7 @@
     },
     "hazards": {
       "people": "Contact Dermatitis; Problem for Horses; Possible contact dermatitis",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -24035,14 +24401,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses"
+      "toxic": true,
+      "note": "Problem for Horses; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Horses",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -24109,15 +24480,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kohlrabi-group/",
-            "accessed": "2026-12-26"
-          },
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
           {
-            "url": "https://extension.missouri.edu/g6201?p=2",
-            "accessed": "2026-12-26"
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kohlrabi-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -24151,7 +24529,7 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -24238,14 +24616,19 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses"
+      "toxic": true,
+      "note": "Problem for Horses; May harm horses."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Horses",
         "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
       }
     ],
     "fieldCitations": {
@@ -24296,11 +24679,22 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-savoy-cabbage-group/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-savoy-cabbage-group/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -24332,7 +24726,7 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
       "checked": "2026-12-26",
@@ -25458,7 +25852,13 @@
       "toxic": null,
       "note": "Not checked yet"
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Watch for seedlings beyond the garden. Wind carries the seeds, but aggressive spread is not known.",
+        "src": "estimate"
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -25514,6 +25914,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Watch for seedlings beyond the garden. Wind carries the seeds, but aggressive spread is not known.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/526",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -25535,7 +25946,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -25544,13 +25955,17 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "Watch for seedlings beyond the garden. Wind carries the seeds, but aggressive spread is not known.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/526",
         "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/",
+      "https://www.misin.msu.edu/facts/526"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -25622,7 +26037,12 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Salix alba",
+        "text": "Midwest list match: Salix alba",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
         "src": "estimate"
       }
     ],
@@ -25681,6 +26101,32 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/salix-alba/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Salix alba",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -25702,7 +26148,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -25726,7 +26172,11 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/salix-alba/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/salix-alba/",
+      "https://misin.msu.edu/facts",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -25795,7 +26245,13 @@
       "toxic": null,
       "note": "Not checked yet"
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
+        "src": "estimate"
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -25851,6 +26307,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/picea-abies/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -25872,7 +26343,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -25887,7 +26358,7 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/picea-abies/"],
+    "sources": ["https://plants.ces.ncsu.edu/plants/picea-abies/", "https://misin.msu.edu/facts"],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -25959,7 +26430,12 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Syringa vulgaris",
+        "text": "Midwest list match: Syringa vulgaris",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "MISIN tracks common lilac. Watch for spread beyond the garden.",
         "src": "estimate"
       }
     ],
@@ -26018,6 +26494,28 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "MISIN tracks common lilac. Watch for spread beyond the garden.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/67",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Syringa vulgaris",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -26039,7 +26537,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -26056,13 +26554,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "MISIN tracks common lilac. Watch for spread beyond the garden.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/67",
         "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/syringa-vulgaris/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/syringa-vulgaris/",
+      "https://www.misin.msu.edu/facts/67",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -26131,7 +26634,13 @@
       "toxic": null,
       "note": "Not checked yet"
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
+        "src": "estimate"
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -26187,6 +26696,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -26208,7 +26732,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -26223,7 +26747,10 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/spiraea-x-vanhouttei/",
+      "https://misin.msu.edu/facts"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -26299,7 +26826,12 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Rosa rugosa",
+        "text": "Midwest list match: Rosa rugosa",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
         "src": "estimate"
       }
     ],
@@ -26358,6 +26890,32 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Rosa rugosa",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -26379,7 +26937,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -26402,7 +26960,11 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/rosa-rugosa/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/rosa-rugosa/",
+      "https://misin.msu.edu/facts",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -26478,7 +27040,17 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Digitalis purpurea",
+        "text": "Midwest list match: Digitalis purpurea",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Highly toxic to people and animals. Eating foxglove can be fatal."
+      },
+      {
+        "kind": "spread",
+        "text": "Can escape into clearings and crowd out native plants.",
         "src": "estimate"
       }
     ],
@@ -26537,6 +27109,43 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Highly toxic to people and animals. Eating foxglove can be fatal.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.misin.msu.edu/facts/121",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Can escape into clearings and crowd out native plants.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/121",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Digitalis purpurea",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -26554,11 +27163,11 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Poisonous to Humans; Problem for Children; Poison severity: High",
+      "people": "Highly toxic to people and animals. Eating foxglove can be fatal. Poisonous to Humans; Problem for Children; Poison severity: High",
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -26575,13 +27184,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "Can escape into clearings and crowd out native plants.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/121",
         "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/digitalis-purpurea/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+      "https://www.misin.msu.edu/facts/121",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -26655,6 +27269,11 @@
         "kind": "toxicity",
         "text": "Contact Dermatitis; Problem for Cats; Problem for Children; Problem for Dogs; Poison severity: Low; Parts flagged: Flowers, Leaves, Roots, Stems",
         "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
+        "src": "estimate"
       }
     ],
     "fieldCitations": {
@@ -26712,6 +27331,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -26733,7 +27367,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -26748,7 +27382,10 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/leucanthemum-x-superbum/",
+      "https://misin.msu.edu/facts"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -26816,7 +27453,12 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Lupinus polyphyllus 11",
+        "text": "Midwest list match: Lupinus polyphyllus 11",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "MISIN tracks this lupine. Watch for spread beyond the bed.",
         "src": "estimate"
       }
     ],
@@ -26864,6 +27506,28 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "MISIN tracks this lupine. Watch for spread beyond the bed.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/52",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Lupinus polyphyllus 11",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -26885,7 +27549,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -26903,13 +27567,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "MISIN tracks this lupine. Watch for spread beyond the bed.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/52",
         "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://www.minnesotawildflowers.info/flower/large-leaved-lupine"],
+    "sources": [
+      "https://www.minnesotawildflowers.info/flower/large-leaved-lupine",
+      "https://www.misin.msu.edu/facts/52",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -26974,13 +27643,23 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Cats; Weedy"
+      "toxic": true,
+      "note": "Problem for Cats; Weedy; Toxic to cats. Even licking pollen can cause kidney failure."
     },
     "cautions": [
       {
         "kind": "toxicity",
         "text": "Problem for Cats; Weedy",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Toxic to cats. Even licking pollen can cause kidney failure."
+      },
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
         "src": "estimate"
       }
     ],
@@ -27032,11 +27711,45 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Cats; Weedy",
+        "text": "Toxic to cats. Even licking pollen can cause kidney failure.",
+        "citations": [
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Toxic to cats. Even licking pollen can cause kidney failure.",
+        "citations": [
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -27057,10 +27770,10 @@
     "sowing": null,
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Problem for Cats"
+      "pets": "Toxic to cats. Even licking pollen can cause kidney failure. Problem for Cats"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -27075,7 +27788,12 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/lilium-lancifolium/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/lilium-lancifolium/",
+      "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+      "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+      "https://misin.msu.edu/facts"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -27152,7 +27870,12 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Ajuga reptans",
+        "text": "Midwest list match: Ajuga reptans",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "MISIN tracks bugleweed. Watch for spread beyond the bed.",
         "src": "estimate"
       }
     ],
@@ -27211,6 +27934,28 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "MISIN tracks bugleweed. Watch for spread beyond the bed.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/64",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Ajuga reptans",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -27232,7 +27977,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -27249,13 +27994,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "MISIN tracks bugleweed. Watch for spread beyond the bed.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/64",
         "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/ajuga-reptans/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/ajuga-reptans/",
+      "https://www.misin.msu.edu/facts/64",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -27323,7 +28073,13 @@
       "toxic": null,
       "note": "Not checked yet"
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Watch for escapes. Tubers and rooted pieces can spread beyond the garden.",
+        "src": "estimate"
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -27379,6 +28135,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Watch for escapes. Tubers and rooted pieces can spread beyond the garden.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/155",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -27400,7 +28167,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -27409,13 +28176,17 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "Watch for escapes. Tubers and rooted pieces can spread beyond the garden.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/155",
         "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/hylotelephium-telephium/",
+      "https://www.misin.msu.edu/facts/155"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -27489,6 +28260,11 @@
         "kind": "toxicity",
         "text": "Weedy",
         "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
+        "src": "estimate"
       }
     ],
     "fieldCitations": {
@@ -27546,6 +28322,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-album/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -27567,7 +28358,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -27582,7 +28373,7 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/sedum-album/"],
+    "sources": ["https://plants.ces.ncsu.edu/plants/sedum-album/", "https://misin.msu.edu/facts"],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -27659,7 +28450,12 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Sedum acre",
+        "text": "Midwest list match: Sedum acre",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
         "src": "estimate"
       }
     ],
@@ -27718,6 +28514,32 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Sedum acre",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -27739,7 +28561,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -27762,7 +28584,11 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/sedum-acre/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/sedum-acre/",
+      "https://misin.msu.edu/facts",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -27831,7 +28657,13 @@
       "toxic": null,
       "note": "Not checked yet"
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Invasive in parts of Michigan",
+        "src": "estimate"
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -27887,6 +28719,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Invasive in parts of Michigan",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -27908,7 +28755,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -27923,7 +28770,10 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/molinia-caerulea/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
+      "https://misin.msu.edu/facts"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -28000,7 +28850,12 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Cichorium intybus",
+        "text": "Midwest list match: Cichorium intybus",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Chicory self-seeds along roads and in fields. Remove seed heads.",
         "src": "estimate"
       }
     ],
@@ -28059,6 +28914,28 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Chicory self-seeds along roads and in fields. Remove seed heads.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/431",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Cichorium intybus",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -28091,7 +28968,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -28110,13 +28987,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Weedy chicory. Remove seed heads",
+      "warning": "Chicory self-seeds along roads and in fields. Remove seed heads.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/431",
         "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/cichorium-intybus/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/cichorium-intybus/",
+      "https://www.misin.msu.edu/facts/431",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -28193,7 +29075,12 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Daucus carota",
+        "text": "Midwest list match: Daucus carota",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Carrots can escape if left to seed. Michigan limits wild carrot seeds in seed lots. This is not a planting ban.",
         "src": "estimate"
       }
     ],
@@ -28252,6 +29139,36 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Carrots can escape if left to seed. Michigan limits wild carrot seeds in seed lots. This is not a planting ban.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/122",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Daucus carota",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -28284,7 +29201,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -28311,14 +29228,23 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Can escape if left to go to seed",
+      "warning": "Carrots can escape if left to seed. Michigan limits wild carrot seeds in seed lots. This is not a planting ban.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/122",
+        "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+        "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
         "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
         "https://misin.msu.edu/facts",
         "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/",
+      "https://www.misin.msu.edu/facts/122",
+      "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+      "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -28400,7 +29326,12 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Mentha x piperita",
+        "text": "Midwest list match: Mentha x piperita",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Spreads; grow in a pot",
         "src": "estimate"
       }
     ],
@@ -28459,6 +29390,32 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Spreads; grow in a pot",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Mentha x piperita",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "herb",
@@ -28491,7 +29448,7 @@
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -28516,7 +29473,11 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/mentha-x-piperita/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+      "https://misin.msu.edu/facts",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -28586,8 +29547,8 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Weedy"
+      "toxic": true,
+      "note": "Weedy; Perilla can poison cattle."
     },
     "cautions": [
       {
@@ -28597,7 +29558,17 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Perilla frutescens",
+        "text": "Midwest list match: Perilla frutescens",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Perilla can poison cattle."
+      },
+      {
+        "kind": "spread",
+        "text": "MISIN tracks perilla. It self-seeds. Remove flowers before seeds form.",
         "src": "estimate"
       }
     ],
@@ -28649,11 +29620,44 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Weedy",
+        "text": "Perilla can poison cattle.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Perilla can poison cattle.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "MISIN tracks perilla. It self-seeds. Remove flowers before seeds form.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/430",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Perilla frutescens",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -28685,10 +29689,10 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "Perilla can poison cattle."
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -28708,13 +29712,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Self-seeds. Remove flowers before seed sets",
+      "warning": "MISIN tracks perilla. It self-seeds. Remove flowers before seeds form.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/430",
         "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/perilla-frutescens/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/perilla-frutescens/",
+      "https://www.misin.msu.edu/facts/430",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -28782,13 +29791,23 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Not checked yet"
+      "toxic": true,
+      "note": "Toxic to cats and dogs."
     },
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Nasturtium officinale / Rorippa nasturtium-aquaticum",
+        "text": "Midwest list match: Nasturtium officinale / Rorippa nasturtium-aquaticum",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Toxic to cats and dogs."
+      },
+      {
+        "kind": "spread",
+        "text": "Keep out of streams and ponds",
         "src": "estimate"
       }
     ],
@@ -28829,11 +29848,56 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Not checked yet",
+        "text": "Toxic to cats and dogs.",
+        "citations": [
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Toxic to cats and dogs.",
+        "citations": [
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Keep out of streams and ponds",
         "citations": [
           {
             "url": "https://www.minnesotawildflowers.info/flower/watercress",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Nasturtium officinale / Rorippa nasturtium-aquaticum",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -28865,10 +29929,10 @@
     },
     "hazards": {
       "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "pets": "Toxic to cats and dogs."
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -28893,7 +29957,13 @@
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://www.minnesotawildflowers.info/flower/watercress"],
+    "sources": [
+      "https://www.minnesotawildflowers.info/flower/watercress",
+      "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+      "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+      "https://misin.msu.edu/facts",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -28975,7 +30045,12 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Morus alba",
+        "text": "Midwest list match: Morus alba",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Birds spread the seeds. White mulberry crosses with native red mulberry and can crowd it out.",
         "src": "estimate"
       }
     ],
@@ -29034,6 +30109,28 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Birds spread the seeds. White mulberry crosses with native red mulberry and can crowd it out.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/301",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Morus alba",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "fruit",
@@ -29066,7 +30163,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -29095,13 +30192,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "Birds spread the seeds. White mulberry crosses with native red mulberry and can crowd it out.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/301",
         "https://plants.ces.ncsu.edu/plants/morus-alba/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/morus-alba/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/morus-alba/",
+      "https://www.misin.msu.edu/facts/301",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -29175,7 +30277,13 @@
       "toxic": null,
       "note": "Not checked yet"
     },
-    "cautions": [],
+    "cautions": [
+      {
+        "kind": "spread",
+        "text": "Can escape into woodlands and smother trees and shrubs.",
+        "src": "estimate"
+      }
+    ],
     "fieldCitations": {
       "size.height": {
         "src": "estimate",
@@ -29231,6 +30339,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Can escape into woodlands and smother trees and shrubs.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/517",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "fruit",
@@ -29263,7 +30382,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -29272,13 +30391,17 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "Can escape into woodlands and smother trees and shrubs.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/517",
         "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/actinidia-arguta/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/actinidia-arguta/",
+      "https://www.misin.msu.edu/facts/517"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
     "food": {
@@ -29358,13 +30481,18 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Pastinaca sativa",
+        "text": "Midwest list match: Pastinaca sativa",
         "src": "estimate"
       },
       {
         "kind": "toxicity",
         "src": "estimate",
         "text": "Sap on skin can cause burns in sunlight. Wear gloves and long sleeves."
+      },
+      {
+        "kind": "spread",
+        "text": "Remove flower heads before seed sets",
+        "src": "estimate"
       }
     ],
     "fieldCitations": {
@@ -29411,6 +30539,43 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Sap on skin can cause burns in sunlight. Wear gloves and long sleeves.",
+        "citations": [
+          {
+            "url": "https://michigan.gov/invasives/-/media/Project/Websites/invasives/Documents/ID/Archive/BCPs_Wild_Parsnip.pdf?rev=35e52878148340fbb2cbf73e98c81391",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Remove flower heads before seed sets",
+        "citations": [
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/wild-parsnip",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://misin.msu.edu/facts",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Pastinaca sativa",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -29439,11 +30604,11 @@
       "window": null
     },
     "hazards": {
-      "people": "Poisonous to Humans; Problem for Children; Poison severity: Medium",
+      "people": "Sap on skin can cause burns in sunlight. Wear gloves and long sleeves. Poisonous to Humans; Problem for Children; Poison severity: Medium",
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -29481,7 +30646,10 @@
     },
     "sources": [
       "https://www.minnesotawildflowers.info/flower/wild-parsnip",
-      "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/"
+      "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/",
+      "https://michigan.gov/invasives/-/media/Project/Websites/invasives/Documents/ID/Archive/BCPs_Wild_Parsnip.pdf?rev=35e52878148340fbb2cbf73e98c81391",
+      "https://misin.msu.edu/facts",
+      "https://mipn.org/invasive-plant-list"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
@@ -29561,7 +30729,17 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Iris pseudacorus",
+        "text": "Midwest list match: Iris pseudacorus",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Yellow flag iris can irritate skin."
+      },
+      {
+        "kind": "spread",
+        "text": "Spreads in wetlands and crowds out native plants.",
         "src": "estimate"
       }
     ],
@@ -29609,6 +30787,39 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Yellow flag iris can irritate skin.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/177",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Spreads in wetlands and crowds out native plants.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/177",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Iris pseudacorus",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -29626,11 +30837,11 @@
     "harvest": null,
     "sowing": null,
     "hazards": {
-      "people": "Poison severity: Low",
+      "people": "Yellow flag iris can irritate skin. Poison severity: Low",
       "pets": "Problem for Cats; Problem for Dogs"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -29656,13 +30867,18 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Invasive in parts of Michigan",
+      "warning": "Spreads in wetlands and crowds out native plants.",
       "warningSources": [
+        "https://www.misin.msu.edu/facts/177",
         "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
         "https://misin.msu.edu/facts"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/iris-pseudacorus/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+      "https://www.misin.msu.edu/facts/177",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true
   },
@@ -29727,8 +30943,8 @@
     },
     "toxic": {
       "src": "estimate",
-      "toxic": null,
-      "note": "Problem for Horses; Weedy"
+      "toxic": true,
+      "note": "Problem for Horses; Weedy; Mustard can trigger an allergic reaction."
     },
     "cautions": [
       {
@@ -29738,7 +30954,22 @@
       },
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Brassica juncea",
+        "text": "Midwest list match: Brassica juncea",
+        "src": "estimate"
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "Mustard can trigger an allergic reaction."
+      },
+      {
+        "kind": "toxicity",
+        "src": "estimate",
+        "text": "May harm horses."
+      },
+      {
+        "kind": "spread",
+        "text": "Weedy mustard. Remove seed heads. Michigan limits Indian mustard seeds in seed lots. This is not a planting ban.",
         "src": "estimate"
       }
     ],
@@ -29790,11 +31021,59 @@
       "toxic.toxic": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "Problem for Horses; Weedy",
+        "text": "Mustard can trigger an allergic reaction.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Brassica+juncea",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.people": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Mustard can trigger an allergic reaction.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/user/Plant.aspx?LatinName=Brassica+juncea",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "hazards.pets": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "May harm horses.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
-            "accessed": "2026-12-26"
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Weedy mustard. Remove seed heads. Michigan limits Indian mustard seeds in seed lots. This is not a planting ban.",
+        "citations": [
+          {
+            "url": "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Brassica juncea",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -29825,11 +31104,11 @@
       "window": null
     },
     "hazards": {
-      "people": "Not checked yet",
-      "pets": "Not checked yet"
+      "people": "Mustard can trigger an allergic reaction.",
+      "pets": "May harm horses."
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -29846,14 +31125,22 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Weedy mustard. Remove seed heads",
+      "warning": "Weedy mustard. Remove seed heads. Michigan limits Indian mustard seeds in seed lots. This is not a planting ban.",
       "warningSources": [
+        "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+        "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
         "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
         "https://mipn.org/invasive-plant-list",
         "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/brassica-juncea/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/brassica-juncea/",
+      "https://pfaf.org/user/Plant.aspx?LatinName=Brassica+juncea",
+      "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+      "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -29929,7 +31216,12 @@
     "cautions": [
       {
         "kind": "spread",
-        "text": "Midwest invasive-list or regulatory match outside Michigan. Review scope: Ipomoea spp.",
+        "text": "Midwest list match: Ipomoea spp.",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Keep trailing stems inside the bed. Michigan lists morning glory seeds under seed purity rules, not a ban on planting sweet potato slips.",
         "src": "estimate"
       }
     ],
@@ -29988,6 +31280,32 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Keep trailing stems inside the bed. Michigan lists morning glory seeds under seed purity rules, not a ban on planting sweet potato slips.",
+        "citations": [
+          {
+            "url": "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "invasiveStatus.midwestFlags": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Midwest list match: Ipomoea spp.",
+        "citations": [
+          {
+            "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -30020,7 +31338,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [
         {
@@ -30039,13 +31357,20 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Keep trailing stems inside the bed",
+      "warning": "Keep trailing stems inside the bed. Michigan lists morning glory seeds under seed purity rules, not a ban on planting sweet potato slips.",
       "warningSources": [
+        "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+        "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
         "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/ipomoea-batatas/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+      "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+      "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+      "https://mipn.org/invasive-plant-list"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": true,
     "food": {
@@ -30122,6 +31447,11 @@
       {
         "kind": "toxicity",
         "text": "Contact Dermatitis; Poison severity: Low; Parts flagged: Leaves, Roots",
+        "src": "estimate"
+      },
+      {
+        "kind": "spread",
+        "text": "Remove seed heads. Michigan seed rules list wild radish (Raphanus raphanistrum), not garden radish.",
         "src": "estimate"
       }
     ],
@@ -30200,6 +31530,21 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "invasiveStatus.warning": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Remove seed heads. Michigan seed rules list wild radish (Raphanus raphanistrum), not garden radish.",
+        "citations": [
+          {
+            "url": "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -30234,7 +31579,7 @@
       "pets": "Not checked yet"
     },
     "invasiveStatus": {
-      "checked": "2026-12-26",
+      "checked": "2026-12-31",
       "michigan": "screened",
       "midwestFlags": [],
       "sources": [
@@ -30243,8 +31588,10 @@
         "https://misin.msu.edu/facts",
         "https://mipn.org/invasive-plant-list"
       ],
-      "warning": "Remove seed heads. Wild radish is a weed seed concern",
+      "warning": "Remove seed heads. Michigan seed rules list wild radish (Raphanus raphanistrum), not garden radish.",
       "warningSources": [
+        "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+        "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb",
         "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
         "https://mipn.org/invasive-plant-list",
         "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf"
@@ -30254,7 +31601,9 @@
       "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
       "https://extension.missouri.edu/g6201?p=2",
       "https://canr.msu.edu/resources/garden_planning_calendar",
-      "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden"
+      "https://www.canr.msu.edu/resources/michigan_fresh_fall_vegetable_crops_for_your_garden",
+      "https://www.michigan.gov/mdard/plant-pest/plant-health/seed/seedlicensing/prohibited-and-restricted-noxious-weed-seeds",
+      "https://www.michigan.gov/-/media/Project/Websites/mdard/documents/pesticide-plant-pest/planthealth/michigan_prohibited_and_restricted_weeds.pdf?rev=6aff9911def744848cd1133c765e0ffb"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
