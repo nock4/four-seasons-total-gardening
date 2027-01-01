@@ -157,6 +157,14 @@ it.each([
   if (s.bloom.accentColour) expect(display.has(s.bloom.accentColour)).toBe(true);
   expect(colours(id, 1).has(s.bloom.colour)).toBe(false);
 });
+it('keeps showy goldenrod gold only during its bloom window', () => {
+  const s = by('showy-goldenrod');
+  for (const month of [7, ...s.bloom.months, 11]) {
+    const palette = colours(s.id, month);
+    expect(palette.has('#edb82b')).toBe(s.bloom.months.includes(month));
+    if (s.bloom.months.includes(month)) expect(palette).not.toContain('#705032');
+  }
+});
 it('keeps late bloom but dries leaves, then follows the January snapshot', () => {
   expect(colours('smooth-aster', 9)).not.toEqual(colours('smooth-aster', 10));
   expect(colours('wild-bergamot', 10)).toContain('#705032');
