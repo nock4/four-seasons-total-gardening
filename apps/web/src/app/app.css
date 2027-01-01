@@ -2042,7 +2042,7 @@ button:disabled {
 }
 .infocard .title-row .close {
   flex: none;
-  margin: -6px -8px 0 0;
+  margin: -6px 0 0;
 }
 .linkish {
   background: none;
@@ -2662,7 +2662,8 @@ a.btn:hover {
 @media (max-width: 820px) {
   /* the AI steps need more room than the other panels */
   .sheet-open.panel-ai .side {
-    max-height: 66vh;
+    /* Leave room for Fit, Grid and Zones below the month picker. */
+    max-height: clamp(42dvh, 100dvh - 350px, 66dvh);
   }
 }
 .ai-picture {
@@ -2688,8 +2689,9 @@ a.btn:hover {
   .ai-delta .ai-dd {
     display: none;
   }
-  .ai-preview .ai-delta {
-    table-layout: fixed;
+  .ai-preview .ai-delta .ai-cost td:not(.ai-dd) {
+    white-space: nowrap;
+    font-size: clamp(12px, 4.2cqi, 14px);
   }
   .ai-preview .ai-delta :is(td, th) {
     white-space: normal;
