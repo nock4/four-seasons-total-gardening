@@ -514,13 +514,14 @@ export function specimen(
   else if (s.id === 'prairie-dropseed') {
     // One fountain for the viewer and the yard atlas. Outer blades bend back to
     // grade; the progressively shorter inner arcs close the centre of the tuft.
+    const breeze = new V(0.068 * w, 0, -0.047 * w);
     const grass = habits['prairie-dropseed'];
     const fall = month === 10 || month === 11;
     const winter = state.standing && !fall && !state.inBloom;
-    const n = Math.round(grass.blades * Math.sqrt(shoots) * (winter ? 0.76 : 1.18));
+    const n = Math.round(grass.blades * Math.sqrt(shoots) * (winter ? 1.04 : 1.18));
     // Mix in linear RGB, not HSL offsets on a saturated orange swatch.
     const [shadow, light] = winter
-      ? ['#a76a42', '#e7c59b']
+      ? ['#986f45', '#d3bf91']
       : fall
         ? ['#863e22', '#f5bc55']
         : ['#285640', '#789955'];
@@ -528,20 +529,29 @@ export function specimen(
     for (let i = 0; i < n; i++) {
       const f = Math.sqrt((i + 0.5) / n),
         a = i * 2.4 + rand(-0.15, 0.15);
-      const reach = w * 0.5 * f ** 0.25,
-        peak = h * grass.foliageHeight * rand(0.53, 1) * (1 - 0.19 * f ** 3) * (winter ? 0.82 : 1);
-      const arc = Math.min(2, 1 + grass.arch * f * rand(0.55, 1.33)),
-        width = grass.bladeWidth * rand(0.45, 0.89);
-      // Cross the axis at different heights rather than parting down the middle.
-      const root = rand(-0.35, 0.42),
+      // Low outer leaves carry the skirt to its full width before dipping.
+      // Shorter, upright leaves grow across the crown from offset tillers.
+      const low = i % 4 === 0;
+      const reach = w * 0.5 * (low ? rand(0.89, 1) : f ** 0.52),
+        peak =
+          h * grass.foliageHeight * (low ? rand(0.28, 0.57) : rand(0.62, 1)) * (winter ? 0.84 : 1);
+      const arc = low ? rand(1.83, 2) : Math.min(2, 1 + grass.arch * f * rand(0.45, 1.15)),
+        width = grass.bladeWidth * rand(0.48, 0.91);
+      const base = radial(origin, rand(0, tau), w * rand(0.035, 0.19)),
         curl = rand(-0.46, 0.46);
       const point = (t: number) =>
         radial(
           origin,
           a + curl * t,
-          reach * (root + (1 - root) * t ** 0.86),
+          reach * t ** (low ? 0.65 : 1.14),
           peak * (1 - (1 - arc * t) ** 2),
-        );
+        )
+          .addScaledVector(base, 1 - t)
+          .addScaledVector(
+            // A common sweep carries the upper blades across the centre line.
+            breeze,
+            Math.sin(Math.PI * t),
+          );
       const tint = new T.Color(shadow).lerp(new T.Color(light), rand(0, 1));
       for (let j = 0; j < 9; j++) {
         const t = j / 9,
@@ -566,7 +576,7 @@ export function specimen(
       const culms = countFor(winter ? 4 : fall ? 8 : 12);
       for (let i = 0; i < culms; i++) {
         const a = i * 2.4 + rand(-0.24, 0.24),
-          rise = h * (i === 0 ? 1 : rand(0.71, 0.99)) * (winter ? 0.8 : 1),
+          rise = h * (i === 0 ? 1 : rand(0.57, 0.94)) * (winter ? 0.8 : 1),
           reach = w * (i === 0 ? 0.19 : rand(0.36, 0.5)),
           bow = rand(0.49, 0.93);
         const at = (t: number) =>
