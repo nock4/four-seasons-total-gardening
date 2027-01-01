@@ -100,6 +100,27 @@ it('uses round clusters at distance and centimetre-scale heads on stalks', () =>
   }
 });
 
+it('keeps one pendant serviceberry cluster per sampled twig across viewing distances', () => {
+  for (const month of [6, 7]) {
+    const group = new T.Group();
+    const tips = [new T.Vector3(0.3, 1, 0), new T.Vector3(-0.2, 0.8, 0.1)];
+    dressCrown(group, by('serviceberry'), month, 2, 'mature', tips);
+    const lod = group.children[0] as T.LOD;
+    const near = lod.getObjectForDistance(1) as T.InstancedMesh;
+    const far = lod.getObjectForDistance(8) as T.InstancedMesh;
+    expect(near.name).toBe('serviceberry:fruit');
+    expect(far).not.toBe(near);
+    expect(far.instanceMatrix.array).toEqual(near.instanceMatrix.array);
+    expect(near.count).toBe(tips.length);
+    tips.forEach((tip, i) => {
+      const m = new T.Matrix4();
+      near.getMatrixAt(i, m);
+      expect(new T.Vector3().setFromMatrixPosition(m).distanceTo(tip)).toBeLessThan(1e-6);
+      expect(new T.Vector3(0, 1, 0).applyMatrix4(m).y).toBeLessThan(tip.y);
+    });
+  }
+});
+
 it('keeps smoke separate from proxy fruit, first-year foliage and fall colour', () => {
   const tree = (m: number) => display('cotinus-coggygria', m);
   for (const month of [6, 7, 8]) expect(tree(month).getObjectByName('smoke')).toBeDefined();

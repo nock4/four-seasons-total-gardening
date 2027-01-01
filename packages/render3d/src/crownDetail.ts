@@ -54,6 +54,7 @@ export function dressCrown(
   const tips = new Map<number, T.Vector3>();
   const point = new T.Vector3();
   const compact = !!branchEnds;
+  const pomes = s.id === 'serviceberry' && fruit && !flower;
   const dense = s.id === 'winterberry' || s.id === 'serviceberry';
   const featured = cotinus || globe || s.id === 'serviceberry' || (s.id === 'winterberry' && fruit);
   const sectors =
@@ -66,14 +67,18 @@ export function dressCrown(
           : featured
             ? globe
               ? 30
-              : 122
+              : pomes
+                ? 74
+                : 122
             : dense
               ? 76
               : 44;
   const tiers = globe
     ? 13
     : featured && age === 'mature'
-      ? 32
+      ? pomes
+        ? 24
+        : 32
       : dense && age === 'mature'
         ? 18
         : 10;
@@ -139,7 +144,13 @@ export function dressCrown(
     const kind = flower ? 'raceme' : 'pomes';
     const shoot = sprays(group, tips, kind, pigment, month, height);
     shoot.name = `${s.id}:${flower ? 'blossom' : 'fruit'}`;
-    group.add(shoot);
+    if (flower) group.add(shoot);
+    else {
+      const lod = new T.LOD();
+      lod.addLevel(shoot, 0);
+      lod.addLevel(sprays(group, tips, 'bunches', pigment, month, height), 3.2, 0.1);
+      group.add(lod);
+    }
     return;
   }
   const large = fruit && ['pawpaw', 'american-plum'].includes(s.id);
@@ -200,9 +211,9 @@ function buttonHeads(group: T.Group, tips: Map<number, T.Vector3>, seed: boolean
     .toNonIndexed();
   const head = new T.IcosahedronGeometry(0.0175, 1).translate(0, 0.125, 0);
   for (const part of [stem, head]) {
-    const color = new T.Color(part === stem ? '#737243' : seed ? '#c36339' : '#fffef0');
+    const color = new T.Color(part === stem ? '#737243' : seed ? '#98523f' : '#fffef0');
     const count = part.getAttribute('position').count;
-    if (part === head) color.multiplyScalar(1.55);
+    if (part === head && !seed) color.multiplyScalar(1.55);
     const colours = new T.BufferAttribute(new Float32Array(count * 3), 3);
     for (let i = 0; i < count; i++) colours.setXYZ(i, color.r, color.g, color.b);
     part.setAttribute('color', colours);
