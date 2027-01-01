@@ -43,7 +43,7 @@ test('plant card shows a credited photo; tap shows the second', async ({ page })
   const img = fig.locator('img');
   await expect(img).toHaveAttribute('alt', 'Wild bergamot (Monarda fistulosa)');
   await expect(img).toHaveAttribute('loading', 'lazy');
-  await expect(img).toHaveAttribute('src', './photos/wild-bergamot/1.webp');
+  await expect(img).toHaveAttribute('src', './photos/season-wild-bergamot/6.webp');
   await expect
     .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
@@ -62,14 +62,15 @@ test('plant card shows a credited photo; tap shows the second', async ({ page })
   await page.waitForTimeout(150);
   await shot(page, 'card-photo');
 
-  // tap toggles to the second photo and back
-  await fig.getByRole('button').click();
-  await expect(img).toHaveAttribute('src', './photos/wild-bergamot/2.webp');
+  const initial = await credit.getAttribute('href');
+  await fig.getByRole('button', { name: 'Flowers' }).click();
+  await expect(img).toHaveAttribute('src', './photos/season-wild-bergamot/3.webp');
+  await expect(credit).not.toHaveAttribute('href', initial!);
   await expect
     .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
-  await fig.getByRole('button').click();
-  await expect(img).toHaveAttribute('src', './photos/wild-bergamot/1.webp');
+  await img.click();
+  await expect(img).toHaveAttribute('src', './photos/season-wild-bergamot/5.webp');
 
   // another plant's card starts on its own first photo
   await page.getByRole('button', { name: 'Close plant info' }).click();
@@ -77,7 +78,7 @@ test('plant card shows a credited photo; tap shows the second', async ({ page })
   await page.getByRole('button', { name: 'Info about Wild ginger' }).click();
   await expect(page.getByRole('dialog').getByTestId('card-photo').locator('img')).toHaveAttribute(
     'src',
-    './photos/wild-ginger/1.webp',
+    './photos/season-wild-ginger/3.webp',
   );
   await page.getByRole('button', { name: 'Close plant info' }).click();
   expect(w.errors).toEqual([]);

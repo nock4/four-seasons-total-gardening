@@ -149,6 +149,7 @@ test('editor and plant card have no serious or critical axe violations', async (
   await expect(page.getByTestId('card-photo')).toBeVisible();
   const card = page.getByRole('dialog', { name: 'Wild bergamot' });
   await expect(card.getByText(/Toxicity not checked yet/)).toBeVisible();
+  await card.getByRole('button', { name: 'Flowers', exact: true }).click();
   await expect(card.getByText(/Kevin Ellis, CC BY 4.0/)).toBeVisible();
   await expect(card.getByText(/Some values are estimates/)).toBeVisible();
   await expect(card).not.toContainText(/not (known to be )?toxic/i);

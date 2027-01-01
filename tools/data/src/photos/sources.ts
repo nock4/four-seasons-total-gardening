@@ -91,7 +91,14 @@ interface InatPhoto {
   url: string;
   original_dimensions?: { width: number; height: number } | null;
 }
-interface InatObs {
+export interface InatObs {
+  quality_grade?: string;
+  observed_on?: string;
+  annotations?: {
+    controlled_attribute_id: number;
+    controlled_value_id: number;
+    vote_score?: number;
+  }[];
   id: number;
   taxon?: { name: string };
   user?: { login: string; name?: string | null };
@@ -115,7 +122,7 @@ export function usableSize(w: number, h: number): boolean {
   return Math.min(w, h) >= 480 && r >= 0.55 && r <= 2.1;
 }
 
-function inatCandidates(
+export function inatCandidates(
   results: InatObs[],
   accepted: string[],
   phenology: string,
