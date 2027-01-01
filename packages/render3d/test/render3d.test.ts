@@ -411,11 +411,45 @@ describe('3D layer (pass 1C)', () => {
       age: 'mature',
       season: 'summer',
     });
-    const clumps = group.getObjectByName('bunch:prairie-dropseed') as THREE.InstancedMesh;
+    const clumps = group.getObjectByName('carpet:prairie-dropseed') as THREE.InstancedMesh;
     expect(clumps.count).toBeGreaterThan(20);
-    expect(clumps.userData.pick.itemId).toBe('nocare.floor.1');
+    expect(clumps.userData.picks[0].itemId).toBe('nocare.floor.1');
     clumps.computeBoundingBox();
     expect(clumps.boundingBox!.max.y).toBeGreaterThan(0.4);
+  });
+  it('keeps the full dropseed drift in one batch and respects August inside summer', () => {
+    const p = structuredClone(demo) as unknown as Project;
+    p.planting.matrix = [];
+    p.planting.drifts = [
+      {
+        id: 'fountain',
+        speciesId: 'prairie-dropseed',
+        count: 40,
+        polygon: [
+          [6, 10],
+          [10, 10],
+          [10, 14],
+          [6, 14],
+        ],
+      },
+    ];
+    const top = (month: number) => {
+      const { group } = buildYard(p, species, objects, {
+        createPlant: stub,
+        quality: QUALITY.low,
+        age: 'mature',
+        season: 'summer',
+        month,
+      });
+      const crowns = group.getObjectByName('carpet:prairie-dropseed') as THREE.InstancedMesh;
+      expect(crowns.userData.picks.filter((x: PickInfo) => x.itemId === 'fountain')).toHaveLength(
+        40,
+      );
+      expect(group.getObjectByName('plant:prairie-dropseed:detail')).toBeUndefined();
+      return crowns.geometry.boundingBox!.max.y;
+    };
+    expect(top(6)).toBeCloseTo(0.503, 2);
+    expect(top(8)).toBeCloseTo(0.914, 2);
   });
   it.each(['spring', 'summer'] as const)(
     'uses regional bloom months for no-care accents in %s',

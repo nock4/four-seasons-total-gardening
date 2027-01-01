@@ -33,7 +33,12 @@ it('separates early flowers from leaf-out', () => {
   expect(monthLook(by('red-maple'), 10).leaf).toBe(colours.red);
   expect(monthLook(by('red-maple'), 11).bare).toBe(true);
   expect(monthLook(by('little-bluestem'), 11).tint).toBe(colours['reddish bronze']);
-  expect(monthLook(by('prairie-dropseed'), 11).tint).toBe(colours.copper);
+  const grass = by('prairie-dropseed');
+  expect(grass.soil.textures).toContain('clay');
+  expect(monthLook(grass, 6).tint).toBe(grass.render.summerColour);
+  for (const m of [10, 11]) expect(monthLook(grass, m).tint).toBe(colours['deep orange']);
+  for (const m of [12, 1, 2, 3])
+    expect(monthLook(grass, m).tint).toBe(grass.appearance.winterColour);
   expect(monthLook(by('little-bluestem'), 3)).toMatchObject({
     litter: false,
     standing: true,

@@ -3157,7 +3157,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -3179,7 +3180,7 @@
       "src": "fstg-kit"
     },
     "appearance": {
-      "winterColour": "#c9b27c",
+      "winterColour": "#bc875d",
       "src": "fstg-kit",
       "winterInterest": "standing stems and seed heads"
     },
@@ -3224,7 +3225,7 @@
       "treegenPreset": "Prairie Dropseed",
       "presetScientificName": "Sporobolus heterolepis",
       "proxy": false,
-      "summerColour": "#e5d995"
+      "summerColour": "#699438"
     },
     "seasons": [
       {
@@ -3269,6 +3270,29 @@
         "reviewedAt": "2026-12-22T15:03:30.004Z",
         "auto": true,
         "mapped": "pink-brown → #b38478 (display swatch)"
+      },
+      "soil.textures": {
+        "src": "fstg-dropseed-2026-12",
+        "claimId": "2d14e9e92bd30f49",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-01T03:33:01.535Z",
+        "auto": true
+      },
+      "render.summerColour": {
+        "src": "fstg-dropseed-2026-12",
+        "claimId": "1402fd939fc1d59f",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-01T03:33:01.535Z",
+        "auto": true,
+        "mapped": "medium green display swatch"
+      },
+      "appearance.winterColour": {
+        "src": "fstg-dropseed-2026-12",
+        "claimId": "fd27c09f8712192b",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-01T03:33:01.535Z",
+        "auto": true,
+        "mapped": "light copper display swatch"
       }
     }
   },

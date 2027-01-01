@@ -1,0 +1,113 @@
+{
+  "schema": "fstg.data-loop.proposals",
+  "version": 1,
+  "runId": "2026-12-31-dropseed",
+  "date": "2026-12-31",
+  "pack": "us-mi-se",
+  "note": "Dropseed clay tolerance and seasonal swatches. See dropseed-review.md.",
+  "counts": {
+    "taxa": 1,
+    "claims": 3,
+    "estimateToSourced": 1,
+    "estimateToUnknown": 0,
+    "unknownToSourced": 1,
+    "kitToSourced": 2,
+    "held": 0,
+    "conflicts": 0,
+    "rightsHolds": 0,
+    "verifierDisagreements": 0
+  },
+  "byTrait": {
+    "soil.textures": {
+      "proposed": 1,
+      "held": 0
+    },
+    "render.summerColour": {
+      "proposed": 1,
+      "held": 0
+    },
+    "appearance.winterColour": {
+      "proposed": 1,
+      "held": 0
+    }
+  },
+  "items": [
+    {
+      "speciesId": "prairie-dropseed",
+      "taxon": "Sporobolus heterolepis",
+      "field": "soil.textures",
+      "change": "estimate->sourced",
+      "checkedAgainst": null,
+      "to": {
+        "value": "clay",
+        "provenance": "sourced"
+      },
+      "found": "clay",
+      "claimId": "2d14e9e92bd30f49",
+      "source": "fstg-dropseed-2026-12",
+      "recordId": "dropseed-review.md",
+      "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+      "holdReasons": [],
+      "from": {
+        "value": ["sand", "loam"],
+        "provenance": "estimate"
+      }
+    },
+    {
+      "speciesId": "prairie-dropseed",
+      "taxon": "Sporobolus heterolepis",
+      "field": "render.summerColour",
+      "change": "kit->sourced",
+      "checkedAgainst": null,
+      "to": {
+        "value": "medium green",
+        "provenance": "sourced"
+      },
+      "found": "medium green",
+      "claimId": "1402fd939fc1d59f",
+      "source": "fstg-dropseed-2026-12",
+      "recordId": "dropseed-review.md",
+      "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+      "holdReasons": [],
+      "from": {
+        "value": "#e5d995",
+        "provenance": "fstg-kit"
+      }
+    },
+    {
+      "speciesId": "prairie-dropseed",
+      "taxon": "Sporobolus heterolepis",
+      "field": "appearance.winterColour",
+      "change": "kit->sourced",
+      "checkedAgainst": null,
+      "to": {
+        "value": "light copper",
+        "provenance": "sourced"
+      },
+      "found": "light copper",
+      "claimId": "fd27c09f8712192b",
+      "source": "fstg-dropseed-2026-12",
+      "recordId": "dropseed-review.md",
+      "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+      "holdReasons": [],
+      "from": {
+        "value": "#c9b27c",
+        "provenance": "fstg-kit"
+      }
+    }
+  ],
+  "rightsHolds": [],
+  "sourceFailures": [],
+  "rollback": {
+    "sidecarsWritten": [
+      "regions/us-mi-se/evidence/red-maple.json",
+      "regions/us-mi-se/evidence/ninebark.json",
+      "regions/us-mi-se/evidence/wild-columbine.json",
+      "regions/us-mi-se/evidence/prairie-dropseed.json",
+      "regions/us-mi-se/evidence/little-bluestem.json",
+      "regions/us-mi-se/evidence/fox-sedge.json",
+      "regions/us-mi-se/evidence/pennsylvania-sedge.json"
+    ],
+    "manifest": "~/.cache/fstg-data/runs/2026-12-22-form/manifest.json"
+  }
+}

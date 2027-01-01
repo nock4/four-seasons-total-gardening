@@ -130,7 +130,9 @@ export function monthLook(s: Species, month: number) {
   // Flattened spring litter is a ground material, not the standing winter plant.
   const litter = !woody && (bare || ((winter || dormant) && !leaf && !standing && !inBloom));
   const material =
-    (litter || retained) && month === 3 ? foliage.colours.tan : s.appearance.winterColour;
+    (litter || retained) && month === 3 && s.id !== 'prairie-dropseed'
+      ? foliage.colours.tan
+      : s.appearance.winterColour;
   const tint = leaf ?? (standing || bare || dormant ? material : unknown);
   return {
     litter,

@@ -251,6 +251,19 @@ datasets:
     status: use
     exclude: third-party text, images and datasets; only our compiled facts
     credit: Four Seasons Total Gardening plant form review (2026-12-22), individual references in evidence.
+  - id: fstg-dropseed-2026-12
+    title: FSTG prairie dropseed review
+    publisher: Four Seasons Total Gardening contributors
+    version: 2026-12-31
+    access: archive
+    url: https://github.com/nock4/four-seasons-total-gardening/blob/main/regions/us-mi-se/evidence/dropseed-review.md
+    license: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+    fields: [soil.textures, appearance.winterColour, render.summerColour]
+    geography: Southeast Michigan garden use
+    status: use
+    exclude: third-party text, images and datasets; only our compiled facts
+    credit: FSTG prairie dropseed review (2026-12-31), individual references in evidence.
   # Plant photos (images only; never used for trait values).
   - id: inaturalist-photos
     title: iNaturalist observation photos (research grade, CC0 / CC BY only)

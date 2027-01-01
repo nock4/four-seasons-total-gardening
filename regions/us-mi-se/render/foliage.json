@@ -15,7 +15,9 @@
     "yellow": "#d6aa3a",
     "purple": "#824765",
     "tan": "#bf9f70",
-    "straw brown": "#b09660"
+    "straw brown": "#b09660",
+    "medium green": "#699438",
+    "deep orange": "#b35d29"
   },
   "plants": {
     "american-elderberry": {
@@ -640,14 +642,18 @@
       "basis": "Leaf photograph"
     },
     "prairie-dropseed": {
-      "sources": ["https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/"],
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+        "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f680",
+        "https://www.illinoiswildflowers.info/grasses/plants/pr_dropseed.htm"
+      ],
       "estimate": true,
       "habit": "seasonal",
-      "green": "green",
+      "green": "medium green",
       "greenMonths": [5, 6, 7, 8, 9],
       "fall": {
-        "10": "orange",
-        "11": "copper"
+        "10": "deep orange",
+        "11": "deep orange"
       },
       "dormant": 12
     },

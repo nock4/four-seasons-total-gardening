@@ -251,6 +251,159 @@
         "note": "applied to species.json water.wetlandIndicator",
         "auto": true
       }
+    },
+    {
+      "claimId": "2d14e9e92bd30f49",
+      "taxon": "Sporobolus heterolepis",
+      "conceptId": "wcvp:444230",
+      "field": "soil.textures",
+      "source": "fstg-dropseed-2026-12",
+      "sourceTitle": "FSTG prairie dropseed review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+      "recordId": "dropseed-review.md",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "790a862389bab0d035a6bcdf011db5da2a2ee41b9b54f2002f305f31a286d45a",
+      "quotedValue": "clay",
+      "normalizedValue": "clay",
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Add clay without changing drainage or moisture requirements.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Project synthesis",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "clay",
+        "valueB": "clay"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f680",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2027-01-01T03:33:01.535Z",
+        "decision": "approved",
+        "note": "applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "1402fd939fc1d59f",
+      "taxon": "Sporobolus heterolepis",
+      "conceptId": "wcvp:444230",
+      "field": "render.summerColour",
+      "source": "fstg-dropseed-2026-12",
+      "sourceTitle": "FSTG prairie dropseed review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+      "recordId": "dropseed-review.md",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "790a862389bab0d035a6bcdf011db5da2a2ee41b9b54f2002f305f31a286d45a",
+      "quotedValue": "medium green",
+      "normalizedValue": "medium green",
+      "unit": null,
+      "scope": "render.summerColour",
+      "method": "Medium green leaves, not flowers.",
+      "packValue": "#e5d995",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Project synthesis",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "medium green",
+        "valueB": "medium green"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f680",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2027-01-01T03:33:01.535Z",
+        "decision": "approved",
+        "note": "applied to species.json render.summerColour; medium green display swatch",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "fd27c09f8712192b",
+      "taxon": "Sporobolus heterolepis",
+      "conceptId": "wcvp:444230",
+      "field": "appearance.winterColour",
+      "source": "fstg-dropseed-2026-12",
+      "sourceTitle": "FSTG prairie dropseed review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+      "recordId": "dropseed-review.md",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "790a862389bab0d035a6bcdf011db5da2a2ee41b9b54f2002f305f31a286d45a",
+      "quotedValue": "light copper",
+      "normalizedValue": "light copper",
+      "unit": null,
+      "scope": "appearance.winterColour",
+      "method": "Copper after the orange phase.",
+      "packValue": "#c9b27c",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Project synthesis",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "light copper",
+        "valueB": "light copper"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/sporobolus-heterolepis/",
+          "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f680",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+        "at": "2027-01-01T03:33:01.535Z",
+        "decision": "approved",
+        "note": "applied to species.json appearance.winterColour; light copper display swatch",
+        "auto": true
+      }
     }
   ],
   "history": [

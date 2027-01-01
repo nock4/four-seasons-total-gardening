@@ -1,0 +1,41 @@
+{
+  "schema": "fstg.data-loop.apply-log",
+  "version": 1,
+  "file": "regions/us-mi-se/data-loop/proposals/2026-12-31-dropseed.json",
+  "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+  "auto": true,
+  "at": "2027-01-01T03:33:01.535Z",
+  "counts": { "applied": 3, "alreadyApplied": 0, "skipped": 0 },
+  "outcomes": [
+    {
+      "kind": "trait",
+      "speciesId": "prairie-dropseed",
+      "field": "soil.textures",
+      "claimId": "2d14e9e92bd30f49",
+      "result": "applied",
+      "reason": "soil.textures",
+      "before": ["sand", "loam"],
+      "after": ["sand", "loam", "clay"]
+    },
+    {
+      "kind": "trait",
+      "speciesId": "prairie-dropseed",
+      "field": "render.summerColour",
+      "claimId": "1402fd939fc1d59f",
+      "result": "applied",
+      "reason": "render.summerColour",
+      "before": "#e5d995",
+      "after": "#699438"
+    },
+    {
+      "kind": "trait",
+      "speciesId": "prairie-dropseed",
+      "field": "appearance.winterColour",
+      "claimId": "fd27c09f8712192b",
+      "result": "applied",
+      "reason": "appearance.winterColour",
+      "before": "#c9b27c",
+      "after": "#bc875d"
+    }
+  ]
+}

@@ -4,6 +4,18 @@
   "note": "Code is MIT. These data notices are separate. Each claim in the sidecars carries its own record URL, licence and access date.",
   "datasets": [
     {
+      "id": "fstg-dropseed-2026-12",
+      "title": "FSTG prairie dropseed review",
+      "credit": "FSTG prairie dropseed review (2026-12-31), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/blob/main/regions/us-mi-se/evidence/dropseed-review.md",
+      "releases": ["2026-12-31"],
+      "accessed": ["2026-12-31"],
+      "claims": 3,
+      "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
+    },
+    {
       "id": "fstg-garden-dossier-2026-12",
       "title": "FSTG garden dossiers, December 2026 (project-authored research with citations)",
       "credit": "Four Seasons Total Gardening garden dossiers (2026-12), each fact citing its own sources.",
