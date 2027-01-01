@@ -23,7 +23,11 @@ it('checks seedling file hashes, size limits and image licences against the pack
 it('checks seasonal files, licence, dates, stages and pack membership', () => {
   const ids = [...species, ...cultivated].map((s) => s.id);
   expect(validatePhotoCredits(seasons, PHOTOS, ids, loadRights(), true)).toEqual([]);
-  expect(seasons.photos['cotinus-coggygria'].length).toBeGreaterThan(0);
+  const smoke = seasons.photos['cotinus-coggygria'].find((p) => p.stage === 'fall')!;
+  expect(smoke.month).toBe(10);
+  const query = new URL(smoke.queryUrl).searchParams;
+  expect(query.get('term_id')).toBe('36');
+  expect(query.get('term_value_id')).toBe('39');
   for (const p of Object.values(seasons.photos).flat()) {
     expect(p.dataset).toBe('inaturalist-photos');
     expect(new URL(p.queryUrl).searchParams.get('quality_grade')).toBe('research');

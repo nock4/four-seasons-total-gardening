@@ -299,7 +299,8 @@
 .plant-scroll {
   overscroll-behavior: contain;
   overflow: auto;
-  padding: 0 4px;
+  padding: 0 4px calc(24px + env(safe-area-inset-bottom));
+  scroll-padding-bottom: 24px;
 }
 .infocard .src-note,
 .infocard .card-photo figcaption,
@@ -628,7 +629,6 @@
   padding: 8px;
 }
 .infocard.packet {
-  scroll-padding-bottom: 76px;
   padding-bottom: 0;
 }
 .plate-tag {
@@ -639,9 +639,7 @@
 .infocard .gw-own {
   font: 500 12px var(--sans);
 }
-.infocard .traits {
-  padding-bottom: 76px;
-}
+
 .field-guide .src.partly {
   white-space: normal;
 }

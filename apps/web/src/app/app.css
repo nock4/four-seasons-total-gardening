@@ -1097,6 +1097,8 @@ input[type='radio'] {
   color: var(--ink-2);
 }
 .bloom-strip span.on {
+  /* Pale flower colours can disappear against the paper. Mark timing separately. */
+  background: var(--ink);
   color: #fff;
   font-weight: 700;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
