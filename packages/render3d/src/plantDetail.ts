@@ -40,7 +40,11 @@ export function cutout(model: T.Mesh) {
     ctx.lineWidth = !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
     if (fountain) ctx.lineWidth = 0.065;
     for (const k of order) {
-      if (fountain) ctx.globalAlpha = g.getAttribute('thin').getX(k) ? 1 : 0.37;
+      if (fountain) {
+        const leaf = g.getAttribute('thin').getX(k);
+        if (i === 2 && !leaf) continue;
+        ctx.globalAlpha = leaf ? 1 : 0.37;
+      }
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
       ctx.beginPath();
       for (let j = k; j < k + 3; j++)
@@ -53,6 +57,17 @@ export function cutout(model: T.Mesh) {
       ctx.stroke();
     }
     ctx.restore();
+    // Drape the leaf-only overhead view down to the tips. Unlike a flat
+    // shelf this also fills between the upright fans across a bed.
+    if (fountain && i === 2) {
+      for (const k of [0, 1, 4, 1, 3, 4, 3, 2, 4, 2, 0, 4]) {
+        const u = k === 4 ? 0.5 : k % 2,
+          v = k === 4 ? 0.5 : k >> 1;
+        planes.push((u - 0.5) * dx * 1.16, dx * (k === 4 ? 0.39 : 0.035), (v - 0.5) * dy * 1.16);
+        uv.push((i + u) / 3, v);
+      }
+      continue;
+    }
     for (const k of [0, 1, 2, 2, 1, 3]) {
       const u = k % 2,
         v = k >> 1,
@@ -109,6 +124,16 @@ export function cutout(model: T.Mesh) {
         `diffuseColor.a *= smoothstep(0.06, 0.42, abs(dot(normalize(vNormal), normalize(vViewPosition))));
        #include <alphatest_fragment>`,
       );
+    if (fountain) {
+      // Light the blade mass, not each intersecting rectangle. Retain the
+      // real face direction above for the edge-on coverage test.
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <normal_fragment_begin>',
+        `#include <normal_fragment_begin>
+         normal = normalize(mix(normal, viewMatrix[1].xyz, 0.78));`,
+      );
+      return;
+    }
     shader.vertexShader =
       'varying float planCard;\n' +
       shader.vertexShader.replace(
