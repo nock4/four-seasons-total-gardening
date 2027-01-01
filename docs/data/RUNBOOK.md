@@ -300,6 +300,15 @@ For `bloom.colour` and optional `bloom.accentColour`, propose a **name**, never 
 | yellow-orange       | yellow-orange   | `#f2a516` |
 | brown               | brown           | `#503421` |
 | white               | white           | `#f4efe6` |
+| cream-white         | cream-white     | `#ece6cf` |
+| green-white         | green-white     | `#dce6c8` |
+| green-yellow        | green-yellow    | `#d4d668` |
+| brown-purple        | brown-purple    | `#704356` |
+| dusty-pink          | dusty-pink      | `#cd91a6` |
+| pale-green          | pale-green      | `#a9bd85` |
+| green               | green           | `#78964d` |
+| blue-green          | blue-green      | `#6a9582` |
+| red-purple          | red-purple      | `#8c4064` |
 | red                 | red             | `#b8322a` |
 | pink-white          | pink-white      | `#f1dcdc` |
 | yellow              | yellow          | `#e8c547` |

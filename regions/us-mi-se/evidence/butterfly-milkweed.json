@@ -319,6 +319,194 @@
         "note": "Applied to species.json toxic.toxic",
         "auto": true
       }
+    },
+    {
+      "claimId": "9ef6fd37ba731e20",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+      "recordId": "butterfly-milkweed.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d6fe2d23b55d68534f0eaccc0e55f1332a6ab8c41d1c64dac2450ad1af0ca807",
+      "quotedValue": "Also grows in clay. Use well-drained soil.",
+      "normalizedValue": ["sand", "loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["sand", "loam", "clay"],
+        "valueB": ["sand", "loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e652f45ced1a64cf",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+      "recordId": "butterfly-milkweed.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "ef5bfbfa41246217f412b924776b59a2f69c4dedc9401307483691cc4d54e206",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["full", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["full"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["full", "part"],
+        "valueB": ["full", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e3ff64114b273813",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "light.minSunHours",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+      "recordId": "butterfly-milkweed.light.minSunHours",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "ef5bfbfa41246217f412b924776b59a2f69c4dedc9401307483691cc4d54e206",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": 2,
+      "unit": null,
+      "scope": "light.minSunHours",
+      "method": "Project summary of the cited record.",
+      "packValue": 6,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 2,
+        "valueB": 2
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.minSunHours",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "29820ce36b1b0bee",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "soil.salt",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+      "recordId": "butterfly-milkweed.soil.salt",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "6d357bca971847169427d9de7ac93195791d6f5bc864d60a6982132ee5b759cd",
+      "quotedValue": "Moderate salt tolerance.",
+      "normalizedValue": "medium",
+      "unit": null,
+      "scope": "soil.salt",
+      "method": "Project summary of the cited record.",
+      "packValue": "low",
+      "packProvenance": "reviewed",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "medium",
+        "valueB": "medium"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.salt",
+        "auto": true
+      }
     }
   ],
   "history": [

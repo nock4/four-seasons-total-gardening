@@ -1255,6 +1255,100 @@
         "note": "Applied to species.json bloom.accentColour",
         "auto": true
       }
+    },
+    {
+      "claimId": "e7dd2c8c018ebfc9",
+      "taxon": "Rudbeckia hirta",
+      "conceptId": "wcvp:3123624",
+      "field": "wildlife.hostPlant",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+      "recordId": "blackeyed-susan.wildlife.hostPlant",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "11305f1ab5b9c1069dceac5c1c9ddbd33184c39188c33f0a937ba2d47631a7a2",
+      "quotedValue": "Feeds silvery checkerspot and wavy-lined emerald caterpillars.",
+      "normalizedValue": true,
+      "unit": null,
+      "scope": "wildlife.hostPlant",
+      "method": "Project summary of the cited record.",
+      "packValue": false,
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": true,
+        "valueB": true
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json wildlife.hostPlant",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "df3dea0962b5a927",
+      "taxon": "Rudbeckia hirta",
+      "conceptId": "wcvp:3123624",
+      "field": "deer.resistance",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+      "recordId": "blackeyed-susan.deer.resistance",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "20fe002e64a98dd98690faa7a38fe829ed8d78733825d8cbb6774937da5e76e4",
+      "quotedValue": "Moderate deer resistance.",
+      "normalizedValue": "medium",
+      "unit": null,
+      "scope": "deer.resistance",
+      "method": "Project summary of the cited record.",
+      "packValue": "high",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "medium",
+        "valueB": "medium"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json deer.resistance",
+        "auto": true
+      }
     }
   ],
   "history": [

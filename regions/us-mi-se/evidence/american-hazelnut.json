@@ -19,7 +19,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "e0fae0cf66d63362d05e0e1219dc51e0f58f75e5cbd39b28362e70c33eeddfaf",
-      "quotedValue": { "min": 5, "max": 7 },
+      "quotedValue": {
+        "min": 5,
+        "max": 7
+      },
       "normalizedValue": [5, 7],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -101,14 +104,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "e0fae0cf66d63362d05e0e1219dc51e0f58f75e5cbd39b28362e70c33eeddfaf",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -183,7 +194,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -195,8 +209,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -207,6 +227,53 @@
         "at": "2026-12-17T12:59:43.508Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "82d510750f17cb66",
+      "taxon": "Corylus americana",
+      "conceptId": "wcvp:47831",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/corylus-americana/",
+      "recordId": "american-hazelnut.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "4c5630e85998bfba62fccc9e276bcdd79f9044383812a2a2197ba06c08d4095f",
+      "quotedValue": "Also grows in clay. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay"],
+        "valueB": ["loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/corylus-americana/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

@@ -1,0 +1,57 @@
+{
+  "schema": "fstg.evidence",
+  "version": 1,
+  "speciesId": "american-smoketree",
+  "scientificName": "Cotinus obovatus",
+  "conceptId": null,
+  "claims": [
+    {
+      "claimId": "6caead959eb6d288",
+      "taxon": "Cotinus obovatus",
+      "conceptId": null,
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/cotinus-obovatus/",
+      "recordId": "american-smoketree.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "6ab855c7b7928d0944e720454338aa9a6e729cc626388e4c842169dcda5d5e1a",
+      "quotedValue": "Also grows in clay. Check drainage and moisture separately.",
+      "normalizedValue": ["sand", "loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["sand", "loam", "clay"],
+        "valueB": ["sand", "loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/cotinus-obovatus/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    }
+  ],
+  "history": []
+}

@@ -145,6 +145,53 @@
         "note": "Applied to species.json soil.textures",
         "auto": true
       }
+    },
+    {
+      "claimId": "e18c4fb1e47e4a25",
+      "taxon": "Elymus hystrix",
+      "conceptId": "wcvp:469244",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+      "recordId": "bottlebrush-grass.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "9a01fb32adcc3aa2338c27d6e8a762f7670a1e6ce505db41059c5adf7df7cc6c",
+      "quotedValue": "The flower spikes start out green.",
+      "normalizedValue": "green",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#c9a46e",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "green",
+        "valueB": "green"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
+        "auto": true
+      }
     }
   ],
   "history": [

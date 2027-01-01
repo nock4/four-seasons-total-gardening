@@ -26,7 +26,11 @@
       "method": "deterministic read; season-to-month map used only for the conflict check",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "bloom.months", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "bloom.months",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -102,7 +106,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "c9af11ed1d7e54bced4aeecacdb4035f0b02abac40b8b693708f23ed15613f43",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -143,7 +150,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "886dfe9f32bd5af48fec557d4dfacca158563767b743bd44632071574f97be3a",
-      "quotedValue": { "recordsRead": 89, "recordsTotal": 89, "counties": 10 },
+      "quotedValue": {
+        "recordsRead": 89,
+        "recordsTotal": 89,
+        "counties": 10
+      },
       "normalizedValue": {
         "Antrim": 1,
         "Charlevoix": 20,
@@ -217,8 +228,17 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "e521b1c7b332662effa668ef787d7e15638134f9bc867dde9c762340f65deeba",
-      "quotedValue": { "total": 50, "counties": 5 },
-      "normalizedValue": { "Antrim": 1, "Isabella": 6, "Kalkaska": 1, "Mason": 1, "Montcalm": 1 },
+      "quotedValue": {
+        "total": 50,
+        "counties": 5
+      },
+      "normalizedValue": {
+        "Antrim": 1,
+        "Isabella": 6,
+        "Kalkaska": 1,
+        "Mason": 1,
+        "Montcalm": 1
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -229,8 +249,20 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Antrim": 1, "Isabella": 6, "Kalkaska": 1, "Mason": 1, "Montcalm": 1 },
-        "valueB": { "Antrim": 1, "Isabella": 6, "Kalkaska": 1, "Mason": 1, "Montcalm": 1 }
+        "valueA": {
+          "Antrim": 1,
+          "Isabella": 6,
+          "Kalkaska": 1,
+          "Mason": 1,
+          "Montcalm": 1
+        },
+        "valueB": {
+          "Antrim": 1,
+          "Isabella": 6,
+          "Kalkaska": 1,
+          "Mason": 1,
+          "Montcalm": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -258,7 +290,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "886dfe9f32bd5af48fec557d4dfacca158563767b743bd44632071574f97be3a",
-      "quotedValue": { "recordsRead": 89, "recordsTotal": 89, "counties": 14 },
+      "quotedValue": {
+        "recordsRead": 89,
+        "recordsTotal": 89,
+        "counties": 14
+      },
       "normalizedValue": {
         "Alpena": 1,
         "Cheboygan": 1,
@@ -344,7 +380,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "a30a2c778907f67f48882335aaef3b1c623e7bda1b810f7d1804adcf3cf17900",
-      "quotedValue": { "total": 22, "counties": 0 },
+      "quotedValue": {
+        "total": 22,
+        "counties": 0
+      },
       "normalizedValue": {},
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
@@ -385,7 +424,10 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "f3c0956b6f6d270d269bb74c774967832d25fc1882d7750e95a0863c82a45e8c",
-      "quotedValue": { "total": 17, "counties": 0 },
+      "quotedValue": {
+        "total": 17,
+        "counties": 0
+      },
       "normalizedValue": {},
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
@@ -426,8 +468,17 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "886dfe9f32bd5af48fec557d4dfacca158563767b743bd44632071574f97be3a",
-      "quotedValue": { "recordsRead": 89, "recordsTotal": 89, "counties": 4 },
-      "normalizedValue": { "Iron": 3, "Kalamazoo": 1, "Keweenaw": 2, "Marquette": 4 },
+      "quotedValue": {
+        "recordsRead": 89,
+        "recordsTotal": 89,
+        "counties": 4
+      },
+      "normalizedValue": {
+        "Iron": 3,
+        "Kalamazoo": 1,
+        "Keweenaw": 2,
+        "Marquette": 4
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -438,8 +489,18 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "Iron": 3, "Kalamazoo": 1, "Keweenaw": 2, "Marquette": 4 },
-        "valueB": { "Iron": 3, "Kalamazoo": 1, "Keweenaw": 2, "Marquette": 4 }
+        "valueA": {
+          "Iron": 3,
+          "Kalamazoo": 1,
+          "Keweenaw": 2,
+          "Marquette": 4
+        },
+        "valueB": {
+          "Iron": 3,
+          "Kalamazoo": 1,
+          "Keweenaw": 2,
+          "Marquette": 4
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -467,7 +528,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -556,7 +620,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "woody",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -600,7 +668,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Full sun to part shade", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Full sun to part shade",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": ["full", "part"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -655,7 +727,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "light.levels",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -683,7 +759,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "0be7db0cce93baf83815b0ba8e673220cd3e75c4cc4082a79a2f39f0bb2f266b",
-      "quotedValue": { "phraseA": "intermediate", "phraseB": "intermediate" },
+      "quotedValue": {
+        "phraseA": "intermediate",
+        "phraseB": "intermediate"
+      },
       "normalizedValue": "medium",
       "unit": null,
       "scope": "Shade tolerance class of the species (forest trees), Reaction to Competition",
@@ -729,7 +808,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "conifer": false, "text": "Oval broadleaf tree with hanging catkins" },
+      "normalizedValue": {
+        "conifer": false,
+        "text": "Oval broadleaf tree with hanging catkins"
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (look3D); B: independent reader",
@@ -740,8 +822,14 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "conifer": false, "text": "Oval broadleaf tree with hanging catkins" },
-        "valueB": { "conifer": false, "text": "Oval broadleaf tree with hanging catkins" }
+        "valueA": {
+          "conifer": false,
+          "text": "Oval broadleaf tree with hanging catkins"
+        },
+        "valueB": {
+          "conifer": false,
+          "text": "Oval broadleaf tree with hanging catkins"
+        }
       },
       "conflicts": [],
       "holdReasons": [
@@ -772,7 +860,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "70–80 ft", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "70–80 ft",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": [21.336, 24.384],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -823,7 +915,11 @@
       "method": "feet to metres (x 0.3048), 3 dp",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "size.maxHeight", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "size.maxHeight",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -851,7 +947,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "70–80 ft canopy", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "70–80 ft canopy",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": [21.336, 24.384],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -943,7 +1043,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "05abb62df5d9bdc60ff75e772a3883cc3b2391be0c1276b1d8b3abf4e45e38d7",
-      "quotedValue": { "min": 4, "max": 8 },
+      "quotedValue": {
+        "min": 4,
+        "max": 8
+      },
       "normalizedValue": [4, 8],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -1019,14 +1122,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "05abb62df5d9bdc60ff75e772a3883cc3b2391be0c1276b1d8b3abf4e45e38d7",
-      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "Yes",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["coarse", "medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "soil.textures",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -1065,7 +1176,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "textures": ["sand", "loam", "clay"], "partial": false },
+      "normalizedValue": {
+        "textures": ["sand", "loam", "clay"],
+        "partial": false
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -1076,8 +1190,14 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["sand", "loam", "clay"], "partial": false },
-        "valueB": { "textures": ["sand", "loam", "clay"], "partial": false }
+        "valueA": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        },
+        "valueB": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        }
       },
       "conflicts": [],
       "holdReasons": [
@@ -1149,7 +1269,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Moist; occasional wetness", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Moist; occasional wetness",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": ["medium"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1197,7 +1321,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FAC", "NCNE": "FAC" },
+      "quotedValue": {
+        "MW": "FAC",
+        "NCNE": "FAC"
+      },
       "normalizedValue": "FAC",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -1209,8 +1336,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FAC", "NCNE": "FAC" },
-        "valueB": { "MW": "FAC", "NCNE": "FAC" }
+        "valueA": {
+          "MW": "FAC",
+          "NCNE": "FAC"
+        },
+        "valueB": {
+          "MW": "FAC",
+          "NCNE": "FAC"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -1271,6 +1404,100 @@
         }
       ],
       "review": null
+    },
+    {
+      "claimId": "619122fd8858e6b6",
+      "taxon": "Betula alleghaniensis",
+      "conceptId": "wcvp:21135",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/betula-alleghaniensis/",
+      "recordId": "yellow-birch.size.spread",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "fb28644f27faea94981867d904674dc848ca950dd37b100e2ed4a7529662ea43",
+      "quotedValue": "Using the nearest published mature width, 60 feet. Spacing is separate.",
+      "normalizedValue": 18.288,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Layout estimate from the cited dimensions; not a measurement.",
+      "packValue": 13.716,
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 18.288,
+        "valueB": 18.288
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/betula-alleghaniensis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "ce303db122579964",
+      "taxon": "Betula alleghaniensis",
+      "conceptId": "wcvp:21135",
+      "field": "bloom.months",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://www.minnesotawildflowers.info/tree/yellow-birch",
+      "recordId": "yellow-birch.bloom.months",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d4f267c75376247f91e4f9dd82e1da02b64aa1b79cee7ce14ae4af4aa3af0cf4",
+      "quotedValue": "Reported flowering: May. Local dates vary.",
+      "normalizedValue": [5],
+      "unit": null,
+      "scope": "bloom.months",
+      "method": "Project summary of the cited record.",
+      "packValue": [],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [5],
+        "valueB": [5]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://www.minnesotawildflowers.info/tree/yellow-birch",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.months",
+        "auto": true
+      }
     }
   ],
   "history": [

@@ -154,6 +154,100 @@
         "note": "Applied to species.json wildlife.hostPlant",
         "auto": true
       }
+    },
+    {
+      "claimId": "99a7b418080ef65c",
+      "taxon": "Asarum canadense",
+      "conceptId": "wcvp:2654269",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+      "recordId": "wild-ginger.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "13843be6cb50f21546142dd763d83f334cac4d744dcebb8c7b9c20517a403620",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["shade", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["shade"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["shade", "part"],
+        "valueB": ["shade", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "9aaf64071f15b568",
+      "taxon": "Asarum canadense",
+      "conceptId": "wcvp:2654269",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+      "recordId": "wild-ginger.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "75ed52243bb9776c243552a16587d43ed520d75a0a4539fac80f917b8ce192f6",
+      "quotedValue": "The flower lobes are brownish purple.",
+      "normalizedValue": "brown-purple",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#5f7d4c",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "brown-purple",
+        "valueB": "brown-purple"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
+        "auto": true
+      }
     }
   ],
   "history": [

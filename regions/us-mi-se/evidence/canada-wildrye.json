@@ -1062,7 +1062,7 @@
       "review": null
     },
     {
-      "claimId": "7f608482ff9fedf4",
+      "claimId": "662c99f19b91772c",
       "taxon": "Elymus canadensis",
       "conceptId": "wcvp:410973",
       "field": "cautions",
@@ -1074,12 +1074,12 @@
       "accessed": "2026-12-31",
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
-      "contentSha256": "a1789b5cc451c111b3077078fe8bdde6710e6538956498f7adaaa102cb04b8ff",
-      "quotedValue": "Barbed seed tips can injure dogs’ eyes. Keep this grass away from dog runs.",
+      "contentSha256": "fde02f16a1bf0740bc86d3dbb4a3eb0d3d1949435fcc7adaca67ca8dfb7fca87",
+      "quotedValue": "Barbed seed tips can injure dogs’ eyes and pierce their skin. Keep this grass away from dog runs.",
       "normalizedValue": [
         {
           "kind": "other",
-          "text": "Barbed seed tips can injure dogs’ eyes. Keep this grass away from dog runs.",
+          "text": "Barbed seed tips can injure dogs’ eyes and pierce their skin. Keep this grass away from dog runs.",
           "src": "fstg-plant-review-2026-12"
         },
         {
@@ -1107,7 +1107,7 @@
         "valueA": [
           {
             "kind": "other",
-            "text": "Barbed seed tips can injure dogs’ eyes. Keep this grass away from dog runs.",
+            "text": "Barbed seed tips can injure dogs’ eyes and pierce their skin. Keep this grass away from dog runs.",
             "src": "fstg-plant-review-2026-12"
           },
           {
@@ -1119,7 +1119,7 @@
         "valueB": [
           {
             "kind": "other",
-            "text": "Barbed seed tips can injure dogs’ eyes. Keep this grass away from dog runs.",
+            "text": "Barbed seed tips can injure dogs’ eyes and pierce their skin. Keep this grass away from dog runs.",
             "src": "fstg-plant-review-2026-12"
           },
           {
@@ -1137,6 +1137,10 @@
         {
           "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
           "accessed": "2026-12-31"
+        },
+        {
+          "url": "https://www.akc.org/expert-advice/health/dog-hot-weather/",
+          "accessed": "2026-12-31"
         }
       ],
       "review": {
@@ -1144,6 +1148,100 @@
         "at": "2027-01-01T04:49:17.984Z",
         "decision": "approved",
         "note": "Applied to species.json cautions",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e5f9eae1c2d51dc8",
+      "taxon": "Elymus canadensis",
+      "conceptId": "wcvp:410973",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
+      "recordId": "canada-wildrye.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "c20a4f2530fb9244aec04f2989b75d67f106cbe034ceadabac91f2d6a6129af3",
+      "quotedValue": "Can reach 5 feet tall.",
+      "normalizedValue": 1.524,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 0.914,
+      "packProvenance": "reviewed",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 1.524,
+        "valueB": 1.524
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "03fd17d3711e8b38",
+      "taxon": "Elymus canadensis",
+      "conceptId": "wcvp:410973",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
+      "recordId": "canada-wildrye.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "347e4706a679cabfdfdcfafdeb68c60d4d2ce13b47a8462a8eb64ce396958921",
+      "quotedValue": "The spikelets are blue-green.",
+      "normalizedValue": "blue-green",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#e5d995",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "blue-green",
+        "valueB": "blue-green"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
         "auto": true
       }
     }

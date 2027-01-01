@@ -858,6 +858,53 @@
         "note": "Applied to species.json form.evergreen",
         "auto": true
       }
+    },
+    {
+      "claimId": "aee6572d9641ebdb",
+      "taxon": "Dryopteris marginalis",
+      "conceptId": "wcvp:2930092",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/dryopteris-marginalis/",
+      "recordId": "marginal-woodfern.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "9669629bc949897f82710af142596469431df79a4985f37363976c708b7f24a1",
+      "quotedValue": "Can reach 3 feet tall.",
+      "normalizedValue": 0.9144,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 0.6,
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.9144,
+        "valueB": 0.9144
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/dryopteris-marginalis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
+        "auto": true
+      }
     }
   ],
   "history": [

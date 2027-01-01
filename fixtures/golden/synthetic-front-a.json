@@ -248,7 +248,7 @@
    "spacing": 0.3048,
    "spread": 0.45720000000000005,
    "height": 0.3048,
-   "maxHeight": 0.3048,
+   "maxHeight": 0.4572,
    "unit": "plug",
    "costLow": 2,
    "costHigh": 5,

@@ -1435,6 +1435,194 @@
         "note": "Applied to species.json cautions",
         "auto": true
       }
+    },
+    {
+      "claimId": "da8acef23b95fddb",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "bloom.months",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://minnesotawildflowers.info/shrub/virginia-creeper",
+      "recordId": "virginia-creeper.bloom.months",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "10dc3cc163059120fcf971aa6fc1704be1600ae5b1d243acc307a1a518ef02cc",
+      "quotedValue": "Reported flowering: June to July. Local dates vary.",
+      "normalizedValue": [6, 7],
+      "unit": null,
+      "scope": "bloom.months",
+      "method": "Project summary of the cited record.",
+      "packValue": [],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [6, 7],
+        "valueB": [6, 7]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/shrub/virginia-creeper",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.months",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "d3f3774386409cd1",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+      "recordId": "virginia-creeper.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "dc8104263316100661022081d399b9d66d1b017b3d2348c1d55143a8e53dbd04",
+      "quotedValue": "Tolerates full shade, with less fall colour.",
+      "normalizedValue": ["full", "part", "shade"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["full", "part"],
+      "packProvenance": "reviewed",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["full", "part", "shade"],
+        "valueB": ["full", "part", "shade"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "c17b0014682bebb7",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "light.minSunHours",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+      "recordId": "virginia-creeper.light.minSunHours",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "dc8104263316100661022081d399b9d66d1b017b3d2348c1d55143a8e53dbd04",
+      "quotedValue": "Tolerates full shade, with less fall colour.",
+      "normalizedValue": 0,
+      "unit": null,
+      "scope": "light.minSunHours",
+      "method": "Project summary of the cited record.",
+      "packValue": 4,
+      "packProvenance": "reviewed",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0,
+        "valueB": 0
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.minSunHours",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e700f1bf6fafe3bc",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+      "recordId": "virginia-creeper.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "ff7cce154c12a5525fdf979860752608389a99b82de75ed6ef854eade9bef05c",
+      "quotedValue": "The flowers are greenish white.",
+      "normalizedValue": "green-white",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#c8507e",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "green-white",
+        "valueB": "green-white"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
+        "auto": true
+      }
     }
   ],
   "history": [

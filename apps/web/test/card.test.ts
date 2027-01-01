@@ -54,7 +54,10 @@ describe('plant card wording', () => {
   it('light row reflects shade tolerance', () => {
     expect(shadeText(sp('virginia-creeper'))).toMatch(/medium/);
     const t = tweak(sp('virginia-creeper'), (s) => (s.light.shadeTolerance = 'high'));
-    expect(shadeText(t)).toMatch(/copes with shade/);
+    expect(shadeText(t)).toMatch(/Shade tolerance high/);
+    expect(shadeText(tweak(t, (s) => (s.light.levels = ['full', 'part'])))).toMatch(
+      /copes with shade/,
+    );
     expect(shadeText(tweak(t, (s) => delete s.light.shadeTolerance))).toBe('');
   });
 

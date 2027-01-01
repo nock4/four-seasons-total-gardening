@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "c2de9377d7f3949b824dddfb0bbbea8ae1b6a3779a18e0f35ddc1c189e15d5f0",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -43,6 +46,53 @@
         "at": "2026-12-21T07:04:02.523Z",
         "decision": "approved",
         "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "6d7df35ef7080013",
+      "taxon": "Cornus sericea",
+      "conceptId": "wcvp:47505",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/cornus-sericea/",
+      "recordId": "red-osier-dogwood.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "2978fbddbe513b585df3e60513aa76d7f2c706e806a44981f9361181c45465db",
+      "quotedValue": "The flowers are creamy or dull white.",
+      "normalizedValue": "cream-white",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#b4473f",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "cream-white",
+        "valueB": "cream-white"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/cornus-sericea/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
         "auto": true
       }
     }

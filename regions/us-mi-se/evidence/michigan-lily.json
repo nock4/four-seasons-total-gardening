@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "da0f87a311c6d6039c035305e04f2bf49c9dba8c4e72f993d1a7aaad951845aa",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "FACW",
+        "NCNE": "FACW"
+      },
       "normalizedValue": "FACW",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACW", "NCNE": "FACW" },
-        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,53 @@
         "at": "2026-12-20T07:04:18.351Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "aad5451961bd5fe4",
+      "taxon": "Lilium michiganense",
+      "conceptId": "wcvp:280003",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://minnesotawildflowers.info/flower/michigan-lily",
+      "recordId": "michigan-lily.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "3f6d1773d489cdebf86a96d9251a39a57ed71b5e32c0702009675441c4d9f42e",
+      "quotedValue": "Can reach 6 feet tall.",
+      "normalizedValue": 1.8288,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 1.524,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 1.8288,
+        "valueB": 1.8288
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/flower/michigan-lily",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
         "auto": true
       }
     }

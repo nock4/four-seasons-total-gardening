@@ -317,6 +317,147 @@
         "note": "Applied to species.json nativity.evidence",
         "auto": true
       }
+    },
+    {
+      "claimId": "3749d3993247111d",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+      "recordId": "sweet-black-eyed-susan.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "ed2d467655578a24312feb3dd2740bdc4f7c863b3a77e661528f01f9edda1046",
+      "quotedValue": "Also grows in sand. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay", "sand"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam", "clay"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay", "sand"],
+        "valueB": ["loam", "clay", "sand"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "ce232ce2930f3729",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+      "recordId": "sweet-black-eyed-susan.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "7486f3a169cba098cc86b8434f9e86517bbf68b4a77775f0f94638a9e6dab734",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["full", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["full"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["full", "part"],
+        "valueB": ["full", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "2f04c14be4aeac2d",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "light.minSunHours",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+      "recordId": "sweet-black-eyed-susan.light.minSunHours",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "7486f3a169cba098cc86b8434f9e86517bbf68b4a77775f0f94638a9e6dab734",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": 2,
+      "unit": null,
+      "scope": "light.minSunHours",
+      "method": "Project summary of the cited record.",
+      "packValue": 6,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 2,
+        "valueB": 2
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-subtomentosa/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.minSunHours",
+        "auto": true
+      }
     }
   ],
   "history": [

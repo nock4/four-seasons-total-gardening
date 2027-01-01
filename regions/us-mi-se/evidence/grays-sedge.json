@@ -1321,6 +1321,100 @@
         "note": "Applied to species.json wildlife.hostPlant",
         "auto": true
       }
+    },
+    {
+      "claimId": "6768d347751943d7",
+      "taxon": "Carex grayi",
+      "conceptId": "wcvp:227118",
+      "field": "bloom.months",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+      "recordId": "grays-sedge.bloom.months",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "78226594b2b5d195f254559ed3bb8030200c823335e757c0848b918fbf901d86",
+      "quotedValue": "Reported flowering: May to June. Local dates vary.",
+      "normalizedValue": [5, 6],
+      "unit": null,
+      "scope": "bloom.months",
+      "method": "Project summary of the cited record.",
+      "packValue": [],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [5, 6],
+        "valueB": [5, 6]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.months",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "c40efa4e9a3064ed",
+      "taxon": "Carex grayi",
+      "conceptId": "wcvp:227118",
+      "field": "appearance.winterInterest",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+      "recordId": "grays-sedge.appearance.winterInterest",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "40bafc484b93a6bb337706e1b0e778cd47a3dfca92cc66dd920cd7ecea6f9f27",
+      "quotedValue": "Dried fruits can persist into winter.",
+      "normalizedValue": "Dried fruits",
+      "unit": null,
+      "scope": "appearance.winterInterest",
+      "method": "Project summary of the cited record.",
+      "packValue": "Not checked yet.",
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "Dried fruits",
+        "valueB": "Dried fruits"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json appearance.winterInterest",
+        "auto": true
+      }
     }
   ],
   "history": [

@@ -66,7 +66,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "ae5a9a5d340216da5f057d3a1258a1cf9c0babc0865746b2e663ea6151edf2ea",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -86,6 +89,53 @@
       "state": "held",
       "confidence": null,
       "review": null
+    },
+    {
+      "claimId": "db04f6f6662c803e",
+      "taxon": "Carex pensylvanica",
+      "conceptId": "wcvp:229630",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://minnesotawildflowers.info/grass-sedge-rush/pennsylvania-sedge",
+      "recordId": "pennsylvania-sedge.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "82905b8fdaaa34f01b8e6b6c213d5bc483d6555b6a31e90315f24cfc8b977a34",
+      "quotedValue": "Can reach 1.5 feet tall.",
+      "normalizedValue": 0.4572,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 0.3048,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.4572,
+        "valueB": 0.4572
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/grass-sedge-rush/pennsylvania-sedge",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
+        "auto": true
+      }
     }
   ],
   "history": [

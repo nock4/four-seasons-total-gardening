@@ -1332,6 +1332,53 @@
         "note": "Applied to species.json form.evergreen",
         "auto": true
       }
+    },
+    {
+      "claimId": "8e85929177b393bd",
+      "taxon": "Arctostaphylos uva-ursi",
+      "conceptId": "wcvp:2647407",
+      "field": "wildlife.hostPlant",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/",
+      "recordId": "kinnikinnick.wildlife.hostPlant",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "18e528a153c09b5560f57c6331155d4b4bdec1354c1dfca7ad7d8ed609b96cb1",
+      "quotedValue": "Host for hoary elfin and brown elfin butterflies.",
+      "normalizedValue": true,
+      "unit": null,
+      "scope": "wildlife.hostPlant",
+      "method": "Project summary of the cited record.",
+      "packValue": false,
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": true,
+        "valueB": true
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json wildlife.hostPlant",
+        "auto": true
+      }
     }
   ],
   "history": [

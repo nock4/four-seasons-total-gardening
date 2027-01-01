@@ -26,7 +26,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": ["full"], "provenance": "fstg-kit" },
+      "related": {
+        "field": "light.levels",
+        "value": ["full"],
+        "provenance": "fstg-kit"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -56,7 +60,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "f5d8eba17000c4fb85b6b1817f9088e6a4a8a9845f53f7e37de0720254cc3dd0",
-      "quotedValue": { "min": 6, "max": 8 },
+      "quotedValue": {
+        "min": 6,
+        "max": 8
+      },
       "normalizedValue": [6, 8],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -132,14 +139,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "f5d8eba17000c4fb85b6b1817f9088e6a4a8a9845f53f7e37de0720254cc3dd0",
-      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "No" },
+      "quotedValue": {
+        "coarse": "Yes",
+        "medium": "Yes",
+        "fine": "No"
+      },
       "normalizedValue": ["coarse", "medium"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["sand", "loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["sand", "loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -197,6 +212,100 @@
         "at": "2026-12-18T07:05:20.705Z",
         "decision": "approved",
         "note": "applied to species.json water.drought",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "f2fcdc7798cf0a45",
+      "taxon": "Koeleria macrantha",
+      "conceptId": "wcvp:421574",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://minnesotawildflowers.info/grass-sedge-rush/junegrass",
+      "recordId": "june-grass.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "d79f5944ad6b80479adb946aeaccc8c7553f6ff90beeabc234d49ed3231e7356",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["full", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["full"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["full", "part"],
+        "valueB": ["full", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/grass-sedge-rush/junegrass",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "26668b2259caf895",
+      "taxon": "Koeleria macrantha",
+      "conceptId": "wcvp:421574",
+      "field": "light.minSunHours",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://minnesotawildflowers.info/grass-sedge-rush/junegrass",
+      "recordId": "june-grass.light.minSunHours",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "3fc9cd369908e33aa37eafc4c6132d5a8438f4e6b714f9d945ab390436aad3dd",
+      "quotedValue": "Also grows in part shade. The planner uses four hours for part shade.",
+      "normalizedValue": 4,
+      "unit": null,
+      "scope": "light.minSunHours",
+      "method": "Layout estimate from the cited dimensions; not a measurement.",
+      "packValue": 6,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 4,
+        "valueB": 4
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/grass-sedge-rush/junegrass",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.minSunHours",
         "auto": true
       }
     }

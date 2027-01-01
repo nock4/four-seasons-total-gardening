@@ -26,7 +26,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": ["part", "shade"], "provenance": "fstg-kit" },
+      "related": {
+        "field": "light.levels",
+        "value": ["part", "shade"],
+        "provenance": "fstg-kit"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -56,7 +60,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "ff79335a2b4ece5ff188743f413bf51c3a4945d36de5b9652340704cba0a3034",
-      "quotedValue": { "min": 5.7, "max": 7.5 },
+      "quotedValue": {
+        "min": 5.7,
+        "max": 7.5
+      },
       "normalizedValue": [5.7, 7.5],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -138,14 +145,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "ff79335a2b4ece5ff188743f413bf51c3a4945d36de5b9652340704cba0a3034",
-      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "No" },
+      "quotedValue": {
+        "coarse": "Yes",
+        "medium": "Yes",
+        "fine": "No"
+      },
       "normalizedValue": ["coarse", "medium"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -203,6 +218,53 @@
         "at": "2026-12-17T12:59:43.508Z",
         "decision": "approved",
         "note": "applied to species.json water.drought",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "2c03b8e9fea1969b",
+      "taxon": "Symphyotrichum cordifolium",
+      "conceptId": "wcvp:3103191",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
+      "recordId": "heart-leaved-aster.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "5a8c0665a592ec987f718f6188b76e1fa12c861612289a542abd24fe3fe68208",
+      "quotedValue": "Also grows in clay. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay"],
+        "valueB": ["loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

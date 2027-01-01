@@ -42,7 +42,12 @@
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
       "state": "held",
       "confidence": "medium",
-      "citations": [{ "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" }],
+      "citations": [
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        }
+      ],
       "review": null
     },
     {
@@ -59,7 +64,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "576b703c05036a7f6a66fb1e6911a37c320475556e7ece9b63fc87ab9b9d5f0a",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -100,8 +108,18 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "0999ae8ea06435b1c52161c5e95be7adf2d2e4f73cb467ab7dc224c762882f75",
-      "quotedValue": { "recordsRead": 29, "recordsTotal": 29, "counties": 5 },
-      "normalizedValue": { "Antrim": 1, "Charlevoix": 5, "Emmet": 1, "Mason": 1, "Ottawa": 3 },
+      "quotedValue": {
+        "recordsRead": 29,
+        "recordsTotal": 29,
+        "counties": 5
+      },
+      "normalizedValue": {
+        "Antrim": 1,
+        "Charlevoix": 5,
+        "Emmet": 1,
+        "Mason": 1,
+        "Ottawa": 3
+      },
       "unit": "specimen records per county (county field)",
       "scope": "Michigan preserved specimens: the verbatim stateProvince + county fields only (coordinates and all other fields stripped before storage); documented-in counts, never absence",
       "method": "A: county text tidied and matched to the 83 county names; B: letters-only match",
@@ -112,8 +130,20 @@
         "extractorA": "gbif-county-field@1",
         "extractorB": "gbif-county-letters@1",
         "agree": true,
-        "valueA": { "Antrim": 1, "Charlevoix": 5, "Emmet": 1, "Mason": 1, "Ottawa": 3 },
-        "valueB": { "Antrim": 1, "Charlevoix": 5, "Emmet": 1, "Mason": 1, "Ottawa": 3 }
+        "valueA": {
+          "Antrim": 1,
+          "Charlevoix": 5,
+          "Emmet": 1,
+          "Mason": 1,
+          "Ottawa": 3
+        },
+        "valueB": {
+          "Antrim": 1,
+          "Charlevoix": 5,
+          "Emmet": 1,
+          "Mason": 1,
+          "Ottawa": 3
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -141,8 +171,13 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "27aaf52b265a4a670dc820ed46f228a7461378e119a3cb9a42c5a0526329964b",
-      "quotedValue": { "total": 11, "counties": 1 },
-      "normalizedValue": { "Antrim": 1 },
+      "quotedValue": {
+        "total": 11,
+        "counties": 1
+      },
+      "normalizedValue": {
+        "Antrim": 1
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -153,8 +188,12 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Antrim": 1 },
-        "valueB": { "Antrim": 1 }
+        "valueA": {
+          "Antrim": 1
+        },
+        "valueB": {
+          "Antrim": 1
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -182,7 +221,10 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "99bb0b920d2b74bef9dd1476b369172f50de7e8d0de6784581475ea3df1fa0a1",
-      "quotedValue": { "total": 18, "counties": 6 },
+      "quotedValue": {
+        "total": 18,
+        "counties": 6
+      },
       "normalizedValue": {
         "Charlevoix": 1,
         "Chippewa": 2,
@@ -244,7 +286,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "0999ae8ea06435b1c52161c5e95be7adf2d2e4f73cb467ab7dc224c762882f75",
-      "quotedValue": { "recordsRead": 29, "recordsTotal": 29, "counties": 8 },
+      "quotedValue": {
+        "recordsRead": 29,
+        "recordsTotal": 29,
+        "counties": 8
+      },
       "normalizedValue": {
         "Charlevoix": 1,
         "Chippewa": 2,
@@ -312,7 +358,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -353,7 +402,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "perennial",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -394,7 +447,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Part shade to shade", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Part shade to shade",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": ["part", "shade"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -414,7 +471,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://pods.okstate.edu/fact-sheets/HLA-6470pod2022.pdf",
           "accessed": "2026-12-16"
@@ -442,8 +502,15 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Fine needle-like sedge", "confidence": "medium", "note": "" },
-      "normalizedValue": { "conifer": false, "text": "Fine needle-like sedge" },
+      "quotedValue": {
+        "value": "Fine needle-like sedge",
+        "confidence": "medium",
+        "note": ""
+      },
+      "normalizedValue": {
+        "conifer": false,
+        "text": "Fine needle-like sedge"
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (look3D); B: independent reader",
@@ -454,8 +521,14 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "conifer": false, "text": "Fine needle-like sedge" },
-        "valueB": { "conifer": false, "text": "Fine needle-like sedge" }
+        "valueA": {
+          "conifer": false,
+          "text": "Fine needle-like sedge"
+        },
+        "valueB": {
+          "conifer": false,
+          "text": "Fine needle-like sedge"
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
@@ -507,7 +580,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://pods.okstate.edu/fact-sheets/HLA-6470pod2022.pdf",
           "accessed": "2026-12-16"
@@ -559,7 +635,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://pods.okstate.edu/fact-sheets/HLA-6470pod2022.pdf",
           "accessed": "2026-12-16"
@@ -592,7 +671,10 @@
         "confidence": "high",
         "note": ""
       },
-      "normalizedValue": { "textures": ["sand"], "partial": true },
+      "normalizedValue": {
+        "textures": ["sand"],
+        "partial": true
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -603,15 +685,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["sand"], "partial": true },
-        "valueB": { "textures": ["sand"], "partial": true }
+        "valueA": {
+          "textures": ["sand"],
+          "partial": true
+        },
+        "valueB": {
+          "textures": ["sand"],
+          "partial": true
+        }
       },
       "conflicts": [],
       "holdReasons": [],
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://pods.okstate.edu/fact-sheets/HLA-6470pod2022.pdf",
           "accessed": "2026-12-16"
@@ -663,7 +754,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://pods.okstate.edu/fact-sheets/HLA-6470pod2022.pdf",
           "accessed": "2026-12-16"
@@ -691,7 +785,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Dry to average", "confidence": "high", "note": "" },
+      "quotedValue": {
+        "value": "Dry to average",
+        "confidence": "high",
+        "note": ""
+      },
       "normalizedValue": ["dry", "medium"],
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -711,7 +809,10 @@
       "state": "reviewed",
       "confidence": "high",
       "citations": [
-        { "url": "https://tnyards.utk.edu/carex-eburnea", "accessed": "2026-12-16" },
+        {
+          "url": "https://tnyards.utk.edu/carex-eburnea",
+          "accessed": "2026-12-16"
+        },
         {
           "url": "https://pods.okstate.edu/fact-sheets/HLA-6470pod2022.pdf",
           "accessed": "2026-12-16"
@@ -739,7 +840,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -751,8 +855,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -763,6 +873,53 @@
         "at": "2026-12-16T23:39:51.518Z",
         "decision": "approved",
         "note": "new species added to species.json",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "ce3bb8720b4a1574",
+      "taxon": "Carex eburnea",
+      "conceptId": "wcvp:226237",
+      "field": "bloom.months",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=279734",
+      "recordId": "bristleleaf-sedge.bloom.months",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "edee62514393ce8f0ae53bbb86c51fbfb9cb6a69bbeb5f0920c50e9be5af77e7",
+      "quotedValue": "Reported flowering: April. Local dates vary.",
+      "normalizedValue": [4],
+      "unit": null,
+      "scope": "bloom.months",
+      "method": "Project summary of the cited record.",
+      "packValue": [],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [4],
+        "valueB": [4]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=279734",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.months",
         "auto": true
       }
     }

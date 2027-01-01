@@ -19,7 +19,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "222be8018846ce7710418d52bd205a86b48248cfb8dabd85de99531f22ae24c1",
-      "quotedValue": { "min": 4.9, "max": 6.9 },
+      "quotedValue": {
+        "min": 4.9,
+        "max": 6.9
+      },
       "normalizedValue": [4.9, 6.9],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -101,14 +104,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "222be8018846ce7710418d52bd205a86b48248cfb8dabd85de99531f22ae24c1",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["sand", "loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["sand", "loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -158,7 +169,12 @@
         "valueA": "low",
         "valueB": "low"
       },
-      "conflicts": [{ "kind": "opposing-category", "detail": "drought tolerance high vs Low" }],
+      "conflicts": [
+        {
+          "kind": "opposing-category",
+          "detail": "drought tolerance high vs Low"
+        }
+      ],
       "holdReasons": ["opposing-category: drought tolerance high vs Low"],
       "state": "held",
       "confidence": null,
@@ -178,8 +194,14 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "UPL" },
-      "normalizedValue": { "MW": "FACU", "NCNE": "UPL" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "UPL"
+      },
+      "normalizedValue": {
+        "MW": "FACU",
+        "NCNE": "UPL"
+      },
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
       "method": "exact name and column; no conversion",
@@ -190,15 +212,24 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "UPL" },
-        "valueB": { "MW": "FACU", "NCNE": "UPL" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "UPL"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "UPL"
+        }
       },
       "conflicts": [
         {
           "kind": "regional-ratings-differ",
           "detail": "MW FACU vs NCNE UPL; Michigan spans both regions; subregion check needed"
         },
-        { "kind": "different-category", "detail": "wetland indicator UPL vs FACU" }
+        {
+          "kind": "different-category",
+          "detail": "wetland indicator UPL vs FACU"
+        }
       ],
       "holdReasons": [
         "regional-ratings-differ: MW FACU vs NCNE UPL; Michigan spans both regions; subregion check needed",
@@ -207,6 +238,100 @@
       "state": "held",
       "confidence": null,
       "review": null
+    },
+    {
+      "claimId": "53e9ae163a8bf511",
+      "taxon": "Eurybia macrophylla",
+      "conceptId": "wcvp:3094682",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+      "recordId": "big-leaved-aster.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "87c2f2591e927b28be55c6877aa46469fba42bdce1e34d151afe09aa0707f942",
+      "quotedValue": "Also grows in clay. Check drainage and moisture separately.",
+      "normalizedValue": ["sand", "loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["sand", "loam", "clay"],
+        "valueB": ["sand", "loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "2c7be8d4b10d5783",
+      "taxon": "Eurybia macrophylla",
+      "conceptId": "wcvp:3094682",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+      "recordId": "big-leaved-aster.light.levels",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "0923143da35e8b6da35117c35eb0b99f2c8331ca8ebb20027c52a985668d552c",
+      "quotedValue": "Also grows in part shade.",
+      "normalizedValue": ["shade", "part"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["shade"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["shade", "part"],
+        "valueB": ["shade", "part"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
     }
   ],
   "history": [

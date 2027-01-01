@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "414418147c0cc6fbfc6e66bbfca8a0d9651282b13595f8671c85e93dc44b8b86",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,8 +63,14 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "OBL", "NCNE": "FACW" },
-      "normalizedValue": { "MW": "OBL", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "OBL",
+        "NCNE": "FACW"
+      },
+      "normalizedValue": {
+        "MW": "OBL",
+        "NCNE": "FACW"
+      },
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
       "method": "exact name and column; no conversion",
@@ -72,15 +81,24 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "OBL", "NCNE": "FACW" },
-        "valueB": { "MW": "OBL", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "OBL",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "OBL",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [
         {
           "kind": "regional-ratings-differ",
           "detail": "MW OBL vs NCNE FACW; Michigan spans both regions; subregion check needed"
         },
-        { "kind": "different-category", "detail": "wetland indicator FACW vs OBL" }
+        {
+          "kind": "different-category",
+          "detail": "wetland indicator FACW vs OBL"
+        }
       ],
       "holdReasons": [
         "regional-ratings-differ: MW OBL vs NCNE FACW; Michigan spans both regions; subregion check needed",
@@ -89,6 +107,53 @@
       "state": "held",
       "confidence": null,
       "review": null
+    },
+    {
+      "claimId": "abcbebf656fc0063",
+      "taxon": "Eupatorium perfoliatum",
+      "conceptId": "wcvp:2926636",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/",
+      "recordId": "boneset.soil.textures",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "975846b76b4ef7a044ab28bba238d23dea46facc5264066611dec94f2a596d3b",
+      "quotedValue": "Also grows in sand. Check drainage and moisture separately.",
+      "normalizedValue": ["loam", "clay", "sand"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam", "clay"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay", "sand"],
+        "valueB": ["loam", "clay", "sand"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
     }
   ],
   "history": [

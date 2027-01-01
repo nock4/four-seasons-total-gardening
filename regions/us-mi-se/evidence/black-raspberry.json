@@ -271,6 +271,53 @@
         "note": "Applied to species.json bloom.colour",
         "auto": true
       }
+    },
+    {
+      "claimId": "f65c16863ad85219",
+      "taxon": "Rubus occidentalis",
+      "conceptId": "wcvp:2984756",
+      "field": "size.maxHeight",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+      "recordId": "black-raspberry.size.maxHeight",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "afe8e0dcef21c7ecf963b1ed1c8b978ba19de2071ec80b6203475856587e30aa",
+      "quotedValue": "Can reach 6 feet tall.",
+      "normalizedValue": 1.8288,
+      "unit": "m",
+      "scope": "size.maxHeight",
+      "method": "Project summary of the cited record.",
+      "packValue": 1.2192,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 1.8288,
+        "valueB": 1.8288
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:59:15.166Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.maxHeight",
+        "auto": true
+      }
     }
   ],
   "history": [
