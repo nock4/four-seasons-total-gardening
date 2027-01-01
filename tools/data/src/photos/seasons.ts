@@ -14,6 +14,7 @@ type Plant = {
   id: string;
   commonName: string;
   scientificName: string;
+  form: { kind: string; evergreen?: boolean };
   bloom: { months: number[] };
 };
 const natives: Plant[] = read(`${pack}/species.json`);
@@ -46,9 +47,16 @@ for (const s of [
 ]) {
   const names: string[] = overrides.inatTaxa[s.id] ?? [s.scientificName];
   const chosen = new Map<Stage, string>();
-  for (const name of names) {
+  // The most popular observations are often summer flowers. Search for autumn
+  // colour separately before accepting a calendar-only photo from either area.
+  const deciduous =
+    s.form.evergreen === false && ['tree', 'shrub', 'vine', 'berry'].includes(s.form.kind);
+  const searches = (deciduous ? [true, false] : [false]).flatMap((leaves) =>
+    names.map((name) => ({ name, leaves })),
+  );
+  for (const { name, leaves } of searches) {
     for (const local of [true, false]) {
-      if (chosen.size === 4) break;
+      if (chosen.size === 4 || (leaves && chosen.has('fall'))) break;
       const params = new URLSearchParams({
         taxon_name: name,
         quality_grade: 'research',
@@ -57,6 +65,7 @@ for (const s of [
         captive: 'false',
         order_by: 'votes',
         per_page: '32',
+        ...(leaves ? { term_id: '36', term_value_id: '39', month: '10,11' } : {}),
         ...(local ? { place_id: '29' } : { swlat: '30', nelat: '60', swlng: '-180', nelng: '180' }),
       });
       const queryUrl = `https://api.inaturalist.org/v1/observations?${params}`;
@@ -67,7 +76,7 @@ for (const s of [
       );
       const rows: InatObs[] = JSON.parse(body.toString()).results;
       for (const stage of stages) {
-        if (chosen.has(stage)) continue;
+        if (chosen.has(stage) || (leaves && stage !== 'fall')) continue;
         const month = (o: InatObs) => Number(o.observed_on?.slice(5, 7));
         const priority = (o: InatObs) =>
           stage === 'fall'
@@ -76,7 +85,18 @@ for (const s of [
               ? Number(!s.bloom?.months?.includes(month(o)))
               : 0;
         for (const o of rows
-          .filter((o) => o.quality_grade === 'research' && matches(o, stage))
+          .filter(
+            (o) =>
+              o.quality_grade === 'research' &&
+              matches(o, stage) &&
+              (!leaves ||
+                o.annotations?.some(
+                  (a) =>
+                    a.controlled_attribute_id === 36 &&
+                    a.controlled_value_id === 39 &&
+                    (a.vote_score ?? 0) >= 0,
+                )),
+          )
           .sort((a, b) => priority(a) - priority(b))) {
           const [c] = inatCandidates(
             [o],

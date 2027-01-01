@@ -61,9 +61,11 @@ export function CardPhoto({
           aria-label={`${n + 1}/${photos.length} ${photoAltText(s)}: show next photo`}
         >
           {img}
-          <span class="card-photo-count" aria-hidden="true">
-            {n + 1}/{photos.length}
-          </span>
+          {!stages && (
+            <span class="card-photo-count" aria-hidden="true">
+              {n + 1}/{photos.length}
+            </span>
+          )}
         </button>
       ) : (
         img
