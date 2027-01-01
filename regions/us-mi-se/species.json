@@ -943,7 +943,7 @@
         5,
         6
       ],
-      "colour": "#5a2a5a",
+      "colour": "#f4efe6",
       "src": "fstg-kit"
     },
     "appearance": {
@@ -1047,6 +1047,27 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "5db2281263d372d9",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true,
+        "mapped": "white → #f4efe6 (display swatch)"
+      }
+    },
+    "fieldCitations": {
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The flowers have five white petals.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -1122,7 +1143,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well"
@@ -1252,6 +1274,26 @@
         "reviewedAt": "2026-12-22T15:03:30.004Z",
         "auto": true,
         "mapped": "purple-bronze → #906573 (display swatch)"
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "3167d20ebbb69325",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Tolerates clay. Keep the soil well drained.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -1491,7 +1533,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -1586,11 +1629,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e9f515c6da30e72f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Clay is suitable. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/elymus-hystrix/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      }
     }
   },
   {
@@ -1712,8 +1775,8 @@
     },
     "toxic": {
       "toxic": true,
-      "src": "estimate",
-      "note": "milky sap; toxic if eaten"
+      "src": "fstg-plant-review-2026-12",
+      "note": "The clear sap can irritate skin. Eating the plant can cause stomach upset and vomiting."
     },
     "cost": {
       "low": 3,
@@ -1776,6 +1839,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "5844b04999d19d51",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "toxic.toxic": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "c1285799e8f02439",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The clear sap can irritate skin. Eating the plant can cause stomach upset and vomiting.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The clear sap can irritate skin. Eating the plant can cause stomach upset and vomiting.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -4467,7 +4568,7 @@
     "wildlife": {
       "pollinators": "low",
       "birds": "low",
-      "hostPlant": false,
+      "hostPlant": true,
       "src": "estimate"
     },
     "deer": {
@@ -4532,6 +4633,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
         "auto": true
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "1fe08d7a74e54bfb",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Host for pipevine swallowtail caterpillars.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -11847,16 +11968,16 @@
       "michiganFlora": 438
     },
     "nativity": {
-      "status": "region-native",
-      "regionNative": true,
-      "label": "Michigan native",
+      "status": "us-native",
+      "regionNative": false,
+      "label": "US native, not Michigan native",
       "evidence": [
         {
           "source": "michigan-flora",
-          "claim": "Michigan Flora record for this species lists it as native to Michigan.",
+          "claim": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
           "ref": "438",
           "url": "https://michiganflora.net/record/438",
-          "accessed": "2026-12-16"
+          "accessed": "2026-12-31"
         }
       ]
     },
@@ -11993,6 +12114,80 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "nativity.status": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "26171980a2848689",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "nativity.label": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ffb065cb0bf18530",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "nativity.regionNative": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "8943bd3f66ad2047",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "nativity.evidence": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "07b108283f86789a",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "nativity.status": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "nativity.label": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "nativity.regionNative": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "nativity.evidence": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+        "citations": [
+          {
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     }
   },
@@ -16563,8 +16758,8 @@
     },
     "toxic": {
       "toxic": true,
-      "note": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
-      "src": "fstg-garden-dossier-2026-12"
+      "note": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+      "src": "fstg-plant-review-2026-12"
     },
     "cost": {
       "low": 4,
@@ -16619,8 +16814,8 @@
     "cautions": [
       {
         "kind": "toxicity",
-        "text": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
-        "src": "fstg-garden-dossier-2026-12"
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+        "src": "fstg-plant-review-2026-12"
       },
       {
         "kind": "look-alike",
@@ -16720,17 +16915,13 @@
         ]
       },
       "toxic.toxic": {
-        "src": "fstg-garden-dossier-2026-12",
+        "src": "fstg-plant-review-2026-12",
         "confidence": "high",
-        "text": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
-            "accessed": "2026-12-16"
-          },
-          {
-            "url": "https://poison.org/articles/virginia-creeper-and-wisteria-toxicity-192",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -16746,13 +16937,13 @@
         ]
       },
       "cautions": {
-        "src": "fstg-garden-dossier-2026-12",
-        "confidence": "medium",
-        "text": "Poison ivy confusion; check five leaflets and adhesive pads (Buy nursery-propagated; Michigan protection status unknown.)",
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
         "citations": [
           {
-            "url": "https://ask.ifas.ufl.edu/publication/ep220",
-            "accessed": "2026-12-16"
+            "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -16786,6 +16977,17 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
             "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+            "accessed": "2026-12-31"
           }
         ]
       }
@@ -16857,10 +17059,24 @@
         "mapped": "union of 2 cleared voucher claims: gbif-cmu-herbarium"
       },
       "toxic.toxic": {
-        "src": "fstg-garden-dossier-2026-12",
-        "claimId": "80cb9afdb61bfd98",
-        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
-        "reviewedAt": "2026-12-16T23:39:51.518Z",
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "e5a20129e86a2a4d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "toxic.note": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "1ae8fcf5d3a576ad",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "cautions": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "82db9a9b87e81c0b",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
       }
     }
@@ -17803,7 +18019,7 @@
     "wildlife": {
       "pollinators": "low",
       "birds": "high",
-      "hostPlant": false,
+      "hostPlant": true,
       "note": "Satyr larvae; seed for birds (research, medium confidence). Editorial tags: bird-food.",
       "src": "estimate"
     },
@@ -18016,6 +18232,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Host for some satyr butterfly caterpillars.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/carex-grayi/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -18062,6 +18289,13 @@
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true,
         "mapped": "union of 6 cleared voucher claims: gbif-cmu-herbarium, gbif-nybg-herbarium, gbif-harvard-herbaria"
+      },
+      "wildlife.hostPlant": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "a02e97f3f43db73f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
       }
     }
   },
@@ -18175,8 +18409,9 @@
         8,
         9
       ],
-      "colour": "#d5c9ea",
-      "src": "estimate"
+      "colour": "#f2a516",
+      "src": "estimate",
+      "accentColour": "#503421"
     },
     "appearance": {
       "winterColour": "#8a7a62",
@@ -18436,6 +18671,28 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Yellow to orange rays surround a domed centre.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.accentColour": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The centre can be brown or green.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -18518,6 +18775,22 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T23:39:51.518Z",
         "auto": true
+      },
+      "bloom.colour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "ff0a32d64e7c85e2",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true,
+        "mapped": "yellow-orange → #f2a516 (display swatch)"
+      },
+      "bloom.accentColour": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "770cc32528d38729",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true,
+        "mapped": "brown → #503421 (display swatch)"
       }
     }
   },
@@ -18722,7 +18995,12 @@
     "cautions": [
       {
         "kind": "other",
-        "text": "Exposure hazard; see toxicity. Michigan protection status unknown. Buy nursery-propagated.",
+        "text": "Barbed seed tips can injure dogs’ eyes. Keep this grass away from dog runs.",
+        "src": "fstg-plant-review-2026-12"
+      },
+      {
+        "kind": "other",
+        "text": "Michigan protection status unknown. Buy nursery-propagated.",
         "src": "estimate"
       }
     ],
@@ -18802,13 +19080,13 @@
         ]
       },
       "cautions": {
-        "src": "fstg-garden-dossier-2026-12",
-        "confidence": "medium",
-        "text": "Exposure hazard; see toxicity (Michigan protection status unknown. Buy nursery-propagated.)",
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Barbed seed tips can injure dogs’ eyes. Keep this grass away from dog runs.",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/elymus-canadensis/",
-            "accessed": "2026-12-16"
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -18920,6 +19198,13 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
         "auto": true
+      },
+      "cautions": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "7f608482ff9fedf4",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
       }
     }
   },
@@ -18975,7 +19260,7 @@
       "habit": "broadleaf shrub; creeping, dense, prostrate, spreading; broadleaf evergreen; pink, white",
       "lifespan": "woody",
       "unit": "shrub",
-      "evergreen": false,
+      "evergreen": true,
       "src": "estimate"
     },
     "size": {
@@ -19239,6 +19524,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "A broadleaf evergreen.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -19328,6 +19624,13 @@
         "claimId": "3454b65e625e85a0",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
+        "auto": true
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "7b68c2310ab1f90e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
       }
     }
@@ -19774,10 +20077,10 @@
       "src": "estimate"
     },
     "size": {
-      "height": 0.8,
+      "height": 0.4572,
       "spread": 0.152,
-      "maxHeight": 0.8,
-      "heightYr3": 0.72,
+      "maxHeight": 0.4572,
+      "heightYr3": 0.4115,
       "spreadYr3": 0.137,
       "spacing": 0.3,
       "src": "estimate",
@@ -20018,6 +20321,39 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "size.height": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Usually 10 to 18 inches tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/two-leaf-miterwort",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "Usually 10 to 18 inches tall.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/two-leaf-miterwort",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.heightYr3": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "medium",
+        "text": "Year three estimate: 90% of the 18-inch height.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/two-leaf-miterwort",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -20063,6 +20399,27 @@
         "claimId": "e3ebfd97cad21e67",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
+        "auto": true
+      },
+      "size.height": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "dcb08e24f8497efd",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "size.maxHeight": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "91fb389bcf27ef45",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
+        "auto": true
+      },
+      "size.heightYr3": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "a9c391471013251b",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
       }
     }
@@ -20119,7 +20476,7 @@
       "habit": "fern; arching, creeping; broadleaf evergreen",
       "lifespan": "perennial",
       "unit": "plug",
-      "evergreen": false,
+      "evergreen": true,
       "src": "estimate"
     },
     "size": {
@@ -20361,6 +20718,17 @@
             "accessed": "2026-12-16"
           }
         ]
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "confidence": "high",
+        "text": "The fronds stay green over winter.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/dryopteris-marginalis/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -20406,6 +20774,13 @@
         "claimId": "a1156e8fa8d5e28b",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T09:11:01.417Z",
+        "auto": true
+      },
+      "form.evergreen": {
+        "src": "fstg-plant-review-2026-12",
+        "claimId": "19b3acea21bdfb29",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
       }
     }

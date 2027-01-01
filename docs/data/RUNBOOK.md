@@ -297,6 +297,9 @@ For `bloom.colour` and optional `bloom.accentColour`, propose a **name**, never 
 
 | Source description  | Normalized name | Swatch    |
 | ------------------- | --------------- | --------- |
+| yellow-orange       | yellow-orange   | `#f2a516` |
+| brown               | brown           | `#503421` |
+| white               | white           | `#f4efe6` |
 | red                 | red             | `#b8322a` |
 | pink-white          | pink-white      | `#f1dcdc` |
 | yellow              | yellow          | `#e8c547` |

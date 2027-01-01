@@ -26,7 +26,11 @@
       "method": "deterministic read; season-to-month map used only for the conflict check",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "bloom.months", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "bloom.months",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -78,7 +82,10 @@
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://ask.ifas.ufl.edu/publication/ep220", "accessed": "2026-12-16" }
+        {
+          "url": "https://ask.ifas.ufl.edu/publication/ep220",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -96,7 +103,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "6d46f66edc7cc8386b790caee2d559c8964bc126c465b5fa791c55a8a2bd2ea6",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -137,7 +147,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Often resistant", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Often resistant",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "high",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -178,8 +192,16 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "c714d5e3476c00390ad0b5c9de33a90095ab85d90245e613585a1bd6b7481e2f",
-      "quotedValue": { "total": 13, "counties": 4 },
-      "normalizedValue": { "Clare": 1, "Clinton": 1, "Jackson": 2, "Lenawee": 2 },
+      "quotedValue": {
+        "total": 13,
+        "counties": 4
+      },
+      "normalizedValue": {
+        "Clare": 1,
+        "Clinton": 1,
+        "Jackson": 2,
+        "Lenawee": 2
+      },
       "unit": "voucher records per county",
       "scope": "Michigan preserved specimens under the accepted name and its unique WCVP synonyms, with a county facet (georeferenced only); documented-in counts, never coordinates or absence",
       "method": "A: JSON facet parse; B: raw regex over the response; GADM ids mapped to county names",
@@ -190,8 +212,18 @@
         "extractorA": "gbif-facet-json@1",
         "extractorB": "gbif-facet-regex@1",
         "agree": true,
-        "valueA": { "Clare": 1, "Clinton": 1, "Jackson": 2, "Lenawee": 2 },
-        "valueB": { "Clare": 1, "Clinton": 1, "Jackson": 2, "Lenawee": 2 }
+        "valueA": {
+          "Clare": 1,
+          "Clinton": 1,
+          "Jackson": 2,
+          "Lenawee": 2
+        },
+        "valueB": {
+          "Clare": 1,
+          "Clinton": 1,
+          "Jackson": 2,
+          "Lenawee": 2
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -219,7 +251,11 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "8b500bcddb4a9faf0accb4f2582b6c7d9251032d86378e2c79d4433a0b10ff15",
-      "quotedValue": { "recordsRead": 13, "recordsTotal": 13, "counties": 7 },
+      "quotedValue": {
+        "recordsRead": 13,
+        "recordsTotal": 13,
+        "counties": 7
+      },
       "normalizedValue": {
         "Charlevoix": 3,
         "Clare": 1,
@@ -284,7 +320,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "contentSha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
-      "quotedValue": { "area_code_l3": "MIC", "status": "native" },
+      "quotedValue": {
+        "area_code_l3": "MIC",
+        "status": "native"
+      },
       "normalizedValue": "native",
       "unit": null,
       "scope": "Michigan (TDWG level-3 area MIC) native status in WCVP",
@@ -370,7 +409,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Perennial", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "woody",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -473,7 +516,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "light.levels",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -526,15 +573,24 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "conifer": false, "text": "Deciduous five-leaflet vine; blue-black fruit" },
-        "valueB": { "conifer": false, "text": "Deciduous five-leaflet vine; blue-black fruit" }
+        "valueA": {
+          "conifer": false,
+          "text": "Deciduous five-leaflet vine; blue-black fruit"
+        },
+        "valueB": {
+          "conifer": false,
+          "text": "Deciduous five-leaflet vine; blue-black fruit"
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
       "state": "held",
       "confidence": "medium",
       "citations": [
-        { "url": "https://ask.ifas.ufl.edu/publication/ep220", "accessed": "2026-12-16" }
+        {
+          "url": "https://ask.ifas.ufl.edu/publication/ep220",
+          "accessed": "2026-12-16"
+        }
       ],
       "review": null
     },
@@ -552,7 +608,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "30–50 ft supported", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "30–50 ft supported",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": [9.144, 15.24],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -600,7 +660,11 @@
       "method": "feet to metres (x 0.3048), 3 dp",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "size.maxHeight", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "size.maxHeight",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -628,7 +692,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "30–50 ft supported", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "30–50 ft supported",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": [9.144, 15.24],
       "unit": "m",
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -714,7 +782,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "1842b839d02bea6858b9239d7107e043b0d33429ba225350eabb5594a2cc0b4c",
-      "quotedValue": { "min": 5, "max": 7.5 },
+      "quotedValue": {
+        "min": 5,
+        "max": 7.5
+      },
       "normalizedValue": [5, 7.5],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -835,14 +906,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "1842b839d02bea6858b9239d7107e043b0d33429ba225350eabb5594a2cc0b4c",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": null, "provenance": "unknown" },
+      "related": {
+        "field": "soil.textures",
+        "value": null,
+        "provenance": "unknown"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -881,7 +960,10 @@
         "confidence": "medium",
         "note": ""
       },
-      "normalizedValue": { "textures": ["sand", "loam", "clay"], "partial": false },
+      "normalizedValue": {
+        "textures": ["sand", "loam", "clay"],
+        "partial": false
+      },
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
       "method": "A: dossier normaliser (soilTexturePH); B: independent reader",
@@ -892,8 +974,14 @@
         "extractorA": "dossier-parse@1",
         "extractorB": "dossier-reader-b@1",
         "agree": true,
-        "valueA": { "textures": ["sand", "loam", "clay"], "partial": false },
-        "valueB": { "textures": ["sand", "loam", "clay"], "partial": false }
+        "valueA": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        },
+        "valueB": {
+          "textures": ["sand", "loam", "clay"],
+          "partial": false
+        }
       },
       "conflicts": [],
       "holdReasons": ["medium confidence: shown as an estimate with its citations, not sourced"],
@@ -1062,7 +1150,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -1074,8 +1165,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -1103,7 +1200,11 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "contentSha256": "7e4bf81fbd404aa3ad51f99a211a9e7ebb878a25f89ac4e57dd843c34204a439",
-      "quotedValue": { "value": "Songbirds eat fruit", "confidence": "medium", "note": "" },
+      "quotedValue": {
+        "value": "Songbirds eat fruit",
+        "confidence": "medium",
+        "note": ""
+      },
       "normalizedValue": "Songbirds eat fruit",
       "unit": null,
       "scope": "Michigan garden use, from cited research written in our own words",
@@ -1129,6 +1230,211 @@
         }
       ],
       "review": null
+    },
+    {
+      "claimId": "1ae8fcf5d3a576ad",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "toxic.note",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+      "recordId": "virginia-creeper.toxic.note",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "f348bd0350e2e0bdb94affbd2d71b6947dba9f325abd94e4d90228fcd273efa6",
+      "quotedValue": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+      "normalizedValue": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+      "unit": null,
+      "scope": "toxic.note",
+      "method": "Project summary of the cited record.",
+      "packValue": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+        "valueB": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat."
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json toxic.note",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e5a20129e86a2a4d",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "toxic.toxic",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+      "recordId": "virginia-creeper.toxic.toxic",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "f348bd0350e2e0bdb94affbd2d71b6947dba9f325abd94e4d90228fcd273efa6",
+      "quotedValue": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+      "normalizedValue": true,
+      "unit": null,
+      "scope": "toxic.toxic",
+      "method": "Project summary of the cited record.",
+      "packValue": true,
+      "packProvenance": "reviewed",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": true,
+        "valueB": true
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json toxic.toxic",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "82db9a9b87e81c0b",
+      "taxon": "Parthenocissus quinquefolia",
+      "conceptId": "wcvp:2548124",
+      "field": "cautions",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+      "recordId": "virginia-creeper.cautions",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "f348bd0350e2e0bdb94affbd2d71b6947dba9f325abd94e4d90228fcd273efa6",
+      "quotedValue": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+      "normalizedValue": [
+        {
+          "kind": "toxicity",
+          "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+          "src": "fstg-plant-review-2026-12"
+        },
+        {
+          "kind": "look-alike",
+          "text": "Has five leaflets; often confused with poison ivy (three leaflets). Its berries are not for people.",
+          "src": "estimate"
+        },
+        {
+          "kind": "look-alike",
+          "text": "Poison ivy confusion; check five leaflets and adhesive pads. Buy nursery-propagated; Michigan protection status unknown.",
+          "src": "estimate"
+        }
+      ],
+      "unit": null,
+      "scope": "cautions",
+      "method": "Project summary of the cited record.",
+      "packValue": [
+        {
+          "kind": "toxicity",
+          "text": "People: berry and leaf oxalate crystals irritate mouth and throat; pets and livestock unknown.",
+          "src": "fstg-garden-dossier-2026-12"
+        },
+        {
+          "kind": "look-alike",
+          "text": "Has five leaflets; often confused with poison ivy (three leaflets). Its berries are not for people.",
+          "src": "estimate"
+        },
+        {
+          "kind": "look-alike",
+          "text": "Poison ivy confusion; check five leaflets and adhesive pads. Buy nursery-propagated; Michigan protection status unknown.",
+          "src": "estimate"
+        }
+      ],
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [
+          {
+            "kind": "toxicity",
+            "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+            "src": "fstg-plant-review-2026-12"
+          },
+          {
+            "kind": "look-alike",
+            "text": "Has five leaflets; often confused with poison ivy (three leaflets). Its berries are not for people.",
+            "src": "estimate"
+          },
+          {
+            "kind": "look-alike",
+            "text": "Poison ivy confusion; check five leaflets and adhesive pads. Buy nursery-propagated; Michigan protection status unknown.",
+            "src": "estimate"
+          }
+        ],
+        "valueB": [
+          {
+            "kind": "toxicity",
+            "text": "Eating the berries can be fatal. The berries and leaves can irritate the mouth and throat.",
+            "src": "fstg-plant-review-2026-12"
+          },
+          {
+            "kind": "look-alike",
+            "text": "Has five leaflets; often confused with poison ivy (three leaflets). Its berries are not for people.",
+            "src": "estimate"
+          },
+          {
+            "kind": "look-alike",
+            "text": "Poison ivy confusion; check five leaflets and adhesive pads. Buy nursery-propagated; Michigan protection status unknown.",
+            "src": "estimate"
+          }
+        ]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json cautions",
+        "auto": true
+      }
     }
   ],
   "history": [

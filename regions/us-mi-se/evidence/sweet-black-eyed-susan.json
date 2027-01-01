@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "908eef9ee31af50dc4d7ce654fbc23d6906289fb04a16ca1e2e19c477725efa6",
-      "quotedValue": { "miRank": "SX", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SX",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SX",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -35,7 +38,10 @@
         "valueB": "SX"
       },
       "conflicts": [
-        { "kind": "human-gate", "detail": "conservation.miStateRank always needs a named reviewer" }
+        {
+          "kind": "human-gate",
+          "detail": "conservation.miStateRank always needs a named reviewer"
+        }
       ],
       "holdReasons": ["human-gate: conservation.miStateRank always needs a named reviewer"],
       "state": "held",
@@ -56,7 +62,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -68,8 +77,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -80,6 +95,226 @@
         "at": "2026-12-22T07:03:58.196Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "26171980a2848689",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "nativity.status",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://michiganflora.net/record/438",
+      "recordId": "sweet-black-eyed-susan.nativity.status",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "489b698fccdf94eaec601859c5e669d43cc3e1c365903729286ec14750411dea",
+      "quotedValue": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+      "normalizedValue": "us-native",
+      "unit": null,
+      "scope": "nativity.status",
+      "method": "Project summary of the cited record.",
+      "packValue": "region-native",
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "us-native",
+        "valueB": "us-native"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://michiganflora.net/record/438",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json nativity.status",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "ffb065cb0bf18530",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "nativity.label",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://michiganflora.net/record/438",
+      "recordId": "sweet-black-eyed-susan.nativity.label",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "489b698fccdf94eaec601859c5e669d43cc3e1c365903729286ec14750411dea",
+      "quotedValue": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+      "normalizedValue": "US native, not Michigan native",
+      "unit": null,
+      "scope": "nativity.label",
+      "method": "Project summary of the cited record.",
+      "packValue": "Michigan native",
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "US native, not Michigan native",
+        "valueB": "US native, not Michigan native"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://michiganflora.net/record/438",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json nativity.label",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "8943bd3f66ad2047",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "nativity.regionNative",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://michiganflora.net/record/438",
+      "recordId": "sweet-black-eyed-susan.nativity.regionNative",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "489b698fccdf94eaec601859c5e669d43cc3e1c365903729286ec14750411dea",
+      "quotedValue": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+      "normalizedValue": false,
+      "unit": null,
+      "scope": "nativity.regionNative",
+      "method": "Project summary of the cited record.",
+      "packValue": true,
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": false,
+        "valueB": false
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://michiganflora.net/record/438",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json nativity.regionNative",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "07b108283f86789a",
+      "taxon": "Rudbeckia subtomentosa",
+      "conceptId": "wcvp:3123661",
+      "field": "nativity.evidence",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://michiganflora.net/record/438",
+      "recordId": "sweet-black-eyed-susan.nativity.evidence",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "489b698fccdf94eaec601859c5e669d43cc3e1c365903729286ec14750411dea",
+      "quotedValue": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+      "normalizedValue": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+          "ref": "438",
+          "url": "https://michiganflora.net/record/438",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "unit": null,
+      "scope": "nativity.evidence",
+      "method": "Project summary of the cited record.",
+      "packValue": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora record for this species lists it as native to Michigan.",
+          "ref": "438",
+          "url": "https://michiganflora.net/record/438",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": [
+          {
+            "source": "michigan-flora",
+            "claim": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+            "ref": "438",
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ],
+        "valueB": [
+          {
+            "source": "michigan-flora",
+            "claim": "Michigan Flora treats this species as non-native in Michigan. Its range extends into Indiana.",
+            "ref": "438",
+            "url": "https://michiganflora.net/record/438",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://michiganflora.net/record/438",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json nativity.evidence",
         "auto": true
       }
     }

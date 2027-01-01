@@ -26,7 +26,11 @@
       "method": "deterministic read; lower-cased",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "light.levels", "value": ["full", "part"], "provenance": "fstg-kit" },
+      "related": {
+        "field": "light.levels",
+        "value": ["full", "part"],
+        "provenance": "fstg-kit"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -60,7 +64,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "cfccbe7f7f635d175b9d6b17c9a7c16dfc582ae195c3a2200b57eb028b6b56b6",
-      "quotedValue": { "min": 5.2, "max": 7.5 },
+      "quotedValue": {
+        "min": 5.2,
+        "max": 7.5
+      },
       "normalizedValue": [5.2, 7.5],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -142,14 +149,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "cfccbe7f7f635d175b9d6b17c9a7c16dfc582ae195c3a2200b57eb028b6b56b6",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -207,6 +222,53 @@
         "at": "2026-12-16T22:21:46.415Z",
         "decision": "approved",
         "note": "applied to species.json water.drought",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "5db2281263d372d9",
+      "taxon": "Rubus occidentalis",
+      "conceptId": "wcvp:2984756",
+      "field": "bloom.colour",
+      "source": "fstg-plant-review-2026-12",
+      "sourceTitle": "FSTG plant review",
+      "release": "2026-12-31",
+      "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+      "recordId": "black-raspberry.bloom.colour",
+      "accessed": "2026-12-31",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "407de8b8af8375749c8face61c0bc13ce8f57bd4b97aadf130169509d05d9d7e",
+      "quotedValue": "The flowers have five white petals.",
+      "normalizedValue": "white",
+      "unit": null,
+      "scope": "bloom.colour",
+      "method": "Project summary of the cited record.",
+      "packValue": "#5a2a5a",
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": "white",
+        "valueB": "white"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/rubus-occidentalis/",
+          "accessed": "2026-12-31"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-01T04:49:17.984Z",
+        "decision": "approved",
+        "note": "Applied to species.json bloom.colour",
         "auto": true
       }
     }

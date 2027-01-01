@@ -84,6 +84,21 @@ describe('region pack us-mi-se', () => {
     expect(bad).toEqual([]);
   });
 
+  it('separates ingestion and contact hazards from physical injury', () => {
+    const get = (id: string) => species.find((s) => s.id === id)!;
+    expect(get('butterfly-milkweed').toxic.note).toMatch(/clear sap/);
+    expect(get('virginia-creeper').toxic.note).toMatch(/berries can be fatal/);
+    expect(get('canada-wildrye').toxic.toxic).toBeNull();
+    expect(get('canada-wildrye').cautions?.[0]?.text).toMatch(/dogs.*eyes/);
+    for (const id of ['butterfly-milkweed', 'virginia-creeper', 'canada-wildrye']) {
+      const key = id === 'canada-wildrye' ? 'cautions' : 'toxic.toxic';
+      expect(get(id).fieldCitations?.[key]?.citations[0]).toMatchObject({
+        url: expect.stringMatching(/^https:\/\/plants\.ces\.ncsu\.edu\//),
+        accessed: '2026-12-31',
+      });
+    }
+  });
+
   it('nativity has evidence from a known source', () => {
     for (const s of species) {
       expect(s.nativity.evidence.length, s.id).toBeGreaterThan(0);
@@ -100,7 +115,11 @@ describe('region pack us-mi-se', () => {
     expect(smoke.nativity.label).toBe('US native, not Michigan native');
     const michiganNative = species.filter((s) => s.nativity.regionNative);
     expect(michiganNative.some((s) => s.id === smoke.id)).toBe(false);
-    expect(michiganNative.length).toBe(species.length - 1);
+    expect(michiganNative.length).toBe(species.length - 2);
+    const sweet = species.find((s) => s.id === 'sweet-black-eyed-susan')!;
+    expect(sweet.nativity).toMatchObject({ status: 'us-native', regionNative: false });
+    expect(sweet.nativity.evidence[0]?.url).toBe('https://michiganflora.net/record/438');
+    expect(JSON.stringify(styles)).not.toContain(sweet.id);
   });
 
   it('styles, rules and objects are schema-valid and reference real species', () => {

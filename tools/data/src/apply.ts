@@ -114,6 +114,9 @@ export function defaultSourceMatcher(cacheDir: string, root: string = REPO_ROOT)
 const LEVEL3 = ['low', 'medium', 'high'];
 // Display approximations, not measured colours. See docs/data/RUNBOOK.md.
 const BLOOM_SWATCHES = new Map([
+  ['white', '#f4efe6'],
+  ['brown', '#503421'],
+  ['yellow-orange', '#f2a516'],
   ['red', '#b8322a'],
   ['pink-white', '#f1dcdc'],
   ['yellow', '#e8c547'],
