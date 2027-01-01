@@ -74,6 +74,32 @@ it('changes attached displays with age and month, retaining buttonbush nutlets i
   expect(lod.getObjectForDistance(8)?.name).toBe('holly');
 });
 
+it('uses round clusters at distance and centimetre-scale heads on stalks', () => {
+  const holly = display('winterberry', 1).getObjectByName('holly') as T.InstancedMesh;
+  expect(holly.geometry).toBeInstanceOf(T.IcosahedronGeometry);
+  const matrix = new T.Matrix4();
+  holly.getMatrixAt(0, matrix);
+  const scale = new T.Vector3().setFromMatrixScale(matrix);
+  expect(scale.x).toBeCloseTo(scale.y, 6);
+  expect(scale.x).toBeLessThan(0.019);
+  for (const [month, stage] of [
+    [7, 'blossom'],
+    [9, 'seed'],
+  ] as const) {
+    const buttons = display('buttonbush', month).getObjectByName(
+      `buttonbush:${stage}`,
+    ) as T.InstancedMesh;
+    buttons.geometry.computeBoundingBox();
+    const box = buttons.geometry.boundingBox!;
+    expect(box.min.y).toBeCloseTo(0);
+    expect(box.max.y).toBeGreaterThan(0.1);
+    const size = box.getSize(new T.Vector3());
+    expect(size.x).toBeCloseTo(size.z, 3);
+    expect(size.x).toBeGreaterThan(0.025);
+    expect(size.x).toBeLessThanOrEqual(0.03501);
+  }
+});
+
 it('keeps smoke separate from proxy fruit, first-year foliage and fall colour', () => {
   const tree = (m: number) => display('cotinus-coggygria', m);
   for (const month of [6, 7, 8]) expect(tree(month).getObjectByName('smoke')).toBeDefined();
