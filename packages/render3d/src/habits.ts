@@ -1,3 +1,4 @@
+import { fruitColour } from './crownDetail';
 import { meadowPreview } from './preview';
 import * as T from 'three';
 import { createRng, hashString } from '@fstg/engine';
@@ -36,15 +37,39 @@ export function specimen(
 ) {
   const card = habitFor(s.id);
   const form =
-    s.form.kind === 'flower' &&
-    s.form.shape?.tags.find((t) => ['button', 'plume', 'daisy'].includes(t));
+    (s.form.kind === 'flower' || s.form.kind === 'bulb') &&
+    s.form.shape?.tags.find((t) =>
+      [
+        'button',
+        'plume',
+        'daisy',
+        'spire',
+        'umbel',
+        'screen',
+        'mound',
+        'groundcover',
+        'tuft',
+      ].includes(t),
+    );
   const liatris = preview && s.id === 'marsh-blazing-star';
   const ginger = s.id === 'wild-ginger' && !!monthLook(s, month).leaf;
   if (!ginger && !card && !form && !liatris && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
     rng = createRng(hashString(s.id)),
     rand = (a: number, b: number) => rng.range(a, b);
-  const tone = bladeColour(s, state);
+  const forb = s.form.kind === 'flower' || s.form.kind === 'bulb';
+  // October is a mix of green and drying tissue, not winter dormancy.
+  // Respect explicit fall swatches and late flowers.
+  const drying =
+    forb &&
+    month === 10 &&
+    !!state.leaf &&
+    !Object.hasOwn(foliage.plants[s.id as keyof typeof foliage.plants]?.fall ?? {}, 10);
+  const tone = drying
+    ? new T.Color(state.tint)
+        .lerp(new T.Color(s.appearance.winterColour), state.inBloom ? 0.36 : 0.72)
+        .getStyle()
+    : bladeColour(s, state);
   const leaf =
       month === 11 && !state.bare && !s.form.evergreen
         ? new T.Color(tone).offsetHSL(0, -0.06, 0.01).getStyle()
@@ -52,8 +77,8 @@ export function specimen(
           ? shade(tone, rand(0.74, 1.13))
           : tone,
     stalk = shade(leaf, state.standing ? 1.48 : 0.74),
-    flower =
-      state.flower && s.id === 'showy-goldenrod' ? border.showyGoldenrod.petal : state.flower;
+    flower = state.flower;
+  const spent = state.heads || (drying && !flower && s.bloom.months.some((m) => m >= 6 && m < 10));
   const pos: number[] = [],
     colors: number[] = [];
   const thin: number[] = [];
@@ -117,6 +142,15 @@ export function specimen(
       strip(mid, radial(tip, a, r * rand(0.91, 1.04), -drop), a, r * 0.31, r * 0.13, petal);
     }
   }
+  function ball(p: T.Vector3, r: number, c: string) {
+    dome(p, r, r, c, 6);
+    dome(p, r, -r, shade(c, 0.82), 6);
+  }
+  function seedHead(p: T.Vector3) {
+    const r = Math.min(0.024, w * 0.08);
+    dome(p, r, r * 1.6, '#705032');
+    dome(p, r, -r * 0.55, '#503925');
+  }
   const countFor = (n: number) => Math.max(1, Math.round(n * shoots));
   if (state.litter) {
     // Low crossed fragments, never a summer flower model squashed upright.
@@ -172,7 +206,8 @@ export function specimen(
         }
         bladeMask = 0;
       }
-      if (flower || state.heads) {
+      if (spent) seedHead(tip);
+      if (flower) {
         const c = flower ? new T.Color(flower).offsetHSL(0.045, -0.09, 0.025).getStyle() : stalk;
         for (let j = 0; j < 22; j++) {
           const p = tip.clone().multiplyScalar(1 - j * 0.013);
@@ -183,6 +218,71 @@ export function specimen(
           dome(q, r, -r, c, 5);
           if (flower && j < 16) blade(q, b, r, 0.017, 0.005, shade(c, 1.45));
         }
+      }
+    }
+  } else if (
+    (!card && form && !['daisy', 'button', 'plume'].includes(form)) ||
+    (!card && s.id === 'prairie-smoke')
+  ) {
+    // A leafy lower tier with the display raised on its own stalks. Dimensions
+    // are visual estimates in metres, compressed with the plug envelope.
+    const bells = ['wild-columbine', 'solomons-seal', 'prairie-smoke', 'michigan-lily'].includes(
+      s.id,
+    );
+    const fan = s.id === 'southern-blue-flag';
+    const spike = form === 'spire' || s.id === 'prairie-alumroot';
+    const low = form === 'groundcover' || s.id === 'wild-geranium';
+    const fruit = fruitColour(s, month);
+    const n = countFor(low ? 7 : 5);
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.4;
+      const tip = radial(origin, a, w * rand(0.14, 0.39), h * rand(0.74, 1));
+      stem(origin, tip, 0.006);
+      if (state.leaf)
+        for (let j = 0; j < 8; j++) {
+          const b = a + j * 2.4;
+          const t = low || fan ? 0.025 : j * 0.082;
+          blade(
+            tip.clone().multiplyScalar(t),
+            b,
+            w * rand(0.17, 0.42) * (1 - t),
+            h * (fan ? rand(0.42, 0.82) : low ? rand(0.22, 0.58) : 0.11),
+            w * (fan ? 0.055 : low ? 0.19 : 0.105),
+            shade(leaf, rand(0.65, 1.3)),
+          );
+        }
+      const r = Math.min(w * 0.15, h * 0.21, 0.045);
+      if (spent) seedHead(tip);
+      if (fruit) ball(tip, r * 0.62, fruit);
+      if (!flower) continue;
+      if (spike) {
+        for (let j = 0; j < 14; j++) {
+          const p = tip.clone().multiplyScalar(1 - j * 0.019);
+          const q = radial(p, a + j * 2.4, r * 0.55, r * 0.18);
+          stem(p, q, 0.003);
+          ball(q, r * (0.32 + (0.19 * j) / 14), flower);
+        }
+      } else if (bells) {
+        const mouth = radial(tip, a, r * 0.65, -r * 1.36);
+        stem(tip, mouth, 0.003);
+        dome(mouth, r * 0.78, r * 1.48, flower);
+        dome(mouth, r * 0.68, -r * 0.59, s.bloom.accentColour ?? flower);
+        for (let j = 0; j < 5; j++)
+          blade(mouth, (j * tau) / 5, r * 0.74, r * 1.78, r * 0.44, flower);
+      } else if (form === 'umbel') {
+        for (let j = 0; j < 12; j++) {
+          const p = radial(tip, j * 2.4, r * Math.sqrt(j) * 0.43, -r * j * 0.036);
+          stem(tip.clone().multiplyScalar(0.91), p, 0.003);
+          ball(p, r * 0.46, flower);
+        }
+      } else {
+        for (let j = 0; j < 5; j++) {
+          const b = a + (j * tau) / 5;
+          const mid = radial(tip, b, r * 0.7, r * 0.23);
+          strip(tip, mid, b, r * 0.24, r * 0.82, flower);
+          strip(mid, radial(tip, b, r * 1.11, r * 0.36), b, r * 0.82, r * 0.41, flower);
+        }
+        ball(tip, r * 0.29, s.bloom.accentColour ?? '#e4ad35');
       }
     }
   } else if (!card && form) {
@@ -204,9 +304,10 @@ export function specimen(
             shade(leaf, rand(0.75, 1.36)),
           );
         }
-      if (flower || state.heads) {
+      if (spent) seedHead(tip);
+      if (flower) {
         const c = flower ?? leaf,
-          r = Math.min(w * headRadius, h * 0.08);
+          r = Math.min(w * headRadius * (form === 'daisy' ? 1.52 : 1.16), h * 0.095);
         if (form === 'plume')
           for (let j = 0; j < 8; j++)
             dome(tip.clone().multiplyScalar(1 - j * 0.021), r * (0.45 + j * 0.12), r, c, 5);
@@ -254,13 +355,14 @@ export function specimen(
             continue;
           }
           if (flower && (s.id === 'sweet-black-eyed-susan' || s.id === 'blackeyed-susan')) {
-            rays(tip, r * 1.7, border.rays.yellow);
+            rays(tip, r * 1.7, flower);
             continue;
           }
-          dome(tip, r, r, c);
+          dome(tip, r, r, form === 'daisy' ? '#e2ac32' : c);
           dome(tip, r, -r, c);
           if (form === 'daisy' && flower)
-            for (let j = 0; j < 11; j++) blade(tip, (j * tau) / 11, r * 1.7, 0, r * 0.48, c);
+            for (let j = 0; j < 11; j++)
+              blade(tip, (j * tau) / 11, r * 1.87, r * 0.42, r * 0.82, c);
         }
       }
     }
@@ -449,8 +551,9 @@ export function specimen(
                 );
           }
         }
+      if (spent) seedHead(tip);
       if (!flower) continue;
-      const r = card.headDiameter / 2;
+      const r = card.headDiameter * (habit === 'tubes' || habit === 'umbel' ? 0.66 : 0.5);
       if ('sideSpikes' in card) {
         const fork = root.clone().lerp(tip, 0.92);
         for (let j = 0; j <= card.sideSpikes; j++) {
@@ -477,7 +580,7 @@ export function specimen(
           };
           for (let k = 0; k < tiers; k++) {
             for (let n = 0; n < sides; n++) {
-              const cream = shade(card.petal, preview ? rand(0.72, 1.08) : rand(0.41, 0.6));
+              const cream = shade(flower, rand(0.79, 1.15));
               tri(rim(k, n), rim(k, n + 1), rim(k + 1, n), cream);
               if (k + 1 < tiers) tri(rim(k + 1, n), rim(k, n + 1), rim(k + 1, n + 1), cream);
             }
@@ -654,6 +757,13 @@ export function specimen(
                 if (!distant)
                   tri(center, tip, radial(mid, dir - Math.PI / 2, side), shade(c, 0.91));
               }
+            }
+            const fruit = fruitColour(s, month);
+            if (fruit && m === 2) {
+              const r = Math.min(w * 0.015, 0.033);
+              const p = radial(center, angle, r * 2, -r * 2);
+              stem(center, p, 0.004, bark);
+              for (let j = 0; j < 4; j++) ball(radial(p, j * 2.4, r, j * r * 0.42), r, fruit);
             }
             if (flower && (maple || m !== 1)) {
               const r = card.headDiameter / 2,
