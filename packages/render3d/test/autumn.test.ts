@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { Group, InstancedMesh, Vector3 } from 'three';
+import { Group, InstancedMesh, Matrix4, MeshLambertMaterial, Vector3 } from 'three';
 import { species } from '@fstg/region-us-mi-se';
 import evidence from '../../../regions/us-mi-se/render/foliage-evidence.json';
 import foliage from '../../../regions/us-mi-se/render/foliage.json';
@@ -31,6 +31,12 @@ it('shows maroon pawpaw flowers on bare twigs before the summer canopy', () => {
     dressCrown(crown, s, month, 4, 'mature', [new Vector3(1, 2, 1)]);
     const blossom = crown.getObjectByName('pawpaw:blossom');
     expect(blossom).toBeInstanceOf(InstancedMesh);
+    if (!(blossom instanceof InstancedMesh) || !(blossom.material instanceof MeshLambertMaterial))
+      throw Error('Missing bell');
+    expect(blossom.material.color.getHexString()).toBe('7a3a50');
+    const matrix = new Matrix4();
+    blossom.getMatrixAt(0, matrix);
+    expect(new Vector3().setFromMatrixPosition(matrix).y).toBeLessThan(2);
   }
   expect(monthLook(s, 6)).toMatchObject({ flower: null, leaf: foliage.colours.green });
 });

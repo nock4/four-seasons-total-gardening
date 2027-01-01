@@ -411,13 +411,15 @@
     },
     "june-grass": {
       "sources": [
+        "https://extension.psu.edu/cool-season-native-ornamental-grasses-for-the-home-garden",
         "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285326"
       ],
+      "basis": "Penn State describes mature leaves as light gray or straw. October is an estimated display month.",
       "estimate": true,
       "habit": "seasonal",
       "green": "green",
-      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
-      "fall": {},
+      "greenMonths": [4, 5, 6, 7, 8, 9],
+      "fall": { "10": "straw brown" },
       "dormant": 11
     },
     "kinnikinnick": {

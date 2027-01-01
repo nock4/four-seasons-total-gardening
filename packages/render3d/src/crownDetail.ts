@@ -105,6 +105,31 @@ export function dressCrown(
       }
     });
   if (!tips.size) return;
+  if (s.id === 'pawpaw' && flower) {
+    // Penn State (foliage-evidence.json): hanging maroon bells, not the
+    // upright clusters below. One open skirt per twig in both crown LODs.
+    const bells = new T.InstancedMesh(
+      new T.CylinderGeometry(0.004, 0.019, 0.029, 6, 1, true),
+      new T.MeshLambertMaterial({
+        color: flower,
+        side: T.DoubleSide,
+        emissive: flower,
+        emissiveIntensity: 0.55,
+      }),
+      tips.size,
+    );
+    bells.name = `${s.id}:blossom`;
+    const inverse = group.matrixWorld.clone().invert();
+    let index = 0;
+    for (const p of tips.values()) {
+      bells.setMatrixAt(
+        index++,
+        new T.Matrix4().makeTranslation(p.x, p.y - 0.0145, p.z).premultiply(inverse),
+      );
+    }
+    group.add(bells);
+    return;
+  }
   // The cultivated proxy supplies the scaffold, not its fruit or flower colour.
   // https://plants.ces.ncsu.edu/plants/cotinus-coggygria/ : smoke is the
   // persistent hairy pedicels, distinct from the earlier tiny flowers.
