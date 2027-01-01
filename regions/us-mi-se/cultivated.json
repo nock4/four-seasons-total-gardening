@@ -2494,6 +2494,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "fallColour": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Leaves turn golden yellow in fall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -4609,7 +4620,8 @@
     },
     "bloom": {
       "src": "estimate",
-      "months": []
+      "months": [5, 6, 7],
+      "colourName": "Yellow"
     },
     "edible": {
       "src": "estimate",
@@ -4699,6 +4711,43 @@
             "accessed": "2026-12-31"
           }
         ]
+      },
+      "bloom.months": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Estimated flowering window: May, Jun, Jul.",
+        "citations": [
+          {
+            "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=c390",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colourName": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Small yellow flowers. Pink hairs on the flower stalks give the clusters a smoky look in summer (roughly June to August).",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "accessed": "2026-12-31"
+          },
+          {
+            "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=c390",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "fallColour": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Fall leaves range from yellow to red-purple.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -4730,7 +4779,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/cotinus-coggygria/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/cotinus-coggygria/",
+      "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=c390"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -5071,11 +5123,11 @@
     "size": {
       "src": "estimate",
       "height": 0.4572,
-      "spread": 1.0668,
+      "spread": 0.5334,
       "maxHeight": 0.6096,
       "heightYr3": 0.4572,
-      "spreadYr3": 1.0668,
-      "spacing": 1.0668,
+      "spreadYr3": 0.5334,
+      "spacing": 0.5334,
       "yr3Src": "estimate",
       "yr3Note": "Mature proxy, not measured growth."
     },
@@ -5093,7 +5145,7 @@
     },
     "bloom": {
       "src": "estimate",
-      "months": []
+      "months": [8, 9]
     },
     "edible": {
       "src": "estimate",
@@ -5127,11 +5179,11 @@
       "size.spread": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "[3.0, 4.0] feet",
+        "text": "Mature spread: 0.4572 to 0.6096 m. Layout uses the midpoint.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/hosta-plantaginea/",
-            "accessed": "2026-12-26"
+            "url": "http://missouribotanicalgarden.org/plantfinder/PlantFinderDetails.aspx?taxonid=281890",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -5167,6 +5219,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "bloom.months": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Estimated flowering window: Aug, Sep.",
+        "citations": [
+          {
+            "url": "http://missouribotanicalgarden.org/plantfinder/PlantFinderDetails.aspx?taxonid=281890",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -5176,7 +5239,7 @@
     "hardiness": "3a, 3b, 4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
     "matureMetres": {
       "height": [0.3048, 0.6096],
-      "spread": [0.9144, 1.2192]
+      "spread": [0.4572, 0.6096]
     },
     "spacingBasis": "spread midpoint, layout only",
     "moisture": ["medium"],
@@ -5198,7 +5261,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/hosta-plantaginea/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/hosta-plantaginea/",
+      "http://missouribotanicalgarden.org/plantfinder/PlantFinderDetails.aspx?taxonid=281890"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -7743,7 +7809,7 @@
     },
     "soil": {
       "src": "estimate",
-      "textures": ["loam"],
+      "textures": ["sand", "clay", "loam"],
       "drainage": ["well"],
       "ph": null,
       "salt": null
@@ -7818,6 +7884,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "soil.textures": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Sand, clay or loam. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://rhs.org.uk/plants/100995/veronica-spicata/details",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -7849,7 +7926,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/veronica-spicata/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/veronica-spicata/",
+      "https://rhs.org.uk/plants/100995/veronica-spicata/details"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -9078,7 +9158,8 @@
     },
     "bloom": {
       "src": "estimate",
-      "months": []
+      "months": [],
+      "colourName": "Purple"
     },
     "edible": {
       "src": "estimate",
@@ -9165,6 +9246,17 @@
         "citations": [
           {
             "url": "https://mipn.org/invasive-plant-list",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colourName": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Purple star-shaped flowers in round clusters.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/allium-giganteum/",
             "accessed": "2026-12-31"
           }
         ]
@@ -9764,7 +9856,8 @@
     },
     "bloom": {
       "src": "estimate",
-      "months": [7, 8]
+      "months": [7, 8],
+      "colourName": "White"
     },
     "edible": {
       "src": "estimate",
@@ -9855,6 +9948,17 @@
           },
           {
             "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colourName": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "White trumpets with yellow throats and pink-purple backs.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/lilium-regale/",
             "accessed": "2026-12-31"
           }
         ]
@@ -20525,12 +20629,12 @@
     },
     "size": {
       "src": "estimate",
-      "height": 0.4572,
-      "spread": 0.0762,
-      "maxHeight": 0.6096,
-      "heightYr3": 0.4572,
-      "spreadYr3": 0.0762,
-      "spacing": 0.0762,
+      "height": 0.1143,
+      "spread": 0.2286,
+      "maxHeight": 0.1524,
+      "heightYr3": 0.1143,
+      "spreadYr3": 0.2286,
+      "spacing": 0.2286,
       "yr3Src": "estimate",
       "yr3Note": "Mature proxy, not measured growth."
     },
@@ -20548,7 +20652,7 @@
     },
     "bloom": {
       "src": "estimate",
-      "months": []
+      "months": [6, 7, 8, 9]
     },
     "edible": {
       "src": "estimate",
@@ -20571,22 +20675,22 @@
       "size.height": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "[1.0, 2.0] feet",
+        "text": "Mature height: 0.0762 to 0.1524 m. Layout uses the midpoint.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/",
-            "accessed": "2026-12-26"
+            "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b144",
+            "accessed": "2026-12-31"
           }
         ]
       },
       "size.spread": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "[0.16666666666666666, 0.3333333333333333] feet",
+        "text": "Mature spread: 0.1524 to 0.3048 m. Layout uses the midpoint.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/",
-            "accessed": "2026-12-26"
+            "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b144",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -20622,6 +20726,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "bloom.months": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Estimated flowering window: Jun, Jul, Aug, Sep.",
+        "citations": [
+          {
+            "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b144",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "herb",
@@ -20630,8 +20745,8 @@
     "archetype": "herb-tuft",
     "hardiness": "4a, 4b, 5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b, 9a, 9b",
     "matureMetres": {
-      "height": [0.3048, 0.6096],
-      "spread": [0.0508, 0.1016]
+      "height": [0.0762, 0.1524],
+      "spread": [0.1524, 0.3048]
     },
     "spacingBasis": "spread midpoint, layout only",
     "moisture": ["medium"],
@@ -20664,7 +20779,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/chamaemelum-nobile/",
+      "https://missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b144"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false,
     "food": {
@@ -25272,6 +25390,17 @@
             "accessed": "2026-12-26"
           }
         ]
+      },
+      "bloomSeason": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Repeat flowering from early summer into fall. Local end date varies.",
+        "citations": [
+          {
+            "url": "https://rhs.org.uk/plants/96212/rosa-new-dawn-(cl)/details",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -25303,7 +25432,10 @@
         "https://mipn.org/invasive-plant-list"
       ]
     },
-    "sources": ["https://plants.ces.ncsu.edu/plants/rosa-new-dawn/"],
+    "sources": [
+      "https://plants.ces.ncsu.edu/plants/rosa-new-dawn/",
+      "https://rhs.org.uk/plants/96212/rosa-new-dawn-(cl)/details"
+    ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
   },
@@ -28624,7 +28756,7 @@
       "src": "estimate",
       "height": 0.762,
       "spread": 0.381,
-      "maxHeight": 0.9144,
+      "maxHeight": 1.8,
       "heightYr3": 0.762,
       "spreadYr3": 0.381,
       "spacing": 0.381,
@@ -28633,8 +28765,8 @@
     },
     "light": {
       "src": "estimate",
-      "levels": ["full"],
-      "minSunHours": 6
+      "levels": ["full", "part"],
+      "minSunHours": 2
     },
     "soil": {
       "src": "estimate",
@@ -28690,11 +28822,11 @@
       "light.levels": {
         "src": "estimate",
         "confidence": "medium",
-        "text": "['full']",
+        "text": "Full sun or partial shade.",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
-            "accessed": "2026-12-26"
+            "url": "https://rhs.org.uk/plants/11169/molinia-caerulea/details",
+            "accessed": "2026-12-31"
           }
         ]
       },
@@ -28734,6 +28866,17 @@
             "accessed": "2026-12-31"
           }
         ]
+      },
+      "size.maxHeight": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Height varies from 0.5 to 1.8 m by cultivar. The layout still represents a shorter form.",
+        "citations": [
+          {
+            "url": "https://rhs.org.uk/plants/11169/molinia-caerulea/details",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -28742,7 +28885,7 @@
     "archetype": "upright-grassy",
     "hardiness": "5a, 5b, 6a, 6b, 7a, 7b, 8a, 8b",
     "matureMetres": {
-      "height": [0.6096, 0.9144],
+      "height": [0.5, 1.8],
       "spread": [0.3048, 0.4572]
     },
     "spacingBasis": "spread midpoint, layout only",
@@ -28772,7 +28915,8 @@
     },
     "sources": [
       "https://plants.ces.ncsu.edu/plants/molinia-caerulea/",
-      "https://misin.msu.edu/facts"
+      "https://misin.msu.edu/facts",
+      "https://rhs.org.uk/plants/11169/molinia-caerulea/details"
     ],
     "reviewer": "vivi-auto",
     "midwestFlag": false
@@ -30457,7 +30601,8 @@
       "src": "estimate",
       "drainage": ["well"],
       "ph": null,
-      "salt": null
+      "salt": null,
+      "textures": ["sand", "clay", "loam"]
     },
     "bloom": {
       "src": "estimate",
@@ -30576,6 +30721,28 @@
             "accessed": "2026-12-31"
           }
         ]
+      },
+      "soil.textures": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Sand, clay or loam. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloomSeason": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Spring and summer. Parsnip normally flowers in its second year.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/pastinaca-sativa/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "vegetable",
@@ -30589,7 +30756,7 @@
     },
     "spacingBasis": "Layout estimate only; width not checked",
     "moisture": ["medium", "wet"],
-    "bloomSeason": [],
+    "bloomSeason": ["Spring", "Summer"],
     "harvest": {
       "days": null,
       "months": [],
@@ -30709,7 +30876,8 @@
     },
     "bloom": {
       "src": "estimate",
-      "months": []
+      "months": [5, 6],
+      "colourName": "Yellow"
     },
     "edible": {
       "src": "estimate",
@@ -30820,6 +30988,39 @@
             "accessed": "2026-12-31"
           }
         ]
+      },
+      "bloomSeason": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Spring and summer.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Estimated flowering window: May, Jun.",
+        "citations": [
+          {
+            "url": "https://www.misin.msu.edu/facts/177",
+            "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "bloom.colourName": {
+        "src": "estimate",
+        "confidence": "medium",
+        "text": "Yellow flowers.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/iris-pseudacorus/",
+            "accessed": "2026-12-31"
+          }
+        ]
       }
     },
     "category": "ornamental",
@@ -30833,7 +31034,7 @@
     },
     "spacingBasis": "Layout estimate only; width not checked",
     "moisture": ["medium", "wet"],
-    "bloomSeason": [],
+    "bloomSeason": ["Spring", "Summer"],
     "harvest": null,
     "sowing": null,
     "hazards": {
