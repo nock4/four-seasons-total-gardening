@@ -3,6 +3,7 @@ import type { Cultivated, Project } from '@fstg/schemas';
 import { run, setState, useStore } from './store';
 import { usePlant } from './actions';
 import './cultivated.css';
+import { CardPhoto } from './CardPhoto';
 export function Inclusion() {
   const st = useStore();
   return (
@@ -287,6 +288,7 @@ export function CropCard({ c }: { c: Cultivated }) {
         </header>
         <div class="crop-body">
           <Warnings c={c} card />
+          <CardPhoto key={c.id} s={c} />
           <p>
             Sun: {c.light.levels.join(' / ')} · Water:{' '}
             {c.moisture?.join(' / ') ?? 'Not checked yet'}

@@ -7,6 +7,7 @@ import type { ComponentChildren } from 'preact';
 import { photoCredits } from '@fstg/region-us-mi-se';
 import { photoCreditText } from '../core/card';
 import { speciesById } from './store';
+import { seasonal } from './CardPhoto';
 import { setState } from './store';
 
 /** Set by older builds' welcome sheet; nothing reads it now (kept so old test setups stay harmless). */
@@ -176,8 +177,9 @@ const DATA_SOURCES: [string, string, string][] = [
 
 /** Every plant photo with its author, licence and source page (from photos/credits.json). */
 function PhotoCreditsList() {
-  const rows = Object.entries(photoCredits.photos).flatMap(([id, list]) =>
-    list.map((p, i) => ({ id, i, p, name: speciesById.get(id)?.commonName ?? id })),
+  const rows = [...Object.entries(photoCredits.photos), ...Object.entries(seasonal)].flatMap(
+    ([id, list]) =>
+      list.map((p, i) => ({ id, i, p, name: speciesById.get(id)?.commonName ?? p.alt })),
   );
   if (rows.length === 0) return null;
   rows.sort((a, b) => a.name.localeCompare(b.name) || a.i - b.i);
@@ -191,10 +193,10 @@ function PhotoCreditsList() {
       <details class="small photo-credits" data-testid="photo-credits">
         <summary>All {rows.length} photo credits</summary>
         <ul>
-          {rows.map(({ id, i, p, name }) => (
-            <li key={`${id}-${i}`}>
+          {rows.map(({ i, p, name }) => (
+            <li key={p.file}>
               {name}
-              {i > 0 ? ' (2)' : ''}:{' '}
+              {i > 0 ? ` (${i + 1})` : ''}:{' '}
               <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">
                 {photoCreditText(p)}
               </a>{' '}

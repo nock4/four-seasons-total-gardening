@@ -42,3 +42,23 @@
 .card-photo figcaption a {
   color: inherit;
 }
+.season-strip {
+  display: flex;
+  gap: 4px;
+  margin-top: 5px;
+}
+.season-strip button {
+  flex: 1;
+  min-height: 44px;
+  padding: 3px;
+  font-size: 0.84rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+.season-strip button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
