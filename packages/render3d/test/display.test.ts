@@ -176,6 +176,25 @@ it.each([
   if (id.endsWith('-aster')) expect(colours(id, 9)).toContain('#ffcb38');
 });
 
+it('separates flowering and dry dropseed heads from the opaque leaf atlas', () => {
+  const s = by('prairie-dropseed');
+  const tint = (month: number) =>
+    specimen(s, month, s.size.height, s.size.spread)!.userData.panicleTint;
+  expect(tint(7)).toBeUndefined();
+  expect(tint(8)).toBe(0xdec2b8);
+  expect(tint(9)).toBe(tint(8));
+  expect(tint(10)).toBe(0xd6b47d);
+  expect(tint(1)).toBe(0xd5bf99);
+});
+
+it('reserves the cooler blue side rays for sky-blue aster', () => {
+  for (const month of [9, 10]) {
+    expect(colours('sky-blue-aster', month)).toContain('#718ddd');
+    expect(colours('heart-leaved-aster', month)).not.toContain('#718ddd');
+    expect(colours('smooth-aster', month)).not.toContain('#718ddd');
+  }
+});
+
 it.each(['sky-blue-aster', 'heart-leaved-aster', 'smooth-aster'])(
   'branches %s into secondary flower heads only in September and October',
   (id) => {
