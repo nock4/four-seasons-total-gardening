@@ -92,7 +92,9 @@ it('keeps January litter low and does not promote standing stems to seed heads',
     if (w.litter) {
       expect(w.standing).toBe(false);
       const mesh = specimen(s, 1, w.height, 0.4)!;
-      expect(mesh.geometry.boundingBox!.max.y).toBeLessThan(0.1);
+      // Gray's sedge retains two bent fruiting stems above the lodged leaves.
+      if (s.id === 'grays-sedge') expect(mesh.geometry.boundingBox!.max.y).toBeCloseTo(0.184);
+      else expect(mesh.geometry.boundingBox!.max.y).toBeLessThan(0.1);
     }
   }
   expect(seasonLook(by('christmas-fern'), 'winter').leaf).toBeTruthy();

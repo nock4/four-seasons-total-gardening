@@ -639,7 +639,9 @@ export function specimen(
       ? ['#986f45', '#d3bf91']
       : fall
         ? ['#863e22', '#f5bc55']
-        : ['#285640', '#789955'];
+        : month === 5
+          ? ['#397044', '#a4bc58']
+          : ['#285640', '#789955'];
     bladeMask = 1;
     for (let i = 0; i < n; i++) {
       const f = Math.sqrt((i + 0.5) / n),
@@ -1086,8 +1088,16 @@ export function specimen(
       : h;
   geo.translate(0, -box.min.y, 0);
   // Preserve the shorter standing culms rather than stretching them back to August height.
+  // Warm-season spring growth (MSU archive, 1997apr34.pdf). The May
+  // fraction is a visual estimate, not a measured monthly height.
   const slump =
-    s.id === 'prairie-dropseed' && state.heads && (month === 12 || month <= 3) ? 0.8 : 1;
+    s.id !== 'prairie-dropseed'
+      ? 1
+      : month === 5
+        ? 0.56
+        : state.heads && (month === 12 || month <= 3)
+          ? 0.8
+          : 1;
   const stature = collapsed
     ? 0.09
     : phlox && drying

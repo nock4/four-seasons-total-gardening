@@ -1462,6 +1462,7 @@ export function buildYard(
     info: PickInfo,
     diameter?: number,
     rim?: number,
+    dropseedBoundary?: Vec2[],
   ) => {
     if (s.id === 'trout-lily' && seasonLook(s, season, month).litter) return;
     const garden = opts.garden?.get(s.id);
@@ -1506,10 +1507,16 @@ export function buildYard(
     }
     if (!budgetOk(s, p.tris)) return;
     const rng = createRng(seed);
+    // Tilt only the outer row, using the bed rather than internal tile seams.
+    const edge =
+      s.id === 'prairie-dropseed' && dropseedBoundary
+        ? nearestEdge(dropseedBoundary, at)
+        : undefined;
+    const feather = edge ? Math.max(0, 1 - edge.dist / s.size.spacing) : 0;
     const sc =
       s.id === 'prairie-dropseed'
         ? !fixed && (age === 'mature' || age === 'year3')
-          ? rng.range(1.19, 1.49)
+          ? rng.range(1.29, 1.59) + feather * 0.11
           : rng.range(1.02, 1.36)
         : s.id === 'wild-ginger'
           ? rng.range(0.99, 1.24)
@@ -1537,6 +1544,12 @@ export function buildYard(
             rng.range(-0.13, 0.13),
           ),
         );
+      if (edge && feather) {
+        const [x, z] = edge.normal;
+        tmpQ.premultiply(
+          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(z, 0, -x), 0.22 * feather),
+        );
+      }
       const cone = s.id === 'orange-coneflower';
       const bergamot = s.id === 'wild-bergamot';
       const emergent =
@@ -1569,7 +1582,8 @@ export function buildYard(
             fixed
               ? 1
               : s.id === 'prairie-dropseed'
-                ? rng.range(0.79, 0.97) + 0.1 * Math.sin(2.6 * at[0] + 1.7 * at[1])
+                ? (rng.range(0.79, 0.97) + 0.1 * Math.sin(2.6 * at[0] + 1.7 * at[1])) *
+                  (1 - 0.32 * feather)
                 : rim !== undefined
                   ? rng.range(0.75, 1) * (1 - 0.22 * rim)
                   : emergent
@@ -1708,7 +1722,7 @@ export function buildYard(
     }
     pts.forEach((p, i) => {
       const rim = island ? Math.max(0, 1 - nearestEdge(d.polygon, p).dist / 0.55) : undefined;
-      plantAt(s, p, H(s), seed + i, info, undefined, rim);
+      plantAt(s, p, H(s), seed + i, info, undefined, rim, island?.polygon ?? d.polygon);
     });
   }
   const accents = project.planting.scatter
@@ -1819,7 +1833,7 @@ export function buildYard(
               noCare && accents.some(([x, z]) => Math.hypot(x - pt[0], z - pt[1]) < spacing * 1.12)
             ),
         )
-        .forEach((pt, i) => plantAt(s, pt, H(s), seed + i, info));
+        .forEach((pt, i) => plantAt(s, pt, H(s), seed + i, info, undefined, undefined, m.polygon));
       carpets++;
       continue;
     }
