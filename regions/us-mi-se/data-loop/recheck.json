@@ -191,7 +191,7 @@
       "speciesId": "devils-darning-needles",
       "field": "(new species, held)",
       "value": null,
-      "why": "Not applied: Clematis is a known toxic genus (protoanemonin) but the card said 'Toxicity not checked yet'; bloom colour magenta should be white. Source toxicity, then re-add.",
+      "why": "Not applied: Clematis is a known toxic genus (protoanemonin) but the card said 'Toxicity not checked yet'; bloom colour magenta should be white. Source toxicity, then re-add. Re-proposed unchanged by the weekly run 2027-01-02 and held again; correct the dossier entry or the weekly loop keeps re-proposing it.",
       "flaggedBy": "vivi-auto visual review 2026-12-19 (weekly species)",
       "status": "open"
     },
@@ -199,7 +199,7 @@
       "speciesId": "bluejacket",
       "field": "(new species, held)",
       "value": null,
-      "why": "Not applied: light included 'shade' and water included 'wet' for a sun/dry prairie spiderwort (FACU); 'Weedy' caution odd; UP record may be adventive. Source light/water, then re-add.",
+      "why": "Not applied: light included 'shade' and water included 'wet' for a sun/dry prairie spiderwort (FACU); 'Weedy' caution odd; UP record may be adventive. Source light/water, then re-add. Re-proposed unchanged by the weekly run 2027-01-02 and held again; correct the dossier entry or the weekly loop keeps re-proposing it.",
       "flaggedBy": "vivi-auto visual review 2026-12-19 (weekly species)",
       "status": "open"
     },
@@ -297,6 +297,78 @@
       "value": "Tree",
       "why": "Usually a multi-stem shrub/small tree forming thickets.",
       "flaggedBy": "vivi-auto visual review 2026-12-19 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "pussy-willow",
+      "field": "(new species, held)",
+      "value": null,
+      "why": "Not applied: height 12.2 m (USDA max) on a shrub card, typical 2-6 m; water 'average' only for a FACW willow with high flood tolerance. Source a garden height and average-wet water, then re-add.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "american-basswood",
+      "field": "light.levels",
+      "value": ["full", "part"],
+      "why": "Sourced shade tolerance 'high' but levels omit shade (runbook: high = full/part/shade). Basswood is shade tolerant.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "american-basswood",
+      "field": "water.levels",
+      "value": ["dry", "medium"],
+      "why": "'dry' sits oddly with drought tolerance low; basswood prefers moist well-drained soil.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "limber-honeysuckle",
+      "field": "water.levels",
+      "value": ["dry", "medium", "wet"],
+      "why": "'wet' contradicts FACU and flood tolerance low (NWPL FACU = dry-average).",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "limber-honeysuckle",
+      "field": "bloom.colour",
+      "value": "#c8507e",
+      "why": "Magenta; Lonicera dioica flowers are pale yellow to orange-red with a purplish tinge.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "limber-honeysuckle",
+      "field": "light.levels",
+      "value": ["full", "part"],
+      "why": "Woodland/thicket-edge vine; likely also part shade.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "indiangrass",
+      "field": "soil.textures",
+      "value": ["clay"],
+      "why": "Dossier 'clay' only overrode USDA sand/loam/clay; indiangrass grows on sand and loam too, so it will be wrongly excluded from sandy/loam sites.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "indiangrass",
+      "field": "bloom.months",
+      "value": [],
+      "why": "Empty ('not grown for flowers'); its Aug-Sep plumes are a main ornamental feature. Needs a cited bloom window.",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
+      "status": "open"
+    },
+    {
+      "speciesId": "jack-in-the-pulpit",
+      "field": "toxic.parts",
+      "value": null,
+      "why": "Toxic parts list includes 'bark' and 'stems' for a herbaceous corm plant (generic all-parts template).",
+      "flaggedBy": "vivi-auto visual review 2027-01-02 (weekly species)",
       "status": "open"
     }
   ]
