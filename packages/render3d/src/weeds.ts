@@ -192,7 +192,8 @@ export function weedsExtras(): ExtraModels {
       // where along the fence the vine is planted (local x), clamped onto the fence
       const ax: Vec2 = [Math.cos(support.rotation), -Math.sin(support.rotation)];
       const along = (at[0] - support.at[0]) * ax[0] + (at[1] - support.at[1]) * ax[1];
-      const x0 = Math.max(-half + 0.3, Math.min(half - 0.3, along));
+      const inset = Math.min(0.3, half);
+      const x0 = THREE.MathUtils.clamp(along, -half + inset, half - inset);
       const top = Math.max(0.6, h - 0.1);
       const path: Vec2[] = [
         [x0 - 0.15, -0.25],
@@ -221,13 +222,21 @@ export function weedsExtras(): ExtraModels {
       });
       const g = new THREE.Group();
       tintStand(geo, seasonLook(species, season).tint);
+      // The generator's spread extends past the path. Fit the whole fan
+      // to the support in fence coordinates, including the last leaflets.
+      geo.computeBoundingBox();
+      const { min, max } = geo.boundingBox!;
+      const scale = Math.min(1, width / (max.x - min.x));
+      const shift = THREE.MathUtils.clamp(0, -half - min.x * scale, half - max.x * scale);
+      geo.scale(scale, 1, 1);
+      geo.translate(shift, 0, 0);
       const m = mesh(geo, `weeds:vine:${id}`, true);
       // wall frame: x along the fence, y up, z out of the face we picked (the planted side)
       const nrm: Vec2 = [-ax[1], ax[0]];
       const side =
         (at[0] - support.at[0]) * nrm[0] + (at[1] - support.at[1]) * nrm[1] >= 0 ? 1 : -1;
       m.position.z = (side * Math.max(0.04, depth)) / 2;
-      if (side < 0) m.rotation.y = Math.PI;
+      if (side < 0) m.scale.z = -1;
       g.add(m);
       g.position.set(support.at[0], 0, support.at[1]);
       g.rotation.y = support.rotation;
