@@ -1003,17 +1003,25 @@ export function specimen(
       limb(new V(0, first, 0), new V(0, h * 0.94, 0), base * 0.87, base * 0.03, true);
     }
     const leafy = state.leaf || (flower && month >= 5 && !state.bare);
+    const pagoda = s.id === 'pagoda-dogwood';
     const green = state.leaf ?? '#587740';
     for (let i = 0; i < Math.max(2, countFor(card.tiers)); i++) {
       const t = i / (Math.max(2, countFor(card.tiers)) - 1),
         count = maple || shrub ? 1 : 5;
+      // Offset whole shelves, then favour one side within each tier.
+      const tier = pagoda && t > 0 && t < 1 ? t + rand(-0.064, 0.064) : t;
+      const longSide = pagoda ? rand(0, tau) : 0;
       for (let j = 0; j < count; j++) {
         const a = i * 2.4 + (j * tau) / count + rand(-0.21, 0.21);
         const root = radial(
           origin,
           a,
           shrub ? w * 0.055 : 0,
-          shrub ? 0 : first + (h - first) * t * (maple ? 0.79 : 0.86),
+          shrub
+            ? 0
+            : first +
+                (h - first) * tier * (maple ? 0.79 : 0.86) +
+                (pagoda ? h * rand(-0.025, 0.025) : 0),
         );
         const profile = shrub
           ? Math.sqrt(t)
@@ -1023,12 +1031,15 @@ export function specimen(
         const radius =
           maple || shrub
             ? w * 0.425 * profile * rand(0.83, 1.05)
-            : w * 0.49 * profile * rand(0.94, 1);
+            : w *
+              0.49 *
+              profile *
+              (pagoda ? rand(0.68, 1) * (1 + 0.26 * Math.cos(a - longSide)) : rand(0.94, 1));
         const rise = shrub
           ? h * (1 - card.arch * t)
           : maple
             ? (h - root.y) * card.arch
-            : h * card.arch;
+            : h * card.arch * (pagoda ? rand(0.56, 1.36) : 1);
         const end = radial(root, a, radius, rise);
         const bend = radial(
           root,
@@ -1102,7 +1113,8 @@ export function specimen(
               for (let j = 0; j < berries; j++) ball(radial(p, j * 2.4, r, j * r * 0.42), r, fruit);
             }
             if (flower && (maple || m !== 1)) {
-              const r = card.headDiameter / 2,
+              // Group the tiny pre-leaf maple flowers into visible sprays.
+              const r = maple ? Math.min(0.094, w * 0.009) : card.headDiameter / 2,
                 head = radial(center, a, maple ? 0 : r * 1.6, r * (maple ? 1 : 2.4));
               stem(center, head, 0.003, bark);
               dome(head, r, r * (maple || shrub ? 0.78 : 0.22), flower, 6);

@@ -13,11 +13,11 @@ const forms = {
   'eastern-redbud': { stems: 4, limbs: 6, clear: 0.33, bark: '#624239' },
   pawpaw: { stems: 1, limbs: 21, clear: 0.18, bark: '#65594a' },
   serviceberry: { stems: 6, limbs: 5, clear: 0.36, bark: '#81766c' },
-  'northern-white-cedar': { stems: 1, limbs: 64, clear: 0.05, bark: '#865f49' },
+  'northern-white-cedar': { stems: 1, limbs: 64, clear: 0.026, bark: '#865f49' },
   tamarack: { stems: 1, limbs: 55, clear: 0.14, bark: '#724c39' },
-  'yellow-birch': { stems: 1, limbs: 23, clear: 0.27, bark: '#bc935c' },
+  'yellow-birch': { stems: 1, limbs: 23, clear: 0.27, bark: '#938371' },
   'paper-birch': { stems: 3, limbs: 9, clear: 0.35, bark: '#eee6d9' },
-  chokecherry: { stems: 3, limbs: 8, clear: 0.18, bark: '#54413d' },
+  chokecherry: { stems: 5, limbs: 6, clear: 0.14, bark: '#54413d' },
 };
 const V = T.Vector3;
 const radial = (p: T.Vector3, a: number, r: number, y: number) =>
@@ -90,6 +90,14 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         const mark = start.clone().lerp(right.clone().lerp(other, t), 0.8);
         const out = ring(new V(), (a + b) / 2, r * 0.04);
         tri(start.add(out), mark.add(out), start.clone().addScaledVector(axis, h * 0.004), twig);
+        if (yellow) {
+          const lip = mark
+            .clone()
+            .addScaledVector(out, 6)
+            .addScaledVector(axis, r * 0.23);
+          tri(start, mark, lip, new T.Color('#b8a58b'));
+          tri(start, lip, start.clone().addScaledVector(axis, r * 0.16), new T.Color('#ccbaa1'));
+        }
       }
     }
   }
@@ -97,26 +105,43 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
   // middle. Cedar fans climb; larch tufts radiate from short spurs.
   function flush(p: T.Vector3, a: number, scale: number) {
     if (!state.leaf || (redbud && flower)) return;
-    const count = far ? 4 : cone ? 7 : 9;
+    if (cedar) {
+      // Overlapping lobes in one plane along a rising midrib.
+      const len = w * scale * noise(0.16, 0.29) * (far ? 1.32 : 1);
+      const tip = radial(p, a, len, len * noise(0.55, 1.45));
+      const tone = green.clone().multiplyScalar(noise(0.68, 1.48));
+      for (const sign of [-1, 1]) {
+        const side = a + (sign * Math.PI) / 2;
+        tri(p, radial(p.clone().lerp(tip, 0.55), side, len * 0.53, 0), tip, tone);
+        for (const f of far ? [0.43] : [0.24, 0.49, 0.71]) {
+          const node = p.clone().lerp(tip, f);
+          tri(
+            node,
+            radial(node, side, len * (0.77 - 0.46 * f), len * 0.29),
+            node.clone().lerp(tip, 0.72),
+            tone,
+          );
+        }
+      }
+      return;
+    }
+    const count = far ? 4 : cone ? 7 : iron ? 13 : 9;
     const size =
-      w *
-      (cedar ? 0.125 : larch ? 0.114 : paw ? 0.081 : iron ? 0.061 : 0.073) *
-      scale *
-      (far ? 1.42 : 1);
+      w * (larch ? 0.114 : paw ? 0.081 : iron ? 0.052 : 0.073) * scale * (far ? 1.42 : 1);
     for (let i = 0; i < count; i++) {
       const b = a + (cone ? noise(-1.25, 1.25) : 2.4 * i),
         len = size * noise(0.52, 1.17);
       const rise = paw
         ? noise(-1.12, -0.55)
-        : cedar
-          ? noise(0.55, 1.95)
+        : iron
+          ? noise(-1.03, 0.2)
           : larch
             ? noise(-0.58, 0.84)
             : noise(-0.68, 0.63);
       const tip = radial(p, b, len, len * rise),
         mid = p.clone().lerp(tip, paw ? 0.65 : redbud ? 0.32 : 0.49);
       mid.y += len * (paw ? 0.26 : 0.14);
-      const width = len * (larch ? 0.14 : paw ? 0.23 : redbud ? 0.52 : 0.37);
+      const width = len * (larch ? 0.14 : paw ? 0.23 : redbud ? 0.52 : iron ? 0.27 : 0.37);
       const tone = green.clone().multiplyScalar(noise(0.62, 1.45));
       for (const sign of [-1, 1])
         tri(p, radial(mid, b + (sign * Math.PI) / 2, width, -0.09 * len), tip, tone);
@@ -131,6 +156,22 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         end,
         c,
       );
+  }
+  // NC State Plant Toolbox: Prunus virginiana racemes and Ostrya virginiana
+  // inflated bracts. Grouped display estimates, not fruit set predictions.
+  function raceme(p: T.Vector3, a: number, bloom: boolean) {
+    const n = far ? 3 : 6;
+    const length = Math.min(w * 0.09, iron ? 0.39 : 0.36);
+    const tint = new T.Color(bloom ? s.bloom.colour : iron ? '#e0da94' : '#42192d');
+    const axis = radial(p, a, length * (bloom ? 0.68 : 0.19), length * (bloom ? 0.64 : -1));
+    limb(p, axis, length * 0.04, length * 0.018);
+    for (let i = 0; i < n; i++) {
+      const f = (i + 1) / n;
+      const r = length * (iron ? 0.23 : bloom ? 0.18 : 0.127) * (1.15 - 0.39 * f);
+      const node = radial(p.clone().lerp(axis, f), a + i * 2.4, r * 0.66, 0);
+      cluster(node, r, r * (iron ? -2 : 1.2), tint);
+      if (!far) cluster(node, r, r * (iron ? 0.65 : -1.2), tint);
+    }
   }
   function bloomAlong(p: T.Vector3, q: T.Vector3) {
     if (!redbud || !flower) return;
@@ -149,11 +190,12 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
   if (redbud) limb(new V(), crotch, base * 2.7, base * 1.8, true);
   for (let j = 0; j < stems; j++) {
     const dir = (j * 2 * Math.PI) / stems + rand(-0.35, 0.35);
-    const height = h * (j === 0 ? 1 : rand(0.75, 0.98));
+    const height = h * (j === 0 ? 1 : cherry ? rand(0.51, 0.91) : rand(0.75, 0.98));
+    const foot = cherry ? radial(crotch, dir, j * w * 0.046, 0) : crotch;
     const reach = w * (stems === 1 ? (cone ? 0.008 : 0.04) : redbud ? 0.32 : service ? 0.24 : 0.17);
     const leader = (t: number) =>
-      radial(crotch, dir, reach * t ** (redbud ? 1.55 : 0.82), (height - crotch.y) * t);
-    let prev = crotch;
+      radial(foot, dir, reach * t ** (redbud ? 1.55 : 0.82), (height - crotch.y) * t);
+    let prev = foot;
     for (let i = 0; i < branches; i++) {
       const t = i / (branches - 1),
         f = form.clear + (1 - form.clear) * t;
@@ -172,16 +214,37 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
       prev = root;
       const a = dir + i * 2.4 + rand(-0.49, 0.49);
       const taper = cone || paw || (yellow && young);
-      const profile = taper ? (1 - t) ** 0.82 : Math.sqrt(1 - (1.65 * t - 0.67) ** 2);
-      const span = w * (stems === 1 ? 0.41 : 0.25) * rand(0.76, 1.08) * profile;
+      // Keep a skirt on the cedar; ironwood carries long low horizontal arms.
+      const profile = cedar
+        ? (1 - t) ** 1.14
+        : iron
+          ? (1 - t) ** 0.35
+          : taper
+            ? (1 - t) ** 0.82
+            : Math.sqrt(1 - (1.65 * t - 0.67) ** 2);
+      const spread =
+        yellow && !young ? rand(0.53, 1.23) * (1 + 0.21 * Math.cos(3 * a)) : rand(0.76, 1.08);
+      const span = w * (stems === 1 ? 0.41 : cherry ? 0.19 : 0.25) * spread * profile;
       const rise =
         (height - root.y) *
-        (cedar ? 0.24 : larch ? 0.025 : paw ? 0.18 : iron ? 0.21 : redbud ? 0.58 : 0.4);
+        (cedar
+          ? 0.048
+          : larch
+            ? 0.025
+            : paw
+              ? rand(0.09, 0.26)
+              : iron
+                ? 0.14
+                : yellow
+                  ? rand(0.13, 0.58)
+                  : redbud
+                    ? 0.58
+                    : 0.4);
       const bend = radial(
         root,
         a + rand(-0.28, 0.28),
         span * 0.49,
-        rise * (iron ? 1.12 : larch ? -1 : 0.54),
+        rise * (iron ? 1.41 : larch ? -1 : 0.54),
       );
       const end = radial(root, a, span, rise);
       if (span > 0) {
@@ -190,12 +253,12 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         bloomAlong(root, bend);
         bloomAlong(bend, end);
       }
-      const forks = cone ? 6 : 10;
+      const forks = cone ? 6 : paw ? 7 : 10;
       for (let k = 0; k < forks; k++) {
-        const x = (k + 1) / forks;
+        const x = (k + (paw ? rand(0.27, 1) : 1)) / forks;
         const p = x < 0.5 ? root.clone().lerp(bend, 2 * x) : bend.clone().lerp(end, 2 * x - 1);
-        const b = a + (k % 2 ? 1 : -1) * rand(0.61, 1.55);
-        const scale = taper ? 0.25 + 0.75 * profile : 1;
+        const b = a + (k % 2 ? 1 : -1) * (paw ? rand(0.19, 1.21) : rand(0.61, 1.55));
+        const scale = taper ? 0.25 + 0.75 * profile : cherry ? 0.68 + (0.32 * height) / h : 1;
         const q = radial(
           p,
           b,
@@ -203,18 +266,32 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
           h *
             scale *
             (iron
-              ? rand(-0.084, 0.026)
-              : larch
-                ? rand(-0.031, 0.017)
-                : rand(0.012, cedar ? 0.077 : 0.107)),
+              ? rand(-0.142, -0.024)
+              : paw
+                ? rand(-0.039, 0.054) * (1 - 0.6 * x)
+                : larch
+                  ? rand(-0.031, 0.017)
+                  : rand(0.012, cedar ? 0.077 : 0.107)),
         );
-        limb(p, q, base * (far ? 0.18 : 0.135), base * (far ? 0.065 : 0.035));
+        limb(
+          p,
+          q,
+          base * (redbud ? 0.24 : far ? 0.18 : 0.135),
+          base * (redbud ? 0.115 : far ? 0.065 : 0.035),
+        );
         bloomAlong(p, q);
         if (paw || service) tips.push(q);
-        if (flower && !paw && !service && !redbud)
-          cluster(q, cherry ? 0.042 : 0.021, cherry ? 0.16 : -0.105, new T.Color(flower));
-        if (iron && !young && month >= 7 && month <= 9 && k % 3 === 0)
-          cluster(q, 0.045, -0.125, new T.Color('#c3c779'));
+        if (flower && !paw && !service && !redbud && !cherry)
+          cluster(q, 0.021, -0.105, new T.Color(flower));
+        if (cherry && flower && k % 2 === 1) raceme(q, b, true);
+        if (
+          (iron || cherry) &&
+          (age === 'mature' || age === 'year3') &&
+          month >= 7 &&
+          month <= (iron ? 9 : 8) &&
+          k % 3 === 0
+        )
+          raceme(q, b, false);
         for (let m = 0; m < 3; m++) {
           const start = p.clone().lerp(q, (m + 1) / 3);
           const bud = radial(
@@ -225,7 +302,6 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
           );
           if (!far) {
             limb(start, bud, base * 0.05, base * 0.012);
-            if (m === 2) bloomAlong(start, bud);
           }
           if (!far || m !== 1) flush(far ? start : bud, b + 2.4 * m, scale);
         }
