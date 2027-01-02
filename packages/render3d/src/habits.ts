@@ -185,7 +185,8 @@ export function specimen(
   const spray = Object.hasOwn(sprays, s.id) ? sprays[s.id] : undefined;
   const showy = s.id === 'showy-goldenrod';
   const zigzag = s.id === 'zigzag-goldenrod';
-  const boneset = s.id === 'boneset';
+  // Use the existing dry transition until the green-to-seed stage is calibrated.
+  const boneset = s.id === 'boneset' && month !== 10;
   const mountain = s.id === 'virginia-mountain-mint';
 
   function pappus(p: T.Vector3, r: number) {
@@ -315,15 +316,7 @@ export function specimen(
         prev = node;
         if (state.leaf && j < 9) {
           const basal = s.id === 'big-leaved-aster' && j < 5;
-          const pigment =
-            boneset && month === 10
-              ? [
-                  leaf,
-                  foliage.colours['reddish bronze'],
-                  foliage.colours.yellow,
-                  foliage.colours.purple,
-                ][(i + j) % 4]!
-              : leaf;
+
           for (let k = 0; k < (boneset || mountain ? 2 : 1); k++)
             blade(
               basal ? node.clone().multiplyScalar(0.45) : node,
@@ -331,7 +324,7 @@ export function specimen(
               w * (basal ? 0.38 : mountain ? 0.15 : 0.31) * (1 - t * 0.65),
               h * 0.065,
               w * (basal ? 0.26 : mountain ? 0.044 : zigzag ? 0.18 : 0.095) * (1 - t * 0.6),
-              shade(pigment, rand(0.83, 1.22)),
+              shade(leaf, rand(0.83, 1.22)),
             );
         }
         if (zigzag && fertile(i) && (flower || seeds) && j >= 5) {

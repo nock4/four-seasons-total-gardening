@@ -176,8 +176,7 @@ it.each([
   if (id.endsWith('-aster')) expect(colours(id, 9)).toContain('#ffcb38');
 });
 
-it('separates October boneset seed from summer mint flowers', () => {
-  expect(colours('boneset', 10)).toContain('#d6d3ca');
+it('keeps pale mint flowers within the summer bloom window', () => {
   for (const [id, tint] of [
     ['wild-mint', '#f6eaff'],
     ['virginia-mountain-mint', '#fffaf0'],
