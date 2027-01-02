@@ -36,6 +36,16 @@ it.each(trees)('$id has a fitted, rooted winter skeleton and a bounded summer cr
         expect(size.y).toBeCloseTo(h);
         expect(size.x).toBeCloseTo(w);
         expect(size.z).toBeCloseTo(w);
+        const centers = g.getAttribute('branchCenter');
+        if (m === 1 && !s.form.evergreen) {
+          expect(centers.count).toBe(g.getAttribute('position').count);
+          let forks = 0;
+          for (let i = 0; i < centers.count; i++) {
+            const radius = centers.getW(i);
+            if (radius > 0 && radius < 0.5) forks++;
+          }
+          expect(forks).toBeGreaterThan(100);
+        } else expect(centers).toBeUndefined();
         const count = g.getAttribute('position').count / 3;
         expect(count).toBeGreaterThan(300);
         expect(count).toBeLessThan(far ? 15500 : 55000);

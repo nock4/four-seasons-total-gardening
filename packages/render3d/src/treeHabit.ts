@@ -2,6 +2,7 @@ import { createRng, hashString } from '@fstg/engine';
 import type { Species } from '@fstg/schemas';
 import * as T from 'three';
 import { dressCrown } from './crownDetail';
+import { TreeStrokes } from './treeStrokes';
 import { monthLook, type Age } from './look';
 
 // Drawing estimates, not new pack traits. The maple and pagoda have their own
@@ -15,7 +16,7 @@ const forms = {
   serviceberry: { stems: 6, limbs: 5, clear: 0.36, bark: '#81766c' },
   'northern-white-cedar': { stems: 1, limbs: 64, clear: 0.026, bark: '#865f49' },
   tamarack: { stems: 1, limbs: 55, clear: 0.14, bark: '#724c39' },
-  'yellow-birch': { stems: 1, limbs: 23, clear: 0.27, bark: '#938371' },
+  'yellow-birch': { stems: 1, limbs: 23, clear: 0.27, bark: '#ac7848' },
   'paper-birch': { stems: 3, limbs: 9, clear: 0.35, bark: '#eee6d9' },
   chokecherry: { stems: 5, limbs: 6, clear: 0.14, bark: '#54413d' },
 };
@@ -43,6 +44,7 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
   const state = monthLook(s, month),
     young = age !== 'mature';
   const flower = age === 'year1' ? null : state.flower;
+  const strokes = !state.leaf || (redbud && flower) ? new TreeStrokes() : undefined;
   const rng = createRng(hashString(id)),
     surface = createRng(hashString(id + ':flush'));
   const rand = (lo: number, hi: number) => rng.range(lo, hi),
@@ -79,8 +81,16 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         right = ring(p, b, r),
         top = ring(q, a, end),
         other = ring(q, b, end);
-      tri(l, right, top, tint);
-      tri(top, right, other, tint);
+      // Morton Arboretum: bronze peeling strips with horizontal lenticels.
+      const tone = yellow && trunk && i % 3 === 0 ? new T.Color('#c49b66') : tint;
+      tri(l, right, top, tone);
+      tri(top, right, other, tone);
+      strokes?.side(
+        pos.length,
+        p,
+        q,
+        trunk ? 0.93 : r > base * 0.2 ? 0.73 : r > base * 0.065 ? 0.42 : 0.19,
+      );
       if (birch && trunk && !far) {
         const t = noise(0.1, 0.85),
           start = l
@@ -93,10 +103,10 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         if (yellow) {
           const lip = mark
             .clone()
-            .addScaledVector(out, 6)
-            .addScaledVector(axis, r * 0.23);
-          tri(start, mark, lip, new T.Color('#b8a58b'));
-          tri(start, lip, start.clone().addScaledVector(axis, r * 0.16), new T.Color('#ccbaa1'));
+            .addScaledVector(out, 10)
+            .addScaledVector(axis, r * 0.38);
+          tri(start, mark, lip, new T.Color('#825336'));
+          tri(start, lip, start.clone().addScaledVector(axis, r * 0.26), new T.Color('#e3bf88'));
         }
       }
     }
@@ -173,12 +183,12 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
       if (!far) cluster(node, r, r * (iron ? 0.65 : -1.2), tint);
     }
   }
-  function bloomAlong(p: T.Vector3, q: T.Vector3) {
+  function bloomAlong(p: T.Vector3, q: T.Vector3, extent = 1) {
     if (!redbud || !flower) return;
     const n = Math.ceil(p.distanceTo(q) / (far ? 0.19 : 0.105));
     for (let j = 0; j < n; j++) {
-      const bud = p.clone().lerp(q, (j + 0.5) / n),
-        r = noise(0.024, 0.052) * (far ? 1.35 : 1);
+      const bud = p.clone().lerp(q, (extent * (j + 0.5)) / n),
+        r = noise(0.033, 0.059) * (far ? 1.35 : 1);
       cluster(bud, r, r * 1.5, new T.Color(flower));
       if (!far) cluster(bud, r, -r, new T.Color('#b93181'));
     }
@@ -210,7 +220,8 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         thick,
         true,
       );
-      if (i > 0) bloomAlong(prev, root);
+      // Carry the bloom down onto older wood instead of out to twig tips.
+      if (i > 0 || redbud) bloomAlong(prev, root);
       prev = root;
       const a = dir + i * 2.4 + rand(-0.49, 0.49);
       const taper = cone || paw || (yellow && young);
@@ -279,7 +290,7 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
           base * (redbud ? 0.24 : far ? 0.18 : 0.135),
           base * (redbud ? 0.115 : far ? 0.065 : 0.035),
         );
-        bloomAlong(p, q);
+        if (k % 2 === 0) bloomAlong(p, q, 0.54);
         if (paw || service) tips.push(q);
         if (flower && !paw && !service && !redbud && !cherry)
           cluster(q, 0.021, -0.105, new T.Color(flower));
@@ -323,6 +334,7 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
     geo,
     new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
   );
+  strokes?.apply(geo, mesh.material, fit);
   if (tips.length) {
     const display = new T.Group();
     dressCrown(
