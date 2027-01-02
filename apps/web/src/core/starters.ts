@@ -325,13 +325,6 @@ const MONTH = [
   'December',
 ];
 
-const listWords = (xs: string[]) =>
-  xs.length <= 1
-    ? (xs[0] ?? '')
-    : xs.length === 2
-      ? `${xs[0]} and ${xs[1]}`
-      : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
-
 /** Species ids planted in a project, in a stable order. */
 export function plantedIds(p: Project): string[] {
   const pl = p.planting;
@@ -346,19 +339,6 @@ export function plantedIds(p: Project): string[] {
 }
 
 /** Season-by-season highlights computed from what is actually planted. */
-// Common names begin a sentence in the catalogue, but not in the middle of a list.
-function inSentence(s: Species, index: number) {
-  const name = s.commonName;
-  if (
-    !index ||
-    /^(?:New |Culver|Michigan|Virginia|Canada|Ohio|Pennsylvania|Missouri|Illinois|Carolina|Kentucky|American|Canadian|Great Lakes|St\.|[A-Z][a-z]+['’]s )/.test(
-      name,
-    )
-  )
-    return name;
-  return name.charAt(0).toLowerCase() + name.slice(1);
-}
-
 export function seasonHighlights(
   ids: readonly string[],
   species: Map<string, Species>,
@@ -375,38 +355,35 @@ export function seasonHighlights(
           Math.min(...a.bloom.months) - Math.min(...b.bloom.months) ||
           a.commonName.localeCompare(b.commonName),
       );
-    if (!inBloom.length) {
-      out[season] =
-        season === 'spring'
-          ? 'Fresh green leaves; nothing in this plan flowers yet.'
-          : `No flowers in the plan this season.`;
-      continue;
-    }
-    const first = Math.min(
-      ...inBloom.flatMap((s) => s.bloom.months.filter((m) => months.includes(m))),
-    );
-    const last = Math.max(
-      ...inBloom.flatMap((s) => s.bloom.months.filter((m) => months.includes(m))),
-    );
-    const names = inBloom.slice(0, 4).map(inSentence);
-    const more = inBloom.length > 4 ? ` and ${inBloom.length - 4} more` : '';
-    out[season] =
-      `${listWords(names)}${more} in flower (${MONTH[first - 1]}${last !== first ? ` to ${MONTH[last - 1]}` : ''}).`;
-  }
-  const winter = sp
-    .filter(
+    const names = inBloom.slice(0, 4).map(
       (s) =>
-        s.form.evergreen ||
-        !!s.appearance.winterInterest ||
-        s.seasons.some(
-          (x) => (x.month === 1 || x.month === 12) && /standing|evergreen|berries/.test(x.look),
-        ),
-    )
-    .sort((a, b) => a.commonName.localeCompare(b.commonName))
-    .map(inSentence);
-  out.winter = winter.length
-    ? `${listWords(winter.slice(0, 4))}${winter.length > 4 ? ` and ${winter.length - 4} more` : ''} keep${winter.length === 1 ? 's' : ''} shape or seed heads into winter.`
-    : 'Cut back in spring; little stands above the snow.';
+        `${s.commonName} (${months
+          .filter((m) => s.bloom.months.includes(m))
+          .map((m) => MONTH[m - 1])
+          .join(', ')})`,
+    );
+    out[season] = names.length
+      ? `Plants in flower: ${names.join('; ')}${inBloom.length > 4 ? `; ${inBloom.length - 4} more` : ''}.`
+      : 'No blooms recorded for this season.';
+  }
+  let standing = 0;
+  const winter = sp
+    .flatMap((s) => {
+      const january = s.seasons.find((x) => x.month === 1)?.look;
+      const detail =
+        s.appearance.winterInterest ||
+        (s.form.evergreen
+          ? 'evergreen foliage'
+          : january === 'seedheads'
+            ? 'seed heads in January'
+            : null);
+      if (!detail && january === 'dormant-standing') standing++;
+      return detail ? [`${s.commonName}: ${detail}`] : [];
+    })
+    .slice(0, 4);
+  if (standing)
+    winter.push(`Standing stems in January: ${standing} ${standing === 1 ? 'kind' : 'kinds'}`);
+  out.winter = winter.length ? `${winter.join('; ')}.` : 'No winter interest recorded.';
   return out;
 }
 
@@ -425,9 +402,11 @@ export interface StarterRow {
 export function reasonFor(st: Starter, s: Species): string {
   const own = st.reasons[s.id];
   if (own) return own;
-  const pool = st.layout.pools.find((x) => x.species.includes(s.id));
-  if (pool) return `Part of the ${pool.role} layer.`;
-  return `Added because it suits this bed's light, water and soil and fills a gap in bloom.`;
+  const months = s.bloom.months.map((m) => MONTH[m - 1]).join(', ');
+  const light = s.light.levels
+    .map((l) => (l === 'full' ? 'full sun' : l === 'part' ? 'part sun' : 'shade'))
+    .join(' or ');
+  return `Suits ${light} on ${s.soil.textures.join(' or ')}${months ? `. Blooms: ${months}` : ''}.`;
 }
 
 export const saltLabel = (s: Species): string =>
@@ -444,7 +423,7 @@ export function starterRows(
   totals: Totals,
   species: Map<string, Species>,
 ): StarterRow[] {
-  const salty = !!p.site.defaults.roadSalt;
+  const salty = st.salt || p.site.defaults.roadSalt;
   return plantedIds(p)
     .map((id) => {
       const s = species.get(id)!;

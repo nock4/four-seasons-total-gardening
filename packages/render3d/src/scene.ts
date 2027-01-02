@@ -1365,7 +1365,7 @@ export function buildYard(
     if (plant) {
       const distant = woody
         ? specimen(specimenModel, month, height, spread, true, shoots, undefined, age)!
-        : cutout(plant, dropseed && (month === 8 || month === 9));
+        : cutout(plant);
       const veil = dropseed ? distant.children[0] : undefined;
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;

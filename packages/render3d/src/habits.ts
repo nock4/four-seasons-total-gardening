@@ -27,7 +27,9 @@ const sprays: Record<
 > = {
   'new-england-aster': { heads: 11, spread: 0.18, depth: 0.08, radius: 0.028 },
   'smooth-aster': { heads: 6, spread: 0.26, depth: 0.16, radius: 0.024, secondary: '#a4ade5' },
-  'sky-blue-aster': { heads: 8, spread: 0.18, depth: 0.25, radius: 0.021, secondary: '#92a8e1' },
+  // Illinois Wildflowers, skyblue_asterx (2027-01-01): pale to bright blue.
+  // Keep the pale primary rays, with cooler shadows on the side branches.
+  'sky-blue-aster': { heads: 8, spread: 0.18, depth: 0.25, radius: 0.021, secondary: '#718ddd' },
   'heart-leaved-aster': {
     heads: 13,
     spread: 0.24,
@@ -125,6 +127,7 @@ export function specimen(
     colors: number[] = [];
   const thin: number[] = [];
   let bladeMask = 0;
+  let panicleTint: number | undefined;
   function tri(a: T.Vector3, b: T.Vector3, c: T.Vector3, color: string) {
     const rgb = new T.Color(color);
     for (const p of [a, b, c]) {
@@ -746,6 +749,8 @@ export function specimen(
     }
     bladeMask = 0;
     if (state.inBloom || state.heads || fall) {
+      // Dry spikelets need the same transparent coverage as flowering ones.
+      panicleTint = state.inBloom ? 0xdec2b8 : fall ? 0xd6b47d : 0xd5bf99;
       const culms = countFor(winter ? 4 : fall ? 8 : 12);
       for (let i = 0; i < culms; i++) {
         const a = i * 2.4 + rand(-0.24, 0.24),
@@ -1189,6 +1194,7 @@ export function specimen(
   }
   if (native) mat.name = 'grass';
   const mesh = new T.Mesh(geo, mat);
+  if (panicleTint !== undefined) mesh.userData.panicleTint = panicleTint;
   if (s.id === 'prairie-dropseed' && !state.litter) mesh.name = 'dropseed';
   return mesh;
 }
