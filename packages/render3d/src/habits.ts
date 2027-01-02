@@ -1,4 +1,5 @@
 import { treeHabit } from './treeHabit';
+import { TreeStrokes } from './treeStrokes';
 import { fruitColour } from './crownDetail';
 import { hasUnderstory, lodgedHeight, understory } from './understory';
 import { meadowPreview } from './preview';
@@ -126,6 +127,7 @@ export function specimen(
   const pos: number[] = [],
     colors: number[] = [];
   const thin: number[] = [];
+  let strokes: TreeStrokes | undefined;
   let bladeMask = 0;
   let panicleTint: number | undefined;
   function tri(a: T.Vector3, b: T.Vector3, c: T.Vector3, color: string) {
@@ -963,6 +965,7 @@ export function specimen(
       shrub = card.habit === 'canes',
       bark = card.bark;
     // Keep the skeleton independent of leaf, flower and LOD sampling.
+    if (!shrub && !state.leaf) strokes = new TreeStrokes();
     const surface = createRng(hashString(s.id + ':surface'));
     const noise = (lo: number, hi: number) => surface.range(lo, hi);
     function limb(p: T.Vector3, q: T.Vector3, r: number, end: number, trunk = false) {
@@ -988,6 +991,12 @@ export function specimen(
         const tone = shade(bark, noise(0.61, 1.28));
         tri(l, right, top, tone);
         tri(top, right, next, tone);
+        strokes?.side(
+          pos.length,
+          p,
+          q,
+          trunk ? 0.93 : r > base * 0.13 ? 0.73 : r > base * 0.06 ? 0.4 : 0.15,
+        );
         if (trunk && !distant) {
           // Tapered ridges; the shrub's outer strips curl away from the cane.
           const ridge = l
@@ -1161,7 +1170,8 @@ export function specimen(
         !(s.id === 'prairie-dropseed' && (month === 10 || month === 11))
       ? h * card.foliageHeight
       : h;
-  geo.translate(0, -box.min.y, 0);
+  const lift = -box.min.y;
+  geo.translate(0, lift, 0);
   // Preserve the shorter standing culms rather than stretching them back to August height.
   // Warm-season spring growth (MSU archive, 1997apr34.pdf). The May
   // fraction is a visual estimate, not a measured monthly height.
@@ -1186,6 +1196,13 @@ export function specimen(
   geo.computeVertexNormals();
   geo.computeBoundingBox();
   const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  strokes?.apply(
+    geo,
+    mat,
+    new T.Matrix4()
+      .makeScale(w / size.x, (stature * slump * height) / size.y, w / size.z)
+      .multiply(new T.Matrix4().makeTranslation(0, lift, 0)),
+  );
   if (!card || !('branches' in card)) {
     if (!state.litter && (liatris || form || (card && ('blades' in card || 'stems' in card)))) {
       geo.setAttribute('thin', new T.Float32BufferAttribute(thin, 1));
