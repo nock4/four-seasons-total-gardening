@@ -247,9 +247,12 @@ export function understory(
             : grass
               ? 0.64
               : 0.71;
-  const upright = rush || late;
+  // Elymus hystrix carries alternate leaves up erect culms, not a dense
+  // basal fountain. https://illinoiswildflowers.info/grasses/plants/bottlebrush.htm
+  const brush = kind === 'brush';
+  const upright = rush || late || brush;
   // Each spreading sedge has several small fans along its rhizomes.
-  const blades = mat ? 320 : leafy ? 178 : low ? 142 : 103;
+  const blades = mat ? 320 : brush ? 24 : leafy ? 178 : low ? 142 : 103;
   for (let i = 0; i < count(blades * (winter ? 0.62 : 1)); i++) {
     const a = i * 2.4 + rand(-0.21, 0.21),
       f = Math.sqrt(rand(0.01, 1)),
@@ -313,9 +316,12 @@ export function understory(
       );
     const node = (t: number) => top.clone().multiplyScalar(t);
     if (leafy && !winter) {
-      for (const t of [0.25, 0.42]) {
+      for (const [index, t] of (brush
+        ? [0.13, 0.24, 0.35, 0.46, 0.57, 0.68]
+        : [0.25, 0.42]
+      ).entries()) {
         const base = node(t),
-          d = t < 0.4 ? a : a + Math.PI;
+          d = index % 2 === 0 ? a : a + Math.PI;
         const arch = at(base, d, w * 0.13, h * rand(0.12, 0.19));
         strip(base, arch, d, w * 0.012, w * 0.027, leaf);
         strip(arch, at(arch, d, w * 0.21, h * rand(-0.12, 0.06)), d, w * 0.027, 0, leaf);

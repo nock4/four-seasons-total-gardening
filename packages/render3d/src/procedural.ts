@@ -447,7 +447,7 @@ export function buildVine(a: {
   const g = new THREE.Group();
   g.name = `vine:${a.species.id}`;
   const rng = createRng(a.seed);
-  const W = Math.max(0.6, a.width);
+  const W = Math.max(0.01, a.width);
   const H = Math.max(0.4, a.height);
   // top-edge profile: taller in the middle, ragged
   const bumps = Array.from({ length: 7 }, () => 0.7 + rng.next() * 0.3);
@@ -501,6 +501,10 @@ export function buildVine(a: {
       const y = Math.max(0.05, pt.y + rng.range(-0.25, 0.25));
       if (Math.abs(u) > 0.5 || y > top(u) + 0.15) continue;
       const size = (a.season === 'spring' ? 0.11 : 0.17) * (0.75 + rng.next() * 0.5);
+      // Holdfasts need a surface. Reserve the entire rotated five-leaf fan
+      // (longest tip = 0.5 local units), not just its attachment point.
+      // https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/
+      if (Math.abs(u * W) + size * 0.5 > W / 2) continue;
       // leaves lie close to the surface plane (small tilt), a few cm proud of it
       const far = a.frame.through !== undefined && rng.next() < 0.35;
       e.set(

@@ -154,6 +154,22 @@ export function shrubHabit(
       return;
     }
     if (!flower) return;
+    // White umbels before leaf-out (https://illinoiswildflowers.info/trees/plants/am_plum.htm).
+    // Each folded fan represents a cluster, not one oversized flower.
+    if (id === 'american-plum' && !state.leaf) {
+      const r = f.head * noise(1.55, 2.38);
+      const white = new T.Color('#fffdf7').multiplyScalar(2);
+      for (let j = 0; j < 5; j++) {
+        const d = a + j * 1.257;
+        const edge = offset(p, d, r, r * noise(-0.5, 0.95));
+        const crest = offset(edge, d, r * 0.32, r * 0.56);
+        for (const sign of [-1, 1]) {
+          const wing = offset(edge, d + sign * 1.57, r * 0.59, -r * 0.21);
+          tri(p, wing, crest, white);
+        }
+      }
+      return;
+    }
     const color = new T.Color(flower);
     const pale = flower && color.b > 0.46 && color.g > 0.55;
     const r = Math.min(w * 0.067, f.head * (pale ? 1.27 : 1));
@@ -216,6 +232,11 @@ export function shrubHabit(
         stem(fork, tip, radius * 0.38);
         if (!far || k % 2 === 0) spray(fork, angle, 0.83);
         const mid = point.clone().lerp(fork, 0.52);
+        if (id === 'american-plum' && flower && !state.leaf) {
+          display(fork, angle);
+          display(mid, angle);
+          display(fork.clone().lerp(tip, 0.54), angle);
+        }
 
         if (fruit && !holly) tips.push(fork, mid);
         if (holly) {

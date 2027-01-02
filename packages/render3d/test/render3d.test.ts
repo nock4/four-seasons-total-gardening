@@ -638,5 +638,7 @@ describe('WeedsJS adapter (trial)', () => {
     })!;
     const box = new THREE.Box3().setFromObject(v);
     expect(box.max.y).toBeGreaterThan(0.8);
+    expect(box.min.x).toBeGreaterThanOrEqual(3.49999);
+    expect(box.max.x).toBeLessThanOrEqual(6.50001);
   }, 30000);
 });

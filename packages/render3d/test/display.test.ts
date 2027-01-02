@@ -285,8 +285,38 @@ it('keeps Virginia creeper drifts low unless they can climb a fence', () => {
   ];
   const climbing = yard().getObjectByName('vine:virginia-creeper')!;
   const bounds = new T.Box3().setFromObject(climbing);
+  const leaves = climbing.getObjectByName('vine-leaves:virginia-creeper') as T.InstancedMesh;
+  const matrix = new T.Matrix4(),
+    point = new T.Vector3();
+  const vertices = leaves.geometry.getAttribute('position');
+  let reach = 0;
+  for (let i = 0; i < leaves.count; i++) {
+    leaves.getMatrixAt(i, matrix);
+    matrix.premultiply(leaves.matrixWorld);
+    for (let j = 0; j < vertices.count; j++)
+      reach = Math.max(
+        reach,
+        Math.abs(point.fromBufferAttribute(vertices, j).applyMatrix4(matrix).x - 2.5),
+      );
+  }
+  expect(reach).toBeGreaterThan(0.5);
+  expect(reach).toBeLessThanOrEqual(2);
   expect(bounds.max.y).toBeGreaterThan(1);
   expect(bounds.max.y).toBeLessThan(3);
+});
+
+it('carries white clusters on bare plum wood before leaf-out', () => {
+  const s = by('american-plum');
+  for (const far of [false, true]) {
+    const model = specimen(s, 4, s.size.height, s.size.spread, far)!;
+    expect(model.material.map).toBeNull();
+    const rgb = model.geometry.getAttribute('color');
+    let white = 0;
+    for (let i = 0; i < rgb.count; i++)
+      if (Math.min(rgb.getX(i), rgb.getY(i), rgb.getZ(i)) > 0.9) white++;
+    expect(white / rgb.count).toBeGreaterThan(0.4);
+    expect(model.geometry.boundingBox!.max.y).toBeCloseTo(s.size.height);
+  }
 });
 
 it('keeps pale mint flowers within the summer bloom window', () => {

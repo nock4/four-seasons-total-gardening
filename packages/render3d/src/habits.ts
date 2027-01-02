@@ -254,6 +254,72 @@ export function specimen(
         w * 0.058,
         shade(leaf, rand(0.65, 1.24)),
       );
+  } else if (s.id === 'june-grass' && (month === 6 || month === 7)) {
+    // Tight tuft, short lower blades, ascending green then tan panicles.
+    // https://illinoiswildflowers.info/grasses/plants/june_grass.htm
+    for (let i = 0; i < countFor(48); i++)
+      blade(
+        origin,
+        i * 2.4,
+        w * rand(0.09, 0.5),
+        h * rand(0.15, 0.44),
+        w * 0.017,
+        shade(leaf, rand(0.7, 1.2)),
+      );
+    for (let i = 0; i < countFor(10); i++) {
+      const tip = radial(origin, i * 2.4, w * rand(0.06, 0.42), h * rand(0.74, 1));
+      stem(origin, tip, w * 0.009);
+      for (let j = 0; j < 12; j++) {
+        const base = tip.clone().multiplyScalar(0.71 + j * 0.019);
+        const a = j * 2.4;
+        const tint = month === 6 ? '#d6dfab' : '#dbc58e';
+        strip(
+          base,
+          radial(base, a, w * 0.036, h * 0.074),
+          a,
+          w * 0.046,
+          0,
+          shade(tint, rand(0.83, 1.24)),
+        );
+      }
+    }
+  } else if (s.id === 'trout-lily' && (state.leaf || flower)) {
+    // Mottled blades and one nodding yellow bell with six reflexed tips.
+    // https://plants.ces.ncsu.edu/plants/erythronium-americanum/
+    for (const a of [0.4, 3.3]) {
+      let prev = origin;
+      let width = 0;
+      for (let i = 1; i <= 10; i++) {
+        const t = i / 10;
+        const next = radial(origin, a, w * 0.49 * t, h * 0.42 * Math.sin(2 * t));
+        const end = w * 0.27 * Math.sin(Math.PI * t);
+        for (const sign of [-1, 1]) {
+          const side = a + (sign * Math.PI) / 2;
+          strip(
+            radial(prev, side, width / 4),
+            radial(next, side, end / 4),
+            a,
+            width / 2,
+            end / 2,
+            rand(0, 1) < 0.27 ? '#80634d' : shade(leaf, rand(0.87, 1.34)),
+          );
+        }
+        prev = next;
+        width = end;
+      }
+    }
+    if (flower && age !== 'year1') {
+      const bend = new V(0, h, 0),
+        neck = radial(bend, 0, w * 0.21, -h * 0.08);
+      stem(origin, bend, w * 0.022);
+      stem(bend, neck, w * 0.022);
+      for (let i = 0; i < 6; i++) {
+        const a = (i * tau) / 6,
+          mid = radial(neck, a, w * 0.135, -h * 0.18);
+        strip(neck, mid, a, w * 0.042, w * 0.12, flower);
+        strip(mid, radial(mid, a, w * 0.11, h * 0.08), a, w * 0.12, 0, shade(flower, 1.32));
+      }
+    }
   } else if (native) {
     fraction = understory(s, month, state, Math.max(h, lodged), w, shoots, {
       strip,
