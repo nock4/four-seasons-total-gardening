@@ -5,6 +5,25 @@ import { specimen } from '../src/habits';
 import { growth } from '../src/look';
 
 const trees = species.filter((s) => s.form.kind === 'tree' && s.nativity.regionNative);
+it.each([
+  ['american-hophornbeam', 'e0da94', [7, 8, 9]],
+  ['chokecherry', '42192d', [7, 8]],
+  ['chokecherry', 'f4efe6', [5]],
+  ['red-maple', 'b8322a', [3, 4]],
+] as const)('%s shows %s clusters only in season', (id, hex, months) => {
+  const s = trees.find((s) => s.id === id)!;
+  const c = new Color();
+  for (const far of [true, false]) {
+    for (const m of [months[0] - 1, ...months, months[months.length - 1]! + 1]) {
+      const rgb = specimen(s, m, s.size.height, s.size.spread, far)!.geometry.getAttribute('color');
+      let matches = 0;
+      for (let i = 0; i < rgb.count; i += 3) {
+        if (c.fromBufferAttribute(rgb, i).getHexString() === hex) matches++;
+      }
+      expect(matches > 100).toBe(months.some((month) => month === m));
+    }
+  }
+});
 it.each(trees)('$id has a fitted, rooted winter skeleton and a bounded summer crown', (s) => {
   for (const age of ['year3', 'mature'] as const) {
     const { height: h, width: w } = growth(s, age);
