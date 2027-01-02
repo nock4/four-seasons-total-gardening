@@ -507,6 +507,147 @@
         "note": "Applied to species.json soil.salt",
         "auto": true
       }
+    },
+    {
+      "claimId": "458e8617d8972af6",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "water.levels",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+      "recordId": "butterfly-milkweed.water.levels",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "794c3846fc91b88273ed7d89a3ad2041510d9f420df135ab1f38f541dc527912",
+      "quotedValue": "Average moisture is suitable with good drainage.",
+      "normalizedValue": ["dry", "medium"],
+      "unit": null,
+      "scope": "water.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["dry"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["dry", "medium"],
+        "valueB": ["dry", "medium"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json water.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "27cc402aad81ee7d",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "size.height",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://minnesotawildflowers.info/flower/butterfly-weed",
+      "recordId": "butterfly-milkweed.size.height",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "0e429c3c8f26ee458d491a77e12ed613bfc1874d150a06d8d1202ef9d1e3561f",
+      "quotedValue": "Typical height up to 2 ft. Taller stems are possible.",
+      "normalizedValue": 0.6096,
+      "unit": "m",
+      "scope": "size.height",
+      "method": "Upper end of typical range converted to metres, not a maximum.",
+      "packValue": 0.762,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.6096,
+        "valueB": 0.6096
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/flower/butterfly-weed",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.height",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "a78a06c4d6e322e8",
+      "taxon": "Asclepias tuberosa",
+      "conceptId": "wcvp:501455",
+      "field": "size.heightYr3",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://minnesotawildflowers.info/flower/butterfly-weed",
+      "recordId": "butterfly-milkweed.size.heightYr3",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "0728faf0a225191c0ff5e014a634dc8a2483559ad1eca9af6d542b7f5c9534a3",
+      "quotedValue": "Year three estimate keeps the previous proportion of mature size.",
+      "normalizedValue": 0.6096,
+      "unit": "m",
+      "scope": "size.heightYr3",
+      "method": "Year three estimate keeps the previous proportion of mature size.",
+      "packValue": 0.762,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.6096,
+        "valueB": 0.6096
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/flower/butterfly-weed",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.heightYr3",
+        "auto": true
+      }
     }
   ],
   "history": [

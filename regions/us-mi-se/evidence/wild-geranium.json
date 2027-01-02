@@ -145,6 +145,147 @@
         "note": "Applied to species.json soil.textures",
         "auto": true
       }
+    },
+    {
+      "claimId": "9191fc61021088c6",
+      "taxon": "Geranium maculatum",
+      "conceptId": "wcvp:2823548",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+      "recordId": "wild-geranium.light.levels",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "117a397c304aad9909afeef3bb62e0e75bd50cb750ddf3efe5f4c4ab32911b3d",
+      "quotedValue": "Full sun is suitable if the soil stays moist.",
+      "normalizedValue": ["part", "shade", "full"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["part", "shade"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["part", "shade", "full"],
+        "valueB": ["part", "shade", "full"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "35a90c1b70325c19",
+      "taxon": "Geranium maculatum",
+      "conceptId": "wcvp:2823548",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+      "recordId": "wild-geranium.size.spread",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "e7276a843c1ac2e22ea684e796d838ec7c6e558b7aa168cf7cae785d3339148d",
+      "quotedValue": "Estimated individual width: 1.5 ft, within the published range. Not colony size or spacing.",
+      "normalizedValue": 0.4572,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Nearest endpoint of the individual width range, converted to metres. Spacing unchanged.",
+      "packValue": 0.6096,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.4572,
+        "valueB": 0.4572
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "d20ec79f4e93577e",
+      "taxon": "Geranium maculatum",
+      "conceptId": "wcvp:2823548",
+      "field": "size.spreadYr3",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+      "recordId": "wild-geranium.size.spreadYr3",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "cbbda215e8644ae031440b5c44fa7ba593b4912c39953f7d9360753b89688f29",
+      "quotedValue": "Year three estimate keeps the previous proportion of mature size.",
+      "normalizedValue": 0.4572,
+      "unit": "m",
+      "scope": "size.spreadYr3",
+      "method": "Year three estimate keeps the previous proportion of mature size.",
+      "packValue": 0.6096,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.4572,
+        "valueB": 0.4572
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spreadYr3",
+        "auto": true
+      }
     }
   ],
   "history": [

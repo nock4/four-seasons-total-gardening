@@ -196,6 +196,18 @@
       "accessed": ["2026-12-31"],
       "claims": 124,
       "changes": "Project summaries, named flower swatches and unit conversions. See each claim for its sources and method."
+    },
+    {
+      "id": "fstg-plant-review-2027-01",
+      "title": "FSTG plant review",
+      "credit": "FSTG plant review (2027-01-01), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "releases": ["2027-01-01"],
+      "accessed": ["2027-01-01"],
+      "claims": 33,
+      "changes": "Project summaries, unit conversions and size estimates. See individual field citations."
     }
   ]
 }

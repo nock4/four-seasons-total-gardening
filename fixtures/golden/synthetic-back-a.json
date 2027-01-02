@@ -212,7 +212,7 @@
   },
   "virginia-mountain-mint": {
    "spacing": 0.45720000000000005,
-   "spread": 0.6096,
+   "spread": 0.4572,
    "height": 0.9144000000000001,
    "maxHeight": 1.0668,
    "unit": "plug",
@@ -247,7 +247,7 @@
   },
   "ninebark": {
    "spacing": 1.8288000000000002,
-   "spread": 2.4384,
+   "spread": 1.8288,
    "height": 2.4384,
    "maxHeight": 2.4384,
    "unit": "shrub",
@@ -316,7 +316,7 @@
   },
   "showy-goldenrod": {
    "spacing": 0.45720000000000005,
-   "spread": 0.45720000000000005,
+   "spread": 0.6096,
    "height": 0.9144000000000001,
    "maxHeight": 1.2192,
    "unit": "plug",
@@ -2363,7 +2363,7 @@
    "lance-leaved-coreopsis": 106,
    "wild-bergamot": 14,
    "showy-goldenrod": 102,
-   "little-bluestem": 647,
+   "little-bluestem": 654,
    "rattlesnake-master": 28,
    "prairie-smoke": 64,
    "virginia-mountain-mint": 49,
@@ -2381,21 +2381,21 @@
    "pagoda-dogwood": 1
   },
   "units": {
-   "plug": 1296,
+   "plug": 1303,
    "bulb": 24,
    "shrub": 4,
    "tree": 1
   },
   "cost": {
-   "low": 2981.0,
-   "high": 7409.0
+   "low": 2995.0,
+   "high": 7444.0
   },
   "beds": 295.61747328,
   "lawn": 58.52891520000001,
   "stones": 32,
   "matrixCounts": [
    11,
-   634
+   641
   ],
   "errors": [],
   "warnings": [

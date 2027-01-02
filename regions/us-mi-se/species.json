@@ -631,7 +631,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -735,6 +736,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "16f29334b8d3608f",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/",
+            "accessed": "2027-01-01"
+          }
+        ]
       }
     }
   },
@@ -783,10 +804,10 @@
     },
     "size": {
       "height": 0.762,
-      "spread": 0.4572,
+      "spread": 0.6096,
       "maxHeight": 0.762,
       "heightYr3": 0.762,
-      "spreadYr3": 0.4572,
+      "spreadYr3": 0.6096,
       "spacing": 0.381,
       "src": "fstg-kit",
       "yr3Src": "estimate"
@@ -873,7 +894,9 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Big-leaved Aster",
@@ -924,6 +947,20 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "8e43501d8304e820",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "ac4d13e9029127fc",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -946,6 +983,28 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 2 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -1251,7 +1310,8 @@
     },
     "water": {
       "levels": [
-        "dry"
+        "dry",
+        "medium"
       ],
       "drought": "high",
       "flood": "low",
@@ -1399,6 +1459,13 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:49:17.984Z",
         "auto": true
+      },
+      "water.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "83e88e4b1297b834",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -1410,6 +1477,17 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Average moisture is suitable in well-drained soil.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -1855,10 +1933,10 @@
       "src": "fstg-kit"
     },
     "size": {
-      "height": 0.762,
+      "height": 0.6096,
       "spread": 0.4572,
       "maxHeight": 0.762,
-      "heightYr3": 0.762,
+      "heightYr3": 0.6096,
       "spreadYr3": 0.4572,
       "spacing": 0.4572,
       "src": "fstg-kit",
@@ -1874,7 +1952,8 @@
     },
     "water": {
       "levels": [
-        "dry"
+        "dry",
+        "medium"
       ],
       "drought": "high",
       "flood": "low",
@@ -1948,7 +2027,8 @@
     "estimated": [
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.heightYr3"
     ],
     "render": {
       "treegenPreset": "Butterfly Milkweed",
@@ -2033,6 +2113,27 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
+      },
+      "water.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "458e8617d8972af6",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.height": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "27cc402aad81ee7d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.heightYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "a78a06c4d6e322e8",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -2099,6 +2200,39 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Average moisture is suitable with good drainage.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Typical height up to 2 ft. Taller stems are possible.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/butterfly-weed",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.heightYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/flower/butterfly-weed",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -2785,7 +2919,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -2793,7 +2928,8 @@
       ],
       "ph": null,
       "salt": null,
-      "src": "estimate"
+      "src": "estimate",
+      "clayNeedsGoodDrainage": true
     },
     "bloom": {
       "months": [
@@ -2895,11 +3031,49 @@
         "reviewedAt": "2026-12-22T15:03:30.004Z",
         "auto": true,
         "mapped": "yellow → #e8c547 (display swatch)"
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "d9ca5ea786e26c03",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.clayNeedsGoodDrainage": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "42976fce56d287db",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:12:15.916Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay with good drainage.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "soil.clayNeedsGoodDrainage": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Use well-drained clay.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      }
     }
   },
   {
@@ -4005,7 +4179,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -4090,6 +4265,26 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-17T12:59:43.508Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "f426b8bd64ada91c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/eryngium-yuccifolium/",
+            "accessed": "2027-01-01"
+          }
+        ]
       }
     }
   },
@@ -4531,10 +4726,10 @@
     },
     "size": {
       "height": 0.6096,
-      "spread": 0.6096,
+      "spread": 0.4572,
       "maxHeight": 0.6096,
       "heightYr3": 0.6096,
-      "spreadYr3": 0.6096,
+      "spreadYr3": 0.4572,
       "spacing": 0.4572,
       "src": "fstg-kit",
       "yr3Src": "estimate"
@@ -4542,7 +4737,8 @@
     "light": {
       "levels": [
         "part",
-        "shade"
+        "shade",
+        "full"
       ],
       "minSunHours": 2,
       "src": "fstg-kit"
@@ -4618,7 +4814,9 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Wild Geranium",
@@ -4660,6 +4858,27 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "9191fc61021088c6",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "35a90c1b70325c19",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "d20ec79f4e93577e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -4675,6 +4894,39 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Full sun is suitable if the soil stays moist.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 1.5 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/geranium-maculatum/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -4926,10 +5178,10 @@
     },
     "size": {
       "height": 0.2134,
-      "spread": 0.3048,
+      "spread": 0.1524,
       "maxHeight": 0.2134,
       "heightYr3": 0.2134,
-      "spreadYr3": 0.3048,
+      "spreadYr3": 0.1524,
       "spacing": 0.3048,
       "src": "fstg-kit",
       "yr3Src": "estimate"
@@ -5009,7 +5261,9 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Wild Ginger",
@@ -5064,6 +5318,20 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "brown-purple → #704356 (display swatch)"
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "b8200b2d129b6ea9",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "1d89e89709bc2c85",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -5097,6 +5365,28 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 0.5 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -5375,7 +5665,8 @@
     "light": {
       "levels": [
         "part",
-        "shade"
+        "shade",
+        "full"
       ],
       "minSunHours": 2,
       "src": "fstg-kit"
@@ -5513,6 +5804,13 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "62651b1e5b386069",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -5524,6 +5822,17 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates full sun. Avoid poorly drained clay.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -7699,10 +8008,10 @@
     },
     "size": {
       "height": 0.9144,
-      "spread": 0.6096,
+      "spread": 0.4572,
       "maxHeight": 1.0668,
       "heightYr3": 0.9144,
-      "spreadYr3": 0.6096,
+      "spreadYr3": 0.4572,
       "spacing": 0.4572,
       "src": "fstg-kit",
       "yr3Src": "estimate"
@@ -7788,7 +8097,9 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Virginia Mountain Mint",
@@ -7831,6 +8142,20 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "990d269bbf0fbbd7",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "2dad2a6e0bbade89",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -7846,6 +8171,28 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-virginianum/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 1.5 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-virginianum/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-virginianum/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -8356,7 +8703,7 @@
     },
     "size": {
       "height": 2.4384,
-      "spread": 2.4384,
+      "spread": 1.8288,
       "maxHeight": 2.4384,
       "heightYr3": 1.463,
       "spreadYr3": 1.463,
@@ -8383,7 +8730,9 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay",
+        "sand"
       ],
       "drainage": [
         "well",
@@ -8448,7 +8797,8 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread"
     ],
     "render": {
       "treegenPreset": "Common Ninebark",
@@ -8506,6 +8856,44 @@
         "reviewedAt": "2026-12-22T15:03:30.004Z",
         "auto": true,
         "mapped": "pink-white → #f1dcdc (display swatch)"
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "a0bbc203ab5a8592",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "70f425fb64bf314c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 6 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay and sand.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+            "accessed": "2027-01-01"
+          }
+        ]
       }
     }
   },
@@ -8763,7 +9151,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -8858,11 +9247,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "394da925f36ea19e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-fulgida/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      }
     }
   },
   {
@@ -9687,7 +10096,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -9703,7 +10113,8 @@
         "coarse",
         "medium",
         "fine"
-      ]
+      ],
+      "clayNeedsGoodDrainage": true
     },
     "bloom": {
       "months": [
@@ -9802,6 +10213,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "f7b046a40dae0cc5",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.clayNeedsGoodDrainage": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "730febeb5d705a16",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:12:15.916Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Use clay only where it drains well.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/penstemon-digitalis/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "soil.clayNeedsGoodDrainage": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Use well-drained clay.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/penstemon-digitalis/",
+            "accessed": "2027-01-01"
+          }
+        ]
       }
     }
   },
@@ -11650,7 +12099,8 @@
     "light": {
       "levels": [
         "part",
-        "shade"
+        "shade",
+        "full"
       ],
       "minSunHours": 2,
       "src": "fstg-kit"
@@ -11765,6 +12215,13 @@
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "8c26e14c8d310cc0",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -11780,6 +12237,17 @@
           {
             "url": "https://plants.ces.ncsu.edu/plants/onoclea-sensibilis/",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Full sun is suitable on moist sites.",
+        "citations": [
+          {
+            "url": "https://minnesotawildflowers.info/fern/sensitive-fern",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -11829,10 +12297,10 @@
     },
     "size": {
       "height": 0.9144,
-      "spread": 0.4572,
+      "spread": 0.6096,
       "maxHeight": 1.0668,
       "heightYr3": 0.9144,
-      "spreadYr3": 0.4572,
+      "spreadYr3": 0.6096,
       "spacing": 0.4572,
       "src": "fstg-kit",
       "yr3Src": "estimate"
@@ -11858,7 +12326,8 @@
     "soil": {
       "textures": [
         "sand",
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -11915,7 +12384,9 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Smooth Aster",
@@ -11951,11 +12422,67 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "dc3f26273607d548",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "c01e82284d774abb",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "e9a14fbf03378372",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 2 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      }
     }
   },
   {
@@ -12172,10 +12699,10 @@
     },
     "size": {
       "height": 0.9144,
-      "spread": 0.4572,
+      "spread": 0.6096,
       "maxHeight": 1.2192,
       "heightYr3": 0.9144,
-      "spreadYr3": 0.4572,
+      "spreadYr3": 0.6096,
       "spacing": 0.4572,
       "src": "fstg-kit",
       "yr3Src": "estimate"
@@ -12258,7 +12785,9 @@
       "water.drought",
       "water.flood",
       "appearance.winterInterest",
-      "seasons"
+      "seasons",
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Showy Goldenrod",
@@ -12290,6 +12819,44 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-22T07:03:58.196Z",
         "auto": true
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "ff5482ed0fb4634e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "9abd6fcb1130d897",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      }
+    },
+    "fieldCitations": {
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 2 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/solidago-speciosa/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/solidago-speciosa/",
+            "accessed": "2027-01-01"
+          }
+        ]
       }
     }
   },
@@ -12582,7 +13149,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -12687,6 +13255,13 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "white → #f4efe6 (display swatch)"
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "b86d75593f79f707",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -12702,6 +13277,17 @@
           {
             "url": "https://minnesotawildflowers.info/flower/wild-strawberry",
             "accessed": "2026-12-31"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/fragaria-virginiana/",
+            "accessed": "2027-01-01"
           }
         ]
       }
@@ -16030,7 +16616,8 @@
     },
     "soil": {
       "textures": [
-        "loam"
+        "loam",
+        "clay"
       ],
       "drainage": [
         "well",
@@ -16122,11 +16709,31 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T07:05:13.270Z",
         "auto": true
+      },
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "8863ff05d49a3ac1",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     },
     "conservation": {
       "src": "natureserve-explorer",
       "miStateRank": "SNR"
+    },
+    "fieldCitations": {
+      "soil.textures": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "high",
+        "text": "Also tolerates clay. Check drainage separately.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/zizia-aurea/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      }
     }
   },
   {
@@ -17916,10 +18523,10 @@
     },
     "size": {
       "height": 1.219,
-      "spread": 0.731,
+      "spread": 0.3048,
       "maxHeight": 1.524,
       "heightYr3": 1.097,
-      "spreadYr3": 0.658,
+      "spreadYr3": 0.2744,
       "spacing": 0.731,
       "src": "fstg-garden-dossier-2026-12",
       "yr3Src": "estimate",
@@ -18005,7 +18612,8 @@
     "estimated": [
       "seasons",
       "size.spacing",
-      "size.spread"
+      "size.spread",
+      "size.spreadYr3"
     ],
     "render": {
       "treegenPreset": "Boneset",
@@ -18206,6 +18814,28 @@
             "accessed": "2026-12-31"
           }
         ]
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Estimated individual width: 1 ft, within the published range. Not colony size or spacing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+            "accessed": "2027-01-01"
+          }
+        ]
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "confidence": "medium",
+        "text": "Year three estimate keeps the previous proportion of mature size.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+            "accessed": "2027-01-01"
+          }
+        ]
       }
     },
     "traitReview": {
@@ -18252,6 +18882,20 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "dusty-pink → #cd91a6 (display swatch)"
+      },
+      "size.spread": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "5730b2cab497d925",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "size.spreadYr3": {
+        "src": "fstg-plant-review-2027-01",
+        "claimId": "eae7a02907dd6e38",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
       }
     }
   },

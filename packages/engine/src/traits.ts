@@ -19,6 +19,7 @@ export interface SpeciesTraits {
   waterLevels?: string[];
   textures?: string[];
   drainage?: string[];
+  clayNeedsGoodDrainage?: boolean;
   spreadHabit?: Species['spreadHabit'];
   bloomMonths: number[];
   regionNative: boolean;
@@ -64,6 +65,7 @@ export function traitsFromSpecies(s: Species): SpeciesTraits {
     waterLevels: [...s.water.levels],
     textures: [...s.soil.textures],
     drainage: [...s.soil.drainage],
+    clayNeedsGoodDrainage: s.soil.clayNeedsGoodDrainage,
     spreadHabit: s.spreadHabit,
     bloomMonths: [...s.bloom.months],
     regionNative: s.nativity.regionNative,

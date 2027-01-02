@@ -66,7 +66,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "5c06fa3078e9a500c11dd445ed6c84b02080136f850c5405982a5c12d6d367ef",
-      "quotedValue": { "min": 4.5, "max": 6.5 },
+      "quotedValue": {
+        "min": 4.5,
+        "max": 6.5
+      },
       "normalizedValue": [4.5, 6.5],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -148,14 +151,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "5c06fa3078e9a500c11dd445ed6c84b02080136f850c5405982a5c12d6d367ef",
-      "quotedValue": { "coarse": "Yes", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "Yes",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["coarse", "medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -204,7 +215,12 @@
         "valueA": "high",
         "valueB": "high"
       },
-      "conflicts": [{ "kind": "different-category", "detail": "drought tolerance medium vs High" }],
+      "conflicts": [
+        {
+          "kind": "different-category",
+          "detail": "drought tolerance medium vs High"
+        }
+      ],
       "holdReasons": ["different-category: drought tolerance medium vs High"],
       "state": "held",
       "confidence": null,
@@ -224,7 +240,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACW", "NCNE": "FACW" },
+      "quotedValue": {
+        "MW": "FACW",
+        "NCNE": "FACW"
+      },
       "normalizedValue": "FACW",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -236,8 +255,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACW", "NCNE": "FACW" },
-        "valueB": { "MW": "FACW", "NCNE": "FACW" }
+        "valueA": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        },
+        "valueB": {
+          "MW": "FACW",
+          "NCNE": "FACW"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -248,6 +273,100 @@
         "at": "2026-12-20T07:04:18.351Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "a0bbc203ab5a8592",
+      "taxon": "Physocarpus opulifolius",
+      "conceptId": "wcvp:2952799",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+      "recordId": "ninebark.size.spread",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "41d455f0c3b737ad5ad826e051dbebc7c851705c9f4b7405435f26fe995cbeea",
+      "quotedValue": "Estimated individual width: 6 ft, within the published range. Not colony size or spacing.",
+      "normalizedValue": 1.8288,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Nearest endpoint of the individual width range, converted to metres. Spacing unchanged.",
+      "packValue": 2.4384,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 1.8288,
+        "valueB": 1.8288
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "70f425fb64bf314c",
+      "taxon": "Physocarpus opulifolius",
+      "conceptId": "wcvp:2952799",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+      "recordId": "ninebark.soil.textures",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "a7f31b65fb1d4c6ebdbdb4fa0c62e1c7364623c9127080c207137c8503b4e117",
+      "quotedValue": "Also tolerates clay and sand.",
+      "normalizedValue": ["loam", "clay", "sand"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay", "sand"],
+        "valueB": ["loam", "clay", "sand"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }
