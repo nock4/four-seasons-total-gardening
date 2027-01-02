@@ -36,6 +36,48 @@ const forms = {
   'lowbush-blueberry': profile(17, 0.67, 0.08, 0.41, 0.17, 0.012, '#9b5242'),
   kinnikinnick: profile(12, 0.07, 0.08, 0.64, 0.21, 0.009, '#934933'),
 };
+// Illustrative blade/leaflet lengths (metres), from NC State Plant Toolbox
+// accounts linked in render/foliage.json (rose: Minnesota Wildflowers).
+const blade: Record<keyof typeof forms, number> = {
+  'arrowwood-viburnum': 0.119,
+  'black-raspberry': 0.076,
+  buttonbush: 0.165,
+  'american-highbush-cranberry': 0.128,
+  'american-elderberry': 0.135,
+  'gray-dogwood': 0.113,
+  nannyberry: 0.108,
+  ninebark: 0.076,
+  'american-plum': 0.116,
+  'red-osier-dogwood': 0.125,
+  'smooth-wild-rose': 0.052,
+  'fragrant-sumac': 0.075,
+  winterberry: 0.076,
+  'lowbush-blueberry': 0.045,
+  kinnikinnick: 0.024,
+};
+// A repeat is a pair of overlapping blades on a twig. Map the spray in
+// metres so a taller shrub gains leaves rather than growing giant ones.
+function leafPairs() {
+  const n = 64,
+    pixels = new Uint8Array(n * n * 4);
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) / n,
+        y = (j + 0.5) / n;
+      const t = (y + (x < 0.5 ? 0.21 : 0) + 1 - Math.abs(x - 0.5) * 0.58) % 1;
+      const edge = Math.abs(x - 0.5) * 2,
+        inside = edge < 0.18 + 1.13 * Math.sin(Math.PI * t) ** 0.56;
+      const shade = Math.round(255 * (edge < 0.025 ? 1 : 0.76 + 0.24 * Math.sin(t * Math.PI)));
+      pixels.set([shade, shade, shade, inside ? 255 : 0], 4 * (i + n * j));
+    }
+  const map = new T.DataTexture(pixels, n, n);
+  map.wrapS = map.wrapT = T.RepeatWrapping;
+  map.magFilter = T.LinearFilter;
+  map.minFilter = T.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
+  return map;
+}
 const V = T.Vector3;
 const offset = (p: T.Vector3, a: number, r: number, y: number) =>
   new V(p.x + Math.cos(a) * r, p.y + y, p.z + Math.sin(a) * r);
@@ -51,7 +93,8 @@ export function shrubHabit(
 ) {
   const id = s.id;
   if (!Object.hasOwn(forms, id)) return null;
-  const f = forms[id as keyof typeof forms],
+  const length = blade[id as keyof typeof forms],
+    f = forms[id as keyof typeof forms],
     mat = id === 'kinnikinnick';
   const globe = id === 'buttonbush',
     holly = id === 'winterberry',
@@ -65,12 +108,16 @@ export function shrubHabit(
     noise = (lo: number, hi: number) => surface.range(lo, hi);
   const pos: number[] = [],
     rgb: number[] = [],
+    uv: number[] = [],
     tips: T.Vector3[] = [];
   const bark = new T.Color(f.bark),
     leaf = new T.Color(state.leaf ?? state.tint);
+  if (globe && month === 10) leaf.lerp(new T.Color('#f1d958'), 0.54);
+  if (globe && month >= 5 && month <= 9) leaf.set('#507340');
   function tri(a: T.Vector3, b: T.Vector3, c: T.Vector3, color: T.Color) {
     for (const p of [a, b, c]) {
       pos.push(p.x, p.y, p.z);
+      uv.push(0.5, 0.5);
       rgb.push(color.r, color.g, color.b);
     }
   }
@@ -117,29 +164,31 @@ export function shrubHabit(
       // turning every leaflet the same shade on the first day of October.
       if (month === 10 && j % 3 === 0 && (id.includes('dogwood') || id === 'smooth-wild-rose'))
         color.lerp(new T.Color('#df9836'), 0.72);
-      for (const sign of [-1, 1])
+      for (const sign of [-1, 1]) {
         tri(p, offset(mid, angle + sign * 1.57, width, h * 0.024 * scale), tip, color);
+        const repeats = Math.max(1, p.distanceTo(tip) / length);
+        uv[uv.length - 4] = 0.5 + (sign * width) / length;
+        uv[uv.length - 3] += repeats * 0.53;
+        uv[uv.length - 1] += repeats;
+      }
     }
   }
   function display(p: T.Vector3, a: number) {
-    if (globe || holly) {
+    if (globe || holly || fruit) {
       tips.push(p);
       return;
     }
-    if (!flower && !fruit) return;
-    const color = new T.Color(flower ?? fruit!);
+    if (!flower) return;
+    const color = new T.Color(flower);
     const pale = flower && color.b > 0.46 && color.g > 0.55;
-    const r = Math.min(
-      w * 0.067,
-      flower ? f.head * (pale ? 1.27 : 1) : id === 'american-plum' ? 0.029 : 0.021,
-    );
+    const r = Math.min(w * 0.067, f.head * (pale ? 1.27 : 1));
     const flat =
       id === 'american-elderberry' ||
       id === 'red-osier-dogwood' ||
       id.includes('viburnum') ||
       id === 'nannyberry';
-    const head = offset(p, a, r * 0.64, flower ? r * (pale ? 1.98 : 0.92) : -r * 1.2);
-    stem(p, head, r * 0.092, id === 'gray-dogwood' && fruit ? new T.Color('#bd382b') : bark);
+    const head = offset(p, a, r * 0.64, r * (pale ? 1.98 : 0.92));
+    stem(p, head, r * 0.092);
     const n = far ? 6 : 10;
     for (let j = 0; j < n; j++) {
       const angle = (j * 2 * Math.PI) / n,
@@ -177,6 +226,8 @@ export function shrubHabit(
         y,
       );
       stem(prev, point, radius * (1.62 - u), wood, nine && k < 4);
+      if (holly && (fruit || flower) && k > 1)
+        for (let j = 1; j <= 4; j++) tips.push(prev.clone().lerp(point, j / 4));
       prev = point;
       if (k === segments) {
         spray(point, a, 0.93);
@@ -197,14 +248,38 @@ export function shrubHabit(
         stem(point, fork, radius * 0.55);
         stem(fork, tip, radius * 0.38);
         if (!far || k % 2 === 0) spray(fork, angle, 0.83);
-        spray(tip, angle, flower ? 0.74 : 1);
-        if (k >= segments - 2 || nine || holly || id === 'american-plum') display(tip, angle);
+        const mid = point.clone().lerp(fork, 0.52);
+
+        if (fruit || (holly && flower) || (globe && flower)) tips.push(fork, mid);
+        if (holly) {
+          // Short fruiting laterals carry clusters through the leaf canopy.
+          for (const sign of [-1, 1]) {
+            const end = offset(tip, angle + sign * 0.93, w * 0.136, h * (sign * 0.074 + 0.033));
+            stem(tip, end, radius * 0.18);
+            if (fruit || flower)
+              for (let j = 1; j <= 5; j++) tips.push(tip.clone().lerp(end, j / 5));
+          }
+        } else if (globe || fruit) {
+          const outer = offset(tip, angle, Math.min(w * 0.1, 0.19), h * 0.034);
+          stem(tip, outer, radius * 0.24);
+          tips.push(outer);
+          if (!globe || flower || !state.leaf) tips.push(tip.clone().lerp(outer, 0.53));
+        }
+        // Holly fruits along the wood, not just at the end of each shoot.
+        if (holly && (fruit || flower)) {
+          for (const t of [0.24, 0.76]) tips.push(point.clone().lerp(fork, t));
+          for (const t of [0.25, 0.5, 0.75]) tips.push(fork.clone().lerp(tip, t));
+        }
+        spray(tip, angle, holly && (flower || fruit) ? 0.58 : flower ? 0.74 : 1);
+        if (k >= segments - 2 || nine || globe || holly || fruit || id === 'american-plum')
+          display(tip, angle);
       }
     }
   }
   const geometry = new T.BufferGeometry();
   geometry.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
   geometry.setAttribute('color', new T.Float32BufferAttribute(rgb, 3));
+  geometry.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   geometry.computeBoundingBox();
   const box = geometry.boundingBox!,
     size = box.getSize(new V());
@@ -215,7 +290,12 @@ export function shrubHabit(
   geometry.computeVertexNormals();
   const mesh = new T.Mesh(
     geometry,
-    new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
+    new T.MeshLambertMaterial({
+      vertexColors: true,
+      map: state.leaf ? leafPairs() : null,
+      alphaTest: 0.49,
+      side: T.DoubleSide,
+    }),
   );
   if (tips.length) {
     const group = new T.Group();
@@ -226,6 +306,7 @@ export function shrubHabit(
       h,
       age,
       tips.map((p) => p.applyMatrix4(fit)),
+      false,
     );
     mesh.add(group);
   }

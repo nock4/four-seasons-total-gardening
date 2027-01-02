@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { species } from '@fstg/region-us-mi-se';
 import { shrubHabit } from '../src/shrubHabit';
 import { growth } from '../src/look';
-import { Color, Vector3 } from 'three';
+import { Color, InstancedMesh, Vector3 } from 'three';
 
 const shrubs = species.filter(
   (s) =>
@@ -41,6 +41,30 @@ it.each(shrubs)('$id fits both woody levels in leaf and in winter', (s) => {
         expect(size.z).toBeCloseTo(width);
         expect(g.getAttribute('position').count / 3).toBeLessThan(16000);
       }
+  }
+});
+it.each([false, true])('preserves clusters on the fitted branches (far=%s)', (far) => {
+  for (const month of [10, 11, 12, 1, 2]) {
+    const shrub = render('winterberry', month, far);
+    const nodes = shrub.getObjectByName('holly') as InstancedMesh;
+    const berries = shrub.getObjectByName('winterberry:fruit') as InstancedMesh;
+    expect(nodes.count).toBeGreaterThan(500);
+    expect(berries.count).toBe(nodes.count * 8);
+  }
+  for (const month of [7, 8, 9, 10, 11, 12, 1]) {
+    const heads = render('buttonbush', month, far).getObjectByName(
+      month < 9 && month !== 1 ? 'buttonbush:blossom' : 'buttonbush:seed',
+    ) as InstancedMesh;
+    expect(heads.count).toBeGreaterThan(50);
+  }
+  for (const id of [
+    'american-elderberry',
+    'american-highbush-cranberry',
+    'arrowwood-viburnum',
+    'gray-dogwood',
+  ]) {
+    const fruit = render(id, 9, far).getObjectByName(`${id}:fruit`) as InstancedMesh;
+    expect(fruit.count).toBeGreaterThan(100);
   }
 });
 it('keeps red and gray dogwood stems distinct and attaches seasonal displays', () => {
