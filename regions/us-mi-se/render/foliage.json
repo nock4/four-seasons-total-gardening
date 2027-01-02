@@ -18,7 +18,8 @@
     "tan": "#bf9f70",
     "straw brown": "#b09660",
     "medium green": "#699438",
-    "deep orange": "#b35d29"
+    "deep orange": "#b35d29",
+    "purple brown": "#773b49"
   },
   "plants": {
     "american-elderberry": {
@@ -1022,9 +1023,9 @@
       "estimate": true,
       "habit": "seasonal",
       "green": "green",
-      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "greenMonths": [4, 5, 6, 7, 8, 9],
       "fall": {},
-      "dormant": 11
+      "dormant": 10
     },
     "white-oak": {
       "sources": ["https://plants.ces.ncsu.edu/plants/quercus-alba/"],
@@ -1033,7 +1034,7 @@
       "green": "dark green",
       "greenMonths": [5, 6, 7, 8, 9],
       "fall": {
-        "10": "burgundy"
+        "10": "purple brown"
       },
       "dormant": 11
     },
@@ -1078,13 +1079,16 @@
       "dormant": 11
     },
     "bur-oak": {
-      "sources": ["https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/"],
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+        "https://naturalresources.extension.iastate.edu/forestry/iowa_trees/trees/bur_oak.html"
+      ],
       "estimate": true,
       "habit": "seasonal",
       "green": "dark green",
       "greenMonths": [5, 6, 7, 8, 9],
       "fall": {
-        "10": "yellow"
+        "10": "tan"
       },
       "dormant": 11
     },

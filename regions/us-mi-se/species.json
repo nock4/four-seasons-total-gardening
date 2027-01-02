@@ -25027,7 +25027,7 @@
     "form": {
       "kind": "shrub",
       "role": "shrub",
-      "habit": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+      "habit": "This shrub can send up shoots from its roots and form a thicket. Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
       "lifespan": "woody",
       "unit": "shrub",
       "evergreen": false,
@@ -25041,12 +25041,12 @@
       }
     },
     "size": {
-      "height": 5.486,
-      "spread": 5.486,
-      "maxHeight": 7.62,
+      "height": 2.286,
+      "spread": 3.048,
+      "maxHeight": 3.658,
       "heightYr3": 0.5,
       "spreadYr3": 0.4,
-      "spacing": 5.486,
+      "spacing": 3.048,
       "src": "estimate",
       "yr3Src": "estimate",
       "yr3Note": "growth rate not known yet: planting size shown, not a forecast"
@@ -25190,8 +25190,16 @@
       "size.height": {
         "src": "fstg-garden-dossier-2026-12",
         "confidence": "medium",
-        "text": "Planning size within the garden range. Allow for site variation.",
+        "text": "Illinois Wildflowers gives 3–12 ft for the usual shrub. We use the midpoint and upper end of that range. Tree forms can grow taller.",
         "citations": [
+          {
+            "url": "https://illinoiswildflowers.info/trees/plants/dwf_chinkapin.html",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://michiganflora.net/record/1382",
+            "accessed": "2027-01-02"
+          },
           {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
             "accessed": "2027-01-02"
@@ -25201,8 +25209,16 @@
       "size.maxHeight": {
         "src": "fstg-garden-dossier-2026-12",
         "confidence": "medium",
-        "text": "Planning size within the garden range. Allow for site variation.",
+        "text": "Illinois Wildflowers gives 3–12 ft for the usual shrub. We use the midpoint and upper end of that range. Tree forms can grow taller.",
         "citations": [
+          {
+            "url": "https://illinoiswildflowers.info/trees/plants/dwf_chinkapin.html",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://michiganflora.net/record/1382",
+            "accessed": "2027-01-02"
+          },
           {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
             "accessed": "2027-01-02"
@@ -25212,8 +25228,16 @@
       "size.spread": {
         "src": "fstg-garden-dossier-2026-12",
         "confidence": "medium",
-        "text": "Planning size within the garden range. Allow for site variation.",
+        "text": "Allow about 10 ft for one shrub. This is a spacing estimate, not a limit on a thicket.",
         "citations": [
+          {
+            "url": "https://pfaf.org/USER/Plant.aspx?LatinName=Quercus+prinoides",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://illinoiswildflowers.info/trees/plants/dwf_chinkapin.html",
+            "accessed": "2027-01-02"
+          },
           {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
             "accessed": "2027-01-02"
@@ -25337,8 +25361,12 @@
       "form.habit": {
         "src": "fstg-garden-dossier-2026-12",
         "confidence": "medium",
-        "text": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+        "text": "This shrub can send up shoots from its roots and form a thicket. Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
         "citations": [
+          {
+            "url": "https://pfaf.org/USER/Plant.aspx?LatinName=Quercus+prinoides",
+            "accessed": "2027-01-02"
+          },
           {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
             "accessed": "2027-01-02"
@@ -26806,7 +26834,7 @@
     "form": {
       "kind": "tree",
       "role": "tree",
-      "habit": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+      "habit": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow-brown in fall.",
       "lifespan": "woody",
       "unit": "tree",
       "evergreen": false,
@@ -27197,8 +27225,12 @@
       "form.habit": {
         "src": "fstg-garden-dossier-2026-12",
         "confidence": "medium",
-        "text": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+        "text": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow-brown in fall.",
         "citations": [
+          {
+            "url": "https://naturalresources.extension.iastate.edu/forestry/iowa_trees/trees/bur_oak.html",
+            "accessed": "2027-01-02"
+          },
           {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
             "accessed": "2027-01-02"

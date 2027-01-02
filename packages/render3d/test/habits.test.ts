@@ -4,6 +4,26 @@ import { species } from '@fstg/region-us-mi-se';
 import cards from '../../../regions/us-mi-se/render/habits.json';
 import { specimen } from '../src/habits';
 import { detailBatch, updatePlants } from '../src/plantDetail';
+it.each(['virginia-springbeauty', 'golden-ragwort'])(
+  '%s carries masses of spring petals above the leaves',
+  (id) => {
+    const s = species.find((p) => p.id === id)!;
+    for (const month of [4, 5]) {
+      const g = specimen(s, month, s.size.height, s.size.spread)!.geometry;
+      const rgb = g.getAttribute('color'),
+        xyz = g.getAttribute('position');
+      const target = new T.Color(s.bloom.colour).getHex();
+      let petals = 0;
+      for (let i = 0; i < rgb.count; i++)
+        if (
+          xyz.getY(i) > s.size.height * 0.5 &&
+          new T.Color().fromBufferAttribute(rgb, i).getHex() === target
+        )
+          petals++;
+      expect(petals).toBeGreaterThan(200);
+    }
+  },
+);
 it.each(Object.entries(cards))(
   '%s stays rooted, within the pack envelope and finite',
   (id, card) => {
