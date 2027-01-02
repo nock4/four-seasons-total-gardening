@@ -323,6 +323,53 @@
         "note": "Applied to species.json soil.textures",
         "auto": true
       }
+    },
+    {
+      "claimId": "83e88e4b1297b834",
+      "taxon": "Schizachyrium scoparium",
+      "conceptId": "wcvp:441401",
+      "field": "water.levels",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
+      "recordId": "little-bluestem.water.levels",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "da58c80cd70948061d1eea8d3f158772f10e87b66d11d28acb08ccf479670274",
+      "quotedValue": "Average moisture is suitable in well-drained soil.",
+      "normalizedValue": ["dry", "medium"],
+      "unit": null,
+      "scope": "water.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["dry"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["dry", "medium"],
+        "valueB": ["dry", "medium"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json water.levels",
+        "auto": true
+      }
     }
   ],
   "history": [
