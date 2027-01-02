@@ -101,6 +101,43 @@ async function openStarter(page: Page, id: string, shotDetail?: string) {
   await expect.poll(async () => (await snap(page)).starter?.id).toBe(id);
 }
 
+test('an empty starter explains the missing mix once and keeps the plan controls', async ({
+  page,
+}) => {
+  await openStarter(page, 'salt-tolerant-hellstrip');
+  await hideSheet(page);
+  await expect(page.locator('.plate-toggle')).toBeEnabled();
+  // A saved strip with a height limit below every candidate, independent of salt data changes.
+  await page.evaluate(() => {
+    type Project = import('@fstg/schemas').Project;
+    const app = (
+      window as unknown as {
+        __fstgApp: { getState(): { session: { project: Project } }; openProject(p: Project): void };
+      }
+    ).__fstgApp;
+    const p = structuredClone(app.getState().session.project);
+    p.id = 'empty-strip';
+    p.starter!.maxHeight = 0.05;
+    Object.assign(p.planting, { matrix: [], drifts: [], scatter: [], plants: [], woody: [] });
+    app.openProject(p);
+  });
+  await expect(page.locator('.season-strip')).toBeVisible();
+  await expect(page.locator('.plate-toggle')).toBeDisabled();
+  const pick = page.getByRole('button', { name: 'Pick plants by hand' });
+  await expect(pick).toHaveCount(1);
+  if (phone()) await page.getByRole('tab', { name: 'Totals' }).click();
+  const summary = page.getByTestId('starter-summary');
+  await expect(summary).toContainText('too few species');
+  await expect(summary).toContainText('check salt tolerance');
+  await expect(summary.locator('.left-out summary')).toHaveText(/^\d+ species left out$/);
+  await expect(
+    page.locator('.seasons, .stat-cost, .stat-line, .starter-warn, .plan-empty'),
+  ).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('No plants yet');
+  await pick.click();
+  await expect(page.locator('.palette')).toBeVisible();
+});
+
 test('starter picker: each plan opens in plan view', async ({ page }) => {
   test.setTimeout(240_000);
   const w = watch(page);

@@ -325,6 +325,10 @@ const MONTH = [
   'December',
 ];
 
+export function plantCount({ units }: Totals): number {
+  return units.plug + units.bulb + units.shrub + units.tree;
+}
+
 /** Species ids planted in a project, in a stable order. */
 export function plantedIds(p: Project): string[] {
   const pl = p.planting;
@@ -470,7 +474,10 @@ export function leftOut(
     if (!allowedBy({ maxHeight: opts.maxHeight }, t)) why = 'too tall for the height limit';
     else if (opts.avoidLowSalt && t.salt === 'low') why = 'listed as having low salt tolerance';
     else if (opts.avoidToxic && t.toxic === true) why = 'flagged as toxic';
-    else if (fitting.has(id)) why = 'suits the bed, but there was no room for more kinds';
+    else if (fitting.has(id))
+      why = used.size
+        ? 'suits the bed, but there was no room for more kinds'
+        : 'suits the bed, but the starter couldn’t make a mix';
     out.push({ name: s.commonName, why });
   }
   return out;

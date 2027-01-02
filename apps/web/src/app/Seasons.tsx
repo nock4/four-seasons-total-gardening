@@ -55,7 +55,7 @@ export function SeasonBar({
   choose: (month: number) => void;
 }) {
   const entries = useMemo(() => plantKey(project, null, speciesById), [project]);
-  if (!entries.length) return null;
+  if (!entries.length && !project.starter) return null;
   const group = (state: MonthState) =>
     entries.filter((e) => monthState(speciesById.get(e.id), month) === state);
   const blooms = group('bloom');

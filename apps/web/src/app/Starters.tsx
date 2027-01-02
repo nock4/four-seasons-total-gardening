@@ -6,6 +6,7 @@ import { CareSetting } from './NoCare';
 import { useMemo, useState } from 'preact/hooks';
 import './Starters.css';
 import { Tip } from './Tip';
+import { useDesktop } from './desktop';
 import type { Project, Species, Starter, ValidationReport } from '@fstg/schemas';
 import { conditionsAt, executeAll, findItem } from '@fstg/engine';
 import { saveProject } from '../core/storage';
@@ -24,6 +25,7 @@ import {
   leftOut,
   openStarter,
   plantedIds,
+  plantCount,
   seasonHighlights,
   starterRows,
   SEASONS,
@@ -178,7 +180,8 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
     const cmd = { ...o.planting[0]!, ...(cap !== undefined ? { maxHeight: cap } : {}) };
     const ok = run([cmd] as typeof o.planting, `Start from ${st.name}`);
     setState({ mode: 'plant', panel: 'totals' });
-    if (ok) toast(`Opened ${st.name}. Change anything; Undo takes the planting away.`);
+    if (ok && plantedIds(view.project).length)
+      toast(`Opened ${st.name}. Change anything; Undo takes the planting away.`);
   };
   return (
     <section aria-labelledby="starter-h" class="starter-detail">
@@ -264,6 +267,46 @@ function StarterDetail({ st, u }: { st: Starter; u: UnitSystem }) {
   );
 }
 
+export function EmptyStarter({
+  p,
+  report,
+  interactive,
+}: {
+  p: Project;
+  report: ValidationReport;
+  interactive?: boolean;
+}) {
+  const salt =
+    p.site.defaults.roadSalt || allStarters.some((s) => s.id === p.starter?.id && s.salt);
+  const few = report.issues.some((i) => i.code === 'W_STARTER_FEW');
+  const action = 'Pick plants by hand';
+  return (
+    <>
+      {few
+        ? 'The starter found too few species for a mix in this bed.'
+        : 'This starter bed is empty.'}{' '}
+      {interactive ? (
+        <button
+          class="link"
+          onClick={() =>
+            setState((s) => ({
+              panel: 'plants',
+              mode: 'plant',
+              sheetOpen: true,
+              shell: { ...s.shell, rOpen: true },
+            }))
+          }
+        >
+          {action}
+        </button>
+      ) : (
+        action
+      )}
+      {salt ? ' and check salt tolerance.' : '.'}
+    </>
+  );
+}
+
 /** What the plan is, season by season, what's in it and why, with its checks. */
 export function StarterSummary(props: {
   p: Project;
@@ -271,68 +314,81 @@ export function StarterSummary(props: {
   report: ValidationReport;
   u: UnitSystem;
   print?: boolean;
+  interactive?: boolean;
 }) {
   const { p, st, report, u } = props;
   const t = report.totals;
   if (!t) return null;
+  const units = plantCount(t);
   const rows = starterRows(p, st, t, speciesById);
   const seasons = seasonHighlights(plantedIds(p), speciesById);
   const out = leftOut(p, st, ctx, speciesById);
-  const warn = report.issues.filter((i) =>
-    ['W_STARTER_FEW', 'W_STARTER_TALL', 'W_SALT_LOW'].includes(i.code),
+  const warn = report.issues.filter(
+    (i) =>
+      (units > 0 && i.code === 'W_STARTER_FEW') ||
+      ['W_STARTER_TALL', 'W_SALT_LOW'].includes(i.code),
   );
   const estimated = plantedIds(p).some((id) => {
     const s = speciesById.get(id);
     return !!s && (s.review === 'unreviewed' || s.estimated.length > 0);
   });
-  const units = t.units.plug + t.units.bulb + t.units.shrub + t.units.tree;
+
   return (
     <div class="starter-summary" data-testid="starter-summary">
-      {!props.print && (
-        <p class="stat-line">
-          <span>
-            <strong>{units.toLocaleString('en-US')}</strong> plants in {fmtArea(t.areas.beds, u)}
-          </span>
-          <span>
-            <strong>
-              {money(t.cost.low)}–{money(t.cost.high)}
-            </strong>{' '}
-            estimated plant cost
-          </span>
+      {!units ? (
+        <p>
+          <EmptyStarter p={p} report={report} interactive={props.interactive} />
         </p>
+      ) : (
+        <>
+          {!props.print && (
+            <p class="stat-line">
+              <span>
+                <strong>{units.toLocaleString('en-US')}</strong> {units === 1 ? 'plant' : 'plants'}{' '}
+                in {fmtArea(t.areas.beds, u)}
+              </span>
+              <span>
+                <strong>
+                  {money(t.cost.low)}–{money(t.cost.high)}
+                </strong>{' '}
+                estimated plant cost
+              </span>
+            </p>
+          )}
+          <h3>Through the seasons</h3>
+          <dl class="seasons">
+            {SEASONS.map((k) => (
+              <div key={k}>
+                <dt>{SEASON_LABEL[k]}</dt>
+                <dd>{seasons[k]}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3>What’s in it and why</h3>
+          <ul class="starter-rows">
+            {rows.map((r) => (
+              <li key={r.id}>
+                <strong>
+                  {r.count} {r.name}
+                </strong>{' '}
+                <span class="muted small">
+                  {money(r.low)}–{money(r.high)}
+                </span>
+                <br />
+                <span class="small">{r.reason}</span>
+                {r.salt && (
+                  <span class={`tag small${r.salt.startsWith('low') ? ' warn' : ''}`}>
+                    {r.salt}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-      <h3>Through the seasons</h3>
-      <dl class="seasons">
-        {SEASONS.map((k) => (
-          <div key={k}>
-            <dt>{SEASON_LABEL[k]}</dt>
-            <dd>{seasons[k]}</dd>
-          </div>
-        ))}
-      </dl>
-      <h3>What’s in it and why</h3>
-      <ul class="starter-rows">
-        {rows.map((r) => (
-          <li key={r.id}>
-            <strong>
-              {r.count} {r.name}
-            </strong>{' '}
-            <span class="muted small">
-              {money(r.low)}–{money(r.high)}
-            </span>
-            <br />
-            <span class="small">{r.reason}</span>
-            {r.salt && (
-              <span class={`tag small${r.salt.startsWith('low') ? ' warn' : ''}`}>{r.salt}</span>
-            )}
-          </li>
-        ))}
-      </ul>
       {out.length > 0 && (
         <details class="small left-out" open={props.print}>
-          <summary>
-            {out.length} plant{out.length === 1 ? '' : 's'} from the plan left out here
-          </summary>
+          <summary>{out.length} species left out</summary>
           <ul>
             {out.map((x) => (
               <li key={x.name}>
@@ -373,12 +429,14 @@ export function StarterSummary(props: {
           </ul>
         </>
       )}
-      <p class="muted small">
-        Counts and costs come from the plan's own spacing; costs are rough nursery ranges.
-        {estimated
-          ? ' Some plant facts are estimates or not checked yet; their cards say which.'
-          : ''}
-      </p>
+      {units > 0 && (
+        <p class="muted small">
+          Counts and costs come from the plan's own spacing; costs are rough nursery ranges.
+          {estimated
+            ? ' Some plant facts are estimates or not checked yet; their cards say which.'
+            : ''}
+        </p>
+      )}
     </div>
   );
 }
@@ -386,6 +444,10 @@ export function StarterSummary(props: {
 /** The summary for the open project, when it follows a starter plan (Totals panel). */
 export function StarterPanel() {
   const st = useStore();
+  const desk = useDesktop();
+  // The collapsed phone sheet stays mounted. Only the plan should offer the action then.
+  if (!desk && !st.sheetOpen && st.session?.report.totals && !plantCount(st.session.report.totals))
+    return null;
   const p = st.session?.project;
   const plan = p?.starter ? allStarters.find((s) => s.id === p.starter!.id) : undefined;
   if (!p || !plan) return null;
@@ -394,7 +456,7 @@ export function StarterPanel() {
       <summary>
         Starter plan: <strong>{plan.name}</strong>
       </summary>
-      <StarterSummary p={p} st={plan} report={st.session!.report} u={st.units} />
+      <StarterSummary interactive p={p} st={plan} report={st.session!.report} u={st.units} />
     </details>
   );
 }
