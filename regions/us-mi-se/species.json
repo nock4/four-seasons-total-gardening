@@ -25498,7 +25498,8 @@
         6.5
       ],
       "salt": null,
-      "src": "estimate"
+      "src": "estimate",
+      "clayNeedsGoodDrainage": true
     },
     "bloom": {
       "months": [
@@ -25556,7 +25557,8 @@
       "size.height",
       "size.spread",
       "size.maxHeight",
-      "bloom.colour"
+      "bloom.colour",
+      "soil.clayNeedsGoodDrainage"
     ],
     "render": {
       "treegenPreset": "Wild Ginger",
@@ -25731,6 +25733,21 @@
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.clayNeedsGoodDrainage": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Use moist, well-drained clay. Clay tolerance does not imply tolerance of standing water.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
             "accessed": "2027-01-02"
           }
         ]
