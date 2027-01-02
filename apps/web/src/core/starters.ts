@@ -363,14 +363,27 @@ export function seasonHighlights(
           .join(', ')})`,
     );
     out[season] = names.length
-      ? `Recorded in flower: ${names.join('; ')}${inBloom.length > 4 ? `; ${inBloom.length - 4} more` : ''}.`
+      ? `Plants in flower: ${names.join('; ')}${inBloom.length > 4 ? `; ${inBloom.length - 4} more` : ''}.`
       : 'No blooms recorded for this season.';
   }
-  const winter = sp.flatMap((s) => {
-    const detail = s.appearance.winterInterest || (s.form.evergreen ? 'evergreen foliage' : null);
-    return detail ? [`${s.commonName}: ${detail}`] : [];
-  });
-  out.winter = winter.length ? `${winter.slice(0, 4).join('; ')}.` : 'No winter interest recorded.';
+  let standing = 0;
+  const winter = sp
+    .flatMap((s) => {
+      const january = s.seasons.find((x) => x.month === 1)?.look;
+      const detail =
+        s.appearance.winterInterest ||
+        (s.form.evergreen
+          ? 'evergreen foliage'
+          : january === 'seedheads'
+            ? 'seed heads in January'
+            : null);
+      if (!detail && january === 'dormant-standing') standing++;
+      return detail ? [`${s.commonName}: ${detail}`] : [];
+    })
+    .slice(0, 4);
+  if (standing)
+    winter.push(`Standing stems in January: ${standing} ${standing === 1 ? 'kind' : 'kinds'}`);
+  out.winter = winter.length ? `${winter.join('; ')}.` : 'No winter interest recorded.';
   return out;
 }
 

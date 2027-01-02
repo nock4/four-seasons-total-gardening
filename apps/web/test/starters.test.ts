@@ -251,6 +251,8 @@ describe('salt-tolerant hellstrip and the salted-road toggle', () => {
     expect(h.summer).toContain('Wild geranium (June)');
     expect(h.summer).toContain('Orange coneflower (July, August)');
     expect(h.winter).not.toContain('Wild strawberry');
+    expect(h.winter).toContain('Standing stems in January: 3');
+    expect(h.winter).not.toMatch(/seed heads/i);
     const interest = species.find((x) => x.appearance.winterInterest)!;
     expect(seasonHighlights([interest.id], byId).winter).toContain(
       interest.appearance.winterInterest,
