@@ -124,7 +124,9 @@ export function cutout(model: T.Mesh) {
     if (fountain)
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <alphatest_fragment>',
-        `diffuseColor.a *= smoothstep(0.06, 0.42, abs(dot(normalize(vNormal), normalize(vViewPosition))));
+        `// Compensate for mip averaging as fine tips shrink below a pixel.
+         diffuseColor.a *= 1.0 + 0.52 * smoothstep(5.0, 18.0, length(vViewPosition));
+         diffuseColor.a *= smoothstep(0.06, 0.42, abs(dot(normalize(vNormal), normalize(vViewPosition))));
        #include <alphatest_fragment>`,
       );
     if (fountain) {
