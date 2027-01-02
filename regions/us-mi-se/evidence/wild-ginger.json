@@ -248,6 +248,100 @@
         "note": "Applied to species.json bloom.colour",
         "auto": true
       }
+    },
+    {
+      "claimId": "b8200b2d129b6ea9",
+      "taxon": "Asarum canadense",
+      "conceptId": "wcvp:2654269",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+      "recordId": "wild-ginger.size.spread",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "95c34d63d5916764e514478c35737d47bf71d902058d819d135f8b422c09e4b7",
+      "quotedValue": "Estimated individual width: 0.5 ft, within the published range. Not colony size or spacing.",
+      "normalizedValue": 0.1524,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Nearest endpoint of the individual width range, converted to metres. Spacing unchanged.",
+      "packValue": 0.3048,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.1524,
+        "valueB": 0.1524
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "1d89e89709bc2c85",
+      "taxon": "Asarum canadense",
+      "conceptId": "wcvp:2654269",
+      "field": "size.spreadYr3",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+      "recordId": "wild-ginger.size.spreadYr3",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "c1517675b5090f4103acd419f04d2cbd84be9bfeccc08dd0a5ba1aa4e5dc92d6",
+      "quotedValue": "Year three estimate keeps the previous proportion of mature size.",
+      "normalizedValue": 0.1524,
+      "unit": "m",
+      "scope": "size.spreadYr3",
+      "method": "Year three estimate keeps the previous proportion of mature size.",
+      "packValue": 0.3048,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.1524,
+        "valueB": 0.1524
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asarum-canadense/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spreadYr3",
+        "auto": true
+      }
     }
   ],
   "history": [

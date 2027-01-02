@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "af8f16ad195869590a015dd3f1fa4adeb608763547dae9a38c01800ad99c39eb",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,147 @@
         "at": "2026-12-21T07:04:02.523Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "dc3f26273607d548",
+      "taxon": "Symphyotrichum laeve",
+      "conceptId": "wcvp:3103421",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+      "recordId": "smooth-aster.soil.textures",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "e2a262302963349d48255a631afb6c68f6f1129437a00eb49b725244dd0b97fb",
+      "quotedValue": "Also tolerates clay. Check drainage separately.",
+      "normalizedValue": ["sand", "loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["sand", "loam", "clay"],
+        "valueB": ["sand", "loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "c01e82284d774abb",
+      "taxon": "Symphyotrichum laeve",
+      "conceptId": "wcvp:3103421",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+      "recordId": "smooth-aster.size.spread",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "0b2a3e9c2086e6361d321e61ec937ec3b20e19d9de1b5ce0bde723088d56c812",
+      "quotedValue": "Estimated individual width: 2 ft, within the published range. Not colony size or spacing.",
+      "normalizedValue": 0.6096,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Nearest endpoint of the individual width range, converted to metres. Spacing unchanged.",
+      "packValue": 0.4572,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.6096,
+        "valueB": 0.6096
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "e9a14fbf03378372",
+      "taxon": "Symphyotrichum laeve",
+      "conceptId": "wcvp:3103421",
+      "field": "size.spreadYr3",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+      "recordId": "smooth-aster.size.spreadYr3",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "f9a2c2e56bf9202490ce7523f98e9f3dddd497f876fa510e97562820e646f0be",
+      "quotedValue": "Year three estimate keeps the previous proportion of mature size.",
+      "normalizedValue": 0.6096,
+      "unit": "m",
+      "scope": "size.spreadYr3",
+      "method": "Year three estimate keeps the previous proportion of mature size.",
+      "packValue": 0.4572,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.6096,
+        "valueB": 0.6096
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-laeve/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spreadYr3",
         "auto": true
       }
     }

@@ -145,6 +145,53 @@
         "note": "Applied to species.json water.levels",
         "auto": true
       }
+    },
+    {
+      "claimId": "8c26e14c8d310cc0",
+      "taxon": "Onoclea sensibilis",
+      "conceptId": "wcvp:3150552",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://minnesotawildflowers.info/fern/sensitive-fern",
+      "recordId": "sensitive-fern.light.levels",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "c8344964ec9177a4cec33338fbf4905fee66bdde33a8aa3c9dc9dc63769a6c64",
+      "quotedValue": "Full sun is suitable on moist sites.",
+      "normalizedValue": ["part", "shade", "full"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["part", "shade"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["part", "shade", "full"],
+        "valueB": ["part", "shade", "full"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://minnesotawildflowers.info/fern/sensitive-fern",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
     }
   ],
   "history": [

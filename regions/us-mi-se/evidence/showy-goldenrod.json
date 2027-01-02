@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "9a9d4951c961485eab3694c10c1cfcc99f9f5b9b49105aa10f1891f76ae439b1",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -43,6 +46,100 @@
         "at": "2026-12-22T07:03:58.196Z",
         "decision": "approved",
         "note": "applied to species.json conservation.miStateRank",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "ff5482ed0fb4634e",
+      "taxon": "Solidago speciosa",
+      "conceptId": "wcvp:3101893",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/solidago-speciosa/",
+      "recordId": "showy-goldenrod.size.spread",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "dba24b11ab30a60bd9b2293958e75953dcdc0bbde65b9f46c3f0d800cb8b331a",
+      "quotedValue": "Estimated individual width: 2 ft, within the published range. Not colony size or spacing.",
+      "normalizedValue": 0.6096,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Nearest endpoint of the individual width range, converted to metres. Spacing unchanged.",
+      "packValue": 0.4572,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.6096,
+        "valueB": 0.6096
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/solidago-speciosa/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "9abd6fcb1130d897",
+      "taxon": "Solidago speciosa",
+      "conceptId": "wcvp:3101893",
+      "field": "size.spreadYr3",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/solidago-speciosa/",
+      "recordId": "showy-goldenrod.size.spreadYr3",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "43040c9cad7d844ae0330c27a7192f6883f801654002c9a815c7fbb371130e83",
+      "quotedValue": "Year three estimate keeps the previous proportion of mature size.",
+      "normalizedValue": 0.6096,
+      "unit": "m",
+      "scope": "size.spreadYr3",
+      "method": "Year three estimate keeps the previous proportion of mature size.",
+      "packValue": 0.4572,
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.6096,
+        "valueB": 0.6096
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/solidago-speciosa/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spreadYr3",
         "auto": true
       }
     }

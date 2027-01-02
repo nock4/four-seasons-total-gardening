@@ -143,7 +143,7 @@
   },
   "virginia-mountain-mint": {
    "spacing": 0.45720000000000005,
-   "spread": 0.6096,
+   "spread": 0.4572,
    "height": 0.9144000000000001,
    "maxHeight": 1.0668,
    "unit": "plug",
@@ -161,7 +161,7 @@
   },
   "ninebark": {
    "spacing": 1.8288000000000002,
-   "spread": 2.4384,
+   "spread": 1.8288,
    "height": 2.4384,
    "maxHeight": 2.4384,
    "unit": "shrub",
@@ -246,7 +246,7 @@
   },
   "showy-goldenrod": {
    "spacing": 0.45720000000000005,
-   "spread": 0.45720000000000005,
+   "spread": 0.6096,
    "height": 0.9144000000000001,
    "maxHeight": 1.2192,
    "unit": "plug",
@@ -1729,27 +1729,27 @@
    "wild-bergamot": 23,
    "great-blue-lobelia": 30,
    "spotted-joe-pye": 18,
-   "prairie-dropseed": 220,
+   "prairie-dropseed": 230,
    "nodding-onion": 8,
    "new-jersey-tea": 1,
    "ninebark": 3,
    "pagoda-dogwood": 1
   },
   "units": {
-   "plug": 614,
+   "plug": 624,
    "bulb": 24,
    "shrub": 4,
    "tree": 1
   },
   "cost": {
-   "low": 1487.4,
-   "high": 3746.0
+   "low": 1507.4,
+   "high": 3796.0
   },
   "beds": 196.21122048,
   "lawn": 44.593459200000005,
   "stones": 28,
   "matrixCounts": [
-   220
+   230
   ],
   "errors": [
    "E_BASIN",

@@ -61,6 +61,7 @@ export interface SiteConditions {
   sunHours: number | undefined;
   moisture: string | undefined;
   texture: string | undefined;
+  drainage?: string;
 }
 
 export function conditionsAt(p: Project, at: Vec2): SiteConditions {
@@ -70,13 +71,25 @@ export function conditionsAt(p: Project, at: Vec2): SiteConditions {
   if (!moisture && p.planting.rainGardens.some((r) => contains(shapeOf(r.polygon), at)))
     moisture = 'wet';
   moisture ??= s.defaults.moisture;
-  const texture =
-    s.soil.find((z) => contains(shapeOf(z.polygon), at))?.texture ?? s.defaults.texture;
-  return { sunHours: sun, moisture, texture };
+  const soil = s.soil.find((z) => contains(shapeOf(z.polygon), at));
+  const texture = soil?.texture ?? s.defaults.texture;
+  const drainage = soil?.drainage ?? s.defaults.drainage;
+  return { sunHours: sun, moisture, texture, drainage };
 }
 
-/** Hard fit: would this species trigger a light or water warning here? */
+// Texture tolerance alone doesn't make a well-drained site. Keep unknown
+// drainage neutral, as for unanswered light and moisture questions.
+function drainageConflict(s: SpeciesTraits, c: SiteConditions): boolean {
+  if (!c.drainage || c.drainage === 'well') return false;
+  return (
+    (c.texture === 'clay' && !!s.clayNeedsGoodDrainage) ||
+    (s.drainage?.length === 1 && s.drainage[0] === 'well')
+  );
+}
+
+/** Hard fit: light, water and explicit good-drainage requirements. */
 export function fitsHere(s: SpeciesTraits, c: SiteConditions): boolean {
+  if (drainageConflict(s, c)) return false;
   if (c.sunHours !== undefined) {
     if (s.minSunHours !== undefined && c.sunHours < s.minSunHours) return false;
     if (s.lightLevels && !s.lightLevels.includes('full') && c.sunHours >= 6) return false;
@@ -150,7 +163,8 @@ export function fitIssues(
         `${label} wants ${sp.waterLevels.map((m) => (m === 'medium' ? 'average' : m)).join(' or ')} moisture; this spot is ${cond.moisture === 'medium' ? 'average' : cond.moisture}`,
       ),
     );
-  if (cond.texture && sp.textures && !sp.textures.includes(cond.texture))
+  if (drainageConflict(sp, cond)) out.push(w('W_SOIL', `${label} needs good drainage here.`));
+  else if (cond.texture && sp.textures && !sp.textures.includes(cond.texture))
     out.push(
       w('W_SOIL', `${label} grows best in ${sp.textures.join('/')}; this spot is ${cond.texture}`),
     );

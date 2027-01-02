@@ -238,6 +238,8 @@ export const Species = Obj(
     }),
     soil: Obj({
       textures: Type.Array(SoilTexture, { minItems: 1, uniqueItems: true }),
+      /** A texture-specific restriction, in addition to the general drainage list. */
+      clayNeedsGoodDrainage: Type.Optional(Type.Boolean()),
       drainage: Type.Array(Drainage, { minItems: 1, uniqueItems: true }),
       ph: Type.Union([Type.Tuple([Type.Number(), Type.Number()]), Type.Null()]),
       salt: Type.Union([Level3, Type.Null()]),
