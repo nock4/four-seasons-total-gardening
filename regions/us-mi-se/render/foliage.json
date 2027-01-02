@@ -177,12 +177,16 @@
       "dormant": 11
     },
     "boneset": {
-      "sources": ["https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/"],
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/",
+        "https://archive.epa.gov/ecopage/web/pdf/eupatorium_perfoliatum.pdf",
+        "https://plantnative.org/native-plants/boneset-eupatorium-perfoliatum.htm"
+      ],
       "estimate": true,
       "habit": "seasonal",
       "green": "green",
-      "greenMonths": [5, 6, 7, 8, 9, 10],
-      "fall": {},
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": { "10": "burgundy" },
       "dormant": 11
     },
     "bottlebrush-grass": {

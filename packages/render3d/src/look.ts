@@ -105,7 +105,12 @@ export function monthLook(s: Species, month: number) {
       !bare &&
       entry.dormant !== null &&
       month >= entry.dormant &&
-      month === 11 &&
+      (month === 11 ||
+        (month === 12 &&
+          (s.id.endsWith('-aster') ||
+            s.id === 'boneset' ||
+            s.id === 'showy-goldenrod' ||
+            s.id === 'zigzag-goldenrod'))) &&
       s.seasons.some((x) => x.month === 1 && x.look === 'dormant-standing'));
   const leafy =
     snapshot === 'leafy' ||
