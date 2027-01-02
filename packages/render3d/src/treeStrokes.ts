@@ -13,6 +13,12 @@ export class TreeStrokes {
     for (const point of [p, p, q, q, p, q]) this.centers.push(point.x, point.y, point.z, pixels);
   }
 
+  // Expand each petal fan about its attachment, not the branch axis.
+  bloom(start: number, end: number, bud: T.Vector3) {
+    this.centers.length = (start / 3) * 4;
+    for (let i = start; i < end; i += 3) this.centers.push(bud.x, bud.y, bud.z, 1.18);
+  }
+
   apply(geometry: T.BufferGeometry, material: T.MeshLambertMaterial, fit: T.Matrix4) {
     const data = new Float32Array(geometry.getAttribute('position').count * 4);
     const center = new T.Vector3();

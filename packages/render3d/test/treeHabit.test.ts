@@ -59,13 +59,20 @@ it.each(trees)('$id has a fitted, rooted winter skeleton and a bounded summer cr
 it('keeps redbud flowers on wood before leaf-out in both bloom months', () => {
   const s = trees.find((s) => s.id === 'eastern-redbud')!;
   for (const month of [4, 5]) {
-    const colour = specimen(s, month, 7, 7)!.geometry.getAttribute('color');
+    const geometry = specimen(s, month, 7, 7)!.geometry;
+    const colour = geometry.getAttribute('color');
+    const centers = geometry.getAttribute('branchCenter');
     const c = new Color();
     let pink = 0;
     for (let i = 0; i < colour.count; i++) {
       c.fromBufferAttribute(colour, i);
       expect(c.g).toBeLessThan(c.r);
-      if (c.getHexString() === 'cf6fa8') pink++;
+      if (c.getHexString() === 'cf6fa8') {
+        pink++;
+        expect(centers.getW(i)).toBeGreaterThan(1);
+      } else if (c.getHexString() === '624239') {
+        expect(centers.getW(i)).toBeLessThan(0.5);
+      }
     }
     expect(pink).toBeGreaterThan(500);
   }

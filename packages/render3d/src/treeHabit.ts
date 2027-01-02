@@ -45,6 +45,9 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
     young = age !== 'mature';
   const flower = age === 'year1' ? null : state.flower;
   const strokes = !state.leaf || (redbud && flower) ? new TreeStrokes() : undefined;
+  // Fine forks overlap in these dense crowns. Keep the scaffold legible
+  // without giving each twig the same visual weight as a flowering spray.
+  const strokeScale = redbud && flower ? 0.38 : redbud || cherry ? 0.68 : iron ? 0.86 : 1;
   const rng = createRng(hashString(id)),
     surface = createRng(hashString(id + ':flush'));
   const rand = (lo: number, hi: number) => rng.range(lo, hi),
@@ -89,7 +92,7 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
         pos.length,
         p,
         q,
-        trunk ? 0.93 : r > base * 0.2 ? 0.73 : r > base * 0.065 ? 0.42 : 0.19,
+        strokeScale * (trunk ? 0.93 : r > base * 0.2 ? 0.73 : r > base * 0.065 ? 0.42 : 0.19),
       );
       if (birch && trunk && !far) {
         const t = noise(0.1, 0.85),
@@ -189,8 +192,10 @@ export function treeHabit(s: Species, month: number, h: number, w: number, far: 
     for (let j = 0; j < n; j++) {
       const bud = p.clone().lerp(q, (extent * (j + 0.5)) / n),
         r = noise(0.033, 0.059) * (far ? 1.35 : 1);
+      const start = pos.length;
       cluster(bud, r, r * 1.5, new T.Color(flower));
-      if (!far) cluster(bud, r, -r, new T.Color('#b93181'));
+      if (!far) cluster(bud, r, -r, new T.Color('#ea77bc'));
+      strokes?.bloom(start, pos.length, bud);
     }
   }
   const stems = young ? Math.min(form.stems, 3) : form.stems;
