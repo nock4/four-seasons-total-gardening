@@ -1,3 +1,4 @@
+import { treeHabit } from './treeHabit';
 import { fruitColour } from './crownDetail';
 import { hasUnderstory, lodgedHeight, understory } from './understory';
 import { meadowPreview } from './preview';
@@ -46,6 +47,8 @@ export function specimen(
   preview = meadowPreview,
   age: Age = 'mature',
 ) {
+  const tree = treeHabit(s, month, h, w, distant, age);
+  if (tree) return tree;
   const card = habitFor(s.id);
   const form =
     (s.form.kind === 'flower' || s.form.kind === 'bulb') &&
@@ -962,8 +965,8 @@ export function specimen(
         const profile = shrub
           ? Math.sqrt(t)
           : maple
-            ? Math.sqrt(1 - (1.65 * t - 0.69) ** 2)
-            : 1 - 0.06 * t * t;
+            ? Math.sqrt(1 - (1.69 * t - 0.72) ** 2)
+            : 1 - 0.27 * t * t;
         const radius =
           maple || shrub
             ? w * 0.425 * profile * rand(0.83, 1.05)
@@ -1017,8 +1020,9 @@ export function specimen(
               w * rand(0.017, 0.073),
               h * rand(-0.009, maple ? 0.061 : 0.017),
             );
-            if (!distant) limb(start, bud, base * 0.038, base * 0.009);
-            const center = distant ? start : bud;
+            const winterFork = !shrub && !leafy && m === 1;
+            if (!distant || winterFork) limb(start, bud, base * 0.038, base * 0.009);
+            const center = distant && !winterFork ? start : bud;
             if (leafy) {
               const scale = w * card.spray * (distant ? 1.48 : 1),
                 tint = noise(0.66, 1.24);
@@ -1041,7 +1045,8 @@ export function specimen(
               const r = Math.min(w * 0.015, 0.033);
               const p = radial(center, angle, r * 2, -r * 2);
               stem(center, p, 0.004, bark);
-              for (let j = 0; j < 4; j++) ball(radial(p, j * 2.4, r, j * r * 0.42), r, fruit);
+              const berries = distant && !shrub ? 2 : 4;
+              for (let j = 0; j < berries; j++) ball(radial(p, j * 2.4, r, j * r * 0.42), r, fruit);
             }
             if (flower && (maple || m !== 1)) {
               const r = card.headDiameter / 2,
