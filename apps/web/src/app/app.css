@@ -584,6 +584,11 @@ input[type='radio'] {
   fill: #e5e0d5;
   stroke: #8f877a;
 }
+/* Style gravel is cut into strips around planting pockets. Paint over the
+   internal seams without merging the independently selectable pieces. */
+.site [data-id^='try-'][data-id*='stone-'] .hard-gravel {
+  stroke: #e5e0d5;
+}
 .hard-drive {
   fill: #dcd6ca;
 }
