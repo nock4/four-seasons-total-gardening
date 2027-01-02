@@ -14,7 +14,10 @@ export function cutout(model: T.Mesh) {
   const scale = fountain ? 2 : 1;
   canvas.width = 768 * scale;
   canvas.height = 256 * scale;
-  const ctx = canvas.getContext('2d');
+  // This atlas is painted once, then read by WebGL. Keep its thousands of
+  // tiny paths off the GPU queue: otherwise SwiftShader pays for the whole
+  // deferred raster at texture upload, well after buildYard has returned.
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return model.clone();
   ctx.scale(scale, scale);
   const planes: number[] = [],
