@@ -570,7 +570,8 @@ export function buildVineSprawl(a: {
       const t = rng.next() * Math.PI * 2;
       e.set(-Math.PI / 2 + rng.range(-0.5, 0.5), rng.next() * 6.28, 0, 'YXZ');
       qq.setFromEuler(e);
-      const s = 0.13 * (0.75 + rng.next() * 0.5);
+      // Let adjacent five-leaflet fans overlap without adding instances.
+      const s = (a.species.id === 'virginia-creeper' ? 0.22 : 0.13) * (0.75 + rng.next() * 0.5);
       m.compose(
         new THREE.Vector3(
           a.at[0] + Math.cos(t) * r,

@@ -296,7 +296,7 @@ export function understory(
   if (!fertile) return canopy;
   const dry = winter || month >= (kind === 'cloud' ? 10 : 9);
   const straw = '#c99e61';
-  for (let i = 0; i < count(winter ? 6 : kind === 'silk' ? 17 : 10); i++) {
+  for (let i = 0; i < count(kind === 'brush' ? 5 : winter ? 6 : kind === 'silk' ? 17 : 10); i++) {
     const a = i * 2.4 + rand(-0.3, 0.3),
       top =
         kind === 'brush'
@@ -353,25 +353,24 @@ export function understory(
           );
       }
     } else if (kind === 'brush') {
-      // Turn successive pairs about the rachis, leaving gaps between nodes.
-      // The upper rachis bends away from the culm and dips at the tip.
-      const bend = rand(0.13, 0.26);
+      // Illinois Wildflowers: distant, bilateral pairs on a near-erect rachis.
+      const bend = rand(0.04, 0.1);
       const spike = (t: number) =>
-        at(node(0.76 + 0.24 * t), a, w * bend * t * t, -top.y * 0.105 * t ** 3);
+        at(node(0.76 + 0.24 * t), a, w * bend * t * t, -top.y * 0.02 * t ** 3);
       const c = dry ? straw : '#889b44';
       let last = spike(0);
       for (let j = 0; j < 6; j++) {
-        const p = spike((j + rand(0.62, 1)) / 6);
+        const p = spike((j + 1) / 6);
         stem(last, p, w * 0.005, c);
         last = p;
         const axis = new Vector3(0, 1, 0);
         for (const side of [0, Math.PI]) {
-          const d = a + j * 1.16 + side + rand(-0.59, 0.59);
+          const d = a + side + rand(-0.18, 0.18);
           const ray = at(root, d, 1);
           ray
             .addScaledVector(axis, -ray.dot(axis))
             .normalize()
-            .addScaledVector(axis, rand(-0.29, 0.43));
+            .addScaledVector(axis, rand(-0.08, 0.12));
           const joint = p.clone().addScaledVector(ray, w * rand(0.033, 0.057));
           // Give horizontal awns a vertical profile: ordinary leaf strips
           // disappear edge-on when viewed from walking height.
@@ -384,7 +383,7 @@ export function understory(
               .clone()
               .addScaledVector(ray, w * rand(0.075, 0.145))
               .addScaledVector(axis, h * offset * rand(0.3, 1.4));
-            tri(edge(joint, -0.007), edge(joint, 0.007), end, shade(c, 1.35));
+            tri(edge(joint, -0.009), edge(joint, 0.009), end, shade(c, 1.55));
             strip(joint, end, d, w * 0.009, 0, c);
           }
         }

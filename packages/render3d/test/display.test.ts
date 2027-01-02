@@ -213,6 +213,58 @@ it('keeps October boneset between summer bloom and winter fluff', () => {
   expect(palette).not.toContain(by('boneset').bloom.colour);
 });
 
+it('turns nodding prairie smoke trios into silky seed heads through May', () => {
+  for (const month of [4, 5, 6, 7, 10]) {
+    const palette = colours('prairie-smoke', month);
+    expect(palette.has('#dd617e')).toBe(month <= 5);
+    expect(palette.has('#fff3e5')).toBe(month >= 5 && month <= 7);
+  }
+});
+
+it('keeps Virginia creeper drifts low unless they can climb a fence', () => {
+  const project = structuredClone(demo) as unknown as Project;
+  const s = by('virginia-creeper');
+  project.planting.drifts = [
+    {
+      id: 'vine-bed',
+      speciesId: s.id,
+      polygon: [
+        [1, 11],
+        [4, 11],
+        [4, 14],
+        [1, 14],
+      ],
+      count: 1,
+    },
+  ];
+  project.objects = [];
+  const yard = () =>
+    buildYard(project, [s], objects, {
+      month: 10,
+      season: 'fall',
+      age: 'mature',
+      createPlant: () => new T.Group(),
+    }).group;
+  const sprawl = yard().getObjectByName('vine-sprawl:virginia-creeper')!;
+  expect(new T.Box3().setFromObject(sprawl).max.y).toBeLessThan(0.6);
+  const tint = new T.Color();
+  (sprawl.children[0] as T.InstancedMesh).getColorAt(0, tint);
+  expect(tint.r).toBeGreaterThan(tint.g);
+  project.objects = [
+    {
+      id: 'f',
+      typeId: 'fence',
+      rotation: 0,
+      at: [2.5, 12.5],
+      params: { length: 4, height: 2, depth: 0.2 },
+    },
+  ];
+  const climbing = yard().getObjectByName('vine:virginia-creeper')!;
+  const bounds = new T.Box3().setFromObject(climbing);
+  expect(bounds.max.y).toBeGreaterThan(1);
+  expect(bounds.max.y).toBeLessThan(3);
+});
+
 it('keeps pale mint flowers within the summer bloom window', () => {
   for (const [id, tint] of [
     ['wild-mint', '#f6eaff'],

@@ -1537,6 +1537,12 @@ export function buildYard(
     dropseedBoundary?: Vec2[],
   ) => {
     if (s.id === 'trout-lily' && seasonLook(s, season, month).litter) return;
+    // Area plantings need the same support lookup as individual creepers.
+    // Keep the original area id for picking, not a synthetic plant id.
+    if (s.id === 'virginia-creeper' && !opts.garden?.has(s.id)) {
+      singles.push({ id: info.itemId, speciesId: s.id, at });
+      return;
+    }
     const garden = opts.garden?.get(s.id);
     const recipe: GardenRecipe | undefined =
       info.itemId.includes('-clip-') && diameter
@@ -2145,7 +2151,9 @@ export function buildYard(
           continue;
         }
       }
-      group.add(pick(vineOn(s, pl, near ? { o: near.o, t: near.t } : null), info));
+      const vine = vineOn(s, pl, near ? { o: near.o, t: near.t } : null);
+      group.add(pick(vine, info));
+      if (s.id === 'virginia-creeper') triangles += countTriangles(vine);
       drawn++;
       vines++;
       continue;
