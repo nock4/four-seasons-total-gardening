@@ -208,7 +208,7 @@ describe('applyStarter', () => {
 describe('salt-tolerant hellstrip and the salted-road toggle', () => {
   it('limits the clay wizard to the street, flags every unknown even without the toggle and undoes exactly', () => {
     const s = st('salt-tolerant-hellstrip');
-    const a = { ...DEFAULT_ANSWERS, sun: 'full' as const, soil: 'clay' as const, roadSalt: false };
+    const a = { ...DEFAULT_ANSWERS, sun: 'part' as const, soil: 'clay' as const, roadSalt: false };
     const site = wizardSite(a, ctx);
     expect(wizardStarterPlanting(site, { ...a, where: 'back' }, s.id)).toEqual([]);
     const r = executeAll(site, wizardStarterPlanting(site, a, s.id), ctx);
@@ -216,7 +216,10 @@ describe('salt-tolerant hellstrip and the salted-road toggle', () => {
     expect(r.project.planting.beds.map((b) => b.id)).toEqual(['street']);
     expect(r.project.starter?.beds).toEqual(['street']);
     const rows = starterRows(r.project, s, r.report.totals!, byId);
-    expect(rows.length).toBeGreaterThanOrEqual(3);
+    expect(rows.map((row) => row.id).sort()).toEqual(['orange-coneflower', 'twoleaf-miterwort']);
+    expect(r.report.issues.find((i) => i.code === 'W_STARTER_FEW')?.message).toContain(
+      'only 0 Michigan natives',
+    );
     expect(new Set(rows.map((x) => x.reason)).size).toBe(rows.length);
     for (const row of rows) {
       expect(ctx.species[row.id]!.salt).not.toBe('low');
@@ -238,6 +241,14 @@ describe('salt-tolerant hellstrip and the salted-road toggle', () => {
       expect(r.ok).toBe(true);
       for (const report of [r.report, validate(plantedStarter(s, ctx), ctx)]) {
         const counts = Object.values(report.totals!.quantities);
+        if (s.salt && report === r.report) {
+          expect(counts).toEqual([]);
+          expect(report.issues.find((i) => i.code === 'W_STARTER_FEW')?.message).toContain(
+            'at least two',
+          );
+          expect(executeAll(r.project, r.inverse, ctx).project).toEqual(site);
+          continue;
+        }
         expect(counts.length).toBeGreaterThan(1);
         expect(2 * Math.max(...counts), s.id).toBeLessThanOrEqual(
           counts.reduce((a, b) => a + b, 0),
