@@ -10,7 +10,7 @@ import { monthLook, type Age } from './look';
 // https://plants.ces.ncsu.edu/plants/ilex-verticillata/ and
 // https://plants.ces.ncsu.edu/plants/amelanchier-laevis/.
 const windows: Record<string, number[]> = {
-  winterberry: [10, 11, 12, 1],
+  winterberry: [10, 11, 12, 1, 2],
   'american-highbush-cranberry': [9, 10, 11, 12, 1],
   serviceberry: [6, 7],
   'black-raspberry': [7, 8],
@@ -38,6 +38,7 @@ export function dressCrown(
   height: number,
   age: Age,
   branchEnds?: T.Vector3[],
+  compact = !!branchEnds,
 ) {
   const cotinus = s.id === 'cotinus-coggygria';
   if (age === 'year1' && !cotinus) return;
@@ -53,7 +54,7 @@ export function dressCrown(
   group.updateMatrixWorld(true);
   const tips = new Map<number, T.Vector3>();
   const point = new T.Vector3();
-  const compact = !!branchEnds;
+
   const pomes = s.id === 'serviceberry' && fruit && !flower;
   const dense = s.id === 'winterberry' || s.id === 'serviceberry';
   const featured = cotinus || globe || s.id === 'serviceberry' || (s.id === 'winterberry' && fruit);
