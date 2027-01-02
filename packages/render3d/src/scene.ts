@@ -1361,10 +1361,11 @@ export function buildYard(
           sparse ? shoots * 0.74 : shoots,
           undefined,
           age,
+          !!model,
         );
     if (plant) {
       const distant = woody
-        ? specimen(specimenModel, month, height, spread, true, shoots, undefined, age)!
+        ? specimen(specimenModel, month, height, spread, true, shoots, undefined, age, !!model)!
         : cutout(plant);
       const veil = dropseed ? distant.children[0] : undefined;
       const object = new THREE.Group();
