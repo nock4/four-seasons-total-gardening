@@ -1078,6 +1078,22 @@ function EmptyHint() {
   // a photo under a fresh lot: the next step is tracing over it
   const tracing = fresh && !!p.site.backdrop && !p.site.backdrop.google && !p.site.backdrop.hidden;
   const relevant = fresh || ((desk || st.mode === 'plant') && !pl.drifts.length);
+  if (
+    empty &&
+    p.starter?.id === 'salt-tolerant-hellstrip' &&
+    st.tool === 'select' &&
+    !st.aiPreview &&
+    !st.draft.length &&
+    !st.measure &&
+    !st.backdropMode &&
+    st.session?.report.issues.some((i) => i.code === 'W_STARTER_FEW')
+  ) {
+    return (
+      <div class="plan-empty" role="note">
+        Not enough choices for a mix here. Check salt tolerance before planting by hand.
+      </div>
+    );
+  }
   if (!empty || !relevant || st.tool !== 'select' || st.aiPreview || st.draft.length) return null;
   if (st.backdropMode) return null; // the photo tools have their own instruction bar
   if (st.measure) return null;

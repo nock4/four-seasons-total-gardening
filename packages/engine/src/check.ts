@@ -519,7 +519,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
         if (st.salt && rated.length < STARTER_MIN_KINDS)
           W(
             'W_STARTER_FEW',
-            `${st.name}: only ${rated.length} Michigan native${rated.length === 1 ? '' : 's'} fit ${bed.label ?? 'this bed'} with medium or high salt tolerance. ${fits.length < 2 ? 'The strip needs at least two choices, even counting plants with unknown salt tolerance.' : 'Check unknown ratings before planting.'}`,
+            `${st.name}: ${rated.length === 0 ? 'No matching native has a medium or high salt rating.' : `Of the matches, only ${rated.length} Michigan native${rated.length === 1 ? '' : 's'} have a medium or high salt rating.`} ${fits.length < 2 ? 'The strip needs at least two choices, even counting plants with unknown salt tolerance.' : 'Check unknown ratings before planting.'}`,
             bedId,
           );
         else if (fits.length < STARTER_MIN_KINDS)

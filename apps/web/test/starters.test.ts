@@ -218,7 +218,7 @@ describe('salt-tolerant hellstrip and the salted-road toggle', () => {
     const rows = starterRows(r.project, s, r.report.totals!, byId);
     expect(rows.map((row) => row.id).sort()).toEqual(['orange-coneflower', 'twoleaf-miterwort']);
     expect(r.report.issues.find((i) => i.code === 'W_STARTER_FEW')?.message).toContain(
-      'only 0 Michigan natives',
+      'No matching native has a medium or high salt rating',
     );
     expect(new Set(rows.map((x) => x.reason)).size).toBe(rows.length);
     for (const row of rows) {
