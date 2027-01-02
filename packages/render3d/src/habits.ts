@@ -1,3 +1,4 @@
+import { shrubHabit } from './shrubHabit';
 import { treeHabit } from './treeHabit';
 import { fruitColour } from './crownDetail';
 import { hasUnderstory, lodgedHeight, understory } from './understory';
@@ -57,7 +58,11 @@ export function specimen(
   shoots = 1,
   preview = meadowPreview,
   age: Age = 'mature',
+  proxy = false,
 ) {
+  // Cultivated stand-ins (including smokebush) retain their own crown displays.
+  const shrub = !proxy && shrubHabit(s, month, h, w, distant, age, shoots);
+  if (shrub) return shrub;
   const tree = treeHabit(s, month, h, w, distant, age);
   if (tree) return tree;
   const card = habitFor(s.id);
