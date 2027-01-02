@@ -9,13 +9,12 @@ import { bearing, daylightSky, distantHedge, fitLight, previewSun } from './dayl
 import { picture } from './picture';
 import { pathStart } from './pathStart';
 import { blades } from './blades';
-import { surfaces } from './surfaces';
+import { frontage, surfaces, surroundings } from './surfaces';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { ObjectType, Project, Species, Vec2 } from '@fstg/schemas';
 import { area, bbox, contains, nearestEdge, shapeOf } from '@fstg/engine';
 import {
   MONTH,
-  GROUND_COLOURS,
   updatePlants,
   QUALITY,
   buildYard,
@@ -99,6 +98,7 @@ export class Viewer {
   private sun = new THREE.DirectionalLight('#fff3dc', 2.4);
   private hemi = new THREE.HemisphereLight('#eaf4ff', '#92988a', 1.5);
   private ground: THREE.Mesh;
+  private street = new THREE.Vector3(0, 0, -1);
   private haze = new THREE.FogExp2('#deebf5', 0.004);
   private hedge = distantHedge(this.haze.color);
   private direction = new THREE.Vector3();
@@ -180,13 +180,14 @@ export class Viewer {
     this.ground = new THREE.Mesh(
       apron,
       new THREE.MeshStandardMaterial({
-        color: GROUND_COLOURS[look.season].lot,
+        color: '#a5a59b',
         roughness: 1,
         transparent: true,
         vertexColors: true,
         depthWrite: false,
       }),
     );
+    surroundings(this.ground.material as THREE.MeshStandardMaterial, this.street);
     this.ground.renderOrder = -2;
     this.ground.position.y = -0.03;
     this.scene.add(this.ground);
@@ -265,10 +266,7 @@ export class Viewer {
     this.hedge.tint(MONTH[this.look.season], warm);
     this.ground.scale.setScalar(edge * 1.6);
     (this.ground.material as THREE.MeshStandardMaterial).color.set(
-      this.project?.site.defaults.noCare ||
-        this.project?.planting.matrix.some((m) => m.id.startsWith('nocare.'))
-        ? '#c5bba9'
-        : GROUND_COLOURS[this.look.season].lawn,
+      this.look.season === 'winter' ? (this.look.snow ? '#d9dcdc' : '#b2afa7') : '#a5a59b',
     );
     fitLight(this.sun, this.direction, cx, cz, r);
     this.renderer.shadowMap.needsUpdate = true;
@@ -478,6 +476,9 @@ export class Viewer {
       };
     });
     this.scene.add(this.yard);
+    this.street.set(0, 0, -1);
+    const edge = this.look.scenery !== false && frontage(p.site);
+    if (edge) this.street.copy(edge);
     const b = this.lotBox();
     this.sunFrame = { cx: b.cx, cz: b.cz, r: Math.max(b.x1 - b.x0, b.z1 - b.z0) };
     this.placeSun();

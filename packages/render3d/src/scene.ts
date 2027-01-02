@@ -177,13 +177,29 @@ export function countTriangles(o: THREE.Object3D): number {
 const mat = (color: string, roughness = 0.95) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, side: THREE.DoubleSide });
 
-function mulch(color: string, cover = 0) {
+function mulch(color: string, cover = 0, chips = false) {
   const surface = mat(color);
   const rng = createRng(83);
   const pixels = new Uint8Array(128 * 128 * 4);
   for (let i = 0; i < pixels.length; i += 4) {
     const v = rng.range(151, 255);
     pixels.set([v, v, v, 255], i);
+  }
+  if (chips) {
+    // Short bark fibres in the existing tile. Wrap both ends at the seam.
+    for (let n = 0; n < 1800; n++) {
+      const x = rng.range(0, 128),
+        y = rng.range(0, 128),
+        angle = rng.range(0, Math.PI * 2);
+      const length = rng.range(3, 10),
+        value = rng.range(55, 255);
+      for (let k = 0; k < length; k++) {
+        const u = Math.floor(x + k * Math.cos(angle)) & 127;
+        const v = Math.floor(y + k * Math.sin(angle)) & 127;
+        pixels.set([value, value * 0.88, value * 0.74], 4 * (128 * v + u));
+      }
+    }
+    surface.name = 'bed-mulch';
   }
   if (cover) {
     // Low shoots in patches, with the original mulch between them.
@@ -203,7 +219,8 @@ function mulch(color: string, cover = 0) {
   }
   const map = new THREE.DataTexture(pixels, 128, 128);
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
-  map.repeat.set(0.38, 0.84);
+  if (chips) map.repeat.setScalar(0.88);
+  else map.repeat.set(0.38, 0.84);
   map.magFilter = THREE.LinearFilter;
   map.minFilter = THREE.LinearMipMapLinearFilter;
   map.generateMipmaps = true;
@@ -890,16 +907,22 @@ export function buildHouse(
         // Sample digits only. Never collect or reproduce an address.
         const text =
           new THREE.Color(ink).getHSL({ h: 0, s: 0, l: 0 }).l > 0.55 ? '#181818' : '#fffdf4';
-        ['bc', 'abged', 'abgcd'].forEach((segments, i) => {
-          const x = vertical ? 0 : (i - 1) * 0.15,
-            y = 1.48 + (vertical ? (1 - i) * 0.17 : 0);
+        // Screen-right along the facade and world-up, even for a stacked plate.
+        // A centred stem with a top flag distinguishes 1 from a sideways dash.
+        ['', 'abged', 'abgcd'].forEach((segments, i) => {
+          const x = vertical ? 0 : (i - 1) * 0.165,
+            y = 1.48 + (vertical ? (1 - i) * 0.18 : 0);
+          if (!i) {
+            part(x + 0.009, y, 0.03, 0.15, 0.01, front + 0.004, text);
+            part(x - 0.014, y + 0.061, 0.058, 0.028, 0.01, front + 0.004, text);
+          }
           for (const bar of segments) {
             const flat = 'agd'.includes(bar);
             part(
-              x + (flat ? 0 : 'bc'.includes(bar) ? 0.038 : -0.038),
+              x + (flat ? 0 : 'bc'.includes(bar) ? 0.044 : -0.044),
               y + (flat ? (1 - 'agd'.indexOf(bar)) * 0.06 : 'bf'.includes(bar) ? 0.03 : -0.03),
-              flat ? 0.094 : 0.021,
-              flat ? 0.02 : 0.065,
+              flat ? 0.116 : 0.028,
+              flat ? 0.028 : 0.065,
               0.01,
               front + 0.004,
               text,
@@ -1144,23 +1167,36 @@ export function buildYard(
     site.defaults.noCare && !(opts.snow && season === 'winter') ? '#c5bba9' : colours.lot,
   );
   const grain = createRng(417);
+  // In January let broad patches survive minification, not just pixel grain.
+  const winter = season === 'winter';
   const pixels = new Uint8Array(64 * 64 * 4);
   for (let i = 0; i < pixels.length; i += 4) {
-    pixels.fill(244 + grain.next() * 11, i, i + 3);
+    const u = (((i / 4) % 64) * Math.PI) / 32,
+      v = (Math.floor(i / 256) * Math.PI) / 32;
+    const shade = winter ? 225 + 13 * Math.sin(u + Math.sin(2 * v)) + 9 * Math.cos(2 * u - v) : 244;
+    pixels.fill(Math.min(255, shade + grain.next() * 11), i, i + 3);
     pixels[i + 3] = 255;
   }
   const map = new THREE.DataTexture(pixels, 64, 64);
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  if (winter) map.repeat.set(0.11, 0.14);
   map.minFilter = map.magFilter = THREE.LinearFilter;
   map.userData.meadow = true;
   map.needsUpdate = true;
   neutral.map = map;
   group.add(pick(flatShape(site.lot, 0, neutral), { kind: 'lot', itemId: 'lot' }));
-  if (site.rightOfWay) group.add(flatShape(site.rightOfWay, 0.005, neutral));
+  if (site.rightOfWay)
+    group.add(
+      flatShape(
+        site.rightOfWay,
+        0.005,
+        Object.assign(mat(winter && opts.snow ? colours.lot : '#a9a799'), { map }),
+      ),
+    );
   for (const h of site.hardscape)
     group.add(
       pick(
-        h.kind === 'walk'
+        h.kind === 'walk' && !/sidewalk/i.test(h.id)
           ? limestone(
               h.polygon,
               project.id === 'demo-prairie' &&
@@ -1171,7 +1207,15 @@ export function buildYard(
               h.polygon,
               0.02,
               Object.assign(
-                mat(h.kind === 'street' ? '#55585c' : h.kind === 'drive' ? '#9a9a96' : '#c8c2b4'),
+                mat(
+                  h.kind === 'street'
+                    ? '#575b5f'
+                    : h.kind === 'walk'
+                      ? '#c5c4bf'
+                      : h.kind === 'drive'
+                        ? '#9a9a96'
+                        : '#c8c2b4',
+                ),
                 { name: 'paving' },
               ),
             ),
@@ -1226,7 +1270,8 @@ export function buildYard(
     };
     group.add(pick(flatShape(l.polygon, 0.01, turf), { kind: 'lawn', itemId: l.id }));
   }
-  const soil = mulch(colours.bed);
+  const soil = mulch(colours.bed, 0, !(winter && opts.snow));
+  if (winter) soil.aoMap = map;
   let peat: typeof soil | undefined;
   for (const b of project.planting.beds) {
     // A narrow bevel follows the actual plan vertices, not the planting grid.
@@ -1671,7 +1716,8 @@ export function buildYard(
     const look = seasonLook(s, season, month);
     if (!look.standing) return soil;
     if (!straw.has(look.tint)) {
-      const litter = mulch(look.tint);
+      const litter = mulch(look.tint, 0, true);
+      litter.aoMap = map;
       // Wet litter picks up the darker soil beneath it rather than emitting light.
       litter.color.lerp(soil.color, 0.68);
       straw.set(look.tint, litter);
