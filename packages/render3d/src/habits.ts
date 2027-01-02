@@ -254,6 +254,43 @@ export function specimen(
         w * 0.058,
         shade(leaf, rand(0.65, 1.24)),
       );
+  } else if (flower && (s.id === 'golden-ragwort' || s.id === 'virginia-springbeauty')) {
+    // Group heads at viewing scale. Packera has flat sprays over basal
+    // rosettes, Claytonia has narrow leaves and pink-veined cups.
+    const gold = s.id === 'golden-ragwort';
+    for (let i = 0; i < countFor(gold ? 22 : 9); i++) {
+      blade(
+        origin,
+        i * 2.4,
+        w * rand(0.27, 0.49),
+        h * rand(0.09, 0.31),
+        w * (gold ? 0.16 : 0.07),
+        shade(leaf, rand(0.71, 1.19)),
+      );
+    }
+    for (let i = 0; i < countFor(gold ? 5 : 3); i++) {
+      const a = i * 2.4;
+      const tip = radial(origin, a, w * rand(0.1, 0.33), h * rand(0.65, 0.84));
+      stem(origin, tip, w * 0.014);
+      for (let j = 0; j < (gold ? 7 : 4); j++) {
+        const head = radial(
+          tip,
+          a + j * 2.4,
+          w * (j ? 0.16 : 0.02),
+          h * (gold ? rand(0.13, 0.16) : rand(0.03, 0.22)),
+        );
+        stem(tip, head, w * 0.008);
+        const radius = w * (gold ? 0.062 : 0.13),
+          petals = gold ? 9 : 5;
+        for (let k = 0; k < petals; k++) {
+          const b = a + (k * tau) / petals;
+          const edge = radial(head, b, radius, radius * rand(0.16, 0.52));
+          strip(head, edge, b, radius * 0.29, radius * (gold ? 0.61 : 1.04), flower);
+          if (!gold) strip(radial(head, b, 0, 0.001), edge, b, 0.004, 0, '#df87ae');
+        }
+        dome(head, radius * 0.42, radius * 0.52, gold ? '#f7ac15' : '#edb855', 6);
+      }
+    }
   } else if (s.id === 'june-grass' && (month === 6 || month === 7)) {
     // Tight tuft, short lower blades, ascending green then tan panicles.
     // https://illinoiswildflowers.info/grasses/plants/june_grass.htm
@@ -1145,6 +1182,13 @@ export function specimen(
           q,
           trunk ? 0.93 : r > base * 0.13 ? 0.73 : r > base * 0.06 ? 0.4 : 0.15,
         );
+        if (s.id === 'swamp-white-oak' && !trunk && r > base * 0.13 && j % 2 === 0) {
+          const curl = l
+            .clone()
+            .lerp(top, noise(0.3, 0.72))
+            .addScaledVector(l.clone().sub(p), 0.42);
+          tri(l, right, curl, '#a6977c');
+        }
         if (trunk && !distant) {
           // Tapered ridges; the shrub's outer strips curl away from the cane.
           const ridge = l
@@ -1178,18 +1222,23 @@ export function specimen(
         const root = radial(
           origin,
           a,
-          shrub ? w * 0.055 : 0,
+          s.id === 'dwarf-chinquapin-oak' ? w * t * 0.27 : shrub ? w * 0.055 : 0,
           shrub
             ? 0
             : first +
                 (h - first) * tier * (maple ? 0.79 : 0.86) +
                 (pagoda ? h * rand(-0.025, 0.025) : 0),
         );
-        const profile = shrub
-          ? Math.sqrt(t)
-          : maple
-            ? Math.sqrt(1 - (1.69 * t - 0.72) ** 2)
-            : 1 - 0.27 * t * t;
+        const profile =
+          s.id === 'white-oak'
+            ? Math.sqrt(1 - t ** 3)
+            : s.id === 'bur-oak'
+              ? (1 - 0.67 * t ** 2) * rand(0.71, 1.21)
+              : shrub
+                ? Math.sqrt(t)
+                : maple
+                  ? Math.sqrt(1 - (1.69 * t - 0.72) ** 2)
+                  : 1 - 0.27 * t * t;
         const radius =
           maple || shrub
             ? w * 0.425 * profile * rand(0.83, 1.05)
@@ -1205,7 +1254,7 @@ export function specimen(
         const end = radial(root, a, radius, rise);
         const bend = radial(
           root,
-          a + rand(-0.21, 0.21),
+          a + (s.id === 'bur-oak' ? rand(-0.55, 0.55) : rand(-0.21, 0.21)),
           radius * (shrub ? 0.44 : 0.53),
           shrub ? h * (0.79 - 0.34 * t) : rise * (maple ? 0.45 : 0.95),
         );
@@ -1331,17 +1380,22 @@ export function specimen(
         : state.heads && (month === 12 || month <= 3)
           ? 0.8
           : 1;
-  const stature = collapsed
-    ? 0.09
-    : ginger
-      ? 0.8
-      : phlox && drying
-        ? 0.52
-        : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
-          ? columbine
-            ? 0.56
-            : 0.26
-          : 1;
+  // Full summer sun can induce dormancy (NC State, Caltha palustris).
+  // Show partial decline rather than assuming every wet site dries out.
+  const stature =
+    s.id === 'yellow-marsh-marigold' && month >= 7 && month <= 9
+      ? 0.48
+      : collapsed
+        ? 0.09
+        : ginger
+          ? 0.8
+          : phlox && drying
+            ? 0.52
+            : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
+              ? columbine
+                ? 0.56
+                : 0.26
+              : 1;
   geo.scale(w / size.x, (stature * slump * height) / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();

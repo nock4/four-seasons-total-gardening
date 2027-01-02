@@ -2085,12 +2085,16 @@
         "note": "Listed tolerances, not tested optima."
       },
       "salt": {
-        "value": "Tolerance reported; route unknown",
-        "confidence": "medium",
+        "value": "Moderate",
+        "confidence": "high",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
-            "accessed": "2026-12-16"
+            "url": "https://bluethumb.org/plantfinder/quercus-alba/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/quercus-alba/",
+            "accessed": "2027-01-02"
           }
         ],
         "note": ""
@@ -2118,15 +2122,19 @@
         "note": "Association, not confirmation of Michigan occurrence."
       },
       "toxicity": {
-        "value": "Humans, Horses; leaves, seeds; tannins among implicated compounds",
-        "confidence": "medium",
+        "value": "Oak leaves and acorns can poison livestock. Keep grazing animals away.",
+        "confidence": "high",
         "citations": [
           {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
-            "accessed": "2026-12-16"
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Hazard screen; all unlisted groups, mechanisms or tissues unknown. Specialist hold."
+        "note": "USDA genus warning for livestock, not a pet assessment."
       },
       "edibility": {
         "value": "Processed acorns after tannin removal; not raw",
@@ -2273,15 +2281,19 @@
         "note": "Listed tolerances, not tested optima."
       },
       "salt": {
-        "value": "unknown",
-        "confidence": "low",
+        "value": "Moderate",
+        "confidence": "high",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
-            "accessed": "2026-12-16"
+            "url": "https://bluethumb.org/plantfinder/quercus-rubra/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/quercus-rubra/",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "No reliable determination in this review; citation indicates profile checked only."
+        "note": ""
       },
       "deer": {
         "value": "Some resistance reported",
@@ -2306,15 +2318,19 @@
         "note": "Association, not confirmation of Michigan occurrence."
       },
       "toxicity": {
-        "value": "Horses; leaves, seeds; tannins among implicated compounds",
-        "confidence": "medium",
+        "value": "Oak leaves and acorns can poison livestock. Keep grazing animals away.",
+        "confidence": "high",
         "citations": [
           {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
-            "accessed": "2026-12-16"
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Hazard screen; all unlisted groups, mechanisms or tissues unknown. Specialist hold."
+        "note": "USDA genus warning for livestock, not a pet assessment."
       },
       "edibility": {
         "value": "Processed acorns after tannin removal; not raw",
@@ -2461,15 +2477,15 @@
         "note": "Listed tolerances, not tested optima."
       },
       "salt": {
-        "value": "unknown",
-        "confidence": "low",
+        "value": "Salt sensitive",
+        "confidence": "medium",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
-            "accessed": "2026-12-16"
+            "url": "https://bluethumb.org/plantfinder/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "No reliable determination in this review; citation indicates profile checked only."
+        "note": ""
       },
       "deer": {
         "value": "Some resistance reported",
@@ -2494,15 +2510,19 @@
         "note": "Association, not confirmation of Michigan occurrence."
       },
       "toxicity": {
-        "value": "Horses; fruits, leaves; tannins among implicated compounds",
-        "confidence": "medium",
+        "value": "Oak leaves and acorns can poison livestock. Keep grazing animals away.",
+        "confidence": "high",
         "citations": [
           {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
-            "accessed": "2026-12-16"
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Hazard screen; all unlisted groups, mechanisms or tissues unknown. Specialist hold."
+        "note": "USDA genus warning for livestock, not a pet assessment."
       },
       "edibility": {
         "value": "Processed acorns after tannin removal; not raw",
@@ -2653,11 +2673,15 @@
         "confidence": "low",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
-            "accessed": "2026-12-16"
+            "url": "https://bluethumb.org/plantfinder/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/quercus-bicolor/",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "No reliable determination in this review; citation indicates profile checked only."
+        "note": "High in Blue Thumb but low to none in Jersey Yards."
       },
       "deer": {
         "value": "Some resistance reported",
@@ -2682,15 +2706,19 @@
         "note": "Association, not confirmation of Michigan occurrence."
       },
       "toxicity": {
-        "value": "Horses; fruits, leaves; tannins among implicated compounds",
-        "confidence": "medium",
+        "value": "Oak leaves and acorns can poison livestock. Keep grazing animals away.",
+        "confidence": "high",
         "citations": [
           {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
             "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
-            "accessed": "2026-12-16"
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Hazard screen; all unlisted groups, mechanisms or tissues unknown. Specialist hold."
+        "note": "USDA genus warning for livestock, not a pet assessment."
       },
       "edibility": {
         "value": "Processed acorns after tannin removal; not raw",
@@ -12369,15 +12397,19 @@
         "note": ""
       },
       "bloomSouthernLowerMI": {
-        "value": "May - July",
-        "confidence": "low",
+        "value": "April–June",
+        "confidence": "medium",
         "citations": [
           {
-            "url": "https://www.minnesotawildflowers.info/flower/golden-ragwort",
-            "accessed": "2026-12-16"
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=l350",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.prairiemoon.com/packera-aurea-golden-ragwort",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Regional proxy only; months unknown where only season given."
+        "note": "April is the early end in Missouri. Expect May or June farther north."
       },
       "bloomUP": {
         "value": "unknown",
@@ -12450,26 +12482,26 @@
         "note": ""
       },
       "soilTexturePH": {
-        "value": "high organic matter, loam; acid preference",
+        "value": "Loam and clay",
         "confidence": "medium",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
-            "accessed": "2026-12-16"
+            "url": "https://www.prairiemoon.com/packera-aurea-golden-ragwort",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Listed tolerances, not tested optima."
+        "note": ""
       },
       "salt": {
-        "value": "unknown",
-        "confidence": "low",
+        "value": "Salt sensitive",
+        "confidence": "medium",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
-            "accessed": "2026-12-16"
+            "url": "https://bluethumb.org/plantfinder/packera-aurea/",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "No reliable determination in this review; citation indicates profile checked only."
+        "note": ""
       },
       "deer": {
         "value": "unknown",
@@ -12494,15 +12526,15 @@
         "note": "Association, not confirmation of Michigan occurrence."
       },
       "toxicity": {
-        "value": "leaves; pyrrolizidine alkaloids",
-        "confidence": "medium",
+        "value": "Poisonous leaves can damage the liver. Contact can irritate skin.",
+        "confidence": "high",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
-            "accessed": "2026-12-16"
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Hazard screen; all unlisted groups, mechanisms or tissues unknown. Specialist hold."
+        "note": ""
       },
       "edibility": {
         "value": "unknown",
@@ -14873,15 +14905,15 @@
         "note": "Listed tolerances, not tested optima."
       },
       "salt": {
-        "value": "unknown",
-        "confidence": "low",
+        "value": "Salt sensitive",
+        "confidence": "medium",
         "citations": [
           {
-            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
-            "accessed": "2026-12-16"
+            "url": "https://bluethumb.org/plantfinder/caltha-palustris/",
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "No reliable determination in this review; citation indicates profile checked only."
+        "note": ""
       },
       "deer": {
         "value": "Some resistance reported",
@@ -14906,15 +14938,15 @@
         "note": "Association, not confirmation of Michigan occurrence."
       },
       "toxicity": {
-        "value": "leaves; protoanemonin",
-        "confidence": "medium",
+        "value": "Toxic if eaten raw. Leaves contain protoanemonin.",
+        "confidence": "high",
         "citations": [
           {
             "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
-            "accessed": "2026-12-16"
+            "accessed": "2027-01-02"
           }
         ],
-        "note": "Hazard screen; all unlisted groups, mechanisms or tissues unknown. Specialist hold."
+        "note": ""
       },
       "edibility": {
         "value": "Processed spring greens reported; toxin hazard, hold",
@@ -17893,6 +17925,209 @@
           {
             "url": "https://plants.usda.gov/java/charProfile?symbol=BEPU4",
             "accessed": "2026-12-19"
+          }
+        ],
+        "note": ""
+      }
+    }
+  },
+  {
+    "Quercus prinoides": {
+      "light": {
+        "value": "Full sun to part shade",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "moisture": {
+        "value": "Dry to average; well drained",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "heightInFlower": {
+        "value": "12–25 ft",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "spreadHabit": {
+        "value": "Shrub or small tree, 12–25 ft wide",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "soilTexturePH": {
+        "value": "Sand, loam and clay; acid to neutral",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "bloomSouthernLowerMI": {
+        "value": "April–May",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "lifespan": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "look3D": {
+        "value": "Small oak with yellow-green catkins and yellow to brown fall leaves",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "toxicity": {
+        "value": "Oak leaves and acorns can poison livestock. Keep grazing animals away.",
+        "confidence": "high",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": "USDA genus warning for livestock, not a pet assessment."
+      }
+    }
+  },
+  {
+    "Claytonia virginica": {
+      "light": {
+        "value": "Full sun to part shade",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "moisture": {
+        "value": "Moist, well drained",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "heightInFlower": {
+        "value": "6–9 in",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "spreadHabit": {
+        "value": "6–9 in wide",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "soilTexturePH": {
+        "value": "Loam and clay; acidic",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "bloomSouthernLowerMI": {
+        "value": "April–May",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "lifespan": {
+        "value": "Perennial",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ],
+        "note": ""
+      },
+      "look3D": {
+        "value": "White to pink striped flowers in loose clusters",
+        "confidence": "medium",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
           }
         ],
         "note": ""

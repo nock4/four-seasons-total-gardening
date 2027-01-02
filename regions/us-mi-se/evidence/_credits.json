@@ -22,9 +22,9 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
       "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/dossiers",
-      "releases": ["dossiers.json 7e4bf81fbd40"],
-      "accessed": ["2026-12-16"],
-      "claims": 166,
+      "releases": ["dossiers.json 7e4bf81fbd40", "dossiers.json d95112839b23"],
+      "accessed": ["2026-12-16", "2027-01-02"],
+      "claims": 255,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -40,6 +40,42 @@
       "changes": "Flower names normalised for display swatches. Unsupported winter estimates marked for withdrawal."
     },
     {
+      "id": "fstg-plant-review-2026-12",
+      "title": "FSTG plant review",
+      "credit": "FSTG plant review (2026-12-31), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "releases": ["2026-12-31"],
+      "accessed": ["2026-12-31"],
+      "claims": 124,
+      "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
+    },
+    {
+      "id": "fstg-plant-review-2027-01",
+      "title": "FSTG plant review",
+      "credit": "FSTG plant review (2027-01-01), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "releases": ["2027-01-01"],
+      "accessed": ["2027-01-01"],
+      "claims": 33,
+      "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
+    },
+    {
+      "id": "fstg-salt-review-2027-01",
+      "title": "FSTG salt review",
+      "credit": "FSTG salt review (2027-01-02), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "releases": ["2027-01-02"],
+      "accessed": ["2027-01-02"],
+      "claims": 34,
+      "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
+    },
+    {
       "id": "gbif-cmu-herbarium",
       "title": "Central Michigan University Herbarium (via GBIF)",
       "credit": "Central Michigan University Herbarium. Occurrence dataset https://doi.org/10.15468/iykbez accessed via GBIF.org.",
@@ -49,11 +85,13 @@
       "releases": [
         "GBIF API 2026-12-16",
         "GBIF API 2026-12-19",
+        "GBIF API 2027-01-02",
         "GBIF API records 2026-12-16",
-        "GBIF API records 2026-12-19"
+        "GBIF API records 2026-12-19",
+        "GBIF API records 2027-01-02"
       ],
-      "accessed": ["2026-12-16", "2026-12-19"],
-      "claims": 32,
+      "accessed": ["2026-12-16", "2026-12-19", "2027-01-02"],
+      "claims": 46,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -66,11 +104,13 @@
       "releases": [
         "GBIF API 2026-12-16",
         "GBIF API 2026-12-19",
+        "GBIF API 2027-01-02",
         "GBIF API records 2026-12-16",
-        "GBIF API records 2026-12-19"
+        "GBIF API records 2026-12-19",
+        "GBIF API records 2027-01-02"
       ],
-      "accessed": ["2026-12-16", "2026-12-19"],
-      "claims": 16,
+      "accessed": ["2026-12-16", "2026-12-19", "2027-01-02"],
+      "claims": 20,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -83,11 +123,13 @@
       "releases": [
         "GBIF API 2026-12-16",
         "GBIF API 2026-12-19",
+        "GBIF API 2027-01-02",
         "GBIF API records 2026-12-16",
-        "GBIF API records 2026-12-19"
+        "GBIF API records 2026-12-19",
+        "GBIF API records 2027-01-02"
       ],
-      "accessed": ["2026-12-16", "2026-12-19"],
-      "claims": 28,
+      "accessed": ["2026-12-16", "2026-12-19", "2027-01-02"],
+      "claims": 34,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -105,9 +147,10 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2027-01-02"
       ],
-      "claims": 51,
+      "claims": 59,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -126,9 +169,10 @@
         "2026-12-20",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2027-01-02"
       ],
-      "claims": 78,
+      "claims": 86,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -146,7 +190,8 @@
         "PLANTS API 2026-12-20",
         "PLANTS API 2026-12-21",
         "PLANTS API 2026-12-22",
-        "PLANTS API 2026-12-23"
+        "PLANTS API 2026-12-23",
+        "PLANTS API 2027-01-02"
       ],
       "accessed": [
         "2026-12-16",
@@ -156,9 +201,10 @@
         "2026-12-20",
         "2026-12-21",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2027-01-02"
       ],
-      "claims": 265,
+      "claims": 307,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
     },
     {
@@ -181,45 +227,9 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
       "releases": ["Thu, 04 Jun 2026 14:30:32 GMT"],
-      "accessed": ["2026-12-16", "2026-12-19"],
-      "claims": 16,
+      "accessed": ["2026-12-16", "2026-12-19", "2027-01-02"],
+      "claims": 24,
       "changes": "Values read verbatim from the cited cell or field, then normalised as stated in each claim (lower-casing, feet to metres, Yes/No to class lists). No values were averaged or merged."
-    },
-    {
-      "id": "fstg-plant-review-2026-12",
-      "title": "FSTG plant review",
-      "credit": "FSTG plant review (2026-12-31), individual references in evidence.",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
-      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
-      "releases": ["2026-12-31"],
-      "accessed": ["2026-12-31"],
-      "claims": 124,
-      "changes": "Project summaries, named flower swatches and unit conversions. See each claim for its sources and method."
-    },
-    {
-      "id": "fstg-plant-review-2027-01",
-      "title": "FSTG plant review",
-      "credit": "FSTG plant review (2027-01-01), individual references in evidence.",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
-      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
-      "releases": ["2027-01-01"],
-      "accessed": ["2027-01-01"],
-      "claims": 33,
-      "changes": "Project summaries, unit conversions and size estimates. See individual field citations."
-    },
-    {
-      "id": "fstg-salt-review-2027-01",
-      "title": "FSTG salt review",
-      "credit": "FSTG salt review (2027-01-02), individual references in evidence.",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
-      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
-      "releases": ["2027-01-02"],
-      "accessed": ["2027-01-02"],
-      "claims": 34,
-      "changes": "Project summaries of species ratings. See field citations and exposure limits."
     }
   ]
 }

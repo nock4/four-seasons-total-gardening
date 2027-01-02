@@ -5,6 +5,9 @@
     "american-highbush-cranberry": ["Viburnum opulus americanum"]
   },
   "skip": {
+    "bur-oak": ["inat-photo:5147261"],
+    "dwarf-chinquapin-oak": ["inat-photo:205861580", "inat-photo:534328089"],
+    "northern-red-oak": ["inat-photo:58406763"],
     "american-hazelnut": ["inat-obs:153396013"],
     "american-highbush-cranberry": ["inat-obs:184416243", "inat-obs:184419040"],
     "american-plum": ["inat-obs:360843255"],

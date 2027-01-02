@@ -187,7 +187,9 @@ export function starterFits(
     .filter(
       (s) =>
         s.regionNative &&
-        (s.unit === 'plug' || s.unit === 'bulb' || s.unit === 'shrub') &&
+        // The curb strip fills with plugs. A scattered spring bulb cannot
+        // supply its second drift once the foliage dies back.
+        (s.unit === 'plug' || (!st.salt && s.unit === 'bulb') || s.unit === 'shrub') &&
         fitsHere(s, cond) &&
         soilOk(s, cond) &&
         allowedBy(opts, s),

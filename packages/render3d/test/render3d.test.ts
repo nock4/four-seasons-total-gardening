@@ -20,6 +20,19 @@ import { CARPET_MAX } from '../src/procedural';
 import { treegenPlant, treegenPresetNames } from '../src/treegen';
 import demo from '../../../apps/web/src/demo-yard.json';
 
+it('leaves no spring beauty plants above ground after May', () => {
+  const p = structuredClone(demo) as unknown as Project;
+  const count = (month: number) =>
+    buildYard(p, species, objects, { month, createPlant: () => new THREE.Group() }).stats
+      .plantsDrawn;
+  for (const month of [4, 5, 7, 10, 1]) {
+    p.planting.scatter = [];
+    const empty = count(month);
+    p.planting.scatter = [{ id: 'corms', speciesId: 'virginia-springbeauty', points: [[2, 2]] }];
+    expect(count(month)).toBe(empty + Number(month === 4 || month === 5));
+  }
+});
+
 it('keeps gravel continuous around an island and leaves gaps between pickable steps', () => {
   const p = structuredClone(demo) as unknown as Project;
   p.planting.paths = [

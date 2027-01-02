@@ -23988,5 +23988,3867 @@
         "mapped": "white → #f4efe6 (display swatch)"
       }
     }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "yellow-marsh-marigold",
+    "scientificName": "Caltha palustris",
+    "commonName": "Yellow marsh marigold",
+    "synonyms": [
+      "Trollius palustris",
+      "Populago palustris"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:42867-2",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:42867-2",
+      "usda": "CAPA5",
+      "michiganFlora": 2365
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "2365",
+          "url": "https://michiganflora.net/record/2365",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 2693856",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:42867-2",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "71 reusable Michigan herbarium vouchers; documented in 10 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "flower",
+      "role": "drift",
+      "habit": "broadleaf herb; mounding; gold/yellow",
+      "lifespan": "perennial",
+      "unit": "plug",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "mound"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 0.457,
+      "spread": 0.381,
+      "maxHeight": 0.61,
+      "heightYr3": 0.457,
+      "spreadYr3": 0.381,
+      "spacing": 0.381,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "herbaceous: close to mature by year 3"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "water": {
+      "levels": [
+        "wet"
+      ],
+      "drought": "low",
+      "flood": "high",
+      "wetlandIndicator": "OBL",
+      "src": "usace-nwpl-2022"
+    },
+    "soil": {
+      "textures": [
+        "sand",
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "poor"
+      ],
+      "ph": [
+        5,
+        6.5
+      ],
+      "salt": "low",
+      "textureClasses": [
+        "medium",
+        "fine"
+      ],
+      "src": "usda-plants-characteristics"
+    },
+    "bloom": {
+      "months": [
+        4,
+        5
+      ],
+      "colour": "#f6cd27",
+      "src": "estimate",
+      "colourName": "Yellow"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate"
+    },
+    "wildlife": {
+      "pollinators": "high",
+      "birds": "low",
+      "hostPlant": false,
+      "note": "Bee visits (research, medium confidence). Editorial tags: nectar.",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Toxic if eaten raw. Leaves contain protoanemonin.",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 4,
+      "high": 8,
+      "currency": "USD",
+      "per": "plug",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "size.spacing",
+      "size.spread",
+      "soil.drainage",
+      "soil.ph",
+      "soil.textures",
+      "water.drought",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.maxHeight",
+      "bloom.colour"
+    ],
+    "render": {
+      "treegenPreset": "Golden Alexanders",
+      "presetScientificName": "Zizia aurea",
+      "proxy": true,
+      "proxyNote": "proxy for Caltha palustris: nearest existing flower preset by habit and height (from golden-alexanders)",
+      "summerColour": "#ecd850"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Charlevoix",
+        "Cheboygan",
+        "Clinton",
+        "Isabella",
+        "Jackson",
+        "Keweenaw",
+        "Lenawee",
+        "Marquette",
+        "Montcalm",
+        "Ottawa"
+      ],
+      "peninsulas": {
+        "up": true,
+        "northernLP": true,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "listed",
+      "note": "On a Michigan native nursery list: Wildtype Native Plant Nursery, 2026 retail price list (Mason, MI), checked 2026-12-16 (https://wildtypeplants.com/_files/ugd/8a6639_4f12a341ad2745d6b0a01c4ce8e63754.pdf). Yes/no only; check stock before buying."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Toxic if eaten raw. Leaves contain protoanemonin.",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/marsh-marigold",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/marsh-marigold",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Keep the roots wet.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, loam, sand; acid preference (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, loam, sand; acid preference (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Toxic if eaten raw. Leaves contain protoanemonin.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "edible.edible": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Processed spring greens reported; toxin hazard, hold (Reported use only; no safety clearance.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Toxic if eaten raw. Leaves contain protoanemonin.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/marsh-marigold",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "wildlife.note": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Bee visits (Association, not confirmation of Michigan occurrence.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Yellow",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/caltha-palustris/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "3f4520685343c32b",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "3f4520685343c32b",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "derived from the dossier light range"
+      },
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "2641e3a2306badf0",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "usda-plants-characteristics",
+        "claimId": "e036c76e0d3427aa",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "source says \"None\"; pack scale low/medium/high has no none, so low"
+      },
+      "soil.textureClasses": {
+        "src": "usda-plants-characteristics",
+        "claimId": "50c3210332d85137",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "43970c4a14c75232",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "8aa88f8068f431c5",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 4 cleared voucher claims: gbif-cmu-herbarium, gbif-harvard-herbaria"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "85768ff2be431ccd",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "abf78ca7472189ec",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "white-oak",
+    "scientificName": "Quercus alba",
+    "commonName": "White oak",
+    "synonyms": [
+      "Quercus alba f. viridis",
+      "Quercus ramosa",
+      "Quercus alba f. repanda",
+      "Quercus candida",
+      "Quercus nigrescens",
+      "Quercus alba var. heterophylla"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:295763-1",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:295763-1",
+      "usda": "QUAL",
+      "michiganFlora": 1373
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "1373",
+          "url": "https://michiganflora.net/record/1373",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 171499",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:295763-1",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "140 reusable Michigan herbarium vouchers; documented in 11 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "tree",
+      "role": "tree",
+      "habit": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn burgundy in fall.",
+      "lifespan": "woody",
+      "unit": "tree",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 21.336,
+      "spread": 19.812,
+      "maxHeight": 41.148,
+      "heightYr3": 2.25,
+      "spreadYr3": 1.35,
+      "spacing": 19.812,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "slow grower: planted at about 1.5 m, plus ~0.25 m a year (estimate)"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "shadeTolerance": "medium",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "water": {
+      "levels": [
+        "dry",
+        "medium"
+      ],
+      "drought": "medium",
+      "flood": "low",
+      "wetlandIndicator": "FACU",
+      "src": "usda-plants-characteristics"
+    },
+    "soil": {
+      "textures": [
+        "sand",
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "well",
+        "moderate"
+      ],
+      "ph": [
+        5,
+        6.5
+      ],
+      "salt": "medium",
+      "textureClasses": [
+        "coarse",
+        "medium"
+      ],
+      "src": "usda-plants-characteristics"
+    },
+    "bloom": {
+      "months": [
+        4,
+        5
+      ],
+      "colour": "#adad52",
+      "src": "estimate",
+      "colourName": "Yellow-green catkins"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate",
+      "fruit": {
+        "name": "Acorns",
+        "colour": "#825a31"
+      }
+    },
+    "wildlife": {
+      "pollinators": "low",
+      "birds": "high",
+      "hostPlant": true,
+      "note": "Imperial moth association in oaks (research, medium confidence). Editorial tags: host, bird-food.",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 60,
+      "high": 150,
+      "currency": "USD",
+      "per": "tree",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "size.spacing",
+      "size.spread",
+      "soil.drainage",
+      "soil.ph",
+      "soil.textures",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.maxHeight",
+      "bloom.months",
+      "bloom.colour",
+      "appearance.fruit",
+      "form.habit",
+      "deer.resistance"
+    ],
+    "render": {
+      "treegenPreset": "Red Maple",
+      "presetScientificName": "Acer rubrum",
+      "proxy": true,
+      "proxyNote": "proxy for Quercus alba: nearest existing broadleaf preset by habit and height (from yellow-birch)",
+      "summerColour": "#526e50"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Bay",
+        "Calhoun",
+        "Clare",
+        "Clinton",
+        "Genesee",
+        "Houghton",
+        "Isabella",
+        "Mason",
+        "Montcalm",
+        "Oceana",
+        "Wayne"
+      ],
+      "peninsulas": {
+        "up": true,
+        "northernLP": true,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "listed",
+      "note": "On a Michigan native nursery list: Wildtype Native Plant Nursery, 2026 retail price list (Mason, MI), checked 2026-12-16 (https://wildtypeplants.com/_files/ugd/8a6639_4f12a341ad2745d6b0a01c4ce8e63754.pdf). Yes/no only; check stock before buying."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/white-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/white-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "free draining, moist, sometimes dry",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, loam, sand; acid preference (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, loam, sand; acid preference (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "edible.edible": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Processed acorns after tannin removal; not raw (Reported use only; no safety clearance.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/white-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "wildlife.note": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Imperial moth association in oaks (Association, not confirmation of Michigan occurrence.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Months are regional estimates.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Small male flowers in catkins.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "appearance.fruit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Acorns ripen in the fall of the flowering year.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.habit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn burgundy in fall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "deer.resistance": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Some deer resistance. This is not a guarantee against browsing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "b3ac19f7a5defe04",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "b3ac19f7a5defe04",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "derived from the dossier light range"
+      },
+      "light.shadeTolerance": {
+        "src": "usda-plants-characteristics",
+        "claimId": "12609ddeef4c11f6",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "6f32dfa04f358763",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.drought": {
+        "src": "usda-plants-characteristics",
+        "claimId": "1588662a37677325",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "usda-plants-characteristics",
+        "claimId": "6e858644faba4faf",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.textureClasses": {
+        "src": "usda-plants-characteristics",
+        "claimId": "0b48418331456635",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "a849e79be0a44b3b",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "311f1a51ce9057bd",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 4 cleared voucher claims: gbif-cmu-herbarium, gbif-nybg-herbarium"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "b7c4f5b2ca9fcca5",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "4fd65db1586a6e79",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "dwarf-chinquapin-oak",
+    "scientificName": "Quercus prinoides",
+    "commonName": "Dwarf chinquapin oak",
+    "synonyms": [
+      "Quercus prinoides var. rufescens",
+      "Quercus prinoides f. rufescens",
+      "Quercus prinus var. pumila",
+      "Quercus prinus var. humilis",
+      "Quercus prinus var. chincapin",
+      "Quercus chincapin"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:296615-1",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:296615-1",
+      "usda": "QUPR",
+      "michiganFlora": 1382
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "1382",
+          "url": "https://michiganflora.net/record/1382",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 174518",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:296615-1",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "3 reusable Michigan herbarium vouchers; documented in 1 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "shrub",
+      "role": "shrub",
+      "habit": "This shrub can send up shoots from its roots and form a thicket. Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+      "lifespan": "woody",
+      "unit": "shrub",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "spreading-shrub"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 2.286,
+      "spread": 3.048,
+      "maxHeight": 3.658,
+      "heightYr3": 0.5,
+      "spreadYr3": 0.4,
+      "spacing": 3.048,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "growth rate not known yet: planting size shown, not a forecast"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "src": "estimate"
+    },
+    "water": {
+      "levels": [
+        "dry",
+        "medium"
+      ],
+      "drought": "medium",
+      "flood": "low",
+      "wetlandIndicator": "FACU",
+      "src": "usace-nwpl-2022"
+    },
+    "soil": {
+      "textures": [
+        "sand",
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "well",
+        "moderate"
+      ],
+      "ph": [
+        5,
+        7.5
+      ],
+      "salt": null,
+      "src": "estimate"
+    },
+    "bloom": {
+      "months": [
+        4,
+        5
+      ],
+      "colour": "#adad52",
+      "src": "estimate",
+      "colourName": "Yellow-green catkins"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate",
+      "fruit": {
+        "name": "Acorns",
+        "colour": "#825a31"
+      }
+    },
+    "wildlife": {
+      "pollinators": "low",
+      "birds": "medium",
+      "hostPlant": false,
+      "note": "Not checked yet (LepTot genus totals are held).",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 25,
+      "high": 45,
+      "currency": "USD",
+      "per": "shrub",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "water.drought",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.spread",
+      "size.maxHeight",
+      "bloom.months",
+      "bloom.colour",
+      "appearance.fruit",
+      "form.habit"
+    ],
+    "render": {
+      "treegenPreset": "Chokecherry",
+      "presetScientificName": "Prunus virginiana",
+      "proxy": true,
+      "proxyNote": "proxy for Quercus prinoides: nearest existing broadleaf preset by habit and height (from american-plum)",
+      "summerColour": "#f4efe6"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Washtenaw"
+      ],
+      "peninsulas": {
+        "up": false,
+        "northernLP": false,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "unknown",
+      "note": "Not on the nursery lists checked so far."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Illinois Wildflowers gives 3–12 ft for the usual shrub. We use the midpoint and upper end of that range. Tree forms can grow taller.",
+        "citations": [
+          {
+            "url": "https://illinoiswildflowers.info/trees/plants/dwf_chinkapin.html",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://michiganflora.net/record/1382",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Illinois Wildflowers gives 3–12 ft for the usual shrub. We use the midpoint and upper end of that range. Tree forms can grow taller.",
+        "citations": [
+          {
+            "url": "https://illinoiswildflowers.info/trees/plants/dwf_chinkapin.html",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://michiganflora.net/record/1382",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Allow about 10 ft for one shrub. This is a spacing estimate, not a limit on a thicket.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/USER/Plant.aspx?LatinName=Quercus+prinoides",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://illinoiswildflowers.info/trees/plants/dwf_chinkapin.html",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Full sun to part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Full sun to part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Dry to average; well drained",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Sand, loam and clay; acid to neutral",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Sand, loam and clay; acid to neutral",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Months are regional estimates.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Small male flowers in catkins.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "appearance.fruit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Acorns ripen in the fall of the flowering year.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.habit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "This shrub can send up shoots from its roots and form a thicket. Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+        "citations": [
+          {
+            "url": "https://pfaf.org/USER/Plant.aspx?LatinName=Quercus+prinoides",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-prinoides/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "7b772753461d90f9",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "596db963f4b0931f",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-nybg-herbarium",
+        "claimId": "b889e97a7e956105",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 2 cleared voucher claims: gbif-nybg-herbarium"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "0d613974e5acb4b2",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "virginia-springbeauty",
+    "scientificName": "Claytonia virginica",
+    "commonName": "Virginia spring beauty",
+    "synonyms": [
+      "Claytonia virginica f. lutea",
+      "Claytonia virginica var. media",
+      "Claytonia ozarkensis",
+      "Claytonia bodinii",
+      "Claytonia cautiflora",
+      "Claytonia robusta"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:319144-2",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:319144-2",
+      "usda": "CLVI3",
+      "michiganFlora": 1698
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "1698",
+          "url": "https://michiganflora.net/record/1698",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 2725315",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:319144-2",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "43 reusable Michigan herbarium vouchers; documented in 4 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "bulb",
+      "role": "scatter",
+      "habit": "Plant the corms among later perennials. The leaves disappear by late spring.",
+      "lifespan": "perennial",
+      "unit": "bulb",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "groundcover"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 0.191,
+      "spread": 0.191,
+      "maxHeight": 0.229,
+      "heightYr3": 0.191,
+      "spreadYr3": 0.191,
+      "spacing": 0.191,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "herbaceous: close to mature by year 3"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "src": "estimate"
+    },
+    "water": {
+      "levels": [
+        "medium"
+      ],
+      "drought": "medium",
+      "flood": "low",
+      "wetlandIndicator": "FACU",
+      "src": "usace-nwpl-2022"
+    },
+    "soil": {
+      "textures": [
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "well",
+        "moderate"
+      ],
+      "ph": [
+        5,
+        6.5
+      ],
+      "salt": null,
+      "src": "estimate",
+      "clayNeedsGoodDrainage": true
+    },
+    "bloom": {
+      "months": [
+        4,
+        5
+      ],
+      "colour": "#fff2ef",
+      "src": "estimate",
+      "colourName": "White with pink stripes",
+      "accentColour": "#df87ae"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate"
+    },
+    "wildlife": {
+      "pollinators": "medium",
+      "birds": "low",
+      "hostPlant": false,
+      "note": "Not checked yet (LepTot genus totals are held).",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": null,
+      "note": "Not checked yet.",
+      "src": "estimate"
+    },
+    "cost": {
+      "low": 1,
+      "high": 3,
+      "currency": "USD",
+      "per": "bulb",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "water.drought",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.spread",
+      "size.maxHeight",
+      "bloom.colour",
+      "soil.clayNeedsGoodDrainage"
+    ],
+    "render": {
+      "treegenPreset": "Wild Ginger",
+      "presetScientificName": "Asarum canadense",
+      "proxy": true,
+      "proxyNote": "proxy for Claytonia virginica: nearest existing flower preset by habit and height (from common-blue-violet)",
+      "summerColour": "#6a5ac8"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Isabella",
+        "Kalamazoo",
+        "Washtenaw",
+        "Wayne"
+      ],
+      "peninsulas": {
+        "up": false,
+        "northernLP": false,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "unknown",
+      "note": "Not on the nursery lists checked so far."
+    },
+    "fieldCitations": {
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Full sun to part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Full sun to part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Moist, well drained",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Loam and clay; acidic",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Loam and clay; acidic",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "April–May",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "White with pink stripes",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.unit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring ephemeral grown from corms, grouped with bulbs for planting.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.clayNeedsGoodDrainage": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Use moist, well-drained clay. Clay tolerance does not imply tolerance of standing water.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.jerseyyards.org/plant/claytonia-virginica/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "d4c89ff912835788",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "611703d82ead18d3",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "38e97145971c5191",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 4 cleared voucher claims: gbif-cmu-herbarium, gbif-harvard-herbaria"
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "swamp-white-oak",
+    "scientificName": "Quercus bicolor",
+    "commonName": "Swamp white oak",
+    "synonyms": [
+      "Quercus bicolor var. angustifolia",
+      "Quercus platanoides",
+      "Quercus prinus var. tomentosa",
+      "Quercus paludosa",
+      "Quercus alba var. palustris",
+      "Quercus bicolor var. cuneiformis"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:295855-1",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:295855-1",
+      "usda": "QUBI",
+      "michiganFlora": 1374
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "1374",
+          "url": "https://michiganflora.net/record/1374",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 171779",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:295855-1",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "46 reusable Michigan herbarium vouchers; documented in 5 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "tree",
+      "role": "tree",
+      "habit": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+      "lifespan": "woody",
+      "unit": "tree",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 16.764,
+      "spread": 16.764,
+      "maxHeight": 18.288,
+      "heightYr3": 2.85,
+      "spreadYr3": 1.71,
+      "spacing": 16.764,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "moderate grower: planted at about 1.5 m, plus ~0.45 m a year (estimate)"
+    },
+    "light": {
+      "levels": [
+        "full"
+      ],
+      "minSunHours": 6,
+      "src": "estimate"
+    },
+    "water": {
+      "levels": [
+        "dry",
+        "medium",
+        "wet"
+      ],
+      "drought": "low",
+      "flood": "high",
+      "wetlandIndicator": "FACW",
+      "src": "usda-plants-characteristics"
+    },
+    "soil": {
+      "textures": [
+        "sand",
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "moderate",
+        "poor"
+      ],
+      "ph": [
+        5,
+        7.5
+      ],
+      "salt": "low",
+      "textureClasses": [
+        "coarse",
+        "medium",
+        "fine"
+      ],
+      "src": "usda-plants-characteristics"
+    },
+    "bloom": {
+      "months": [
+        5
+      ],
+      "colour": "#adad52",
+      "src": "estimate",
+      "colourName": "Yellow-green catkins"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate",
+      "fruit": {
+        "name": "Acorns",
+        "colour": "#825a31"
+      }
+    },
+    "wildlife": {
+      "pollinators": "low",
+      "birds": "high",
+      "hostPlant": true,
+      "note": "Acorns feed wildlife (research, medium confidence). Editorial tags: host, bird-food.",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 60,
+      "high": 150,
+      "currency": "USD",
+      "per": "tree",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "size.spacing",
+      "size.spread",
+      "soil.drainage",
+      "soil.ph",
+      "soil.textures",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.maxHeight",
+      "bloom.months",
+      "bloom.colour",
+      "appearance.fruit",
+      "form.habit",
+      "deer.resistance"
+    ],
+    "render": {
+      "treegenPreset": "Red Maple",
+      "presetScientificName": "Acer rubrum",
+      "proxy": true,
+      "proxyNote": "proxy for Quercus bicolor: nearest existing broadleaf preset by habit and height (from yellow-birch)",
+      "summerColour": "#526e50"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Bay",
+        "Charlevoix",
+        "Isabella",
+        "Montcalm",
+        "Oakland"
+      ],
+      "peninsulas": {
+        "up": false,
+        "northernLP": true,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "listed",
+      "note": "On a Michigan native nursery list: Wildtype Native Plant Nursery, 2026 retail price list (Mason, MI), checked 2026-12-16 (https://wildtypeplants.com/_files/ugd/8a6639_4f12a341ad2745d6b0a01c4ce8e63754.pdf). Yes/no only; check stock before buying."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "full sun (MN habitat: shade, full sun. Garden guidance prioritized where different.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/swamp-white-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "full sun (MN habitat: shade, full sun. Garden guidance prioritized where different.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/swamp-white-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "free draining, moist, sometimes dry, sometimes wet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, high organic matter, loam, sand; acid, neutral (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, high organic matter, loam, sand; acid, neutral (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "edible.edible": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Processed acorns after tannin removal; not raw (Reported use only; no safety clearance.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/swamp-white-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "wildlife.note": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Acorns feed wildlife (Association, not confirmation of Michigan occurrence.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Months are regional estimates.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Small male flowers in catkins.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "appearance.fruit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Acorns ripen in the fall of the flowering year.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.habit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow in fall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "deer.resistance": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Some deer resistance. This is not a guarantee against browsing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-bicolor/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "ad856ca5c8caa537",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.drought": {
+        "src": "usda-plants-characteristics",
+        "claimId": "dc92af0146791875",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "usda-plants-characteristics",
+        "claimId": "86f2211ffb4da3e0",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "source says \"None\"; pack scale low/medium/high has no none, so low"
+      },
+      "soil.textureClasses": {
+        "src": "usda-plants-characteristics",
+        "claimId": "6d672b46b88217d2",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "e4882346988ce170",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "83888c209659d7c4",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 2 cleared voucher claims: gbif-cmu-herbarium"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "373caa18852b30c9",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "96c98bc073ce8398",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "golden-ragwort",
+    "scientificName": "Packera aurea",
+    "commonName": "Golden ragwort",
+    "synonyms": [
+      "Senecio aureus var. fastigiatus",
+      "Senecio aureus var. foliosus",
+      "Jacobaea aurea",
+      "Cineraria balsamita",
+      "Senecio aureus var. aquilonius",
+      "Senecio aureus var. ashei"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:1016222-2",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1016222-2",
+      "usda": "PAAU3",
+      "michiganFlora": 413
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "413",
+          "url": "https://michiganflora.net/record/413",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 3079595",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1016222-2",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "2 reusable Michigan herbarium vouchers; documented in 1 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "flower",
+      "role": "drift",
+      "habit": "broadleaf herb; clumping; broadleaf evergreen, semi-evergreen; gold/yellow, purple/lavender, white",
+      "lifespan": "perennial",
+      "unit": "plug",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "daisy"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 0.61,
+      "spread": 0.457,
+      "maxHeight": 0.762,
+      "heightYr3": 0.61,
+      "spreadYr3": 0.457,
+      "spacing": 0.457,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "herbaceous: close to mature by year 3"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "water": {
+      "levels": [
+        "medium",
+        "wet"
+      ],
+      "drought": "low",
+      "flood": "high",
+      "wetlandIndicator": "FACW",
+      "src": "usda-plants-characteristics"
+    },
+    "soil": {
+      "textures": [
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "moderate",
+        "poor"
+      ],
+      "ph": [
+        4.5,
+        8.5
+      ],
+      "salt": "low",
+      "textureClasses": [
+        "medium",
+        "fine"
+      ],
+      "src": "usda-plants-characteristics"
+    },
+    "bloom": {
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "colour": "#f6cd27",
+      "src": "estimate",
+      "colourName": "Yellow"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate"
+    },
+    "wildlife": {
+      "pollinators": "high",
+      "birds": "low",
+      "hostPlant": false,
+      "note": "Bee and butterfly visits (research, medium confidence). Editorial tags: nectar.",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Poisonous leaves can damage the liver. Contact can irritate skin.",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 4,
+      "high": 8,
+      "currency": "USD",
+      "per": "plug",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "size.spacing",
+      "size.spread",
+      "soil.drainage",
+      "soil.textures",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.maxHeight",
+      "bloom.colour",
+      "cautions"
+    ],
+    "render": {
+      "treegenPreset": "Boneset",
+      "presetScientificName": "Eupatorium perfoliatum",
+      "proxy": true,
+      "proxyNote": "proxy for Packera aurea: nearest existing flower preset by habit and height (from boneset)",
+      "summerColour": "#e6e4c4"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Livingston"
+      ],
+      "peninsulas": {
+        "up": false,
+        "northernLP": false,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "listed",
+      "note": "On a Michigan native nursery list: Wildtype Native Plant Nursery, 2026 retail price list (Mason, MI), checked 2026-12-16 (https://wildtypeplants.com/_files/ugd/8a6639_4f12a341ad2745d6b0a01c4ce8e63754.pdf). Yes/no only; check stock before buying."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Poisonous leaves can damage the liver. Contact can irritate skin.",
+        "src": "fstg-garden-dossier-2026-12"
+      },
+      {
+        "kind": "spread",
+        "text": "Spreads by rhizomes in moist soil.",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/golden-ragwort",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/golden-ragwort",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "moist, sometimes wet",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Loam and clay",
+        "citations": [
+          {
+            "url": "https://www.prairiemoon.com/packera-aurea-golden-ragwort",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "April–June (April is the early end in Missouri. Expect May or June farther north.)",
+        "citations": [
+          {
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=l350",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.prairiemoon.com/packera-aurea-golden-ragwort",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Poisonous leaves can damage the liver. Contact can irritate skin.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Toxic leaves. Spreads by rhizomes.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://www.prairiemoon.com/packera-aurea-golden-ragwort",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/flower/golden-ragwort",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "spreadHabit.mode": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clumping; width 6 in.–1 ft. 6 in.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "wildlife.note": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Bee and butterfly visits (Association, not confirmation of Michigan occurrence.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Yellow",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/packera-aurea/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "3995f94d20c74816",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "3995f94d20c74816",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "derived from the dossier light range"
+      },
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "a915f7f6689de72b",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.drought": {
+        "src": "usda-plants-characteristics",
+        "claimId": "0ea995617e3f6bc6",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.ph": {
+        "src": "usda-plants-characteristics",
+        "claimId": "eebebced21f70f5f",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "usda-plants-characteristics",
+        "claimId": "4572835141f92432",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "source says \"None\"; pack scale low/medium/high has no none, so low"
+      },
+      "soil.textureClasses": {
+        "src": "usda-plants-characteristics",
+        "claimId": "e64cf2d262fb3724",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "ef7296a8f3ac0420",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "4f509bd6d7c2980f",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 2 cleared voucher claims: gbif-cmu-herbarium"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "6d21848a1a935023",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "f6147a4cd6d10f24",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "bur-oak",
+    "scientificName": "Quercus macrocarpa",
+    "commonName": "Bur oak",
+    "synonyms": [
+      "Cerris macrocarpa"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:30014114-2",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30014114-2",
+      "usda": "QUMA2",
+      "michiganFlora": 1378
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "1378",
+          "url": "https://michiganflora.net/record/1378",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 173817",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30014114-2",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "86 reusable Michigan herbarium vouchers; documented in 7 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "tree",
+      "role": "tree",
+      "habit": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow-brown in fall.",
+      "lifespan": "woody",
+      "unit": "tree",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 22.86,
+      "spread": 22.86,
+      "maxHeight": 24.384,
+      "heightYr3": 2.25,
+      "spreadYr3": 1.35,
+      "spacing": 22.86,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "slow grower: planted at about 1.5 m, plus ~0.25 m a year (estimate)"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "shadeTolerance": "medium",
+      "src": "usda-plants-characteristics"
+    },
+    "water": {
+      "levels": [
+        "dry",
+        "medium"
+      ],
+      "drought": "high",
+      "flood": "medium",
+      "src": "usda-plants-characteristics"
+    },
+    "soil": {
+      "textures": [
+        "sand",
+        "loam",
+        "clay"
+      ],
+      "drainage": [
+        "well",
+        "moderate"
+      ],
+      "ph": [
+        6.5,
+        8
+      ],
+      "salt": "low",
+      "textureClasses": [
+        "coarse",
+        "medium",
+        "fine"
+      ],
+      "src": "usda-plants-characteristics"
+    },
+    "bloom": {
+      "months": [
+        4,
+        5
+      ],
+      "colour": "#adad52",
+      "src": "estimate",
+      "colourName": "Yellow-green catkins"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate",
+      "fruit": {
+        "name": "Acorns",
+        "colour": "#825a31"
+      }
+    },
+    "wildlife": {
+      "pollinators": "low",
+      "birds": "high",
+      "hostPlant": true,
+      "note": "Turkey food (research, medium confidence). Editorial tags: host, bird-food.",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 60,
+      "high": 150,
+      "currency": "USD",
+      "per": "tree",
+      "src": "estimate"
+    },
+    "estimated": [
+      "light.levels",
+      "light.minSunHours",
+      "seasons",
+      "size.spacing",
+      "size.spread",
+      "soil.drainage",
+      "soil.ph",
+      "soil.textures",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.maxHeight",
+      "bloom.months",
+      "bloom.colour",
+      "appearance.fruit",
+      "form.habit",
+      "deer.resistance"
+    ],
+    "render": {
+      "treegenPreset": "Red Maple",
+      "presetScientificName": "Acer rubrum",
+      "proxy": true,
+      "proxyNote": "proxy for Quercus macrocarpa: nearest existing broadleaf preset by habit and height (from yellow-birch)",
+      "summerColour": "#526e50"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Calhoun",
+        "Clinton",
+        "Genesee",
+        "Isabella",
+        "Midland",
+        "Montcalm",
+        "Shiawassee"
+      ],
+      "peninsulas": {
+        "up": false,
+        "northernLP": false,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "listed",
+      "note": "On a Michigan native nursery list: Wildtype Native Plant Nursery, 2026 retail price list (Mason, MI), checked 2026-12-16 (https://wildtypeplants.com/_files/ugd/8a6639_4f12a341ad2745d6b0a01c4ce8e63754.pdf). Yes/no only; check stock before buying."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "full sun / part shade (MN habitat: full sun. Garden guidance prioritized where different.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/bur-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "full sun / part shade (MN habitat: full sun. Garden guidance prioritized where different.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/bur-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, loam, sand; alkaline, neutral (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "clay, loam, sand; alkaline, neutral (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "edible.edible": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Processed acorns after tannin removal; not raw (Reported use only; no safety clearance.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/bur-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "wildlife.note": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Turkey food (Association, not confirmation of Michigan occurrence.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Use well-drained sites.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "soil.drainage": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Good drainage.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Months are regional estimates.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Small male flowers in catkins.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "appearance.fruit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Acorns ripen in the fall of the flowering year.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.habit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Acorns ripen in the fall of the flowering year. Leaves turn yellow-brown in fall.",
+        "citations": [
+          {
+            "url": "https://naturalresources.extension.iastate.edu/forestry/iowa_trees/trees/bur_oak.html",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "deer.resistance": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Some deer resistance. This is not a guarantee against browsing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "light.shadeTolerance": {
+        "src": "usda-plants-characteristics",
+        "claimId": "4ec0ccd71d6616e8",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.drought": {
+        "src": "usda-plants-characteristics",
+        "claimId": "7cbb9e35147f77a8",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "usda-plants-characteristics",
+        "claimId": "68b09a78c9405e5b",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.textureClasses": {
+        "src": "usda-plants-characteristics",
+        "claimId": "e6e0d7868c046fc3",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "469b0d0847f9a2da",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "d7971511519d8d04",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 2 cleared voucher claims: gbif-cmu-herbarium"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "301db94076dc2d00",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "4eb6bae4476d51c8",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
+  },
+  {
+    "schema": "fstg.species",
+    "version": 1,
+    "id": "northern-red-oak",
+    "scientificName": "Quercus rubra",
+    "commonName": "Northern red oak",
+    "synonyms": [
+      "Erythrobalanus rubra",
+      "Quercus angulizana",
+      "Quercus coccinea var. ambigua",
+      "Quercus borealis f. flabellata",
+      "Quercus borealis var. flabellata",
+      "Quercus borealis var. maxima"
+    ],
+    "ids": {
+      "ipni": "urn:lsid:ipni.org:names:296701-1",
+      "powoUrl": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:296701-1",
+      "usda": "QURU",
+      "michiganFlora": 1383
+    },
+    "nativity": {
+      "status": "region-native",
+      "regionNative": true,
+      "label": "Michigan native",
+      "evidence": [
+        {
+          "source": "michigan-flora",
+          "claim": "Michigan Flora lists this species as native.",
+          "ref": "1383",
+          "url": "https://michiganflora.net/record/1383",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "wcvp",
+          "claim": "WCVP lists this species as native to Michigan (TDWG area MIC), re-read by two readers.",
+          "ref": "plant_name_id 174902",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:296701-1",
+          "accessed": "2027-01-02"
+        },
+        {
+          "source": "gbif-vouchers",
+          "claim": "183 reusable Michigan herbarium vouchers; documented in 12 counties (county facet or the specimen's county field; counts only, not a range map).",
+          "url": "https://www.gbif.org/occurrence/search?state_province=Michigan&basis_of_record=PRESERVED_SPECIMEN",
+          "accessed": "2027-01-02"
+        }
+      ]
+    },
+    "form": {
+      "kind": "tree",
+      "role": "tree",
+      "habit": "Spring catkins. Acorns ripen in the second fall after flowering. Leaves turn red in fall.",
+      "lifespan": "woody",
+      "unit": "tree",
+      "evergreen": false,
+      "src": "estimate",
+      "shape": {
+        "tags": [
+          "tree"
+        ],
+        "src": "estimate",
+        "reason": "Illustrative form based on the garden habit and mature dimensions."
+      }
+    },
+    "size": {
+      "height": 18.288,
+      "spread": 18.898,
+      "maxHeight": 21.336,
+      "heightYr3": 2.85,
+      "spreadYr3": 1.71,
+      "spacing": 18.898,
+      "src": "estimate",
+      "yr3Src": "estimate",
+      "yr3Note": "moderate grower: planted at about 1.5 m, plus ~0.45 m a year (estimate)"
+    },
+    "light": {
+      "levels": [
+        "full",
+        "part"
+      ],
+      "minSunHours": 4,
+      "shadeTolerance": "medium",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "water": {
+      "levels": [
+        "dry",
+        "medium"
+      ],
+      "drought": "low",
+      "flood": "low",
+      "wetlandIndicator": "FACU",
+      "src": "usda-plants-characteristics"
+    },
+    "soil": {
+      "textures": [
+        "sand",
+        "loam"
+      ],
+      "drainage": [
+        "well",
+        "moderate"
+      ],
+      "ph": [
+        5,
+        7.5
+      ],
+      "salt": "medium",
+      "textureClasses": [
+        "coarse",
+        "medium",
+        "fine"
+      ],
+      "src": "usda-plants-characteristics"
+    },
+    "bloom": {
+      "months": [
+        5
+      ],
+      "colour": "#adad52",
+      "src": "estimate",
+      "colourName": "Yellow-green catkins"
+    },
+    "appearance": {
+      "winterColour": "#8a7a62",
+      "winterInterest": "Not checked yet.",
+      "src": "estimate",
+      "fruit": {
+        "name": "Acorns",
+        "colour": "#825a31"
+      }
+    },
+    "wildlife": {
+      "pollinators": "low",
+      "birds": "high",
+      "hostPlant": true,
+      "note": "Imperial moth association in oaks (research, medium confidence). Editorial tags: host, bird-food.",
+      "src": "estimate"
+    },
+    "deer": {
+      "resistance": "medium",
+      "src": "estimate"
+    },
+    "spreadHabit": {
+      "aggressiveness": "low",
+      "mode": "clump",
+      "src": "estimate"
+    },
+    "edible": {
+      "edible": null,
+      "note": "Not checked yet. Poisonous parts are recorded under Toxic. Do not forage or eat wild plants without expert identification.",
+      "src": "estimate"
+    },
+    "toxic": {
+      "toxic": true,
+      "note": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+      "src": "fstg-garden-dossier-2026-12"
+    },
+    "cost": {
+      "low": 60,
+      "high": 150,
+      "currency": "USD",
+      "per": "tree",
+      "src": "estimate"
+    },
+    "estimated": [
+      "seasons",
+      "size.spacing",
+      "size.spread",
+      "soil.drainage",
+      "soil.ph",
+      "soil.textures",
+      "water.flood",
+      "water.levels",
+      "size.height",
+      "size.maxHeight",
+      "bloom.months",
+      "bloom.colour",
+      "appearance.fruit",
+      "form.habit",
+      "deer.resistance"
+    ],
+    "render": {
+      "treegenPreset": "Red Maple",
+      "presetScientificName": "Acer rubrum",
+      "proxy": true,
+      "proxyNote": "proxy for Quercus rubra: nearest existing broadleaf preset by habit and height (from yellow-birch)",
+      "summerColour": "#526e50"
+    },
+    "seasons": [],
+    "review": "unreviewed",
+    "conservation": {
+      "miStateRank": "SNR",
+      "src": "natureserve-explorer"
+    },
+    "distribution": {
+      "counties": [
+        "Bay",
+        "Calhoun",
+        "Charlevoix",
+        "Chippewa",
+        "Clare",
+        "Clinton",
+        "Isabella",
+        "Mason",
+        "Montcalm",
+        "Oceana",
+        "Otsego",
+        "Shiawassee"
+      ],
+      "peninsulas": {
+        "up": true,
+        "northernLP": true,
+        "southernLP": true
+      },
+      "src": "gbif-vouchers",
+      "note": "Documented in these counties by specimens in the herbaria we may reuse (CMU, NYBG, Prairie Fen, Harvard via GBIF): the county facet of georeferenced specimens plus the county written on each specimen label, under the accepted name and its synonyms. Not a range map: a county not listed is not proof of absence."
+    },
+    "availability": {
+      "nursery": "listed",
+      "note": "On a Michigan native nursery list: Wildtype Native Plant Nursery, 2026 retail price list (Mason, MI), checked 2026-12-16 (https://wildtypeplants.com/_files/ugd/8a6639_4f12a341ad2745d6b0a01c4ce8e63754.pdf). Yes/no only; check stock before buying."
+    },
+    "cautions": [
+      {
+        "kind": "toxicity",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "src": "fstg-garden-dossier-2026-12"
+      }
+    ],
+    "fieldCitations": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/northern-red-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "full sun / part shade",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/northern-red-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "water.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "free draining, moist, sometimes dry",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.ph": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "loam, sand; acid, neutral (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "soil.textures": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "loam, sand; acid, neutral (Listed tolerances, not tested optima.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "edible.edible": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Processed acorns after tannin removal; not raw (Reported use only; no safety clearance.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "cautions": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Oak leaves and acorns can poison livestock. Keep grazing animals away. (USDA genus warning for livestock, not a pet assessment.)",
+        "citations": [
+          {
+            "url": "https://www.ars.usda.gov/Services/docs.htm?docid=9957",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "high",
+        "text": "Perennial",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          },
+          {
+            "url": "https://www.minnesotawildflowers.info/tree/northern-red-oak",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "wildlife.note": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Imperial moth association in oaks (Association, not confirmation of Michigan occurrence.)",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2026-12-16"
+          }
+        ]
+      },
+      "size.height": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.spread": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "size.maxHeight": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Planning size within the garden range. Allow for site variation.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.months": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Months are regional estimates.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "bloom.colour": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Small male flowers in catkins.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "appearance.fruit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Acorns ripen in the second fall after flowering.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "form.habit": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Spring catkins. Acorns ripen in the second fall after flowering. Leaves turn red in fall.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          },
+          {
+            "url": "https://extension.missouri.edu/publications/g9414",
+            "accessed": "2027-01-02"
+          }
+        ]
+      },
+      "deer.resistance": {
+        "src": "fstg-garden-dossier-2026-12",
+        "confidence": "medium",
+        "text": "Some deer resistance. This is not a guarantee against browsing.",
+        "citations": [
+          {
+            "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+            "accessed": "2027-01-02"
+          }
+        ]
+      }
+    },
+    "traitReview": {
+      "light.levels": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "b23eebb1730473d7",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "light.minSunHours": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "b23eebb1730473d7",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "derived from the dossier light range"
+      },
+      "light.shadeTolerance": {
+        "src": "usda-plants-characteristics",
+        "claimId": "c1448146f7bcdd3e",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.wetlandIndicator": {
+        "src": "usace-nwpl-2022",
+        "claimId": "fd2f587758670de5",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "water.drought": {
+        "src": "usda-plants-characteristics",
+        "claimId": "ecbc006ab49581b8",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "usda-plants-characteristics",
+        "claimId": "76c46a017188b8d8",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "soil.textureClasses": {
+        "src": "usda-plants-characteristics",
+        "claimId": "83d3f273e9892b86",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "conservation.miStateRank": {
+        "src": "natureserve-explorer",
+        "claimId": "6f23cdc3c9ac6657",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "distribution.counties": {
+        "src": "gbif-cmu-herbarium",
+        "claimId": "44c8e79af1cc636d",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true,
+        "mapped": "union of 4 cleared voucher claims: gbif-cmu-herbarium, gbif-nybg-herbarium"
+      },
+      "toxic.toxic": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "6e3dc0883a2148b1",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      },
+      "form.lifespan": {
+        "src": "fstg-garden-dossier-2026-12",
+        "claimId": "a54a01dd5b03625c",
+        "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
+        "reviewedAt": "2027-01-02T14:05:00.812Z",
+        "auto": true
+      }
+    }
   }
 ]

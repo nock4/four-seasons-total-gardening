@@ -19,6 +19,7 @@ const counts = new Map(
     Corylus: 108,
     Larix: 110,
     Prunus: 340,
+    Quercus: 436,
     Rosa: 102,
     Rubus: 127,
     Rudbeckia: 20,
@@ -86,6 +87,7 @@ export function withWildlife(s: Species): Species {
   if (count)
     evidence.keystone = {
       ...regional,
+      checked: genus === 'Quercus' ? '2027-01-02' : regional.checked,
       genus,
       lepidoptera: { count, scope: 'genus count' },
       ...(bees.has(genus) ? { specialistBees: true } : {}),

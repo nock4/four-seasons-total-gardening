@@ -2,7 +2,7 @@
   "schema": "fstg.photo-credits",
   "version": 1,
   "packId": "us-mi-se",
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "photos": {
     "abelmoschus-esculentus": [
       {
@@ -2863,6 +2863,31 @@
         "queried": "2027-01-01"
       }
     ],
+    "bur-oak": [
+      {
+        "role": "primary",
+        "file": "season-bur-oak/5.webp",
+        "thumb": "season-bur-oak/5-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Bur oak (Quercus macrocarpa)",
+        "author": "Simon Conover",
+        "credit": "(c) Simon Conover, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/322165026",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/582753010/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "37b3cf379aaeb365d7b3ad434ac9bb0179f24a6ed7016ae0ed776a69d6e8d487",
+        "thumbSha256": "c57cecdddcc42a2457fdbc573547efbe5ac2dc9a599d8efbdc7f368953cf8357",
+        "stage": "fall",
+        "month": 10,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Quercus+macrocarpa&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&term_id=36&term_value_id=39&month=10%2C11&place_id=29",
+        "queried": "2027-01-02"
+      }
+    ],
     "butterfly-milkweed": [
       {
         "role": "primary",
@@ -5373,6 +5398,31 @@
         "queried": "2027-01-01"
       }
     ],
+    "dwarf-chinquapin-oak": [
+      {
+        "role": "primary",
+        "file": "season-dwarf-chinquapin-oak/6.webp",
+        "thumb": "season-dwarf-chinquapin-oak/6-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Dwarf chinquapin oak (Quercus prinoides)",
+        "author": "Nathan Aaron",
+        "credit": "(c) Nathan Aaron, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/157326093",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/272082068/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "7f965b2307df5ac6064a426b0c59e32d11837152cb931394848c2113514f300b",
+        "thumbSha256": "32f9e6b1bc77db82ffd57a4de41d03f1a80a9d2fd232e20cd6e78be8229648fa",
+        "stage": "spring",
+        "month": 4,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Quercus+prinoides&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&swlat=30&nelat=60&swlng=-180&nelng=180",
+        "queried": "2027-01-02"
+      }
+    ],
     "eastern-redbud": [
       {
         "role": "primary",
@@ -6672,6 +6722,31 @@
         "month": 5,
         "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Zizia+aurea&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&place_id=29",
         "queried": "2027-01-01"
+      }
+    ],
+    "golden-ragwort": [
+      {
+        "role": "primary",
+        "file": "season-golden-ragwort/3.webp",
+        "thumb": "season-golden-ragwort/3-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Golden ragwort (Packera aurea)",
+        "author": "Skyler Principe",
+        "credit": "(c) Skyler Principe, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/164870439",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/285319157/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "198cb9d6e944251dc71682e39f104ee9bc4878e3a376ee3c7fc34f5b8f8a56ec",
+        "thumbSha256": "b0b6fc255ac5c873daafda8be1e33e90b36e68d6b7803ae15f801e82d0a54299",
+        "stage": "flower",
+        "month": 5,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Packera+aurea&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&place_id=29",
+        "queried": "2027-01-02"
       }
     ],
     "gray-dogwood": [
@@ -10287,6 +10362,31 @@
         "month": 9,
         "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Diervilla+lonicera&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&swlat=30&nelat=60&swlng=-180&nelng=180",
         "queried": "2027-01-01"
+      }
+    ],
+    "northern-red-oak": [
+      {
+        "role": "primary",
+        "file": "season-northern-red-oak/5.webp",
+        "thumb": "season-northern-red-oak/5-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Northern red oak (Quercus rubra)",
+        "author": "oksanaetal",
+        "credit": "(c) oksanaetal, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/321213498",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/580887107/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "3c3b85594fdbc5dfc9bdff0d0d5ecbbfd0fb7fd16de511118e163d7e4a42255e",
+        "thumbSha256": "5066abc986b44fae0a84e1dfd96f74224d8de082f8c88389c30c6bcf22b3ca8a",
+        "stage": "fall",
+        "month": 10,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Quercus+rubra&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&term_id=36&term_value_id=39&month=10%2C11&swlat=30&nelat=60&swlng=-180&nelng=180",
+        "queried": "2027-01-02"
       }
     ],
     "northern-white-cedar": [
@@ -14768,6 +14868,31 @@
         "queried": "2027-01-01"
       }
     ],
+    "swamp-white-oak": [
+      {
+        "role": "primary",
+        "file": "season-swamp-white-oak/5.webp",
+        "thumb": "season-swamp-white-oak/5-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Swamp white oak (Quercus bicolor)",
+        "author": "Patrick Jackson",
+        "credit": "(c) Patrick Jackson, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/187914246",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/328728513/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "9e74d4d22e7690c6c7c9475952355d2929a33acd092f47fb3fb589ded4ee3ed0",
+        "thumbSha256": "32b65d24ad250380d6b67e8d8c00b26610ecc4297d5d79c8a1f898728f9129aa",
+        "stage": "fall",
+        "month": 10,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Quercus+bicolor&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&term_id=36&term_value_id=39&month=10%2C11&swlat=30&nelat=60&swlng=-180&nelng=180",
+        "queried": "2027-01-02"
+      }
+    ],
     "sweet-black-eyed-susan": [
       {
         "role": "primary",
@@ -15831,6 +15956,31 @@
         "queried": "2027-01-01"
       }
     ],
+    "virginia-springbeauty": [
+      {
+        "role": "primary",
+        "file": "season-virginia-springbeauty/3.webp",
+        "thumb": "season-virginia-springbeauty/3-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Virginia spring beauty (Claytonia virginica)",
+        "author": "Tiffany",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/351343573",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/641144448/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "88816c23b02bf9c54c80dcccddd994edf3ef3a4f02565fdd89e875d3a31512a8",
+        "thumbSha256": "c4910a99ef9d53827a8d118cee91a4461e25ac60e68ffa7be3842ed292caa070",
+        "stage": "flower",
+        "month": 4,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Claytonia+virginica&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&place_id=29",
+        "queried": "2027-01-02"
+      }
+    ],
     "weigela-florida": [
       {
         "role": "primary",
@@ -15923,6 +16073,31 @@
         "month": 4,
         "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Weigela+florida&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&swlat=30&nelat=60&swlng=-180&nelng=180",
         "queried": "2027-01-01"
+      }
+    ],
+    "white-oak": [
+      {
+        "role": "primary",
+        "file": "season-white-oak/5.webp",
+        "thumb": "season-white-oak/5-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "White oak (Quercus alba)",
+        "author": "Simon Conover",
+        "credit": "(c) Simon Conover, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/321770296",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/581965725/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "dd53575105e7c9ce756340fedfca1a45861254989c363f0684f73b92f67941a6",
+        "thumbSha256": "9a46746d9fd988e1ea1fd8d5be656fae6358128b0256905cb0e1cd1f24c9fbd5",
+        "stage": "fall",
+        "month": 10,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Quercus+alba&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&term_id=36&term_value_id=39&month=10%2C11&place_id=29",
+        "queried": "2027-01-02"
       }
     ],
     "wild-bergamot": [
@@ -16631,6 +16806,31 @@
         "month": 4,
         "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Betula+alleghaniensis&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&place_id=29",
         "queried": "2027-01-01"
+      }
+    ],
+    "yellow-marsh-marigold": [
+      {
+        "role": "primary",
+        "file": "season-yellow-marsh-marigold/3.webp",
+        "thumb": "season-yellow-marsh-marigold/3-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Yellow marsh marigold (Caltha palustris)",
+        "author": "jyoung2399",
+        "credit": "(c) jyoung2399, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/116008202",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/195791266/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "5bf72f735b520b4fa8bc957f49c0173815ce2353c6b3d4ccc786763dbb07c151",
+        "thumbSha256": "b83ea53c0fe8e9ab4337f5ab026a751b8a98520263aa0b54c14758778dcfad7f",
+        "stage": "flower",
+        "month": 5,
+        "queryUrl": "https://api.inaturalist.org/v1/observations?taxon_name=Caltha+palustris&quality_grade=research&photo_license=cc0%2Ccc-by&photos=true&captive=false&order_by=votes&per_page=32&place_id=29",
+        "queried": "2027-01-02"
       }
     ],
     "zea-mays": [

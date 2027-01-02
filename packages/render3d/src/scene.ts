@@ -1711,7 +1711,11 @@ export function buildYard(
     group.add(lod);
     woodyLods++;
   };
-  const sp = (id: string) => byId.get(id);
+  // Dormant corms have neither litter nor a contact shadow or pick target.
+  const sp = (id: string) => {
+    const s = byId.get(id);
+    return s?.id === 'virginia-springbeauty' && !seasonLook(s, season, month).leaf ? undefined : s;
+  };
   const H = (s: Species) => plantHeight(s, age);
   const patches: Patch[] = [];
   // Fallen straw carries through openings in established stands. Keep the
@@ -1740,7 +1744,13 @@ export function buildYard(
       habitFor(s.id) && !isWoody(s)
         ? Math.min(d.count, CARPET_MAX[q.name])
         : Math.min(d.count, q.maxPerItem);
-    let pts = samplePositions(d.polygon, s.size.spacing, limit, seed);
+    let pts = samplePositions(
+      d.polygon,
+      s.size.spacing,
+      limit,
+      seed,
+      s.id === 'virginia-springbeauty',
+    );
     // A half-cell inset can miss narrow borders and small islands entirely.
     if (pts.length < limit && habitFor(s.id) && !isWoody(s)) {
       const [x, y, X, Y] = bbox(d.polygon),
