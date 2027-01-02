@@ -44,6 +44,7 @@
 }
 .season-months button {
   width: clamp(28px, 5cqw, 44px);
+  padding-inline: 0;
 }
 .season-key,
 .season-names {
@@ -107,8 +108,7 @@
   display: none;
 }
 @container (max-width:730px) {
-  .season-months,
-  .season-key strong {
+  .season-months {
     display: none;
   }
   .season-strip select {

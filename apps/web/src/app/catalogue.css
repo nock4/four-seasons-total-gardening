@@ -399,9 +399,6 @@
   border: 1px solid var(--line);
   background: transparent;
 }
-.insp .checks-line {
-  border-radius: 2px;
-}
 .totals .qty {
   max-height: 300px;
   overflow: auto;
@@ -621,12 +618,6 @@
 }
 .insp .stat-cost {
   font-size: 16px;
-}
-.insp .checks-line {
-  background: var(--pink-soft);
-  color: var(--ink);
-  width: 100%;
-  padding: 8px;
 }
 .infocard.packet {
   padding-bottom: 0;

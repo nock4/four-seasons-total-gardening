@@ -84,18 +84,6 @@
 .insp-conds dd {
   margin: 0;
 }
-.checks-line {
-  align-self: flex-start;
-  min-height: 30px;
-  padding: 2px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  font-size: 0.86rem;
-}
-.checks-line:hover {
-  border-color: var(--moss);
-}
 .insp-garden .totals {
   padding: 0;
 }

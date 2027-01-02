@@ -122,11 +122,11 @@
   vector-effect: non-scaling-stroke;
   rx: 50%;
 }
-[data-step='1'] .season-strip .season-months button[aria-pressed='true']:not([aria-label='July']) {
+[data-step='1'] .season-strip .season-months button[aria-pressed='true']:not([title='July']) {
   background: var(--sage-soft);
   color: var(--ink);
 }
-[data-step='1'] .season-strip :is(select, [aria-label='July']),
+[data-step='1'] .season-strip :is(select, [title='July']),
 .editor:has([data-step='2']) :is(.checks-badge, .tabs button:nth-child(4)),
 .editor:has([data-step='3']) .viewtoggle button:last-child,
 .editor:has([data-step='4']) .ai-actions .primary,

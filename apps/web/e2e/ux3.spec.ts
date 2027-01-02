@@ -188,14 +188,15 @@ for (const vp of [
     }) => {
       const errors = watch(page);
       await openDemo(page);
-      // nothing selected: the Garden summary (today's Totals) with a checks line
+      // Nothing selected: the Garden summary, with checks only in the toolbar.
       await expect(page.getByRole('tab', { name: 'Garden' })).toHaveAttribute(
         'aria-selected',
         'true',
       );
       await expect(page.getByRole('tab')).toHaveText(['Garden', 'Plants', 'Ask AI']);
       await expect(page.getByTestId('insp-garden')).toContainText('plant cost');
-      await expect(page.locator('.checks-line')).toBeVisible();
+      await expect(page.locator('.checks-badge')).toBeVisible();
+      await expect(page.getByTestId('insp-garden')).not.toContainText('Things to check');
       if (big) await shot(page, 'ux3-1440x900-garden-view.png');
 
       // a drift: the plant card with its photo first, count and spacing fields

@@ -86,11 +86,11 @@ export function SeasonBar({
             <button
               key={name}
               title={name}
-              aria-label={name}
               aria-pressed={month === i + 1}
               onClick={() => choose(i + 1)}
             >
-              {name[0]}
+              <span aria-hidden="true">{name.slice(0, 3)}</span>
+              <span class="sr-only">{name}</span>
             </button>
           ))}
         </div>
@@ -107,7 +107,7 @@ export function SeasonBar({
                 {c.commonName}: {cropLabels[cropStage(c, month, 1)]}
               </span>
             ))}
-          <strong>{months[month - 1]}</strong>
+          <span class="sr-only">{months[month - 1]}</span>
           {(Object.keys(stateNames) as MonthState[]).map((state) => {
             const n = group(state).length;
             if (!n) return null;

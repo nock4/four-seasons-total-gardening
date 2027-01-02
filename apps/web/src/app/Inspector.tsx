@@ -41,7 +41,7 @@ import { Details, Totals } from './Panels';
 import { BloomStrip, FitBadge } from './Plants';
 import { GoesWellWith } from './Starters';
 import { startLibDrag, thumbUrl } from './libDrag';
-import { showInspector } from './Shell';
+
 import {
   allSpecies,
   allStyles,
@@ -50,7 +50,6 @@ import {
   setState,
   speciesById,
   toast,
-  countIssues,
   useStore,
 } from './store';
 
@@ -109,7 +108,6 @@ export function Inspector({ month }: { month: number }) {
 
 function GardenView({ month }: { month: number }) {
   const st = useStore();
-  const issues = countIssues(st);
   const { project, report } = st.session!;
   return (
     <section class="insp insp-garden" aria-label="Garden summary" data-testid="insp-garden">
@@ -123,10 +121,7 @@ function GardenView({ month }: { month: number }) {
           onto a bed.
         </p>
       )}
-      <button class="checks-line" onClick={() => showInspector('checks')}>
-        Things to check: {issues}
-        <span aria-hidden="true"> ›</span>
-      </button>
+
       <Totals month={month} showList={false} />
       <CareSection month={month} />
     </section>

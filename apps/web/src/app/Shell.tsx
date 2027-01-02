@@ -663,45 +663,44 @@ export function LayersPanel() {
               toggle={toggle}
             />
           ))}
-        {(!project.starter || key.length > 0) && (
-          <>
-            <h3 class="pane-sub">
-              <Label title="Plants in this garden" count={key.length} />
-            </h3>
-            {key.length ? (
-              <ul class="layer-plants" aria-label="Plants in this garden">
-                {key.map((e) => (
-                  <li key={e.id} class={hoverSid === e.id ? 'hl' : ''}>
-                    <button
-                      class="layer-row"
-                      onClick={() => selectSameSpecies(e.id)}
-                      onMouseEnter={() => planApi.setHover?.(idsOfSpecies(project, e.id))}
-                      onMouseLeave={() => planApi.setHover?.(null)}
-                      title={`${e.name}: select every one on the plan`}
-                    >
-                      <span
-                        class={`lswatch${e.layer === 'drift' ? ' sq' : ''}`}
-                        style={{ background: e.colour, borderColor: e.edge }}
-                      />
-                      <span class="ln" style={{ color: e.edge }}>
-                        {e.n}
-                      </span>
-                      <span class="lname">{e.name}</span>
-                      <span class="lcount" title="Plants to buy">
-                        {e.buy}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p class="muted small">
-                {beds
-                  ? 'No plants yet. Pick one in Plants, then draw a drift in a bed.'
-                  : 'No plants yet. Press B to draw a bed.'}
-              </p>
-            )}
-          </>
+
+        <h3 class="pane-sub">
+          <Label title="Plants in this garden" count={key.length} />
+        </h3>
+        {key.length ? (
+          <ul class="layer-plants" aria-label="Plants in this garden">
+            {key.map((e) => (
+              <li key={e.id} class={hoverSid === e.id ? 'hl' : ''}>
+                <button
+                  class="layer-row"
+                  onClick={() => selectSameSpecies(e.id)}
+                  onMouseEnter={() => planApi.setHover?.(idsOfSpecies(project, e.id))}
+                  onMouseLeave={() => planApi.setHover?.(null)}
+                  title={`${e.name}: select every one on the plan`}
+                >
+                  <span
+                    class={`lswatch${e.layer === 'drift' ? ' sq' : ''}`}
+                    style={{ background: e.colour, borderColor: e.edge }}
+                  />
+                  <span class="ln" style={{ color: e.edge }}>
+                    {e.n}
+                  </span>
+                  <span class="lname">{e.name}</span>
+                  <span class="lcount" title="Plants to buy">
+                    {e.buy}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted small">
+            {project.starter
+              ? 'Nothing planted yet.'
+              : beds
+                ? 'No plants yet. Pick one in Plants, then draw a drift in a bed.'
+                : 'No plants yet. Press B to draw a bed.'}
+          </p>
         )}
       </div>
       <Resizer side="l" />
