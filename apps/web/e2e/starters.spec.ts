@@ -182,7 +182,9 @@ test('hellstrip: low salt-aware plants, Things to check, 3D and the print sheet 
   await openStarter(page, 'salt-tolerant-hellstrip');
   const s = await snap(page);
   expect(s.issues.some((m) => /Salt tolerance not checked yet/.test(m))).toBe(true);
-  expect(s.issues.some((m) => /only \d+ Michigan natives/.test(m))).toBe(true);
+  expect(
+    s.issues.some((m) => /only 1 Michigan native has a medium or high salt rating/.test(m)),
+  ).toBe(true);
   await expect(page.getByTestId('starter-summary').first()).toContainText(
     'salt tolerance not checked yet',
   );
