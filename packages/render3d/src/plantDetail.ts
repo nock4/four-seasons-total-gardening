@@ -2,7 +2,7 @@ import * as T from 'three';
 import type { PickInfo } from './scene';
 
 /** Project the actual vertex colours onto two elevations and a plan view. */
-export function cutout(model: T.Mesh) {
+export function cutout(model: T.Mesh, separateHeads = false) {
   if (typeof document === 'undefined') return model.clone();
   const g = model.geometry,
     p = g.getAttribute('position'),
@@ -14,9 +14,16 @@ export function cutout(model: T.Mesh) {
   const scale = fountain ? 2 : 1;
   canvas.width = 768 * scale;
   canvas.height = 256 * scale;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return model.clone();
-  ctx.scale(scale, scale);
+  const foliage = canvas.getContext('2d');
+  if (!foliage) return model.clone();
+  foliage.scale(scale, scale);
+  const heads =
+    fountain && separateHeads ? document.createElement('canvas').getContext('2d') : null;
+  if (heads) {
+    heads.canvas.width = 2 * canvas.height;
+    heads.canvas.height = canvas.height;
+    heads.scale(scale, scale);
+  }
   const planes: number[] = [],
     uv: number[] = [];
   const color = new T.Color();
@@ -32,17 +39,23 @@ export function cutout(model: T.Mesh) {
     const order = Array.from({ length: p.count / 3 }, (_, k) => k * 3).sort(
       (a, b) => p.getComponent(a, z) - p.getComponent(b, z),
     );
-    ctx.save();
-    ctx.translate(i * 256, 0);
-    ctx.beginPath();
-    ctx.rect(0, 0, 256, 256);
-    ctx.clip();
-    ctx.lineWidth = !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
-    if (fountain) ctx.lineWidth = 0.065;
+    for (const ctx of [foliage, heads]) {
+      if (!ctx) continue;
+      ctx.save();
+      ctx.translate(i * 256, 0);
+      ctx.beginPath();
+      ctx.rect(0, 0, 256, 256);
+      ctx.clip();
+      ctx.lineWidth =
+        !Array.isArray(model.material) && model.material.name === 'grass' ? 0.48 : 1.05;
+      if (fountain) ctx.lineWidth = 0.065;
+    }
     for (const k of order) {
+      let ctx = foliage;
       if (fountain) {
         const leaf = g.getAttribute('thin').getX(k);
         if (i === 2 && !leaf) continue;
+        if (!leaf && heads) ctx = heads;
         ctx.globalAlpha = leaf ? 1 : 0.37;
         // Give the branching tips more coverage in small mip levels, not
         // the entire culm or the empty air between neighbouring panicles.
@@ -59,14 +72,15 @@ export function cutout(model: T.Mesh) {
       ctx.fill();
       ctx.stroke();
     }
-    ctx.restore();
+    foliage.restore();
+    heads?.restore();
     // Drape the leaf-only overhead view down to the tips. Unlike a flat
     // shelf this also fills between the upright fans across a bed.
     if (fountain && i === 2) {
       for (const k of [0, 1, 4, 1, 3, 4, 3, 2, 4, 2, 0, 4]) {
         const u = k === 4 ? 0.5 : k % 2,
           v = k === 4 ? 0.5 : k >> 1;
-        planes.push((u - 0.5) * dx * 1.16, dx * (k === 4 ? 0.39 : 0.035), (v - 0.5) * dy * 1.16);
+        planes.push((u - 0.5) * dx * 1.36, dx * (k === 4 ? 0.36 : 0.085), (v - 0.5) * dy * 1.36);
         uv.push((i + u) / 3, v);
       }
       continue;
@@ -154,6 +168,39 @@ export function cutout(model: T.Mesh) {
     if(planCard>.5) discard;`,
       );
   };
+  if (heads) {
+    // Two crossed elevations share the foliage transforms. Filter coverage,
+    // not RGB against transparent black, and never occlude the next plume.
+    const coverage = new T.CanvasTexture(heads.canvas);
+    coverage.userData.meadow = true;
+    const veil = new T.MeshBasicMaterial({
+      map: coverage,
+      color: 0xdec2b8,
+      transparent: true,
+      depthWrite: false,
+      side: T.DoubleSide,
+    });
+    veil.forceSinglePass = true;
+    veil.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+        float farSeed = smoothstep(5., 18., gl_FragCoord.z / gl_FragCoord.w);
+        float cover = texture2D(map, vMapUv, 1.55 * farSeed).a;
+        diffuseColor.a *= min(0.84, cover * mix(1.12, 1.65, farSeed));`,
+      );
+    };
+    const tips = new T.BufferGeometry();
+    tips.setAttribute('position', new T.Float32BufferAttribute(planes.slice(0, 36), 3));
+    tips.setAttribute(
+      'uv',
+      new T.Float32BufferAttribute(
+        uv.slice(0, 24).map((v, i) => (i % 2 ? v : v * 1.5)),
+        2,
+      ),
+    );
+    mesh.add(new T.Mesh(tips, veil));
+  }
   return mesh;
 }
 
