@@ -11,6 +11,7 @@ import {
   difference,
 } from './geom';
 import { roundHalfEven, type Rng } from './rng';
+import { K } from './constants';
 import type { EngineContext } from './traits';
 
 // Opposite shores sampled at the same stations. Keep the banks editable as ordinary beds.
@@ -237,7 +238,9 @@ export function plantIsland(
             ['wild-bergamot', 'new-england-aster', 'showy-goldenrod'].includes(id),
           )
         : undefined) ?? choices[0];
-    if (!speciesId || !buffer(shapeOf(cell), -0.4).length) return [];
+    // Reject the whole tiling before emitting it. A cell can fit six plugs by
+    // area yet have no legal drift core; let the caller weave the bed instead.
+    if (!speciesId || area(buffer(shapeOf(cell), -K.HALF_MIN_WIDTH)) <= 0) return [];
     used.add(speciesId);
     const id = pre + (matrix ? 'float' : 'tile') + i;
     // Reserve one fifth of this cell for a second species. Explicit points keep

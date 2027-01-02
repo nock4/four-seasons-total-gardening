@@ -1,5 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-import { compute, contextFromPack, executeAll } from '@fstg/engine';
+import {
+  area,
+  buffer,
+  compute,
+  contextFromPack,
+  executeAll,
+  fitsHere,
+  fitIssues,
+  K,
+  shapeOf,
+} from '@fstg/engine';
 import { objects, rules, species, styles } from '@fstg/region-us-mi-se';
 import {
   DEFAULT_ANSWERS,
@@ -31,6 +41,44 @@ const YARDS: Record<string, WizardAnswers> = {
 };
 
 describe('wizard', () => {
+  it('keeps well-drained clay distinct from slow-draining clay', () => {
+    const spot = { texture: 'clay', sunHours: 8, moisture: 'medium', drainage: 'well' };
+    for (const id of [
+      'foxglove-beardtongue',
+      'wild-columbine',
+      'butterfly-milkweed',
+      'little-bluestem',
+    ]) {
+      const plant = ctx.species[id]!;
+      expect(plant.textures).toContain('clay');
+      expect(fitsHere(plant, spot)).toBe(true);
+      const slow = { ...spot, drainage: 'poor' };
+      expect(fitsHere(plant, slow)).toBe(false);
+      expect(fitIssues(plant, slow, id, 'd').map((i) => i.code)).toContain('W_SOIL');
+    }
+    expect(
+      fitsHere(ctx.species['foxglove-beardtongue']!, {
+        ...spot,
+        texture: 'loam',
+        drainage: 'moderate',
+      }),
+    ).toBe(true);
+  });
+
+  it('weaves a planted fallback when sunny clay island tiles lack a full-width core', () => {
+    const answers = YARDS['sunny clay']!;
+    const site = wizardSite(answers, ctx);
+    // Exercise the larger palette, including the well-drained clay specialists.
+    site.site.defaults.drainage = 'well';
+    const r = executeAll(site, wizardPlanting(site, answers, 'naturalistic-matrix'), ctx);
+    expect(r.ok, r.error).toBe(true);
+    const right = r.project.planting.drifts.filter((d) => d.id.startsWith('front-right.'));
+    expect(right.length).toBeGreaterThan(0);
+    for (const d of right)
+      expect(area(buffer(shapeOf(d.polygon), -K.HALF_MIN_WIDTH))).toBeGreaterThan(0);
+    expect(r.report.totals!.quantities['golden-alexanders']).toBeGreaterThan(0);
+  });
+
   for (const [yard, a] of Object.entries(YARDS))
     for (const st of styles)
       it(`${yard} + ${st.id}: generated plan has 0 engine errors`, () => {

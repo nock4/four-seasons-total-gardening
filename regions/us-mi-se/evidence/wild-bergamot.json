@@ -19,7 +19,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "15361f307ef337050e6c9dc89597032d517ff33b8862bbd1dd50e89ccacb471b",
-      "quotedValue": { "min": 6, "max": 8 },
+      "quotedValue": {
+        "min": 6,
+        "max": 8
+      },
       "normalizedValue": [6, 8],
       "unit": "pH",
       "scope": "US national species profile; tolerance range, not optimum",
@@ -101,14 +104,22 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.usda.gov/policies-and-links",
       "contentSha256": "15361f307ef337050e6c9dc89597032d517ff33b8862bbd1dd50e89ccacb471b",
-      "quotedValue": { "coarse": "No", "medium": "Yes", "fine": "Yes" },
+      "quotedValue": {
+        "coarse": "No",
+        "medium": "Yes",
+        "fine": "Yes"
+      },
       "normalizedValue": ["medium", "fine"],
       "unit": null,
       "scope": "US national species profile; texture CLASSES, kept separate from named textures",
       "method": "deterministic read of three Yes/No cells",
       "packValue": null,
       "packProvenance": "unknown",
-      "related": { "field": "soil.textures", "value": ["sand", "loam"], "provenance": "estimate" },
+      "related": {
+        "field": "soil.textures",
+        "value": ["sand", "loam"],
+        "provenance": "estimate"
+      },
       "verifier": {
         "extractorA": "usda-json@1",
         "extractorB": "usda-regex@1",
@@ -158,7 +169,12 @@
         "valueA": "none",
         "valueB": "none"
       },
-      "conflicts": [{ "kind": "opposing-category", "detail": "drought tolerance high vs None" }],
+      "conflicts": [
+        {
+          "kind": "opposing-category",
+          "detail": "drought tolerance high vs None"
+        }
+      ],
       "holdReasons": ["opposing-category: drought tolerance high vs None"],
       "state": "held",
       "confidence": null,
@@ -178,7 +194,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FACU", "NCNE": "FACU" },
+      "quotedValue": {
+        "MW": "FACU",
+        "NCNE": "FACU"
+      },
       "normalizedValue": "FACU",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -190,8 +209,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FACU", "NCNE": "FACU" },
-        "valueB": { "MW": "FACU", "NCNE": "FACU" }
+        "valueA": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        },
+        "valueB": {
+          "MW": "FACU",
+          "NCNE": "FACU"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -202,6 +227,53 @@
         "at": "2026-12-16T22:21:46.415Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "16f29334b8d3608f",
+      "taxon": "Monarda fistulosa",
+      "conceptId": "wcvp:129185",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/",
+      "recordId": "wild-bergamot.soil.textures",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "b03cd8290cc07dba99a27aad5b69378eb997e042e6280cd6dc8fc92aac2f1369",
+      "quotedValue": "Also tolerates clay. Check drainage separately.",
+      "normalizedValue": ["sand", "loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["sand", "loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["sand", "loam", "clay"],
+        "valueB": ["sand", "loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

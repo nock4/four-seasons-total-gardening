@@ -267,6 +267,53 @@
         "note": "Applied to species.json soil.textures",
         "auto": true
       }
+    },
+    {
+      "claimId": "62651b1e5b386069",
+      "taxon": "Symphyotrichum cordifolium",
+      "conceptId": "wcvp:3103191",
+      "field": "light.levels",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
+      "recordId": "heart-leaved-aster.light.levels",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "5cb9144d23a29a5c51f8180fe846c3a3fcd476f19f2c3218ef609083fd888110",
+      "quotedValue": "Also tolerates full sun. Avoid poorly drained clay.",
+      "normalizedValue": ["part", "shade", "full"],
+      "unit": null,
+      "scope": "light.levels",
+      "method": "Project summary of the cited record.",
+      "packValue": ["part", "shade"],
+      "packProvenance": "fstg-kit",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["part", "shade", "full"],
+        "valueB": ["part", "shade", "full"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/symphyotrichum-cordifolium/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json light.levels",
+        "auto": true
+      }
     }
   ],
   "history": [
