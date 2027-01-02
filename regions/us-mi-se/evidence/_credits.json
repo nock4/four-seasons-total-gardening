@@ -208,6 +208,18 @@
       "accessed": ["2027-01-01"],
       "claims": 33,
       "changes": "Project summaries, unit conversions and size estimates. See individual field citations."
+    },
+    {
+      "id": "fstg-salt-review-2027-01",
+      "title": "FSTG salt review",
+      "credit": "FSTG salt review (2027-01-02), individual references in evidence.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "url": "https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence",
+      "releases": ["2027-01-02"],
+      "accessed": ["2027-01-02"],
+      "claims": 34,
+      "changes": "Project summaries of species ratings. See field citations and exposure limits."
     }
   ]
 }

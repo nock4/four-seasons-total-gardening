@@ -1,6 +1,7 @@
 /** New-garden wizard: site basics -> 6 plain questions -> pick a style -> generated plan. */
 import { useState } from 'preact/hooks';
 import { selectTool } from './actions';
+import { plantedIds } from '../core/starters';
 import type { Style } from '@fstg/schemas';
 import { nextGardenName } from '../core/storage';
 import { saveProject } from '../core/storage';
@@ -95,7 +96,7 @@ export function Wizard() {
       ? run(wizardStarterPlanting(site, a, starter.id), `Plant from ${starter.name}`)
       : run(wizardPlanting(site, a, chosen), `Plant in ${style.name}`);
     setState({ mode: 'plant', panel: 'totals' });
-    if (ok)
+    if (ok && (!starter || plantedIds(getState().session!.project).length))
       toast(`Planted your beds: ${name}. Tap anything to change it; Undo takes the planting away.`);
   };
 
@@ -475,9 +476,10 @@ export function RestyleDialog() {
       ) {
         close();
         setState({ fitRev: getState().fitRev + 1, fitTo: 'auto' });
-        toast(
-          `Planted ${beds.length} bed${beds.length === 1 ? '' : 's'} from ${sp.name}, fitted to each bed.`,
-        );
+        if (plantedIds(getState().session!.project).length)
+          toast(
+            `Planted ${beds.length} bed${beds.length === 1 ? '' : 's'} from ${sp.name}, fitted to each bed.`,
+          );
       }
       return;
     }

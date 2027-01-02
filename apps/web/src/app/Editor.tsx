@@ -12,6 +12,7 @@ import { loadBackdropImage, pruneBackdropImages } from '../core/storage';
 import { AerialDialog, migrateUnderlay } from './Backdrop';
 import { parseLen, toDisplay } from '../core/units';
 import { LIGHT_DEFAULT_HOURS, LIGHT_LABEL } from '../core/plants';
+import { EmptyStarter } from './Starters';
 import { TryStyle } from './TryStyle';
 import { PlanCanvas } from './PlanCanvas';
 import { SeasonBar } from './Seasons';
@@ -1078,6 +1079,22 @@ function EmptyHint() {
   // a photo under a fresh lot: the next step is tracing over it
   const tracing = fresh && !!p.site.backdrop && !p.site.backdrop.google && !p.site.backdrop.hidden;
   const relevant = fresh || ((desk || st.mode === 'plant') && !pl.drifts.length);
+  if (empty && p.starter) {
+    if (
+      (desk ? st.shell.rOpen : st.sheetOpen) ||
+      st.tool !== 'select' ||
+      st.aiPreview ||
+      st.draft.length ||
+      st.measure ||
+      st.backdropMode
+    )
+      return null;
+    return (
+      <div class="plan-empty" role="note">
+        <EmptyStarter p={p} report={st.session!.report} interactive />
+      </div>
+    );
+  }
   if (!empty || !relevant || st.tool !== 'select' || st.aiPreview || st.draft.length) return null;
   if (st.backdropMode) return null; // the photo tools have their own instruction bar
   if (st.measure) return null;

@@ -27,7 +27,7 @@ import { area, bbox, contains, isSimple, shapeOf } from './geom';
 import { validate, conditionsAt, fitIssues } from './check';
 import { createRng, hashString, roundHalfEven } from './rng';
 import { withUserPlants, type EngineContext } from './traits';
-import { planStyle, starterOptions, styleFromStarter } from './style';
+import { planStyle, starterFits, starterOptions, styleFromStarter } from './style';
 import { balanceStarter } from './starterBalance';
 
 export interface CommandResult {
@@ -555,9 +555,20 @@ function applyOne(
         // one bed at a time, so a later bed (a rain garden's edge) plants around an
         // earlier one (its basin)
         const style = styleFromStarter(st);
+        const skipped = new Set<string>();
         let added = 0;
         const notes: string[] = [];
         for (const b of p.site.defaults.noCare ? beds.slice(0, 1) : beds) {
+          // Don't replace a strip with a monoculture when the salt screen leaves no mix.
+          if (
+            st.salt &&
+            !p.site.defaults.noCare &&
+            starterFits(p, ctx, st, b, cmd.maxHeight).length < 2
+          ) {
+            skipped.add(b);
+            notes.push('The strip needs at least two suitable species. No planting was added.');
+            continue;
+          }
           const plan = planStyle(
             p,
             ctx,
@@ -576,7 +587,11 @@ function applyOne(
           added += plan.cmds.filter((c) => c.type !== 'removeItem').length;
           notes.push(...plan.notes);
         }
-        const changes = balanceStarter(p, ctx, beds);
+        const changes = balanceStarter(
+          p,
+          ctx,
+          beds.filter((id) => !skipped.has(id)),
+        );
         if (changes.length) {
           const balanced = executeAll(p, changes, ctx);
           if (!balanced.ok) return fail(project, ctx, `starter balance failed: ${balanced.error}`);

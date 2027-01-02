@@ -513,7 +513,16 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
         const bed = p.planting.beds.find((b) => b.id === bedId);
         if (!bed) continue;
         const fits = starterFits(p, ctx, st, bedId, cap);
-        if (fits.length < STARTER_MIN_KINDS)
+        const rated = fits.filter(
+          (id) => ctx.species[id]?.salt === 'medium' || ctx.species[id]?.salt === 'high',
+        );
+        if (st.salt && rated.length < STARTER_MIN_KINDS)
+          W(
+            'W_STARTER_FEW',
+            `${st.name}: ${rated.length === 0 ? 'No matching native has a medium or high salt rating.' : `Of the matches, only ${rated.length} Michigan native${rated.length === 1 ? '' : 's'} have a medium or high salt rating.`} ${fits.length < 2 ? 'The strip needs at least two choices, even counting plants with unknown salt tolerance.' : 'Check unknown ratings before planting.'}`,
+            bedId,
+          );
+        else if (fits.length < STARTER_MIN_KINDS)
           W(
             'W_STARTER_FEW',
             `${st.name}: only ${fits.length} Michigan native${fits.length === 1 ? '' : 's'} in the plant list suit ${bed.label ?? 'this bed'} (light, water and soil${cap !== undefined ? `, under ${f2(cap)} m` : ''}${st.salt ? ', low salt tolerance excluded' : ''}${st.avoidToxic ? ', not flagged toxic' : ''}). Check any unverified traits before planting.`,

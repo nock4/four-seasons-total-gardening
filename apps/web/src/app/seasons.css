@@ -52,6 +52,7 @@
   line-height: 18px;
 }
 .season-key {
+  min-height: 26px; /* reserve one line even before the first plant */
   padding: 4px 0;
   font-variant-numeric: tabular-nums;
   color: var(--ink-2);
