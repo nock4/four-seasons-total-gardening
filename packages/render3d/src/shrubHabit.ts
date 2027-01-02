@@ -23,22 +23,16 @@ const forms = {
   'arrowwood-viburnum': profile(14, 0.44, 0.04, 0.3, 0.18, 0.067, '#71655c'),
   'black-raspberry': profile(8, 0.18, 0.63, 0.93, 0.14, 0.026, '#957689'),
   buttonbush: profile(8, 0.13, 0.19, 0.45, 0.26, 0, '#715644'),
-  'black-chokeberry': profile(11, 0.39, 0.14, 0.51, 0.19, 0.039, '#68453a'),
   'american-highbush-cranberry': profile(9, 0.16, 0.22, 0.52, 0.26, 0.081, '#775e50'),
-  'northern-bush-honeysuckle': profile(13, 0.48, 0.24, 0.54, 0.16, 0.026, '#975537'),
   'american-elderberry': profile(7, 0.29, 0.32, 0.57, 0.29, 0.126, '#857865'),
   'gray-dogwood': profile(16, 0.51, 0.13, 0.34, 0.21, 0.064, '#797572'),
-  'american-hazelnut': profile(15, 0.43, 0.09, 0.47, 0.23, 0.013, '#77543a'),
-  'creeping-juniper': profile(16, 0.06, 0.04, 0.71, 0.24, 0, '#695248'),
   nannyberry: profile(5, 0.08, 0.14, 0.32, 0.32, 0.077, '#5a5047'),
   ninebark: profile(11, 0.075, 0.44, 0.68, 0.2, 0.064, '#895137'),
-  'new-jersey-tea': profile(15, 0.19, 0.18, 0.55, 0.19, 0.044, '#836146'),
   'american-plum': profile(6, 0.27, 0.15, 0.43, 0.32, 0.044, '#4f4039'),
   'red-osier-dogwood': profile(15, 0.32, 0.09, 0.37, 0.18, 0.071, '#bd302a'),
   'smooth-wild-rose': profile(7, 0.22, 0.48, 0.72, 0.21, 0.035, '#a04e40'),
   'fragrant-sumac': profile(10, 0.33, 0.31, 0.66, 0.28, 0.033, '#78513b'),
   winterberry: profile(12, 0.21, 0.1, 0.41, 0.19, 0.014, '#634234'),
-  'american-witch-hazel': profile(4, 0.05, 0.19, 0.51, 0.36, 0.04, '#655344'),
   'lowbush-blueberry': profile(17, 0.67, 0.08, 0.41, 0.17, 0.012, '#9b5242'),
   kinnikinnick: profile(12, 0.07, 0.08, 0.64, 0.21, 0.009, '#934933'),
 };
@@ -58,11 +52,9 @@ export function shrubHabit(
   const id = s.id;
   if (!Object.hasOwn(forms, id)) return null;
   const f = forms[id as keyof typeof forms],
-    mat = id === 'kinnikinnick' || id === 'creeping-juniper',
-    juniper = id === 'creeping-juniper';
+    mat = id === 'kinnikinnick';
   const globe = id === 'buttonbush',
     holly = id === 'winterberry',
-    hazel = id === 'american-hazelnut',
     nine = id === 'ninebark';
   const state = monthLook(s, month),
     flower = age === 'year1' ? null : state.flower,
@@ -114,25 +106,17 @@ export function shrubHabit(
     if (!state.leaf) return;
     const n = far ? 6 : 10;
     for (let j = 0; j < n; j++) {
-      const angle = a + (juniper ? noise(-0.9, 0.9) : j * 2.4),
+      const angle = a + j * 2.4,
         r = w * scale * noise(0.051, 0.133) * (far ? 1.14 : 1),
         rise = h * scale * noise(-0.07, 0.117);
       const mid = offset(p, angle, r * 0.53, rise * 0.65),
         tip = offset(p, angle, r, rise),
-        width = r * (juniper ? 0.18 : 0.41);
+        width = r * 0.41;
       const color = leaf.clone().multiplyScalar(noise(0.63, 1.32));
       // Show mixed stages of fall colour on exposed sprays, rather than
       // turning every leaflet the same shade on the first day of October.
-      if (
-        month === 10 &&
-        j % 3 === 0 &&
-        (id.includes('dogwood') ||
-          id === 'black-chokeberry' ||
-          id === 'smooth-wild-rose' ||
-          id === 'northern-bush-honeysuckle')
-      )
+      if (month === 10 && j % 3 === 0 && (id.includes('dogwood') || id === 'smooth-wild-rose'))
         color.lerp(new T.Color('#df9836'), 0.72);
-      if (juniper && j % 3 === 0) color.lerp(new T.Color('#778485'), 0.81);
       for (const sign of [-1, 1])
         tri(p, offset(mid, angle + sign * 1.57, width, h * 0.024 * scale), tip, color);
     }
@@ -149,37 +133,24 @@ export function shrubHabit(
       w * 0.067,
       flower ? f.head * (pale ? 1.27 : 1) : id === 'american-plum' ? 0.029 : 0.021,
     );
-    if (hazel && flower) {
-      for (let j = 0; j < 2; j++)
-        stem(
-          p,
-          offset(p, a + j * 3, 0.019, -noise(0.068, 0.102)),
-          r,
-          j ? color : new T.Color('#c1b478'),
-        );
-      return;
-    }
     const flat =
       id === 'american-elderberry' ||
       id === 'red-osier-dogwood' ||
       id.includes('viburnum') ||
       id === 'nannyberry';
-    const ribbon = id === 'american-witch-hazel',
-      tube = id === 'northern-bush-honeysuckle',
-      puff = id === 'new-jersey-tea';
     const head = offset(p, a, r * 0.64, flower ? r * (pale ? 1.98 : 0.92) : -r * 1.2);
     stem(p, head, r * 0.092, id === 'gray-dogwood' && fruit ? new T.Color('#bd382b') : bark);
     const n = far ? 6 : 10;
     for (let j = 0; j < n; j++) {
       const angle = (j * 2 * Math.PI) / n,
         reach = r * noise(0.76, 1.17),
-        height = r * (tube ? 1.2 : flat ? 0.32 : puff ? 1 : 0.68);
+        height = r * (flat ? 0.32 : 0.68);
       const edge = offset(head, angle, reach, noise(-0.18, 0.18) * r),
-        next = offset(head, angle + (ribbon ? 0.18 : tube ? 0.38 : 6.29 / n), reach, 0);
+        next = offset(head, angle + 6.29 / n, reach, 0);
       const petal = pale && j !== 0 ? new T.Color('#fffdf5').multiplyScalar(1.85) : color;
       tri(edge, next, offset(head, a, 0, height), petal);
-      if (!ribbon && !tube)
-        tri(next, edge, offset(head, a, 0, -height * 0.87), petal.clone().multiplyScalar(0.8));
+
+      tri(next, edge, offset(head, a, 0, -height * 0.87), petal.clone().multiplyScalar(0.8));
       if (flower && id === 'american-highbush-cranberry' && j % 2 === 0)
         tri(edge, next, offset(head, angle + 0.36, r * 1.48, r * 0.23), color);
     }

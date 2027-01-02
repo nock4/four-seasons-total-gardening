@@ -5,7 +5,17 @@ import { growth } from '../src/look';
 import { Color, Vector3 } from 'three';
 
 const shrubs = species.filter(
-  (s) => s.nativity.regionNative && ['shrub', 'berry'].includes(s.form.kind),
+  (s) =>
+    ![
+      'black-chokeberry',
+      'northern-bush-honeysuckle',
+      'american-hazelnut',
+      'creeping-juniper',
+      'new-jersey-tea',
+      'american-witch-hazel',
+    ].includes(s.id) &&
+    s.nativity.regionNative &&
+    ['shrub', 'berry'].includes(s.form.kind),
 );
 function render(
   id: string,
