@@ -41,6 +41,30 @@ it('reserves columbine flowers for later years and lowers spent geranium and phl
 });
 const by = (id: string) => species.find((s) => s.id === id)!;
 
+it('fills a planting interval with established ginger but not a new plug', () => {
+  const s = by('wild-ginger');
+  for (const m of [5, 6, 7, 8, 9, 10]) {
+    const scale = seasonLook(s, m === 5 ? 'spring' : m < 9 ? 'summer' : 'fall', m).height;
+    const mesh = specimen(s, m, s.size.height * scale, s.size.spread)!;
+    const size = mesh.geometry.boundingBox!.getSize(new T.Vector3());
+    expect(size.x).toBeCloseTo(s.size.spacing, 3);
+    expect(size.y).toBeGreaterThanOrEqual(0.15);
+    expect(size.y).toBeLessThanOrEqual(0.2);
+  }
+  const plug = specimen(s, 7, 0.1, 0.08, false, 0.3, undefined, 'year1')!;
+  expect(plug.geometry.boundingBox!.getSize(new T.Vector3()).x).toBeCloseTo(0.08, 3);
+});
+
+it('carries the summer geranium mound on raised petioles', () => {
+  const s = by('wild-geranium');
+  const mesh = specimen(s, 7, s.size.height, s.size.spread)!;
+  const p = mesh.geometry.getAttribute('position');
+  let raised = 0;
+  for (let i = 0; i < p.count; i++) if (p.getY(i) > 0.23) raised++;
+  expect(raised / p.count).toBeGreaterThan(0.6);
+  expect(mesh.geometry.boundingBox!.getSize(new T.Vector3()).x).toBeCloseTo(s.size.spread, 3);
+});
+
 function display(id: string, month: number, age: 'year1' | 'mature' = 'mature') {
   const root = new T.Group();
   const bark = new T.Mesh(new T.BoxGeometry(0.4, 0.3, 0.3).translate(0, 0.76, 0));
