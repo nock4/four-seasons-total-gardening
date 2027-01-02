@@ -206,6 +206,56 @@ describe('applyStarter', () => {
 });
 
 describe('salt-tolerant hellstrip and the salted-road toggle', () => {
+  it('limits the clay wizard to the street, flags every unknown even without the toggle and undoes exactly', () => {
+    const s = st('salt-tolerant-hellstrip');
+    const a = { ...DEFAULT_ANSWERS, sun: 'full' as const, soil: 'clay' as const, roadSalt: false };
+    const site = wizardSite(a, ctx);
+    expect(wizardStarterPlanting(site, { ...a, where: 'back' }, s.id)).toEqual([]);
+    const r = executeAll(site, wizardStarterPlanting(site, a, s.id), ctx);
+    expect(r.ok).toBe(true);
+    expect(r.project.planting.beds.map((b) => b.id)).toEqual(['street']);
+    expect(r.project.starter?.beds).toEqual(['street']);
+    const rows = starterRows(r.project, s, r.report.totals!, byId);
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(rows.map((x) => x.reason)).size).toBe(rows.length);
+    for (const row of rows) {
+      expect(ctx.species[row.id]!.salt).not.toBe('low');
+      if (ctx.species[row.id]!.salt === null) {
+        expect(row.salt).toBe('salt tolerance not checked yet');
+        expect(r.report.issues.find((x) => x.code === 'I_SALT_UNKNOWN')?.message).toContain(
+          row.name,
+        );
+      }
+    }
+    expect(executeAll(r.project, r.inverse, ctx).project).toEqual(site);
+  });
+
+  it('keeps every species at or below half on the eight sample and sunny clay plans', () => {
+    const a = { ...DEFAULT_ANSWERS, sun: 'full' as const, soil: 'clay' as const };
+    const site = wizardSite(a, ctx);
+    for (const s of starters) {
+      const r = executeAll(site, wizardStarterPlanting(site, a, s.id), ctx);
+      expect(r.ok).toBe(true);
+      for (const report of [r.report, validate(plantedStarter(s, ctx), ctx)]) {
+        const counts = Object.values(report.totals!.quantities);
+        expect(counts.length).toBeGreaterThan(1);
+        expect(2 * Math.max(...counts), s.id).toBeLessThanOrEqual(
+          counts.reduce((a, b) => a + b, 0),
+        );
+      }
+    }
+  }, 30000);
+
+  it('reports flowering months per plant and does not infer seed heads from dormancy', () => {
+    const h = seasonHighlights(['wild-geranium', 'wild-strawberry', 'orange-coneflower'], byId);
+    expect(h.summer).toContain('Wild geranium (June)');
+    expect(h.summer).toContain('Orange coneflower (July, August)');
+    expect(h.winter).not.toContain('Wild strawberry');
+    const interest = species.find((x) => x.appearance.winterInterest)!;
+    expect(seasonHighlights([interest.id], byId).winter).toContain(
+      interest.appearance.winterInterest,
+    );
+  });
   it('hellstrip: low, not toxic, no plant known to dislike salt, unknowns labelled', () => {
     const s = st('salt-tolerant-hellstrip');
     const p = plantedStarter(s, ctx);

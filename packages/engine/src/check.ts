@@ -479,10 +479,19 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
   if (c.drifts.length)
     I('I_SWEEPS', 'For a continuous sweep of colour, let neighbouring plant patches touch.');
   // near a salted road: say which plants have low or unchecked salt tolerance
-  if (p.site.defaults.roadSalt) {
+  const saltBeds = p.starter && ctx.starters?.[p.starter.id]?.salt ? p.starter.beds : [];
+  if (p.site.defaults.roadSalt || saltBeds.length) {
+    const pl = p.planting;
+    const relevant = p.site.defaults.roadSalt
+      ? used
+      : new Set(
+          [...pl.drifts, ...pl.matrix, ...pl.scatter, ...pl.woody, ...pl.plants]
+            .filter((x) => saltBeds.some((b) => x.id.startsWith(`${b}.`)))
+            .map((x) => x.speciesId),
+        );
     const low: string[] = [];
     const unknown: string[] = [];
-    for (const id of [...used].sort()) {
+    for (const id of [...relevant].sort()) {
       const s = speciesOf(ctx, id);
       if (s.salt === 'low') low.push(s.commonName);
       else if (s.salt === null || s.salt === undefined) unknown.push(s.commonName);
@@ -507,7 +516,7 @@ export function validate(p: Project, packCtx: EngineContext): ValidationReport {
         if (fits.length < STARTER_MIN_KINDS)
           W(
             'W_STARTER_FEW',
-            `${st.name}: only ${fits.length} Michigan native${fits.length === 1 ? '' : 's'} in the plant list suit ${bed.label ?? 'this bed'} (light, water and soil${cap !== undefined ? `, under ${f2(cap)} m` : ''}${st.salt ? ', not known to dislike salt' : ''}${st.avoidToxic ? ', not flagged toxic' : ''}). The plan uses only those; more species are being added to the list.`,
+            `${st.name}: only ${fits.length} Michigan native${fits.length === 1 ? '' : 's'} in the plant list suit ${bed.label ?? 'this bed'} (light, water and soil${cap !== undefined ? `, under ${f2(cap)} m` : ''}${st.salt ? ', low salt tolerance excluded' : ''}${st.avoidToxic ? ', not flagged toxic' : ''}). Check any unverified traits before planting.`,
             bedId,
           );
         if (cap !== undefined) {

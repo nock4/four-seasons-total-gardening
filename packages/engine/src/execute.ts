@@ -28,6 +28,7 @@ import { validate, conditionsAt, fitIssues } from './check';
 import { createRng, hashString, roundHalfEven } from './rng';
 import { withUserPlants, type EngineContext } from './traits';
 import { planStyle, starterOptions, styleFromStarter } from './style';
+import { balanceStarter } from './starterBalance';
 
 export interface CommandResult {
   ok: boolean;
@@ -574,6 +575,16 @@ function applyOne(
           Object.assign(p, r.project);
           added += plan.cmds.filter((c) => c.type !== 'removeItem').length;
           notes.push(...plan.notes);
+        }
+        const changes = balanceStarter(p, ctx, beds);
+        if (changes.length) {
+          const balanced = executeAll(p, changes, ctx);
+          if (!balanced.ok) return fail(project, ctx, `starter balance failed: ${balanced.error}`);
+          gen = [...balanced.inverse, ...gen];
+          Object.assign(p, balanced.project);
+          added +=
+            changes.filter((c) => c.type === 'scatter').length -
+            changes.filter((c) => c.type === 'removeItem').length;
         }
         result = { added, notes };
       }
