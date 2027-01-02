@@ -41,7 +41,7 @@ export function WhereToBuy({ plant }: { plant?: { id: string; commonName: string
   return (
     <section class="buy" aria-labelledby="buy-title">
       <Heading id="buy-title" tabIndex={-1}>
-        Where to buy{plant && ` ${plant.commonName.toLowerCase()}`}
+        Where to buy{plant && ` ${plant.commonName}`}
       </Heading>
       <p>We don't sell plants and aren't paid by these nurseries. Check stock before you go.</p>
       <label class="no-print">

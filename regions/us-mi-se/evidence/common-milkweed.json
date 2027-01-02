@@ -1063,6 +1063,100 @@
         "note": "Applied to species.json bloom.colour",
         "auto": true
       }
+    },
+    {
+      "claimId": "5730b2cab497d925",
+      "taxon": "Asclepias syriaca",
+      "conceptId": "wcvp:501428",
+      "field": "size.spread",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+      "recordId": "common-milkweed.size.spread",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "2a600421f9ad1966b40db41f69c6adacf3a61698d240f9ec74e4d488571be845",
+      "quotedValue": "Estimated individual width: 1 ft, within the published range. Not colony size or spacing.",
+      "normalizedValue": 0.3048,
+      "unit": "m",
+      "scope": "size.spread",
+      "method": "Nearest endpoint of the individual width range, converted to metres. Spacing unchanged.",
+      "packValue": 0.731,
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.3048,
+        "valueB": 0.3048
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spread",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "eae7a02907dd6e38",
+      "taxon": "Asclepias syriaca",
+      "conceptId": "wcvp:501428",
+      "field": "size.spreadYr3",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+      "recordId": "common-milkweed.size.spreadYr3",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "c4aba4db0e088cf740759fe66b3c5e67c1487b4289c9326552e956215deab17b",
+      "quotedValue": "Year three estimate keeps the previous proportion of mature size.",
+      "normalizedValue": 0.2744,
+      "unit": "m",
+      "scope": "size.spreadYr3",
+      "method": "Year three estimate keeps the previous proportion of mature size.",
+      "packValue": 0.658,
+      "packProvenance": "sourced",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": 0.2744,
+        "valueB": 0.2744
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "medium",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json size.spreadYr3",
+        "auto": true
+      }
     }
   ],
   "history": [

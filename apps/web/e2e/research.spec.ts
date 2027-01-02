@@ -60,8 +60,14 @@ test('fresh research reply: preview, apply, suggest privately and undo', async (
   if (info.project.name === 'phone') {
     await expect(page.locator('.plate-toggle')).toBeHidden();
     const table = preview.locator('.ai-delta');
+    const actions = preview.locator('.ai-actions');
+    await expect(actions).toBeInViewport({ ratio: 0.99 });
     await table.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await expect(table).toBeInViewport({ ratio: 0.99 });
+    await expect(actions).toBeInViewport({ ratio: 0.99 });
+    expect(await table.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
+      (await actions.boundingBox())!.y,
+    );
     await shot('table');
     await apply.scrollIntoViewIfNeeded();
     await shot('actions');

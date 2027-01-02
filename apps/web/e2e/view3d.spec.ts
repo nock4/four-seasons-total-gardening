@@ -187,12 +187,12 @@ test('3D: toggle, orbit, walk, tap plant -> card, nudge + undo, season', async (
   const after = await hook<{ x: number; z: number }>(page, 'camera');
   expect(Math.hypot(after.x - before.x, after.z - before.z)).toBeGreaterThan(0.5);
 
-  // tap a swamp milkweed (or any milkweed) plant -> its card
+  // Tap a spring drift in the sunny clay palette and verify the exact card.
   const drifts = (await app(page)).project.planting.drifts;
-  const milk = drifts.find((d) => /milkweed/.test(d.speciesId))!;
-  expect(milk).toBeDefined();
-  const xs = milk.polygon.map((p) => p[0]);
-  const ys = milk.polygon.map((p) => p[1]);
+  const target = drifts.find((d) => d.speciesId === 'golden-alexanders')!;
+  expect(target).toBeDefined();
+  const xs = target.polygon.map((p) => p[0]);
+  const ys = target.polygon.map((p) => p[1]);
   const grid: Vec2[] = [];
   for (let i = 1; i < 6; i++)
     for (let j = 1; j < 6; j++)
@@ -200,24 +200,24 @@ test('3D: toggle, orbit, walk, tap plant -> card, nudge + undo, season', async (
         Math.min(...xs) + ((Math.max(...xs) - Math.min(...xs)) * i) / 6,
         Math.min(...ys) + ((Math.max(...ys) - Math.min(...ys)) * j) / 6,
       ]);
-  const at = await findPick(page, grid, (p) => p?.itemId === milk.id);
-  expect(at, 'a screen point on the milkweed drift').not.toBeNull();
+  const at = await findPick(page, grid, (p) => p?.itemId === target.id);
+  expect(at, 'a screen point on the Golden Alexanders drift').not.toBeNull();
   await tapAt(page, at!);
   const card = page.getByRole('dialog');
-  await expect(card.getByRole('heading', { level: 2 })).toContainText(/milkweed/i);
+  await expect(card.getByRole('heading', { level: 2 })).toContainText(/golden alexanders/i);
   await expect(card).toContainText('Lives');
-  await shot(page, '3d-info-card-milkweed');
+  await shot(page, '3d-info-card-golden-alexanders');
   await page.getByRole('button', { name: 'Close plant info' }).click();
-  expect((await app(page)).selected).toBe(milk.id);
+  expect((await app(page)).selected).toBe(target.id);
 
   // nudge east one step through the command layer; the plan data moves; undo puts it back
-  const x0 = (await app(page)).project.planting.drifts.find((d) => d.id === milk.id)!
+  const x0 = (await app(page)).project.planting.drifts.find((d) => d.id === target.id)!
     .polygon[0]![0];
   await page.getByRole('button', { name: /^Nudge east/ }).click();
   await expect
     .poll(
       async () =>
-        (await app(page)).project.planting.drifts.find((d) => d.id === milk.id)!.polygon[0]![0],
+        (await app(page)).project.planting.drifts.find((d) => d.id === target.id)!.polygon[0]![0],
     )
     .toBeCloseTo(x0 + 0.3048, 3);
   await shot(page, '3d-nudge');
@@ -225,7 +225,7 @@ test('3D: toggle, orbit, walk, tap plant -> card, nudge + undo, season', async (
   await expect
     .poll(
       async () =>
-        (await app(page)).project.planting.drifts.find((d) => d.id === milk.id)!.polygon[0]![0],
+        (await app(page)).project.planting.drifts.find((d) => d.id === target.id)!.polygon[0]![0],
     )
     .toBeCloseTo(x0, 5);
 
@@ -313,11 +313,12 @@ test('3D: toggle, orbit, walk, tap plant -> card, nudge + undo, season', async (
     // in Walk the pad is relative to the view: "away" moves it the way the camera looks
     await page.getByRole('button', { name: /^Move this/ }).click();
     const cam = await hook<{ yaw: number }>(page, 'camera');
-    const d0 = (await app(page)).project.planting.drifts.find((d) => d.id === milk.id)!.polygon[0]!;
+    const d0 = (await app(page)).project.planting.drifts.find((d) => d.id === target.id)!
+      .polygon[0]!;
     await page.getByRole('button', { name: /^Nudge away/ }).click();
     await expect
       .poll(async () => {
-        const d1 = (await app(page)).project.planting.drifts.find((d) => d.id === milk.id)!
+        const d1 = (await app(page)).project.planting.drifts.find((d) => d.id === target.id)!
           .polygon[0]!;
         const fwd = [-Math.sin(cam.yaw), -Math.cos(cam.yaw)];
         return (d1[0] - d0[0]) * fwd[0]! + (d1[1] - d0[1]) * fwd[1]!;

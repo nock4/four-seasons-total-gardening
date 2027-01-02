@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "c6e5ce9bfba171d950a7ed408cace948c08e94b4c2e707ecae25da2e07d143b2",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "FAC", "NCNE": "FAC" },
+      "quotedValue": {
+        "MW": "FAC",
+        "NCNE": "FAC"
+      },
       "normalizedValue": "FAC",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "FAC", "NCNE": "FAC" },
-        "valueB": { "MW": "FAC", "NCNE": "FAC" }
+        "valueA": {
+          "MW": "FAC",
+          "NCNE": "FAC"
+        },
+        "valueB": {
+          "MW": "FAC",
+          "NCNE": "FAC"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,53 @@
         "at": "2026-12-19T07:05:13.270Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "8863ff05d49a3ac1",
+      "taxon": "Zizia aurea",
+      "conceptId": "wcvp:2468800",
+      "field": "soil.textures",
+      "source": "fstg-plant-review-2027-01",
+      "sourceTitle": "FSTG plant review",
+      "release": "2027-01-01",
+      "url": "https://plants.ces.ncsu.edu/plants/zizia-aurea/",
+      "recordId": "golden-alexanders.soil.textures",
+      "accessed": "2027-01-01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "bac7d82673d44b009d5917c82984a41bacbf361f0d7405f6cfbee75c8a668b35",
+      "quotedValue": "Also tolerates clay. Check drainage separately.",
+      "normalizedValue": ["loam", "clay"],
+      "unit": null,
+      "scope": "soil.textures",
+      "method": "Project summary of the cited record.",
+      "packValue": ["loam"],
+      "packProvenance": "estimate",
+      "related": null,
+      "verifier": {
+        "extractorA": "Audit summary",
+        "extractorB": "Publication recheck",
+        "agree": true,
+        "valueA": ["loam", "clay"],
+        "valueB": ["loam", "clay"]
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://plants.ces.ncsu.edu/plants/zizia-aurea/",
+          "accessed": "2027-01-01"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T04:09:19.710Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.textures",
         "auto": true
       }
     }

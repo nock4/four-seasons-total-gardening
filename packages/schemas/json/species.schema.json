@@ -686,6 +686,9 @@
             ]
           }
         },
+        "clayNeedsGoodDrainage": {
+          "type": "boolean"
+        },
         "drainage": {
           "minItems": 1,
           "uniqueItems": true,

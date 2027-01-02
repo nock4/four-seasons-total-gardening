@@ -44,4 +44,24 @@ Info: `I_NOT_REGION_NATIVE`, `I_WIRE`, `I_WALL`, `I_SWEEPS`.
 
 `fixtures/golden/*.json` are four invented yards run through the kit. The engine must
 match per-species counts, unit totals and cost within 5%, bed/lawn area within 1%, the
-same error codes and the same geometric warning codes. All four currently match.
+same error codes and the same geometric warning codes.
+
+### January 2027 size review
+
+The fixtures keep the original kit counts plus the independently measured change in
+plantable area, not the engine's new totals. The [ninebark profile](https://plants.ces.ncsu.edu/plants/physocarpus-opulifolius/)
+lists a width of 4–6 ft. Using 6 instead of 8 ft reduces the excluded radius from
+0.97536 to 0.73152 m (40% of spread). Intersect each matrix with its lot, subtract
+hardscape, paths, drift polygons, trunk and shrub disks and prior matrices. Shapely
+with 16 segments per quadrant gives these results after rounding area / spacing² and
+subtracting non-bulb points. Each extra plug adds $2–5. No bed or spacing changed.
+
+- `synthetic-back-a`: two ninebarks. Little bluestem area 133.8738 → 135.1793 m²,
+  spacing 0.4572 m, four points: 636 → 643. Add seven to the kit matrix (634 → 641)
+  and total (647 → 654). Prairie smoke is unchanged.
+- `synthetic-back-b`: three ninebarks. Prairie dropseed area 84.5139 → 88.1648 m²,
+  spacing 0.6096 m, two points: 225 → 235. Add ten to the kit's 220, preserving the
+  original five-plug difference. The tolerance remains 5%.
+- `synthetic-front-a` and `synthetic-front-b`: neither yard has ninebark. Only the
+  Virginia mountain mint width changes. Like showy goldenrod in both back yards,
+  it is not a shrub, so its width does not affect matrix area or quantities.
