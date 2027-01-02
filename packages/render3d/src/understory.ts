@@ -39,7 +39,7 @@ export function lodgedHeight(id: string, width: number) {
   // The litter plane is only 2 cm high on bristleleaf. Keep a little relief
   // for retained blades and the last bent fruiting stems above the mulch.
   if (id === 'bristleleaf-sedge') return Math.min(0.098, width * 0.26);
-  if (id === 'grays-sedge') return Math.min(0.098, width * 0.39);
+  if (id === 'grays-sedge') return Math.min(0.22, width * 0.46);
   return 0;
 }
 
@@ -81,18 +81,19 @@ export function understory(
   if (state.litter && lodgedHeight(s.id, w)) {
     const mace = kind === 'mace';
     for (let i = 0; i < count(mace ? 14 : 19); i++) {
-      const a = i * 2.4 + rand(-0.65, 0.65);
+      // Straw lodges in overlapping bundles, not evenly spaced spokes.
+      const a = (mace ? [0.4, 1.2, 3.6, 4.1, 5.7][i % 5]! : i * 2.4) + rand(-0.65, 0.65);
       const base = at(root, a, w * rand(0.02, 0.17));
-      const crest = at(base, a, w * rand(0.04, 0.17), h * rand(0.4, 1) * (mace ? 0.55 : 1));
+      const crest = at(base, a, w * rand(0.04, 0.17), h * rand(0.4, 1) * (mace ? 0.7 : 1));
       const knee = at(crest, a + 0.4, w * 0.12, -crest.y * 0.28);
-      const tip = at(knee, a, w * rand(0.06, 0.23), -knee.y * rand(0.52, 0.98));
+      const tip = at(knee, mace ? a + 0.82 : a, w * rand(0.06, 0.23), -knee.y * rand(0.52, 0.98));
       const c = shade(mace || i % 3 === 0 ? '#bf9e6b' : '#667739', rand(0.6, 1.3));
       const width = w * (mace ? 0.04 : 0.033);
       strip(base, crest, a, width, width, shade(c, 0.71));
       strip(crest, knee, a, width, width * 0.77, c);
       strip(knee, tip, a, width * 0.77, 0, shade(c, 1.17));
     }
-    if (mace && shoots >= 0.5) {
+    if (mace) {
       for (const a of [0.55, 3.78]) {
         const top = at(root, a, w * rand(0.18, 0.36), h * rand(0.72, 1));
         strip(root, top, a, w * 0.014, w * 0.009, '#ad854d');
@@ -100,7 +101,7 @@ export function understory(
           const d = j * 2.4;
           strip(
             top,
-            at(top, d, w * 0.05, w * (j - 5.5) * 0.009),
+            at(top, d, w * 0.072, w * (j - 5.5) * 0.014),
             d,
             w * 0.039,
             0,
@@ -133,13 +134,13 @@ export function understory(
     const fronds =
       count(leather ? 26 : broad ? 10 : 14) +
       (broad || kind === 'divided' ? Math.round(3 * (1 - shoots)) : 0);
-    const stipe = evergreen ? 1 : 4;
+    const stipe = 1;
     const pairs = broad ? 7 : fine ? 14 : 17;
     if (!winter)
       for (let i = 0; i < fronds; i++) {
         const a = i * 2.4 + rand(-0.18, 0.18),
           spread = rand(flat ? 0.67 : leather ? 0.54 : 0.36, 1),
-          base = at(root, a + rand(-0.48, 0.48), w * rand(0.044, broad ? 0.21 : 0.124)),
+          base = at(root, a + rand(-0.48, 0.48), w * rand(0.025, 0.092)),
           reach = w * 0.4 * spread;
         const rise = h * rand(0.86, 1) * (1 - 0.28 * spread),
           c = shade(leaf, rand(0.75, 1.28));
@@ -172,7 +173,7 @@ export function understory(
 
             // Pitch each leaflet along the rising rachis. Horizontal pinnae
             // viewed edge-on otherwise expose a row of bare parallel sticks.
-            if (evergreen) tip.y += (point(t + 0.035).y - point(t - 0.035).y) * (1 - f);
+            if (evergreen || f < 0.4) tip.y += (point(t + 0.035).y - point(t - 0.035).y) * (1 - f);
             const mid = base.clone().lerp(tip, 0.42);
             mid.y += width * (leather ? 0.32 : 0.16);
             strip(base, mid, d, width * 0.65, width, c);
@@ -303,7 +304,13 @@ export function understory(
           : at(root, a, w * rand(0.07, kind === 'nodding' ? 0.25 : 0.41), h * rand(0.78, 1));
     const culm = shade(leaf, 1.22);
     if (rush) roundStem(root, top, w * 0.0036, culm);
-    else stem(at(root, a, w * 0.05), top, w * 0.007, culm);
+    else
+      stem(
+        at(root, a, w * 0.05),
+        kind === 'brush' ? top.clone().multiplyScalar(0.76) : top,
+        w * 0.007,
+        culm,
+      );
     const node = (t: number) => top.clone().multiplyScalar(t);
     if (leafy && !winter) {
       for (const t of [0.25, 0.42]) {
@@ -347,10 +354,17 @@ export function understory(
       }
     } else if (kind === 'brush') {
       // Turn successive pairs about the rachis, leaving gaps between nodes.
-      const axis = top.clone().normalize();
+      // The upper rachis bends away from the culm and dips at the tip.
+      const bend = rand(0.13, 0.26);
+      const spike = (t: number) =>
+        at(node(0.76 + 0.24 * t), a, w * bend * t * t, -top.y * 0.105 * t ** 3);
       const c = dry ? straw : '#889b44';
-      for (let j = 0; j < 9; j++) {
-        const p = node(0.77 + j * 0.028 + rand(-0.009, 0.009));
+      let last = spike(0);
+      for (let j = 0; j < 6; j++) {
+        const p = spike((j + rand(0.62, 1)) / 6);
+        stem(last, p, w * 0.005, c);
+        last = p;
+        const axis = new Vector3(0, 1, 0);
         for (const side of [0, Math.PI]) {
           const d = a + j * 1.16 + side + rand(-0.59, 0.59);
           const ray = at(root, d, 1);
@@ -368,7 +382,7 @@ export function understory(
           for (const offset of [-0.009, 0.009]) {
             const end = joint
               .clone()
-              .addScaledVector(ray, w * rand(0.107, 0.172))
+              .addScaledVector(ray, w * rand(0.075, 0.145))
               .addScaledVector(axis, h * offset * rand(0.3, 1.4));
             tri(edge(joint, -0.007), edge(joint, 0.007), end, shade(c, 1.35));
             strip(joint, end, d, w * 0.009, 0, c);
