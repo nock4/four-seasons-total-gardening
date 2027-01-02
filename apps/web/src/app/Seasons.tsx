@@ -86,11 +86,11 @@ export function SeasonBar({
             <button
               key={name}
               title={name}
-              aria-label={name}
               aria-pressed={month === i + 1}
               onClick={() => choose(i + 1)}
             >
-              {name.slice(0, 3)}
+              <span aria-hidden="true">{name.slice(0, 3)}</span>
+              <span class="sr-only">{name}</span>
             </button>
           ))}
         </div>
