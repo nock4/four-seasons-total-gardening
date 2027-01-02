@@ -2,7 +2,7 @@
   "schema": "fstg.photo-credits",
   "version": 1,
   "packId": "us-mi-se",
-  "generated": "2026-12-17",
+  "generated": "2027-01-02",
   "photos": {
     "american-elderberry": [
       {
@@ -667,6 +667,46 @@
         "thumbSha256": "edf9cee8228f50f38869b965a00b75f69f70c2bea8e29993db62338617f0cc04"
       }
     ],
+    "bur-oak": [
+      {
+        "role": "primary",
+        "file": "bur-oak/1.webp",
+        "thumb": "bur-oak/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Bur oak (Quercus macrocarpa)",
+        "author": "Peter Chen 2.0",
+        "credit": "(c) Peter Chen 2.0, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/41408458",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/65685410/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "be2180edd6457ae9d97130aef6fbbf5126e0afa27ca3bf52c968cbb10dede8a0",
+        "thumbSha256": "710a4f50ee663f11988383c349a178d945e253bfe988b6453bfaa3e64c7e3d63"
+      },
+      {
+        "role": "secondary",
+        "file": "bur-oak/2.webp",
+        "thumb": "bur-oak/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Bur oak (Quercus macrocarpa)",
+        "author": "Kirill Levchenko",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/237207043",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/422118444/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "68b2e0ed7d718169c0f225a6a6f47e3e40b4714a19d9a741fb83412d30dd9643",
+        "thumbSha256": "5603f5f40868bb9452c61d035b18aec024466487d0a39345521993bcebb48091"
+      }
+    ],
     "butterfly-milkweed": [
       {
         "role": "primary",
@@ -1027,6 +1067,27 @@
         "thumbSha256": "a041cbaf24eef7704d0f2f85b91710db68086a1c310218f159519d68ffb2faf8"
       }
     ],
+    "dwarf-chinquapin-oak": [
+      {
+        "role": "primary",
+        "file": "dwarf-chinquapin-oak/1.webp",
+        "thumb": "dwarf-chinquapin-oak/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Dwarf chinquapin oak (Quercus prinoides)",
+        "author": "Joseph D Kurtz",
+        "credit": "(c) Joseph D Kurtz, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/13470428",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/19776767/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "83333106b7e003fc1846f756f3958c80e3450b3715120345c87db09f12d80091",
+        "thumbSha256": "3a0ce273594c06d0cd89a6369c10289d2812c010eea6dd2b73708e9f1ebdeaea"
+      }
+    ],
     "eastern-redbud": [
       {
         "role": "primary",
@@ -1206,6 +1267,46 @@
         "retrieved": "2026-12-17",
         "sha256": "176f8896b696d3583af9948a2b0a90c0b644ba05c20464d2fba31a7db1f4072b",
         "thumbSha256": "942a5039a050b2cfa6b2d20a9c7227641e88d2bc0469905be342d22197d6b516"
+      }
+    ],
+    "golden-ragwort": [
+      {
+        "role": "primary",
+        "file": "golden-ragwort/1.webp",
+        "thumb": "golden-ragwort/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Golden ragwort (Packera aurea)",
+        "author": "Skyler Principe",
+        "credit": "(c) Skyler Principe, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/164870439",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/285319157/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "198cb9d6e944251dc71682e39f104ee9bc4878e3a376ee3c7fc34f5b8f8a56ec",
+        "thumbSha256": "b0b6fc255ac5c873daafda8be1e33e90b36e68d6b7803ae15f801e82d0a54299"
+      },
+      {
+        "role": "secondary",
+        "file": "golden-ragwort/2.webp",
+        "thumb": "golden-ragwort/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Golden ragwort (Packera aurea)",
+        "author": "botany08",
+        "credit": "(c) botany08, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/160462038",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/277278985/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "6b882684418731df50e323311a1f6ae67e8e3fbeab2339ef6c55ef1ebb16df3e",
+        "thumbSha256": "3acfb2ff2d8292f04418c1411c0fee4e15a7e799cdf1dfffdc95284d91174a1f"
       }
     ],
     "gray-dogwood": [
@@ -1829,6 +1930,46 @@
         "retrieved": "2026-12-17",
         "sha256": "ed62262b08438483ba3c757edf2cc0e2023fe447714f07827f88a2197f89edd0",
         "thumbSha256": "6d4e6914589a59f5535f5079e0bf374a4e361c2fdecb9840f0adb98daf29bdbf"
+      }
+    ],
+    "northern-red-oak": [
+      {
+        "role": "primary",
+        "file": "northern-red-oak/1.webp",
+        "thumb": "northern-red-oak/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Northern red oak (Quercus rubra)",
+        "author": "aarongunnar",
+        "credit": "(c) aarongunnar, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/12635618",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/18277487/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "4433e54df581eaa885df33b0303e2bdc328fd8d7ed6378b177c7d59504cae798",
+        "thumbSha256": "a48ffb7b5ff77cef7128bb79c965d634bb8bc9c2c258da228b111253f22b792a"
+      },
+      {
+        "role": "secondary",
+        "file": "northern-red-oak/2.webp",
+        "thumb": "northern-red-oak/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Northern red oak (Quercus rubra)",
+        "author": "Kari Moreland",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/177452462",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/308632878/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "662059ecb651012a075fd104fc79c6259023b921dace46df3374e1e46198a2e6",
+        "thumbSha256": "234e47adc5caf21a212bf9ddcef41a6d42656a28b4d8bf5d529301cdaedccecf"
       }
     ],
     "northern-white-cedar": [
@@ -2791,6 +2932,46 @@
         "thumbSha256": "10f71050948b5a0103b282162842c9f25dfefb5cb99aaa0889fc15304b4497a2"
       }
     ],
+    "swamp-white-oak": [
+      {
+        "role": "primary",
+        "file": "swamp-white-oak/1.webp",
+        "thumb": "swamp-white-oak/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Swamp white oak (Quercus bicolor)",
+        "author": "Susan Christman Williams",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/138186500",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/236138076/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "613bf3e362c9ce4922f7e7d05c52bef775728ff49940532fa6d7b8df3002807a",
+        "thumbSha256": "2310dd3e2f16dbc8925f9f1af2ad5200a833914e4dd59d7bc53066ad1ab3e296"
+      },
+      {
+        "role": "secondary",
+        "file": "swamp-white-oak/2.webp",
+        "thumb": "swamp-white-oak/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Swamp white oak (Quercus bicolor)",
+        "author": "Liren Varghese",
+        "credit": "(c) Liren Varghese, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/316411842",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/571666512/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "3ecec63c1761ffc6e1e9ff917465d07ce21d2e1aefcb39d04ab08ca63e0f714c",
+        "thumbSha256": "43cc6d8ecfa08505e1d8af9d790a391af1a699d92a5098048245b1e8c65819be"
+      }
+    ],
     "sweet-black-eyed-susan": [
       {
         "role": "primary",
@@ -3050,6 +3231,86 @@
         "retrieved": "2026-12-17",
         "sha256": "cfaa288a9bc8642381a142b8615e1c6b5d6e6c4f574280a156a305015eccd4b1",
         "thumbSha256": "cb32c66ce2f6b84e87d1b6df00e85e6a9676194734a57542d04880f7ea0c4dc3"
+      }
+    ],
+    "virginia-springbeauty": [
+      {
+        "role": "primary",
+        "file": "virginia-springbeauty/1.webp",
+        "thumb": "virginia-springbeauty/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Virginia spring beauty (Claytonia virginica)",
+        "author": "Tiffany",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/156174271",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/270022030/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "d52d00f2d04e8fabb145f168c731529f37bbc045c39548f34418d6cd740c8ffb",
+        "thumbSha256": "b3796e4e4b155b3a747f66e53bf56a045f4134ed52bb01f7277d41c01b3ceaa9"
+      },
+      {
+        "role": "secondary",
+        "file": "virginia-springbeauty/2.webp",
+        "thumb": "virginia-springbeauty/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Virginia spring beauty (Claytonia virginica)",
+        "author": "daksu",
+        "credit": "(c) daksu, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/350670817",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/639853211/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "939d95f3e2f976c67e737fbc92c4a80dbd86be95ba7b6b0b4106585985c54bb8",
+        "thumbSha256": "091992af4be1c7184e5f80fb7a9dd5a5a442d59e056c213dafe04b08475facfd"
+      }
+    ],
+    "white-oak": [
+      {
+        "role": "primary",
+        "file": "white-oak/1.webp",
+        "thumb": "white-oak/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "White oak (Quercus alba)",
+        "author": "Brittany Killingbeck",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/47775793",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/75783869/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "1db1805d6a25a1f14416c4adbd97917ceb1deb2d838671db4de3650dbced5996",
+        "thumbSha256": "a708634210bf460f933efdbc31c9e51159f29bfaf18cd6d17b2343517403bdab"
+      },
+      {
+        "role": "secondary",
+        "file": "white-oak/2.webp",
+        "thumb": "white-oak/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "White oak (Quercus alba)",
+        "author": "sophia_herrmeyer",
+        "credit": "(c) sophia_herrmeyer, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/15775921",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/23571344/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "86c9a3a7a1be7fb89ea83cb3e4484c384f0aacb5a1d64acc6400a4741acc7031",
+        "thumbSha256": "a8e9e596700a591b7795c0c56a73e7248c323373949f7a4b85fd66ee0647509f"
       }
     ],
     "wild-bergamot": [
@@ -3391,6 +3652,46 @@
         "retrieved": "2026-12-17",
         "sha256": "c7bd5f3c43d73fc890e15d3593d36d64396e77a46a90491986198cf728f4874f",
         "thumbSha256": "27785f0da0d4c17c56f57a5100f0f697a3ce7307d96f600b08a7a7d4719ed739"
+      }
+    ],
+    "yellow-marsh-marigold": [
+      {
+        "role": "primary",
+        "file": "yellow-marsh-marigold/1.webp",
+        "thumb": "yellow-marsh-marigold/1-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Yellow marsh marigold (Caltha palustris)",
+        "author": "jyoung2399",
+        "credit": "(c) jyoung2399, some rights reserved (CC BY)",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/116008202",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/195791266/large.jpeg",
+        "retrieved": "2027-01-02",
+        "sha256": "5bf72f735b520b4fa8bc957f49c0173815ce2353c6b3d4ccc786763dbb07c151",
+        "thumbSha256": "b83ea53c0fe8e9ab4337f5ab026a751b8a98520263aa0b54c14758778dcfad7f"
+      },
+      {
+        "role": "secondary",
+        "file": "yellow-marsh-marigold/2.webp",
+        "thumb": "yellow-marsh-marigold/2-thumb.webp",
+        "width": 640,
+        "height": 480,
+        "alt": "Yellow marsh marigold (Caltha palustris)",
+        "author": "Luke Snow",
+        "credit": "no rights reserved",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "iNaturalist",
+        "dataset": "inaturalist-photos",
+        "sourceUrl": "https://www.inaturalist.org/observations/359365748",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/655662508/large.jpg",
+        "retrieved": "2027-01-02",
+        "sha256": "39b3fedca23b98a83534661c86a4e5e30ddc560719952d5d7dd378d05a8ca903",
+        "thumbSha256": "889639ad0902c9e61129b929699799b752b497b88be1eb0f16b7f636d8931e8b"
       }
     ],
     "zigzag-goldenrod": [

@@ -190,7 +190,9 @@
       "habit": "seasonal",
       "green": "green",
       "greenMonths": [5, 6, 7, 8, 9],
-      "fall": { "10": "muted bronze" },
+      "fall": {
+        "10": "muted bronze"
+      },
       "dormant": 11
     },
     "bottlebrush-grass": {
@@ -427,7 +429,9 @@
       "habit": "seasonal",
       "green": "green",
       "greenMonths": [4, 5, 6, 7, 8, 9],
-      "fall": { "10": "straw brown" },
+      "fall": {
+        "10": "straw brown"
+      },
       "dormant": 11
     },
     "kinnikinnick": {
@@ -1012,6 +1016,88 @@
       "fall": {},
       "dormant": 11,
       "basis": "Leaf photograph"
+    },
+    "yellow-marsh-marigold": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/caltha-palustris/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "white-oak": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/quercus-alba/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "burgundy"
+      },
+      "dormant": 11
+    },
+    "dwarf-chinquapin-oak": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/quercus-prinoides/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "virginia-springbeauty": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/claytonia-virginica/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5],
+      "fall": {},
+      "dormant": 6
+    },
+    "swamp-white-oak": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/quercus-bicolor/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "golden-ragwort": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/packera-aurea/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "green",
+      "greenMonths": [4, 5, 6, 7, 8, 9, 10],
+      "fall": {},
+      "dormant": 11
+    },
+    "bur-oak": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "yellow"
+      },
+      "dormant": 11
+    },
+    "northern-red-oak": {
+      "sources": ["https://plants.ces.ncsu.edu/plants/quercus-rubra/"],
+      "estimate": true,
+      "habit": "seasonal",
+      "green": "dark green",
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": {
+        "10": "red"
+      },
+      "dormant": 11
     }
   }
 }

@@ -1,0 +1,67 @@
+{
+  "schema": "fstg.data-loop.apply-log",
+  "version": 1,
+  "file": "regions/us-mi-se/data-loop/proposals/2027-01-02-species.json",
+  "reviewer": "vivi-auto (Nick standing approval 2026-12-16)",
+  "auto": true,
+  "at": "2027-01-02T14:05:00.812Z",
+  "counts": { "applied": 8, "alreadyApplied": 0, "skipped": 0 },
+  "outcomes": [
+    {
+      "kind": "species",
+      "speciesId": "yellow-marsh-marigold",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 9 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "white-oak",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 11 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "dwarf-chinquapin-oak",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 4 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "virginia-springbeauty",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 3 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "swamp-white-oak",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 8 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "golden-ragwort",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 11 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "bur-oak",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 8 sourced leaves"
+    },
+    {
+      "kind": "species",
+      "speciesId": "northern-red-oak",
+      "field": "(new species)",
+      "result": "applied",
+      "reason": "added with 11 sourced leaves"
+    }
+  ]
+}

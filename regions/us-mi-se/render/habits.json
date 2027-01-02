@@ -135,5 +135,74 @@
     "forks": 9,
     "spray": 0.064,
     "bark": "#905239"
+  },
+  "white-oak": {
+    "estimate": true,
+    "habit": "oval",
+    "tiers": 26,
+    "arch": 0.5,
+    "flare": 0.034,
+    "headDiameter": 0.04,
+    "firstLimb": 2.4,
+    "forks": 12,
+    "spray": 0.054,
+    "bark": "#655b52"
+  },
+  "dwarf-chinquapin-oak": {
+    "estimate": true,
+    "habit": "oval",
+    "tiers": 18,
+    "arch": 0.5,
+    "flare": 0.034,
+    "headDiameter": 0.04,
+    "firstLimb": 0.7,
+    "forks": 9,
+    "spray": 0.054,
+    "bark": "#655b52"
+  },
+  "swamp-white-oak": {
+    "estimate": true,
+    "habit": "oval",
+    "tiers": 26,
+    "arch": 0.5,
+    "flare": 0.034,
+    "headDiameter": 0.04,
+    "firstLimb": 2.4,
+    "forks": 12,
+    "spray": 0.054,
+    "bark": "#655b52"
+  },
+  "golden-ragwort": {
+    "estimate": true,
+    "habit": "rays",
+    "stems": 8,
+    "nodeSpacing": 0.067,
+    "headDiameter": 0.026,
+    "leafLength": 0.07,
+    "leafWidth": 0.044
+  },
+  "bur-oak": {
+    "estimate": true,
+    "habit": "oval",
+    "tiers": 26,
+    "arch": 0.5,
+    "flare": 0.034,
+    "headDiameter": 0.04,
+    "firstLimb": 2.4,
+    "forks": 12,
+    "spray": 0.054,
+    "bark": "#655b52"
+  },
+  "northern-red-oak": {
+    "estimate": true,
+    "habit": "oval",
+    "tiers": 26,
+    "arch": 0.5,
+    "flare": 0.034,
+    "headDiameter": 0.04,
+    "firstLimb": 2.4,
+    "forks": 12,
+    "spray": 0.054,
+    "bark": "#655b52"
   }
 }
