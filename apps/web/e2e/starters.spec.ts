@@ -122,7 +122,11 @@ test('an empty starter explains the missing mix once and keeps the plan controls
     app.openProject(p);
   });
   await expect(page.locator('.season-strip')).toBeVisible();
-  await expect(page.locator('.plate-toggle')).toBeDisabled();
+  await expect(page.locator('.plate-toggle')).toBeHidden();
+  if (!phone()) {
+    await expect(page.locator('.layers')).toContainText('Plants in this garden');
+    await expect(page.locator('.layers').getByText('Nothing planted yet.')).toBeVisible();
+  }
   const pick = page.getByRole('button', { name: 'Pick plants by hand' });
   await expect(pick).toHaveCount(1);
   if (phone()) await page.getByRole('tab', { name: 'Totals' }).click();

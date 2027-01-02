@@ -2733,7 +2733,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         )}
         <NorthArrow w={size.w} />
       </svg>
-      {!preview && (project.starter || pl.drifts.length > 0) && st.tool === 'select' && (
+      {!preview && (hand || pl.drifts.length > 0) && st.tool === 'select' && (
         <button
           style={{
             position: 'absolute',
@@ -2745,7 +2745,6 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
             borderRadius: 6,
           }}
           class="plate-toggle"
-          disabled={!hand && !pl.drifts.length}
           aria-pressed={hand}
           onClick={() => setHand(!hand)}
         >
