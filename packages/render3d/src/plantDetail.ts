@@ -14,11 +14,16 @@ export function cutout(model: T.Mesh, separateHeads = false) {
   const scale = fountain ? 2 : 1;
   canvas.width = 768 * scale;
   canvas.height = 256 * scale;
-  const foliage = canvas.getContext('2d');
+  // This atlas is painted once, then read by WebGL. Keep its thousands of
+  // tiny paths off the GPU queue: otherwise SwiftShader pays for the whole
+  // deferred raster at texture upload, well after buildYard has returned.
+  const foliage = canvas.getContext('2d', { willReadFrequently: true });
   if (!foliage) return model.clone();
   foliage.scale(scale, scale);
   const heads =
-    fountain && separateHeads ? document.createElement('canvas').getContext('2d') : null;
+    fountain && separateHeads
+      ? document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+      : null;
   if (heads) {
     heads.canvas.width = 2 * canvas.height;
     heads.canvas.height = canvas.height;

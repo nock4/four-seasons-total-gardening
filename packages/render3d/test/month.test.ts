@@ -6,6 +6,12 @@ import { carpetColour } from '../src/procedural';
 const by = (id: string) => species.find((s) => s.id === id)!;
 const { plants, colours } = foliage;
 const palette: Record<string, string> = colours;
+it('distinguishes woodland summer greens from October boneset bronze', () => {
+  expect(monthLook(by('big-leaved-aster'), 7).leaf).toBe(colours['dark green']);
+  expect(monthLook(by('boneset'), 9).leaf).toBe(colours.green);
+  expect(monthLook(by('boneset'), 10).leaf).toBe(colours['muted bronze']);
+  expect(monthLook(by('boneset'), 11).leaf).toBeNull();
+});
 it('keeps July orange and separates prairie stems from documented January heads', () => {
   expect(monthLook(by('butterfly-milkweed'), 7).flower).toBe('#ef8a2c');
   for (const id of [

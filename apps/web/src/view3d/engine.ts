@@ -102,7 +102,12 @@ export class Viewer {
   private haze = new THREE.FogExp2('#deebf5', 0.004);
   private hedge = distantHedge(this.haze.color);
   private direction = new THREE.Vector3();
-  private finishes = surfaces();
+  private dirty = true;
+  private invalidate = () => {
+    this.dirty = true;
+  };
+  private paintedPose = new THREE.Matrix4();
+  private finishes = surfaces(this.invalidate);
 
   private breeze = { value: 0 };
   private reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -197,6 +202,7 @@ export class Viewer {
     if (opts.offline) return;
     this.reduced.addEventListener('change', this.motionChange);
     canvas.addEventListener('wheel', this.wake);
+    canvas.addEventListener('webglcontextrestored', this.invalidate);
     canvas.addEventListener('pointerdown', this.onDown);
     canvas.addEventListener('pointermove', this.onMoveP);
     canvas.addEventListener('pointerup', this.onUp);
@@ -301,6 +307,7 @@ export class Viewer {
     if (m === this.mode) return;
     this.wake();
     this.mode = m;
+    this.invalidate();
     if (m !== 'walk' && this.wideWalk) {
       this.wideWalk = false;
       this.updateLens();
@@ -340,6 +347,7 @@ export class Viewer {
     this.move.set(x, y);
   }
   setSelection(points: Vec2[] | null): void {
+    this.invalidate();
     this.highlight.clear();
     if (!points || !points.length) return;
     const m = new THREE.LineBasicMaterial({
@@ -382,6 +390,7 @@ export class Viewer {
     this.orbit.dispose();
     this.reduced.removeEventListener('change', this.motionChange);
     this.canvas.removeEventListener('wheel', this.wake);
+    this.canvas.removeEventListener('webglcontextrestored', this.invalidate);
     this.finishes.dispose();
     this.sun.shadow.dispose();
     disposeOwned(this.sky);
@@ -714,16 +723,29 @@ export class Viewer {
   private frame = () => {
     const dt = Math.min(0.1, this.clock.getDelta());
     if (this.keys.size || this.move.lengthSq() || this.mode === 'showcase') this.wake();
-    if (
+    const windy =
       !document.hidden &&
       !this.reduced.matches &&
       this.look.quality !== 'low' &&
-      performance.now() - this.lastInput < 15000
-    )
-      this.breeze.value += dt;
+      performance.now() - this.lastInput < 15000;
+    if (windy) this.breeze.value += dt;
     if (this.mode === 'showcase') this.alongPath(dt);
     else if (this.mode === 'walk') this.stepWalk(dt);
     else this.orbit.update();
+    // Keep stepping controls (including damping), but don't submit the same
+    // still image every refresh. Rebuilds and sun changes dirty the shadow map.
+    this.camera.updateMatrix();
+    if (
+      !windy &&
+      !this.dirty &&
+      !this.renderer.shadowMap.needsUpdate &&
+      this.camera.matrix.elements.every(
+        (v, i) => Math.abs(v - this.paintedPose.elements[i]!) < 1e-7,
+      )
+    )
+      return;
+    this.paintedPose.copy(this.camera.matrix);
+    this.dirty = false;
     this.sky.position.copy(this.camera.position);
     if (this.renderer.shadowMap.enabled && this.renderer.shadowMap.needsUpdate) {
       this.refreshes++;
@@ -818,6 +840,7 @@ export class Viewer {
   }
 
   private updateLens() {
+    this.invalidate();
     // Give a path through a bed room alongside the door on a narrow screen.
     const normal = this.canvas.clientWidth < 600 ? 62 : 50;
     this.camera.fov = this.wideWalk ? (this.camera.aspect < 0.8 ? 90 : 68) : normal;
