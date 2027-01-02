@@ -44,6 +44,9 @@ export function cutout(model: T.Mesh) {
         const leaf = g.getAttribute('thin').getX(k);
         if (i === 2 && !leaf) continue;
         ctx.globalAlpha = leaf ? 1 : 0.37;
+        // Give the branching tips more coverage in small mip levels, not
+        // the entire culm or the empty air between neighbouring panicles.
+        if (!leaf && p.getY(k) > size.y * 0.6) ctx.globalAlpha = 0.66;
       }
       ctx.fillStyle = ctx.strokeStyle = color.fromBufferAttribute(rgb, k).getStyle();
       ctx.beginPath();

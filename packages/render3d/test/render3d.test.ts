@@ -467,6 +467,7 @@ describe('3D layer (pass 1C)', () => {
         expect(roots.some((other) => other !== root && root.distanceTo(other) < 0.91)).toBe(true);
       return crowns.geometry.boundingBox!.max.y;
     };
+    expect(top(5)).toBeLessThan(top(7) * 0.7);
     expect(top(6)).toBeCloseTo(0.503, 2);
     expect(top(8)).toBeCloseTo(0.914, 2);
   });
