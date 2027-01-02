@@ -1052,6 +1052,26 @@ function spaceDropseed(points: Vec2[], polygon: Vec2[], spacing: number) {
             }
           }
         }
+      // A relaxed row can still leave a whole skirt missing at the rim.
+      // Pull an existing crown towards an uncovered edge, never add a plant.
+      if (pass === 2) {
+        const edge = nearestEdge(polygon, [x, y]);
+        if (edge.dist > spacing * 0.48 && edge.dist < spacing * 1.35) {
+          const [nx, nz] = edge.normal;
+          const u = x + nx * edge.dist,
+            v = y + nz * edge.dist;
+          let open = true;
+          for (let i = -1; i <= 1; i++)
+            for (let j = -1; j <= 1; j++)
+              for (const [a, b] of cells.get(key(u + i * spacing, v + j * spacing)) ?? [])
+                if ((a !== x || b !== y) && Math.hypot(a - u, b - v) < spacing * 0.74) open = false;
+          if (open) {
+            const shift = Math.min(spacing * 0.5, edge.dist - spacing * 0.4);
+            dx += nx * shift;
+            dy += nz * shift;
+          }
+        }
+      }
       const next: Vec2 = [x + dx, y + dy];
       return contains(shape, next) ? next : [x, y];
     });
@@ -1300,7 +1320,8 @@ export function buildYard(
     if (plant) {
       const distant = woody
         ? specimen(specimenModel, month, height, spread, true, shoots, undefined, age)!
-        : cutout(plant);
+        : cutout(plant, dropseed && (month === 8 || month === 9));
+      const veil = dropseed ? distant.children[0] : undefined;
       const object = new THREE.Group();
       object.name = `plant:${s.id}`;
       object.add(plant);
@@ -1314,11 +1335,17 @@ export function buildYard(
         detail: dropseed ? undefined : plant,
         height,
         spread,
-        tris: woody ? countTriangles(distant) : dropseed ? 12 : 6,
+        tris: woody ? countTriangles(distant) : dropseed ? (veil ? 16 : 12) : 6,
         parts: [
           { geometry: distant.geometry, material: distant.material, rel: new THREE.Matrix4() },
         ],
       };
+      if (veil instanceof THREE.Mesh)
+        p.parts.push({
+          geometry: veil.geometry,
+          material: veil.material,
+          rel: new THREE.Matrix4(),
+        });
       protos.set(key, p);
       return p;
     }
@@ -1516,7 +1543,7 @@ export function buildYard(
     const sc =
       s.id === 'prairie-dropseed'
         ? !fixed && (age === 'mature' || age === 'year3')
-          ? rng.range(1.29, 1.59) + feather * 0.11
+          ? rng.range(1.27, 1.64) + feather * rng.range(0.05, 0.36)
           : rng.range(1.02, 1.36)
         : s.id === 'wild-ginger'
           ? rng.range(0.99, 1.24)
@@ -1541,13 +1568,16 @@ export function buildYard(
         tmpQ.multiply(
           new THREE.Quaternion().setFromAxisAngle(
             new THREE.Vector3(1, 0, 0),
-            rng.range(-0.13, 0.13),
+            rng.range(-0.17, 0.17),
           ),
         );
       if (edge && feather) {
         const [x, z] = edge.normal;
         tmpQ.premultiply(
-          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(z, 0, -x), 0.22 * feather),
+          new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(z, 0, -x),
+            rng.range(0.09, 0.36) * feather,
+          ),
         );
       }
       const cone = s.id === 'orange-coneflower';
@@ -1582,8 +1612,8 @@ export function buildYard(
             fixed
               ? 1
               : s.id === 'prairie-dropseed'
-                ? (rng.range(0.79, 0.97) + 0.1 * Math.sin(2.6 * at[0] + 1.7 * at[1])) *
-                  (1 - 0.32 * feather)
+                ? (rng.range(0.73, 1.01) + 0.12 * Math.sin(2.6 * at[0] + 1.7 * at[1])) *
+                  (1 - rng.range(0.12, 0.48) * feather)
                 : rim !== undefined
                   ? rng.range(0.75, 1) * (1 - 0.22 * rim)
                   : emergent
@@ -2099,13 +2129,14 @@ export function buildYard(
   for (const [p, b] of batches) {
     for (const part of p.parts) {
       const im = new THREE.InstancedMesh(part.geometry, part.material, b.mats.length);
+      const plume = p.object.name === 'plant:prairie-dropseed' && part !== p.parts[0];
       b.mats.forEach((m, i) => {
         im.setMatrixAt(i, tmpM.multiplyMatrices(m, part.rel));
-        if (p.object.name === 'plant:prairie-dropseed') {
+        if (!plume && p.object.name === 'plant:prairie-dropseed') {
           // Use the seeded orientation to vary maturity of colour without another batch.
           const warmth =
             (m.elements[0]! / 1.36) *
-            (month === 10 || month === 11 ? 1.7 : season === 'winter' ? 0.25 : 1);
+            (month === 10 || month === 11 ? 1.7 : season === 'winter' ? 0.52 : 1);
           im.setColorAt(
             i,
             new THREE.Color(1 + warmth * 0.13, 1 - warmth * 0.22, 1 - warmth * 0.16),
@@ -2115,6 +2146,12 @@ export function buildYard(
       im.instanceMatrix.needsUpdate = true;
       im.computeBoundingSphere();
       im.computeBoundingBox();
+      if (plume) {
+        im.name = 'dropseed:panicles';
+        im.raycast = () => {};
+        group.add(im);
+        continue;
+      }
       im.castShadow = q.shadows;
       im.receiveShadow = q.shadows;
       im.userData.picks = b.picks;
