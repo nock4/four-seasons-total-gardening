@@ -216,7 +216,9 @@ export function fitBounds(
   const planted =
     pl.drifts.length + pl.matrix.length + pl.plants.length + pl.scatter.length + pl.woody.length >
     0;
-  if (to === 'lot' || !planted || !pl.beds.length || !lot.w) return lot;
+  // Keep the strip in view when too few choices remain to plant it.
+  const strip = p.starter?.id === 'salt-tolerant-hellstrip' && p.starter.beds.length > 0;
+  if (to === 'lot' || (!planted && !strip) || !pl.beds.length || !lot.w) return lot;
   // Open on the two banks that the 3D walk follows. Fit still reveals the whole lot.
   const meadow = p.id === 'demo-prairie' ? pl.beds.filter((b) => b.id.startsWith('meadow-')) : [];
   const b = bounds((meadow.length === 2 ? meadow : pl.beds).flatMap((x) => x.polygon));

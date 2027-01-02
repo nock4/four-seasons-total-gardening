@@ -145,6 +145,61 @@
         "note": "Applied to species.json soil.textures",
         "auto": true
       }
+    },
+    {
+      "claimId": "3a5921cfc3ea15c6",
+      "taxon": "Zizia aurea",
+      "conceptId": "wcvp:2468800",
+      "field": "soil.salt",
+      "source": "fstg-salt-review-2027-01",
+      "sourceTitle": "FSTG salt review",
+      "release": "2027-01-02",
+      "url": "https://bluethumb.org/plantfinder/zizia-aurea/",
+      "recordId": "golden-alexanders.soil.salt",
+      "accessed": "2027-01-02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "3a5921cfc3ea15c66e7b72e741b865666ed4dca4914bbf1ac69e7525e58bb104",
+      "quotedValue": "Blue Thumb rates salt tolerance as medium.",
+      "normalizedValue": "medium",
+      "unit": null,
+      "scope": "Minnesota garden guidance. Combined leaf or root-zone exposure, not separate soil and spray ratings or a deicer threshold.",
+      "method": "Direct grade. No conversion.",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "Publication grade",
+        "extractorB": "Review sheet check",
+        "agree": true,
+        "valueA": "medium",
+        "valueB": "medium"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://bluethumb.org/plantfinder/zizia-aurea/",
+          "accessed": "2027-01-02"
+        },
+        {
+          "url": "https://jerseyyards.org/plant/zizia-aurea",
+          "accessed": "2027-01-02"
+        },
+        {
+          "url": "https://bluethumb.org/about-the-plant-finder/",
+          "accessed": "2027-01-02"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T06:09:37.719Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.salt",
+        "auto": true
+      }
     }
   ],
   "history": [

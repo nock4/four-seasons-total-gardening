@@ -311,11 +311,11 @@
     "version": 1,
     "id": "salt-tolerant-hellstrip",
     "name": "Sidewalk and curb strip (hellstrip)",
-    "summary": "For the hot, dry strip between the sidewalk and the street. Everything stays low, about 30 inches or less, so drivers and people backing out can see over it. The plan picks drought-tolerant natives and leaves out any the data says dislike road salt or are flagged toxic, since dogs and kids pass by. It is the toughest spot in a yard, and the plant list for it is still small.",
-    "suits": { "light": ["full"], "moisture": ["dry"], "textures": ["loam", "sand"] },
+    "summary": "For the strip between the sidewalk and the street. Plants stay under about 30 inches for visibility. The plan skips plants flagged as toxic or sensitive to salt. Check the salt ratings before planting: some are unknown, and even a high rating doesn't guarantee survival next to a salted road.",
+    "suits": { "light": ["full", "part"], "moisture": ["medium"], "textures": ["loam"] },
     "site": {
-      "sunHours": 8,
-      "moisture": "dry",
+      "sunHours": 4,
+      "moisture": "medium",
       "texture": "loam",
       "drainage": "well",
       "roadSalt": true

@@ -78,7 +78,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -164,6 +164,13 @@
         "claimId": "7af11bf3b6ba1a68",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:46.415Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "bd2bb00f0158883d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -436,7 +443,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -531,6 +538,13 @@
         "claimId": "63c823891d7e5781",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "88366d0b52b02c26",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -1571,7 +1585,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -1661,6 +1675,13 @@
         "claimId": "abcbebf656fc0063",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "8ee507d7ba10c81e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -1758,7 +1779,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -1861,6 +1882,13 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "green → #78964d (display swatch)"
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "2677e4f97a6a6115",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -2729,7 +2757,7 @@
         4.4,
         6.5
       ],
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -2832,6 +2860,13 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "pink-white → #f1dcdc (display swatch)"
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "c29ada602202f31c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -2927,7 +2962,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate",
       "clayNeedsGoodDrainage": true
     },
@@ -3044,6 +3079,13 @@
         "claimId": "42976fce56d287db",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:12:15.916Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "640cb1e98325bef7",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -4187,7 +4229,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -4271,6 +4313,13 @@
         "claimId": "f426b8bd64ada91c",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "f9c0c9e3ced86056",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -4763,7 +4812,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -4878,6 +4927,13 @@
         "claimId": "d20ec79f4e93577e",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "68464c63e11e1a72",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -5212,7 +5268,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -5331,6 +5387,13 @@
         "claimId": "1d89e89709bc2c85",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "35ff4b31d4913f73",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -6129,7 +6192,7 @@
         "well"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -6212,6 +6275,13 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-18T07:05:20.705Z",
         "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "268ed3e57f7580dd",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
+        "auto": true
       }
     }
   },
@@ -6293,7 +6363,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -6378,6 +6448,13 @@
         "claimId": "f4091f77d7966547",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:44.803Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "9af53da5cff9a9a6",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -6465,7 +6542,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -6551,6 +6628,13 @@
         "claimId": "769ed54076b4cf1f",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T07:05:13.270Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "bda460678b6cd0dd",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -6639,7 +6723,7 @@
         6,
         8
       ],
-      "salt": null,
+      "salt": "low",
       "src": "estimate",
       "textureClasses": [
         "coarse",
@@ -6748,6 +6832,13 @@
         "claimId": "26668b2259caf895",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "32813e2df7feae4d",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -7023,7 +7114,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -7105,6 +7196,13 @@
         "claimId": "9f39547305252b93",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-19T07:05:13.270Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "8aa2f9a077ac37c0",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     }
@@ -7831,7 +7929,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -7930,6 +8028,13 @@
         "claimId": "aad5451961bd5fe4",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "40c7c93e52552f79",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -8046,7 +8151,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -8155,6 +8260,13 @@
         "claimId": "2dad2a6e0bbade89",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "90e0eb35e996e604",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -8510,7 +8622,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -8617,6 +8729,13 @@
         "claimId": "bd6af20c67cf115c",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "704fbe5a8d4a2fa1",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -9351,7 +9470,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "high",
       "src": "estimate"
     },
     "bloom": {
@@ -9449,6 +9568,13 @@
         "claimId": "62637a23814a1713",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "4f293932ca5133c5",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -10980,7 +11106,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -11075,6 +11201,13 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "cream-white → #ece6cf (display swatch)"
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "1a581e05d758ea20",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
+        "auto": true
       }
     },
     "fieldCitations": {
@@ -11172,7 +11305,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -11264,6 +11397,13 @@
         "claimId": "14548e0545a3b7b1",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "ad3ba016079daa17",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -11362,7 +11502,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -11451,6 +11591,13 @@
         "claimId": "9d236a252345fbc6",
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-21T07:04:02.523Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "8b0e4a21235e0f7c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -12125,7 +12272,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -12221,6 +12368,13 @@
         "claimId": "8c26e14c8d310cc0",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "e1b1c1d7223929d9",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -12334,7 +12488,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -12442,6 +12596,13 @@
         "claimId": "e9a14fbf03378372",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "50022bdf250a453e",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -12734,7 +12895,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -12832,6 +12993,13 @@
         "claimId": "9abd6fcb1130d897",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "e87c6ead7f710f37",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -12938,7 +13106,7 @@
         "well"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -13041,6 +13209,13 @@
         "claimId": "df26ac0aae3a58fb",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "e2f4cbc3f38c4765",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -13157,7 +13332,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -13261,6 +13436,13 @@
         "claimId": "b86d75593f79f707",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "dbfa3e106de66393",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -13370,7 +13552,7 @@
         "well"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -13475,6 +13657,13 @@
         "reviewedAt": "2027-01-01T04:59:15.166Z",
         "auto": true,
         "mapped": "green-yellow → #d4d668 (display swatch)"
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "47656a674e382a88",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
+        "auto": true
       }
     },
     "conservation": {
@@ -14962,7 +15151,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "high",
       "src": "estimate"
     },
     "bloom": {
@@ -15069,6 +15258,13 @@
         "claimId": "f56a9d82d4791371",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "96f7ff9f80e27d85",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -16048,7 +16244,7 @@
         "poor"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -16133,6 +16329,13 @@
         "reviewedBy": "vivi-auto (Nick standing approval 2026-12-16)",
         "reviewedAt": "2026-12-16T22:21:47.951Z",
         "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "771ec013c075c575",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
+        "auto": true
       }
     }
   },
@@ -16213,7 +16416,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -16314,6 +16517,13 @@
         "claimId": "44af00a82745b5ce",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "2d481d9bdd993f8c",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -16624,7 +16834,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -16715,6 +16925,13 @@
         "claimId": "8863ff05d49a3ac1",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "3a5921cfc3ea15c6",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     },
@@ -17682,7 +17899,7 @@
         6.5,
         8
       ],
-      "salt": null,
+      "salt": "medium",
       "affinity": "calcicole",
       "src": "fstg-garden-dossier-2026-12"
     },
@@ -18001,6 +18218,13 @@
         "claimId": "ce3bb8720b4a1574",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "d2f6618014ce9f50",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     }
@@ -18560,7 +18784,7 @@
         "moderate"
       ],
       "ph": null,
-      "salt": null,
+      "salt": "medium",
       "src": "estimate"
     },
     "bloom": {
@@ -18895,6 +19119,13 @@
         "claimId": "eae7a02907dd6e38",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-02T04:09:19.710Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "a8c620c36a4f1cad",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     }
@@ -23010,7 +23241,7 @@
         5,
         6.5
       ],
-      "salt": null,
+      "salt": "low",
       "src": "estimate"
     },
     "bloom": {
@@ -23289,6 +23520,13 @@
         "claimId": "aee6572d9641ebdb",
         "reviewedBy": "vivi-auto",
         "reviewedAt": "2027-01-01T04:59:15.166Z",
+        "auto": true
+      },
+      "soil.salt": {
+        "src": "fstg-salt-review-2027-01",
+        "claimId": "0e6aedf7ff507dd1",
+        "reviewedBy": "vivi-auto",
+        "reviewedAt": "2027-01-02T06:09:37.719Z",
         "auto": true
       }
     }
