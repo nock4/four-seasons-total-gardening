@@ -76,6 +76,7 @@ it('keeps winter sedges above the mulch without standing at summer height', () =
     const mesh = specimen(s, 1, litter, s.size.spread, false, 1)!.geometry;
     const height = mesh.boundingBox!.max.y;
     expect(height).toBeGreaterThan(litter * 1.5);
+    if (id === 'grays-sedge') expect(height).toBeGreaterThan(0.17);
     expect(height).toBeLessThan(s.size.height / 3);
     const colors = mesh.getAttribute('color');
     let green = false;

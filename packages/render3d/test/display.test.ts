@@ -157,6 +157,35 @@ it.each([
   if (s.bloom.accentColour) expect(display.has(s.bloom.accentColour)).toBe(true);
   expect(colours(id, 1).has(s.bloom.colour)).toBe(false);
 });
+it.each([
+  'new-england-aster',
+  'sky-blue-aster',
+  'smooth-aster',
+  'heart-leaved-aster',
+  'big-leaved-aster',
+  'showy-goldenrod',
+  'zigzag-goldenrod',
+  'boneset',
+])('holds pale seed tufts on %s after bloom', (id) => {
+  for (const month of [11, 12, 1]) {
+    const palette = colours(id, month);
+    expect(palette).toContain('#d6d3ca');
+    expect(palette).not.toContain('#ffcb38');
+  }
+  expect(colours(id, 9)).not.toContain('#d6d3ca');
+  if (id.endsWith('-aster')) expect(colours(id, 9)).toContain('#ffcb38');
+});
+
+it('keeps pale mint flowers within the summer bloom window', () => {
+  for (const [id, tint] of [
+    ['wild-mint', '#f6eaff'],
+    ['virginia-mountain-mint', '#fffaf0'],
+  ] as const) {
+    for (const month of [7, 8, 9]) expect(colours(id, month)).toContain(tint);
+    expect(colours(id, 10)).not.toContain(tint);
+  }
+});
+
 it('keeps showy goldenrod gold only during its bloom window', () => {
   const s = by('showy-goldenrod');
   for (const month of [7, ...s.bloom.months, 11]) {
