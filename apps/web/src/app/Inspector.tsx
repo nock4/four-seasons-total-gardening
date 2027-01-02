@@ -112,15 +112,16 @@ function GardenView({ month }: { month: number }) {
   return (
     <section class="insp insp-garden" aria-label="Garden summary" data-testid="insp-garden">
       <h2 class="sr-only">Garden</h2>
-      {!(project.starter && report.totals && !plantCount(report.totals)) && (
-        <p class="muted small">
-          Drag a plant from the{' '}
-          <button class="link" onClick={() => setState({ panel: 'plants' })}>
-            plant library
-          </button>{' '}
-          onto a bed.
-        </p>
-      )}
+      {project.planting.beds.length > 0 &&
+        !(project.starter && report.totals && !plantCount(report.totals)) && (
+          <p class="muted small">
+            Drag a plant from the{' '}
+            <button class="link" onClick={() => setState({ panel: 'plants' })}>
+              plant library
+            </button>{' '}
+            onto a bed.
+          </p>
+        )}
 
       <Totals month={month} showList={false} />
       <CareSection month={month} />

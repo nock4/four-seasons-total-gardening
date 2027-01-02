@@ -539,7 +539,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   const p = st.session!.project;
   const { filter, phase } = usePhaseFilter(true);
   const key = purchases(plantKey(p, t, speciesById), phase).filter((e) => e.count > 0);
-  const emptyStarter = p.starter && t && !plantCount(t);
+  const count = t ? plantCount(t) : 0;
   const buyTotal = key.reduce((a, e) => a + e.buy, 0);
   const maxBloom = t ? Math.max(1, ...t.bloomMonths) : 1;
   const keptTrees = p.site.existingTrees.filter((x) => !x.remove).length;
@@ -551,17 +551,16 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
       <ProgramsPanel />
       <button onClick={() => setState({ dialog: 'phases' })}>Phase it</button>
 
-      {!p.starter && (!t || !plantCount(t)) && (
+      {!p.starter && !count && (
         <p class="muted empty-note" data-testid="totals-empty">
-          No plants yet. Plant counts, the cost range and bloom through the year show up here as you
-          plant.
+          No plants yet.
         </p>
       )}
-      {t && !emptyStarter && (
+      {t && count > 0 && (
         <>
           <div class="stat-grid">
             <div>
-              <span class="stat">{plantCount(t).toLocaleString('en-US')}</span>
+              <span class="stat">{count.toLocaleString('en-US')}</span>
               <span class="stat-l">plants</span>
             </div>
             <div>
@@ -592,7 +591,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
               [t.units.bulb, 'bulb'],
               [t.units.shrub, 'shrub'],
               [t.units.tree, 'new tree'],
-            ]) || 'No plants to buy yet'}
+            ])}
             .
             {keptTrees > 0 &&
               ` Plus ${plural(keptTrees, 'existing tree')} you're keeping (not bought, so not counted).`}
@@ -618,13 +617,13 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
               </div>
             ))}
           </div>
-          {showList && (
-            <>
-              {filter}
-              <PrepShopping phase={phase} />
-            </>
-          )}
-          {showList && key.length > 0 && (
+        </>
+      )}
+      {showList && t && (!p.starter || count > 0) && (
+        <>
+          {filter}
+          <PrepShopping phase={phase} />
+          {count > 0 && key.length > 0 && (
             <>
               <h3>
                 <Label title="Plant list" count={key.length} />

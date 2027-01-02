@@ -60,6 +60,7 @@ import {
 } from '../core/labels';
 import { HOUSE_ID, itemPoints, locate } from '../core/edit';
 import { matrixPlugs, blobPath, crownPath, driftPath, polyPath, sketchPath } from '../core/sketch';
+import { plantCount } from '../core/starters';
 import { costRange, fmtFtIn, snapStep } from '../core/units';
 import { Icon } from './icons';
 import { CheckPins } from './Pins';
@@ -1248,6 +1249,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
 
   const site = project.site;
   const pl = project.planting;
+  const canDrawPlate = pl.drifts.length > 0 && (!report.totals || plantCount(report.totals) > 0);
   const S = (w: Vec2): [number, number] => [view.tx + w[0] * k, view.ty + w[1] * k];
   const sbox = (pts: readonly Vec2[]): Box => {
     const b = bounds(pts);
@@ -2733,7 +2735,7 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         )}
         <NorthArrow w={size.w} />
       </svg>
-      {!preview && (hand || pl.drifts.length > 0) && st.tool === 'select' && (
+      {!preview && (hand || canDrawPlate) && st.tool === 'select' && (
         <button
           style={{
             position: 'absolute',
