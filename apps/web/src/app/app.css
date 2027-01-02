@@ -2753,7 +2753,14 @@ a.btn:hover {
     font-size: 14px;
     padding-inline: 8px;
   }
-  /* Let long research, totals and actions scroll together in the sheet. */
+  /* Research scrolls in the sheet itself rather than a nested preview. */
+  .ask-ai .ai-preview:has(.plant-research) .ai-actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--panel);
+    padding-block: 6px;
+    border-top: 1px solid var(--line);
+  }
   .ask-ai .ai-preview:not(:has(.plan-scroll, .plant-research)) {
     display: flex;
     flex-direction: column;

@@ -777,25 +777,22 @@ export function InfoCard() {
                   <dd>{s.light.levels.map((l) => LIGHT_LABEL[l]).join(', ')}</dd>
                 </div>
                 <div>
-                  <dt>Height</dt>
-                  <dd>
-                    {fmt(s.size.height)} <Src s={s} group="size" />
-                  </dd>
+                  <dt>
+                    Height <Src s={s} group="size" />
+                  </dt>
+                  <dd>{fmt(s.size.height)}</dd>
                 </div>
                 <div>
-                  <dt>Soil</dt>
-                  <dd>
-                    {s.soil.textures.map((t) => SOIL_LABEL[t]).join(', ')}{' '}
-                    <Src s={s} group="soil" />
-                  </dd>
+                  <dt>
+                    Soil <Src s={s} group="soil" />
+                  </dt>
+                  <dd>{s.soil.textures.map((t) => SOIL_LABEL[t]).join(', ')}</dd>
                 </div>
                 <div>
-                  <dt>Water</dt>
-                  <dd>
-                    {listJoin(s.water.levels.map((w) => (w === 'medium' ? 'average' : w)))}
-                    {'\u00a0'}
-                    <Src s={s} group="water" />
-                  </dd>
+                  <dt>
+                    Water <Src s={s} group="water" />
+                  </dt>
+                  <dd>{listJoin(s.water.levels.map((w) => (w === 'medium' ? 'average' : w)))}</dd>
                 </div>
                 <WildlifeCard plant={s} />
                 <div class={s.toxic.toxic ? 'wide hazard' : 'wide'}>
@@ -1176,7 +1173,8 @@ function MichiganBloom({ s }: { s: Species }) {
       : names.join(', ');
   return (
     <p class="small muted">
-      Seen flowering in Michigan {range}, from {n} {n === 1 ? 'sighting' : 'sightings'} on{' '}
+      Seen flowering in Michigan: {range}, from {n} {n === 1 ? 'sighting' : 'sightings'} on
+      {'\u00a0'}
       <a
         href={url}
         target="_blank"
