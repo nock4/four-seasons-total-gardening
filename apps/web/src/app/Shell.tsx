@@ -693,15 +693,13 @@ export function LayersPanel() {
               </li>
             ))}
           </ul>
-        ) : (
+        ) : project.starter || beds ? (
           <p class="muted small">
             {project.starter
               ? 'Nothing planted yet.'
-              : beds
-                ? 'No plants yet. Pick one in Plants, then draw a drift in a bed.'
-                : 'No plants yet. Press B to draw a bed.'}
+              : 'No plants yet. Pick one in Plants, then draw a drift in a bed.'}
           </p>
-        )}
+        ) : null}
       </div>
       <Resizer side="l" />
     </aside>
