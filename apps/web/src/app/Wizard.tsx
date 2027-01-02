@@ -82,6 +82,10 @@ export function Wizard() {
 
   const finish = async () => {
     const site = wizardSite({ ...a, name: a.name.trim() || (await nextGardenName()) }, ctx);
+    if (starterId && !wizardStarterPlanting(site, a, starterId).length) {
+      setErr('No room for this bed. Choose a front yard with space by the street or another plan.');
+      return;
+    }
     await saveProject(site);
     openProject(site);
     const starter = starterId ? allStarters.find((s) => s.id === starterId) : undefined;
@@ -252,6 +256,11 @@ export function Wizard() {
                 </button>
               ))}
             </div>
+            {err && (
+              <p role="alert" class="error">
+                {err}
+              </p>
+            )}
             <RestOfYard a={a} set={set} units={st.units} />
             <div class="row end sticky-go">
               <button class="primary big" onClick={() => void finish()}>
@@ -447,7 +456,11 @@ export function RestyleDialog() {
   const [styleId, setStyleId] = useState(p.styleId ?? allStyles[0]!.id);
   const [kind, setKind] = useState<'style' | 'starter'>(p.starter ? 'starter' : 'style');
   const [starterId, setStarterId] = useState(p.starter?.id ?? allStarters[0]!.id);
-  const [beds, setBeds] = useState<string[]>(p.planting.beds.map((b) => b.id));
+  const defaultBeds = (id: string) =>
+    allStarters.find((s) => s.id === id)?.salt
+      ? p.planting.beds.filter((b) => b.id === 'street' || b.id === 'strip').map((b) => b.id)
+      : p.planting.beds.map((b) => b.id);
+  const [beds, setBeds] = useState<string[]>(p.starter?.beds ?? defaultBeds(starterId));
   const [upkeep, setUpkeep] = useState<WizardAnswers['upkeep']>('medium');
   const [budget, setBudget] = useState<WizardAnswers['budget']>('medium');
   const close = () => setState({ dialog: null });
@@ -528,7 +541,10 @@ export function RestyleDialog() {
                     role="radio"
                     class="choice"
                     aria-checked={starterId === s.id}
-                    onClick={() => setStarterId(s.id)}
+                    onClick={() => {
+                      setStarterId(s.id);
+                      setBeds(defaultBeds(s.id));
+                    }}
                   >
                     <strong>{s.name}</strong>
                     <span>{suitsText(s)}</span>

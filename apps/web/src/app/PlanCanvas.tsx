@@ -1420,9 +1420,9 @@ export function PlanCanvas({ month, preview }: { month: number; preview?: Projec
         inside: bb,
         leader: false,
         strict: true,
-        // close up a name that doesn't fit may sit beside with a leader; zoomed out it
-        // shrinks, abbreviates ("Front m.") and stays inside its own bed or is dropped
         ...rule,
+        // Keep the folio in its bed rather than leading a name across a neighbour.
+        leaderFallback: false,
         fs: 12,
         alts: b.label ? [number] : [],
         test: bedTest(b.polygon),

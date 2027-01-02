@@ -172,7 +172,7 @@ export function siteCommands(a: WizardAnswers): Command[] {
 }
 
 /** Bed outlines that fit around the house, walk and drive. Bigger budget, deeper beds. */
-export function bedCommands(p: Project, a: WizardAnswers): Command[] {
+export function bedCommands(p: Project, a: WizardAnswers, stripOnly = false): Command[] {
   const lot = p.site.lot;
   const W = Math.max(...lot.map((v) => v[0]));
   const D = Math.max(...lot.map((v) => v[1]));
@@ -195,7 +195,11 @@ export function bedCommands(p: Project, a: WizardAnswers): Command[] {
   const add = (id: string, label: string, x0: number, y0: number, x1: number, y1: number) => {
     if (x1 - x0 >= 1.5 && y1 - y0 >= 1.5) beds.push({ id, label, polygon: rect(x0, y0, x1, y1) });
   };
-  if (a.where !== 'back') {
+  if (stripOnly) {
+    // Reserve just the street edge, even on a small budget. Never substitute a back bed.
+    if (a.where !== 'back')
+      add('street', 'Street meadow', g, Math.max(hy1 + g, D - 2 - g), wx0 - g, D - g);
+  } else if (a.where !== 'back') {
     const fy0 = hy1 + g;
     const fy1 = Math.min(D - g, fy0 + depth);
     add('front-left', 'Front bed (left)', Math.max(g, hx0 - 1.5), fy0, wx0 - g, fy1);
@@ -203,7 +207,7 @@ export function bedCommands(p: Project, a: WizardAnswers): Command[] {
     if (a.budget !== 'low')
       add('street', 'Street meadow', g, Math.max(fy1 + 1.5, D - depth - g), wx0 - g, D - g);
   }
-  if (a.where !== 'front') {
+  if (!stripOnly && a.where !== 'front') {
     const by1 = Math.min(hy0 - 1.5, g + depth);
     add('back-border', 'Back border', g, g, W - g, by1);
     if (a.budget === 'high' && restDefault(a) !== 'meadow')
@@ -234,7 +238,12 @@ export function wizardSite(a: WizardAnswers, ctx: EngineContext, id?: string): P
 
 /** The planting step: beds + applyStyle over them. */
 export function wizardPlanting(p: Project, a: WizardAnswers, styleId: string): Command[] {
-  const beds = bedCommands(p, a);
+  const { cmds, ids } = wizardGround(p, a, false);
+  return [...cmds, { type: 'applyStyle', styleId, beds: ids, upkeep: a.upkeep, budget: a.budget }];
+}
+
+function wizardGround(p: Project, a: WizardAnswers, stripOnly: boolean) {
+  const beds = bedCommands(p, a, stripOnly);
   const polys = beds.map((c) => (c as Extract<Command, { type: 'addBed' }>).bed);
   const ids = polys.map((b) => b.id);
   const lawn =
@@ -244,20 +253,15 @@ export function wizardPlanting(p: Project, a: WizardAnswers, styleId: string): C
           p,
           polys.map((b) => b.polygon),
         );
-  return [
-    ...beds,
-    ...lawn,
-    { type: 'applyStyle', styleId, beds: ids, upkeep: a.upkeep, budget: a.budget },
-  ];
+  return { cmds: [...beds, ...lawn], ids };
 }
 
-/** The planting step from a starter plan: the same beds and lawn, then applyStarter. */
 export function wizardStarterPlanting(p: Project, a: WizardAnswers, starterId: string): Command[] {
-  const cmds = wizardPlanting(p, a, 'unused');
-  const last = cmds.pop() as Extract<Command, { type: 'applyStyle' }>;
+  const { cmds, ids } = wizardGround(p, a, starterId === 'salt-tolerant-hellstrip');
+  if (!ids.length) return [];
   return [
     ...cmds,
-    { type: 'applyStarter', starterId, beds: last.beds ?? [], upkeep: a.upkeep, budget: a.budget },
+    { type: 'applyStarter', starterId, beds: ids, upkeep: a.upkeep, budget: a.budget },
   ];
 }
 
