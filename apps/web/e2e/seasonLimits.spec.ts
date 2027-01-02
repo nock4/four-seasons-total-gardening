@@ -22,6 +22,7 @@ test('long names and single-bed estimates stay legible', async ({ page }) => {
   const title = page.locator('.topbar h1');
   await expect(title).toHaveAttribute('title', name);
   await expect(title).toHaveCSS('text-overflow', 'ellipsis');
+  await expect(title).toHaveCSS('white-space', 'nowrap');
   if (await page.getByRole('radio', { name: 'Plant', exact: true }).isVisible()) {
     await page.getByRole('radio', { name: 'Plant', exact: true }).click();
     await expect(page.locator('[data-tool="matrix"] .tl')).toHaveText('Ground cover');

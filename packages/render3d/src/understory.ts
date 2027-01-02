@@ -87,7 +87,7 @@ export function understory(
       const crest = at(base, a, w * rand(0.04, 0.17), h * rand(0.4, 1) * (mace ? 0.7 : 1));
       const knee = at(crest, a + 0.4, w * 0.12, -crest.y * 0.28);
       const tip = at(knee, mace ? a + 0.82 : a, w * rand(0.06, 0.23), -knee.y * rand(0.52, 0.98));
-      const c = shade(mace || i % 3 === 0 ? '#bf9e6b' : '#667739', rand(0.6, 1.3));
+      const c = shade(mace ? '#d9bd86' : i % 3 === 0 ? '#bf9e6b' : '#667739', rand(0.6, 1.3));
       const width = w * (mace ? 0.04 : 0.033);
       strip(base, crest, a, width, width, shade(c, 0.71));
       strip(crest, knee, a, width, width * 0.77, c);

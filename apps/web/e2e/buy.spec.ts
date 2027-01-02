@@ -18,6 +18,7 @@ test('plant card links dated catalog evidence and the printable list has a state
   const jump = page.getByRole('button', { name: 'Where to buy' });
   await jump.click();
   const directory = page.getByRole('region', { name: /Where to buy/ });
+  await expect(directory.getByRole('heading')).toHaveText('Where to buy Wild bergamot');
   await expect(directory.getByRole('heading')).toBeInViewport();
   await expect(directory.getByText('On their plant list').first()).toHaveCSS(
     'text-decoration-line',

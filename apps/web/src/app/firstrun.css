@@ -671,11 +671,7 @@ button.big {
     gap: 3px;
   }
   .topbar .title h1 {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    /* Use the same single-line ellipsis as desktop beside the save mark. */
     line-height: 1.15;
   }
   .topbar .saved {
