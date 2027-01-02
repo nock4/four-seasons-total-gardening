@@ -79,6 +79,11 @@ export function specimen(
     );
   const liatris = preview && s.id === 'marsh-blazing-star';
   const ginger = s.id === 'wild-ginger' && !!monthLook(s, month).leaf;
+  const geranium = s.id === 'wild-geranium' && !!monthLook(s, month).leaf;
+  // The record measures one crown, not its neighbours on a rhizome. Let
+  // established ginger fill its planting interval with daughter crowns.
+  if (ginger && month >= 5 && (age === 'year3' || age === 'mature'))
+    w = Math.max(w, s.size.spacing);
   const native = hasUnderstory(s.id);
   if (!native && !ginger && !card && !form && !liatris && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
@@ -478,23 +483,29 @@ export function specimen(
   } else if (ginger) {
     // Fold broad, notched blades around a raised midrib. Each pair springs
     // from the same crown; retain the ordinary litter model after leaf fall.
-    for (let i = 0; i < countFor(15); i++) {
-      const a = i * 2.4 + rand(-0.28, 0.28);
-      const base = radial(origin, a, w * (i < 2 ? 0.04 : 0.24), h * rand(0.58, 0.9));
-      stem(origin, base, 0.005);
-      const mid = radial(base, a, w * 0.15, h * 0.07);
-      const tip = radial(base, a, w * 0.44, -h * 0.19);
-      for (const sign of [-1, 1]) {
-        const tint = shade(leaf, rand(0.88, 1.32));
-        const edge = (x: number, z: number) =>
-          radial(radial(base, a, w * x), a + (sign * Math.PI) / 2, w * z, -h * 0.06);
-        const lobe = edge(-0.14, 0.15),
-          outer = edge(0.04, 0.28),
-          rim = edge(0.22, 0.24);
-        tri(base, lobe, mid, tint);
-        tri(lobe, outer, mid, tint);
-        tri(outer, rim, mid, tint);
-        tri(rim, tip, mid, shade(tint, 1.1));
+    // https://illinoiswildflowers.info/woodland/plants/wild_ginger.htm
+    const pairs = countFor(10);
+    for (let i = 0; i < pairs; i++) {
+      const angle = i * 2.4;
+      const root = radial(origin, angle, w * 0.48 * Math.sqrt(i / pairs));
+      for (const side of [-1, 1]) {
+        const a = angle + side * 1.35 + rand(-0.28, 0.28);
+        const base = radial(root, a, w * 0.065, h * rand(0.58, 0.9));
+        stem(root, base, 0.005);
+        const mid = radial(base, a, w * 0.15, h * 0.07);
+        const tip = radial(base, a, w * 0.44, -h * 0.19);
+        for (const sign of [-1, 1]) {
+          const tint = shade(leaf, rand(0.88, 1.32));
+          const edge = (x: number, z: number) =>
+            radial(radial(base, a, w * x), a + (sign * Math.PI) / 2, w * z, -h * 0.06);
+          const lobe = edge(-0.14, 0.15),
+            outer = edge(0.04, 0.28),
+            rim = edge(0.22, 0.24);
+          tri(base, lobe, mid, tint);
+          tri(lobe, outer, mid, tint);
+          tri(outer, rim, mid, tint);
+          tri(rim, tip, mid, shade(tint, 1.1));
+        }
       }
     }
   } else if (liatris) {
@@ -548,7 +559,26 @@ export function specimen(
       const a = i * 2.4;
       const tip = radial(origin, a, w * rand(0.14, 0.39), h * rand(0.74, 1));
       stem(origin, tip, 0.006);
-      if (state.leaf)
+      if (geranium) {
+        // Five broad lobes at the end of each petiole, not narrow blades
+        // growing straight from the ground. Keep the flowering stems above.
+        // https://illinoiswildflowers.info/woodland/plants/wild_geranium.htm
+        for (let j = 0; j < 4; j++) {
+          const b = a + j * 2.4;
+          const reach = rand(0.05, 0.36);
+          const hub = radial(origin, b, w * reach, h * (0.81 - reach) * rand(0.85, 1.05));
+          stem(origin, hub, 0.004);
+          const tint = shade(leaf, rand(0.74, 1.28));
+          for (let k = -2; k <= 2; k++) {
+            const d = b + k * 1.08;
+            const length = w * (0.18 - Math.abs(k) * 0.018);
+            const end = radial(hub, d, length, -length * 0.28);
+            const mid = radial(hub, d, length * 0.64, length * 0.08);
+            strip(mid, hub, d, length * 0.75, 0, tint);
+            strip(mid, end, d, length * 0.75, 0, tint);
+          }
+        }
+      } else if (state.leaf)
         for (let j = 0; j < 8; j++) {
           const b = a + j * 2.4;
           const t = low || fan ? 0.025 : j * 0.082;
@@ -1185,13 +1215,15 @@ export function specimen(
           : 1;
   const stature = collapsed
     ? 0.09
-    : phlox && drying
-      ? 0.52
-      : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
-        ? columbine
-          ? 0.56
-          : 0.26
-        : 1;
+    : ginger
+      ? 0.8
+      : phlox && drying
+        ? 0.52
+        : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
+          ? columbine
+            ? 0.56
+            : 0.26
+          : 1;
   geo.scale(w / size.x, (stature * slump * height) / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
