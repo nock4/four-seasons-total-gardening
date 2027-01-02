@@ -264,6 +264,19 @@ datasets:
     status: use
     exclude: third-party text, images and datasets; only our compiled facts
     credit: FSTG prairie dropseed review (2026-12-31), individual references in evidence.
+  - id: fstg-salt-review-2027-01
+    title: FSTG salt review
+    publisher: Four Seasons Total Gardening contributors
+    version: 2027-01-02
+    access: archive
+    url: https://github.com/nock4/four-seasons-total-gardening/tree/main/regions/us-mi-se/evidence
+    license: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+    fields: [soil.salt]
+    geography: Michigan garden use
+    status: use
+    exclude: third-party text, images and datasets; only our compiled facts
+    credit: FSTG salt review (2027-01-02), individual references in evidence.
   - id: fstg-plant-review-2027-01
     title: FSTG plant review
     publisher: Four Seasons Total Gardening contributors

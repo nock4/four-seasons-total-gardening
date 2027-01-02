@@ -41,6 +41,30 @@ it('reserves columbine flowers for later years and lowers spent geranium and phl
 });
 const by = (id: string) => species.find((s) => s.id === id)!;
 
+it('fills a planting interval with established ginger but not a new plug', () => {
+  const s = by('wild-ginger');
+  for (const m of [5, 6, 7, 8, 9, 10]) {
+    const scale = seasonLook(s, m === 5 ? 'spring' : m < 9 ? 'summer' : 'fall', m).height;
+    const mesh = specimen(s, m, s.size.height * scale, s.size.spread)!;
+    const size = mesh.geometry.boundingBox!.getSize(new T.Vector3());
+    expect(size.x).toBeCloseTo(s.size.spacing, 3);
+    expect(size.y).toBeGreaterThanOrEqual(0.15);
+    expect(size.y).toBeLessThanOrEqual(0.2);
+  }
+  const plug = specimen(s, 7, 0.1, 0.08, false, 0.3, undefined, 'year1')!;
+  expect(plug.geometry.boundingBox!.getSize(new T.Vector3()).x).toBeCloseTo(0.08, 3);
+});
+
+it('carries the summer geranium mound on raised petioles', () => {
+  const s = by('wild-geranium');
+  const mesh = specimen(s, 7, s.size.height, s.size.spread)!;
+  const p = mesh.geometry.getAttribute('position');
+  let raised = 0;
+  for (let i = 0; i < p.count; i++) if (p.getY(i) > 0.23) raised++;
+  expect(raised / p.count).toBeGreaterThan(0.6);
+  expect(mesh.geometry.boundingBox!.getSize(new T.Vector3()).x).toBeCloseTo(s.size.spread, 3);
+});
+
 function display(id: string, month: number, age: 'year1' | 'mature' = 'mature') {
   const root = new T.Group();
   const bark = new T.Mesh(new T.BoxGeometry(0.4, 0.3, 0.3).translate(0, 0.76, 0));
@@ -211,6 +235,58 @@ it('keeps October boneset between summer bloom and winter fluff', () => {
   expect(palette).toContain('#998e7d');
   expect(palette).not.toContain('#d6d3ca');
   expect(palette).not.toContain(by('boneset').bloom.colour);
+});
+
+it('turns nodding prairie smoke trios into silky seed heads through May', () => {
+  for (const month of [4, 5, 6, 7, 10]) {
+    const palette = colours('prairie-smoke', month);
+    expect(palette.has('#dd617e')).toBe(month <= 5);
+    expect(palette.has('#fff3e5')).toBe(month >= 5 && month <= 7);
+  }
+});
+
+it('keeps Virginia creeper drifts low unless they can climb a fence', () => {
+  const project = structuredClone(demo) as unknown as Project;
+  const s = by('virginia-creeper');
+  project.planting.drifts = [
+    {
+      id: 'vine-bed',
+      speciesId: s.id,
+      polygon: [
+        [1, 11],
+        [4, 11],
+        [4, 14],
+        [1, 14],
+      ],
+      count: 1,
+    },
+  ];
+  project.objects = [];
+  const yard = () =>
+    buildYard(project, [s], objects, {
+      month: 10,
+      season: 'fall',
+      age: 'mature',
+      createPlant: () => new T.Group(),
+    }).group;
+  const sprawl = yard().getObjectByName('vine-sprawl:virginia-creeper')!;
+  expect(new T.Box3().setFromObject(sprawl).max.y).toBeLessThan(0.6);
+  const tint = new T.Color();
+  (sprawl.children[0] as T.InstancedMesh).getColorAt(0, tint);
+  expect(tint.r).toBeGreaterThan(tint.g);
+  project.objects = [
+    {
+      id: 'f',
+      typeId: 'fence',
+      rotation: 0,
+      at: [2.5, 12.5],
+      params: { length: 4, height: 2, depth: 0.2 },
+    },
+  ];
+  const climbing = yard().getObjectByName('vine:virginia-creeper')!;
+  const bounds = new T.Box3().setFromObject(climbing);
+  expect(bounds.max.y).toBeGreaterThan(1);
+  expect(bounds.max.y).toBeLessThan(3);
 });
 
 it('keeps pale mint flowers within the summer bloom window', () => {

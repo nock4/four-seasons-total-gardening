@@ -19,7 +19,10 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://explorer.natureserve.org/AboutTheData/UseGuidelinesCitations",
       "contentSha256": "0215163a07614fc14db1bba085b21809073992176a375bb770bd3dc0b751a7fa",
-      "quotedValue": { "miRank": "SNR", "globalRank": "G5" },
+      "quotedValue": {
+        "miRank": "SNR",
+        "globalRank": "G5"
+      },
       "normalizedValue": "SNR",
       "unit": null,
       "scope": "Michigan subnation rank; check assessment date before use",
@@ -60,7 +63,10 @@
       "license": "US-PD-federal",
       "licenseUrl": "https://www.law.cornell.edu/uscode/text/17/105",
       "contentSha256": "8f68fc088889d4742b99d613fdd2b27e5e951fd6cc5b7dc593de53fd88e05ecf",
-      "quotedValue": { "MW": "OBL", "NCNE": "OBL" },
+      "quotedValue": {
+        "MW": "OBL",
+        "NCNE": "OBL"
+      },
       "normalizedValue": "OBL",
       "unit": null,
       "scope": "MW and NCNE national ratings before Great Lakes subregion check",
@@ -72,8 +78,14 @@
         "extractorA": "nwpl-header@1",
         "extractorB": "nwpl-scan@1",
         "agree": true,
-        "valueA": { "MW": "OBL", "NCNE": "OBL" },
-        "valueB": { "MW": "OBL", "NCNE": "OBL" }
+        "valueA": {
+          "MW": "OBL",
+          "NCNE": "OBL"
+        },
+        "valueB": {
+          "MW": "OBL",
+          "NCNE": "OBL"
+        }
       },
       "conflicts": [],
       "holdReasons": [],
@@ -84,6 +96,57 @@
         "at": "2026-12-19T07:05:13.270Z",
         "decision": "approved",
         "note": "applied to species.json water.wetlandIndicator",
+        "auto": true
+      }
+    },
+    {
+      "claimId": "bda460678b6cd0dd",
+      "taxon": "Eutrochium maculatum",
+      "conceptId": "wcvp:3130619",
+      "field": "soil.salt",
+      "source": "fstg-salt-review-2027-01",
+      "sourceTitle": "FSTG salt review",
+      "release": "2027-01-02",
+      "url": "https://bluethumb.org/plantfinder/eupatorium-maculatum/",
+      "recordId": "spotted-joe-pye.soil.salt",
+      "accessed": "2027-01-02",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "contentSha256": "bda460678b6cd0dd2c0146e81271221b9a90bc522a5cfba13785898590dd4cd6",
+      "quotedValue": "Blue Thumb rates salt tolerance as low.",
+      "normalizedValue": "low",
+      "unit": null,
+      "scope": "Minnesota garden guidance. Combined leaf or root-zone exposure, not separate soil and spray ratings or a deicer threshold.",
+      "method": "Direct grade. No conversion. The profile explicitly lists Eutrochium maculatum.",
+      "packValue": null,
+      "packProvenance": "unknown",
+      "related": null,
+      "verifier": {
+        "extractorA": "Publication grade",
+        "extractorB": "Review sheet check",
+        "agree": true,
+        "valueA": "low",
+        "valueB": "low"
+      },
+      "conflicts": [],
+      "holdReasons": [],
+      "state": "reviewed",
+      "confidence": "high",
+      "citations": [
+        {
+          "url": "https://bluethumb.org/plantfinder/eupatorium-maculatum/",
+          "accessed": "2027-01-02"
+        },
+        {
+          "url": "https://bluethumb.org/about-the-plant-finder/",
+          "accessed": "2027-01-02"
+        }
+      ],
+      "review": {
+        "reviewer": "vivi-auto",
+        "at": "2027-01-02T06:09:37.719Z",
+        "decision": "approved",
+        "note": "Applied to species.json soil.salt",
         "auto": true
       }
     }

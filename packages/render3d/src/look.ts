@@ -158,7 +158,7 @@ export function seasonLook(s: Species, season: Season, month = MONTH[season]) {
       ? 0.08
       : state.standing
         ? 0.8
-        : season === 'spring' && !state.inBloom
+        : season === 'spring' && !state.inBloom && !(s.id === 'wild-ginger' && month === 5)
           ? 0.5
           : 1;
   return { ...state, height };

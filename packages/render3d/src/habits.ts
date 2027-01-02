@@ -84,6 +84,11 @@ export function specimen(
     );
   const liatris = preview && s.id === 'marsh-blazing-star';
   const ginger = s.id === 'wild-ginger' && !!monthLook(s, month).leaf;
+  const geranium = s.id === 'wild-geranium' && !!monthLook(s, month).leaf;
+  // The record measures one crown, not its neighbours on a rhizome. Let
+  // established ginger fill its planting interval with daughter crowns.
+  if (ginger && month >= 5 && (age === 'year3' || age === 'mature'))
+    w = Math.max(w, s.size.spacing);
   const native = hasUnderstory(s.id);
   if (!native && !ginger && !card && !form && !liatris && !monthLook(s, month).litter) return null;
   const state = monthLook(s, month),
@@ -329,6 +334,8 @@ export function specimen(
     for (let i = 0; i < countFor(mountain ? 7 : 4); i++) {
       const a = i * 2.4;
       const tip = radial(origin, a, w * rand(0.14, 0.33), h * rand(0.76, 1));
+      // Illinois Wildflowers, Solidago speciosa: erect, ascending branches.
+      if (showy) tip.multiply(new T.Vector3(0.7, 1, 0.7));
       let prev = origin;
       for (let j = 1; j <= 10; j++) {
         const t = j / 10;
@@ -395,15 +402,15 @@ export function specimen(
         const t = j / n,
           angle = a + j * 2.4;
         const depth = spray?.depth ?? (showy ? 0.31 : 0.035);
-        const reach = w * (spray?.spread ?? (showy ? 0.11 : 0.16));
+        const reach = w * (spray?.spread ?? (showy ? 0.064 : 0.16));
         const end =
           j === 0
             ? tip
             : radial(
-                tip,
+                showy ? tip.clone().multiplyScalar(1 - t * depth) : tip,
                 angle,
-                reach * (showy || depth > 0.2 ? 0.22 + t : rand(0.57, 1)),
-                -h * t * depth,
+                reach * (showy ? 0.55 + t * 0.48 : depth > 0.2 ? 0.22 + t : rand(0.57, 1)),
+                showy ? 0 : -h * t * depth,
               );
         const fork = tip.clone().multiplyScalar(1 - t * depth - (showy ? 0.08 : 0.13));
         if (j) stem(fork, end, 0.003);
@@ -419,16 +426,19 @@ export function specimen(
               const bud = radial(joint, b, r * 1.55, r * (1.2 + side * 0.6));
               stem(joint, bud, 0.0025);
               dome(bud, r * 0.74, -r * 0.56, spray.secondary, 7);
-              dome(bud, r * 0.27, r * 0.24, '#e4af54', 4);
+              if (s.id === 'sky-blue-aster') dome(bud, r * 0.36, r * 0.42, '#e4af54', 5);
+              else dome(bud, r * 0.27, r * 0.24, '#e4af54', 4);
             }
           }
-          dome(end, r * 0.39, r * 0.32, '#ffcb38');
+          // Lift the yellow disc clear of the blue rays at a low viewing angle.
+          const sky = s.id === 'sky-blue-aster';
+          dome(end, r * (sky ? 0.49 : 0.39), r * (sky ? 0.59 : 0.32), '#ffcb38');
           const violet = s.id === 'new-england-aster';
           const rays = violet ? 16 : 11;
           for (let k = 0; k < rays; k++) {
             const b = (k * tau) / rays;
             strip(
-              radial(end, b, r * 0.29),
+              radial(end, b, r * (sky ? 0.4 : 0.29)),
               radial(end, b, r, r * (0.58 * Math.cos(b - angle) + rand(-0.28, 0.11))),
               b,
               r * 0.22,
@@ -457,24 +467,26 @@ export function specimen(
       }
     }
   } else if (s.id === 'wild-mint' && (state.leaf || flower)) {
-    for (let i = 0; i < countFor(6); i++) {
-      const tip = radial(origin, i * 2.4, w * rand(0.1, 0.37), h * rand(0.75, 1));
+    // Illinois Wildflowers, field mint: keep a leafy tip above the axillary rings.
+    const nodes = [0, 0.12, 0.23, 0.35, 0.48, 0.68, 0.88, 1];
+    for (let i = 0; i < countFor(flower ? 4 : 6); i++) {
+      const tip = radial(origin, i * 2.4, w * (flower ? 0.34 : rand(0.1, 0.37)), h * rand(0.75, 1));
       stem(origin, tip, 0.004);
       for (let j = 1; j <= 7; j++) {
-        const node = tip.clone().multiplyScalar(j / 7);
+        const node = tip.clone().multiplyScalar(flower ? nodes[j]! : j / 7);
         for (const side of [0, Math.PI])
           blade(
             node,
             i + (j * Math.PI) / 2 + side,
-            w * 0.19,
-            h * (flower ? 0.018 : 0.07),
-            w * 0.08,
+            w * (flower && j >= 4 ? 0.14 : 0.19),
+            h * (flower && j < 7 ? -0.045 : 0.07),
+            w * (flower ? 0.06 : 0.08),
             shade(leaf, rand(0.8, 1.2)),
           );
-        if (flower && fertile(i) && j >= 3 && j < 7)
+        if (flower && fertile(i) && j >= 4 && j < 7)
           for (let k = 0; k < 8; k++) {
             // Dense lilac whorls above opposite leaf pairs, below a leafy tip.
-            const p = radial(node, (k * tau) / 8 + j, 0.026, 0.019);
+            const p = radial(node, (k * tau) / 8 + j, k % 2 ? 0.022 : 0.015, k % 2 ? 0.01 : 0.021);
             dome(p, 0.014, 0.015, k % 4 ? '#bfabe8' : '#f6eaff', 5);
             dome(p, 0.014, -0.011, '#ae91ce', 4);
           }
@@ -483,23 +495,29 @@ export function specimen(
   } else if (ginger) {
     // Fold broad, notched blades around a raised midrib. Each pair springs
     // from the same crown; retain the ordinary litter model after leaf fall.
-    for (let i = 0; i < countFor(15); i++) {
-      const a = i * 2.4 + rand(-0.28, 0.28);
-      const base = radial(origin, a, w * (i < 2 ? 0.04 : 0.24), h * rand(0.58, 0.9));
-      stem(origin, base, 0.005);
-      const mid = radial(base, a, w * 0.15, h * 0.07);
-      const tip = radial(base, a, w * 0.44, -h * 0.19);
-      for (const sign of [-1, 1]) {
-        const tint = shade(leaf, rand(0.88, 1.32));
-        const edge = (x: number, z: number) =>
-          radial(radial(base, a, w * x), a + (sign * Math.PI) / 2, w * z, -h * 0.06);
-        const lobe = edge(-0.14, 0.15),
-          outer = edge(0.04, 0.28),
-          rim = edge(0.22, 0.24);
-        tri(base, lobe, mid, tint);
-        tri(lobe, outer, mid, tint);
-        tri(outer, rim, mid, tint);
-        tri(rim, tip, mid, shade(tint, 1.1));
+    // https://illinoiswildflowers.info/woodland/plants/wild_ginger.htm
+    const pairs = countFor(10);
+    for (let i = 0; i < pairs; i++) {
+      const angle = i * 2.4;
+      const root = radial(origin, angle, w * 0.48 * Math.sqrt(i / pairs));
+      for (const side of [-1, 1]) {
+        const a = angle + side * 1.35 + rand(-0.28, 0.28);
+        const base = radial(root, a, w * 0.065, h * rand(0.58, 0.9));
+        stem(root, base, 0.005);
+        const mid = radial(base, a, w * 0.15, h * 0.07);
+        const tip = radial(base, a, w * 0.44, -h * 0.19);
+        for (const sign of [-1, 1]) {
+          const tint = shade(leaf, rand(0.88, 1.32));
+          const edge = (x: number, z: number) =>
+            radial(radial(base, a, w * x), a + (sign * Math.PI) / 2, w * z, -h * 0.06);
+          const lobe = edge(-0.14, 0.15),
+            outer = edge(0.04, 0.28),
+            rim = edge(0.22, 0.24);
+          tri(base, lobe, mid, tint);
+          tri(lobe, outer, mid, tint);
+          tri(outer, rim, mid, tint);
+          tri(rim, tip, mid, shade(tint, 1.1));
+        }
       }
     }
   } else if (liatris) {
@@ -537,6 +555,46 @@ export function specimen(
         }
       }
     }
+  } else if (s.id === 'prairie-smoke' && month >= 4 && month <= 7) {
+    // Illinois Wildflowers, Geum triflorum: trios nod, then turn up as
+    // the feathery styles lengthen. May overlap is a display estimate.
+    for (let i = 0; i < countFor(17); i++)
+      blade(
+        origin,
+        i * 2.4,
+        w * rand(0.24, 0.51),
+        h * rand(0.08, 0.32),
+        w * 0.12,
+        shade(leaf, rand(0.78, 1.24)),
+      );
+    for (let i = 0; i < countFor(3); i++) {
+      if (!fertile(i)) continue;
+      const a = i * 2.4,
+        fork = radial(origin, a, w * 0.21, h * rand(0.49, 0.67));
+      stem(origin, fork, 0.005, '#923e50');
+      for (let j = 0; j < 3; j++) {
+        const b = a + (j * tau) / 3,
+          top = radial(fork, b, w * 0.17, h * rand(0.12, 0.21));
+        stem(fork, top, 0.004, '#b35160');
+        if (month === 4 || (month === 5 && j === 1)) {
+          const neck = radial(top, b, w * 0.047, -h * 0.04);
+          stem(top, neck, 0.004, '#b35160');
+          const bell = radial(neck, b, w * 0.018, -h * 0.045);
+          dome(bell, w * 0.061, h * 0.05, '#dd617e');
+          dome(bell, w * 0.061, -h * 0.04, '#f49ba7');
+        } else {
+          dome(top, w * 0.047, -h * 0.034, '#bd6270', 5);
+          for (let k = 0; k < 10; k++) {
+            const d = b + k * 2.4,
+              length = h * rand(0.14, 0.25);
+            const bend = radial(top, d, w * 0.046, length * 0.6);
+            const end = radial(radial(bend, d, w * 0.048, length * 0.4), b, w * 0.05);
+            strip(top, bend, d, w * 0.019, w * 0.027, '#efa6b3');
+            strip(bend, end, d, w * 0.027, 0, k % 2 ? '#fff3e5' : '#ffd4dc');
+          }
+        }
+      }
+    }
   } else if (
     (!card && form && !['daisy', 'button', 'plume'].includes(form)) ||
     (!card && s.id === 'prairie-smoke')
@@ -553,7 +611,26 @@ export function specimen(
       const a = i * 2.4;
       const tip = radial(origin, a, w * rand(0.14, 0.39), h * rand(0.74, 1));
       stem(origin, tip, 0.006);
-      if (state.leaf)
+      if (geranium) {
+        // Five broad lobes at the end of each petiole, not narrow blades
+        // growing straight from the ground. Keep the flowering stems above.
+        // https://illinoiswildflowers.info/woodland/plants/wild_geranium.htm
+        for (let j = 0; j < 4; j++) {
+          const b = a + j * 2.4;
+          const reach = rand(0.05, 0.36);
+          const hub = radial(origin, b, w * reach, h * (0.81 - reach) * rand(0.85, 1.05));
+          stem(origin, hub, 0.004);
+          const tint = shade(leaf, rand(0.74, 1.28));
+          for (let k = -2; k <= 2; k++) {
+            const d = b + k * 1.08;
+            const length = w * (0.18 - Math.abs(k) * 0.018);
+            const end = radial(hub, d, length, -length * 0.28);
+            const mid = radial(hub, d, length * 0.64, length * 0.08);
+            strip(mid, hub, d, length * 0.75, 0, tint);
+            strip(mid, end, d, length * 0.75, 0, tint);
+          }
+        }
+      } else if (state.leaf)
         for (let j = 0; j < 8; j++) {
           const b = a + j * 2.4;
           const t = low || fan ? 0.025 : j * 0.082;
@@ -1190,13 +1267,15 @@ export function specimen(
           : 1;
   const stature = collapsed
     ? 0.09
-    : phlox && drying
-      ? 0.52
-      : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
-        ? columbine
-          ? 0.56
-          : 0.26
-        : 1;
+    : ginger
+      ? 0.8
+      : phlox && drying
+        ? 0.52
+        : (columbine || s.id === 'twoleaf-miterwort') && state.leaf && !flower
+          ? columbine
+            ? 0.56
+            : 0.26
+          : 1;
   geo.scale(w / size.x, (stature * slump * height) / size.y, w / size.z);
   geo.computeVertexNormals();
   geo.computeBoundingBox();
