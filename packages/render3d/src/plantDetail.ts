@@ -2,7 +2,7 @@ import * as T from 'three';
 import type { PickInfo } from './scene';
 
 /** Project the actual vertex colours onto two elevations and a plan view. */
-export function cutout(model: T.Mesh, separateHeads = false) {
+export function cutout(model: T.Mesh) {
   if (typeof document === 'undefined') return model.clone();
   const g = model.geometry,
     p = g.getAttribute('position'),
@@ -21,7 +21,7 @@ export function cutout(model: T.Mesh, separateHeads = false) {
   if (!foliage) return model.clone();
   foliage.scale(scale, scale);
   const heads =
-    fountain && separateHeads
+    fountain && model.userData.panicleTint !== undefined
       ? document.createElement('canvas').getContext('2d', { willReadFrequently: true })
       : null;
   if (heads) {
@@ -180,7 +180,7 @@ export function cutout(model: T.Mesh, separateHeads = false) {
     coverage.userData.meadow = true;
     const veil = new T.MeshBasicMaterial({
       map: coverage,
-      color: 0xdec2b8,
+      color: model.userData.panicleTint,
       transparent: true,
       depthWrite: false,
       side: T.DoubleSide,
