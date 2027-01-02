@@ -10,6 +10,7 @@
     "red": "#b8322a",
     "burgundy": "#913948",
     "reddish bronze": "#996349",
+    "muted bronze": "#908255",
     "copper": "#b68e68",
     "orange": "#c57830",
     "yellow": "#d6aa3a",
@@ -112,10 +113,13 @@
       "dormant": 11
     },
     "big-leaved-aster": {
-      "sources": ["https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/"],
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/eurybia-macrophylla/",
+        "https://wildflower.org/plants/result.php?id_plant=EUMA27"
+      ],
       "estimate": true,
       "habit": "seasonal",
-      "green": "light green",
+      "green": "dark green",
       "greenMonths": [5, 6, 7, 8, 9, 10],
       "fall": {},
       "dormant": 11
@@ -177,12 +181,16 @@
       "dormant": 11
     },
     "boneset": {
-      "sources": ["https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/"],
+      "sources": [
+        "https://plants.ces.ncsu.edu/plants/eupatorium-perfoliatum/",
+        "https://archive.epa.gov/ecopage/web/pdf/eupatorium_perfoliatum.pdf",
+        "https://plantnative.org/native-plants/boneset-eupatorium-perfoliatum.htm"
+      ],
       "estimate": true,
       "habit": "seasonal",
       "green": "green",
-      "greenMonths": [5, 6, 7, 8, 9, 10],
-      "fall": {},
+      "greenMonths": [5, 6, 7, 8, 9],
+      "fall": { "10": "muted bronze" },
       "dormant": 11
     },
     "bottlebrush-grass": {

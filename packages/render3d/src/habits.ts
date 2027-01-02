@@ -20,11 +20,20 @@ const radial = (p: T.Vector3, a: number, r: number, y = 0) =>
 const shade = (c: string, k: number) => new T.Color(c).multiplyScalar(k).getStyle();
 
 // Display estimates: spread and depth of the spray as fractions of the plant.
-const sprays: Record<string, { heads: number; spread: number; depth: number; radius: number }> = {
+const sprays: Record<
+  string,
+  { heads: number; spread: number; depth: number; radius: number; secondary?: string }
+> = {
   'new-england-aster': { heads: 11, spread: 0.18, depth: 0.08, radius: 0.028 },
-  'smooth-aster': { heads: 6, spread: 0.26, depth: 0.16, radius: 0.024 },
-  'sky-blue-aster': { heads: 8, spread: 0.18, depth: 0.25, radius: 0.021 },
-  'heart-leaved-aster': { heads: 13, spread: 0.24, depth: 0.29, radius: 0.017 },
+  'smooth-aster': { heads: 6, spread: 0.26, depth: 0.16, radius: 0.024, secondary: '#a4ade5' },
+  'sky-blue-aster': { heads: 8, spread: 0.18, depth: 0.25, radius: 0.021, secondary: '#92a8e1' },
+  'heart-leaved-aster': {
+    heads: 13,
+    spread: 0.24,
+    depth: 0.29,
+    radius: 0.017,
+    secondary: '#9787da',
+  },
   'big-leaved-aster': { heads: 7, spread: 0.28, depth: 0.045, radius: 0.022 },
 };
 
@@ -185,8 +194,8 @@ export function specimen(
   const spray = Object.hasOwn(sprays, s.id) ? sprays[s.id] : undefined;
   const showy = s.id === 'showy-goldenrod';
   const zigzag = s.id === 'zigzag-goldenrod';
-  // Use the existing dry transition until the green-to-seed stage is calibrated.
-  const boneset = s.id === 'boneset' && month !== 10;
+  const boneset = s.id === 'boneset';
+  const bronze = boneset && month === 10;
   const mountain = s.id === 'virginia-mountain-mint';
 
   function pappus(p: T.Vector3, r: number) {
@@ -315,16 +324,40 @@ export function specimen(
         if (zigzag) stem(prev, node, 0.005);
         prev = node;
         if (state.leaf && j < 9) {
-          const basal = s.id === 'big-leaved-aster' && j < 5;
-
+          if (s.id === 'big-leaved-aster' && j < 5) {
+            // Two back lobes flank the petiole; fold along the midrib.
+            const direction = a + j * 2.4;
+            const base = node.clone().multiplyScalar(0.45);
+            stem(origin, base, 0.004);
+            const mid = radial(base, direction, w * 0.15, h * 0.067);
+            const point = radial(base, direction, w * 0.39, h * 0.04);
+            const tint = shade(leaf, rand(0.83, 1.22));
+            for (const sign of [-1, 1]) {
+              const edge = (x: number, z: number) =>
+                radial(
+                  radial(base, direction, w * x),
+                  direction + (sign * Math.PI) / 2,
+                  w * z,
+                  h * 0.027,
+                );
+              const lobe = edge(-0.07, 0.1),
+                rim = edge(0.06, 0.18),
+                front = edge(0.22, 0.14);
+              tri(base, lobe, mid, tint);
+              tri(lobe, rim, mid, tint);
+              tri(rim, front, mid, tint);
+              tri(front, point, mid, shade(tint, 1.12));
+            }
+            continue;
+          }
           for (let k = 0; k < (boneset || mountain ? 2 : 1); k++)
             blade(
-              basal ? node.clone().multiplyScalar(0.45) : node,
+              node,
               zigzag ? side : a + j * (boneset || mountain ? Math.PI / 2 : 2.4) + k * Math.PI,
-              w * (basal ? 0.38 : mountain ? 0.15 : 0.31) * (1 - t * 0.65),
-              h * 0.065,
-              w * (basal ? 0.26 : mountain ? 0.044 : zigzag ? 0.18 : 0.095) * (1 - t * 0.6),
-              shade(leaf, rand(0.83, 1.22)),
+              w * (mountain ? 0.15 : 0.31) * (1 - t * 0.65),
+              h * (bronze ? -0.044 : 0.065),
+              w * (mountain ? 0.044 : zigzag ? 0.18 : 0.095) * (1 - t * 0.6),
+              shade(bronze && (j + i) % 4 === 0 ? '#785958' : leaf, rand(0.83, 1.22)),
             );
         }
         if (zigzag && fertile(i) && (flower || seeds) && j >= 5) {
@@ -363,6 +396,19 @@ export function specimen(
         if (j) stem(fork, end, 0.003);
         if (spray && flower) {
           const r = spray.radius * rand(1.07, 1.4);
+          // Illinois Wildflowers (checked 2027-01-01): secondary branches of
+          // blue/lavender heads. Group fine rays into fans at garden scale.
+          if (spray.secondary && j > 0) {
+            const joint = fork.clone().lerp(end, 0.56);
+            for (const side of [-1, 1]) {
+              if (s.id === 'sky-blue-aster' && side === 1) continue;
+              const b = angle + side * 1.25;
+              const bud = radial(joint, b, r * 1.55, r * (1.2 + side * 0.6));
+              stem(joint, bud, 0.0025);
+              dome(bud, r * 0.74, -r * 0.56, spray.secondary, 7);
+              dome(bud, r * 0.27, r * 0.24, '#e4af54', 4);
+            }
+          }
           dome(end, r * 0.39, r * 0.32, '#ffcb38');
           const violet = s.id === 'new-england-aster';
           const rays = violet ? 16 : 11;
@@ -373,8 +419,8 @@ export function specimen(
               radial(end, b, r, r * (0.58 * Math.cos(b - angle) + rand(-0.28, 0.11))),
               b,
               r * 0.22,
-              r * 0.37,
-              violet ? '#9050d4' : flower,
+              r * (spray.secondary ? 0.46 : 0.37),
+              violet ? '#9050d4' : spray.secondary && k % 2 ? spray.secondary : flower,
             );
           }
         } else if (showy) {
@@ -385,7 +431,10 @@ export function specimen(
             else pappus(p, 0.014);
           }
         } else if (spray) pappus(end, 0.021);
-        else {
+        else if (bronze) {
+          dome(end, 0.017, -0.016, '#574939', 6);
+          if ((i + j) % 3 === 0) dome(end, 0.015, 0.014, '#998e7d', 5);
+        } else {
           for (let k = 0; k < 6; k++) {
             const p = radial(end, (k * tau) / 6, 0.017, rand(0, 0.009));
             if (flower) ball(p, 0.016, k % 2 ? '#fffaf0' : flower);
@@ -405,13 +454,17 @@ export function specimen(
             node,
             i + (j * Math.PI) / 2 + side,
             w * 0.19,
-            h * 0.07,
+            h * (flower ? 0.018 : 0.07),
             w * 0.08,
             shade(leaf, rand(0.8, 1.2)),
           );
         if (flower && fertile(i) && j >= 3 && j < 7)
-          for (let k = 0; k < 6; k++)
-            ball(radial(node, (k * tau) / 6, 0.023, 0.018), 0.013, k % 2 ? '#f6eaff' : flower);
+          for (let k = 0; k < 8; k++) {
+            // Dense lilac whorls above opposite leaf pairs, below a leafy tip.
+            const p = radial(node, (k * tau) / 8 + j, 0.026, 0.019);
+            dome(p, 0.014, 0.015, k % 4 ? '#bfabe8' : '#f6eaff', 5);
+            dome(p, 0.014, -0.011, '#ae91ce', 4);
+          }
       }
     }
   } else if (ginger) {

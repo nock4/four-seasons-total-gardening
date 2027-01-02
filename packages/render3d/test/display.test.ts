@@ -176,6 +176,24 @@ it.each([
   if (id.endsWith('-aster')) expect(colours(id, 9)).toContain('#ffcb38');
 });
 
+it.each(['sky-blue-aster', 'heart-leaved-aster', 'smooth-aster'])(
+  'branches %s into secondary flower heads only in September and October',
+  (id) => {
+    for (const m of [7, 8, 9, 10, 1]) {
+      const palette = colours(id, m);
+      expect(palette.has('#e4af54')).toBe(m === 9 || m === 10);
+      expect(palette.has(by(id).bloom.colour)).toBe(m === 9 || m === 10);
+    }
+  },
+);
+
+it('keeps October boneset between summer bloom and winter fluff', () => {
+  const palette = colours('boneset', 10);
+  expect(palette).toContain('#998e7d');
+  expect(palette).not.toContain('#d6d3ca');
+  expect(palette).not.toContain(by('boneset').bloom.colour);
+});
+
 it('keeps pale mint flowers within the summer bloom window', () => {
   for (const [id, tint] of [
     ['wild-mint', '#f6eaff'],
