@@ -417,7 +417,42 @@ describe('3D layer (pass 1C)', () => {
     clumps.computeBoundingBox();
     expect(clumps.boundingBox!.max.y).toBeGreaterThan(0.4);
   });
-  it('keeps the full dropseed drift in one batch and respects August inside summer', () => {
+  it('covers the exposed walk-side gap with existing dropseed crowns', () => {
+    const p = structuredClone(demo) as unknown as Project;
+    p.planting.matrix = [];
+    p.planting.drifts = [
+      {
+        id: 'sample',
+        speciesId: 'prairie-dropseed',
+        count: 48,
+        polygon: [
+          [5, 10.5],
+          [11, 10.5],
+          [11, 13.5],
+          [5, 13.5],
+        ],
+      },
+    ];
+    const { group } = buildYard(p, species, objects, {
+      createPlant: stub,
+      quality: QUALITY.low,
+      age: 'mature',
+      season: 'summer',
+      month: 7,
+    });
+    const grass = group.getObjectByName('carpet:prairie-dropseed') as THREE.InstancedMesh;
+    const roots: THREE.Vector3[] = [];
+    grass.userData.picks.forEach((pick: PickInfo, i: number) => {
+      if (pick.itemId !== 'sample') return;
+      const m = new THREE.Matrix4();
+      grass.getMatrixAt(i, m);
+      roots.push(new THREE.Vector3().setFromMatrixPosition(m));
+    });
+    expect(roots).toHaveLength(48);
+    // Ground intersection of the exposed patch at eye height.
+    expect(Math.min(...roots.map((v) => Math.hypot(v.x - 8.04, v.z - 13.45)))).toBeLessThan(0.5);
+  });
+  it('keeps the full dropseed drift in one foliage batch and respects August inside summer', () => {
     const p = structuredClone(demo) as unknown as Project;
     p.planting.matrix = [];
     p.planting.drifts = [

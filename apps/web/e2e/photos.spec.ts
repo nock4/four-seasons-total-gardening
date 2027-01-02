@@ -42,7 +42,7 @@ test('plant card shows a credited photo; tap shows the second', async ({ page })
   await expect(fig).toBeVisible();
   await expect(fig.locator('.card-photo-count')).toHaveCount(0);
   await expect(card).toContainText(
-    'Seen flowering in Michigan Jul–Aug, from 220 sightings on iNaturalist',
+    'Seen flowering in Michigan: Jul–Aug, from 220 sightings on iNaturalist',
   );
   await expect(card.getByRole('link', { name: 'iNaturalist', exact: true })).toHaveAttribute(
     'href',
