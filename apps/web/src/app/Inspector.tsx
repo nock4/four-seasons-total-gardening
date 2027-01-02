@@ -14,6 +14,7 @@ import { area, objectSize, pointOnSurface, shapeOf } from '@fstg/engine';
 import { locate } from '../core/edit';
 import { carriedBy } from '../core/selection';
 import { BloomNotes } from './Seasons';
+import { plantCount } from '../core/starters';
 import { freeSpotInBed, inspectorView, type PlantLayer } from '../core/inspect';
 import { idsOfSpecies } from '../core/layers';
 import {
@@ -109,16 +110,19 @@ export function Inspector({ month }: { month: number }) {
 function GardenView({ month }: { month: number }) {
   const st = useStore();
   const issues = countIssues(st);
+  const { project, report } = st.session!;
   return (
     <section class="insp insp-garden" aria-label="Garden summary" data-testid="insp-garden">
       <h2 class="sr-only">Garden</h2>
-      <p class="muted small">
-        Drag a plant from the{' '}
-        <button class="link" onClick={() => setState({ panel: 'plants' })}>
-          plant library
-        </button>{' '}
-        onto a bed.
-      </p>
+      {!(project.starter && report.totals && !plantCount(report.totals)) && (
+        <p class="muted small">
+          Drag a plant from the{' '}
+          <button class="link" onClick={() => setState({ panel: 'plants' })}>
+            plant library
+          </button>{' '}
+          onto a bed.
+        </p>
+      )}
       <button class="checks-line" onClick={() => showInspector('checks')}>
         Things to check: {issues}
         <span aria-hidden="true"> ›</span>

@@ -38,6 +38,7 @@ import { deleteSelected, moveSelected, rotateSelected, updateSelectedSite } from
 import { allSpecies, objectTypeById, run, setState, speciesById, useStore } from './store';
 import { FitBadge, BloomStrip } from './Plants';
 import { WildlifeTotals } from './Wildlife';
+import { plantCount } from '../core/starters';
 import { StarterPanel } from './Starters';
 
 const KIND_NAME: Record<string, string> = {
@@ -538,6 +539,7 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
   const p = st.session!.project;
   const { filter, phase } = usePhaseFilter(true);
   const key = purchases(plantKey(p, t, speciesById), phase).filter((e) => e.count > 0);
+  const emptyStarter = p.starter && t && !plantCount(t);
   const buyTotal = key.reduce((a, e) => a + e.buy, 0);
   const maxBloom = t ? Math.max(1, ...t.bloomMonths) : 1;
   const keptTrees = p.site.existingTrees.filter((x) => !x.remove).length;
@@ -549,21 +551,17 @@ export function Totals({ showList = true, month }: { showList?: boolean; month: 
       <ProgramsPanel />
       <button onClick={() => setState({ dialog: 'phases' })}>Phase it</button>
 
-      {(!t || t.units.plug + t.units.bulb + t.units.shrub + t.units.tree === 0) && (
+      {!p.starter && (!t || !plantCount(t)) && (
         <p class="muted empty-note" data-testid="totals-empty">
           No plants yet. Plant counts, the cost range and bloom through the year show up here as you
           plant.
         </p>
       )}
-      {t && (
+      {t && !emptyStarter && (
         <>
           <div class="stat-grid">
             <div>
-              <span class="stat">
-                {(t.units.plug + t.units.bulb + t.units.shrub + t.units.tree).toLocaleString(
-                  'en-US',
-                )}
-              </span>
+              <span class="stat">{plantCount(t).toLocaleString('en-US')}</span>
               <span class="stat-l">plants</span>
             </div>
             <div>
